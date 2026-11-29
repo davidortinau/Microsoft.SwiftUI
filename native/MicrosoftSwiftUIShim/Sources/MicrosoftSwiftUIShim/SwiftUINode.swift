@@ -3348,7 +3348,9 @@ struct MinimumHeightLayout: Layout {
 }
 
 /// `frame(maxWidth:maxHeight:alignment:)`, applied only when one of them is set, for the
-/// reason given on `MinimumHeightFrame`.
+/// reason given on `MinimumHeightFrame`. A view that fills the height and sets no width gets
+/// `FillHeightLayout` instead (0.1.0-preview.72): the frame would set nothing in width, and
+/// so squeeze a row as `frame(minHeight:)` did (SentenceStudio issue 389).
 struct FillFrame: ViewModifier {
     let maxWidth: CGFloat?
     let maxHeight: CGFloat?
@@ -3356,10 +3358,52 @@ struct FillFrame: ViewModifier {
 
     @ViewBuilder
     func body(content: Content) -> some View {
-        if maxWidth != nil || maxHeight != nil {
+        if maxWidth == nil && maxHeight == .infinity {
+            FillHeightLayout(alignment: alignment) { content }
+        } else if maxWidth != nil || maxHeight != nil {
             content.frame(maxWidth: maxWidth, maxHeight: maxHeight, alignment: alignment)
         } else {
             content
+        }
+    }
+}
+
+/// What `frame(maxHeight: .infinity, alignment:)` does in height, and nothing in width
+/// (0.1.0-preview.72). The child is measured in the offer the layout is given; the layout is
+/// as wide as the child and as high as the height offered, not lower than the child, and as
+/// high as the child when no height is offered. The child is placed at the alignment, in the
+/// layout's height, and in the width the layout was itself offered: the frame offers the
+/// child its own measured width there, which is what squeezes a row (measured in
+/// `MinimumHeightWidthTests`: "Submit" placed 120 points wide, not 139, beside a second
+/// button). More than one child is laid out as a `ZStack` would.
+struct FillHeightLayout: Layout {
+    var alignment: Alignment
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        // A frame around no view at all is no view: it takes no room.
+        guard !subviews.isEmpty else { return .zero }
+        var size = CGSize.zero
+        for subview in subviews {
+            let fitted = subview.sizeThatFits(proposal)
+            size.width = max(size.width, fitted.width)
+            size.height = max(size.height, fitted.height)
+        }
+        if let height = proposal.height {
+            size.height = max(size.height, height)
+        }
+        return size
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews,
+                       cache: inout ()) {
+        let anchor = UnitPoint(
+            x: alignment.horizontal == .leading ? 0 : alignment.horizontal == .trailing ? 1 : 0.5,
+            y: alignment.vertical == .top ? 0 : alignment.vertical == .bottom ? 1 : 0.5)
+        let point = CGPoint(x: bounds.minX + bounds.width * anchor.x,
+                            y: bounds.minY + bounds.height * anchor.y)
+        let offered = ProposedViewSize(width: proposal.width, height: bounds.height)
+        for subview in subviews {
+            subview.place(at: point, anchor: anchor, proposal: offered)
         }
     }
 }

@@ -2062,6 +2062,42 @@ var cases = new (string Name, Action Test)[]
         Assert(Math.Abs(Painted(tall, hostWidth, 200).Height - 60) <= 1);
         Assert(Math.Abs(Painted(tall, hostWidth, 200).Width - Painted(wide, hostWidth, 200).Width) <= 1);
     }),
+    // SentenceStudio issue 389. Filling the height without the width used to be SwiftUI's
+    // `frame(maxHeight: .infinity)`, which sets nothing in width and so squeezed a row as the
+    // minimum height's frame did. It is now a layout that places the child in the width it was
+    // itself offered.
+    ("a row of two buttons is painted as wide filling the height as without", () =>
+    {
+        const double hostWidth = 400, hostHeight = 200, gap = 8;
+        SwiftView Button(string title, double side) =>
+            Views.Button(Views.Text(title).WithPadding(0, side, 0, side), () => { })
+                .WithButtonStyle(SwiftButtonStyle.Plain).WithBackgroundColor("#3366CC");
+        SwiftView Row(bool fillsHeight)
+        {
+            var row = Views.HStack(Button("Submit", 48), Button("I was correct", 16));
+            row.Spacing = gap;
+            if (fillsHeight)
+                row.WithFlexibleHeight();
+            return row;
+        }
+        using var wide = Button("Submit", 48);
+        using var narrow = Button("I was correct", 16);
+        var apart = Painted(wide, hostWidth, hostHeight).Width + gap + Painted(narrow, hostWidth, hostHeight).Width;
+        Assert(apart < hostWidth - 40);
+        using var free = Row(false);
+        using var filling = Row(true);
+        var (without, with) = (Painted(free, hostWidth, hostHeight), Painted(filling, hostWidth, hostHeight));
+        if (Math.Abs(without.Width - apart) > 1 || Math.Abs(with.Width - without.Width) > 1)
+            throw new Exception($"The two buttons are painted {with.Width:0.#} points wide in a row that fills the height and {without.Width:0.#} in one that does not; each at its own width, with the gap, they take {apart:0.#}.");
+        // The buttons themselves do not fill the height: they keep their own.
+        Assert(Math.Abs(with.Height - without.Height) <= 1);
+        // In height it is what the frame was: a painted view that fills the height is as high
+        // as its host and as wide as it was.
+        using var tall = Button("Submit", 48).WithFlexibleHeight();
+        var painted = Painted(tall, hostWidth, hostHeight);
+        Assert(Math.Abs(painted.Height - hostHeight) <= 1);
+        Assert(Math.Abs(painted.Width - Painted(wide, hostWidth, hostHeight).Width) <= 1);
+    }),
     ("explicit host teardown", () =>
     {
         var taps = 0;
