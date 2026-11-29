@@ -3283,9 +3283,6 @@ struct ListRowBackgroundHidden: ViewModifier {
     }
 }
 
-/// Opt-in `frame(width:)`: the view is exactly this wide whatever its container proposes. No
-/// frame at all when off, so existing views keep their layout. A modifier keeps the node view's
-/// body type small.
 /// A minimum height, applied only when there is one. A flexible frame that sets nothing in a
 /// dimension still takes its child's size there and offers the child exactly that size when
 /// it places it. An `HStack` measured in a wider offer and then placed in its own width
@@ -3408,6 +3405,9 @@ struct FillHeightLayout: Layout {
     }
 }
 
+/// Opt-in `frame(width:)`: the view is exactly this wide whatever its container proposes. No
+/// frame at all when off, so existing views keep their layout. A modifier keeps the node view's
+/// body type small.
 struct FixedWidthFrame: ViewModifier {
     let width: Double
     let alignment: Alignment
