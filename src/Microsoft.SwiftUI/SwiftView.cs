@@ -1074,6 +1074,21 @@ public sealed class SwiftView : IDisposable
         return this;
     }
 
+    /// <summary>
+    /// The padding drawn above the view, in points: what either <c>WithPadding</c> set
+    /// (the one value for every edge, or this edge's own). 0 when none is set.
+    /// </summary>
+    public double PaddingTop => _native.PaddingPoints + _native.PaddingTop;
+
+    /// <summary>The padding drawn at the view's trailing edge, as <see cref="PaddingTop"/>.</summary>
+    public double PaddingRight => _native.PaddingPoints + _native.PaddingRight;
+
+    /// <summary>The padding drawn below the view, as <see cref="PaddingTop"/>.</summary>
+    public double PaddingBottom => _native.PaddingPoints + _native.PaddingBottom;
+
+    /// <summary>The padding drawn at the view's leading edge, as <see cref="PaddingTop"/>.</summary>
+    public double PaddingLeft => _native.PaddingPoints + _native.PaddingLeft;
+
     public SwiftView WithLineLimit(int maxLines)
     {
         RequireKind("text");
@@ -1658,6 +1673,12 @@ public sealed class SwiftView : IDisposable
         return this;
     }
 
+    /// <summary>Whether <see cref="WithFlexibleWidth"/> made this view take the width proposed.</summary>
+    public bool FillsWidth => _native.FillsWidth;
+
+    /// <summary>The most <see cref="WithFlexibleWidth"/> lets this view be wide, or null for no limit.</summary>
+    public double? MaximumWidth => _native.MaxWidth > 0 ? _native.MaxWidth : null;
+
     /// <summary>The width <see cref="WithFixedWidth"/> set, or null.</summary>
     public double? FixedWidth => _native.FixedWidth > 0 ? _native.FixedWidth : null;
 
@@ -1932,6 +1953,9 @@ public sealed class SwiftView : IDisposable
             return _native.LabelsHidden;
         }
     }
+
+    /// <summary>The height <see cref="WithMinimumHeight"/> set, or null when none (or 0) is set.</summary>
+    public double? MinimumHeight => _native.MinimumHeight > 0 ? _native.MinimumHeight : null;
 
     public SwiftView WithMinimumHeight(double points)
     {
