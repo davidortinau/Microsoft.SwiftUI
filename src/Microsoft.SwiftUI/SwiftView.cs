@@ -963,8 +963,9 @@ public sealed class SwiftView : IDisposable
 
     /// <summary>
     /// Shows the system's count badge (SwiftUI <c>badge(_:)</c>) on a <see cref="SwiftUI.Tab"/>'s
-    /// item, or on a Button: a Button placed in a toolbar draws it on the bar button from
-    /// iOS 26. 0 removes it. It can change while the view is shown.
+    /// item, or on a Button where SwiftUI draws one: a Button placed in a toolbar gets it on
+    /// the bar button from iOS 26, and a Button that is a List row gets a trailing count. A
+    /// Button anywhere else shows nothing. 0 removes it. It can change while the view is shown.
     /// </summary>
     public SwiftView WithBadge(int count)
     {

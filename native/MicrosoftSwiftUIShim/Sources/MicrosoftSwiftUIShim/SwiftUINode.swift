@@ -117,8 +117,9 @@ public final class MSUNode: NSObject, ObservableObject {
     }
     @objc public private(set) var hasTabHiddenState = false
     /// A count badge (SwiftUI `badge(_:)`). On a tab it is drawn on the tab's item; on a
-    /// button placed in a toolbar it is drawn on the bar button (iOS 26). 0, the default,
-    /// draws none and leaves the view as it was.
+    /// button placed in a toolbar it is drawn on the bar button (iOS 26); on a button that is
+    /// a list row it is the row's trailing count. Anywhere else SwiftUI draws nothing. 0, the
+    /// default, draws none.
     @objc public var badgeCount = 0 {
         willSet {
             precondition(newValue >= 0, "A badge count is not negative: \(newValue)")
@@ -2669,14 +2670,11 @@ struct SwiftUINodeView: View {
             }
         case "button":
             return erased {
-                if node.badgeCount > 0 {
-                    styledButton
-                        .accessibilityAddTraits(node.accessibilitySelected ? .isSelected : [])
-                        .badge(node.badgeCount)
-                } else {
-                    styledButton
-                        .accessibilityAddTraits(node.accessibilitySelected ? .isSelected : [])
-                }
+                // Always applied, so a count that crosses 0 changes the badge and not the
+                // button's identity (its focus and a press in progress stay); 0 draws none.
+                styledButton
+                    .accessibilityAddTraits(node.accessibilitySelected ? .isSelected : [])
+                    .badge(node.badgeCount)
             }
         case "textField", "textEditor", "secureField":
             return erased {
