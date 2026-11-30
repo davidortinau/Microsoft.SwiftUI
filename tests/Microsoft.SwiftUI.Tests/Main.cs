@@ -1355,6 +1355,37 @@ var cases = new (string Name, Action Test)[]
         Assert(host is NSView);
         SwiftUIHost.DetachView(row, host);
     }),
+    ("a view says whether it fills the width and which maximum width, minimum height and padding it sets", () =>
+    {
+        using var plain = Views.Text("Plain");
+        Assert(!plain.FillsWidth && plain.MaximumWidth is null && plain.MinimumHeight is null);
+        Assert(plain.PaddingTop == 0 && plain.PaddingRight == 0 && plain.PaddingBottom == 0 && plain.PaddingLeft == 0);
+
+        using var title = Views.Text("Title").WithFlexibleWidth();
+        Assert(title.FillsWidth && title.MaximumWidth is null);
+        using var card = Views.VStack(Views.Text("Card")).WithFlexibleWidth(440, SwiftHorizontalAlignment.Center);
+        Assert(card.FillsWidth && card.MaximumWidth == 440);
+        // A later call without a limit takes the limit away.
+        card.WithFlexibleWidth();
+        Assert(card.FillsWidth && card.MaximumWidth is null);
+        // A fixed width and an ideal width are not a filled one.
+        using var column = Views.VStack(Views.Text("Filters")).WithFixedWidth(280);
+        using var badge = Views.Text("Failed").WithFixedSize();
+        Assert(!column.FillsWidth && column.MaximumWidth is null && !badge.FillsWidth);
+
+        using var row = Views.HStack(Views.Text("Row"));
+        Assert(ReferenceEquals(row.WithMinimumHeight(44), row) && row.MinimumHeight == 44);
+        row.WithMinimumHeight(0);
+        Assert(row.MinimumHeight is null);
+
+        // One value pads every edge; four values pad each edge by its own, and the later call wins.
+        row.WithPadding(12);
+        Assert(row.PaddingTop == 12 && row.PaddingRight == 12 && row.PaddingBottom == 12 && row.PaddingLeft == 12);
+        row.WithPadding(1, 2, 3, 4);
+        Assert(row.PaddingTop == 1 && row.PaddingRight == 2 && row.PaddingBottom == 3 && row.PaddingLeft == 4);
+        row.WithPadding(8);
+        Assert(row.PaddingTop == 8 && row.PaddingRight == 8 && row.PaddingBottom == 8 && row.PaddingLeft == 8);
+    }),
     ("a view can have a fixed width, opt-in, never with a flexible or ideal width", () =>
     {
         using var column = Views.VStack(Views.Text("Filters"));
