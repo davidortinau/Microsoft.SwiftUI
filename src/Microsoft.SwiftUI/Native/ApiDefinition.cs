@@ -501,6 +501,9 @@ interface MSUNode
     [Export("horizontalDragActive")]
     bool HorizontalDragActive { get; }
 
+    [Export("reportTapFraction:")]
+    void ReportTapFraction(double fraction);
+
     [Export("reportHorizontalDragChanged:")]
     void ReportHorizontalDragChanged(double translationX);
 
@@ -636,6 +639,9 @@ interface MSUNode
 
     [Export("setDoubleTapHandler:")]
     void SetDoubleTapHandler(Action handler);
+
+    [Export("setTapFractionHandler:")]
+    void SetTapFractionHandler(Action<double> handler);
 
     [Export("setHorizontalDragChangedHandler:endedHandler:cancelledHandler:")]
     void SetHorizontalDragHandlers(Action<double> changed, Action<double, double> ended,

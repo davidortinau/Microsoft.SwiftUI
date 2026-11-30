@@ -351,6 +351,7 @@ public final class MSUNode: NSObject, ObservableObject {
     var fileImportCancelledHandler: (() -> Void)?
     var viewportChangedHandler: ((Double, Int) -> Void)?
     var doubleTapHandler: (() -> Void)?
+    var tapFractionHandler: ((Double) -> Void)?
     var dragChangedHandler: ((Double) -> Void)?
     var dragEndedHandler: ((Double, Double) -> Void)?
     var dragCancelledHandler: (() -> Void)?
@@ -475,6 +476,7 @@ public final class MSUNode: NSObject, ObservableObject {
         fileImportCancelledHandler = nil
         viewportChangedHandler = nil
         doubleTapHandler = nil
+        tapFractionHandler = nil
         dragChangedHandler = nil
         dragEndedHandler = nil
         dragCancelledHandler = nil
@@ -500,6 +502,21 @@ public final class MSUNode: NSObject, ObservableObject {
 
     @objc public func invokeDoubleTap() {
         if isEnabled { doubleTapHandler?() }
+    }
+
+    /// The gesture is attached only while a handler exists.
+    @objc(setTapFractionHandler:)
+    public func setTapFractionHandler(_ handler: @escaping @convention(block) (Double) -> Void) {
+        objectWillChange.send()
+        tapFractionHandler = handler
+    }
+
+    /// A tap at this fraction of the view's width (0 at the leading edge, 1 at
+    /// the trailing edge). A disabled view ignores it; a fraction that is not a
+    /// number is ignored, and one outside 0...1 is clamped.
+    @objc public func reportTapFraction(_ fraction: Double) {
+        guard isEnabled, fraction.isFinite else { return }
+        tapFractionHandler?(min(1, max(0, fraction)))
     }
 
     /// Sets the view's offset and rotation together. With animated true the

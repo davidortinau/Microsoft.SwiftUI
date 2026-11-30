@@ -31,6 +31,7 @@ public sealed class SwiftView : IDisposable
     private Action? _fileImportCancelledHandler;
     private Action<double, nint>? _viewportChangedHandler;
     private Action? _doubleTapHandler;
+    private Action<double>? _tapFractionHandler;
     private Action<double>? _dragChangedHandler;
     private Action<double, double>? _dragEndedHandler;
     private Action? _dragCancelledHandler;
@@ -444,6 +445,41 @@ public sealed class SwiftView : IDisposable
         if (!_nativeHandlersActive)
             throw new InvalidOperationException("A detached view cannot invoke its double tap until reparented.");
         _native.InvokeDoubleTap();
+    }
+
+    /// <summary>
+    /// Runs <paramref name="handler"/> on a tap with where along this view's
+    /// width the tap landed: 0 at the leading edge, 1 at the trailing edge
+    /// (SwiftUI <c>SpatialTapGesture</c> in the view's own coordinate space,
+    /// over the view's whole rectangle, gaps between children included). For a
+    /// timeline or a waveform that seeks to the touched point. It is a plain
+    /// gesture: a Button inside keeps its own tap and an enclosing scroll keeps
+    /// its drag. A disabled view ignores the tap. Unset by default.
+    /// </summary>
+    public SwiftView OnTapFraction(Action<double> handler)
+    {
+        RequireActive();
+        ArgumentNullException.ThrowIfNull(handler);
+        if (_nativeHandlersActive)
+            _native.SetTapFractionHandler(handler);
+        _tapFractionHandler = handler;
+        return this;
+    }
+
+    /// <summary>
+    /// Reports a tap at <paramref name="fraction"/> of the width as the gesture
+    /// would (for tests and automation). A value outside 0..1 is clamped.
+    /// </summary>
+    public void InvokeTapFraction(double fraction)
+    {
+        RequireActive();
+        if (!double.IsFinite(fraction))
+            throw new ArgumentOutOfRangeException(nameof(fraction));
+        if (_tapFractionHandler is null)
+            throw new InvalidOperationException("This view has no tap-fraction handler.");
+        if (!_nativeHandlersActive)
+            throw new InvalidOperationException("A detached view cannot invoke its tap until reparented.");
+        _native.ReportTapFraction(fraction);
     }
 
     /// <summary>
@@ -2218,6 +2254,7 @@ public sealed class SwiftView : IDisposable
         _fileImportCancelledHandler = null;
         _viewportChangedHandler = null;
         _doubleTapHandler = null;
+        _tapFractionHandler = null;
         _dragChangedHandler = null;
         _dragEndedHandler = null;
         _dragCancelledHandler = null;
@@ -2270,6 +2307,7 @@ public sealed class SwiftView : IDisposable
             if (_fileImportCancelledHandler is not null) _native.SetFileImportCancelledHandler(_fileImportCancelledHandler);
             if (_viewportChangedHandler is not null) _native.SetViewportChangedHandler(_viewportChangedHandler);
             if (_doubleTapHandler is not null) _native.SetDoubleTapHandler(_doubleTapHandler);
+            if (_tapFractionHandler is not null) _native.SetTapFractionHandler(_tapFractionHandler);
             if (_dragChangedHandler is not null && _dragEndedHandler is not null)
                 _native.SetHorizontalDragHandlers(_dragChangedHandler, _dragEndedHandler, _dragCancelledHandler);
             if (_photoPickedHandler is not null) _native.SetPhotoPickedHandler(_photoPickedHandler);

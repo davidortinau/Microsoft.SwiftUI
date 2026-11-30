@@ -100,7 +100,7 @@ struct NodeBehaviorModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         hiddenInPlace(reportingAccessibility(reportingKeyboard(
-            announced(targeted(transformed(dragged(doubleTapped(spoken(content)))))))))
+            announced(targeted(transformed(dragged(doubleTapped(tapLocated(spoken(content))))))))))
     }
 
     @ViewBuilder
@@ -141,6 +141,15 @@ struct NodeBehaviorModifier: ViewModifier {
                 .onChange(of: node.accessibilityAnnouncement) { _, text in
                     msuPostAnnouncement(text)
                 }
+        }
+    }
+
+    @ViewBuilder
+    private func tapLocated<V: View>(_ view: V) -> some View {
+        if node.tapFractionHandler == nil {
+            view
+        } else {
+            view.modifier(TapFractionModifier(node: node))
         }
     }
 
@@ -205,6 +214,39 @@ struct NodeBehaviorModifier: ViewModifier {
         } else {
             view
         }
+    }
+}
+
+/// Where along a view's width a touch at x points landed: 0 at the leading
+/// edge and 1 at the trailing edge, so right-to-left layouts count from the
+/// right. Nil while the view has no width or the values are not numbers.
+func msuTapFraction(x: Double, width: Double, rightToLeft: Bool) -> Double? {
+    guard x.isFinite, width.isFinite, width > 0 else { return nil }
+    let fraction = min(1, max(0, x / width))
+    return rightToLeft ? 1 - fraction : fraction
+}
+
+/// A SpatialTapGesture over the view's whole rectangle (gaps between its
+/// children included) that reports where along the width the tap landed. It
+/// is a plain gesture, so a Button inside keeps its own tap and an enclosing
+/// scroll keeps its drag. A disabled view does not take the tap.
+struct TapFractionModifier: ViewModifier {
+    @ObservedObject var node: MSUNode
+    @Environment(\.layoutDirection) private var layoutDirection
+    @State private var width = 0.0
+
+    func body(content: Content) -> some View {
+        content
+            .contentShape(Rectangle())
+            .onGeometryChange(for: Double.self) { Double($0.size.width) } action: { width = $0 }
+            .gesture(
+                SpatialTapGesture(coordinateSpace: .local).onEnded { tap in
+                    if let fraction = msuTapFraction(x: Double(tap.location.x), width: width,
+                                                     rightToLeft: layoutDirection == .rightToLeft) {
+                        node.reportTapFraction(fraction)
+                    }
+                },
+                including: node.isEnabled ? .all : .subviews)
     }
 }
 
