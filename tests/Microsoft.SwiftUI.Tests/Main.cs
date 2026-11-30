@@ -1001,6 +1001,39 @@ var cases = new (string Name, Action Test)[]
         using var host = SwiftUIHost.CreateView(root);
         SwiftUIHost.DetachView(root, host);
     }),
+    ("an adjustable view carries its label and value, adjusts both ways, honors disabled and survives reparenting", () =>
+    {
+        var steps = new List<int>();
+        var timeline = Views.HStack(Views.VStack(), Views.VStack())
+            .WithAccessibilityAdjustable("Playback position", "0:01.0 / 0:04.0",
+                () => steps.Add(+1), () => steps.Add(-1));
+        using var root = Views.VStack(Views.VStack(timeline));
+        Assert(timeline.AccessibilityLabel == "Playback position");
+        Assert(timeline.AccessibilityValue == "0:01.0 / 0:04.0");
+        timeline.InvokeAccessibilityAdjust(increment: true);
+        timeline.InvokeAccessibilityAdjust(increment: false);
+        Assert(steps.SequenceEqual(new[] { +1, -1 }));
+        timeline.AccessibilityValue = "0:02.0 / 0:04.0";
+        Assert(timeline.AccessibilityValue == "0:02.0 / 0:04.0");
+        timeline.IsEnabled = false;
+        timeline.InvokeAccessibilityAdjust(increment: true);
+        Assert(steps.Count == 2);
+        timeline.IsEnabled = true;
+        var holder = root.Children[0];
+        root.RemoveAt(0);
+        Throws<InvalidOperationException>(() => timeline.InvokeAccessibilityAdjust(increment: true));
+        root.Add(holder);
+        timeline.InvokeAccessibilityAdjust(increment: true);
+        Assert(steps.Count == 3 && steps[2] == +1);
+        var plain = Views.Text("Not adjustable");
+        Assert(plain.AccessibilityValue == "");
+        Throws<InvalidOperationException>(() => plain.InvokeAccessibilityAdjust(increment: true));
+        Throws<InvalidOperationException>(() => plain.AccessibilityValue = "1");
+        Throws<ArgumentException>(() => Views.Text("No name").WithAccessibilityAdjustable(" ", "1", () => { }, () => { }));
+        Throws<ArgumentNullException>(() => Views.Text("Null").WithAccessibilityAdjustable("Name", "1", null!, () => { }));
+        using var host = SwiftUIHost.CreateView(root);
+        SwiftUIHost.DetachView(root, host);
+    }),
     ("double tap keeps the single tap, honors disabled and survives reparenting", () =>
     {
         var taps = 0;

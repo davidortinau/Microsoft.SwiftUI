@@ -100,7 +100,7 @@ struct NodeBehaviorModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         hiddenInPlace(reportingAccessibility(reportingKeyboard(
-            announced(targeted(transformed(dragged(doubleTapped(tapLocated(spoken(content))))))))))
+            announced(targeted(transformed(dragged(doubleTapped(tapLocated(adjustable(spoken(content)))))))))))
     }
 
     @ViewBuilder
@@ -141,6 +141,29 @@ struct NodeBehaviorModifier: ViewModifier {
                 .onChange(of: node.accessibilityAnnouncement) { _, text in
                     msuPostAnnouncement(text)
                 }
+        }
+    }
+
+    /// One adjustable accessibility element in place of the view's children:
+    /// the label, the value text and VoiceOver's swipe up and down. The
+    /// automation id is given again because the new element starts without it.
+    @ViewBuilder
+    private func adjustable<V: View>(_ view: V) -> some View {
+        if node.accessibilityIncrementHandler == nil {
+            view
+        } else {
+            view.accessibilityElement(children: .ignore)
+                .accessibilityLabel(msuSpeechText(node.accessibilityLabelText,
+                                                  language: node.speechLanguage))
+                .accessibilityValue(Text(node.accessibilityValueText))
+                .accessibilityAdjustableAction { direction in
+                    switch direction {
+                    case .increment: node.reportAccessibilityAdjust(increment: true)
+                    case .decrement: node.reportAccessibilityAdjust(increment: false)
+                    @unknown default: break
+                    }
+                }
+                .accessibilityIdentifier(node.automationId, isEnabled: !node.automationId.isEmpty)
         }
     }
 

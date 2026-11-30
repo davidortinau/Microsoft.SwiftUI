@@ -72,6 +72,9 @@ interface MSUNode
     [Export("accessibilitySelected")]
     bool AccessibilitySelected { get; set; }
 
+    [Export("accessibilityValueText")]
+    string AccessibilityValueText { get; set; }
+
     [Export("isOn")]
     bool IsOn { get; set; }
 
@@ -504,6 +507,9 @@ interface MSUNode
     [Export("reportTapFraction:")]
     void ReportTapFraction(double fraction);
 
+    [Export("reportAccessibilityAdjustWithIncrement:")]
+    void ReportAccessibilityAdjust(bool increment);
+
     [Export("reportHorizontalDragChanged:")]
     void ReportHorizontalDragChanged(double translationX);
 
@@ -642,6 +648,9 @@ interface MSUNode
 
     [Export("setTapFractionHandler:")]
     void SetTapFractionHandler(Action<double> handler);
+
+    [Export("setAccessibilityIncrementHandler:decrementHandler:")]
+    void SetAccessibilityAdjustHandlers(Action increment, Action decrement);
 
     [Export("setHorizontalDragChangedHandler:endedHandler:cancelledHandler:")]
     void SetHorizontalDragHandlers(Action<double> changed, Action<double, double> ended,
