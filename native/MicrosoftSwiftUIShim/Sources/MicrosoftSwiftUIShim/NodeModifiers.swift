@@ -163,7 +163,7 @@ struct NodeBehaviorModifier: ViewModifier {
                     @unknown default: break
                     }
                 }
-                .accessibilityIdentifier(node.automationId, isEnabled: !node.automationId.isEmpty)
+                .accessibilityIdentifier(node.automationId)
         }
     }
 
