@@ -1840,6 +1840,33 @@ var cases = new (string Name, Action Test)[]
         Assert(tabs.SelectedIndex == 1 && sam.IsTabHidden);
         SwiftUIHost.DetachView(tabs, host);
     }),
+    ("a count badge on a tab and on a toolbar button", () =>
+    {
+        var study = Views.Tab("Study", "graduationcap", Views.NavigationStack(Views.Text("Study")));
+        var sam = Views.Tab("Sam", "bubble.left.and.bubble.right.fill",
+            Views.NavigationStack(Views.Text("Sam"))).WithTabRole(SwiftTabRole.Search);
+        Assert(study.BadgeCount == 0 && sam.BadgeCount == 0);
+        Assert(ReferenceEquals(sam.WithBadge(2), sam) && sam.BadgeCount == 2);
+        Assert(study.WithBadge(1).BadgeCount == 1);
+        var bell = Views.Button(Views.Label("Notifications", "bell"), () => { });
+        Assert(bell.BadgeCount == 0 && bell.WithBadge(3).BadgeCount == 3);
+        Throws<ArgumentOutOfRangeException>(() => sam.WithBadge(-1));
+        Throws<InvalidOperationException>(() => Views.Text("Plain").WithBadge(1));
+        Throws<InvalidOperationException>(() => _ = Views.Text("Plain").BadgeCount);
+        using var tabs = Views.TabView(0, _ => { }, study, sam);
+        Throws<InvalidOperationException>(() => tabs.WithBadge(1));
+        using var host = SwiftUIHost.CreateView(tabs);
+        // Changes in place while shown, and 0 removes it.
+        sam.WithBadge(5);
+        study.WithBadge(0);
+        Assert(sam.BadgeCount == 5 && study.BadgeCount == 0);
+        SwiftUIHost.DetachView(tabs, host);
+        using var bar = Views.Toolbar(Views.VStack(Views.Text("Page")), bell);
+        using var barHost = SwiftUIHost.CreateView(bar);
+        bell.WithBadge(0);
+        Assert(bell.BadgeCount == 0);
+        SwiftUIHost.DetachView(bar, barHost);
+    }),
     ("tab bar minimize behavior, the busy overlay action and asset images", () =>
     {
         var study = Views.Tab("Study", "graduationcap", Views.NavigationStack(Views.Text("Study")));

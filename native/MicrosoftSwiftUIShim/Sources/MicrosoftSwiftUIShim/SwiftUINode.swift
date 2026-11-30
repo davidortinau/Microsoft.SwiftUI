@@ -116,6 +116,15 @@ public final class MSUNode: NSObject, ObservableObject {
         }
     }
     @objc public private(set) var hasTabHiddenState = false
+    /// A count badge (SwiftUI `badge(_:)`). On a tab it is drawn on the tab's item; on a
+    /// button placed in a toolbar it is drawn on the bar button (iOS 26). 0, the default,
+    /// draws none and leaves the view as it was.
+    @objc public var badgeCount = 0 {
+        willSet {
+            precondition(newValue >= 0, "A badge count is not negative: \(newValue)")
+            objectWillChange.send()
+        }
+    }
     /// Tab view style: "" (automatic), "sidebarAdaptable" (a sidebar on iPad and Mac) or
     /// "tabBarOnly" (a tab bar wherever possible, never the sidebar form).
     @objc public var tabViewStyle = "" {
@@ -2660,8 +2669,14 @@ struct SwiftUINodeView: View {
             }
         case "button":
             return erased {
-                styledButton
-                    .accessibilityAddTraits(node.accessibilitySelected ? .isSelected : [])
+                if node.badgeCount > 0 {
+                    styledButton
+                        .accessibilityAddTraits(node.accessibilitySelected ? .isSelected : [])
+                        .badge(node.badgeCount)
+                } else {
+                    styledButton
+                        .accessibilityAddTraits(node.accessibilitySelected ? .isSelected : [])
+                }
             }
         case "textField", "textEditor", "secureField":
             return erased {
@@ -2789,6 +2804,7 @@ struct SwiftUINodeView: View {
                 if let root = node.children.first {
                     SwiftUINodeView(node: root)
                         .tabItem { Label(node.text, systemImage: node.imageName) }
+                        .badge(node.badgeCount)
                 }
             }
         case "navigation":
