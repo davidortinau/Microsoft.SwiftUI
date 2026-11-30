@@ -63,6 +63,7 @@ struct AdaptiveTabViewNodeView: View {
             }
         }
         .hidden(tab.tabHidden)
+        .badge(tab.badgeCount)
         .accessibilityIdentifier(tab.automationId, isEnabled: !tab.automationId.isEmpty)
     }
 }

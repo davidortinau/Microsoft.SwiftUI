@@ -961,6 +961,29 @@ public sealed class SwiftView : IDisposable
         }
     }
 
+    /// <summary>
+    /// Shows the system's count badge (SwiftUI <c>badge(_:)</c>) on a <see cref="SwiftUI.Tab"/>'s
+    /// item, or on a Button: a Button placed in a toolbar draws it on the bar button from
+    /// iOS 26. 0 removes it. It can change while the view is shown.
+    /// </summary>
+    public SwiftView WithBadge(int count)
+    {
+        RequireBadgeKind();
+        ArgumentOutOfRangeException.ThrowIfNegative(count);
+        _native.BadgeCount = count;
+        return this;
+    }
+
+    /// <summary>The count set by <see cref="WithBadge"/> (0 unless set).</summary>
+    public int BadgeCount
+    {
+        get
+        {
+            RequireBadgeKind();
+            return (int)_native.BadgeCount;
+        }
+    }
+
     /// <summary>Sets a <see cref="SwiftUI.TabView(int, Action{int}?, SwiftView[])"/> style; set it before the tab view is mounted.</summary>
     public SwiftView WithTabViewStyle(SwiftTabViewStyle style)
     {
@@ -2425,6 +2448,13 @@ public sealed class SwiftView : IDisposable
         RequireActive();
         if (Kind is not ("scroll" or "form" or "list"))
             throw new InvalidOperationException($"Expected a scroll, form or list node, not {Kind}.");
+    }
+
+    private void RequireBadgeKind()
+    {
+        RequireActive();
+        if (Kind is not ("tab" or "button"))
+            throw new InvalidOperationException($"Expected a tab or button node, not {Kind}.");
     }
 
     private void RequireKind(string kind)

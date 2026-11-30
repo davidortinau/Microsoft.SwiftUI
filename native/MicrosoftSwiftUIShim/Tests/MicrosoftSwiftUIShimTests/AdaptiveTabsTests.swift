@@ -51,6 +51,49 @@ final class AdaptiveTabsTests: XCTestCase {
     }
 
     @MainActor
+    func testABadgeIsOffByDefaultDrawsInBothTabRenderingsAndRedrawsTheTabView() {
+        let plain = MSUBridge.makeNode(kind: "tabView")
+        let study = tab("Study", "graduationcap")
+        plain.insertChild(study, at: 0)
+        XCTAssertEqual(study.badgeCount, 0)
+        var changes = 0
+        let observation = plain.objectWillChange.sink { changes += 1 }
+        study.badgeCount = 3
+        XCTAssertEqual(changes, 1)
+        // A badge alone does not switch a plain tab view to the Tab API.
+        XCTAssertFalse(plain.usesAdaptiveTabs)
+        buildHostedInWindow(plain)
+        observation.cancel()
+
+        let adaptive = MSUBridge.makeNode(kind: "tabView")
+        let sam = tab("Sam", "bubble.left.and.bubble.right.fill")
+        sam.tabRole = "search"
+        sam.badgeCount = 2
+        adaptive.insertChild(tab("Study", "graduationcap"), at: 0)
+        adaptive.insertChild(sam, at: 1)
+        XCTAssertTrue(adaptive.usesAdaptiveTabs)
+        buildHostedInWindow(adaptive)
+        sam.badgeCount = 0
+        XCTAssertEqual(sam.badgeCount, 0)
+    }
+
+    @MainActor
+    func testAToolbarButtonTakesABadge() {
+        let page = MSUBridge.makeNode(kind: "vstack")
+        let bell = MSUBridge.makeNode(kind: "button")
+        bell.text = "Notifications"
+        bell.imageName = "bell"
+        let toolbar = MSUBridge.makeNode(kind: "toolbar")
+        toolbar.insertChild(page, at: 0)
+        toolbar.insertChild(bell, at: 1)
+        XCTAssertEqual(bell.badgeCount, 0)
+        buildHostedInWindow(toolbar)
+        bell.badgeCount = 4
+        XCTAssertEqual(bell.badgeCount, 4)
+        buildHostedInWindow(toolbar)
+    }
+
+    @MainActor
     func testTabViewRedrawsWhenATabChangesAndForgetsRemovedTabs() {
         let tabs = MSUBridge.makeNode(kind: "tabView")
         let study = tab("Study", "graduationcap")

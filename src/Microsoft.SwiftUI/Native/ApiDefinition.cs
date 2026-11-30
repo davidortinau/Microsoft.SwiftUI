@@ -183,6 +183,9 @@ interface MSUNode
     [Export("hasTabHiddenState")]
     bool HasTabHiddenState { get; }
 
+    [Export("badgeCount")]
+    nint BadgeCount { get; set; }
+
     [Export("tabViewStyle")]
     string TabViewStyle { get; set; }
 
