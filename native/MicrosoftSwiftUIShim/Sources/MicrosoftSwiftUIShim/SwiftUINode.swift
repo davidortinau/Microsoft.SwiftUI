@@ -27,6 +27,8 @@ public final class MSUNode: NSObject, ObservableObject {
     @objc public var quickAddAnchorId = "" { willSet { objectWillChange.send() } }
     @objc public var accessibilityLabelText = "" { willSet { objectWillChange.send() } }
     @objc public var accessibilitySelected = false { willSet { objectWillChange.send() } }
+    /// The value VoiceOver reads for a view made adjustable (setAccessibilityIncrementHandler).
+    @objc public var accessibilityValueText = "" { willSet { objectWillChange.send() } }
     @objc public var isOn = false { willSet { objectWillChange.send() } }
     @objc public var isPresented = false { willSet { objectWillChange.send() } }
     @objc public var deletePending = false { willSet { objectWillChange.send() } }
@@ -351,6 +353,9 @@ public final class MSUNode: NSObject, ObservableObject {
     var fileImportCancelledHandler: (() -> Void)?
     var viewportChangedHandler: ((Double, Int) -> Void)?
     var doubleTapHandler: (() -> Void)?
+    var tapFractionHandler: ((Double) -> Void)?
+    var accessibilityIncrementHandler: (() -> Void)?
+    var accessibilityDecrementHandler: (() -> Void)?
     var dragChangedHandler: ((Double) -> Void)?
     var dragEndedHandler: ((Double, Double) -> Void)?
     var dragCancelledHandler: (() -> Void)?
@@ -475,6 +480,9 @@ public final class MSUNode: NSObject, ObservableObject {
         fileImportCancelledHandler = nil
         viewportChangedHandler = nil
         doubleTapHandler = nil
+        tapFractionHandler = nil
+        accessibilityIncrementHandler = nil
+        accessibilityDecrementHandler = nil
         dragChangedHandler = nil
         dragEndedHandler = nil
         dragCancelledHandler = nil
@@ -500,6 +508,41 @@ public final class MSUNode: NSObject, ObservableObject {
 
     @objc public func invokeDoubleTap() {
         if isEnabled { doubleTapHandler?() }
+    }
+
+    /// The gesture is attached only while a handler exists.
+    @objc(setTapFractionHandler:)
+    public func setTapFractionHandler(_ handler: @escaping @convention(block) (Double) -> Void) {
+        objectWillChange.send()
+        tapFractionHandler = handler
+    }
+
+    /// A tap at this fraction of the view's width (0 at the leading edge, 1 at
+    /// the trailing edge). A disabled view ignores it; a fraction that is not a
+    /// number is ignored, and one outside 0...1 is clamped.
+    @objc public func reportTapFraction(_ fraction: Double) {
+        guard isEnabled, fraction.isFinite else { return }
+        tapFractionHandler?(min(1, max(0, fraction)))
+    }
+
+    /// Makes the view one adjustable accessibility element (its children are
+    /// not read): accessibilityLabelText is its name, accessibilityValueText
+    /// its value, and VoiceOver's swipe up and down run these handlers.
+    @objc(setAccessibilityIncrementHandler:decrementHandler:)
+    public func setAccessibilityAdjustHandlers(
+        _ increment: @escaping @convention(block) () -> Void,
+        decrement: @escaping @convention(block) () -> Void
+    ) {
+        objectWillChange.send()
+        accessibilityIncrementHandler = increment
+        accessibilityDecrementHandler = decrement
+    }
+
+    /// VoiceOver's adjustment of an adjustable view. A disabled view ignores it.
+    @objc(reportAccessibilityAdjustWithIncrement:)
+    public func reportAccessibilityAdjust(increment: Bool) {
+        guard isEnabled else { return }
+        if increment { accessibilityIncrementHandler?() } else { accessibilityDecrementHandler?() }
     }
 
     /// Sets the view's offset and rotation together. With animated true the

@@ -31,6 +31,9 @@ public sealed class SwiftView : IDisposable
     private Action? _fileImportCancelledHandler;
     private Action<double, nint>? _viewportChangedHandler;
     private Action? _doubleTapHandler;
+    private Action<double>? _tapFractionHandler;
+    private Action? _accessibilityIncrementHandler;
+    private Action? _accessibilityDecrementHandler;
     private Action<double>? _dragChangedHandler;
     private Action<double, double>? _dragEndedHandler;
     private Action? _dragCancelledHandler;
@@ -444,6 +447,102 @@ public sealed class SwiftView : IDisposable
         if (!_nativeHandlersActive)
             throw new InvalidOperationException("A detached view cannot invoke its double tap until reparented.");
         _native.InvokeDoubleTap();
+    }
+
+    /// <summary>
+    /// Runs <paramref name="handler"/> on a tap with where along this view's
+    /// width the tap landed: 0 at the leading edge, 1 at the trailing edge
+    /// (SwiftUI <c>SpatialTapGesture</c> in the view's own coordinate space,
+    /// over the view's whole rectangle, gaps between children included). For a
+    /// timeline or a waveform that seeks to the touched point. It is a plain
+    /// gesture: a Button inside keeps its own tap and an enclosing scroll keeps
+    /// its drag. A disabled view ignores the tap. Unset by default.
+    /// </summary>
+    public SwiftView OnTapFraction(Action<double> handler)
+    {
+        RequireActive();
+        ArgumentNullException.ThrowIfNull(handler);
+        if (_nativeHandlersActive)
+            _native.SetTapFractionHandler(handler);
+        _tapFractionHandler = handler;
+        return this;
+    }
+
+    /// <summary>
+    /// Reports a tap at <paramref name="fraction"/> of the width as the gesture
+    /// would (for tests and automation). A value outside 0..1 is clamped.
+    /// </summary>
+    public void InvokeTapFraction(double fraction)
+    {
+        RequireActive();
+        if (!double.IsFinite(fraction))
+            throw new ArgumentOutOfRangeException(nameof(fraction));
+        if (_tapFractionHandler is null)
+            throw new InvalidOperationException("This view has no tap-fraction handler.");
+        if (!_nativeHandlersActive)
+            throw new InvalidOperationException("A detached view cannot invoke its tap until reparented.");
+        _native.ReportTapFraction(fraction);
+    }
+
+    /// <summary>
+    /// Makes this view one adjustable accessibility element, so that a control
+    /// drawn from plain views (a timeline that seeks on a touch) can be found
+    /// and moved with VoiceOver: <paramref name="label"/> is its name,
+    /// <paramref name="value"/> its current value, and VoiceOver's swipe up and
+    /// down run <paramref name="increment"/> and <paramref name="decrement"/>
+    /// (SwiftUI <c>accessibilityElement(children: .ignore)</c>,
+    /// <c>accessibilityValue</c> and <c>accessibilityAdjustableAction</c>). The
+    /// view's children are no longer read one by one. Keep the value current
+    /// through <see cref="AccessibilityValue"/>. A disabled view ignores the
+    /// adjustment. Unset by default.
+    /// </summary>
+    public SwiftView WithAccessibilityAdjustable(string label, string value,
+        Action increment, Action decrement)
+    {
+        RequireActive();
+        ArgumentException.ThrowIfNullOrWhiteSpace(label);
+        ArgumentNullException.ThrowIfNull(value);
+        ArgumentNullException.ThrowIfNull(increment);
+        ArgumentNullException.ThrowIfNull(decrement);
+        _native.AccessibilityLabelText = label;
+        _native.AccessibilityValueText = value;
+        if (_nativeHandlersActive)
+            _native.SetAccessibilityAdjustHandlers(increment, decrement);
+        _accessibilityIncrementHandler = increment;
+        _accessibilityDecrementHandler = decrement;
+        return this;
+    }
+
+    /// <summary>
+    /// The value VoiceOver reads for a view made adjustable by
+    /// <see cref="WithAccessibilityAdjustable"/>; empty on any other view.
+    /// Set it when the value changes.
+    /// </summary>
+    public string AccessibilityValue
+    {
+        get { RequireActive(); return _native.AccessibilityValueText; }
+        set
+        {
+            RequireActive();
+            ArgumentNullException.ThrowIfNull(value);
+            if (_accessibilityIncrementHandler is null)
+                throw new InvalidOperationException("This view is not adjustable.");
+            _native.AccessibilityValueText = value;
+        }
+    }
+
+    /// <summary>
+    /// Adjusts an adjustable view as VoiceOver's swipe up (<paramref name="increment"/>
+    /// true) or down would (for tests and automation).
+    /// </summary>
+    public void InvokeAccessibilityAdjust(bool increment)
+    {
+        RequireActive();
+        if (_accessibilityIncrementHandler is null)
+            throw new InvalidOperationException("This view is not adjustable.");
+        if (!_nativeHandlersActive)
+            throw new InvalidOperationException("A detached view cannot be adjusted until reparented.");
+        _native.ReportAccessibilityAdjust(increment);
     }
 
     /// <summary>
@@ -2218,6 +2317,9 @@ public sealed class SwiftView : IDisposable
         _fileImportCancelledHandler = null;
         _viewportChangedHandler = null;
         _doubleTapHandler = null;
+        _tapFractionHandler = null;
+        _accessibilityIncrementHandler = null;
+        _accessibilityDecrementHandler = null;
         _dragChangedHandler = null;
         _dragEndedHandler = null;
         _dragCancelledHandler = null;
@@ -2270,6 +2372,9 @@ public sealed class SwiftView : IDisposable
             if (_fileImportCancelledHandler is not null) _native.SetFileImportCancelledHandler(_fileImportCancelledHandler);
             if (_viewportChangedHandler is not null) _native.SetViewportChangedHandler(_viewportChangedHandler);
             if (_doubleTapHandler is not null) _native.SetDoubleTapHandler(_doubleTapHandler);
+            if (_tapFractionHandler is not null) _native.SetTapFractionHandler(_tapFractionHandler);
+            if (_accessibilityIncrementHandler is not null && _accessibilityDecrementHandler is not null)
+                _native.SetAccessibilityAdjustHandlers(_accessibilityIncrementHandler, _accessibilityDecrementHandler);
             if (_dragChangedHandler is not null && _dragEndedHandler is not null)
                 _native.SetHorizontalDragHandlers(_dragChangedHandler, _dragEndedHandler, _dragCancelledHandler);
             if (_photoPickedHandler is not null) _native.SetPhotoPickedHandler(_photoPickedHandler);
