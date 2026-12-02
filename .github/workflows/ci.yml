@@ -84,12 +84,10 @@ jobs:
   # C# App.main probe. The committed probe is stale (it pins 0.1.0-preview.19, clears all
   # NuGet sources except artifacts/, and has no UIApplicationSceneManifest, which the
   # iOS 27 SDK requires: MT7199). The job patches a throwaway copy, not the tracked files.
-  # Non-blocking until the failures seen on the iOS 27.0 simulator are triaged.
   ios-ui:
     name: iOS UI tests (AppMainProbe, simulator)
     runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
     timeout-minutes: 90
-    continue-on-error: true
     env:
       PROBE: .build/ci-probe
       SIM_NAME: ci-appmainprobe-${{ github.run_id }}
