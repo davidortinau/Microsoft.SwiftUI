@@ -1,7 +1,10 @@
 # Phase 0: run the existing Swift and managed test suites on every push and pull request.
 # The macios workload binds against a specific Xcode (27.2 locally). Set the repository
-# variables MACOS_RUNNER (for example a self-hosted label) and XCODE_APP when the hosted
-# image does not carry that Xcode.
+# variables MACOS_RUNNER and XCODE_APP when the default hosted image does not carry that Xcode.
+# MACOS_RUNNER must be a GitHub-hosted label: pull_request runs fork code, and the Select
+# Xcode step uses sudo. Before you set a self-hosted label, keep fork pull requests off that
+# runner (for example route them to a hosted label) and require approval for outside
+# collaborators.
 name: CI
 
 on:
