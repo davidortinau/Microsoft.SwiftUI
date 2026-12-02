@@ -1,0 +1,159 @@
+# Phase 0: run the existing Swift and managed test suites on every push and pull request.
+# The macios workload binds against a specific Xcode (27.2 locally). Set the repository
+# variables MACOS_RUNNER (for example a self-hosted label) and XCODE_APP when the hosted
+# image does not carry that Xcode.
+name: CI
+
+on:
+  push:
+    # The Phase 0 branch is listed so this workflow can run before it is on main
+    # (workflow_dispatch needs the file on the default branch). Remove it after merge.
+    branches: [main, daortin-microsoft-swiftui-phase0-bridge]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  NuGetAudit: "false"
+
+jobs:
+  swift:
+    name: Swift shim tests
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        if: ${{ vars.XCODE_APP != '' }}
+        run: sudo xcode-select -s "${{ vars.XCODE_APP }}"
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: swift test
+        run: swift test --package-path native/MicrosoftSwiftUIShim --scratch-path .build/swiftpm
+
+  managed:
+    name: XCFramework, binding and managed macOS tests
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        if: ${{ vars.XCODE_APP != '' }}
+        run: sudo xcode-select -s "${{ vars.XCODE_APP }}"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - name: Install Apple workloads
+        run: dotnet workload install macos ios
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          dotnet --info | head -20
+          dotnet workload list
+      - name: Build XCFramework
+        run: bash scripts/build-xcframework.sh
+      - name: Verify XCFramework
+        run: python3 scripts/verify-xcframework.py .build/native/MicrosoftSwiftUIShim.xcframework
+      - name: Build binding (macOS, iOS simulator, iOS device)
+        run: |
+          dotnet build src/Microsoft.SwiftUI/Microsoft.SwiftUI.csproj -f net11.0-macos
+          dotnet build src/Microsoft.SwiftUI/Microsoft.SwiftUI.csproj -f net11.0-ios -p:RuntimeIdentifier=iossimulator-arm64
+          dotnet build src/Microsoft.SwiftUI/Microsoft.SwiftUI.csproj -f net11.0-ios -p:RuntimeIdentifier=ios-arm64
+      - name: Build samples
+        run: |
+          dotnet build samples/Microsoft.SwiftUI.Sample.MacOS/Microsoft.SwiftUI.Sample.MacOS.csproj -f net11.0-macos
+          dotnet build samples/Microsoft.SwiftUI.Sample.iOS/Microsoft.SwiftUI.Sample.iOS.csproj -f net11.0-ios -p:RuntimeIdentifier=iossimulator-arm64
+      - name: Build managed tests
+        run: dotnet build tests/Microsoft.SwiftUI.Tests/Microsoft.SwiftUI.Tests.csproj -c Debug -f net11.0-macos -r osx-arm64
+      # The test project is a native macOS app; run its executable directly so assertion
+      # output and the exit code are captured (dotnet run does not forward them).
+      - name: Run managed tests
+        run: tests/Microsoft.SwiftUI.Tests/bin/Debug/net11.0-macos/osx-arm64/Microsoft.SwiftUI.Tests.app/Contents/MacOS/Microsoft.SwiftUI.Tests
+
+  # Existing iOS UI tests (tests/Microsoft.SwiftUI.AppMainProbe.UITests) against the
+  # C# App.main probe. The committed probe is stale (it pins 0.1.0-preview.19, clears all
+  # NuGet sources except artifacts/, and has no UIApplicationSceneManifest, which the
+  # iOS 27 SDK requires: MT7199). The job patches a throwaway copy, not the tracked files.
+  # Non-blocking until the failures seen on the iOS 27.0 simulator are triaged.
+  ios-ui:
+    name: iOS UI tests (AppMainProbe, simulator)
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
+    timeout-minutes: 90
+    continue-on-error: true
+    env:
+      PROBE: .build/ci-probe
+      SIM_NAME: ci-appmainprobe-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        if: ${{ vars.XCODE_APP != '' }}
+        run: sudo xcode-select -s "${{ vars.XCODE_APP }}"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - name: Install Apple workloads
+        run: dotnet workload install macos ios
+      - name: Build XCFramework
+        run: bash scripts/build-xcframework.sh
+      - name: Pack and verify the binding into artifacts/
+        run: bash scripts/pack-and-verify.sh
+      - name: Prepare a probe copy for the current package
+        run: |
+          version="$(python3 -c "import xml.etree.ElementTree as E;print(E.parse('src/Microsoft.SwiftUI/Microsoft.SwiftUI.csproj').findtext('./PropertyGroup/Version'))")"
+          rm -rf "${PROBE:?}" && cp -R tests/Microsoft.SwiftUI.AppMainProbe.iOS "$PROBE"
+          rm -rf "${PROBE:?}/bin" "${PROBE:?}/obj"
+          sed -i '' -E "s/(Include=\"Microsoft.SwiftUI\" Version=\")[^\"]+/\1$version/" "$PROBE"/*.csproj
+          cat > "$PROBE/NuGet.Config" <<EOF
+          <?xml version="1.0" encoding="utf-8"?>
+          <configuration>
+            <packageSources>
+              <clear />
+              <add key="bridge-local" value="$GITHUB_WORKSPACE/artifacts" />
+              <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+            </packageSources>
+          </configuration>
+          EOF
+          /usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest dict" \
+            -c "Add :UIApplicationSceneManifest:UIApplicationSupportsMultipleScenes bool false" "$PROBE/Info.plist"
+          grep -n 'Microsoft.SwiftUI"' "$PROBE"/*.csproj
+      - name: Build probe (iossimulator-arm64)
+        run: >
+          dotnet build "$PROBE/Microsoft.SwiftUI.AppMainProbe.iOS.csproj" -f net11.0-ios
+          -p:RuntimeIdentifier=iossimulator-arm64
+          -p:RestorePackagesPath="$GITHUB_WORKSPACE/.build/ci-probe-nuget" -p:NuGetAudit=false
+      - name: Create and boot a dedicated simulator
+        run: |
+          devtype="${{ vars.SIM_DEVICE_TYPE || 'com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro' }}"
+          runtime="$(xcrun simctl list runtimes -j | DT="$devtype" python3 -c "import json,os,sys;rs=[x['identifier'] for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS' and x['isAvailable'] and any(t['identifier']==os.environ['DT'] for t in x['supportedDeviceTypes'])];print(rs[-1])")"
+          echo "runtime=$runtime devicetype=$devtype"
+          udid="$(xcrun simctl create "$SIM_NAME" "$devtype" "$runtime")"
+          echo "SIM_UDID=$udid" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$udid" -b
+      - name: Install probe
+        run: xcrun simctl install "$SIM_UDID" "$PROBE/bin/Debug/net11.0-ios/iossimulator-arm64/Microsoft.SwiftUI.AppMainProbe.iOS.app"
+      - name: xcodebuild test
+        run: >
+          xcodebuild test -project tests/Microsoft.SwiftUI.AppMainProbe.UITests/AppMainUITests.xcodeproj
+          -scheme AppMainUITests -destination "id=$SIM_UDID"
+          -derivedDataPath .build/ci-ui-dd -resultBundlePath .build/ci-ui.xcresult
+      - name: Upload result bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-ui-xcresult
+          path: .build/ci-ui.xcresult
+          if-no-files-found: ignore
+      # Delete only the simulator this job created.
+      - name: Delete job simulator
+        if: always() && env.SIM_UDID != ''
+        run: xcrun simctl delete "$SIM_UDID"
