@@ -2,8 +2,9 @@
 # The macios workload binds against a specific Xcode (27.2 locally). Set the repository
 # variables MACOS_RUNNER and XCODE_APP when the default hosted image does not carry that Xcode.
 # MACOS_RUNNER must be a GitHub-hosted label: pull_request runs fork code, and the Select
-# Xcode step uses sudo. Before you set a self-hosted label, keep fork pull requests off that
-# runner (for example route them to a hosted label) and require approval for outside
+# Xcode step uses sudo. On a self-hosted runner, the first step of each job fails fork pull
+# requests before checkout. A fork can edit this file, so that step is not a security
+# boundary: before you set a self-hosted label, also require approval for all outside
 # collaborators.
 name: CI
 
@@ -33,6 +34,11 @@ jobs:
     runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
     timeout-minutes: 30
     steps:
+      - name: Stop fork pull requests on a self-hosted runner
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && runner.environment != 'github-hosted' }}
+        run: |
+          echo "::error::Fork pull requests must not run on a self-hosted runner. Set MACOS_RUNNER to a GitHub-hosted label."
+          exit 1
       - uses: actions/checkout@v4
       - name: Select Xcode
         if: ${{ vars.XCODE_APP != '' }}
@@ -49,6 +55,11 @@ jobs:
     runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
     timeout-minutes: 60
     steps:
+      - name: Stop fork pull requests on a self-hosted runner
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && runner.environment != 'github-hosted' }}
+        run: |
+          echo "::error::Fork pull requests must not run on a self-hosted runner. Set MACOS_RUNNER to a GitHub-hosted label."
+          exit 1
       - uses: actions/checkout@v4
       - name: Select Xcode
         if: ${{ vars.XCODE_APP != '' }}
@@ -95,6 +106,11 @@ jobs:
       PROBE: .build/ci-probe
       SIM_NAME: ci-appmainprobe-${{ github.run_id }}
     steps:
+      - name: Stop fork pull requests on a self-hosted runner
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && runner.environment != 'github-hosted' }}
+        run: |
+          echo "::error::Fork pull requests must not run on a self-hosted runner. Set MACOS_RUNNER to a GitHub-hosted label."
+          exit 1
       - uses: actions/checkout@v4
       - name: Select Xcode
         if: ${{ vars.XCODE_APP != '' }}
