@@ -127,6 +127,8 @@ final class AppMainUITests: XCTestCase {
         app.launch()
         app.tabBars.buttons["Resources"].tap()
         let card = app.buttons["Open resource card"]
+        // Resources is a lazy List and the card is its last row.
+        for _ in 0..<6 where !card.waitForExistence(timeout: 2) { app.swipeUp() }
         XCTAssertTrue(card.waitForExistence(timeout: 15))
         XCTAssertGreaterThan(card.frame.width, 100)
         card.coordinate(withNormalizedOffset: CGVector(dx: 0.90, dy: 0.85)).tap()
@@ -1480,6 +1482,8 @@ final class AppMainUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Highlighted: 2"].waitForExistence(timeout: 5))
         XCTAssertTrue(last.isSelected)
         let popupScroll = app.scrollViews["probe.p16.quick.listbox.scroll"]
+        // The selected-row scroll animates; read the list frame after it settles.
+        XCTAssertTrue(waitUntil { popupScroll.frame.height <= 288 })
         XCTAssertLessThanOrEqual(popupScroll.frame.height, 288)
         XCTAssertGreaterThanOrEqual(last.frame.minY, popupScroll.frame.minY - 2)
         XCTAssertLessThanOrEqual(last.frame.maxY, popupScroll.frame.maxY + 2)
@@ -1602,7 +1606,8 @@ final class AppMainUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Type B: Phrase"].waitForExistence(timeout: 5))
 
         XCUIDevice.shared.orientation = .portrait
-        XCTAssertTrue(targetB.isHittable)
+        XCTAssertTrue(waitUntil { targetB.isHittable },
+                      "Wait for the portrait rotation to settle before the row is tapped.")
         targetB.tap()
         targetB.typeText("!")
         XCTAssertTrue(app.staticTexts["Rows: 1"].waitForExistence(timeout: 5))
@@ -1876,6 +1881,16 @@ final class AppMainUITests: XCTestCase {
         XCTAssertTrue(near(actual, expected, tolerance: tolerance),
                       "\(description): expected \(expected), got \(actual)",
                       file: file, line: line)
+    }
+
+    private func waitUntil(timeout: TimeInterval = 5,
+                           _ condition: () -> Bool) -> Bool {
+        let end = Date().addingTimeInterval(timeout)
+        while !condition() {
+            if Date() >= end { return false }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        }
+        return true
     }
 
     private func captureV9(_ app: XCUIApplication, _ title: String) {
