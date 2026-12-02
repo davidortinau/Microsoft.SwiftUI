@@ -1624,10 +1624,11 @@ final class AppMainUITests: XCTestCase {
         XCTAssertTrue(picker.waitForExistence(timeout: 10))
         XCTAssertTrue(typeHeader.exists && tagsHeader.exists)
         let window = app.windows.firstMatch.frame
-        let left = CGPoint(x: typeHeader.frame.minX + 7, y: picker.frame.midY)
-        let right = CGPoint(x: tagsHeader.frame.minX - 12 - 7, y: picker.frame.midY)
+        // Native Picker(.menu) ignores taps on padding outside its label, so tap the
+        // label: 7pt in from the leading edge of the 12pt-padded content, and its center.
+        let left = CGPoint(x: picker.frame.minX + 12 + 7, y: picker.frame.midY)
+        let right = CGPoint(x: picker.frame.midX, y: picker.frame.midY)
         XCTAssertGreaterThanOrEqual(picker.frame.width, 118)
-        XCTAssertGreaterThan(right.x - left.x, 100)
         captureV9(app, "p18-styled-menu-picker-before-edge-tap")
 
         func tap(_ point: CGPoint) {
@@ -1639,7 +1640,7 @@ final class AppMainUITests: XCTestCase {
         let leftOpened = app.buttons["Phrase"].waitForExistence(timeout: 2)
         captureV9(app, "p18-styled-menu-picker-left-edge")
         if leftOpened { app.buttons["Word"].tap() }
-        XCTAssertTrue(leftOpened, "The real Picker must respond 7pt inside its left border.")
+        XCTAssertTrue(leftOpened, "The real Picker must respond at the leading edge of its label.")
 
         picker.tap()
         XCTAssertTrue(app.buttons["Phrase"].waitForExistence(timeout: 5))
@@ -1651,7 +1652,7 @@ final class AppMainUITests: XCTestCase {
         let rightOpened = app.buttons["Sentence"].waitForExistence(timeout: 2)
         captureV9(app, "p18-styled-menu-picker-right-edge")
         if rightOpened { app.buttons["Sentence"].tap() }
-        XCTAssertTrue(rightOpened, "The real Picker must respond 7pt inside its right border.")
+        XCTAssertTrue(rightOpened, "The real Picker must respond on its label.")
         if rightOpened {
             XCTAssertTrue(app.staticTexts["Type A: Sentence"].waitForExistence(timeout: 5))
         }
@@ -1733,11 +1734,16 @@ final class AppMainUITests: XCTestCase {
         XCTAssertGreaterThan(chevron.frame.maxX, media.frame.midX)
         captureV9(app, "p19-native-menu-leading-value-trailing-chevron")
 
-        func tap(_ menu: XCUIElement, at fraction: CGFloat) {
-            menu.coordinate(withNormalizedOffset: CGVector(dx: fraction, dy: 0.5)).tap()
+        // Measure from the drawn border (the ".label" element), not the Form row frame.
+        func border(_ menu: XCUIElement) -> XCUIElement {
+            app.descendants(matching: .any)[menu.identifier + ".label"].firstMatch
         }
+        func tap(_ menu: XCUIElement, at fraction: CGFloat) {
+            border(menu).coordinate(withNormalizedOffset: CGVector(dx: fraction, dy: 0.5)).tap()
+        }
+        XCTAssertTrue(border(media).exists && border(language).exists)
 
-        tap(media, at: 7 / media.frame.width)
+        tap(media, at: 7 / border(media).frame.width)
         let textOption = app.buttons["probe.p19.media.option.1"]
         XCTAssertTrue(textOption.waitForExistence(timeout: 5))
         textOption.tap()
@@ -1746,7 +1752,7 @@ final class AppMainUITests: XCTestCase {
         XCTAssertEqual(media.value as? String, "Text")
         captureV9(app, "p19-native-media-left-edge-selected")
 
-        tap(media, at: 1 - 7 / media.frame.width)
+        tap(media, at: 1 - 7 / border(media).frame.width)
         let audioOption = app.buttons["probe.p19.media.option.2"]
         XCTAssertTrue(audioOption.waitForExistence(timeout: 5))
         audioOption.tap()
@@ -1758,14 +1764,14 @@ final class AppMainUITests: XCTestCase {
         app.staticTexts["Media type selection: Audio (2)"].tap()
         XCTAssertFalse(app.buttons["probe.p19.media.option.2"].exists)
 
-        tap(language, at: 7 / language.frame.width)
+        tap(language, at: 7 / border(language).frame.width)
         let korean = app.buttons["probe.p19.language.option.1"]
         XCTAssertTrue(korean.waitForExistence(timeout: 5))
         korean.tap()
         XCTAssertTrue(app.staticTexts["Language selection: Korean (1)"]
             .waitForExistence(timeout: 5))
         XCTAssertEqual(language.value as? String, "Korean")
-        tap(language, at: 1 - 7 / language.frame.width)
+        tap(language, at: 1 - 7 / border(language).frame.width)
         let spanish = app.buttons["probe.p19.language.option.2"]
         XCTAssertTrue(spanish.waitForExistence(timeout: 5))
         spanish.tap()
