@@ -3404,7 +3404,9 @@ struct MinimumHeightLayout: Layout {
 /// `frame(maxWidth:maxHeight:alignment:)`, applied only when one of them is set, for the
 /// reason given on `MinimumHeightFrame`. A view that fills the height and sets no width gets
 /// `FillHeightLayout` instead (0.1.0-preview.72): the frame would set nothing in width, and
-/// so squeeze a row as `frame(minHeight:)` did (SentenceStudio issue 389).
+/// so squeeze a row as `frame(minHeight:)` did (SentenceStudio issue 389). A view that sets a
+/// maximum width and no height gets `FillWidthLayout` (0.1.0-preview.78): that frame sets
+/// nothing in height, and so squeezed a column the same way (SentenceStudio issue 469).
 struct FillFrame: ViewModifier {
     let maxWidth: CGFloat?
     let maxHeight: CGFloat?
@@ -3414,6 +3416,8 @@ struct FillFrame: ViewModifier {
     func body(content: Content) -> some View {
         if maxWidth == nil && maxHeight == .infinity {
             FillHeightLayout(alignment: alignment) { content }
+        } else if let maxWidth, maxHeight == nil {
+            FillWidthLayout(maxWidth: maxWidth, alignment: alignment) { content }
         } else if maxWidth != nil || maxHeight != nil {
             content.frame(maxWidth: maxWidth, maxHeight: maxHeight, alignment: alignment)
         } else {
@@ -3462,9 +3466,60 @@ struct FillHeightLayout: Layout {
     }
 }
 
+/// What `frame(maxWidth:alignment:)` does in width, and nothing in height (0.1.0-preview.78).
+/// The child is measured in the offer the layout is given, its width lowered to the maximum;
+/// the layout is as high as the child and as wide as the width offered, not narrower than the
+/// child and not wider than the maximum, and as wide as the child when no width is offered.
+/// The child is placed at the alignment, in the layout's width, and in the height the layout
+/// was itself offered: the frame offers the child its own measured height there, and a
+/// `VStack` placed in its own height divides it in equal shares, least flexible child first.
+/// A child that is high and hardly flexible (a picture over a text that wraps) beside a more
+/// flexible one is then given less than it measured, and its text loses a line (measured in
+/// `WidthFrameHeightTests`: a text under a 200 point block placed 19 points high, not 38,
+/// above a longer text). More than one child is laid out as a `ZStack` would.
+struct FillWidthLayout: Layout {
+    var maxWidth: CGFloat
+    var alignment: Alignment
+
+    private func offered(_ proposal: ProposedViewSize) -> ProposedViewSize {
+        ProposedViewSize(width: proposal.width.map { min($0, maxWidth) }, height: proposal.height)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        // A frame around no view at all is no view: it takes no room.
+        guard !subviews.isEmpty else { return .zero }
+        let offered = offered(proposal)
+        var size = CGSize.zero
+        for subview in subviews {
+            let fitted = subview.sizeThatFits(offered)
+            size.width = max(size.width, fitted.width)
+            size.height = max(size.height, fitted.height)
+        }
+        if let width = offered.width {
+            // A child that will not be as narrow as the maximum runs over it, as in the frame.
+            size.width = min(max(size.width, width), maxWidth)
+        }
+        return size
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews,
+                       cache: inout ()) {
+        let anchor = UnitPoint(
+            x: alignment.horizontal == .leading ? 0 : alignment.horizontal == .trailing ? 1 : 0.5,
+            y: alignment.vertical == .top ? 0 : alignment.vertical == .bottom ? 1 : 0.5)
+        let point = CGPoint(x: bounds.minX + bounds.width * anchor.x,
+                            y: bounds.minY + bounds.height * anchor.y)
+        let offered = ProposedViewSize(width: min(bounds.width, maxWidth), height: proposal.height)
+        for subview in subviews {
+            subview.place(at: point, anchor: anchor, proposal: offered)
+        }
+    }
+}
+
 /// Opt-in `frame(width:)`: the view is exactly this wide whatever its container proposes. No
 /// frame at all when off, so existing views keep their layout. A modifier keeps the node view's
-/// body type small.
+/// body type small. It stays SwiftUI's frame: measured in `WidthFrameHeightTests`, it places
+/// its child in the height it was offered, so a column in it keeps its children's heights.
 struct FixedWidthFrame: ViewModifier {
     let width: Double
     let alignment: Alignment
