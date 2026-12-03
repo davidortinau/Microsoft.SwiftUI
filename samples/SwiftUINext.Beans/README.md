@@ -81,5 +81,35 @@ warnings. A successful map callback does not clear these app-release warnings.
 The map slice does not include geocoding, clustering, tile-error reporting,
 or stored camera and selection state.
 
+## Hot Reload and the reconciler
+
+`ShopMapScreen` is a `Component`. Its `Body()` returns generated elements
+from `Elements.g.cs`. After an event or a Hot Reload delta, the reconciler
+compares the new tree with the mounted tree by key. It sets only changed
+properties, creates only new keys, and replaces a child list only when it
+changes. Native callbacks read the current handler at call time, so new and
+edited lambdas apply without a rebind.
+
+Run Hot Reload on the iOS simulator from `samples/SwiftUINext.Beans`:
+
+```sh
+dotnet watch run --non-interactive --device "$SIMULATOR_UDID"
+```
+
+- Do not pass `-r iossimulator-arm64`. With a global RID, the project
+  reference to `Microsoft.SwiftUI.Next` has no matching metadata reference,
+  and every library edit restarts the app.
+- A schema default is a `NextDefaults` getter. After you edit a default,
+  run the generator; the C# change hot reloads. The generator writes only
+  changed files, because a rewritten binding file forces a restart.
+  The Swift default changes only after a native rebuild.
+- Hot Reload does not run a field initializer on a live component. Declare a
+  new state field without an initializer, or initialize it lazily (`??=`).
+- Do not use accessibility automation (XCUITest, accessibility tap or find)
+  on an app that `dotnet watch` launched. The console pipe fills with
+  accessibility logs and the app stops. Use coordinate taps, screenshots,
+  and logs. Run the UI tests on a normal launch.
+- macOS is not supported. The new runtime is iOS simulator only.
+
 The prototype does not yet include ratings, recipes, bags, shot history, or
 the complete BaristaNotes UI. It is not a migration or parity claim.

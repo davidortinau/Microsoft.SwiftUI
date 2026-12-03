@@ -214,6 +214,21 @@ public final class NXTVStack: NXTNode {
         return true
     }
 
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
     @objc(clearChildren)
     public func clearChildren() -> Bool {
         guard Thread.isMainThread else {
@@ -252,6 +267,21 @@ public final class NXTHStack: NXTNode {
             return false
         }
         children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
         return true
     }
 
@@ -322,6 +352,21 @@ public final class NXTList: NXTNode {
         return true
     }
 
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
     @objc(clearChildren)
     public func clearChildren() -> Bool {
         guard Thread.isMainThread else {
@@ -362,6 +407,21 @@ public final class NXTButton: NXTNode {
             return false
         }
         children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
         return true
     }
 
@@ -414,6 +474,21 @@ public final class NXTNavigation: NXTNode {
             return false
         }
         children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
         return true
     }
 
@@ -470,6 +545,21 @@ public final class NXTPage: NXTNode {
             return false
         }
         children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
         return true
     }
 

@@ -134,6 +134,9 @@ interface NXTVStack
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
     [Export("clearChildren")]
     bool ClearChildren();
 
@@ -145,6 +148,9 @@ interface NXTHStack
 {
     [Export("addChild:")]
     bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
 
     [Export("clearChildren")]
     bool ClearChildren();
@@ -173,6 +179,9 @@ interface NXTList
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
     [Export("clearChildren")]
     bool ClearChildren();
 
@@ -184,6 +193,9 @@ interface NXTButton
 {
     [Export("addChild:")]
     bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
 
     [Export("clearChildren")]
     bool ClearChildren();
@@ -203,6 +215,9 @@ interface NXTNavigation
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
     [Export("clearChildren")]
     bool ClearChildren();
 
@@ -220,6 +235,9 @@ interface NXTPage
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
 
     [Export("clearChildren")]
     bool ClearChildren();

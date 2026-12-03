@@ -106,6 +106,28 @@ class GeneratorTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Invalid event", result.stderr)
 
+    def test_elements_use_default_getters_and_unchanged_outputs_are_not_rewritten(self):
+        schema = {"version": 1, "views": [
+            {"name": "Label", "properties": [{"name": "size", "type": "double", "default": 12.0}],
+             "body": "EmptyView()"},
+            {"name": "Stack", "children": True, "body": "EmptyView()"},
+        ]}
+        self.assertEqual(self.run_generator(schema).returncode, 0)
+        elements = self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs"
+        binding = self.root / "src/Microsoft.SwiftUI.Next/Native/ApiDefinition.g.cs"
+        text = elements.read_text(encoding="utf-8")
+        # A default is a getter, so a schema default edit is a Hot Reload method-body edit.
+        self.assertIn("public static double LabelSize => 12.0;", text)
+        self.assertIn("public double Size { get; init; } = NextDefaults.LabelSize;", text)
+        self.assertIn("((NXTStack)node).SetChildren(children)", text)
+        self.assertIn('[Export("setChildren:")]', binding.read_text(encoding="utf-8"))
+        before = binding.stat().st_mtime_ns
+        schema["views"][0]["properties"][0]["default"] = 14.0
+        self.assertEqual(self.run_generator(schema).returncode, 0)
+        self.assertIn("LabelSize => 14.0;", elements.read_text(encoding="utf-8"))
+        # A rewritten binding file forces dotnet watch to restart the app.
+        self.assertEqual(binding.stat().st_mtime_ns, before)
+
 
 if __name__ == "__main__":
     unittest.main()
