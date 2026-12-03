@@ -63,10 +63,14 @@ internal sealed class Mounted
     internal Mounted? Destination { get; set; }
 
     // Native callbacks are attached once per node and always run the current element's handler.
-    internal void Invoke(Action handler)
+    // They hold the node weakly: a strong reference would make a loop (native block -> delegate ->
+    // Mounted -> native node) that keeps removed nodes and their components alive.
+    internal static void Invoke(WeakReference<Mounted> target, Action<Mounted> handler)
     {
-        handler();
-        Owner.Render("event");
+        if (!target.TryGetTarget(out var mounted))
+            return;
+        handler(mounted);
+        mounted.Owner.Render("event");
     }
 }
 
@@ -134,7 +138,17 @@ public abstract class Component
                 .OfType<Component>().ToArray();
         }
         foreach (var component in live)
-            component.Render(reason);
+        {
+            // A bad edit during Hot Reload must not end the app or stop the other components.
+            try
+            {
+                component.Render(reason);
+            }
+            catch (Exception error)
+            {
+                Console.WriteLine($"NEXT_RENDER_ERROR component={component.GetType().Name} reason={reason} error={error}");
+            }
+        }
     }
 
     private Mounted Mount(Element element, RenderLog log)

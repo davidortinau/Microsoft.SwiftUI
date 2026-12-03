@@ -428,12 +428,13 @@ def elements_source(views, records):
         lines += ["", f"    internal override NXTNode CreateNode() => NXTFactory.{name}(Key);", ""]
         handlers = view.get("events", []) + ([{"name": "action"}] if view.get("action") else [])
         if handlers:
-            lines += ["    internal override void Attach(NXTNode node, Mounted mounted)", "    {", f"        var native = (NXT{name})node;"]
+            lines += ["    internal override void Attach(NXTNode node, Mounted mounted)", "    {", f"        var native = (NXT{name})node;",
+                      "        var target = new WeakReference<Mounted>(mounted);"]
             for event in view.get("events", []):
                 handler = pascal(event["name"])
-                lines.append(f"        native.Set{handler}(value => mounted.Invoke(() => (({name})mounted.Element).{handler}?.Invoke(value)));")
+                lines.append(f"        native.Set{handler}(value => Mounted.Invoke(target, current => (({name})current.Element).{handler}?.Invoke(value)));")
             if view.get("action"):
-                lines.append(f"        native.SetAction(() => mounted.Invoke(() => (({name})mounted.Element).Action?.Invoke()));")
+                lines.append(f"        native.SetAction(() => Mounted.Invoke(target, current => (({name})current.Element).Action?.Invoke()));")
             lines += ["    }", ""]
         lines += ["    internal override void Apply(NXTNode node, Element? previous, List<string> changed)", "    {"]
         if props:

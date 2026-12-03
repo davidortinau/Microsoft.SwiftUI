@@ -205,7 +205,13 @@ internal sealed class BeansScreen : Component
         detail.Busy = true;
         detail.Message = "Saving...";
         var version = _detailVersion;
-        Begin(() => draft.IsEditing ? _store.UpdateAsync(draft) : _store.CreateAsync(draft),
+        // The text fields can still change the draft on the main thread; save a copy.
+        var copy = new BeanDraft
+        {
+            BeanId = draft.BeanId, Name = draft.Name, Roaster = draft.Roaster,
+            Origin = draft.Origin, Notes = draft.Notes, RoasterUrl = draft.RoasterUrl,
+        };
+        Begin(() => copy.IsEditing ? _store.UpdateAsync(copy) : _store.CreateAsync(copy),
             saved => Finish(detail, version, $"saved id={saved.Id}"),
             error => Fail(detail, version, $"Could not save bean: {error.Message}"));
     }

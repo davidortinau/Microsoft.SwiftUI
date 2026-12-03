@@ -101,8 +101,9 @@ public sealed class Map : Element
     internal override void Attach(NXTNode node, Mounted mounted)
     {
         var native = (NXTMap)node;
-        native.SetPinTapped(value => mounted.Invoke(() => ((Map)mounted.Element).PinTapped?.Invoke(value)));
-        native.SetCameraChanged(value => mounted.Invoke(() => ((Map)mounted.Element).CameraChanged?.Invoke(value)));
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetPinTapped(value => Mounted.Invoke(target, current => ((Map)current.Element).PinTapped?.Invoke(value)));
+        native.SetCameraChanged(value => Mounted.Invoke(target, current => ((Map)current.Element).CameraChanged?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -208,7 +209,8 @@ public sealed class TextField : Element
     internal override void Attach(NXTNode node, Mounted mounted)
     {
         var native = (NXTTextField)node;
-        native.SetChanged(value => mounted.Invoke(() => ((TextField)mounted.Element).Changed?.Invoke(value)));
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetChanged(value => Mounted.Invoke(target, current => ((TextField)current.Element).Changed?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -330,7 +332,8 @@ public sealed class Button : Element
     internal override void Attach(NXTNode node, Mounted mounted)
     {
         var native = (NXTButton)node;
-        native.SetAction(() => mounted.Invoke(() => ((Button)mounted.Element).Action?.Invoke()));
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetAction(() => Mounted.Invoke(target, current => ((Button)current.Element).Action?.Invoke()));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -358,7 +361,8 @@ public sealed class Navigation : Element
     internal override void Attach(NXTNode node, Mounted mounted)
     {
         var native = (NXTNavigation)node;
-        native.SetDismissed(value => mounted.Invoke(() => ((Navigation)mounted.Element).Dismissed?.Invoke(value)));
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetDismissed(value => Mounted.Invoke(target, current => ((Navigation)current.Element).Dismissed?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
