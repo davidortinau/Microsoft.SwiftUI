@@ -11,6 +11,15 @@
     <IsPackable>false</IsPackable>
     <BaristaNotesSource Condition="'$(BaristaNotesSource)' == ''">$(BARISTA_NOTES_SOURCE)</BaristaNotesSource>
   </PropertyGroup>
+  <!-- Hot Reload on a device: Hot Reload needs the partial-static registrar (its code
+       references CIFilter), and the startup hook needs BCL APIs that trimming removes. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug' and '$(RuntimeIdentifier)' == 'ios-arm64'">
+    <Registrar>partial-static</Registrar>
+    <MtouchLink>None</MtouchLink>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Registrar)' == 'partial-static'">
+    <_CustomLinkFlags Include="-Wl,-framework,CoreImage" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/Microsoft.SwiftUI.Next/Microsoft.SwiftUI.Next.csproj" />
     <ProjectReference Include="../SwiftUINext.BaristaCore/SwiftUINext.BaristaCore.csproj" />

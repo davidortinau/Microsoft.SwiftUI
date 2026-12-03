@@ -1,12 +1,15 @@
 import XCTest
 
 final class BeansListTests: XCTestCase {
-    let app = XCUIApplication(bundleIdentifier: "com.microsoft.swiftuinext.beans.slice")
+    let app = XCUIApplication(bundleIdentifier: beansBundleID)
 
     func testSortAddEditSaveRestartDelete() {
         continueAfterFailure = false
         app.terminate()
         app.launch()
+        // A new install starts empty; seed the sample beans through the UI.
+        let samples = app.buttons["beans.add-samples"]
+        if samples.waitForExistence(timeout: 10) { samples.tap() }
         let sort = app.buttons["beans.sort"]
         XCTAssertTrue(sort.waitForExistence(timeout: 20), app.debugDescription)
 

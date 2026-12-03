@@ -108,8 +108,38 @@ dotnet watch run --non-interactive --device "$SIMULATOR_UDID"
 - Do not use accessibility automation (XCUITest, accessibility tap or find)
   on an app that `dotnet watch` launched. The console pipe fills with
   accessibility logs and the app stops. Use coordinate taps, screenshots,
-  and logs. Run the UI tests on a normal launch.
-- macOS is not supported. The new runtime is iOS simulator only.
+  and logs. Run the UI tests on a normal launch. On a physical device, short
+  `HotReloadAttachTests` runs (attach, tap, screenshot; no launch) worked.
+- macOS is not supported. The new runtime is iOS only (simulator and device).
+
+### Physical iOS device
+
+`scripts/build-next-ios-simulator.sh` puts the simulator and device slices in
+the xcframework. Set `NEXT_SKIP_DEVICE=1` for a simulator-only build. Give
+the signing values and a prototype bundle ID on the command line:
+
+```sh
+dotnet build -c Debug -r ios-arm64 -p:ApplicationId=$BUNDLE_ID \
+    -p:CodesignKey=$CERT_SHA1 -p:CodesignProvision=$PROFILE_UUID
+```
+
+For Release NativeAOT, restore with `-r ios-arm64 -p:Configuration=Release
+-p:PublishAot=true -p:_IsPublishing=true`, then build with the same values and
+`--no-restore`. Install with `xcrun devicectl device install app`.
+
+For Hot Reload on a device:
+
+- `dotnet watch run --device $UDID` builds for the simulator RID. Add
+  `--property:RuntimeIdentifier=ios-arm64` (not `-r`).
+- The csproj sets `Registrar=partial-static` and `MtouchLink=None` for Debug
+  `ios-arm64`. Hot Reload does not accept the `trimmable-static` registrar,
+  and the startup hook calls `Environment.GetCommandLineArgs()`, which the
+  trimmer removes. The partial-static registrar code references `CIFilter`,
+  so the project links CoreImage. After you change these settings, delete
+  the `ios-arm64` Debug `bin` and `obj` folders: an incremental build keeps
+  the trimmed `System.Private.CoreLib.dll`.
+- Set `TEST_RUNNER_BEANS_BUNDLE_ID` for the UI tests when the app uses a
+  bundle ID other than `com.microsoft.swiftuinext.beans.slice`.
 
 ## Declarative screens and keyed children
 

@@ -7,7 +7,7 @@ targets:
   BeansMapTests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [MapTests.swift, BeansListTests.swift]
+    sources: [MapTests.swift, BeansListTests.swift, HotReloadAttachTests.swift]
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES

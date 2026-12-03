@@ -1,10 +1,14 @@
 import XCTest
 
+// Set TEST_RUNNER_BEANS_BUNDLE_ID for a device build with another bundle ID.
+let beansBundleID = ProcessInfo.processInfo.environment["BEANS_BUNDLE_ID"] ?? "com.microsoft.swiftuinext.beans.slice"
+
 final class MapTests: XCTestCase {
     func testManagedMapSelectionAndCamera() {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.microsoft.swiftuinext.beans.slice")
-        app.activate()
+        let app = XCUIApplication(bundleIdentifier: beansBundleID)
+        app.terminate()
+        app.launch()
         let open = app.buttons["beans.shops"]
         XCTAssertTrue(open.waitForExistence(timeout: 20), app.debugDescription)
         open.tap()
@@ -118,7 +122,15 @@ final class MapTests: XCTestCase {
         app.buttons["shops.reset"].tap()
         expectReason("programmatic")
         capture("06-programmatic-reset")
-        app.buttons["shops.resize"].tap()
+        // On smaller screens the lazy page has not built the button yet.
+        let resize = app.buttons["shops.resize"]
+        for _ in 0..<4 where !resize.isHittable {
+            let mapFrame = map.frame
+            at(CGPoint(x: mapFrame.midX, y: mapFrame.maxY + 60))
+                .press(forDuration: 0.1, thenDragTo: at(CGPoint(x: mapFrame.midX, y: mapFrame.maxY - 40)))
+            sleep(1)
+        }
+        resize.tap()
         expectReason("layout")
         capture("07-layout-change")
         expect("Selection: Annex; events: 14", on: selection)
@@ -127,13 +139,63 @@ final class MapTests: XCTestCase {
         market.tap()
         expect("Selection: Market; events: 15", on: selection)
         capture("08-market-after-camera-changes")
-        app.navigationBars.buttons.firstMatch.tap()
+        goBack(app)
         XCTAssertTrue(open.waitForExistence(timeout: 5))
         let bean = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'beans.item.'")).firstMatch
         XCTAssertTrue(bean.exists)
         bean.tap()
         XCTAssertTrue(app.textFields["bean.name.input"].waitForExistence(timeout: 5))
-        app.navigationBars.buttons.firstMatch.tap()
+        goBack(app)
         XCTAssertTrue(open.waitForExistence(timeout: 5))
+    }
+
+    // Gestures the simulator cannot do well: double-tap zoom and two-finger rotate.
+    func testDoubleTapZoomAndRotate() {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: beansBundleID)
+        app.terminate()
+        app.launch()
+        let open = app.buttons["beans.shops"]
+        XCTAssertTrue(open.waitForExistence(timeout: 20), app.debugDescription)
+        open.tap()
+        let map = app.maps.firstMatch
+        let selection = app.staticTexts["shops.selection"]
+        let camera = app.staticTexts["shops.camera"]
+        let market = app.buttons["shops.map.pin.market"]
+        XCTAssertTrue(market.waitForExistence(timeout: 10), app.debugDescription)
+        market.tap()
+        let selected = NSPredicate(format: "label BEGINSWITH %@", "Selection: Market;")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: selected, object: selection)], timeout: 5), .completed)
+        let selectedLabel = selection.label
+
+        func expectNewUserCamera(after previous: String, _ name: String) -> String {
+            let predicate = NSPredicate(format: "label BEGINSWITH %@ AND label != %@", "Camera: user;", previous)
+            XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: predicate, object: camera)], timeout: 5), .completed, camera.label)
+            let shot = XCTAttachment(screenshot: app.screenshot())
+            shot.name = name
+            shot.lifetime = .keepAlways
+            add(shot)
+            print("MAP_TEST \(name) \(selection.label) \(camera.label)")
+            return camera.label
+        }
+
+        // Double-tap an empty corner, away from the pins.
+        let start = camera.label
+        map.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.2)).doubleTap()
+        let afterDoubleTap = expectNewUserCamera(after: start, "09-double-tap-zoom")
+
+        map.rotate(CGFloat.pi / 3, withVelocity: 1)
+        _ = expectNewUserCamera(after: afterDoubleTap, "10-rotate")
+        // A double-tap zoom is not an empty-map tap: the selection stays.
+        XCTAssertEqual(selection.label, selectedLabel)
+    }
+
+    // iOS 27 on device shows the back button outside a navigation-bar element.
+    private func goBack(_ app: XCUIApplication) {
+        let barButton = app.navigationBars.buttons.firstMatch
+        if barButton.exists { barButton.tap(); return }
+        let back = app.descendants(matching: .any)["BackButton"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5), app.debugDescription)
+        back.tap()
     }
 }
