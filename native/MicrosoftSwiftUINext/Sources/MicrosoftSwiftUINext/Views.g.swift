@@ -3,6 +3,150 @@ import Foundation
 import Observation
 import SwiftUI
 
+import MapKit
+
+@objc(NXTMapPin)
+@Observable
+public final class NXTMapPin: NSObject {
+    @objc public var identifier: String = ""
+    @objc public var title: String = ""
+    @objc public var latitude: Double = 0.0
+    @objc public var longitude: Double = 0.0
+}
+
+@objc(NXTMapCamera)
+@Observable
+public final class NXTMapCamera: NSObject {
+    @objc public var reason: String = ""
+    @objc public var latitude: Double = 0.0
+    @objc public var longitude: Double = 0.0
+    @objc public var distance: Double = 0.0
+    @objc public var heading: Double = 0.0
+    @objc public var pitch: Double = 0.0
+    @objc public var width: Double = 0.0
+    @objc public var height: Double = 0.0
+}
+
+@objc(NXTMap)
+@Observable
+public final class NXTMap: NXTNode {
+    @objc public var pins: [NXTMapPin] = []
+    @objc public var selectedId: String = ""
+    @objc public var resetToken: String = ""
+    @objc public var centerLatitude: Double = 0.0
+    @objc public var centerLongitude: Double = 0.0
+    @objc public var latitudeSpan: Double = 1.0
+    @objc public var longitudeSpan: Double = 1.0
+    @objc public var height: Double = 320.0
+    @ObservationIgnored var pinTapped: ((String) -> Void)?
+    @objc(setPinTapped:)
+    public func setPinTapped(_ handler: @escaping (String) -> Void) {
+        self.pinTapped = handler
+    }
+    @ObservationIgnored var cameraChanged: ((NXTMapCamera) -> Void)?
+    @objc(setCameraChanged:)
+    public func setCameraChanged(_ handler: @escaping (NXTMapCamera) -> Void) {
+        self.cameraChanged = handler
+    }
+}
+
+private struct NXTMapView: View {
+    let model: NXTMap
+    @State private var position: MapCameraPosition
+    @State private var projectedPins: [ProjectedPin] = []
+    @State private var lastCamera: NXTMapCamera?
+    init(model: NXTMap) {
+        self.model = model
+        _position = State(initialValue: .region(Self.initialRegion(for: model)))
+    }
+    private struct ProjectedPin {
+        let pin: NXTMapPin
+        let point: CGPoint
+    }
+    private static func initialRegion(for model: NXTMap) -> MKCoordinateRegion {
+        MKCoordinateRegion(center: CLLocationCoordinate2D(
+            latitude: model.centerLatitude, longitude: model.centerLongitude),
+            span: MKCoordinateSpan(latitudeDelta: model.latitudeSpan, longitudeDelta: model.longitudeSpan))
+    }
+    private func project(_ proxy: MapProxy) {
+        projectedPins = model.pins.compactMap { pin in
+            guard let point = proxy.convert(CLLocationCoordinate2D(
+                latitude: pin.latitude, longitude: pin.longitude), to: .local) else { return nil }
+            return ProjectedPin(pin: pin, point: point)
+        }
+    }
+    private func cameraEnded(_ context: MapCameraUpdateContext, size: CGSize) {
+        let camera = NXTMapCamera()
+        camera.latitude = context.camera.centerCoordinate.latitude
+        camera.longitude = context.camera.centerCoordinate.longitude
+        camera.distance = context.camera.distance
+        camera.heading = context.camera.heading
+        camera.pitch = context.camera.pitch
+        camera.width = size.width
+        camera.height = size.height
+        if let previous = lastCamera {
+            if abs(previous.width - camera.width) > 0.5 || abs(previous.height - camera.height) > 0.5 {
+                camera.reason = "layout"
+            } else {
+                let moved = abs(previous.latitude - camera.latitude) > 0.0000001
+                    || abs(previous.longitude - camera.longitude) > 0.0000001
+                    || abs(previous.distance - camera.distance) > max(0.01, previous.distance * 0.000001)
+                    || abs(previous.heading - camera.heading) > 0.00001
+                    || abs(previous.pitch - camera.pitch) > 0.00001
+                guard moved else { return }
+                camera.reason = position.positionedByUser ? "user" : "programmatic"
+            }
+        } else {
+            camera.reason = "initial"
+        }
+        lastCamera = camera
+        model.cameraChanged?(camera)
+    }
+    private func pinButton(_ item: ProjectedPin) -> some View {
+        Button {
+            model.pinTapped?(item.pin.identifier)
+        } label: {
+            Text(verbatim: item.pin.title)
+                .font(.caption.bold())
+                .lineLimit(2)
+                .frame(width: 96, height: 44)
+                .foregroundStyle(.white)
+                .background(model.selectedId == item.pin.identifier ? Color.red : Color.brown, in: Capsule())
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(model.key + ".pin." + item.pin.identifier)
+        .accessibilityValue(model.selectedId == item.pin.identifier ? "Selected" : "Not selected")
+        .position(item.point)
+    }
+    var body: some View {
+        MapReader { proxy in
+            GeometryReader { geometry in
+                ZStack(alignment: .topLeading) {
+                    Map(position: $position)
+                        .mapStyle(.standard(pointsOfInterest: .excludingAll))
+                        .accessibilityIdentifier(model.key)
+                        .onTapGesture { model.pinTapped?("") }
+                        .onMapCameraChange(frequency: .continuous) { _ in project(proxy) }
+                        .onMapCameraChange(frequency: .onEnd) { context in
+                            cameraEnded(context, size: geometry.size)
+                        }
+                    ForEach(projectedPins, id: \.pin.identifier) { item in
+                        pinButton(item)
+                    }
+                }
+                .contentShape(Rectangle())
+                .clipped()
+                .onAppear { project(proxy) }
+                .onChange(of: model.pins) { project(proxy) }
+                .onChange(of: geometry.size) { project(proxy) }
+                .onChange(of: model.resetToken) { position = .region(Self.initialRegion(for: model)) }
+            }
+        }
+        .frame(height: model.height)
+    }
+}
+
 @objc(NXTText)
 @Observable
 public final class NXTText: NXTNode {
@@ -355,6 +499,14 @@ private struct NXTPageView: View {
 
 @objc(NXTFactory)
 public final class NXTFactory: NSObject {
+    @objc(mapPin)
+    public static func mapPin() -> NXTMapPin { NXTMapPin() }
+    @objc(mapCamera)
+    public static func mapCamera() -> NXTMapCamera { NXTMapCamera() }
+    @objc(mapWithKey:)
+    public static func map(key: String) -> NXTMap {
+        NXTMap(key: key)
+    }
     @objc(textWithKey:)
     public static func text(key: String) -> NXTText {
         NXTText(key: key)
@@ -404,6 +556,7 @@ public final class NXTFactory: NSObject {
 @MainActor
 func nextRender(_ node: NXTNode) -> AnyView {
     switch node {
+    case let model as NXTMap: return AnyView(NXTMapView(model: model))
     case let model as NXTText: return AnyView(NXTTextView(model: model))
     case let model as NXTCaption: return AnyView(NXTCaptionView(model: model))
     case let model as NXTTextField: return AnyView(NXTTextFieldView(model: model))

@@ -5,6 +5,51 @@ namespace Microsoft.SwiftUI.Next;
 
 public static class NextUI
 {
+    public static NXTMapPin MapPin(string identifier, string title, double latitude, double longitude)
+    {
+        ArgumentNullException.ThrowIfNull(identifier);
+        ArgumentNullException.ThrowIfNull(title);
+        var node = NXTFactory.MapPin();
+        node.Identifier = identifier;
+        node.Title = title;
+        node.Latitude = latitude;
+        node.Longitude = longitude;
+        return node;
+    }
+
+    public static NXTMapCamera MapCamera(string reason, double latitude, double longitude, double distance, double heading, double pitch, double width, double height)
+    {
+        ArgumentNullException.ThrowIfNull(reason);
+        var node = NXTFactory.MapCamera();
+        node.Reason = reason;
+        node.Latitude = latitude;
+        node.Longitude = longitude;
+        node.Distance = distance;
+        node.Heading = heading;
+        node.Pitch = pitch;
+        node.Width = width;
+        node.Height = height;
+        return node;
+    }
+
+    public static NXTMap Map(string key, NXTMapPin[] pins, string selectedId, string resetToken, double centerLatitude, double centerLongitude, double latitudeSpan, double longitudeSpan, double height)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(pins);
+        ArgumentNullException.ThrowIfNull(selectedId);
+        ArgumentNullException.ThrowIfNull(resetToken);
+        var node = NXTFactory.Map(key);
+        node.Pins = pins;
+        node.SelectedId = selectedId;
+        node.ResetToken = resetToken;
+        node.CenterLatitude = centerLatitude;
+        node.CenterLongitude = centerLongitude;
+        node.LatitudeSpan = latitudeSpan;
+        node.LongitudeSpan = longitudeSpan;
+        node.Height = height;
+        return node;
+    }
+
     public static NXTText Text(string key, string value)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);

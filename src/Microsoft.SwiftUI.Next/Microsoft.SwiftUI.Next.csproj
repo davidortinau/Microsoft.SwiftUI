@@ -13,7 +13,7 @@
     <ObjcBindingApiDefinition Include="Native/ApiDefinition.g.cs" />
     <NativeReference Include="$(NextNativeFramework)">
       <Kind>Framework</Kind>
-      <Frameworks>SwiftUI</Frameworks>
+      <Frameworks>SwiftUI MapKit</Frameworks>
     </NativeReference>
   </ItemGroup>
   <Target Name="RequireNextNativeFramework" BeforeTargets="PrepareForBuild"

@@ -1,0 +1,22 @@
+name: BeansMapTests
+options:
+  bundleIdPrefix: com.microsoft.swiftuinext
+  deploymentTarget:
+    iOS: "18.0"
+targets:
+  BeansMapTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [MapTests.swift]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  BeansMapTests:
+    build:
+      targets:
+        BeansMapTests: [test]
+    test:
+      targets: [BeansMapTests]

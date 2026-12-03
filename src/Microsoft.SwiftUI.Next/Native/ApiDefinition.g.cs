@@ -13,6 +13,90 @@ interface NXTNode
     string Key { get; }
 }
 
+[BaseType(typeof(NSObject))]
+[DisableDefaultCtor]
+interface NXTMapPin
+{
+    [Export("identifier")]
+    string Identifier { get; set; }
+
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("latitude")]
+    double Latitude { get; set; }
+
+    [Export("longitude")]
+    double Longitude { get; set; }
+
+}
+
+[BaseType(typeof(NSObject))]
+[DisableDefaultCtor]
+interface NXTMapCamera
+{
+    [Export("reason")]
+    string Reason { get; set; }
+
+    [Export("latitude")]
+    double Latitude { get; set; }
+
+    [Export("longitude")]
+    double Longitude { get; set; }
+
+    [Export("distance")]
+    double Distance { get; set; }
+
+    [Export("heading")]
+    double Heading { get; set; }
+
+    [Export("pitch")]
+    double Pitch { get; set; }
+
+    [Export("width")]
+    double Width { get; set; }
+
+    [Export("height")]
+    double Height { get; set; }
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTMap
+{
+    [Export("pins")]
+    NXTMapPin[] Pins { get; set; }
+
+    [Export("selectedId")]
+    string SelectedId { get; set; }
+
+    [Export("resetToken")]
+    string ResetToken { get; set; }
+
+    [Export("centerLatitude")]
+    double CenterLatitude { get; set; }
+
+    [Export("centerLongitude")]
+    double CenterLongitude { get; set; }
+
+    [Export("latitudeSpan")]
+    double LatitudeSpan { get; set; }
+
+    [Export("longitudeSpan")]
+    double LongitudeSpan { get; set; }
+
+    [Export("height")]
+    double Height { get; set; }
+
+    [Export("setPinTapped:")]
+    void SetPinTapped(Action<string> handler);
+
+    [Export("setCameraChanged:")]
+    void SetCameraChanged(Action<NXTMapCamera> handler);
+
+}
+
 [BaseType(typeof(NXTNode))]
 [DisableDefaultCtor]
 interface NXTText
@@ -145,6 +229,15 @@ interface NXTPage
 [BaseType(typeof(NSObject))]
 interface NXTFactory
 {
+    [Static, Export("mapPin")]
+    NXTMapPin MapPin();
+
+    [Static, Export("mapCamera")]
+    NXTMapCamera MapCamera();
+
+    [Static, Export("mapWithKey:")]
+    NXTMap Map(string key);
+
     [Static, Export("textWithKey:")]
     NXTText Text(string key);
 

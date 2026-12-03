@@ -75,6 +75,37 @@ class GeneratorTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Generated files are missing or stale", result.stderr)
 
+    def test_record_arrays_and_typed_events_generate_without_runtime_edits(self):
+        schema = {
+            "version": 1,
+            "records": [{"name": "Location", "properties": [
+                {"name": "latitude", "type": "double", "default": 0.0}
+            ]}],
+            "views": [{
+                "name": "Places",
+                "imports": ["MapKit"],
+                "properties": [{"name": "locations", "type": "Location[]", "default": []}],
+                "events": [{"name": "moved", "type": "Location"}],
+                "members": ["@State private var count = 0"],
+                "body": ["Text(String(count))"],
+            }],
+        }
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift"
+        binding = self.root / "src/Microsoft.SwiftUI.Next/Native/ApiDefinition.g.cs"
+        facade = self.root / "src/Microsoft.SwiftUI.Next/NextUI.g.cs"
+        self.assertIn("public var locations: [NXTLocation] = []", swift.read_text())
+        self.assertIn("import MapKit", swift.read_text())
+        self.assertIn("void SetMoved(Action<NXTLocation> handler);", binding.read_text())
+        self.assertIn("NXTLocation[] Locations", binding.read_text())
+        self.assertIn("Location(double latitude)", facade.read_text())
+        self.assertFalse((swift.parent / "Runtime.swift").exists())
+        schema["views"][0]["events"][0]["type"] = "Missing"
+        result = self.run_generator(schema)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Invalid event", result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

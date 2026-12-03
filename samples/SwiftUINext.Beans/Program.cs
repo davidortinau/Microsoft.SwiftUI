@@ -27,6 +27,7 @@ internal sealed class BeansScreen
     private bool _addingSamples;
     private bool _savingBean;
     private int _detailVersion;
+    private ShopMapScreen? _shopMap;
 
     public BeansScreen(BeanStore store)
     {
@@ -41,6 +42,13 @@ internal sealed class BeansScreen
 
     private void ShowBeans(IReadOnlyList<BeanDto> beans)
     {
+        var mapButton = NextUI.Button("beans.shops", NextUI.Text("beans.shops.label", "Shop map"));
+        mapButton.SetAction(() =>
+        {
+            ++_detailVersion;
+            _shopMap = new ShopMapScreen();
+            _navigation.Destination = _shopMap.Root;
+        });
         if (beans.Count == 0)
         {
             var sampleButton = NextUI.Button("beans.add-samples",
@@ -50,11 +58,11 @@ internal sealed class BeansScreen
                 NextUI.VStack("beans.empty",
                     NextUI.Caption("beans.empty.title", "NO BEANS"),
                     NextUI.Text("beans.empty.message", "Add your favorite coffee beans")),
-                sampleButton);
+                sampleButton, mapButton);
             return;
         }
 
-        var rows = new List<NXTNode>();
+        var rows = new List<NXTNode> { mapButton };
         foreach (var bean in beans)
         {
             var subtitle = !string.IsNullOrWhiteSpace(bean.Roaster) ? bean.Roaster.ToUpperInvariant()
