@@ -1459,6 +1459,27 @@ var cases = new (string Name, Action Test)[]
         Assert(host is NSView);
         SwiftUIHost.DetachView(root, host);
     }),
+    ("a mounted text field takes another placeholder in place", () =>
+    {
+        using var field = Views.TextField("Type your answer", "four");
+        using var secure = Views.SecureField("Password");
+        Assert(field.Placeholder == "Type your answer" && secure.Placeholder == "Password");
+        using var root = Views.VStack(field);
+        using var host = SwiftUIHost.CreateView(root);
+        field.FocusRequested = true;
+        field.Placeholder = "Type the correct answer";
+        field.Text = "";
+        // The same node, still asking for focus: nothing was rebuilt for the new placeholder.
+        Assert(field.Placeholder == "Type the correct answer" && field.Text == ""
+            && field.FocusRequested && ReferenceEquals(root.Children[0], field));
+        secure.Placeholder = "New password";
+        Assert(secure.Placeholder == "New password");
+        Throws<ArgumentNullException>(() => field.Placeholder = null!);
+        using var editor = Views.TextEditor();
+        Throws<InvalidOperationException>(() => editor.Placeholder = "Not a field");
+        Throws<InvalidOperationException>(() => _ = root.Placeholder);
+        SwiftUIHost.DetachView(root, host);
+    }),
     ("real secure text and editor fields accept paired prompt colors", () =>
     {
         using var secure = Views.SecureField("Password")

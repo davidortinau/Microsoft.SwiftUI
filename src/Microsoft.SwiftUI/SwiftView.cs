@@ -67,6 +67,29 @@ public sealed class SwiftView : IDisposable
         set { RequireActive(); _native.Text = value ?? throw new ArgumentNullException(nameof(value)); }
     }
 
+    /// <summary>
+    /// The placeholder a TextField or SecureField shows while it is empty (what
+    /// <see cref="SwiftUI.TextField"/> was given). Settable in place, so a mounted field can
+    /// ask for something else (a correction after a wrong answer) without being rebuilt: a
+    /// new field would take the keyboard from the one in use.
+    /// </summary>
+    public string Placeholder
+    {
+        get { RequirePlaceholderField(); return _native.Placeholder; }
+        set
+        {
+            RequirePlaceholderField();
+            _native.Placeholder = value ?? throw new ArgumentNullException(nameof(value));
+        }
+    }
+
+    private void RequirePlaceholderField()
+    {
+        RequireActive();
+        if (Kind is not ("textField" or "secureField"))
+            throw new InvalidOperationException($"Expected a textField or secureField node, not {Kind}.");
+    }
+
     public string AccessibilityIdentifier
     {
         get { RequireActive(); return _native.AutomationId; }
