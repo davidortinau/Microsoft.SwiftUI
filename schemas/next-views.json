@@ -154,7 +154,8 @@
         { "name": "placeholder", "type": "string", "default": "" },
         { "name": "value", "type": "string", "default": "" }
       ],
-      "body": "TextField(model.placeholder, text: Binding(\n    get: { model.value },\n    set: { model.value = $0 }\n))\n.accessibilityIdentifier(model.key)"
+      "events": [{ "name": "changed", "type": "string" }],
+      "body": "TextField(model.placeholder, text: Binding(\n    get: { model.value },\n    set: { model.value = $0; model.changed?($0) }\n))\n.accessibilityIdentifier(model.key)"
     },
     {
       "name": "VStack",
@@ -184,14 +185,15 @@
       "name": "Button",
       "children": true,
       "action": true,
-      "body": "Button {\n    model.action?()\n} label: {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n    }\n}\n.buttonStyle(.plain)\n.accessibilityIdentifier(model.key)"
+      "body": "Button {\n    model.action?()\n} label: {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n            .contentShape(Rectangle())\n    }\n}\n.buttonStyle(.plain)\n.accessibilityIdentifier(model.key)"
     },
     {
       "name": "Navigation",
       "properties": [{ "name": "title", "type": "string", "default": "" }],
       "children": true,
       "destination": true,
-      "body": "NavigationStack {\n    Group {\n        if let root = model.children.first {\n            nextRender(root)\n        } else {\n            Text(\"Navigation has no root\")\n        }\n    }\n    .navigationTitle(model.title)\n    .navigationDestination(isPresented: Binding(\n        get: { model.destination != nil },\n        set: { if !$0 { model.destination = nil } }\n    )) {\n        if let destination = model.destination {\n            nextRender(destination)\n        }\n    }\n}"
+      "events": [{ "name": "dismissed", "type": "string" }],
+      "body": "NavigationStack {\n    Group {\n        if let root = model.children.first {\n            nextRender(root)\n        } else {\n            Text(\"Navigation has no root\")\n        }\n    }\n    .navigationTitle(model.title)\n    .navigationDestination(isPresented: Binding(\n        get: { model.destination != nil },\n        set: { if !$0 && model.destination != nil { model.destination = nil; model.dismissed?(\"back\") } }\n    )) {\n        if let destination = model.destination {\n            nextRender(destination)\n        }\n    }\n}"
     },
     {
       "name": "Page",

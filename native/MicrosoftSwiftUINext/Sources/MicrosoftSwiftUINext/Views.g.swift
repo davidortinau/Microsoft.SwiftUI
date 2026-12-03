@@ -182,6 +182,11 @@ private struct NXTCaptionView: View {
 public final class NXTTextField: NXTNode {
     @objc public var placeholder: String = ""
     @objc public var value: String = ""
+    @ObservationIgnored var changed: ((String) -> Void)?
+    @objc(setChanged:)
+    public func setChanged(_ handler: @escaping (String) -> Void) {
+        self.changed = handler
+    }
 }
 
 private struct NXTTextFieldView: View {
@@ -189,7 +194,7 @@ private struct NXTTextFieldView: View {
     var body: some View {
         TextField(model.placeholder, text: Binding(
             get: { model.value },
-            set: { model.value = $0 }
+            set: { model.value = $0; model.changed?($0) }
         ))
         .accessibilityIdentifier(model.key)
     }
@@ -450,6 +455,7 @@ private struct NXTButtonView: View {
         } label: {
             ForEach(model.children, id: \.key) { child in
                 nextRender(child)
+                    .contentShape(Rectangle())
             }
         }
         .buttonStyle(.plain)
@@ -461,6 +467,11 @@ private struct NXTButtonView: View {
 @Observable
 public final class NXTNavigation: NXTNode {
     @objc public var title: String = ""
+    @ObservationIgnored var dismissed: ((String) -> Void)?
+    @objc(setDismissed:)
+    public func setDismissed(_ handler: @escaping (String) -> Void) {
+        self.dismissed = handler
+    }
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -518,7 +529,7 @@ private struct NXTNavigationView: View {
             .navigationTitle(model.title)
             .navigationDestination(isPresented: Binding(
                 get: { model.destination != nil },
-                set: { if !$0 { model.destination = nil } }
+                set: { if !$0 && model.destination != nil { model.destination = nil; model.dismissed?("back") } }
             )) {
                 if let destination = model.destination {
                     nextRender(destination)

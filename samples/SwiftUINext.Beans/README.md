@@ -111,5 +111,31 @@ dotnet watch run --non-interactive --device "$SIMULATOR_UDID"
   and logs. Run the UI tests on a normal launch.
 - macOS is not supported. The new runtime is iOS simulator only.
 
+## Declarative screens and keyed children
+
+`BeansScreen` is a `Component` for the list and the bean detail/edit page.
+Events call `SetState`, and the reconciler patches the mounted tree.
+`ComponentHost` mounts a child component (the shop map) inside a parent tree.
+The list can sort A to Z or Z to A, add a bean, and delete a bean. It uses
+the real EF/SQLite `BeanStore` with no schema change.
+
+Children with keys use a keyed diff. The diff inserts new keys, removes old
+keys, and moves kept keys with the fewest moves (longest increasing
+subsequence). A kept key keeps its native node and its state. The app writes
+one `NEXT_KEYED` log line for each changed child list.
+
+The generator stops when two schema properties produce the same
+`NextDefaults` member name.
+
+A `.buttonStyle(.plain)` button gets taps only on its drawn content. The
+schema sets `.contentShape(Rectangle())` on each label child, so a tap on the
+empty part of a bean row opens the bean. A text-only button still gets taps
+only on its text.
+
+Run the list journey (sort, add, edit, save, cold restart, delete) with the
+same `xcodebuild test` command and
+`-only-testing:BeansMapTests/BeansListTests`. Keep the database small: the
+test reads only the rows on screen in the lazy list.
+
 The prototype does not yet include ratings, recipes, bags, shot history, or
 the complete BaristaNotes UI. It is not a migration or parity claim.

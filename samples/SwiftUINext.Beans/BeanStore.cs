@@ -31,12 +31,30 @@ internal sealed class BeanStore
     public async Task<BeanDto> UpdateAsync(BeanDraft draft)
     {
         using var context = CreateContext();
-        var workflow = new BeanWorkflow(
-            Service(context),
-            new DataChangeNotifier(NullLogger<DataChangeNotifier>.Instance),
-            NullLogger<BeanWorkflow>.Instance);
-        return await workflow.UpdateAsync(draft);
+        return await Workflow(context).UpdateAsync(draft);
     }
+
+    public async Task<BeanDto> CreateAsync(BeanDraft draft)
+    {
+        using var context = CreateContext();
+        var result = await Service(context).CreateBeanAsync(draft.ToCreateDto());
+        if (!result.Success || result.Data is null)
+            throw new InvalidOperationException(result.ErrorMessage ?? "The bean was not saved.");
+        return result.Data;
+    }
+
+    // BaristaNotes deletes beans with a soft delete (IsDeleted). The list shows active beans only.
+    public async Task<bool> DeleteAsync(int beanId)
+    {
+        using var context = CreateContext();
+        await Workflow(context).DeleteAsync(beanId);
+        return true;
+    }
+
+    private static BeanWorkflow Workflow(BaristaNotesContext context) => new(
+        Service(context),
+        new DataChangeNotifier(NullLogger<DataChangeNotifier>.Instance),
+        NullLogger<BeanWorkflow>.Instance);
 
     public async Task<IReadOnlyList<BeanDto>> AddSamplesAsync()
     {

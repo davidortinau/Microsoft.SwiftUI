@@ -89,6 +89,15 @@ def load_schema(path):
                      and kind[:-2] in record_names and default == [])
             if not valid:
                 raise ValueError(f"{name}.{prop_name} has an invalid type or default")
+    # NextDefaults joins the type and property names, so Map.pinTitle and MapPin.title would both be MapPinTitle.
+    defaults = {}
+    for view in records + schema["views"]:
+        for prop in view.get("properties", []):
+            owner = f"{view['name']}.{prop['name']}"
+            default_name = view["name"] + pascal(prop["name"])
+            if default_name in defaults:
+                raise ValueError(f"NextDefaults name collision: {default_name} ({defaults[default_name]} and {owner})")
+            defaults[default_name] = owner
     return schema
 
 

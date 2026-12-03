@@ -201,8 +201,15 @@ public sealed class TextField : Element
 
     public string Placeholder { get; init; } = NextDefaults.TextFieldPlaceholder;
     public string Value { get; init; } = NextDefaults.TextFieldValue;
+    public System.Action<string>? Changed { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.TextField(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTTextField)node;
+        native.SetChanged(value => mounted.Invoke(() => ((TextField)mounted.Element).Changed?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -340,12 +347,19 @@ public sealed class Navigation : Element
     public Navigation(string key) : base(key) { }
 
     public string Title { get; init; } = NextDefaults.NavigationTitle;
+    public System.Action<string>? Dismissed { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
     public Element? Destination { get; init; }
     internal override Element? DestinationElement => Destination;
 
     internal override NXTNode CreateNode() => NXTFactory.Navigation(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTNavigation)node;
+        native.SetDismissed(value => mounted.Invoke(() => ((Navigation)mounted.Element).Dismissed?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {

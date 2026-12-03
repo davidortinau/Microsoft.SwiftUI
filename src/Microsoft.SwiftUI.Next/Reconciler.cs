@@ -26,6 +26,24 @@ public abstract class Element
     internal abstract void Apply(NXTNode node, Element? previous, List<string> changed);
     internal virtual bool SetChildren(NXTNode node, NXTNode[] children) => false;
     internal virtual void SetDestination(NXTNode node, NXTNode? destination) { }
+    internal virtual bool CanPatch(Element previous) => true;
+}
+
+/// <summary>Places another component's root node in this tree. The child component renders itself.</summary>
+public sealed class ComponentHost : Element
+{
+    public ComponentHost(string key, Component component) : base(key)
+    {
+        ArgumentNullException.ThrowIfNull(component);
+        Component = component;
+    }
+
+    public Component Component { get; }
+
+    internal override NXTNode CreateNode() => Component.Root;
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed) { }
+    internal override bool CanPatch(Element previous) =>
+        previous is ComponentHost host && ReferenceEquals(host.Component, Component);
 }
 
 /// <summary>A live native node and the element that last described it.</summary>
@@ -71,6 +89,13 @@ public abstract class Component
         }
     }
 
+    /// <summary>Changes state outside a native event (for example, after an async load) and renders.</summary>
+    protected void SetState(Action change)
+    {
+        change();
+        Render("state");
+    }
+
     public void Render(string reason)
     {
         if (!NSThread.IsMain)
@@ -95,6 +120,8 @@ public abstract class Component
         Console.WriteLine(
             $"NEXT_RENDER component={GetType().Name} reason={reason} n={++_renders} ms={watch.Elapsed.TotalMilliseconds:F2} " +
             $"created=[{string.Join(",", log.Created)}] updated=[{string.Join(",", log.Updated)}] children=[{string.Join(",", log.Restructured)}]");
+        foreach (var line in log.Keyed)
+            Console.WriteLine(line);
     }
 
     internal static void RenderAll(string reason)
@@ -146,9 +173,12 @@ public abstract class Component
         }
         if (!next.Select(child => child.Node).SequenceEqual(mounted.Children.Select(child => child.Node)))
         {
+            // One native assignment applies all inserts, deletes, and moves. Kept children are the same
+            // native objects, and SwiftUI's ForEach(id: \.key) keeps their view identity.
             if (!element.SetChildren(mounted.Node, next.Select(child => child.Node).ToArray()))
                 throw new InvalidOperationException($"Could not set the children of {element.Key}.");
             log.Restructured.Add(element.Key);
+            log.Keyed.Add(KeyedDiff.Describe(element.Key, mounted.Children, next));
         }
         mounted.Children = next;
 
@@ -161,10 +191,11 @@ public abstract class Component
         mounted.Destination = destination;
     }
 
-    // Identity is key plus element type. A different type with the same key is a new native node.
+    // Identity is key plus element type. A different type or key is a new native node.
     private Mounted Reuse(Mounted? existing, Element element, RenderLog log)
     {
-        if (existing is null || existing.Element.GetType() != element.GetType())
+        if (existing is null || existing.Element.GetType() != element.GetType()
+            || existing.Element.Key != element.Key || !element.CanPatch(existing.Element))
             return Mount(element, log);
         Patch(existing, element, log);
         return existing;
@@ -175,6 +206,7 @@ public abstract class Component
         public List<string> Created { get; } = [];
         public List<string> Updated { get; } = [];
         public List<string> Restructured { get; } = [];
+        public List<string> Keyed { get; } = [];
     }
 }
 
@@ -187,5 +219,59 @@ internal static class NextHotReload
     {
         Console.WriteLine($"NEXT_HOTRELOAD at={DateTime.Now:HH:mm:ss.fff} types=[{string.Join(",", types?.Select(type => type.Name) ?? [])}]");
         DispatchQueue.MainQueue.DispatchAsync(() => Component.RenderAll("hotreload"));
+    }
+}
+
+/// <summary>Describes a keyed child change as inserts, removals, and moves, with native handles.</summary>
+internal static class KeyedDiff
+{
+    internal static string Describe(string parent, IReadOnlyList<Mounted> before, IReadOnlyList<Mounted> after)
+    {
+        var (inserted, removed, moved, kept) = Compute(
+            before.Select(child => child.Element.Key).ToList(), after.Select(child => child.Element.Key).ToList());
+        var nodes = before.Concat(after).GroupBy(child => child.Element.Key)
+            .ToDictionary(group => group.Key, group => group.Last().Node);
+        string Format(IEnumerable<string> keys) =>
+            string.Join(",", keys.Select(key => $"{key}@{nodes[key].Handle.Handle:x}"));
+        var sameNative = kept.All(key =>
+            ReferenceEquals(before.First(child => child.Element.Key == key).Node, after.First(child => child.Element.Key == key).Node));
+        return $"NEXT_KEYED parent={parent} inserted=[{Format(inserted)}] removed=[{Format(removed)}] " +
+            $"moved=[{Format(moved)}] kept={kept.Count} keptSameNative={sameNative} kept=[{Format(kept)}]";
+    }
+
+    // Moves are the kept keys outside the longest run that is already in order (longest increasing subsequence).
+    internal static (List<string> Inserted, List<string> Removed, List<string> Moved, List<string> Kept) Compute(
+        IReadOnlyList<string> before, IReadOnlyList<string> after)
+    {
+        var oldIndex = before.Select((key, index) => (key, index)).ToDictionary(pair => pair.key, pair => pair.index);
+        var afterSet = after.ToHashSet();
+        var inserted = after.Where(key => !oldIndex.ContainsKey(key)).ToList();
+        var removed = before.Where(key => !afterSet.Contains(key)).ToList();
+        var kept = after.Where(oldIndex.ContainsKey).ToList();
+        var sequence = kept.Select(key => oldIndex[key]).ToArray();
+        var stable = new HashSet<int>();
+        var tails = new List<int>();
+        var previous = new int[sequence.Length];
+        for (var i = 0; i < sequence.Length; i++)
+        {
+            int low = 0, high = tails.Count;
+            while (low < high)
+            {
+                var middle = (low + high) / 2;
+                if (sequence[tails[middle]] < sequence[i])
+                    low = middle + 1;
+                else
+                    high = middle;
+            }
+            previous[i] = low > 0 ? tails[low - 1] : -1;
+            if (low == tails.Count)
+                tails.Add(i);
+            else
+                tails[low] = i;
+        }
+        for (var i = tails.Count > 0 ? tails[^1] : -1; i >= 0; i = previous[i])
+            stable.Add(i);
+        var moved = kept.Where((_, index) => !stable.Contains(index)).ToList();
+        return (inserted, removed, moved, kept);
     }
 }

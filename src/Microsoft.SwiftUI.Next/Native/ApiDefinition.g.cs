@@ -125,6 +125,9 @@ interface NXTTextField
     [Export("value")]
     string Value { get; set; }
 
+    [Export("setChanged:")]
+    void SetChanged(Action<string> handler);
+
 }
 
 [BaseType(typeof(NXTNode))]
@@ -211,6 +214,9 @@ interface NXTNavigation
 {
     [Export("title")]
     string Title { get; set; }
+
+    [Export("setDismissed:")]
+    void SetDismissed(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);

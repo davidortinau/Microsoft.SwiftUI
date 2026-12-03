@@ -57,6 +57,11 @@ class GeneratorTests(unittest.TestCase):
                 {"name": "value", "type": "string", "default": ""},
                 {"name": "value", "type": "string", "default": ""},
             ]}]}, "Invalid or duplicate property"),
+            ({"version": 1, "records": [{"name": "MapPin", "properties": [
+                {"name": "title", "type": "string", "default": ""}]}],
+              "views": [{"name": "Map", "body": "EmptyView()", "properties": [
+                {"name": "pinTitle", "type": "string", "default": ""}]}]},
+             "NextDefaults name collision: MapPinTitle"),
             ({"version": 1, "views": [None]}, "Each view must be an object"),
         ]
         for schema, message in invalid:

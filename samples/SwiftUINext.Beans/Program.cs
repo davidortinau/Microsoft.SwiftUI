@@ -2,7 +2,7 @@ using BaristaNotes.Core.Services.DTOs;
 using BaristaNotes.Core.Services.Workflows;
 using CoreFoundation;
 using Microsoft.SwiftUI.Next;
-using Microsoft.SwiftUI.Next.Native;
+using Microsoft.SwiftUI.Next.Elements;
 using System.Runtime.CompilerServices;
 
 namespace SwiftUINext.Beans;
@@ -13,72 +13,253 @@ public static class Program
     {
         Console.WriteLine($"SwiftUI Next: RuntimeFeature.IsDynamicCodeSupported={RuntimeFeature.IsDynamicCodeSupported}");
         var screen = new BeansScreen(new BeanStore());
+        var root = screen.Root;
         screen.Load();
-        NextApplication.Run(screen.Root);
+        NextApplication.Run(root);
         GC.KeepAlive(screen);
     }
 }
 
-internal sealed class BeansScreen
+// State is in C# fields. Body() describes the list and the detail page; the reconciler keeps the
+// native node of each keyed row and updates only changed properties.
+// Do not rely on field initializers for state: Hot Reload does not run them on a live instance.
+internal sealed class BeansScreen : Component
 {
     private readonly BeanStore _store;
-    private readonly NXTList _list;
-    private readonly NXTNavigation _navigation;
+    private IReadOnlyList<BeanDto>? _beans;
+    private string? _listError;
     private bool _addingSamples;
-    private bool _savingBean;
+    private bool _descending;
     private int _detailVersion;
+    private BeanDetail? _detail;
     private ShopMapScreen? _shopMap;
 
-    public BeansScreen(BeanStore store)
+    public BeansScreen(BeanStore store) => _store = store;
+
+    public void Load() => Begin(_store.LoadAsync,
+        beans => SetState(() => { _beans = beans; _listError = null; }),
+        error => SetState(() => _listError = error.Message));
+
+    protected override Element Body() => new Navigation("beans.navigation")
     {
-        _store = store;
-        _list = NextUI.List("beans.list", NextUI.Text("beans.loading", "Loading beans..."));
-        _navigation = NextUI.Navigation("beans.navigation", "Beans", _list);
+        Title = "Beans",
+        Children = [new List("beans.list") { Children = ListRows() }],
+        Destination = _shopMap is { } map ? new ComponentHost("shops.host", map) : _detail is { } detail ? DetailPage(detail) : null,
+        Dismissed = _ => CloseDestination(),
+    };
+
+    private Element[] ListRows()
+    {
+        if (_listError is { } message)
+            return
+            [
+                new VStack("beans.error")
+                {
+                    Children = [new Caption("beans.error.title") { Value = "ERROR" }, new Text("beans.error.message") { Value = message }],
+                },
+                Button("beans.retry", "Retry", () => { _listError = null; _beans = null; Load(); }),
+            ];
+        if (_beans is null)
+            return [new Text("beans.loading") { Value = "Loading beans..." }];
+        if (_addingSamples)
+            return [new Text("beans.adding") { Value = "Adding sample beans..." }];
+
+        var mapButton = Button("beans.shops", "Shop map", OpenMap);
+        if (_beans.Count == 0)
+            return
+            [
+                new VStack("beans.empty")
+                {
+                    Children = [new Caption("beans.empty.title") { Value = "NO BEANS" }, new Text("beans.empty.message") { Value = "Add your favorite coffee beans" }],
+                },
+                Button("beans.add-samples", "Add sample beans", AddSamples),
+                Button("beans.add", "Add bean", OpenNew),
+                mapButton,
+            ];
+
+        var ordered = _descending
+            ? _beans.OrderByDescending(bean => bean.Name, StringComparer.OrdinalIgnoreCase)
+            : _beans.OrderBy(bean => bean.Name, StringComparer.OrdinalIgnoreCase);
+        var rows = new List<Element>
+        {
+            mapButton,
+            Button("beans.add", "Add bean", OpenNew),
+            Button("beans.sort", _descending ? "Sort: Z to A" : "Sort: A to Z", () => _descending = !_descending),
+        };
+        rows.AddRange(ordered.Select(BeanRow));
+        return rows.ToArray();
     }
 
-    public NXTNode Root => _navigation;
-
-    public void Load() => Begin(_store.LoadAsync, ShowBeans, ShowListError);
-
-    private void ShowBeans(IReadOnlyList<BeanDto> beans)
+    private Element BeanRow(BeanDto bean)
     {
-        var mapButton = NextUI.Button("beans.shops", NextUI.Text("beans.shops.label", "Shop map"));
-        mapButton.SetAction(() =>
+        var subtitle = !string.IsNullOrWhiteSpace(bean.Roaster) ? bean.Roaster.ToUpperInvariant()
+            : !string.IsNullOrWhiteSpace(bean.Origin) ? bean.Origin.ToUpperInvariant() : "BEAN";
+        var id = bean.Id;
+        return new Button($"beans.item.{id}")
         {
-            ++_detailVersion;
-            _shopMap = new ShopMapScreen();
-            _navigation.Destination = _shopMap.Root;
+            Action = () => OpenBean(id),
+            Children =
+            [
+                new HStack($"bean.{id}.label")
+                {
+                    Children =
+                    [
+                        new VStack($"bean.{id}.text")
+                        {
+                            Children = [new Text($"bean.{id}.name") { Value = bean.Name }, new Caption($"bean.{id}.subtitle") { Value = subtitle }],
+                        },
+                        new Spacer($"bean.{id}.spacer"),
+                        new Symbol($"bean.{id}.chevron") { Name = "chevron.right" },
+                    ],
+                },
+            ],
+        };
+    }
+
+    private Element DetailPage(BeanDetail detail)
+    {
+        var key = $"bean.detail.{detail.Key}";
+        if (detail.Message is { } message && detail.Draft is null)
+            return new Page(key) { Title = "Bean", Children = [new Text("bean.error") { Value = message }] };
+        if (detail.Draft is not { } draft)
+            return new Page(key) { Title = "Bean", Children = [new Text("bean.loading") { Value = "Loading bean..." }] };
+
+        var children = new List<Element>
+        {
+            Field("name", "NAME", "Bean name", draft.Name, value => draft.Name = value),
+            Field("roaster", "ROASTER", "Roaster", draft.Roaster, value => draft.Roaster = value),
+            Field("origin", "ORIGIN", "Origin", draft.Origin, value => draft.Origin = value),
+            Field("url", "ROASTER URL", "Roaster URL", draft.RoasterUrl, value => draft.RoasterUrl = value),
+            Field("notes", "NOTES", "Notes", draft.Notes, value => draft.Notes = value),
+            new Text("bean.save.status") { Value = detail.Message ?? "" },
+            Button("bean.save", "Save", () => Save(detail)),
+        };
+        if (draft.IsEditing)
+            children.Add(Button("bean.delete", "Delete bean", () => Delete(detail)));
+        return new Page(key) { Title = draft.IsEditing ? "Edit Bean" : "New Bean", Children = children.ToArray() };
+    }
+
+    private static VStack Field(string key, string label, string placeholder, string value, Action<string> changed) =>
+        new($"bean.{key}.field")
+        {
+            Children =
+            [
+                new Caption($"bean.{key}.label") { Value = label },
+                new TextField($"bean.{key}.input") { Placeholder = placeholder, Value = value, Changed = changed },
+            ],
+        };
+
+    private static Button Button(string key, string label, Action action) =>
+        new(key) { Action = action, Children = [new Text(key + ".label") { Value = label }] };
+
+    private void OpenMap()
+    {
+        ++_detailVersion;
+        _detail = null;
+        _shopMap = new ShopMapScreen();
+    }
+
+    private void OpenNew()
+    {
+        ++_detailVersion;
+        _shopMap = null;
+        _detail = new BeanDetail { Key = "new", Draft = new BeanDraft() };
+    }
+
+    private void OpenBean(int id)
+    {
+        var version = ++_detailVersion;
+        _shopMap = null;
+        _detail = new BeanDetail { Key = id.ToString() };
+        Begin(() => _store.GetBeanAsync(id), bean =>
+        {
+            if (version != _detailVersion || _detail is null)
+                return;
+            SetState(() =>
+            {
+                if (bean is null)
+                {
+                    _detail.Message = "Bean not found";
+                    return;
+                }
+                var draft = new BeanDraft();
+                draft.ApplyLoadedData(bean);
+                _detail.Draft = draft;
+            });
+        }, error =>
+        {
+            if (version == _detailVersion && _detail is not null)
+                SetState(() => _detail.Message = $"Failed to load bean: {error.Message}");
         });
-        if (beans.Count == 0)
+    }
+
+    private void Save(BeanDetail detail)
+    {
+        if (detail.Busy || detail.Draft is not { } draft)
+            return;
+        if (draft.ValidationError is { } invalid)
         {
-            var sampleButton = NextUI.Button("beans.add-samples",
-                NextUI.Text("beans.add-samples.label", "Add sample beans"));
-            sampleButton.SetAction(AddSamples);
-            ReplaceRows(
-                NextUI.VStack("beans.empty",
-                    NextUI.Caption("beans.empty.title", "NO BEANS"),
-                    NextUI.Text("beans.empty.message", "Add your favorite coffee beans")),
-                sampleButton, mapButton);
+            detail.Message = invalid;
             return;
         }
+        detail.Busy = true;
+        detail.Message = "Saving...";
+        var version = _detailVersion;
+        Begin(() => draft.IsEditing ? _store.UpdateAsync(draft) : _store.CreateAsync(draft),
+            saved => Finish(detail, version, $"saved id={saved.Id}"),
+            error => Fail(detail, version, $"Could not save bean: {error.Message}"));
+    }
 
-        var rows = new List<NXTNode> { mapButton };
-        foreach (var bean in beans)
-        {
-            var subtitle = !string.IsNullOrWhiteSpace(bean.Roaster) ? bean.Roaster.ToUpperInvariant()
-                : !string.IsNullOrWhiteSpace(bean.Origin) ? bean.Origin.ToUpperInvariant() : "BEAN";
-            var label = NextUI.HStack($"bean.{bean.Id}.label",
-                NextUI.VStack($"bean.{bean.Id}.text",
-                    NextUI.Text($"bean.{bean.Id}.name", bean.Name),
-                    NextUI.Caption($"bean.{bean.Id}.subtitle", subtitle)),
-                NextUI.Spacer($"bean.{bean.Id}.spacer"),
-                NextUI.Symbol($"bean.{bean.Id}.chevron", "chevron.right"));
-            var row = NextUI.Button($"beans.item.{bean.Id}", label);
-            var beanId = bean.Id;
-            row.SetAction(() => OpenBean(beanId));
-            rows.Add(row);
-        }
-        ReplaceRows(rows.ToArray());
+    private void Delete(BeanDetail detail)
+    {
+        if (detail.Busy || detail.Draft?.BeanId is not { } id)
+            return;
+        detail.Busy = true;
+        detail.Message = "Deleting...";
+        var version = _detailVersion;
+        Begin(() => _store.DeleteAsync(id),
+            _ => Finish(detail, version, $"deleted id={id}"),
+            error => Fail(detail, version, $"Could not delete bean: {error.Message}"));
+    }
+
+    private void Finish(BeanDetail detail, int version, string result)
+    {
+        Console.WriteLine($"BEAN_WRITE {result}");
+        // Reload the list before the pop so the saved row is already in place when the list appears.
+        Begin(_store.LoadAsync,
+            beans =>
+            {
+                SetState(() => { _beans = beans; _listError = null; });
+                Close(detail, version);
+            },
+            error =>
+            {
+                SetState(() => _listError = error.Message);
+                Close(detail, version);
+            });
+    }
+
+    private void Close(BeanDetail detail, int version) => SetState(() =>
+    {
+        detail.Busy = false;
+        if (version == _detailVersion && ReferenceEquals(_detail, detail))
+            _detail = null;
+    });
+
+    private void Fail(BeanDetail detail, int version, string message) => SetState(() =>
+    {
+        detail.Busy = false;
+        if (version == _detailVersion && ReferenceEquals(_detail, detail))
+            detail.Message = message;
+        else
+            _listError = message;
+    });
+
+    private void CloseDestination()
+    {
+        ++_detailVersion;
+        _detail = null;
+        _shopMap = null;
     }
 
     private void AddSamples()
@@ -86,116 +267,9 @@ internal sealed class BeansScreen
         if (_addingSamples)
             return;
         _addingSamples = true;
-        ReplaceRows(NextUI.Text("beans.adding", "Adding sample beans..."));
-        Begin(_store.AddSamplesAsync, beans =>
-        {
-            _addingSamples = false;
-            ShowBeans(beans);
-        }, error =>
-        {
-            _addingSamples = false;
-            ShowListError(error);
-        });
-    }
-
-    private void OpenBean(int id)
-    {
-        var version = ++_detailVersion;
-        _navigation.Destination = NextUI.Page("bean.detail", "Bean",
-            NextUI.Text("bean.loading", "Loading bean..."));
-        Begin(() => _store.GetBeanAsync(id), bean =>
-        {
-            if (version != _detailVersion || _navigation.Destination is null)
-                return;
-            _navigation.Destination = bean is null
-                ? NextUI.Page("bean.detail", "Bean", NextUI.Text("bean.error", "Bean not found"))
-                : BuildDetail(bean, version);
-        }, error =>
-        {
-            if (version != _detailVersion || _navigation.Destination is null)
-                return;
-            _navigation.Destination = NextUI.Page("bean.detail", "Bean",
-                NextUI.Text("bean.error", $"Failed to load bean: {error.Message}"));
-        });
-    }
-
-    private NXTPage BuildDetail(BeanDto bean, int version)
-    {
-        var name = NextUI.TextField("bean.name.input", "Bean name", bean.Name);
-        var roaster = NextUI.TextField("bean.roaster.input", "Roaster", bean.Roaster ?? "");
-        var origin = NextUI.TextField("bean.origin.input", "Origin", bean.Origin ?? "");
-        var url = NextUI.TextField("bean.url.input", "Roaster URL", bean.RoasterUrl ?? "");
-        var notes = NextUI.TextField("bean.notes.input", "Notes", bean.Notes ?? "");
-        var status = NextUI.Text("bean.save.status", "");
-        var save = NextUI.Button("bean.save", NextUI.Text("bean.save.label", "Save"));
-        save.SetAction(() =>
-        {
-            if (_savingBean)
-                return;
-            var draft = new BeanDraft
-            {
-                BeanId = bean.Id,
-                Name = name.Value,
-                Roaster = roaster.Value,
-                Origin = origin.Value,
-                RoasterUrl = url.Value,
-                Notes = notes.Value
-            };
-            if (draft.ValidationError is { } error)
-            {
-                status.Value = error;
-                return;
-            }
-            _savingBean = true;
-            status.Value = "Saving...";
-            Begin(() => _store.UpdateAsync(draft), _ =>
-            {
-                _savingBean = false;
-                if (version == _detailVersion && _navigation.Destination is not null)
-                    _navigation.Destination = null;
-                Load();
-            }, error =>
-            {
-                _savingBean = false;
-                if (version == _detailVersion && _navigation.Destination is not null)
-                    status.Value = $"Could not save bean: {error.Message}";
-                else
-                    ShowListError(error);
-            });
-        });
-        return NextUI.Page("bean.detail", "Edit Bean",
-            Field("name", "NAME", name),
-            Field("roaster", "ROASTER", roaster),
-            Field("origin", "ORIGIN", origin),
-            Field("url", "ROASTER URL", url),
-            Field("notes", "NOTES", notes),
-            status,
-            save);
-    }
-
-    private static NXTVStack Field(string key, string label, NXTTextField input) =>
-        NextUI.VStack($"bean.{key}.field",
-            NextUI.Caption($"bean.{key}.label", label),
-            input);
-
-    private void ShowListError(Exception error)
-    {
-        var retry = NextUI.Button("beans.retry", NextUI.Text("beans.retry.label", "Retry"));
-        retry.SetAction(Load);
-        ReplaceRows(
-            NextUI.VStack("beans.error",
-                NextUI.Caption("beans.error.title", "ERROR"),
-                NextUI.Text("beans.error.message", error.Message)),
-            retry);
-    }
-
-    private void ReplaceRows(params NXTNode[] rows)
-    {
-        if (!_list.ClearChildren())
-            throw new InvalidOperationException("Could not clear the beans list.");
-        foreach (var row in rows)
-            if (!_list.AddChild(row))
-                throw new InvalidOperationException($"Could not add {row.Key} to the beans list.");
+        Begin(_store.AddSamplesAsync,
+            beans => SetState(() => { _addingSamples = false; _beans = beans; }),
+            error => SetState(() => { _addingSamples = false; _listError = error.Message; }));
     }
 
     private static void Begin<T>(Func<Task<T>> work, Action<T> success, Action<Exception> failure)
@@ -225,5 +299,13 @@ internal sealed class BeansScreen
                 DispatchQueue.MainQueue.DispatchAsync(() => failure(error));
             }
         }
+    }
+
+    private sealed class BeanDetail
+    {
+        public required string Key { get; init; }
+        public BeanDraft? Draft { get; set; }
+        public string? Message { get; set; }
+        public bool Busy { get; set; }
     }
 }
