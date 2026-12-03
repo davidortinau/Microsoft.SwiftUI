@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-ios</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsBindingProject>true</IsBindingProject>
+    <IsTrimmable>true</IsTrimmable>
+    <IsPackable>false</IsPackable>
+    <SupportedOSPlatformVersion>18.0</SupportedOSPlatformVersion>
+    <NextNativeFramework Condition="'$(NextNativeFramework)' == ''">$(MSBuildProjectDirectory)/../../.build/swiftui-next/MicrosoftSwiftUINext.xcframework</NextNativeFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ObjcBindingApiDefinition Include="Native/ApiDefinition.g.cs" />
+    <NativeReference Include="$(NextNativeFramework)">
+      <Kind>Framework</Kind>
+      <Frameworks>SwiftUI</Frameworks>
+    </NativeReference>
+  </ItemGroup>
+  <Target Name="RequireNextNativeFramework" BeforeTargets="PrepareForBuild"
+          Condition="!Exists('$(NextNativeFramework)/Info.plist')">
+    <Error Text="Build the simulator framework first: bash scripts/build-next-ios-simulator.sh" />
+  </Target>
+</Project>

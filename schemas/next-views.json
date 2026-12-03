@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "views": [
+    {
+      "name": "Text",
+      "properties": [{ "name": "value", "type": "string", "default": "" }],
+      "body": "Text(verbatim: model.value)\n    .accessibilityIdentifier(model.key)"
+    },
+    {
+      "name": "Caption",
+      "properties": [{ "name": "value", "type": "string", "default": "" }],
+      "body": "Text(verbatim: model.value)\n    .font(.caption)\n    .foregroundStyle(.secondary)\n    .accessibilityIdentifier(model.key)"
+    },
+    {
+      "name": "TextField",
+      "properties": [
+        { "name": "placeholder", "type": "string", "default": "" },
+        { "name": "value", "type": "string", "default": "" }
+      ],
+      "body": "TextField(model.placeholder, text: Binding(\n    get: { model.value },\n    set: { model.value = $0 }\n))\n.accessibilityIdentifier(model.key)"
+    },
+    {
+      "name": "VStack",
+      "children": true,
+      "body": "VStack(alignment: .leading, spacing: 4) {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n    }\n}"
+    },
+    {
+      "name": "HStack",
+      "children": true,
+      "body": "HStack {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n    }\n}"
+    },
+    {
+      "name": "Spacer",
+      "body": "Spacer()"
+    },
+    {
+      "name": "Symbol",
+      "properties": [{ "name": "name", "type": "string", "default": "" }],
+      "body": "Image(systemName: model.name)\n    .foregroundStyle(.secondary)"
+    },
+    {
+      "name": "List",
+      "children": true,
+      "body": "List {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n    }\n}\n.listStyle(.plain)\n.accessibilityIdentifier(model.key)"
+    },
+    {
+      "name": "Button",
+      "children": true,
+      "action": true,
+      "body": "Button {\n    model.action?()\n} label: {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n    }\n}\n.buttonStyle(.plain)\n.accessibilityIdentifier(model.key)"
+    },
+    {
+      "name": "Navigation",
+      "properties": [{ "name": "title", "type": "string", "default": "" }],
+      "children": true,
+      "destination": true,
+      "body": "NavigationStack {\n    Group {\n        if let root = model.children.first {\n            nextRender(root)\n        } else {\n            Text(\"Navigation has no root\")\n        }\n    }\n    .navigationTitle(model.title)\n    .navigationDestination(isPresented: Binding(\n        get: { model.destination != nil },\n        set: { if !$0 { model.destination = nil } }\n    )) {\n        if let destination = model.destination {\n            nextRender(destination)\n        }\n    }\n}"
+    },
+    {
+      "name": "Page",
+      "properties": [{ "name": "title", "type": "string", "default": "" }],
+      "children": true,
+      "body": "List {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n    }\n}\n.navigationTitle(model.title)\n.accessibilityIdentifier(model.key)"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+
+GENERATOR = Path(__file__).with_name("generate.py")
+
+
+class GeneratorTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.schema = self.root / "schema.json"
+
+    def run_generator(self, schema, *args):
+        self.schema.write_text(json.dumps(schema), encoding="utf-8")
+        return subprocess.run(
+            [sys.executable, str(GENERATOR), "--schema", str(self.schema),
+             "--output-root", str(self.root), *args],
+            capture_output=True, text=True, check=False,
+        )
+
+    def test_new_kind_generates_swift_dispatch_and_csharp_binding(self):
+        schema = {
+            "version": 1,
+            "views": [{
+                "name": "Greeting",
+                "properties": [{"name": "value", "type": "string", "default": "café\n\u0000\b"}],
+                "body": "Text(verbatim: model.value)",
+            }],
+        }
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift"
+        binding = self.root / "src/Microsoft.SwiftUI.Next/Native/ApiDefinition.g.cs"
+        facade = self.root / "src/Microsoft.SwiftUI.Next/NextUI.g.cs"
+        self.assertIn('case let model as NXTGreeting: return AnyView(NXTGreetingView(model: model))',
+                      swift.read_text(encoding="utf-8"))
+        self.assertIn("interface NXTGreeting", binding.read_text(encoding="utf-8"))
+        self.assertIn("NXTFactory.Greeting(key)", facade.read_text(encoding="utf-8"))
+        self.assertFalse((swift.parent / "Runtime.swift").exists())
+        if shutil.which("swiftc"):
+            result = subprocess.run(["swiftc", "-parse", str(swift)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_invalid_or_duplicate_entries_are_rejected(self):
+        view = {"name": "Greeting", "body": 'Text("Hi")'}
+        invalid = [
+            ({"version": 1, "views": [view, view]}, "Duplicate view"),
+            ({"version": 1, "views": [{"name": "lower", "body": "EmptyView()"}]}, "Invalid view name"),
+            ({"version": 1, "views": [{"name": "Greeting", "body": "EmptyView()", "properties": [
+                {"name": "value", "type": "string", "default": ""},
+                {"name": "value", "type": "string", "default": ""},
+            ]}]}, "Invalid or duplicate property"),
+            ({"version": 1, "views": [None]}, "Each view must be an object"),
+        ]
+        for schema, message in invalid:
+            with self.subTest(message=message):
+                result = self.run_generator(schema)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stderr)
+
+    def test_check_reports_stale_output(self):
+        schema = {"version": 1, "views": [{"name": "Greeting", "body": "EmptyView()"}]}
+        self.assertEqual(self.run_generator(schema).returncode, 0)
+        self.assertEqual(self.run_generator(schema, "--check").returncode, 0)
+        facade = self.root / "src/Microsoft.SwiftUI.Next/NextUI.g.cs"
+        facade.write_text("stale", encoding="utf-8")
+        result = self.run_generator(schema, "--check")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Generated files are missing or stale", result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

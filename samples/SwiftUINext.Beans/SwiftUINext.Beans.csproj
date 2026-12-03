@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-ios</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SupportedOSPlatformVersion>18.0</SupportedOSPlatformVersion>
+    <ApplicationId>com.microsoft.swiftuinext.beans.slice</ApplicationId>
+    <ApplicationTitle>Beans Slice</ApplicationTitle>
+    <AppBundleManifest>Info.plist</AppBundleManifest>
+    <IsPackable>false</IsPackable>
+    <BaristaNotesSource Condition="'$(BaristaNotesSource)' == ''">$(BARISTA_NOTES_SOURCE)</BaristaNotesSource>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Microsoft.SwiftUI.Next/Microsoft.SwiftUI.Next.csproj" />
+    <ProjectReference Include="../SwiftUINext.BaristaCore/SwiftUINext.BaristaCore.csproj" />
+  </ItemGroup>
+  <Target Name="RequireBaristaNotesSource" BeforeTargets="PrepareForBuild"
+          Condition="'$(BaristaNotesSource)' == '' or !Exists('$(BaristaNotesSource)/src/BaristaNotes.Core/BaristaNotes.Core.csproj')">
+    <Error Text="Set BaristaNotesSource or BARISTA_NOTES_SOURCE to a read-only BaristaNotes checkout." />
+  </Target>
+</Project>
