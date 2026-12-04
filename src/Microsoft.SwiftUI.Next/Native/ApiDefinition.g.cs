@@ -86,6 +86,9 @@ interface NXTDialogAction
     [Export("role")]
     string Role { get; set; }
 
+    [Export("isEnabled")]
+    bool IsEnabled { get; set; }
+
 }
 
 [BaseType(typeof(NSObject))]
@@ -160,6 +163,15 @@ interface NXTSearchToken
 
 }
 
+[BaseType(typeof(NSObject))]
+[DisableDefaultCtor]
+interface NXTWaveformBar
+{
+    [Export("height")]
+    double Height { get; set; }
+
+}
+
 [BaseType(typeof(NXTNode))]
 [DisableDefaultCtor]
 interface NXTMap
@@ -212,6 +224,21 @@ interface NXTMap
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setPinTapped:")]
     void SetPinTapped(Action<string> handler);
 
@@ -254,6 +281,21 @@ interface NXTText
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -289,6 +331,21 @@ interface NXTCaption
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -347,6 +404,21 @@ interface NXTTextField
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
@@ -404,6 +476,21 @@ interface NXTSecureField
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
@@ -445,6 +532,21 @@ interface NXTLabeledContent
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -488,6 +590,21 @@ interface NXTVStack
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -530,6 +647,21 @@ interface NXTHStack
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -571,6 +703,21 @@ interface NXTSpacer
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -623,6 +770,21 @@ interface NXTSymbol
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -661,6 +823,21 @@ interface NXTList
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("rowBackgroundLight")]
     string RowBackgroundLight { get; set; }
@@ -709,6 +886,12 @@ interface NXTList
 
     [Export("searchSuggestedTokens")]
     NXTSearchToken[] SearchSuggestedTokens { get; set; }
+
+    [Export("titleDisplayMode")]
+    string TitleDisplayMode { get; set; }
+
+    [Export("themedTitle")]
+    bool ThemedTitle { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -772,6 +955,21 @@ interface NXTButton
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("fillLight")]
     string FillLight { get; set; }
@@ -920,6 +1118,21 @@ interface NXTNavigation
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
 
@@ -977,6 +1190,21 @@ interface NXTPage
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("rowBackgroundLight")]
     string RowBackgroundLight { get; set; }
 
@@ -1024,6 +1252,12 @@ interface NXTPage
 
     [Export("searchSuggestedTokens")]
     NXTSearchToken[] SearchSuggestedTokens { get; set; }
+
+    [Export("titleDisplayMode")]
+    string TitleDisplayMode { get; set; }
+
+    [Export("themedTitle")]
+    bool ThemedTitle { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -1082,6 +1316,21 @@ interface NXTForm
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("rowBackgroundLight")]
     string RowBackgroundLight { get; set; }
 
@@ -1129,6 +1378,12 @@ interface NXTForm
 
     [Export("searchSuggestedTokens")]
     NXTSearchToken[] SearchSuggestedTokens { get; set; }
+
+    [Export("titleDisplayMode")]
+    string TitleDisplayMode { get; set; }
+
+    [Export("themedTitle")]
+    bool ThemedTitle { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -1196,6 +1451,21 @@ interface NXTSection
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("rowBackgroundLight")]
     string RowBackgroundLight { get; set; }
 
@@ -1256,6 +1526,21 @@ interface NXTToggle
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<bool> handler);
 
@@ -1310,6 +1595,21 @@ interface NXTSlider
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<double> handler);
 
@@ -1361,6 +1661,21 @@ interface NXTPicker
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
@@ -1411,6 +1726,21 @@ interface NXTProgress
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -1471,6 +1801,21 @@ interface NXTActionButton
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("fillLight")]
     string FillLight { get; set; }
@@ -1610,6 +1955,21 @@ interface NXTNavigationStack
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setPathChanged:")]
     void SetPathChanged(Action<double> handler);
 
@@ -1667,6 +2027,21 @@ interface NXTTabs
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
@@ -1723,6 +2098,21 @@ interface NXTTab
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -1786,6 +2176,21 @@ interface NXTSplitView
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("setVisibilityChanged:")]
     void SetVisibilityChanged(Action<string> handler);
@@ -1883,6 +2288,21 @@ interface NXTTheme
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setDynamicTypeChanged:")]
     void SetDynamicTypeChanged(Action<string> handler);
 
@@ -1934,6 +2354,9 @@ interface NXTStyledText
     [Export("scaled")]
     bool Scaled { get; set; }
 
+    [Export("strikethrough")]
+    bool Strikethrough { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -1957,6 +2380,21 @@ interface NXTStyledText
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -2021,6 +2459,21 @@ interface NXTGauge
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -2078,6 +2531,21 @@ interface NXTByteImage
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -2119,6 +2587,21 @@ interface NXTSheet
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("fillLight")]
     string FillLight { get; set; }
@@ -2231,6 +2714,21 @@ interface NXTCover
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("fillLight")]
     string FillLight { get; set; }
 
@@ -2342,6 +2840,21 @@ interface NXTToolbarItem
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -2383,6 +2896,21 @@ interface NXTToolbar
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -2434,6 +2962,21 @@ interface NXTSurface
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("fillLight")]
     string FillLight { get; set; }
@@ -2534,6 +3077,12 @@ interface NXTSurface
     [Export("searchSuggestedTokens")]
     NXTSearchToken[] SearchSuggestedTokens { get; set; }
 
+    [Export("titleDisplayMode")]
+    string TitleDisplayMode { get; set; }
+
+    [Export("themedTitle")]
+    bool ThemedTitle { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -2600,6 +3149,21 @@ interface NXTCircle
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -2653,6 +3217,21 @@ interface NXTVGrid
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -2711,6 +3290,21 @@ interface NXTScroll
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("tabBarHidden")]
     bool TabBarHidden { get; set; }
 
@@ -2749,6 +3343,12 @@ interface NXTScroll
 
     [Export("searchSuggestedTokens")]
     NXTSearchToken[] SearchSuggestedTokens { get; set; }
+
+    [Export("titleDisplayMode")]
+    string TitleDisplayMode { get; set; }
+
+    [Export("themedTitle")]
+    bool ThemedTitle { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -2813,6 +3413,21 @@ interface NXTConfirmationDialog
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setSelected:")]
     void SetSelected(Action<string> handler);
 
@@ -2872,6 +3487,21 @@ interface NXTAlert
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("setSelected:")]
     void SetSelected(Action<string> handler);
@@ -2933,6 +3563,21 @@ interface NXTMenu
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -2986,6 +3631,21 @@ interface NXTPhotosPicker
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("setPicked:")]
     void SetPicked(Action<NXTPhotoPick> handler);
@@ -3056,6 +3716,21 @@ interface NXTWebView
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setLoaded:")]
     void SetLoaded(Action<string> handler);
 
@@ -3119,6 +3794,21 @@ interface NXTTextEditor
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
@@ -3164,6 +3854,21 @@ interface NXTHScroll
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -3208,6 +3913,21 @@ interface NXTFitStack
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -3278,8 +3998,245 @@ interface NXTToast
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTBottomInset
+{
+    [Export("spacing")]
+    double Spacing { get; set; }
+
+    [Export("backgroundLight")]
+    string BackgroundLight { get; set; }
+
+    [Export("backgroundDark")]
+    string BackgroundDark { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTWaveform
+{
+    [Export("bars")]
+    NXTWaveformBar[] Bars { get; set; }
+
+    [Export("position")]
+    double Position { get; set; }
+
+    [Export("playedLight")]
+    string PlayedLight { get; set; }
+
+    [Export("playedDark")]
+    string PlayedDark { get; set; }
+
+    [Export("unplayedLight")]
+    string UnplayedLight { get; set; }
+
+    [Export("unplayedDark")]
+    string UnplayedDark { get; set; }
+
+    [Export("height")]
+    double Height { get; set; }
+
+    [Export("spacing")]
+    double Spacing { get; set; }
+
+    [Export("barRadius")]
+    double BarRadius { get; set; }
+
+    [Export("minimumBar")]
+    double MinimumBar { get; set; }
+
+    [Export("step")]
+    double Step { get; set; }
+
+    [Export("label")]
+    string Label { get; set; }
+
+    [Export("valueText")]
+    string ValueText { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
+    [Export("setSeeked:")]
+    void SetSeeked(Action<double> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTFlow
+{
+    [Export("spacing")]
+    double Spacing { get; set; }
+
+    [Export("lineSpacing")]
+    double LineSpacing { get; set; }
+
+    [Export("alignment")]
+    string Alignment { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -3321,6 +4278,9 @@ interface NXTFactory
 
     [Static, Export("searchToken")]
     NXTSearchToken SearchToken();
+
+    [Static, Export("waveformBar")]
+    NXTWaveformBar WaveformBar();
 
     [Static, Export("mapWithKey:")]
     NXTMap Map(string key);
@@ -3459,6 +4419,15 @@ interface NXTFactory
 
     [Static, Export("toastWithKey:")]
     NXTToast Toast(string key);
+
+    [Static, Export("bottomInsetWithKey:")]
+    NXTBottomInset BottomInset(string key);
+
+    [Static, Export("waveformWithKey:")]
+    NXTWaveform Waveform(string key);
+
+    [Static, Export("flowWithKey:")]
+    NXTFlow Flow(string key);
 
 }
 

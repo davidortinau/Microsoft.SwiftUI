@@ -588,6 +588,8 @@ protocol NextPageModel: AnyObject {
     var searchSuggestedTokens: [NXTSearchToken] { get }
     var searchChanged: ((String) -> Void)? { get }
     var searchTokensChanged: ((String) -> Void)? { get }
+    var titleDisplayMode: String { get }
+    var themedTitle: Bool { get }
 }
 
 /// A search token for `.searchable`. The id is the C# token identifier.
@@ -633,6 +635,55 @@ private func nextScheme(_ name: String) -> ColorScheme? {
     name == "light" ? .light : name == "dark" ? .dark : nil
 }
 
+/// The navigation title display mode and the theme-font title. A themed title uses the SwiftUI
+/// `.title` and `.largeTitle` toolbar placements (iOS 26), so no UIKit appearance is changed.
+struct NextTitleModifier: ViewModifier {
+    let page: NextPageModel
+    let title: String
+    @Environment(\.nextTypography) private var typography
+    @Environment(\.dynamicTypeSize) private var dynamicType
+
+    private var themed: Bool { page.themedTitle && !title.isEmpty }
+
+    private func titleText(_ points: Double, weight: Double) -> some View {
+        Text(verbatim: title)
+            .font(typography.font(size: points, weight: weight, heading: true, dynamicType: dynamicType))
+            .lineLimit(1)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    // An unset mode applies nothing, so a nested Surface or List does not replace the page's mode.
+    func body(content: Content) -> some View {
+        #if os(iOS)
+        if #available(iOS 26.0, *) {
+            content
+                .nextIf(!page.titleDisplayMode.isEmpty) { $0.toolbarTitleDisplayMode(mode) }
+                .toolbar {
+                    if themed {
+                        ToolbarItem(placement: .title) { titleText(17, weight: 600) }
+                        ToolbarItem(placement: .largeTitle) { titleText(34, weight: 700) }
+                    }
+                }
+        } else {
+            content.nextIf(!page.titleDisplayMode.isEmpty) { $0.toolbarTitleDisplayMode(mode) }
+        }
+        #else
+        content.nextIf(page.titleDisplayMode == "inline") { $0.toolbarTitleDisplayMode(.inline) }
+        #endif
+    }
+
+    #if os(iOS)
+    private var mode: ToolbarTitleDisplayMode {
+        switch page.titleDisplayMode {
+        case "inline": return .inline
+        case "large": return .large
+        case "inlineLarge": return .inlineLarge
+        default: return .automatic
+        }
+    }
+    #endif
+}
+
 struct NextPageModifier: ViewModifier {
     let page: NextPageModel
     @Environment(\.colorScheme) private var scheme
@@ -665,8 +716,9 @@ struct NextPageModifier: ViewModifier {
 }
 
 extension View {
-    func nextPage(_ page: NextPageModel) -> some View {
+    func nextPage(_ page: NextPageModel, title: String = "") -> some View {
         modifier(NextPageModifier(page: page))
+            .modifier(NextTitleModifier(page: page, title: title))
     }
 
     /// A grouped container background. An unset color keeps the system background.
@@ -676,8 +728,10 @@ extension View {
     }
 
     /// The row background from the row model, or from the nearest Form or List above it.
-    func nextRow(_ color: Color?, separator: String) -> some View {
-        listRowBackground(color)
+    /// A child with `rowBackgroundHidden` (for example a centered button row) draws no row fill.
+    func nextRow(_ color: Color?, separator: String, child: NXTNode? = nil) -> some View {
+        let hidden = (child as? NextCommonModel)?.rowBackgroundHidden ?? false
+        return listRowBackground(hidden ? Color.clear : color)
             .listRowSeparator(nextVisibility(separator))
     }
 }
@@ -945,6 +999,11 @@ protocol NextCommonModel: AnyObject {
     var swipeActions: [NXTSwipeAction] { get }
     var swipeAllowsFullSwipe: Bool { get }
     var swipeSelected: ((String) -> Void)? { get }
+    var opacity: Double { get }
+    var systemFont: Bool { get }
+    var layoutPriority: Double { get }
+    var fixedWidth: Bool { get }
+    var rowBackgroundHidden: Bool { get }
 }
 
 private struct NextCommonModifier: ViewModifier {
@@ -966,7 +1025,12 @@ private struct NextCommonModifier: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        swiped(combined(content))
+        swiped(combined(content
+            // systemFont: the node and its labels use the system font, not the Theme font.
+            .transformEnvironment(\.font) { font in if model.systemFont { font = nil } }
+            .fixedSize(horizontal: model.fixedWidth, vertical: false)))
+            .opacity(model.opacity)
+            .layoutPriority(model.layoutPriority)
             .accessibilityLabel(label, isEnabled: !spoken.isEmpty)
             .accessibilityAddTraits(model.accessibilitySelected ? .isSelected : [])
             .accessibilityHidden(model.accessibilityHidden)
@@ -982,7 +1046,7 @@ private struct NextCommonModifier: ViewModifier {
     /// An explicit label makes the node one accessibility element (a row reads as one item), with
     /// the node key as its identifier. Changing the label between empty and set changes view identity.
     @ViewBuilder
-    private func combined(_ content: Content) -> some View {
+    private func combined(_ content: some View) -> some View {
         if model.accessibilityText.isEmpty {
             content
         } else {
@@ -1061,5 +1125,72 @@ struct NextToastBanner: View {
         .onTapGesture(perform: dismiss)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
+    }
+}
+
+// MARK: Flow layout
+
+/// Places children left to right and starts a new line when the next child does not fit
+/// (the source ButtonGroup with wraps: true). Each child keeps its ideal size, up to the width.
+struct NextFlowLayout: Layout {
+    var spacing: Double
+    var lineSpacing: Double
+    var alignment: String
+
+    private struct Line { var indices: [Int] = []; var width = 0.0; var height = 0.0 }
+
+    private func lines(_ width: Double, _ subviews: Subviews) -> ([Line], [CGSize]) {
+        let sizes = subviews.map { $0.sizeThatFits(ProposedViewSize(width: width.isFinite ? width : nil, height: nil)) }
+        var result: [Line] = []
+        var line = Line()
+        for (index, size) in sizes.enumerated() {
+            let w = min(Double(size.width), width)
+            let needed = line.indices.isEmpty ? w : line.width + spacing + w
+            if !line.indices.isEmpty && needed > width {
+                result.append(line)
+                line = Line()
+            }
+            line.width = line.indices.isEmpty ? w : line.width + spacing + w
+            line.height = max(line.height, Double(size.height))
+            line.indices.append(index)
+        }
+        if !line.indices.isEmpty { result.append(line) }
+        return (result, sizes)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = Double(proposal.width ?? .infinity)
+        let (rows, _) = lines(width, subviews)
+        let height = rows.map(\.height).reduce(0, +) + lineSpacing * Double(max(rows.count - 1, 0))
+        let used = rows.map(\.width).max() ?? 0
+        return CGSize(width: width.isFinite ? width : used, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let (rows, sizes) = lines(Double(bounds.width), subviews)
+        var y = Double(bounds.minY)
+        for row in rows {
+            let free = Double(bounds.width) - row.width
+            var x = Double(bounds.minX) + (alignment == "center" ? free / 2 : alignment == "trailing" ? free : 0)
+            for index in row.indices {
+                let w = min(Double(sizes[index].width), Double(bounds.width))
+                let h = Double(sizes[index].height)
+                subviews[index].place(at: CGPoint(x: x, y: y + (row.height - h) / 2), anchor: .topLeading,
+                                      proposal: ProposedViewSize(width: w, height: h))
+                x += w + spacing
+            }
+            y += row.height + lineSpacing
+        }
+    }
+}
+
+extension View {
+    @ViewBuilder
+    func nextToolbarItemIdentity(_ identifier: String?) -> some View {
+        if let identifier {
+            self.accessibilityElement(children: .contain).accessibilityIdentifier(identifier)
+        } else {
+            self
+        }
     }
 }

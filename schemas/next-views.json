@@ -103,6 +103,11 @@
           "name": "role",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
         }
       ]
     },
@@ -205,6 +210,16 @@
           "name": "symbol",
           "type": "string",
           "default": ""
+        }
+      ]
+    },
+    {
+      "name": "WaveformBar",
+      "properties": [
+        {
+          "name": "height",
+          "type": "double",
+          "default": 0.0
         }
       ]
     }
@@ -473,6 +488,16 @@
           "name": "searchSuggestedTokens",
           "type": "SearchToken[]",
           "default": []
+        },
+        {
+          "name": "titleDisplayMode",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "themedTitle",
+          "type": "bool",
+          "default": false
         }
       ],
       "events": [
@@ -528,6 +553,31 @@
         },
         {
           "name": "swipeAllowsFullSwipe",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "opacity",
+          "type": "double",
+          "default": 1.0
+        },
+        {
+          "name": "systemFont",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "layoutPriority",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "fixedWidth",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "rowBackgroundHidden",
           "type": "bool",
           "default": false
         }
@@ -987,7 +1037,7 @@
       "body": [
         "List {",
         "    ForEach(model.children, id: \\.key) { child in",
-        "        nextRender(child).nextRow(rowColor, separator: model.rowSeparator)",
+        "        nextRender(child).nextRow(rowColor, separator: model.rowSeparator, child: child)",
         "    }",
         "}",
         ".listStyle(.plain)",
@@ -1134,7 +1184,7 @@
       "body": [
         "List {",
         "    ForEach(model.children, id: \\.key) { child in",
-        "        nextRender(child).nextRow(rowColor, separator: model.rowSeparator)",
+        "        nextRender(child).nextRow(rowColor, separator: model.rowSeparator, child: child)",
         "    }",
         "}",
         ".navigationTitle(model.title)",
@@ -1142,7 +1192,7 @@
         ".nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))",
         ".environment(\\.nextRowBackground, rowColor)",
         ".environment(\\.nextRowSeparator, model.rowSeparator)",
-        ".nextPage(model)"
+        ".nextPage(model, title: model.title)"
       ],
       "groups": [
         "rows",
@@ -1177,7 +1227,7 @@
       "body": [
         "Form {",
         "    ForEach(model.children, id: \\.key) { child in",
-        "        nextRender(child).nextRow(rowColor, separator: model.rowSeparator)",
+        "        nextRender(child).nextRow(rowColor, separator: model.rowSeparator, child: child)",
         "    }",
         "}",
         ".formStyle(.grouped)",
@@ -1186,7 +1236,7 @@
         ".nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))",
         ".environment(\\.nextRowBackground, rowColor)",
         ".environment(\\.nextRowSeparator, model.rowSeparator)",
-        ".nextPage(model)"
+        ".nextPage(model, title: model.title)"
       ],
       "groups": [
         "rows",
@@ -1236,7 +1286,7 @@
       "body": [
         "Section {",
         "    ForEach(model.children, id: \\.key) { child in",
-        "        nextRender(child).nextRow(rowColor, separator: separator)",
+        "        nextRender(child).nextRow(rowColor, separator: separator, child: child)",
         "    }",
         "} header: {",
         "    if !model.title.isEmpty {",
@@ -1530,6 +1580,9 @@
         "    Group {",
         "        if model.symbol.isEmpty {",
         "            Text(model.title)",
+        "        } else if model.title.isEmpty && !model.accessibilityText.isEmpty {",
+        "            // Icon-only: the toolbar and VoiceOver read the accessibility text, not the symbol name.",
+        "            Label(model.accessibilityText, systemImage: model.symbol).labelStyle(.iconOnly)",
         "        } else {",
         "            Label(model.title, systemImage: model.symbol)",
         "        }",
@@ -1993,6 +2046,11 @@
           "name": "scaled",
           "type": "bool",
           "default": false
+        },
+        {
+          "name": "strikethrough",
+          "type": "bool",
+          "default": false
         }
       ],
       "members": [
@@ -2011,6 +2069,7 @@
       "body": [
         "Text(verbatim: model.value)",
         "    .font(font)",
+        "    .strikethrough(model.strikethrough)",
         "    .lineSpacing(model.size > 0 && model.lineHeight > 1 ? points * (model.lineHeight - 1) : 0)",
         "    .nextForeground(palette.color(model.colorLight, model.colorDark, scheme))",
         "    .accessibilityIdentifier(model.key)"
@@ -2309,7 +2368,10 @@
         "    ForEach(model.children, id: \\.key) { child in",
         "        nextRender(child)",
         "    }",
-        "}"
+        "}",
+        "// One child keeps its own identifier, because the bar button collapses to that control.",
+        "// More than one child is exposed as a container with the item key.",
+        ".nextToolbarItemIdentity(model.children.count > 1 ? model.key : nil)"
       ]
     },
     {
@@ -2519,7 +2581,7 @@
         ".background(palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .clear)",
         ".navigationTitle(model.title)",
         ".accessibilityIdentifier(model.key)",
-        ".nextPage(model)"
+        ".nextPage(model, title: model.title)"
       ]
     },
     {
@@ -2586,6 +2648,7 @@
         ".confirmationDialog(Text(verbatim: model.title), isPresented: presented, titleVisibility: model.titleVisible ? .visible : .hidden) {",
         "    ForEach(model.actions, id: \\.identifier) { action in",
         "        Button(role: nextButtonRole(action.role)) { select(action) } label: { Text(verbatim: action.title) }",
+        "            .disabled(!action.isEnabled)",
         "            .accessibilityIdentifier(model.key + \".\" + action.identifier)",
         "    }",
         "} message: {",
@@ -2654,6 +2717,7 @@
         ".alert(Text(verbatim: model.title), isPresented: presented) {",
         "    ForEach(model.actions, id: \\.identifier) { action in",
         "        Button(role: nextButtonRole(action.role)) { select(action) } label: { Text(verbatim: action.title) }",
+        "            .disabled(!action.isEnabled)",
         "            .accessibilityIdentifier(model.key + \".\" + action.identifier)",
         "    }",
         "} message: {",
@@ -3070,6 +3134,194 @@
         "    }",
         "}",
         ".animation(.easeInOut(duration: 0.25), value: model.isPresented)"
+      ]
+    },
+    {
+      "name": "BottomInset",
+      "children": true,
+      "properties": [
+        {
+          "name": "spacing",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "backgroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "backgroundDark",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "members": [
+        "@Environment(\\.nextPalette) private var palette",
+        "@Environment(\\.colorScheme) private var scheme",
+        "// The first child is the content; the other children are pinned above the bottom safe area."
+      ],
+      "body": [
+        "Group {",
+        "    if let root = model.children.first {",
+        "        nextRender(root)",
+        "    } else {",
+        "        Color.clear",
+        "    }",
+        "}",
+        ".safeAreaInset(edge: .bottom, spacing: model.spacing) {",
+        "    VStack(spacing: 0) {",
+        "        ForEach(model.children.dropFirst(), id: \\.key) { child in nextRender(child) }",
+        "    }",
+        "    .frame(maxWidth: .infinity)",
+        "    .background(palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .clear)",
+        "    .accessibilityElement(children: .contain)",
+        "    .accessibilityIdentifier(model.key)",
+        "}"
+      ]
+    },
+    {
+      "name": "Waveform",
+      "properties": [
+        {
+          "name": "bars",
+          "type": "WaveformBar[]",
+          "default": []
+        },
+        {
+          "name": "position",
+          "type": "double",
+          "default": 0.0,
+          "controlled": true
+        },
+        {
+          "name": "playedLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "playedDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "unplayedLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "unplayedDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "height",
+          "type": "double",
+          "default": 60.0
+        },
+        {
+          "name": "spacing",
+          "type": "double",
+          "default": 2.0
+        },
+        {
+          "name": "barRadius",
+          "type": "double",
+          "default": 1.0
+        },
+        {
+          "name": "minimumBar",
+          "type": "double",
+          "default": 0.04
+        },
+        {
+          "name": "step",
+          "type": "double",
+          "default": 0.1
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "valueText",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "seeked",
+          "type": "double"
+        }
+      ],
+      "members": [
+        "@Environment(\\.nextPalette) private var palette",
+        "@Environment(\\.colorScheme) private var scheme",
+        "@State private var width = 0.0",
+        "// A bar is played when its start is at or before the position (source NativeShadowingWaveform.IsPlayed).",
+        "private func played(_ index: Int) -> Bool { Double(index) / Double(max(model.bars.count, 1)) <= model.position }",
+        "private func seek(_ fraction: Double) {",
+        "    let value = min(max(fraction, 0), 1)",
+        "    model.position = value",
+        "    model.seeked?(value)",
+        "}"
+      ],
+      "body": [
+        "HStack(alignment: .center, spacing: model.spacing) {",
+        "    ForEach(Array(model.bars.enumerated()), id: \\.offset) { index, bar in",
+        "        RoundedRectangle(cornerRadius: model.barRadius)",
+        "            .fill(played(index)",
+        "                  ? palette.color(model.playedLight, model.playedDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.tint)",
+        "                  : palette.color(model.unplayedLight, model.unplayedDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.tertiary))",
+        "            .frame(height: max(model.minimumBar, bar.height) * model.height)",
+        "            .frame(maxWidth: .infinity)",
+        "    }",
+        "}",
+        ".frame(maxWidth: .infinity, minHeight: model.height, maxHeight: model.height)",
+        ".contentShape(Rectangle())",
+        ".onGeometryChange(for: Double.self) { $0.size.width } action: { width = $0 }",
+        ".gesture(SpatialTapGesture().onEnded { value in if width > 0 { seek(value.location.x / width) } })",
+        ".accessibilityElement()",
+        ".accessibilityLabel(Text(verbatim: model.label))",
+        ".accessibilityValue(Text(verbatim: model.valueText.isEmpty ? \"\\(Int((model.position * 100).rounded())) percent\" : model.valueText))",
+        ".accessibilityAdjustableAction { direction in",
+        "    switch direction {",
+        "    case .increment: seek(model.position + model.step)",
+        "    case .decrement: seek(model.position - model.step)",
+        "    @unknown default: break",
+        "    }",
+        "}",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Flow",
+      "children": true,
+      "properties": [
+        {
+          "name": "spacing",
+          "type": "double",
+          "default": 8.0
+        },
+        {
+          "name": "lineSpacing",
+          "type": "double",
+          "default": 8.0
+        },
+        {
+          "name": "alignment",
+          "type": "string",
+          "default": "leading"
+        }
+      ],
+      "body": [
+        "NextFlowLayout(spacing: model.spacing, lineSpacing: model.lineSpacing, alignment: model.alignment) {",
+        "    ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "}",
+        ".accessibilityElement(children: .contain)",
+        ".accessibilityIdentifier(model.key)"
       ]
     }
   ]

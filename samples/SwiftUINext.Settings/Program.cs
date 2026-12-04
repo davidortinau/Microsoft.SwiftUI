@@ -42,6 +42,15 @@ public static class Program
             GC.KeepAlive(controls);
             return;
         }
+        // -NextScreen parity shows the .9 SentenceStudio parity items.
+        if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "parity")
+        {
+            var parity = new ParityScreen();
+            NextApplication.Run(parity.Root);
+            GC.KeepAlive(parity);
+            return;
+        }
+
         // -NextScreen vocab shows the slice 6 Vocabulary and Minimal Pairs sample.
         if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "vocab")
         {
