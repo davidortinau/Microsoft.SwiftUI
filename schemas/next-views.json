@@ -147,6 +147,66 @@
           "default": ""
         }
       ]
+    },
+    {
+      "name": "SwipeAction",
+      "properties": [
+        {
+          "name": "identifier",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tintLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tintDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "edge",
+          "type": "string",
+          "default": "trailing"
+        }
+      ]
+    },
+    {
+      "name": "SearchToken",
+      "properties": [
+        {
+          "name": "identifier",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "default": ""
+        }
+      ]
     }
   ],
   "propertyGroups": {
@@ -382,6 +442,100 @@
           "name": "tabBarColorScheme",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "navigationSubtitle",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "searchEnabled",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "searchText",
+          "type": "string",
+          "default": "",
+          "controlled": true
+        },
+        {
+          "name": "searchPrompt",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "searchTokens",
+          "type": "SearchToken[]",
+          "default": []
+        },
+        {
+          "name": "searchSuggestedTokens",
+          "type": "SearchToken[]",
+          "default": []
+        }
+      ],
+      "events": [
+        {
+          "name": "searchChanged",
+          "type": "string"
+        },
+        {
+          "name": "searchTokensChanged",
+          "type": "string"
+        }
+      ]
+    },
+    "common": {
+      "protocol": "NextCommonModel",
+      "modifier": "nextCommon",
+      "allViews": true,
+      "properties": [
+        {
+          "name": "accessibilityText",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "accessibilitySelected",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "accessibilityHidden",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "speechLanguage",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "announcement",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "announcementRequest",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "swipeActions",
+          "type": "SwipeAction[]",
+          "default": []
+        },
+        {
+          "name": "swipeAllowsFullSwipe",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "events": [
+        {
+          "name": "swipeSelected",
+          "type": "string"
         }
       ]
     }
@@ -2702,6 +2856,220 @@
         "}",
         ".frame(height: model.height > 0 ? model.height : nil)",
         ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "TextEditor",
+      "properties": [
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "",
+          "controlled": true
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "placeholderColorLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "placeholderColorDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "minHeight",
+          "type": "double",
+          "default": 120.0
+        },
+        {
+          "name": "focused",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "events": [
+        {
+          "name": "changed",
+          "type": "string"
+        },
+        {
+          "name": "focusChanged",
+          "type": "bool"
+        }
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.nextPalette) private var palette"
+      ],
+      "body": [
+        "TextEditor(text: Binding(",
+        "    get: { model.value },",
+        "    set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }",
+        "))",
+        ".frame(minHeight: model.minHeight > 0 ? model.minHeight : nil)",
+        ".overlay(alignment: .topLeading) {",
+        "    if model.value.isEmpty && !model.placeholder.isEmpty {",
+        "        Text(verbatim: model.placeholder)",
+        "            .foregroundStyle(palette.color(model.placeholderColorLight, model.placeholderColorDark, scheme) ?? Color.secondary)",
+        "            .padding(.top, 8).padding(.leading, 5)",
+        "            .allowsHitTesting(false)",
+        "            .accessibilityHidden(true)",
+        "    }",
+        "}",
+        ".disabled(!model.isEnabled)",
+        ".nextFocus(model.focused) { model.focused = $0; model.focusChanged?($0) }",
+        ".accessibilityLabel(Text(verbatim: model.placeholder))",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "HScroll",
+      "children": true,
+      "properties": [
+        {
+          "name": "spacing",
+          "type": "double",
+          "default": 8.0
+        },
+        {
+          "name": "showsIndicators",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": [
+        "ScrollView(.horizontal) {",
+        "    HStack(spacing: model.spacing) {",
+        "        ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "    }",
+        "}",
+        ".scrollIndicators(model.showsIndicators ? .automatic : .hidden)",
+        ".accessibilityElement(children: .contain)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "FitStack",
+      "children": true,
+      "properties": [
+        {
+          "name": "spacing",
+          "type": "double",
+          "default": 8.0
+        }
+      ],
+      "body": [
+        "ViewThatFits(in: .horizontal) {",
+        "    HStack(alignment: .top, spacing: model.spacing) {",
+        "        ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "    }",
+        "    VStack(alignment: .leading, spacing: model.spacing) {",
+        "        ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "    }",
+        "}",
+        ".accessibilityElement(children: .contain)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Toast",
+      "children": true,
+      "properties": [
+        {
+          "name": "message",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "isPresented",
+          "type": "bool",
+          "default": false,
+          "controlled": true
+        },
+        {
+          "name": "duration",
+          "type": "double",
+          "default": 3.0
+        },
+        {
+          "name": "edge",
+          "type": "string",
+          "default": "bottom"
+        },
+        {
+          "name": "backgroundLight",
+          "type": "string",
+          "default": "#323232"
+        },
+        {
+          "name": "backgroundDark",
+          "type": "string",
+          "default": "#E6E6E6"
+        },
+        {
+          "name": "foregroundLight",
+          "type": "string",
+          "default": "#FFFFFF"
+        },
+        {
+          "name": "foregroundDark",
+          "type": "string",
+          "default": "#000000"
+        }
+      ],
+      "events": [
+        {
+          "name": "dismissed",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.nextPalette) private var palette"
+      ],
+      "body": [
+        "ZStack {",
+        "    ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "}",
+        ".frame(maxWidth: .infinity, maxHeight: .infinity)",
+        ".accessibilityIdentifier(model.key)",
+        ".overlay(alignment: model.edge == \"top\" ? .top : .bottom) {",
+        "    if model.isPresented {",
+        "        NextToastBanner(message: model.message, symbol: model.symbol,",
+        "                        background: palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .black,",
+        "                        foreground: palette.color(model.foregroundLight, model.foregroundDark, scheme) ?? .white) {",
+        "            model.isPresented = false",
+        "            model.dismissed?(\"tap\")",
+        "        }",
+        "        .accessibilityIdentifier(model.key + \".toast\")",
+        "        .transition(.move(edge: model.edge == \"top\" ? .top : .bottom).combined(with: .opacity))",
+        "        .task(id: model.message) {",
+        "            AccessibilityNotification.Announcement(model.message).post()",
+        "            guard model.duration > 0 else { return }",
+        "            try? await Task.sleep(for: .seconds(model.duration))",
+        "            guard !Task.isCancelled, model.isPresented else { return }",
+        "            model.isPresented = false",
+        "            model.dismissed?(\"timeout\")",
+        "        }",
+        "    }",
+        "}",
+        ".animation(.easeInOut(duration: 0.25), value: model.isPresented)"
       ]
     }
   ]

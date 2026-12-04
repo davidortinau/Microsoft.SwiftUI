@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		3BF85BA39D3E6DA6C3D5ED4C /* QuizSettingsMacTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65FA7FA5E8EF9722791FFD8C /* QuizSettingsMacTests.swift */; };
 		3F990D520758A034A0BD1582 /* Slice2Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57F85B0D7432455F52223408 /* Slice2Tests.swift */; };
+		4FAC6D00A489CE624FAD287D /* VocabTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27447BCEBC78D74891A72AA2 /* VocabTests.swift */; };
 		6E1BBF1E3C3051484C8D05BA /* Slice1Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A163537E809FF2DE0C112A8A /* Slice1Tests.swift */; };
 		885BA41CFAFA0590E1E99E16 /* NextShellSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8330188BEE2CC90247C35BCF /* NextShellSupport.swift */; };
 		8E35BB649EE1045E2FA20AEB /* QuizSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A42470D7E47C3FFCEB83A4E2 /* QuizSettingsTests.swift */; };
@@ -18,6 +19,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		27447BCEBC78D74891A72AA2 /* VocabTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VocabTests.swift; sourceTree = "<group>"; };
 		40123EC094EF3434BF3C2D1D /* SettingsTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SettingsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		57F85B0D7432455F52223408 /* Slice2Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Slice2Tests.swift; sourceTree = "<group>"; };
 		65FA7FA5E8EF9722791FFD8C /* QuizSettingsMacTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizSettingsMacTests.swift; sourceTree = "<group>"; };
@@ -50,6 +52,7 @@
 				A163537E809FF2DE0C112A8A /* Slice1Tests.swift */,
 				57F85B0D7432455F52223408 /* Slice2Tests.swift */,
 				BEBE1875C9BFE9CC986CAAEF /* StylingTests.swift */,
+				27447BCEBC78D74891A72AA2 /* VocabTests.swift */,
 				F9E76AC35707D3179988DD7E /* WebTests.swift */,
 				5E0349B3D6AB9EE9CBD04B26 /* Products */,
 			);
@@ -145,6 +148,7 @@
 				6E1BBF1E3C3051484C8D05BA /* Slice1Tests.swift in Sources */,
 				3F990D520758A034A0BD1582 /* Slice2Tests.swift in Sources */,
 				E669CE00E76C25BBB6D80FEC /* StylingTests.swift in Sources */,
+				4FAC6D00A489CE624FAD287D /* VocabTests.swift in Sources */,
 				ED0076E61E0B4ABE936AC3E6 /* WebTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -32,6 +32,16 @@ public static class NextDefaults
     public static double ScriptResultRequest => 0.0;
     public static string ScriptResultValue => "";
     public static string ScriptResultError => "";
+    public static string SwipeActionIdentifier => "";
+    public static string SwipeActionTitle => "";
+    public static string SwipeActionSymbol => "";
+    public static string SwipeActionRole => "";
+    public static string SwipeActionTintLight => "";
+    public static string SwipeActionTintDark => "";
+    public static string SwipeActionEdge => "trailing";
+    public static string SearchTokenIdentifier => "";
+    public static string SearchTokenTitle => "";
+    public static string SearchTokenSymbol => "";
     public static MapPin[] MapPins => System.Array.Empty<MapPin>();
     public static string MapSelectedId => "";
     public static string MapResetToken => "";
@@ -40,8 +50,32 @@ public static class NextDefaults
     public static double MapLatitudeSpan => 1.0;
     public static double MapLongitudeSpan => 1.0;
     public static double MapHeight => 320.0;
+    public static string MapAccessibilityText => "";
+    public static bool MapAccessibilitySelected => false;
+    public static bool MapAccessibilityHidden => false;
+    public static string MapSpeechLanguage => "";
+    public static string MapAnnouncement => "";
+    public static double MapAnnouncementRequest => 0.0;
+    public static SwipeAction[] MapSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool MapSwipeAllowsFullSwipe => false;
     public static string TextValue => "";
+    public static string TextAccessibilityText => "";
+    public static bool TextAccessibilitySelected => false;
+    public static bool TextAccessibilityHidden => false;
+    public static string TextSpeechLanguage => "";
+    public static string TextAnnouncement => "";
+    public static double TextAnnouncementRequest => 0.0;
+    public static SwipeAction[] TextSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool TextSwipeAllowsFullSwipe => false;
     public static string CaptionValue => "";
+    public static string CaptionAccessibilityText => "";
+    public static bool CaptionAccessibilitySelected => false;
+    public static bool CaptionAccessibilityHidden => false;
+    public static string CaptionSpeechLanguage => "";
+    public static string CaptionAnnouncement => "";
+    public static double CaptionAnnouncementRequest => 0.0;
+    public static SwipeAction[] CaptionSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool CaptionSwipeAllowsFullSwipe => false;
     public static string TextFieldPlaceholder => "";
     public static string TextFieldValue => "";
     public static bool TextFieldIsEnabled => true;
@@ -50,21 +84,85 @@ public static class NextDefaults
     public static bool TextFieldMultiline => false;
     public static double TextFieldMinHeight => 0.0;
     public static bool TextFieldFocused => false;
+    public static string TextFieldAccessibilityText => "";
+    public static bool TextFieldAccessibilitySelected => false;
+    public static bool TextFieldAccessibilityHidden => false;
+    public static string TextFieldSpeechLanguage => "";
+    public static string TextFieldAnnouncement => "";
+    public static double TextFieldAnnouncementRequest => 0.0;
+    public static SwipeAction[] TextFieldSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool TextFieldSwipeAllowsFullSwipe => false;
     public static string SecureFieldPlaceholder => "";
     public static string SecureFieldValue => "";
     public static bool SecureFieldIsEnabled => true;
     public static bool SecureFieldRevealed => false;
     public static string SecureFieldContentType => "";
     public static bool SecureFieldFocused => false;
+    public static string SecureFieldAccessibilityText => "";
+    public static bool SecureFieldAccessibilitySelected => false;
+    public static bool SecureFieldAccessibilityHidden => false;
+    public static string SecureFieldSpeechLanguage => "";
+    public static string SecureFieldAnnouncement => "";
+    public static double SecureFieldAnnouncementRequest => 0.0;
+    public static SwipeAction[] SecureFieldSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool SecureFieldSwipeAllowsFullSwipe => false;
     public static string LabeledContentTitle => "";
+    public static string LabeledContentAccessibilityText => "";
+    public static bool LabeledContentAccessibilitySelected => false;
+    public static bool LabeledContentAccessibilityHidden => false;
+    public static string LabeledContentSpeechLanguage => "";
+    public static string LabeledContentAnnouncement => "";
+    public static double LabeledContentAnnouncementRequest => 0.0;
+    public static SwipeAction[] LabeledContentSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool LabeledContentSwipeAllowsFullSwipe => false;
+    public static string VStackAccessibilityText => "";
+    public static bool VStackAccessibilitySelected => false;
+    public static bool VStackAccessibilityHidden => false;
+    public static string VStackSpeechLanguage => "";
+    public static string VStackAnnouncement => "";
+    public static double VStackAnnouncementRequest => 0.0;
+    public static SwipeAction[] VStackSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool VStackSwipeAllowsFullSwipe => false;
+    public static string HStackAccessibilityText => "";
+    public static bool HStackAccessibilitySelected => false;
+    public static bool HStackAccessibilityHidden => false;
+    public static string HStackSpeechLanguage => "";
+    public static string HStackAnnouncement => "";
+    public static double HStackAnnouncementRequest => 0.0;
+    public static SwipeAction[] HStackSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool HStackSwipeAllowsFullSwipe => false;
+    public static string SpacerAccessibilityText => "";
+    public static bool SpacerAccessibilitySelected => false;
+    public static bool SpacerAccessibilityHidden => false;
+    public static string SpacerSpeechLanguage => "";
+    public static string SpacerAnnouncement => "";
+    public static double SpacerAnnouncementRequest => 0.0;
+    public static SwipeAction[] SpacerSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool SpacerSwipeAllowsFullSwipe => false;
     public static string SymbolName => "";
     public static string SymbolColorLight => "";
     public static string SymbolColorDark => "";
     public static double SymbolSize => 0.0;
     public static double SymbolWeight => 400.0;
     public static string SymbolRenderingMode => "";
+    public static string SymbolAccessibilityText => "";
+    public static bool SymbolAccessibilitySelected => false;
+    public static bool SymbolAccessibilityHidden => false;
+    public static string SymbolSpeechLanguage => "";
+    public static string SymbolAnnouncement => "";
+    public static double SymbolAnnouncementRequest => 0.0;
+    public static SwipeAction[] SymbolSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool SymbolSwipeAllowsFullSwipe => false;
     public static string ListBackgroundLight => "";
     public static string ListBackgroundDark => "";
+    public static string ListAccessibilityText => "";
+    public static bool ListAccessibilitySelected => false;
+    public static bool ListAccessibilityHidden => false;
+    public static string ListSpeechLanguage => "";
+    public static string ListAnnouncement => "";
+    public static double ListAnnouncementRequest => 0.0;
+    public static SwipeAction[] ListSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool ListSwipeAllowsFullSwipe => false;
     public static string ListRowBackgroundLight => "";
     public static string ListRowBackgroundDark => "";
     public static string ListRowSeparator => "";
@@ -75,11 +173,25 @@ public static class NextDefaults
     public static string ListTabBarBackgroundLight => "";
     public static string ListTabBarBackgroundDark => "";
     public static string ListTabBarColorScheme => "";
+    public static string ListNavigationSubtitle => "";
+    public static bool ListSearchEnabled => false;
+    public static string ListSearchText => "";
+    public static string ListSearchPrompt => "";
+    public static SearchToken[] ListSearchTokens => System.Array.Empty<SearchToken>();
+    public static SearchToken[] ListSearchSuggestedTokens => System.Array.Empty<SearchToken>();
     public static string ButtonStyle => "plain";
     public static string ButtonRole => "";
     public static string ButtonTintLight => "";
     public static string ButtonTintDark => "";
     public static bool ButtonIsEnabled => true;
+    public static string ButtonAccessibilityText => "";
+    public static bool ButtonAccessibilitySelected => false;
+    public static bool ButtonAccessibilityHidden => false;
+    public static string ButtonSpeechLanguage => "";
+    public static string ButtonAnnouncement => "";
+    public static double ButtonAnnouncementRequest => 0.0;
+    public static SwipeAction[] ButtonSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool ButtonSwipeAllowsFullSwipe => false;
     public static string ButtonFillLight => "";
     public static string ButtonFillDark => "";
     public static string ButtonBorderLight => "";
@@ -114,9 +226,25 @@ public static class NextDefaults
     public static double ButtonFontWeight => 0.0;
     public static bool ButtonFontHeading => false;
     public static string NavigationTitle => "";
+    public static string NavigationAccessibilityText => "";
+    public static bool NavigationAccessibilitySelected => false;
+    public static bool NavigationAccessibilityHidden => false;
+    public static string NavigationSpeechLanguage => "";
+    public static string NavigationAnnouncement => "";
+    public static double NavigationAnnouncementRequest => 0.0;
+    public static SwipeAction[] NavigationSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool NavigationSwipeAllowsFullSwipe => false;
     public static string PageTitle => "";
     public static string PageBackgroundLight => "";
     public static string PageBackgroundDark => "";
+    public static string PageAccessibilityText => "";
+    public static bool PageAccessibilitySelected => false;
+    public static bool PageAccessibilityHidden => false;
+    public static string PageSpeechLanguage => "";
+    public static string PageAnnouncement => "";
+    public static double PageAnnouncementRequest => 0.0;
+    public static SwipeAction[] PageSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool PageSwipeAllowsFullSwipe => false;
     public static string PageRowBackgroundLight => "";
     public static string PageRowBackgroundDark => "";
     public static string PageRowSeparator => "";
@@ -127,9 +255,23 @@ public static class NextDefaults
     public static string PageTabBarBackgroundLight => "";
     public static string PageTabBarBackgroundDark => "";
     public static string PageTabBarColorScheme => "";
+    public static string PageNavigationSubtitle => "";
+    public static bool PageSearchEnabled => false;
+    public static string PageSearchText => "";
+    public static string PageSearchPrompt => "";
+    public static SearchToken[] PageSearchTokens => System.Array.Empty<SearchToken>();
+    public static SearchToken[] PageSearchSuggestedTokens => System.Array.Empty<SearchToken>();
     public static string FormTitle => "";
     public static string FormBackgroundLight => "";
     public static string FormBackgroundDark => "";
+    public static string FormAccessibilityText => "";
+    public static bool FormAccessibilitySelected => false;
+    public static bool FormAccessibilityHidden => false;
+    public static string FormSpeechLanguage => "";
+    public static string FormAnnouncement => "";
+    public static double FormAnnouncementRequest => 0.0;
+    public static SwipeAction[] FormSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool FormSwipeAllowsFullSwipe => false;
     public static string FormRowBackgroundLight => "";
     public static string FormRowBackgroundDark => "";
     public static string FormRowSeparator => "";
@@ -140,34 +282,80 @@ public static class NextDefaults
     public static string FormTabBarBackgroundLight => "";
     public static string FormTabBarBackgroundDark => "";
     public static string FormTabBarColorScheme => "";
+    public static string FormNavigationSubtitle => "";
+    public static bool FormSearchEnabled => false;
+    public static string FormSearchText => "";
+    public static string FormSearchPrompt => "";
+    public static SearchToken[] FormSearchTokens => System.Array.Empty<SearchToken>();
+    public static SearchToken[] FormSearchSuggestedTokens => System.Array.Empty<SearchToken>();
     public static string SectionTitle => "";
     public static double SectionHeaderSize => 0.0;
     public static double SectionHeaderWeight => 400.0;
     public static bool SectionHeaderHeading => false;
     public static string SectionHeaderColorLight => "";
     public static string SectionHeaderColorDark => "";
+    public static string SectionAccessibilityText => "";
+    public static bool SectionAccessibilitySelected => false;
+    public static bool SectionAccessibilityHidden => false;
+    public static string SectionSpeechLanguage => "";
+    public static string SectionAnnouncement => "";
+    public static double SectionAnnouncementRequest => 0.0;
+    public static SwipeAction[] SectionSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool SectionSwipeAllowsFullSwipe => false;
     public static string SectionRowBackgroundLight => "";
     public static string SectionRowBackgroundDark => "";
     public static string SectionRowSeparator => "";
     public static string ToggleTitle => "";
     public static bool ToggleIsOn => false;
     public static bool ToggleIsEnabled => true;
+    public static string ToggleAccessibilityText => "";
+    public static bool ToggleAccessibilitySelected => false;
+    public static bool ToggleAccessibilityHidden => false;
+    public static string ToggleSpeechLanguage => "";
+    public static string ToggleAnnouncement => "";
+    public static double ToggleAnnouncementRequest => 0.0;
+    public static SwipeAction[] ToggleSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool ToggleSwipeAllowsFullSwipe => false;
     public static string SliderTitle => "";
     public static double SliderValue => 0.0;
     public static double SliderMinimum => 0.0;
     public static double SliderMaximum => 1.0;
     public static double SliderStep => 0.0;
     public static bool SliderIsEnabled => true;
+    public static string SliderAccessibilityText => "";
+    public static bool SliderAccessibilitySelected => false;
+    public static bool SliderAccessibilityHidden => false;
+    public static string SliderSpeechLanguage => "";
+    public static string SliderAnnouncement => "";
+    public static double SliderAnnouncementRequest => 0.0;
+    public static SwipeAction[] SliderSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool SliderSwipeAllowsFullSwipe => false;
     public static string PickerTitle => "";
     public static PickerOption[] PickerOptions => System.Array.Empty<PickerOption>();
     public static string PickerSelection => "";
     public static string PickerStyle => "menu";
     public static bool PickerIsEnabled => true;
+    public static string PickerAccessibilityText => "";
+    public static bool PickerAccessibilitySelected => false;
+    public static bool PickerAccessibilityHidden => false;
+    public static string PickerSpeechLanguage => "";
+    public static string PickerAnnouncement => "";
+    public static double PickerAnnouncementRequest => 0.0;
+    public static SwipeAction[] PickerSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool PickerSwipeAllowsFullSwipe => false;
     public static string ProgressTitle => "";
     public static double ProgressValue => -1.0;
     public static double ProgressTotal => 1.0;
     public static string ProgressTintLight => "";
     public static string ProgressTintDark => "";
+    public static string ProgressAccessibilityText => "";
+    public static bool ProgressAccessibilitySelected => false;
+    public static bool ProgressAccessibilityHidden => false;
+    public static string ProgressSpeechLanguage => "";
+    public static string ProgressAnnouncement => "";
+    public static double ProgressAnnouncementRequest => 0.0;
+    public static SwipeAction[] ProgressSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool ProgressSwipeAllowsFullSwipe => false;
     public static string ActionButtonTitle => "";
     public static string ActionButtonSymbol => "";
     public static bool ActionButtonIsEnabled => true;
@@ -177,6 +365,14 @@ public static class NextDefaults
     public static string ActionButtonTintDark => "";
     public static string ActionButtonControlSize => "regular";
     public static bool ActionButtonFullWidth => false;
+    public static string ActionButtonAccessibilityText => "";
+    public static bool ActionButtonAccessibilitySelected => false;
+    public static bool ActionButtonAccessibilityHidden => false;
+    public static string ActionButtonSpeechLanguage => "";
+    public static string ActionButtonAnnouncement => "";
+    public static double ActionButtonAnnouncementRequest => 0.0;
+    public static SwipeAction[] ActionButtonSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool ActionButtonSwipeAllowsFullSwipe => false;
     public static string ActionButtonFillLight => "";
     public static string ActionButtonFillDark => "";
     public static string ActionButtonBorderLight => "";
@@ -211,13 +407,37 @@ public static class NextDefaults
     public static double ActionButtonFontWeight => 0.0;
     public static bool ActionButtonFontHeading => false;
     public static bool NavigationStackCanGoBack => true;
+    public static string NavigationStackAccessibilityText => "";
+    public static bool NavigationStackAccessibilitySelected => false;
+    public static bool NavigationStackAccessibilityHidden => false;
+    public static string NavigationStackSpeechLanguage => "";
+    public static string NavigationStackAnnouncement => "";
+    public static double NavigationStackAnnouncementRequest => 0.0;
+    public static SwipeAction[] NavigationStackSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool NavigationStackSwipeAllowsFullSwipe => false;
     public static string TabsSelection => "";
     public static string TabsStyle => "automatic";
     public static string TabsMinimizeBehavior => "";
+    public static string TabsAccessibilityText => "";
+    public static bool TabsAccessibilitySelected => false;
+    public static bool TabsAccessibilityHidden => false;
+    public static string TabsSpeechLanguage => "";
+    public static string TabsAnnouncement => "";
+    public static double TabsAnnouncementRequest => 0.0;
+    public static SwipeAction[] TabsSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool TabsSwipeAllowsFullSwipe => false;
     public static string TabTitle => "";
     public static string TabSymbol => "";
     public static string TabRole => "";
     public static bool TabHidden => false;
+    public static string TabAccessibilityText => "";
+    public static bool TabAccessibilitySelected => false;
+    public static bool TabAccessibilityHidden => false;
+    public static string TabSpeechLanguage => "";
+    public static string TabAnnouncement => "";
+    public static double TabAnnouncementRequest => 0.0;
+    public static SwipeAction[] TabSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool TabSwipeAllowsFullSwipe => false;
     public static string SplitViewColumnVisibility => "automatic";
     public static string SplitViewPreferredCompactColumn => "sidebar";
     public static string SplitViewStyle => "automatic";
@@ -225,6 +445,14 @@ public static class NextDefaults
     public static double SplitViewSidebarMinWidth => 0.0;
     public static double SplitViewSidebarIdealWidth => 0.0;
     public static double SplitViewSidebarMaxWidth => 0.0;
+    public static string SplitViewAccessibilityText => "";
+    public static bool SplitViewAccessibilitySelected => false;
+    public static bool SplitViewAccessibilityHidden => false;
+    public static string SplitViewSpeechLanguage => "";
+    public static string SplitViewAnnouncement => "";
+    public static double SplitViewAnnouncementRequest => 0.0;
+    public static SwipeAction[] SplitViewSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool SplitViewSwipeAllowsFullSwipe => false;
     public static string ThemeTintLight => "";
     public static string ThemeTintDark => "";
     public static string ThemeForegroundLight => "";
@@ -241,6 +469,14 @@ public static class NextDefaults
     public static string ThemeHeadingBoldFontName => "";
     public static double ThemeFontScale => 1.0;
     public static double ThemeBodySize => 17.0;
+    public static string ThemeAccessibilityText => "";
+    public static bool ThemeAccessibilitySelected => false;
+    public static bool ThemeAccessibilityHidden => false;
+    public static string ThemeSpeechLanguage => "";
+    public static string ThemeAnnouncement => "";
+    public static double ThemeAnnouncementRequest => 0.0;
+    public static SwipeAction[] ThemeSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool ThemeSwipeAllowsFullSwipe => false;
     public static string StyledTextValue => "";
     public static double StyledTextSize => 0.0;
     public static double StyledTextWeight => 400.0;
@@ -250,6 +486,14 @@ public static class NextDefaults
     public static string StyledTextColorDark => "";
     public static bool StyledTextHeading => false;
     public static bool StyledTextScaled => false;
+    public static string StyledTextAccessibilityText => "";
+    public static bool StyledTextAccessibilitySelected => false;
+    public static bool StyledTextAccessibilityHidden => false;
+    public static string StyledTextSpeechLanguage => "";
+    public static string StyledTextAnnouncement => "";
+    public static double StyledTextAnnouncementRequest => 0.0;
+    public static SwipeAction[] StyledTextSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool StyledTextSwipeAllowsFullSwipe => false;
     public static double GaugeValue => 0.0;
     public static double GaugeMinimum => 0.0;
     public static double GaugeMaximum => 1.0;
@@ -260,6 +504,14 @@ public static class NextDefaults
     public static double GaugeLineWidth => 6.0;
     public static string GaugeTintLight => "";
     public static string GaugeTintDark => "";
+    public static string GaugeAccessibilityText => "";
+    public static bool GaugeAccessibilitySelected => false;
+    public static bool GaugeAccessibilityHidden => false;
+    public static string GaugeSpeechLanguage => "";
+    public static string GaugeAnnouncement => "";
+    public static double GaugeAnnouncementRequest => 0.0;
+    public static SwipeAction[] GaugeSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool GaugeSwipeAllowsFullSwipe => false;
     public static byte[] ByteImageData => System.Array.Empty<byte>();
     public static string ByteImageContentMode => "fit";
     public static double ByteImageWidth => 0.0;
@@ -268,9 +520,25 @@ public static class NextDefaults
     public static string ByteImagePlaceholderSymbol => "photo";
     public static bool ByteImageZoomable => false;
     public static string ByteImageLabel => "";
+    public static string ByteImageAccessibilityText => "";
+    public static bool ByteImageAccessibilitySelected => false;
+    public static bool ByteImageAccessibilityHidden => false;
+    public static string ByteImageSpeechLanguage => "";
+    public static string ByteImageAnnouncement => "";
+    public static double ByteImageAnnouncementRequest => 0.0;
+    public static SwipeAction[] ByteImageSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool ByteImageSwipeAllowsFullSwipe => false;
     public static string SheetDetents => "large";
     public static string SheetDragIndicator => "automatic";
     public static bool SheetDismissDisabled => false;
+    public static string SheetAccessibilityText => "";
+    public static bool SheetAccessibilitySelected => false;
+    public static bool SheetAccessibilityHidden => false;
+    public static string SheetSpeechLanguage => "";
+    public static string SheetAnnouncement => "";
+    public static double SheetAnnouncementRequest => 0.0;
+    public static SwipeAction[] SheetSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool SheetSwipeAllowsFullSwipe => false;
     public static string SheetFillLight => "";
     public static string SheetFillDark => "";
     public static string SheetBorderLight => "";
@@ -292,6 +560,14 @@ public static class NextDefaults
     public static bool SheetFlexibleWidth => false;
     public static string SheetFrameAlignment => "leading";
     public static bool CoverDismissDisabled => false;
+    public static string CoverAccessibilityText => "";
+    public static bool CoverAccessibilitySelected => false;
+    public static bool CoverAccessibilityHidden => false;
+    public static string CoverSpeechLanguage => "";
+    public static string CoverAnnouncement => "";
+    public static double CoverAnnouncementRequest => 0.0;
+    public static SwipeAction[] CoverSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool CoverSwipeAllowsFullSwipe => false;
     public static string CoverFillLight => "";
     public static string CoverFillDark => "";
     public static string CoverBorderLight => "";
@@ -313,9 +589,33 @@ public static class NextDefaults
     public static bool CoverFlexibleWidth => false;
     public static string CoverFrameAlignment => "leading";
     public static string ToolbarItemPlacement => "automatic";
+    public static string ToolbarItemAccessibilityText => "";
+    public static bool ToolbarItemAccessibilitySelected => false;
+    public static bool ToolbarItemAccessibilityHidden => false;
+    public static string ToolbarItemSpeechLanguage => "";
+    public static string ToolbarItemAnnouncement => "";
+    public static double ToolbarItemAnnouncementRequest => 0.0;
+    public static SwipeAction[] ToolbarItemSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool ToolbarItemSwipeAllowsFullSwipe => false;
+    public static string ToolbarAccessibilityText => "";
+    public static bool ToolbarAccessibilitySelected => false;
+    public static bool ToolbarAccessibilityHidden => false;
+    public static string ToolbarSpeechLanguage => "";
+    public static string ToolbarAnnouncement => "";
+    public static double ToolbarAnnouncementRequest => 0.0;
+    public static SwipeAction[] ToolbarSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool ToolbarSwipeAllowsFullSwipe => false;
     public static string SurfaceAxis => "vertical";
     public static double SurfaceSpacing => 0.0;
     public static string SurfaceAlignment => "leading";
+    public static string SurfaceAccessibilityText => "";
+    public static bool SurfaceAccessibilitySelected => false;
+    public static bool SurfaceAccessibilityHidden => false;
+    public static string SurfaceSpeechLanguage => "";
+    public static string SurfaceAnnouncement => "";
+    public static double SurfaceAnnouncementRequest => 0.0;
+    public static SwipeAction[] SurfaceSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool SurfaceSwipeAllowsFullSwipe => false;
     public static string SurfaceFillLight => "";
     public static string SurfaceFillDark => "";
     public static string SurfaceBorderLight => "";
@@ -343,21 +643,51 @@ public static class NextDefaults
     public static string SurfaceTabBarBackgroundLight => "";
     public static string SurfaceTabBarBackgroundDark => "";
     public static string SurfaceTabBarColorScheme => "";
+    public static string SurfaceNavigationSubtitle => "";
+    public static bool SurfaceSearchEnabled => false;
+    public static string SurfaceSearchText => "";
+    public static string SurfaceSearchPrompt => "";
+    public static SearchToken[] SurfaceSearchTokens => System.Array.Empty<SearchToken>();
+    public static SearchToken[] SurfaceSearchSuggestedTokens => System.Array.Empty<SearchToken>();
     public static double CircleDiameter => 24.0;
     public static string CircleFillLight => "";
     public static string CircleFillDark => "";
     public static string CircleBorderLight => "";
     public static string CircleBorderDark => "";
     public static double CircleBorderWidth => 0.0;
+    public static string CircleAccessibilityText => "";
+    public static bool CircleAccessibilitySelected => false;
+    public static bool CircleAccessibilityHidden => false;
+    public static string CircleSpeechLanguage => "";
+    public static string CircleAnnouncement => "";
+    public static double CircleAnnouncementRequest => 0.0;
+    public static SwipeAction[] CircleSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool CircleSwipeAllowsFullSwipe => false;
     public static double VGridColumns => 2.0;
     public static double VGridMinimumWidth => 0.0;
     public static double VGridSpacing => 8.0;
     public static double VGridRowSpacing => 8.0;
+    public static string VGridAccessibilityText => "";
+    public static bool VGridAccessibilitySelected => false;
+    public static bool VGridAccessibilityHidden => false;
+    public static string VGridSpeechLanguage => "";
+    public static string VGridAnnouncement => "";
+    public static double VGridAnnouncementRequest => 0.0;
+    public static SwipeAction[] VGridSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool VGridSwipeAllowsFullSwipe => false;
     public static string ScrollTitle => "";
     public static double ScrollSpacing => 12.0;
     public static double ScrollPadding => 16.0;
     public static string ScrollBackgroundLight => "";
     public static string ScrollBackgroundDark => "";
+    public static string ScrollAccessibilityText => "";
+    public static bool ScrollAccessibilitySelected => false;
+    public static bool ScrollAccessibilityHidden => false;
+    public static string ScrollSpeechLanguage => "";
+    public static string ScrollAnnouncement => "";
+    public static double ScrollAnnouncementRequest => 0.0;
+    public static SwipeAction[] ScrollSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool ScrollSwipeAllowsFullSwipe => false;
     public static bool ScrollTabBarHidden => false;
     public static string ScrollNavigationBarBackgroundLight => "";
     public static string ScrollNavigationBarBackgroundDark => "";
@@ -365,23 +695,61 @@ public static class NextDefaults
     public static string ScrollTabBarBackgroundLight => "";
     public static string ScrollTabBarBackgroundDark => "";
     public static string ScrollTabBarColorScheme => "";
+    public static string ScrollNavigationSubtitle => "";
+    public static bool ScrollSearchEnabled => false;
+    public static string ScrollSearchText => "";
+    public static string ScrollSearchPrompt => "";
+    public static SearchToken[] ScrollSearchTokens => System.Array.Empty<SearchToken>();
+    public static SearchToken[] ScrollSearchSuggestedTokens => System.Array.Empty<SearchToken>();
     public static string ConfirmationDialogTitle => "";
     public static string ConfirmationDialogMessage => "";
     public static bool ConfirmationDialogIsPresented => false;
     public static DialogAction[] ConfirmationDialogActions => System.Array.Empty<DialogAction>();
     public static bool ConfirmationDialogTitleVisible => true;
+    public static string ConfirmationDialogAccessibilityText => "";
+    public static bool ConfirmationDialogAccessibilitySelected => false;
+    public static bool ConfirmationDialogAccessibilityHidden => false;
+    public static string ConfirmationDialogSpeechLanguage => "";
+    public static string ConfirmationDialogAnnouncement => "";
+    public static double ConfirmationDialogAnnouncementRequest => 0.0;
+    public static SwipeAction[] ConfirmationDialogSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool ConfirmationDialogSwipeAllowsFullSwipe => false;
     public static string AlertTitle => "";
     public static string AlertMessage => "";
     public static bool AlertIsPresented => false;
     public static DialogAction[] AlertActions => System.Array.Empty<DialogAction>();
+    public static string AlertAccessibilityText => "";
+    public static bool AlertAccessibilitySelected => false;
+    public static bool AlertAccessibilityHidden => false;
+    public static string AlertSpeechLanguage => "";
+    public static string AlertAnnouncement => "";
+    public static double AlertAnnouncementRequest => 0.0;
+    public static SwipeAction[] AlertSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool AlertSwipeAllowsFullSwipe => false;
     public static string MenuTitle => "";
     public static string MenuSymbol => "";
     public static bool MenuIconOnly => false;
     public static bool MenuIsEnabled => true;
+    public static string MenuAccessibilityText => "";
+    public static bool MenuAccessibilitySelected => false;
+    public static bool MenuAccessibilityHidden => false;
+    public static string MenuSpeechLanguage => "";
+    public static string MenuAnnouncement => "";
+    public static double MenuAnnouncementRequest => 0.0;
+    public static SwipeAction[] MenuSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool MenuSwipeAllowsFullSwipe => false;
     public static string PhotosPickerTitle => "";
     public static string PhotosPickerSymbol => "photo";
     public static bool PhotosPickerIsEnabled => true;
     public static string PhotosPickerStyle => "bordered";
+    public static string PhotosPickerAccessibilityText => "";
+    public static bool PhotosPickerAccessibilitySelected => false;
+    public static bool PhotosPickerAccessibilityHidden => false;
+    public static string PhotosPickerSpeechLanguage => "";
+    public static string PhotosPickerAnnouncement => "";
+    public static double PhotosPickerAnnouncementRequest => 0.0;
+    public static SwipeAction[] PhotosPickerSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool PhotosPickerSwipeAllowsFullSwipe => false;
     public static string WebViewUrl => "";
     public static string WebViewHtml => "";
     public static string WebViewBaseUrl => "";
@@ -391,6 +759,65 @@ public static class NextDefaults
     public static double WebViewHeight => 0.0;
     public static string WebViewScript => "";
     public static double WebViewScriptRequest => 0.0;
+    public static string WebViewAccessibilityText => "";
+    public static bool WebViewAccessibilitySelected => false;
+    public static bool WebViewAccessibilityHidden => false;
+    public static string WebViewSpeechLanguage => "";
+    public static string WebViewAnnouncement => "";
+    public static double WebViewAnnouncementRequest => 0.0;
+    public static SwipeAction[] WebViewSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool WebViewSwipeAllowsFullSwipe => false;
+    public static string TextEditorPlaceholder => "";
+    public static string TextEditorValue => "";
+    public static bool TextEditorIsEnabled => true;
+    public static string TextEditorPlaceholderColorLight => "";
+    public static string TextEditorPlaceholderColorDark => "";
+    public static double TextEditorMinHeight => 120.0;
+    public static bool TextEditorFocused => false;
+    public static string TextEditorAccessibilityText => "";
+    public static bool TextEditorAccessibilitySelected => false;
+    public static bool TextEditorAccessibilityHidden => false;
+    public static string TextEditorSpeechLanguage => "";
+    public static string TextEditorAnnouncement => "";
+    public static double TextEditorAnnouncementRequest => 0.0;
+    public static SwipeAction[] TextEditorSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool TextEditorSwipeAllowsFullSwipe => false;
+    public static double HScrollSpacing => 8.0;
+    public static bool HScrollShowsIndicators => false;
+    public static string HScrollAccessibilityText => "";
+    public static bool HScrollAccessibilitySelected => false;
+    public static bool HScrollAccessibilityHidden => false;
+    public static string HScrollSpeechLanguage => "";
+    public static string HScrollAnnouncement => "";
+    public static double HScrollAnnouncementRequest => 0.0;
+    public static SwipeAction[] HScrollSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool HScrollSwipeAllowsFullSwipe => false;
+    public static double FitStackSpacing => 8.0;
+    public static string FitStackAccessibilityText => "";
+    public static bool FitStackAccessibilitySelected => false;
+    public static bool FitStackAccessibilityHidden => false;
+    public static string FitStackSpeechLanguage => "";
+    public static string FitStackAnnouncement => "";
+    public static double FitStackAnnouncementRequest => 0.0;
+    public static SwipeAction[] FitStackSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool FitStackSwipeAllowsFullSwipe => false;
+    public static string ToastMessage => "";
+    public static string ToastSymbol => "";
+    public static bool ToastIsPresented => false;
+    public static double ToastDuration => 3.0;
+    public static string ToastEdge => "bottom";
+    public static string ToastBackgroundLight => "#323232";
+    public static string ToastBackgroundDark => "#E6E6E6";
+    public static string ToastForegroundLight => "#FFFFFF";
+    public static string ToastForegroundDark => "#000000";
+    public static string ToastAccessibilityText => "";
+    public static bool ToastAccessibilitySelected => false;
+    public static bool ToastAccessibilityHidden => false;
+    public static string ToastSpeechLanguage => "";
+    public static string ToastAnnouncement => "";
+    public static double ToastAnnouncementRequest => 0.0;
+    public static SwipeAction[] ToastSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool ToastSwipeAllowsFullSwipe => false;
 }
 
 public sealed record MapPin
@@ -513,6 +940,46 @@ public sealed record ScriptResult
     };
 }
 
+public sealed record SwipeAction
+{
+    public string Identifier { get; init; } = NextDefaults.SwipeActionIdentifier;
+    public string Title { get; init; } = NextDefaults.SwipeActionTitle;
+    public string Symbol { get; init; } = NextDefaults.SwipeActionSymbol;
+    public string Role { get; init; } = NextDefaults.SwipeActionRole;
+    public string TintLight { get; init; } = NextDefaults.SwipeActionTintLight;
+    public string TintDark { get; init; } = NextDefaults.SwipeActionTintDark;
+    public string Edge { get; init; } = NextDefaults.SwipeActionEdge;
+
+    internal NXTSwipeAction ToNative()
+    {
+        var native = NXTFactory.SwipeAction();
+        native.Identifier = Identifier;
+        native.Title = Title;
+        native.Symbol = Symbol;
+        native.Role = Role;
+        native.TintLight = TintLight;
+        native.TintDark = TintDark;
+        native.Edge = Edge;
+        return native;
+    }
+}
+
+public sealed record SearchToken
+{
+    public string Identifier { get; init; } = NextDefaults.SearchTokenIdentifier;
+    public string Title { get; init; } = NextDefaults.SearchTokenTitle;
+    public string Symbol { get; init; } = NextDefaults.SearchTokenSymbol;
+
+    internal NXTSearchToken ToNative()
+    {
+        var native = NXTFactory.SearchToken();
+        native.Identifier = Identifier;
+        native.Title = Title;
+        native.Symbol = Symbol;
+        return native;
+    }
+}
+
 public sealed class Map : Element
 {
     public Map(string key) : base(key) { }
@@ -525,8 +992,17 @@ public sealed class Map : Element
     public double LatitudeSpan { get; init; } = NextDefaults.MapLatitudeSpan;
     public double LongitudeSpan { get; init; } = NextDefaults.MapLongitudeSpan;
     public double Height { get; init; } = NextDefaults.MapHeight;
+    public string AccessibilityText { get; init; } = NextDefaults.MapAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.MapAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.MapAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.MapSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.MapAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.MapAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.MapSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.MapSwipeAllowsFullSwipe;
     public System.Action<string>? PinTapped { get; init; }
     public System.Action<NXTMapCamera>? CameraChanged { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Map(Key);
 
@@ -536,6 +1012,7 @@ public sealed class Map : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetPinTapped(value => Mounted.Invoke(target, current => ((Map)current.Element).PinTapped?.Invoke(value)));
         native.SetCameraChanged(value => Mounted.Invoke(target, current => ((Map)current.Element).CameraChanged?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Map)current.Element).SwipeSelected?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -582,6 +1059,46 @@ public sealed class Map : Element
             native.Height = Height;
             changed.Add("height");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
 }
@@ -591,8 +1108,24 @@ public sealed class Text : Element
     public Text(string key) : base(key) { }
 
     public string Value { get; init; } = NextDefaults.TextValue;
+    public string AccessibilityText { get; init; } = NextDefaults.TextAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.TextAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.TextAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.TextSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.TextAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.TextAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.TextSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.TextSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Text(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTText)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Text)current.Element).SwipeSelected?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -603,6 +1136,46 @@ public sealed class Text : Element
             native.Value = Value;
             changed.Add("value");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
 }
@@ -612,8 +1185,24 @@ public sealed class Caption : Element
     public Caption(string key) : base(key) { }
 
     public string Value { get; init; } = NextDefaults.CaptionValue;
+    public string AccessibilityText { get; init; } = NextDefaults.CaptionAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.CaptionAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.CaptionAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.CaptionSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.CaptionAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.CaptionAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.CaptionSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.CaptionSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Caption(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTCaption)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Caption)current.Element).SwipeSelected?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -623,6 +1212,46 @@ public sealed class Caption : Element
         {
             native.Value = Value;
             changed.Add("value");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
         }
     }
 
@@ -640,8 +1269,17 @@ public sealed class TextField : Element
     public bool Multiline { get; init; } = NextDefaults.TextFieldMultiline;
     public double MinHeight { get; init; } = NextDefaults.TextFieldMinHeight;
     public bool Focused { get; init; } = NextDefaults.TextFieldFocused;
+    public string AccessibilityText { get; init; } = NextDefaults.TextFieldAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.TextFieldAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.TextFieldAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.TextFieldSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.TextFieldAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.TextFieldAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.TextFieldSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.TextFieldSwipeAllowsFullSwipe;
     public System.Action<string>? Changed { get; init; }
     public System.Action<bool>? FocusChanged { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.TextField(Key);
 
@@ -651,6 +1289,7 @@ public sealed class TextField : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((TextField)current.Element).Changed?.Invoke(value)));
         native.SetFocusChanged(value => Mounted.Invoke(target, current => ((TextField)current.Element).FocusChanged?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((TextField)current.Element).SwipeSelected?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -698,6 +1337,46 @@ public sealed class TextField : Element
             native.Focused = Focused;
             changed.Add("focused");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
 }
@@ -712,8 +1391,17 @@ public sealed class SecureField : Element
     public bool Revealed { get; init; } = NextDefaults.SecureFieldRevealed;
     public string ContentType { get; init; } = NextDefaults.SecureFieldContentType;
     public bool Focused { get; init; } = NextDefaults.SecureFieldFocused;
+    public string AccessibilityText { get; init; } = NextDefaults.SecureFieldAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.SecureFieldAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.SecureFieldAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.SecureFieldSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.SecureFieldAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.SecureFieldAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SecureFieldSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SecureFieldSwipeAllowsFullSwipe;
     public System.Action<string>? Changed { get; init; }
     public System.Action<bool>? FocusChanged { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.SecureField(Key);
 
@@ -723,6 +1411,7 @@ public sealed class SecureField : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((SecureField)current.Element).Changed?.Invoke(value)));
         native.SetFocusChanged(value => Mounted.Invoke(target, current => ((SecureField)current.Element).FocusChanged?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((SecureField)current.Element).SwipeSelected?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -760,6 +1449,46 @@ public sealed class SecureField : Element
             native.Focused = Focused;
             changed.Add("focused");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
 }
@@ -769,10 +1498,26 @@ public sealed class LabeledContent : Element
     public LabeledContent(string key) : base(key) { }
 
     public string Title { get; init; } = NextDefaults.LabeledContentTitle;
+    public string AccessibilityText { get; init; } = NextDefaults.LabeledContentAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.LabeledContentAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.LabeledContentAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.LabeledContentSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.LabeledContentAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.LabeledContentAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.LabeledContentSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.LabeledContentSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
     internal override NXTNode CreateNode() => NXTFactory.LabeledContent(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTLabeledContent)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((LabeledContent)current.Element).SwipeSelected?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -782,6 +1527,46 @@ public sealed class LabeledContent : Element
         {
             native.Title = Title;
             changed.Add("title");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
         }
     }
 
@@ -794,13 +1579,71 @@ public sealed class VStack : Element
 {
     public VStack(string key) : base(key) { }
 
+    public string AccessibilityText { get; init; } = NextDefaults.VStackAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.VStackAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.VStackAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.VStackSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.VStackAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.VStackAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.VStackSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.VStackSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
     internal override NXTNode CreateNode() => NXTFactory.VStack(Key);
 
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTVStack)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((VStack)current.Element).SwipeSelected?.Invoke(value)));
+    }
+
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
+        var native = (NXTVStack)node;
+        var old = previous as VStack;
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -812,13 +1655,71 @@ public sealed class HStack : Element
 {
     public HStack(string key) : base(key) { }
 
+    public string AccessibilityText { get; init; } = NextDefaults.HStackAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.HStackAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.HStackAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.HStackSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.HStackAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.HStackAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.HStackSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.HStackSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
     internal override NXTNode CreateNode() => NXTFactory.HStack(Key);
 
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTHStack)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((HStack)current.Element).SwipeSelected?.Invoke(value)));
+    }
+
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
+        var native = (NXTHStack)node;
+        var old = previous as HStack;
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -830,11 +1731,69 @@ public sealed class Spacer : Element
 {
     public Spacer(string key) : base(key) { }
 
+    public string AccessibilityText { get; init; } = NextDefaults.SpacerAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.SpacerAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.SpacerAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.SpacerSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.SpacerAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.SpacerAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SpacerSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SpacerSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Spacer(Key);
 
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTSpacer)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Spacer)current.Element).SwipeSelected?.Invoke(value)));
+    }
+
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
+        var native = (NXTSpacer)node;
+        var old = previous as Spacer;
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
 }
@@ -849,8 +1808,24 @@ public sealed class Symbol : Element
     public double Size { get; init; } = NextDefaults.SymbolSize;
     public double Weight { get; init; } = NextDefaults.SymbolWeight;
     public string RenderingMode { get; init; } = NextDefaults.SymbolRenderingMode;
+    public string AccessibilityText { get; init; } = NextDefaults.SymbolAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.SymbolAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.SymbolAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.SymbolSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.SymbolAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.SymbolAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SymbolSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SymbolSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Symbol(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTSymbol)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Symbol)current.Element).SwipeSelected?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -886,6 +1861,46 @@ public sealed class Symbol : Element
             native.RenderingMode = RenderingMode;
             changed.Add("renderingMode");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
 }
@@ -896,6 +1911,14 @@ public sealed class List : Element
 
     public string BackgroundLight { get; init; } = NextDefaults.ListBackgroundLight;
     public string BackgroundDark { get; init; } = NextDefaults.ListBackgroundDark;
+    public string AccessibilityText { get; init; } = NextDefaults.ListAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ListAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ListAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ListSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ListAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ListAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ListSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ListSwipeAllowsFullSwipe;
     public string RowBackgroundLight { get; init; } = NextDefaults.ListRowBackgroundLight;
     public string RowBackgroundDark { get; init; } = NextDefaults.ListRowBackgroundDark;
     public string RowSeparator { get; init; } = NextDefaults.ListRowSeparator;
@@ -906,10 +1929,28 @@ public sealed class List : Element
     public string TabBarBackgroundLight { get; init; } = NextDefaults.ListTabBarBackgroundLight;
     public string TabBarBackgroundDark { get; init; } = NextDefaults.ListTabBarBackgroundDark;
     public string TabBarColorScheme { get; init; } = NextDefaults.ListTabBarColorScheme;
+    public string NavigationSubtitle { get; init; } = NextDefaults.ListNavigationSubtitle;
+    public bool SearchEnabled { get; init; } = NextDefaults.ListSearchEnabled;
+    public string SearchText { get; init; } = NextDefaults.ListSearchText;
+    public string SearchPrompt { get; init; } = NextDefaults.ListSearchPrompt;
+    public SearchToken[] SearchTokens { get; init; } = NextDefaults.ListSearchTokens;
+    public SearchToken[] SearchSuggestedTokens { get; init; } = NextDefaults.ListSearchSuggestedTokens;
+    public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? SearchChanged { get; init; }
+    public System.Action<string>? SearchTokensChanged { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
     internal override NXTNode CreateNode() => NXTFactory.List(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTList)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((List)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetSearchChanged(value => Mounted.Invoke(target, current => ((List)current.Element).SearchChanged?.Invoke(value)));
+        native.SetSearchTokensChanged(value => Mounted.Invoke(target, current => ((List)current.Element).SearchTokensChanged?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -924,6 +1965,46 @@ public sealed class List : Element
         {
             native.BackgroundDark = BackgroundDark;
             changed.Add("backgroundDark");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.RowBackgroundLight != RowBackgroundLight)
         {
@@ -975,6 +2056,37 @@ public sealed class List : Element
             native.TabBarColorScheme = TabBarColorScheme;
             changed.Add("tabBarColorScheme");
         }
+        if (old is null || old.NavigationSubtitle != NavigationSubtitle)
+        {
+            native.NavigationSubtitle = NavigationSubtitle;
+            changed.Add("navigationSubtitle");
+        }
+        if (old is null || old.SearchEnabled != SearchEnabled)
+        {
+            native.SearchEnabled = SearchEnabled;
+            changed.Add("searchEnabled");
+        }
+        if (native.SearchText != SearchText)
+            native.SearchText = SearchText;
+        if (old is null || old.SearchText != SearchText)
+        {
+            changed.Add("searchText");
+        }
+        if (old is null || old.SearchPrompt != SearchPrompt)
+        {
+            native.SearchPrompt = SearchPrompt;
+            changed.Add("searchPrompt");
+        }
+        if (old is null || !old.SearchTokens.SequenceEqual(SearchTokens))
+        {
+            native.SearchTokens = System.Array.ConvertAll(SearchTokens, item => item.ToNative());
+            changed.Add("searchTokens");
+        }
+        if (old is null || !old.SearchSuggestedTokens.SequenceEqual(SearchSuggestedTokens))
+        {
+            native.SearchSuggestedTokens = System.Array.ConvertAll(SearchSuggestedTokens, item => item.ToNative());
+            changed.Add("searchSuggestedTokens");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -991,6 +2103,14 @@ public sealed class Button : Element
     public string TintLight { get; init; } = NextDefaults.ButtonTintLight;
     public string TintDark { get; init; } = NextDefaults.ButtonTintDark;
     public bool IsEnabled { get; init; } = NextDefaults.ButtonIsEnabled;
+    public string AccessibilityText { get; init; } = NextDefaults.ButtonAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ButtonAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ButtonAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ButtonSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ButtonAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ButtonAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ButtonSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ButtonSwipeAllowsFullSwipe;
     public string FillLight { get; init; } = NextDefaults.ButtonFillLight;
     public string FillDark { get; init; } = NextDefaults.ButtonFillDark;
     public string BorderLight { get; init; } = NextDefaults.ButtonBorderLight;
@@ -1024,6 +2144,7 @@ public sealed class Button : Element
     public double FontSize { get; init; } = NextDefaults.ButtonFontSize;
     public double FontWeight { get; init; } = NextDefaults.ButtonFontWeight;
     public bool FontHeading { get; init; } = NextDefaults.ButtonFontHeading;
+    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action? Action { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -1034,6 +2155,7 @@ public sealed class Button : Element
     {
         var native = (NXTButton)node;
         var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Button)current.Element).SwipeSelected?.Invoke(value)));
         native.SetAction(() => Mounted.Invoke(target, current => ((Button)current.Element).Action?.Invoke()));
     }
 
@@ -1065,6 +2187,46 @@ public sealed class Button : Element
         {
             native.IsEnabled = IsEnabled;
             changed.Add("isEnabled");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.FillLight != FillLight)
         {
@@ -1243,7 +2405,16 @@ public sealed class Navigation : Element
     public Navigation(string key) : base(key) { }
 
     public string Title { get; init; } = NextDefaults.NavigationTitle;
+    public string AccessibilityText { get; init; } = NextDefaults.NavigationAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.NavigationAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.NavigationAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.NavigationSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.NavigationAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.NavigationAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.NavigationSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.NavigationSwipeAllowsFullSwipe;
     public System.Action<string>? Dismissed { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
     public Element? Destination { get; init; }
@@ -1256,6 +2427,7 @@ public sealed class Navigation : Element
         var native = (NXTNavigation)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetDismissed(value => Mounted.Invoke(target, current => ((Navigation)current.Element).Dismissed?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Navigation)current.Element).SwipeSelected?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -1266,6 +2438,46 @@ public sealed class Navigation : Element
         {
             native.Title = Title;
             changed.Add("title");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
         }
     }
 
@@ -1287,6 +2499,14 @@ public sealed class Page : Element
     public string Title { get; init; } = NextDefaults.PageTitle;
     public string BackgroundLight { get; init; } = NextDefaults.PageBackgroundLight;
     public string BackgroundDark { get; init; } = NextDefaults.PageBackgroundDark;
+    public string AccessibilityText { get; init; } = NextDefaults.PageAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.PageAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.PageAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.PageSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.PageAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.PageAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.PageSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.PageSwipeAllowsFullSwipe;
     public string RowBackgroundLight { get; init; } = NextDefaults.PageRowBackgroundLight;
     public string RowBackgroundDark { get; init; } = NextDefaults.PageRowBackgroundDark;
     public string RowSeparator { get; init; } = NextDefaults.PageRowSeparator;
@@ -1297,10 +2517,28 @@ public sealed class Page : Element
     public string TabBarBackgroundLight { get; init; } = NextDefaults.PageTabBarBackgroundLight;
     public string TabBarBackgroundDark { get; init; } = NextDefaults.PageTabBarBackgroundDark;
     public string TabBarColorScheme { get; init; } = NextDefaults.PageTabBarColorScheme;
+    public string NavigationSubtitle { get; init; } = NextDefaults.PageNavigationSubtitle;
+    public bool SearchEnabled { get; init; } = NextDefaults.PageSearchEnabled;
+    public string SearchText { get; init; } = NextDefaults.PageSearchText;
+    public string SearchPrompt { get; init; } = NextDefaults.PageSearchPrompt;
+    public SearchToken[] SearchTokens { get; init; } = NextDefaults.PageSearchTokens;
+    public SearchToken[] SearchSuggestedTokens { get; init; } = NextDefaults.PageSearchSuggestedTokens;
+    public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? SearchChanged { get; init; }
+    public System.Action<string>? SearchTokensChanged { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
     internal override NXTNode CreateNode() => NXTFactory.Page(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTPage)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Page)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetSearchChanged(value => Mounted.Invoke(target, current => ((Page)current.Element).SearchChanged?.Invoke(value)));
+        native.SetSearchTokensChanged(value => Mounted.Invoke(target, current => ((Page)current.Element).SearchTokensChanged?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -1321,6 +2559,46 @@ public sealed class Page : Element
             native.BackgroundDark = BackgroundDark;
             changed.Add("backgroundDark");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
         if (old is null || old.RowBackgroundLight != RowBackgroundLight)
         {
             native.RowBackgroundLight = RowBackgroundLight;
@@ -1371,6 +2649,37 @@ public sealed class Page : Element
             native.TabBarColorScheme = TabBarColorScheme;
             changed.Add("tabBarColorScheme");
         }
+        if (old is null || old.NavigationSubtitle != NavigationSubtitle)
+        {
+            native.NavigationSubtitle = NavigationSubtitle;
+            changed.Add("navigationSubtitle");
+        }
+        if (old is null || old.SearchEnabled != SearchEnabled)
+        {
+            native.SearchEnabled = SearchEnabled;
+            changed.Add("searchEnabled");
+        }
+        if (native.SearchText != SearchText)
+            native.SearchText = SearchText;
+        if (old is null || old.SearchText != SearchText)
+        {
+            changed.Add("searchText");
+        }
+        if (old is null || old.SearchPrompt != SearchPrompt)
+        {
+            native.SearchPrompt = SearchPrompt;
+            changed.Add("searchPrompt");
+        }
+        if (old is null || !old.SearchTokens.SequenceEqual(SearchTokens))
+        {
+            native.SearchTokens = System.Array.ConvertAll(SearchTokens, item => item.ToNative());
+            changed.Add("searchTokens");
+        }
+        if (old is null || !old.SearchSuggestedTokens.SequenceEqual(SearchSuggestedTokens))
+        {
+            native.SearchSuggestedTokens = System.Array.ConvertAll(SearchSuggestedTokens, item => item.ToNative());
+            changed.Add("searchSuggestedTokens");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -1385,6 +2694,14 @@ public sealed class Form : Element
     public string Title { get; init; } = NextDefaults.FormTitle;
     public string BackgroundLight { get; init; } = NextDefaults.FormBackgroundLight;
     public string BackgroundDark { get; init; } = NextDefaults.FormBackgroundDark;
+    public string AccessibilityText { get; init; } = NextDefaults.FormAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.FormAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.FormAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.FormSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.FormAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.FormAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.FormSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.FormSwipeAllowsFullSwipe;
     public string RowBackgroundLight { get; init; } = NextDefaults.FormRowBackgroundLight;
     public string RowBackgroundDark { get; init; } = NextDefaults.FormRowBackgroundDark;
     public string RowSeparator { get; init; } = NextDefaults.FormRowSeparator;
@@ -1395,10 +2712,28 @@ public sealed class Form : Element
     public string TabBarBackgroundLight { get; init; } = NextDefaults.FormTabBarBackgroundLight;
     public string TabBarBackgroundDark { get; init; } = NextDefaults.FormTabBarBackgroundDark;
     public string TabBarColorScheme { get; init; } = NextDefaults.FormTabBarColorScheme;
+    public string NavigationSubtitle { get; init; } = NextDefaults.FormNavigationSubtitle;
+    public bool SearchEnabled { get; init; } = NextDefaults.FormSearchEnabled;
+    public string SearchText { get; init; } = NextDefaults.FormSearchText;
+    public string SearchPrompt { get; init; } = NextDefaults.FormSearchPrompt;
+    public SearchToken[] SearchTokens { get; init; } = NextDefaults.FormSearchTokens;
+    public SearchToken[] SearchSuggestedTokens { get; init; } = NextDefaults.FormSearchSuggestedTokens;
+    public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? SearchChanged { get; init; }
+    public System.Action<string>? SearchTokensChanged { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
     internal override NXTNode CreateNode() => NXTFactory.Form(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTForm)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Form)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetSearchChanged(value => Mounted.Invoke(target, current => ((Form)current.Element).SearchChanged?.Invoke(value)));
+        native.SetSearchTokensChanged(value => Mounted.Invoke(target, current => ((Form)current.Element).SearchTokensChanged?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -1419,6 +2754,46 @@ public sealed class Form : Element
             native.BackgroundDark = BackgroundDark;
             changed.Add("backgroundDark");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
         if (old is null || old.RowBackgroundLight != RowBackgroundLight)
         {
             native.RowBackgroundLight = RowBackgroundLight;
@@ -1469,6 +2844,37 @@ public sealed class Form : Element
             native.TabBarColorScheme = TabBarColorScheme;
             changed.Add("tabBarColorScheme");
         }
+        if (old is null || old.NavigationSubtitle != NavigationSubtitle)
+        {
+            native.NavigationSubtitle = NavigationSubtitle;
+            changed.Add("navigationSubtitle");
+        }
+        if (old is null || old.SearchEnabled != SearchEnabled)
+        {
+            native.SearchEnabled = SearchEnabled;
+            changed.Add("searchEnabled");
+        }
+        if (native.SearchText != SearchText)
+            native.SearchText = SearchText;
+        if (old is null || old.SearchText != SearchText)
+        {
+            changed.Add("searchText");
+        }
+        if (old is null || old.SearchPrompt != SearchPrompt)
+        {
+            native.SearchPrompt = SearchPrompt;
+            changed.Add("searchPrompt");
+        }
+        if (old is null || !old.SearchTokens.SequenceEqual(SearchTokens))
+        {
+            native.SearchTokens = System.Array.ConvertAll(SearchTokens, item => item.ToNative());
+            changed.Add("searchTokens");
+        }
+        if (old is null || !old.SearchSuggestedTokens.SequenceEqual(SearchSuggestedTokens))
+        {
+            native.SearchSuggestedTokens = System.Array.ConvertAll(SearchSuggestedTokens, item => item.ToNative());
+            changed.Add("searchSuggestedTokens");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -1486,13 +2892,29 @@ public sealed class Section : Element
     public bool HeaderHeading { get; init; } = NextDefaults.SectionHeaderHeading;
     public string HeaderColorLight { get; init; } = NextDefaults.SectionHeaderColorLight;
     public string HeaderColorDark { get; init; } = NextDefaults.SectionHeaderColorDark;
+    public string AccessibilityText { get; init; } = NextDefaults.SectionAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.SectionAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.SectionAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.SectionSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.SectionAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.SectionAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SectionSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SectionSwipeAllowsFullSwipe;
     public string RowBackgroundLight { get; init; } = NextDefaults.SectionRowBackgroundLight;
     public string RowBackgroundDark { get; init; } = NextDefaults.SectionRowBackgroundDark;
     public string RowSeparator { get; init; } = NextDefaults.SectionRowSeparator;
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
     internal override NXTNode CreateNode() => NXTFactory.Section(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTSection)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Section)current.Element).SwipeSelected?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -1528,6 +2950,46 @@ public sealed class Section : Element
             native.HeaderColorDark = HeaderColorDark;
             changed.Add("headerColorDark");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
         if (old is null || old.RowBackgroundLight != RowBackgroundLight)
         {
             native.RowBackgroundLight = RowBackgroundLight;
@@ -1557,7 +3019,16 @@ public sealed class Toggle : Element
     public string Title { get; init; } = NextDefaults.ToggleTitle;
     public bool IsOn { get; init; } = NextDefaults.ToggleIsOn;
     public bool IsEnabled { get; init; } = NextDefaults.ToggleIsEnabled;
+    public string AccessibilityText { get; init; } = NextDefaults.ToggleAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ToggleAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ToggleAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ToggleSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ToggleAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ToggleAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ToggleSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ToggleSwipeAllowsFullSwipe;
     public System.Action<bool>? Changed { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Toggle(Key);
 
@@ -1566,6 +3037,7 @@ public sealed class Toggle : Element
         var native = (NXTToggle)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((Toggle)current.Element).Changed?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Toggle)current.Element).SwipeSelected?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -1588,6 +3060,46 @@ public sealed class Toggle : Element
             native.IsEnabled = IsEnabled;
             changed.Add("isEnabled");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
 }
@@ -1602,7 +3114,16 @@ public sealed class Slider : Element
     public double Maximum { get; init; } = NextDefaults.SliderMaximum;
     public double Step { get; init; } = NextDefaults.SliderStep;
     public bool IsEnabled { get; init; } = NextDefaults.SliderIsEnabled;
+    public string AccessibilityText { get; init; } = NextDefaults.SliderAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.SliderAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.SliderAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.SliderSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.SliderAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.SliderAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SliderSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SliderSwipeAllowsFullSwipe;
     public System.Action<double>? Changed { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Slider(Key);
 
@@ -1611,6 +3132,7 @@ public sealed class Slider : Element
         var native = (NXTSlider)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((Slider)current.Element).Changed?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Slider)current.Element).SwipeSelected?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -1648,6 +3170,46 @@ public sealed class Slider : Element
             native.IsEnabled = IsEnabled;
             changed.Add("isEnabled");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
 }
@@ -1661,7 +3223,16 @@ public sealed class Picker : Element
     public string Selection { get; init; } = NextDefaults.PickerSelection;
     public string Style { get; init; } = NextDefaults.PickerStyle;
     public bool IsEnabled { get; init; } = NextDefaults.PickerIsEnabled;
+    public string AccessibilityText { get; init; } = NextDefaults.PickerAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.PickerAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.PickerAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.PickerSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.PickerAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.PickerAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.PickerSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.PickerSwipeAllowsFullSwipe;
     public System.Action<string>? Changed { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Picker(Key);
 
@@ -1670,6 +3241,7 @@ public sealed class Picker : Element
         var native = (NXTPicker)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((Picker)current.Element).Changed?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Picker)current.Element).SwipeSelected?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -1702,6 +3274,46 @@ public sealed class Picker : Element
             native.IsEnabled = IsEnabled;
             changed.Add("isEnabled");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
 }
@@ -1715,8 +3327,24 @@ public sealed class Progress : Element
     public double Total { get; init; } = NextDefaults.ProgressTotal;
     public string TintLight { get; init; } = NextDefaults.ProgressTintLight;
     public string TintDark { get; init; } = NextDefaults.ProgressTintDark;
+    public string AccessibilityText { get; init; } = NextDefaults.ProgressAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ProgressAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ProgressAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ProgressSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ProgressAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ProgressAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ProgressSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ProgressSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Progress(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTProgress)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Progress)current.Element).SwipeSelected?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -1747,6 +3375,46 @@ public sealed class Progress : Element
             native.TintDark = TintDark;
             changed.Add("tintDark");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
 }
@@ -1764,6 +3432,14 @@ public sealed class ActionButton : Element
     public string TintDark { get; init; } = NextDefaults.ActionButtonTintDark;
     public string ControlSize { get; init; } = NextDefaults.ActionButtonControlSize;
     public bool FullWidth { get; init; } = NextDefaults.ActionButtonFullWidth;
+    public string AccessibilityText { get; init; } = NextDefaults.ActionButtonAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ActionButtonAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ActionButtonAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ActionButtonSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ActionButtonAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ActionButtonAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ActionButtonSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ActionButtonSwipeAllowsFullSwipe;
     public string FillLight { get; init; } = NextDefaults.ActionButtonFillLight;
     public string FillDark { get; init; } = NextDefaults.ActionButtonFillDark;
     public string BorderLight { get; init; } = NextDefaults.ActionButtonBorderLight;
@@ -1797,6 +3473,7 @@ public sealed class ActionButton : Element
     public double FontSize { get; init; } = NextDefaults.ActionButtonFontSize;
     public double FontWeight { get; init; } = NextDefaults.ActionButtonFontWeight;
     public bool FontHeading { get; init; } = NextDefaults.ActionButtonFontHeading;
+    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action? Action { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.ActionButton(Key);
@@ -1805,6 +3482,7 @@ public sealed class ActionButton : Element
     {
         var native = (NXTActionButton)node;
         var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((ActionButton)current.Element).SwipeSelected?.Invoke(value)));
         native.SetAction(() => Mounted.Invoke(target, current => ((ActionButton)current.Element).Action?.Invoke()));
     }
 
@@ -1856,6 +3534,46 @@ public sealed class ActionButton : Element
         {
             native.FullWidth = FullWidth;
             changed.Add("fullWidth");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.FillLight != FillLight)
         {
@@ -2031,7 +3749,16 @@ public sealed class NavigationStack : Element
     public NavigationStack(string key) : base(key) { }
 
     public bool CanGoBack { get; init; } = NextDefaults.NavigationStackCanGoBack;
+    public string AccessibilityText { get; init; } = NextDefaults.NavigationStackAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.NavigationStackAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.NavigationStackAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.NavigationStackSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.NavigationStackAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.NavigationStackAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.NavigationStackSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.NavigationStackSwipeAllowsFullSwipe;
     public System.Action<double>? PathChanged { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
     public Element[] Path { get; init; } = [];
@@ -2044,6 +3771,7 @@ public sealed class NavigationStack : Element
         var native = (NXTNavigationStack)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetPathChanged(value => Mounted.Invoke(target, current => ((NavigationStack)current.Element).PathChanged?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((NavigationStack)current.Element).SwipeSelected?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -2054,6 +3782,46 @@ public sealed class NavigationStack : Element
         {
             native.CanGoBack = CanGoBack;
             changed.Add("canGoBack");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
         }
     }
 
@@ -2072,7 +3840,16 @@ public sealed class Tabs : Element
     public string Selection { get; init; } = NextDefaults.TabsSelection;
     public string Style { get; init; } = NextDefaults.TabsStyle;
     public string MinimizeBehavior { get; init; } = NextDefaults.TabsMinimizeBehavior;
+    public string AccessibilityText { get; init; } = NextDefaults.TabsAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.TabsAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.TabsAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.TabsSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.TabsAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.TabsAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.TabsSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.TabsSwipeAllowsFullSwipe;
     public System.Action<string>? Changed { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -2083,6 +3860,7 @@ public sealed class Tabs : Element
         var native = (NXTTabs)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((Tabs)current.Element).Changed?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Tabs)current.Element).SwipeSelected?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -2105,6 +3883,46 @@ public sealed class Tabs : Element
             native.MinimizeBehavior = MinimizeBehavior;
             changed.Add("minimizeBehavior");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -2120,10 +3938,26 @@ public sealed class Tab : Element
     public string Symbol { get; init; } = NextDefaults.TabSymbol;
     public string Role { get; init; } = NextDefaults.TabRole;
     public bool Hidden { get; init; } = NextDefaults.TabHidden;
+    public string AccessibilityText { get; init; } = NextDefaults.TabAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.TabAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.TabAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.TabSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.TabAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.TabAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.TabSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.TabSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
     internal override NXTNode CreateNode() => NXTFactory.Tab(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTTab)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Tab)current.Element).SwipeSelected?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -2149,6 +3983,46 @@ public sealed class Tab : Element
             native.Hidden = Hidden;
             changed.Add("hidden");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -2167,8 +4041,17 @@ public sealed class SplitView : Element
     public double SidebarMinWidth { get; init; } = NextDefaults.SplitViewSidebarMinWidth;
     public double SidebarIdealWidth { get; init; } = NextDefaults.SplitViewSidebarIdealWidth;
     public double SidebarMaxWidth { get; init; } = NextDefaults.SplitViewSidebarMaxWidth;
+    public string AccessibilityText { get; init; } = NextDefaults.SplitViewAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.SplitViewAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.SplitViewAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.SplitViewSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.SplitViewAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.SplitViewAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SplitViewSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SplitViewSwipeAllowsFullSwipe;
     public System.Action<string>? VisibilityChanged { get; init; }
     public System.Action<string>? CompactColumnChanged { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -2180,6 +4063,7 @@ public sealed class SplitView : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetVisibilityChanged(value => Mounted.Invoke(target, current => ((SplitView)current.Element).VisibilityChanged?.Invoke(value)));
         native.SetCompactColumnChanged(value => Mounted.Invoke(target, current => ((SplitView)current.Element).CompactColumnChanged?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((SplitView)current.Element).SwipeSelected?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -2223,6 +4107,46 @@ public sealed class SplitView : Element
             native.SidebarMaxWidth = SidebarMaxWidth;
             changed.Add("sidebarMaxWidth");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -2250,8 +4174,17 @@ public sealed class Theme : Element
     public string HeadingBoldFontName { get; init; } = NextDefaults.ThemeHeadingBoldFontName;
     public double FontScale { get; init; } = NextDefaults.ThemeFontScale;
     public double BodySize { get; init; } = NextDefaults.ThemeBodySize;
+    public string AccessibilityText { get; init; } = NextDefaults.ThemeAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ThemeAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ThemeAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ThemeSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ThemeAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ThemeAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ThemeSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ThemeSwipeAllowsFullSwipe;
     public System.Action<string>? DynamicTypeChanged { get; init; }
     public System.Action<double>? WidthChanged { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -2263,6 +4196,7 @@ public sealed class Theme : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetDynamicTypeChanged(value => Mounted.Invoke(target, current => ((Theme)current.Element).DynamicTypeChanged?.Invoke(value)));
         native.SetWidthChanged(value => Mounted.Invoke(target, current => ((Theme)current.Element).WidthChanged?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Theme)current.Element).SwipeSelected?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -2349,6 +4283,46 @@ public sealed class Theme : Element
             native.BodySize = BodySize;
             changed.Add("bodySize");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -2369,8 +4343,24 @@ public sealed class StyledText : Element
     public string ColorDark { get; init; } = NextDefaults.StyledTextColorDark;
     public bool Heading { get; init; } = NextDefaults.StyledTextHeading;
     public bool Scaled { get; init; } = NextDefaults.StyledTextScaled;
+    public string AccessibilityText { get; init; } = NextDefaults.StyledTextAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.StyledTextAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.StyledTextAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.StyledTextSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.StyledTextAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.StyledTextAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.StyledTextSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.StyledTextSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.StyledText(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTStyledText)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((StyledText)current.Element).SwipeSelected?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -2421,6 +4411,46 @@ public sealed class StyledText : Element
             native.Scaled = Scaled;
             changed.Add("scaled");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
 }
@@ -2439,8 +4469,24 @@ public sealed class Gauge : Element
     public double LineWidth { get; init; } = NextDefaults.GaugeLineWidth;
     public string TintLight { get; init; } = NextDefaults.GaugeTintLight;
     public string TintDark { get; init; } = NextDefaults.GaugeTintDark;
+    public string AccessibilityText { get; init; } = NextDefaults.GaugeAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.GaugeAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.GaugeAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.GaugeSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.GaugeAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.GaugeAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.GaugeSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.GaugeSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Gauge(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTGauge)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Gauge)current.Element).SwipeSelected?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -2496,6 +4542,46 @@ public sealed class Gauge : Element
             native.TintDark = TintDark;
             changed.Add("tintDark");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
 }
@@ -2512,8 +4598,24 @@ public sealed class ByteImage : Element
     public string PlaceholderSymbol { get; init; } = NextDefaults.ByteImagePlaceholderSymbol;
     public bool Zoomable { get; init; } = NextDefaults.ByteImageZoomable;
     public string Label { get; init; } = NextDefaults.ByteImageLabel;
+    public string AccessibilityText { get; init; } = NextDefaults.ByteImageAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ByteImageAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ByteImageAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ByteImageSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ByteImageAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ByteImageAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ByteImageSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ByteImageSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.ByteImage(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTByteImage)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((ByteImage)current.Element).SwipeSelected?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -2559,6 +4661,46 @@ public sealed class ByteImage : Element
             native.Label = Label;
             changed.Add("label");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
 }
@@ -2570,6 +4712,14 @@ public sealed class Sheet : Element
     public string Detents { get; init; } = NextDefaults.SheetDetents;
     public string DragIndicator { get; init; } = NextDefaults.SheetDragIndicator;
     public bool DismissDisabled { get; init; } = NextDefaults.SheetDismissDisabled;
+    public string AccessibilityText { get; init; } = NextDefaults.SheetAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.SheetAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.SheetAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.SheetSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.SheetAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.SheetAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SheetSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SheetSwipeAllowsFullSwipe;
     public string FillLight { get; init; } = NextDefaults.SheetFillLight;
     public string FillDark { get; init; } = NextDefaults.SheetFillDark;
     public string BorderLight { get; init; } = NextDefaults.SheetBorderLight;
@@ -2591,6 +4741,7 @@ public sealed class Sheet : Element
     public bool FlexibleWidth { get; init; } = NextDefaults.SheetFlexibleWidth;
     public string FrameAlignment { get; init; } = NextDefaults.SheetFrameAlignment;
     public System.Action<string>? Dismissed { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
     public Element? Destination { get; init; }
@@ -2603,6 +4754,7 @@ public sealed class Sheet : Element
         var native = (NXTSheet)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetDismissed(value => Mounted.Invoke(target, current => ((Sheet)current.Element).Dismissed?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Sheet)current.Element).SwipeSelected?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -2623,6 +4775,46 @@ public sealed class Sheet : Element
         {
             native.DismissDisabled = DismissDisabled;
             changed.Add("dismissDisabled");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.FillLight != FillLight)
         {
@@ -2742,6 +4934,14 @@ public sealed class Cover : Element
     public Cover(string key) : base(key) { }
 
     public bool DismissDisabled { get; init; } = NextDefaults.CoverDismissDisabled;
+    public string AccessibilityText { get; init; } = NextDefaults.CoverAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.CoverAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.CoverAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.CoverSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.CoverAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.CoverAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.CoverSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.CoverSwipeAllowsFullSwipe;
     public string FillLight { get; init; } = NextDefaults.CoverFillLight;
     public string FillDark { get; init; } = NextDefaults.CoverFillDark;
     public string BorderLight { get; init; } = NextDefaults.CoverBorderLight;
@@ -2763,6 +4963,7 @@ public sealed class Cover : Element
     public bool FlexibleWidth { get; init; } = NextDefaults.CoverFlexibleWidth;
     public string FrameAlignment { get; init; } = NextDefaults.CoverFrameAlignment;
     public System.Action<string>? Dismissed { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
     public Element? Destination { get; init; }
@@ -2775,6 +4976,7 @@ public sealed class Cover : Element
         var native = (NXTCover)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetDismissed(value => Mounted.Invoke(target, current => ((Cover)current.Element).Dismissed?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Cover)current.Element).SwipeSelected?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -2785,6 +4987,46 @@ public sealed class Cover : Element
         {
             native.DismissDisabled = DismissDisabled;
             changed.Add("dismissDisabled");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.FillLight != FillLight)
         {
@@ -2904,10 +5146,26 @@ public sealed class ToolbarItem : Element
     public ToolbarItem(string key) : base(key) { }
 
     public string Placement { get; init; } = NextDefaults.ToolbarItemPlacement;
+    public string AccessibilityText { get; init; } = NextDefaults.ToolbarItemAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ToolbarItemAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ToolbarItemAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ToolbarItemSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ToolbarItemAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ToolbarItemAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ToolbarItemSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ToolbarItemSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
     internal override NXTNode CreateNode() => NXTFactory.ToolbarItem(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTToolbarItem)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((ToolbarItem)current.Element).SwipeSelected?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -2917,6 +5175,46 @@ public sealed class ToolbarItem : Element
         {
             native.Placement = Placement;
             changed.Add("placement");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
         }
     }
 
@@ -2929,13 +5227,71 @@ public sealed class Toolbar : Element
 {
     public Toolbar(string key) : base(key) { }
 
+    public string AccessibilityText { get; init; } = NextDefaults.ToolbarAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ToolbarAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ToolbarAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ToolbarSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ToolbarAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ToolbarAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ToolbarSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ToolbarSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
     internal override NXTNode CreateNode() => NXTFactory.Toolbar(Key);
 
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTToolbar)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Toolbar)current.Element).SwipeSelected?.Invoke(value)));
+    }
+
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
+        var native = (NXTToolbar)node;
+        var old = previous as Toolbar;
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -2950,6 +5306,14 @@ public sealed class Surface : Element
     public string Axis { get; init; } = NextDefaults.SurfaceAxis;
     public double Spacing { get; init; } = NextDefaults.SurfaceSpacing;
     public string Alignment { get; init; } = NextDefaults.SurfaceAlignment;
+    public string AccessibilityText { get; init; } = NextDefaults.SurfaceAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.SurfaceAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.SurfaceAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.SurfaceSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.SurfaceAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.SurfaceAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SurfaceSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SurfaceSwipeAllowsFullSwipe;
     public string FillLight { get; init; } = NextDefaults.SurfaceFillLight;
     public string FillDark { get; init; } = NextDefaults.SurfaceFillDark;
     public string BorderLight { get; init; } = NextDefaults.SurfaceBorderLight;
@@ -2977,10 +5341,28 @@ public sealed class Surface : Element
     public string TabBarBackgroundLight { get; init; } = NextDefaults.SurfaceTabBarBackgroundLight;
     public string TabBarBackgroundDark { get; init; } = NextDefaults.SurfaceTabBarBackgroundDark;
     public string TabBarColorScheme { get; init; } = NextDefaults.SurfaceTabBarColorScheme;
+    public string NavigationSubtitle { get; init; } = NextDefaults.SurfaceNavigationSubtitle;
+    public bool SearchEnabled { get; init; } = NextDefaults.SurfaceSearchEnabled;
+    public string SearchText { get; init; } = NextDefaults.SurfaceSearchText;
+    public string SearchPrompt { get; init; } = NextDefaults.SurfaceSearchPrompt;
+    public SearchToken[] SearchTokens { get; init; } = NextDefaults.SurfaceSearchTokens;
+    public SearchToken[] SearchSuggestedTokens { get; init; } = NextDefaults.SurfaceSearchSuggestedTokens;
+    public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? SearchChanged { get; init; }
+    public System.Action<string>? SearchTokensChanged { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
     internal override NXTNode CreateNode() => NXTFactory.Surface(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTSurface)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Surface)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetSearchChanged(value => Mounted.Invoke(target, current => ((Surface)current.Element).SearchChanged?.Invoke(value)));
+        native.SetSearchTokensChanged(value => Mounted.Invoke(target, current => ((Surface)current.Element).SearchTokensChanged?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -3000,6 +5382,46 @@ public sealed class Surface : Element
         {
             native.Alignment = Alignment;
             changed.Add("alignment");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.FillLight != FillLight)
         {
@@ -3136,6 +5558,37 @@ public sealed class Surface : Element
             native.TabBarColorScheme = TabBarColorScheme;
             changed.Add("tabBarColorScheme");
         }
+        if (old is null || old.NavigationSubtitle != NavigationSubtitle)
+        {
+            native.NavigationSubtitle = NavigationSubtitle;
+            changed.Add("navigationSubtitle");
+        }
+        if (old is null || old.SearchEnabled != SearchEnabled)
+        {
+            native.SearchEnabled = SearchEnabled;
+            changed.Add("searchEnabled");
+        }
+        if (native.SearchText != SearchText)
+            native.SearchText = SearchText;
+        if (old is null || old.SearchText != SearchText)
+        {
+            changed.Add("searchText");
+        }
+        if (old is null || old.SearchPrompt != SearchPrompt)
+        {
+            native.SearchPrompt = SearchPrompt;
+            changed.Add("searchPrompt");
+        }
+        if (old is null || !old.SearchTokens.SequenceEqual(SearchTokens))
+        {
+            native.SearchTokens = System.Array.ConvertAll(SearchTokens, item => item.ToNative());
+            changed.Add("searchTokens");
+        }
+        if (old is null || !old.SearchSuggestedTokens.SequenceEqual(SearchSuggestedTokens))
+        {
+            native.SearchSuggestedTokens = System.Array.ConvertAll(SearchSuggestedTokens, item => item.ToNative());
+            changed.Add("searchSuggestedTokens");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -3153,10 +5606,26 @@ public sealed class Circle : Element
     public string BorderLight { get; init; } = NextDefaults.CircleBorderLight;
     public string BorderDark { get; init; } = NextDefaults.CircleBorderDark;
     public double BorderWidth { get; init; } = NextDefaults.CircleBorderWidth;
+    public string AccessibilityText { get; init; } = NextDefaults.CircleAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.CircleAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.CircleAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.CircleSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.CircleAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.CircleAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.CircleSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.CircleSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
     internal override NXTNode CreateNode() => NXTFactory.Circle(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTCircle)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Circle)current.Element).SwipeSelected?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -3192,6 +5661,46 @@ public sealed class Circle : Element
             native.BorderWidth = BorderWidth;
             changed.Add("borderWidth");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -3207,10 +5716,26 @@ public sealed class VGrid : Element
     public double MinimumWidth { get; init; } = NextDefaults.VGridMinimumWidth;
     public double Spacing { get; init; } = NextDefaults.VGridSpacing;
     public double RowSpacing { get; init; } = NextDefaults.VGridRowSpacing;
+    public string AccessibilityText { get; init; } = NextDefaults.VGridAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.VGridAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.VGridAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.VGridSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.VGridAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.VGridAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.VGridSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.VGridSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
     internal override NXTNode CreateNode() => NXTFactory.VGrid(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTVGrid)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((VGrid)current.Element).SwipeSelected?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -3236,6 +5761,46 @@ public sealed class VGrid : Element
             native.RowSpacing = RowSpacing;
             changed.Add("rowSpacing");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -3252,6 +5817,14 @@ public sealed class Scroll : Element
     public double Padding { get; init; } = NextDefaults.ScrollPadding;
     public string BackgroundLight { get; init; } = NextDefaults.ScrollBackgroundLight;
     public string BackgroundDark { get; init; } = NextDefaults.ScrollBackgroundDark;
+    public string AccessibilityText { get; init; } = NextDefaults.ScrollAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ScrollAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ScrollAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ScrollSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ScrollAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ScrollAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ScrollSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ScrollSwipeAllowsFullSwipe;
     public bool TabBarHidden { get; init; } = NextDefaults.ScrollTabBarHidden;
     public string NavigationBarBackgroundLight { get; init; } = NextDefaults.ScrollNavigationBarBackgroundLight;
     public string NavigationBarBackgroundDark { get; init; } = NextDefaults.ScrollNavigationBarBackgroundDark;
@@ -3259,10 +5832,28 @@ public sealed class Scroll : Element
     public string TabBarBackgroundLight { get; init; } = NextDefaults.ScrollTabBarBackgroundLight;
     public string TabBarBackgroundDark { get; init; } = NextDefaults.ScrollTabBarBackgroundDark;
     public string TabBarColorScheme { get; init; } = NextDefaults.ScrollTabBarColorScheme;
+    public string NavigationSubtitle { get; init; } = NextDefaults.ScrollNavigationSubtitle;
+    public bool SearchEnabled { get; init; } = NextDefaults.ScrollSearchEnabled;
+    public string SearchText { get; init; } = NextDefaults.ScrollSearchText;
+    public string SearchPrompt { get; init; } = NextDefaults.ScrollSearchPrompt;
+    public SearchToken[] SearchTokens { get; init; } = NextDefaults.ScrollSearchTokens;
+    public SearchToken[] SearchSuggestedTokens { get; init; } = NextDefaults.ScrollSearchSuggestedTokens;
+    public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? SearchChanged { get; init; }
+    public System.Action<string>? SearchTokensChanged { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
     internal override NXTNode CreateNode() => NXTFactory.Scroll(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTScroll)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Scroll)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetSearchChanged(value => Mounted.Invoke(target, current => ((Scroll)current.Element).SearchChanged?.Invoke(value)));
+        native.SetSearchTokensChanged(value => Mounted.Invoke(target, current => ((Scroll)current.Element).SearchTokensChanged?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -3292,6 +5883,46 @@ public sealed class Scroll : Element
         {
             native.BackgroundDark = BackgroundDark;
             changed.Add("backgroundDark");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.TabBarHidden != TabBarHidden)
         {
@@ -3328,6 +5959,37 @@ public sealed class Scroll : Element
             native.TabBarColorScheme = TabBarColorScheme;
             changed.Add("tabBarColorScheme");
         }
+        if (old is null || old.NavigationSubtitle != NavigationSubtitle)
+        {
+            native.NavigationSubtitle = NavigationSubtitle;
+            changed.Add("navigationSubtitle");
+        }
+        if (old is null || old.SearchEnabled != SearchEnabled)
+        {
+            native.SearchEnabled = SearchEnabled;
+            changed.Add("searchEnabled");
+        }
+        if (native.SearchText != SearchText)
+            native.SearchText = SearchText;
+        if (old is null || old.SearchText != SearchText)
+        {
+            changed.Add("searchText");
+        }
+        if (old is null || old.SearchPrompt != SearchPrompt)
+        {
+            native.SearchPrompt = SearchPrompt;
+            changed.Add("searchPrompt");
+        }
+        if (old is null || !old.SearchTokens.SequenceEqual(SearchTokens))
+        {
+            native.SearchTokens = System.Array.ConvertAll(SearchTokens, item => item.ToNative());
+            changed.Add("searchTokens");
+        }
+        if (old is null || !old.SearchSuggestedTokens.SequenceEqual(SearchSuggestedTokens))
+        {
+            native.SearchSuggestedTokens = System.Array.ConvertAll(SearchSuggestedTokens, item => item.ToNative());
+            changed.Add("searchSuggestedTokens");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -3344,8 +6006,17 @@ public sealed class ConfirmationDialog : Element
     public bool IsPresented { get; init; } = NextDefaults.ConfirmationDialogIsPresented;
     public DialogAction[] Actions { get; init; } = NextDefaults.ConfirmationDialogActions;
     public bool TitleVisible { get; init; } = NextDefaults.ConfirmationDialogTitleVisible;
+    public string AccessibilityText { get; init; } = NextDefaults.ConfirmationDialogAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ConfirmationDialogAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ConfirmationDialogAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ConfirmationDialogSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ConfirmationDialogAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ConfirmationDialogAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ConfirmationDialogSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ConfirmationDialogSwipeAllowsFullSwipe;
     public System.Action<string>? Selected { get; init; }
     public System.Action<string>? Dismissed { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -3357,6 +6028,7 @@ public sealed class ConfirmationDialog : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetSelected(value => Mounted.Invoke(target, current => ((ConfirmationDialog)current.Element).Selected?.Invoke(value)));
         native.SetDismissed(value => Mounted.Invoke(target, current => ((ConfirmationDialog)current.Element).Dismissed?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((ConfirmationDialog)current.Element).SwipeSelected?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -3389,6 +6061,46 @@ public sealed class ConfirmationDialog : Element
             native.TitleVisible = TitleVisible;
             changed.Add("titleVisible");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -3404,8 +6116,17 @@ public sealed class Alert : Element
     public string Message { get; init; } = NextDefaults.AlertMessage;
     public bool IsPresented { get; init; } = NextDefaults.AlertIsPresented;
     public DialogAction[] Actions { get; init; } = NextDefaults.AlertActions;
+    public string AccessibilityText { get; init; } = NextDefaults.AlertAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.AlertAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.AlertAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.AlertSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.AlertAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.AlertAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.AlertSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.AlertSwipeAllowsFullSwipe;
     public System.Action<string>? Selected { get; init; }
     public System.Action<string>? Dismissed { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -3417,6 +6138,7 @@ public sealed class Alert : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetSelected(value => Mounted.Invoke(target, current => ((Alert)current.Element).Selected?.Invoke(value)));
         native.SetDismissed(value => Mounted.Invoke(target, current => ((Alert)current.Element).Dismissed?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Alert)current.Element).SwipeSelected?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -3444,6 +6166,46 @@ public sealed class Alert : Element
             native.Actions = System.Array.ConvertAll(Actions, item => item.ToNative());
             changed.Add("actions");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -3459,10 +6221,26 @@ public sealed class Menu : Element
     public string Symbol { get; init; } = NextDefaults.MenuSymbol;
     public bool IconOnly { get; init; } = NextDefaults.MenuIconOnly;
     public bool IsEnabled { get; init; } = NextDefaults.MenuIsEnabled;
+    public string AccessibilityText { get; init; } = NextDefaults.MenuAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.MenuAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.MenuAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.MenuSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.MenuAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.MenuAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.MenuSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.MenuSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
     internal override NXTNode CreateNode() => NXTFactory.Menu(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTMenu)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Menu)current.Element).SwipeSelected?.Invoke(value)));
+    }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
@@ -3488,6 +6266,46 @@ public sealed class Menu : Element
             native.IsEnabled = IsEnabled;
             changed.Add("isEnabled");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -3503,9 +6321,18 @@ public sealed class PhotosPicker : Element
     public string Symbol { get; init; } = NextDefaults.PhotosPickerSymbol;
     public bool IsEnabled { get; init; } = NextDefaults.PhotosPickerIsEnabled;
     public string Style { get; init; } = NextDefaults.PhotosPickerStyle;
+    public string AccessibilityText { get; init; } = NextDefaults.PhotosPickerAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.PhotosPickerAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.PhotosPickerAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.PhotosPickerSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.PhotosPickerAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.PhotosPickerAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.PhotosPickerSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.PhotosPickerSwipeAllowsFullSwipe;
     public System.Action<PhotoPick>? Picked { get; init; }
     public System.Action<string>? Cancelled { get; init; }
     public System.Action<string>? Failed { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.PhotosPicker(Key);
 
@@ -3516,6 +6343,7 @@ public sealed class PhotosPicker : Element
         native.SetPicked(value => Mounted.Invoke(target, current => ((PhotosPicker)current.Element).Picked?.Invoke(global::Microsoft.SwiftUI.Next.Elements.PhotoPick.FromNative(value))));
         native.SetCancelled(value => Mounted.Invoke(target, current => ((PhotosPicker)current.Element).Cancelled?.Invoke(value)));
         native.SetFailed(value => Mounted.Invoke(target, current => ((PhotosPicker)current.Element).Failed?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((PhotosPicker)current.Element).SwipeSelected?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -3542,6 +6370,46 @@ public sealed class PhotosPicker : Element
             native.Style = Style;
             changed.Add("style");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
 
 }
@@ -3559,9 +6427,18 @@ public sealed class WebView : Element
     public double Height { get; init; } = NextDefaults.WebViewHeight;
     public string Script { get; init; } = NextDefaults.WebViewScript;
     public double ScriptRequest { get; init; } = NextDefaults.WebViewScriptRequest;
+    public string AccessibilityText { get; init; } = NextDefaults.WebViewAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.WebViewAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.WebViewAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.WebViewSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.WebViewAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.WebViewAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.WebViewSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.WebViewSwipeAllowsFullSwipe;
     public System.Action<string>? Loaded { get; init; }
     public System.Action<string>? Failed { get; init; }
     public System.Action<ScriptResult>? ScriptResult { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.WebView(Key);
 
@@ -3572,6 +6449,7 @@ public sealed class WebView : Element
         native.SetLoaded(value => Mounted.Invoke(target, current => ((WebView)current.Element).Loaded?.Invoke(value)));
         native.SetFailed(value => Mounted.Invoke(target, current => ((WebView)current.Element).Failed?.Invoke(value)));
         native.SetScriptResult(value => Mounted.Invoke(target, current => ((WebView)current.Element).ScriptResult?.Invoke(global::Microsoft.SwiftUI.Next.Elements.ScriptResult.FromNative(value))));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((WebView)current.Element).SwipeSelected?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -3623,6 +6501,467 @@ public sealed class WebView : Element
             native.ScriptRequest = ScriptRequest;
             changed.Add("scriptRequest");
         }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
     }
+
+}
+
+public sealed class TextEditor : Element
+{
+    public TextEditor(string key) : base(key) { }
+
+    public string Placeholder { get; init; } = NextDefaults.TextEditorPlaceholder;
+    public string Value { get; init; } = NextDefaults.TextEditorValue;
+    public bool IsEnabled { get; init; } = NextDefaults.TextEditorIsEnabled;
+    public string PlaceholderColorLight { get; init; } = NextDefaults.TextEditorPlaceholderColorLight;
+    public string PlaceholderColorDark { get; init; } = NextDefaults.TextEditorPlaceholderColorDark;
+    public double MinHeight { get; init; } = NextDefaults.TextEditorMinHeight;
+    public bool Focused { get; init; } = NextDefaults.TextEditorFocused;
+    public string AccessibilityText { get; init; } = NextDefaults.TextEditorAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.TextEditorAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.TextEditorAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.TextEditorSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.TextEditorAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.TextEditorAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.TextEditorSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.TextEditorSwipeAllowsFullSwipe;
+    public System.Action<string>? Changed { get; init; }
+    public System.Action<bool>? FocusChanged { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
+
+    internal override NXTNode CreateNode() => NXTFactory.TextEditor(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTTextEditor)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetChanged(value => Mounted.Invoke(target, current => ((TextEditor)current.Element).Changed?.Invoke(value)));
+        native.SetFocusChanged(value => Mounted.Invoke(target, current => ((TextEditor)current.Element).FocusChanged?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((TextEditor)current.Element).SwipeSelected?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTTextEditor)node;
+        var old = previous as TextEditor;
+        if (old is null || old.Placeholder != Placeholder)
+        {
+            native.Placeholder = Placeholder;
+            changed.Add("placeholder");
+        }
+        if (native.Value != Value)
+            native.Value = Value;
+        if (old is null || old.Value != Value)
+        {
+            changed.Add("value");
+        }
+        if (old is null || old.IsEnabled != IsEnabled)
+        {
+            native.IsEnabled = IsEnabled;
+            changed.Add("isEnabled");
+        }
+        if (old is null || old.PlaceholderColorLight != PlaceholderColorLight)
+        {
+            native.PlaceholderColorLight = PlaceholderColorLight;
+            changed.Add("placeholderColorLight");
+        }
+        if (old is null || old.PlaceholderColorDark != PlaceholderColorDark)
+        {
+            native.PlaceholderColorDark = PlaceholderColorDark;
+            changed.Add("placeholderColorDark");
+        }
+        if (old is null || old.MinHeight != MinHeight)
+        {
+            native.MinHeight = MinHeight;
+            changed.Add("minHeight");
+        }
+        if (old is null || old.Focused != Focused)
+        {
+            native.Focused = Focused;
+            changed.Add("focused");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
+    }
+
+}
+
+public sealed class HScroll : Element
+{
+    public HScroll(string key) : base(key) { }
+
+    public double Spacing { get; init; } = NextDefaults.HScrollSpacing;
+    public bool ShowsIndicators { get; init; } = NextDefaults.HScrollShowsIndicators;
+    public string AccessibilityText { get; init; } = NextDefaults.HScrollAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.HScrollAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.HScrollAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.HScrollSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.HScrollAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.HScrollAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.HScrollSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.HScrollSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.HScroll(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTHScroll)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((HScroll)current.Element).SwipeSelected?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTHScroll)node;
+        var old = previous as HScroll;
+        if (old is null || old.Spacing != Spacing)
+        {
+            native.Spacing = Spacing;
+            changed.Add("spacing");
+        }
+        if (old is null || old.ShowsIndicators != ShowsIndicators)
+        {
+            native.ShowsIndicators = ShowsIndicators;
+            changed.Add("showsIndicators");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTHScroll)node).SetChildren(children);
+
+}
+
+public sealed class FitStack : Element
+{
+    public FitStack(string key) : base(key) { }
+
+    public double Spacing { get; init; } = NextDefaults.FitStackSpacing;
+    public string AccessibilityText { get; init; } = NextDefaults.FitStackAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.FitStackAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.FitStackAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.FitStackSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.FitStackAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.FitStackAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.FitStackSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.FitStackSwipeAllowsFullSwipe;
+    public System.Action<string>? SwipeSelected { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.FitStack(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTFitStack)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((FitStack)current.Element).SwipeSelected?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTFitStack)node;
+        var old = previous as FitStack;
+        if (old is null || old.Spacing != Spacing)
+        {
+            native.Spacing = Spacing;
+            changed.Add("spacing");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTFitStack)node).SetChildren(children);
+
+}
+
+public sealed class Toast : Element
+{
+    public Toast(string key) : base(key) { }
+
+    public string Message { get; init; } = NextDefaults.ToastMessage;
+    public string Symbol { get; init; } = NextDefaults.ToastSymbol;
+    public bool IsPresented { get; init; } = NextDefaults.ToastIsPresented;
+    public double Duration { get; init; } = NextDefaults.ToastDuration;
+    public string Edge { get; init; } = NextDefaults.ToastEdge;
+    public string BackgroundLight { get; init; } = NextDefaults.ToastBackgroundLight;
+    public string BackgroundDark { get; init; } = NextDefaults.ToastBackgroundDark;
+    public string ForegroundLight { get; init; } = NextDefaults.ToastForegroundLight;
+    public string ForegroundDark { get; init; } = NextDefaults.ToastForegroundDark;
+    public string AccessibilityText { get; init; } = NextDefaults.ToastAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ToastAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ToastAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ToastSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ToastAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ToastAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ToastSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ToastSwipeAllowsFullSwipe;
+    public System.Action<string>? Dismissed { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.Toast(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTToast)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetDismissed(value => Mounted.Invoke(target, current => ((Toast)current.Element).Dismissed?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Toast)current.Element).SwipeSelected?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTToast)node;
+        var old = previous as Toast;
+        if (old is null || old.Message != Message)
+        {
+            native.Message = Message;
+            changed.Add("message");
+        }
+        if (old is null || old.Symbol != Symbol)
+        {
+            native.Symbol = Symbol;
+            changed.Add("symbol");
+        }
+        if (native.IsPresented != IsPresented)
+            native.IsPresented = IsPresented;
+        if (old is null || old.IsPresented != IsPresented)
+        {
+            changed.Add("isPresented");
+        }
+        if (old is null || old.Duration != Duration)
+        {
+            native.Duration = Duration;
+            changed.Add("duration");
+        }
+        if (old is null || old.Edge != Edge)
+        {
+            native.Edge = Edge;
+            changed.Add("edge");
+        }
+        if (old is null || old.BackgroundLight != BackgroundLight)
+        {
+            native.BackgroundLight = BackgroundLight;
+            changed.Add("backgroundLight");
+        }
+        if (old is null || old.BackgroundDark != BackgroundDark)
+        {
+            native.BackgroundDark = BackgroundDark;
+            changed.Add("backgroundDark");
+        }
+        if (old is null || old.ForegroundLight != ForegroundLight)
+        {
+            native.ForegroundLight = ForegroundLight;
+            changed.Add("foregroundLight");
+        }
+        if (old is null || old.ForegroundDark != ForegroundDark)
+        {
+            native.ForegroundDark = ForegroundDark;
+            changed.Add("foregroundDark");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTToast)node).SetChildren(children);
 
 }

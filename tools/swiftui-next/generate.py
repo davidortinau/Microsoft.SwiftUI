@@ -118,24 +118,38 @@ def expand_property_groups(schema):
         raise ValueError("propertyGroups must be an object")
     for group_name, group in groups.items():
         if (not isinstance(group, dict) or not isinstance(group.get("properties"), list)
+                or not isinstance(group.get("events", []), list)
                 or not isinstance(group.get("protocol", ""), str)
-                or group.get("protocol") and not IDENTIFIER.fullmatch(group["protocol"])):
+                or group.get("protocol") and not IDENTIFIER.fullmatch(group["protocol"])
+                or not isinstance(group.get("allViews", False), bool)
+                or not isinstance(group.get("modifier", ""), str)
+                or group.get("modifier") and not (IDENTIFIER.fullmatch(group["modifier"]) and group.get("protocol"))):
             raise ValueError(f"Invalid property group: {group_name!r}")
+    # An "allViews" group applies to every view. Its "modifier" wraps each view in nextRender, so the
+    # group behavior (for example accessibility or swipe actions) does not repeat in each view body.
+    common = [name for name, group in groups.items() if group.get("allViews")]
     for view in schema["views"]:
-        if not isinstance(view, dict) or "groups" not in view:
+        if not isinstance(view, dict):
             continue
-        names = view["groups"]
+        names = view.get("groups", [])
         if not isinstance(names, list) or len(set(map(str, names))) != len(names):
             raise ValueError(f"{view.get('name')}.groups must be a list of distinct group names")
-        protocols = []
-        for group_name in names:
+        if any(name in common for name in names):
+            raise ValueError(f"{view.get('name')} lists an allViews group")
+        protocols, modifiers = [], []
+        for group_name in common + names:
             if group_name not in groups:
                 raise ValueError(f"{view.get('name')} uses an unknown property group: {group_name!r}")
-            view.setdefault("properties", [])
-            view["properties"] = view["properties"] + [dict(prop) for prop in groups[group_name]["properties"]]
-            if groups[group_name].get("protocol"):
-                protocols.append(groups[group_name]["protocol"])
+            group = groups[group_name]
+            view["properties"] = view.get("properties", []) + [dict(prop) for prop in group["properties"]]
+            if group.get("events"):
+                view["events"] = view.get("events", []) + [dict(event) for event in group["events"]]
+            if group.get("protocol"):
+                protocols.append(group["protocol"])
+            if group.get("modifier"):
+                modifiers.append(group["modifier"])
         view["protocols"] = protocols
+        view["modifiers"] = modifiers
 
 
 def type_name(kind, language):
@@ -303,7 +317,8 @@ def swift_source(views, records):
     lines += ["}", "", "@MainActor", "func nextRender(_ node: NXTNode) -> AnyView {", "    switch node {"]
     for view in views:
         name = view["name"]
-        lines.append(f"    case let model as NXT{name}: return AnyView(NXT{name}View(model: model))")
+        wrap = "".join(f".{modifier}(model)" for modifier in view.get("modifiers", []))
+        lines.append(f"    case let model as NXT{name}: return AnyView(NXT{name}View(model: model){wrap})")
     lines += [
         "    default:",
         '        NSLog("SwiftUI Next: unsupported node type %@", String(describing: type(of: node)))',

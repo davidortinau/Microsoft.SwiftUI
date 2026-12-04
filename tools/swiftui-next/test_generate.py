@@ -75,6 +75,33 @@ class GeneratorTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn(message, result.stderr)
 
+    def test_all_views_group_adds_events_and_wraps_render_with_modifier(self):
+        group = {"protocol": "CommonModel", "modifier": "nextCommon", "allViews": True,
+                 "properties": [{"name": "accessibilityText", "type": "string", "default": ""}],
+                 "events": [{"name": "swipeSelected", "type": "string"}]}
+        schema = {
+            "version": 1,
+            "propertyGroups": {"common": group},
+            "views": [{"name": "Card", "children": True, "body": "EmptyView()"},
+                      {"name": "Dot", "body": "EmptyView()"}],
+        }
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text()
+        for name in ("Card", "Dot"):
+            self.assertIn(f"public final class NXT{name}: NXTNode, CommonModel {{", swift)
+            self.assertIn(f"return AnyView(NXT{name}View(model: model).nextCommon(model))", swift)
+        self.assertEqual(swift.count("var swipeSelected: ((String) -> Void)?"), 2)
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
+        self.assertIn("SwipeSelected", elements)
+        for bad, message in [
+            ({**schema, "views": [{"name": "Card", "groups": ["common"], "body": "EmptyView()"}]}, "allViews group"),
+            ({**schema, "propertyGroups": {"common": {**group, "protocol": ""}}}, "Invalid property group"),
+        ]:
+            result = self.run_generator(bad)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(message, result.stderr)
+
     def test_invalid_or_duplicate_entries_are_rejected(self):
         view = {"name": "Greeting", "body": 'Text("Hi")'}
         invalid = [

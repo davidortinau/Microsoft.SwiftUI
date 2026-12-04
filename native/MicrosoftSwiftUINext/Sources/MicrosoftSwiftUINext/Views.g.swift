@@ -60,9 +60,29 @@ public final class NXTScriptResult: NSObject {
     @objc public var error: String = ""
 }
 
+@objc(NXTSwipeAction)
+@Observable
+public final class NXTSwipeAction: NSObject {
+    @objc public var identifier: String = ""
+    @objc public var title: String = ""
+    @objc public var symbol: String = ""
+    @objc public var role: String = ""
+    @objc public var tintLight: String = ""
+    @objc public var tintDark: String = ""
+    @objc public var edge: String = "trailing"
+}
+
+@objc(NXTSearchToken)
+@Observable
+public final class NXTSearchToken: NSObject {
+    @objc public var identifier: String = ""
+    @objc public var title: String = ""
+    @objc public var symbol: String = ""
+}
+
 @objc(NXTMap)
 @Observable
-public final class NXTMap: NXTNode {
+public final class NXTMap: NXTNode, NextCommonModel {
     @objc public var pins: [NXTMapPin] = []
     @objc public var selectedId: String = ""
     @objc public var resetToken: String = ""
@@ -71,6 +91,14 @@ public final class NXTMap: NXTNode {
     @objc public var latitudeSpan: Double = 1.0
     @objc public var longitudeSpan: Double = 1.0
     @objc public var height: Double = 320.0
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @ObservationIgnored var pinTapped: ((String) -> Void)?
     @objc(setPinTapped:)
     public func setPinTapped(_ handler: @escaping (String) -> Void) {
@@ -80,6 +108,11 @@ public final class NXTMap: NXTNode {
     @objc(setCameraChanged:)
     public func setCameraChanged(_ handler: @escaping (NXTMapCamera) -> Void) {
         self.cameraChanged = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
     }
 }
 
@@ -182,8 +215,21 @@ private struct NXTMapView: View {
 
 @objc(NXTText)
 @Observable
-public final class NXTText: NXTNode {
+public final class NXTText: NXTNode, NextCommonModel {
     @objc public var value: String = ""
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
 }
 
 private struct NXTTextView: View {
@@ -196,8 +242,21 @@ private struct NXTTextView: View {
 
 @objc(NXTCaption)
 @Observable
-public final class NXTCaption: NXTNode {
+public final class NXTCaption: NXTNode, NextCommonModel {
     @objc public var value: String = ""
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
 }
 
 private struct NXTCaptionView: View {
@@ -212,7 +271,7 @@ private struct NXTCaptionView: View {
 
 @objc(NXTTextField)
 @Observable
-public final class NXTTextField: NXTNode {
+public final class NXTTextField: NXTNode, NextCommonModel {
     @objc public var placeholder: String = ""
     @objc public var value: String = ""
     @objc public var isEnabled: Bool = true
@@ -221,6 +280,14 @@ public final class NXTTextField: NXTNode {
     @objc public var multiline: Bool = false
     @objc public var minHeight: Double = 0.0
     @objc public var focused: Bool = false
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
@@ -230,6 +297,11 @@ public final class NXTTextField: NXTNode {
     @objc(setFocusChanged:)
     public func setFocusChanged(_ handler: @escaping (Bool) -> Void) {
         self.focusChanged = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
     }
 }
 
@@ -256,13 +328,21 @@ private struct NXTTextFieldView: View {
 
 @objc(NXTSecureField)
 @Observable
-public final class NXTSecureField: NXTNode {
+public final class NXTSecureField: NXTNode, NextCommonModel {
     @objc public var placeholder: String = ""
     @objc public var value: String = ""
     @objc public var isEnabled: Bool = true
     @objc public var revealed: Bool = false
     @objc public var contentType: String = ""
     @objc public var focused: Bool = false
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
@@ -272,6 +352,11 @@ public final class NXTSecureField: NXTNode {
     @objc(setFocusChanged:)
     public func setFocusChanged(_ handler: @escaping (Bool) -> Void) {
         self.focusChanged = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
     }
 }
 
@@ -311,8 +396,21 @@ private struct NXTSecureFieldView: View {
 
 @objc(NXTLabeledContent)
 @Observable
-public final class NXTLabeledContent: NXTNode {
+public final class NXTLabeledContent: NXTNode, NextCommonModel {
     @objc public var title: String = ""
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -372,7 +470,20 @@ private struct NXTLabeledContentView: View {
 
 @objc(NXTVStack)
 @Observable
-public final class NXTVStack: NXTNode {
+public final class NXTVStack: NXTNode, NextCommonModel {
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -428,7 +539,20 @@ private struct NXTVStackView: View {
 
 @objc(NXTHStack)
 @Observable
-public final class NXTHStack: NXTNode {
+public final class NXTHStack: NXTNode, NextCommonModel {
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -484,7 +608,20 @@ private struct NXTHStackView: View {
 
 @objc(NXTSpacer)
 @Observable
-public final class NXTSpacer: NXTNode {
+public final class NXTSpacer: NXTNode, NextCommonModel {
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
 }
 
 private struct NXTSpacerView: View {
@@ -496,13 +633,26 @@ private struct NXTSpacerView: View {
 
 @objc(NXTSymbol)
 @Observable
-public final class NXTSymbol: NXTNode {
+public final class NXTSymbol: NXTNode, NextCommonModel {
     @objc public var name: String = ""
     @objc public var colorLight: String = ""
     @objc public var colorDark: String = ""
     @objc public var size: Double = 0.0
     @objc public var weight: Double = 400.0
     @objc public var renderingMode: String = ""
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
 }
 
 private struct NXTSymbolView: View {
@@ -528,9 +678,17 @@ private struct NXTSymbolView: View {
 
 @objc(NXTList)
 @Observable
-public final class NXTList: NXTNode, NextRowsModel, NextPageModel {
+public final class NXTList: NXTNode, NextCommonModel, NextRowsModel, NextPageModel {
     @objc public var backgroundLight: String = ""
     @objc public var backgroundDark: String = ""
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @objc public var rowBackgroundLight: String = ""
     @objc public var rowBackgroundDark: String = ""
     @objc public var rowSeparator: String = ""
@@ -541,6 +699,27 @@ public final class NXTList: NXTNode, NextRowsModel, NextPageModel {
     @objc public var tabBarBackgroundLight: String = ""
     @objc public var tabBarBackgroundDark: String = ""
     @objc public var tabBarColorScheme: String = ""
+    @objc public var navigationSubtitle: String = ""
+    @objc public var searchEnabled: Bool = false
+    @objc public var searchText: String = ""
+    @objc public var searchPrompt: String = ""
+    @objc public var searchTokens: [NXTSearchToken] = []
+    @objc public var searchSuggestedTokens: [NXTSearchToken] = []
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
+    @ObservationIgnored var searchChanged: ((String) -> Void)?
+    @objc(setSearchChanged:)
+    public func setSearchChanged(_ handler: @escaping (String) -> Void) {
+        self.searchChanged = handler
+    }
+    @ObservationIgnored var searchTokensChanged: ((String) -> Void)?
+    @objc(setSearchTokensChanged:)
+    public func setSearchTokensChanged(_ handler: @escaping (String) -> Void) {
+        self.searchTokensChanged = handler
+    }
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -605,12 +784,20 @@ private struct NXTListView: View {
 
 @objc(NXTButton)
 @Observable
-public final class NXTButton: NXTNode, NextBoxModel, NextButtonBoxModel {
+public final class NXTButton: NXTNode, NextCommonModel, NextBoxModel, NextButtonBoxModel {
     @objc public var style: String = "plain"
     @objc public var role: String = ""
     @objc public var tintLight: String = ""
     @objc public var tintDark: String = ""
     @objc public var isEnabled: Bool = true
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @objc public var fillLight: String = ""
     @objc public var fillDark: String = ""
     @objc public var borderLight: String = ""
@@ -644,6 +831,11 @@ public final class NXTButton: NXTNode, NextBoxModel, NextButtonBoxModel {
     @objc public var fontSize: Double = 0.0
     @objc public var fontWeight: Double = 0.0
     @objc public var fontHeading: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -714,12 +906,25 @@ private struct NXTButtonView: View {
 
 @objc(NXTNavigation)
 @Observable
-public final class NXTNavigation: NXTNode {
+public final class NXTNavigation: NXTNode, NextCommonModel {
     @objc public var title: String = ""
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @ObservationIgnored var dismissed: ((String) -> Void)?
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
         self.dismissed = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -790,10 +995,18 @@ private struct NXTNavigationView: View {
 
 @objc(NXTPage)
 @Observable
-public final class NXTPage: NXTNode, NextRowsModel, NextPageModel {
+public final class NXTPage: NXTNode, NextCommonModel, NextRowsModel, NextPageModel {
     @objc public var title: String = ""
     @objc public var backgroundLight: String = ""
     @objc public var backgroundDark: String = ""
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @objc public var rowBackgroundLight: String = ""
     @objc public var rowBackgroundDark: String = ""
     @objc public var rowSeparator: String = ""
@@ -804,6 +1017,27 @@ public final class NXTPage: NXTNode, NextRowsModel, NextPageModel {
     @objc public var tabBarBackgroundLight: String = ""
     @objc public var tabBarBackgroundDark: String = ""
     @objc public var tabBarColorScheme: String = ""
+    @objc public var navigationSubtitle: String = ""
+    @objc public var searchEnabled: Bool = false
+    @objc public var searchText: String = ""
+    @objc public var searchPrompt: String = ""
+    @objc public var searchTokens: [NXTSearchToken] = []
+    @objc public var searchSuggestedTokens: [NXTSearchToken] = []
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
+    @ObservationIgnored var searchChanged: ((String) -> Void)?
+    @objc(setSearchChanged:)
+    public func setSearchChanged(_ handler: @escaping (String) -> Void) {
+        self.searchChanged = handler
+    }
+    @ObservationIgnored var searchTokensChanged: ((String) -> Void)?
+    @objc(setSearchTokensChanged:)
+    public func setSearchTokensChanged(_ handler: @escaping (String) -> Void) {
+        self.searchTokensChanged = handler
+    }
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -868,10 +1102,18 @@ private struct NXTPageView: View {
 
 @objc(NXTForm)
 @Observable
-public final class NXTForm: NXTNode, NextRowsModel, NextPageModel {
+public final class NXTForm: NXTNode, NextCommonModel, NextRowsModel, NextPageModel {
     @objc public var title: String = ""
     @objc public var backgroundLight: String = ""
     @objc public var backgroundDark: String = ""
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @objc public var rowBackgroundLight: String = ""
     @objc public var rowBackgroundDark: String = ""
     @objc public var rowSeparator: String = ""
@@ -882,6 +1124,27 @@ public final class NXTForm: NXTNode, NextRowsModel, NextPageModel {
     @objc public var tabBarBackgroundLight: String = ""
     @objc public var tabBarBackgroundDark: String = ""
     @objc public var tabBarColorScheme: String = ""
+    @objc public var navigationSubtitle: String = ""
+    @objc public var searchEnabled: Bool = false
+    @objc public var searchText: String = ""
+    @objc public var searchPrompt: String = ""
+    @objc public var searchTokens: [NXTSearchToken] = []
+    @objc public var searchSuggestedTokens: [NXTSearchToken] = []
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
+    @ObservationIgnored var searchChanged: ((String) -> Void)?
+    @objc(setSearchChanged:)
+    public func setSearchChanged(_ handler: @escaping (String) -> Void) {
+        self.searchChanged = handler
+    }
+    @ObservationIgnored var searchTokensChanged: ((String) -> Void)?
+    @objc(setSearchTokensChanged:)
+    public func setSearchTokensChanged(_ handler: @escaping (String) -> Void) {
+        self.searchTokensChanged = handler
+    }
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -947,16 +1210,29 @@ private struct NXTFormView: View {
 
 @objc(NXTSection)
 @Observable
-public final class NXTSection: NXTNode, NextRowsModel {
+public final class NXTSection: NXTNode, NextCommonModel, NextRowsModel {
     @objc public var title: String = ""
     @objc public var headerSize: Double = 0.0
     @objc public var headerWeight: Double = 400.0
     @objc public var headerHeading: Bool = false
     @objc public var headerColorLight: String = ""
     @objc public var headerColorDark: String = ""
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @objc public var rowBackgroundLight: String = ""
     @objc public var rowBackgroundDark: String = ""
     @objc public var rowSeparator: String = ""
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -1029,14 +1305,27 @@ private struct NXTSectionView: View {
 
 @objc(NXTToggle)
 @Observable
-public final class NXTToggle: NXTNode {
+public final class NXTToggle: NXTNode, NextCommonModel {
     @objc public var title: String = ""
     @objc public var isOn: Bool = false
     @objc public var isEnabled: Bool = true
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @ObservationIgnored var changed: ((Bool) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (Bool) -> Void) {
         self.changed = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
     }
 }
 
@@ -1056,17 +1345,30 @@ private struct NXTToggleView: View {
 
 @objc(NXTSlider)
 @Observable
-public final class NXTSlider: NXTNode {
+public final class NXTSlider: NXTNode, NextCommonModel {
     @objc public var title: String = ""
     @objc public var value: Double = 0.0
     @objc public var minimum: Double = 0.0
     @objc public var maximum: Double = 1.0
     @objc public var step: Double = 0.0
     @objc public var isEnabled: Bool = true
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @ObservationIgnored var changed: ((Double) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (Double) -> Void) {
         self.changed = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
     }
 }
 
@@ -1092,16 +1394,29 @@ private struct NXTSliderView: View {
 
 @objc(NXTPicker)
 @Observable
-public final class NXTPicker: NXTNode {
+public final class NXTPicker: NXTNode, NextCommonModel {
     @objc public var title: String = ""
     @objc public var options: [NXTPickerOption] = []
     @objc public var selection: String = ""
     @objc public var style: String = "menu"
     @objc public var isEnabled: Bool = true
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
         self.changed = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
     }
 }
 
@@ -1136,12 +1451,25 @@ private struct NXTPickerView: View {
 
 @objc(NXTProgress)
 @Observable
-public final class NXTProgress: NXTNode {
+public final class NXTProgress: NXTNode, NextCommonModel {
     @objc public var title: String = ""
     @objc public var value: Double = -1
     @objc public var total: Double = 1
     @objc public var tintLight: String = ""
     @objc public var tintDark: String = ""
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
 }
 
 private struct NXTProgressView: View {
@@ -1167,7 +1495,7 @@ private struct NXTProgressView: View {
 
 @objc(NXTActionButton)
 @Observable
-public final class NXTActionButton: NXTNode, NextBoxModel, NextButtonBoxModel {
+public final class NXTActionButton: NXTNode, NextCommonModel, NextBoxModel, NextButtonBoxModel {
     @objc public var title: String = ""
     @objc public var symbol: String = ""
     @objc public var isEnabled: Bool = true
@@ -1177,6 +1505,14 @@ public final class NXTActionButton: NXTNode, NextBoxModel, NextButtonBoxModel {
     @objc public var tintDark: String = ""
     @objc public var controlSize: String = "regular"
     @objc public var fullWidth: Bool = false
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @objc public var fillLight: String = ""
     @objc public var fillDark: String = ""
     @objc public var borderLight: String = ""
@@ -1210,6 +1546,11 @@ public final class NXTActionButton: NXTNode, NextBoxModel, NextButtonBoxModel {
     @objc public var fontSize: Double = 0.0
     @objc public var fontWeight: Double = 0.0
     @objc public var fontHeading: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
     @ObservationIgnored var action: (() -> Void)?
 
     @objc(setAction:)
@@ -1246,12 +1587,25 @@ private struct NXTActionButtonView: View {
 
 @objc(NXTNavigationStack)
 @Observable
-public final class NXTNavigationStack: NXTNode {
+public final class NXTNavigationStack: NXTNode, NextCommonModel {
     @objc public var canGoBack: Bool = true
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @ObservationIgnored var pathChanged: ((Double) -> Void)?
     @objc(setPathChanged:)
     public func setPathChanged(_ handler: @escaping (Double) -> Void) {
         self.pathChanged = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -1353,14 +1707,27 @@ private struct NXTNavigationStackView: View {
 
 @objc(NXTTabs)
 @Observable
-public final class NXTTabs: NXTNode {
+public final class NXTTabs: NXTNode, NextCommonModel {
     @objc public var selection: String = ""
     @objc public var style: String = "automatic"
     @objc public var minimizeBehavior: String = ""
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
         self.changed = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -1436,11 +1803,24 @@ private struct NXTTabsView: View {
 
 @objc(NXTTab)
 @Observable
-public final class NXTTab: NXTNode {
+public final class NXTTab: NXTNode, NextCommonModel {
     @objc public var title: String = ""
     @objc public var symbol: String = ""
     @objc public var role: String = ""
     @objc public var hidden: Bool = false
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -1497,7 +1877,7 @@ private struct NXTTabView: View {
 
 @objc(NXTSplitView)
 @Observable
-public final class NXTSplitView: NXTNode {
+public final class NXTSplitView: NXTNode, NextCommonModel {
     @objc public var columnVisibility: String = "automatic"
     @objc public var preferredCompactColumn: String = "sidebar"
     @objc public var style: String = "automatic"
@@ -1505,6 +1885,14 @@ public final class NXTSplitView: NXTNode {
     @objc public var sidebarMinWidth: Double = 0.0
     @objc public var sidebarIdealWidth: Double = 0.0
     @objc public var sidebarMaxWidth: Double = 0.0
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @ObservationIgnored var visibilityChanged: ((String) -> Void)?
     @objc(setVisibilityChanged:)
     public func setVisibilityChanged(_ handler: @escaping (String) -> Void) {
@@ -1514,6 +1902,11 @@ public final class NXTSplitView: NXTNode {
     @objc(setCompactColumnChanged:)
     public func setCompactColumnChanged(_ handler: @escaping (String) -> Void) {
         self.compactColumnChanged = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -1628,7 +2021,7 @@ private struct NXTSplitViewView: View {
 
 @objc(NXTTheme)
 @Observable
-public final class NXTTheme: NXTNode {
+public final class NXTTheme: NXTNode, NextCommonModel {
     @objc public var tintLight: String = ""
     @objc public var tintDark: String = ""
     @objc public var foregroundLight: String = ""
@@ -1645,6 +2038,14 @@ public final class NXTTheme: NXTNode {
     @objc public var headingBoldFontName: String = ""
     @objc public var fontScale: Double = 1.0
     @objc public var bodySize: Double = 17.0
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @ObservationIgnored var dynamicTypeChanged: ((String) -> Void)?
     @objc(setDynamicTypeChanged:)
     public func setDynamicTypeChanged(_ handler: @escaping (String) -> Void) {
@@ -1654,6 +2055,11 @@ public final class NXTTheme: NXTNode {
     @objc(setWidthChanged:)
     public func setWidthChanged(_ handler: @escaping (Double) -> Void) {
         self.widthChanged = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -1743,7 +2149,7 @@ private struct NXTThemeView: View {
 
 @objc(NXTStyledText)
 @Observable
-public final class NXTStyledText: NXTNode {
+public final class NXTStyledText: NXTNode, NextCommonModel {
     @objc public var value: String = ""
     @objc public var size: Double = 0.0
     @objc public var weight: Double = 400.0
@@ -1753,6 +2159,19 @@ public final class NXTStyledText: NXTNode {
     @objc public var colorDark: String = ""
     @objc public var heading: Bool = false
     @objc public var scaled: Bool = false
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
 }
 
 private struct NXTStyledTextView: View {
@@ -1779,7 +2198,7 @@ private struct NXTStyledTextView: View {
 
 @objc(NXTGauge)
 @Observable
-public final class NXTGauge: NXTNode {
+public final class NXTGauge: NXTNode, NextCommonModel {
     @objc public var value: Double = 0
     @objc public var minimum: Double = 0
     @objc public var maximum: Double = 1
@@ -1790,6 +2209,19 @@ public final class NXTGauge: NXTNode {
     @objc public var lineWidth: Double = 6
     @objc public var tintLight: String = ""
     @objc public var tintDark: String = ""
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
 }
 
 private struct NXTGaugeView: View {
@@ -1824,7 +2256,7 @@ private struct NXTGaugeView: View {
 
 @objc(NXTByteImage)
 @Observable
-public final class NXTByteImage: NXTNode {
+public final class NXTByteImage: NXTNode, NextCommonModel {
     @objc public var data: Data = Data()
     @objc public var contentMode: String = "fit"
     @objc public var width: Double = 0
@@ -1833,6 +2265,19 @@ public final class NXTByteImage: NXTNode {
     @objc public var placeholderSymbol: String = "photo"
     @objc public var zoomable: Bool = false
     @objc public var label: String = ""
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
 }
 
 private struct NXTByteImageView: View {
@@ -1883,10 +2328,18 @@ private struct NXTByteImageView: View {
 
 @objc(NXTSheet)
 @Observable
-public final class NXTSheet: NXTNode, NextBoxModel {
+public final class NXTSheet: NXTNode, NextCommonModel, NextBoxModel {
     @objc public var detents: String = "large"
     @objc public var dragIndicator: String = "automatic"
     @objc public var dismissDisabled: Bool = false
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @objc public var fillLight: String = ""
     @objc public var fillDark: String = ""
     @objc public var borderLight: String = ""
@@ -1911,6 +2364,11 @@ public final class NXTSheet: NXTNode, NextBoxModel {
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
         self.dismissed = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -1987,8 +2445,16 @@ private struct NXTSheetView: View {
 
 @objc(NXTCover)
 @Observable
-public final class NXTCover: NXTNode, NextBoxModel {
+public final class NXTCover: NXTNode, NextCommonModel, NextBoxModel {
     @objc public var dismissDisabled: Bool = false
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @objc public var fillLight: String = ""
     @objc public var fillDark: String = ""
     @objc public var borderLight: String = ""
@@ -2013,6 +2479,11 @@ public final class NXTCover: NXTNode, NextBoxModel {
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
         self.dismissed = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -2087,8 +2558,21 @@ private struct NXTCoverView: View {
 
 @objc(NXTToolbarItem)
 @Observable
-public final class NXTToolbarItem: NXTNode {
+public final class NXTToolbarItem: NXTNode, NextCommonModel {
     @objc public var placement: String = "automatic"
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -2144,7 +2628,20 @@ private struct NXTToolbarItemView: View {
 
 @objc(NXTToolbar)
 @Observable
-public final class NXTToolbar: NXTNode {
+public final class NXTToolbar: NXTNode, NextCommonModel {
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -2211,10 +2708,18 @@ private struct NXTToolbarView: View {
 
 @objc(NXTSurface)
 @Observable
-public final class NXTSurface: NXTNode, NextBoxModel, NextPageModel {
+public final class NXTSurface: NXTNode, NextCommonModel, NextBoxModel, NextPageModel {
     @objc public var axis: String = "vertical"
     @objc public var spacing: Double = 0.0
     @objc public var alignment: String = "leading"
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @objc public var fillLight: String = ""
     @objc public var fillDark: String = ""
     @objc public var borderLight: String = ""
@@ -2242,6 +2747,27 @@ public final class NXTSurface: NXTNode, NextBoxModel, NextPageModel {
     @objc public var tabBarBackgroundLight: String = ""
     @objc public var tabBarBackgroundDark: String = ""
     @objc public var tabBarColorScheme: String = ""
+    @objc public var navigationSubtitle: String = ""
+    @objc public var searchEnabled: Bool = false
+    @objc public var searchText: String = ""
+    @objc public var searchPrompt: String = ""
+    @objc public var searchTokens: [NXTSearchToken] = []
+    @objc public var searchSuggestedTokens: [NXTSearchToken] = []
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
+    @ObservationIgnored var searchChanged: ((String) -> Void)?
+    @objc(setSearchChanged:)
+    public func setSearchChanged(_ handler: @escaping (String) -> Void) {
+        self.searchChanged = handler
+    }
+    @ObservationIgnored var searchTokensChanged: ((String) -> Void)?
+    @objc(setSearchTokensChanged:)
+    public func setSearchTokensChanged(_ handler: @escaping (String) -> Void) {
+        self.searchTokensChanged = handler
+    }
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -2310,13 +2836,26 @@ private struct NXTSurfaceView: View {
 
 @objc(NXTCircle)
 @Observable
-public final class NXTCircle: NXTNode {
+public final class NXTCircle: NXTNode, NextCommonModel {
     @objc public var diameter: Double = 24.0
     @objc public var fillLight: String = ""
     @objc public var fillDark: String = ""
     @objc public var borderLight: String = ""
     @objc public var borderDark: String = ""
     @objc public var borderWidth: Double = 0.0
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -2377,11 +2916,24 @@ private struct NXTCircleView: View {
 
 @objc(NXTVGrid)
 @Observable
-public final class NXTVGrid: NXTNode {
+public final class NXTVGrid: NXTNode, NextCommonModel {
     @objc public var columns: Double = 2.0
     @objc public var minimumWidth: Double = 0.0
     @objc public var spacing: Double = 8.0
     @objc public var rowSpacing: Double = 8.0
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -2441,12 +2993,20 @@ private struct NXTVGridView: View {
 
 @objc(NXTScroll)
 @Observable
-public final class NXTScroll: NXTNode, NextPageModel {
+public final class NXTScroll: NXTNode, NextCommonModel, NextPageModel {
     @objc public var title: String = ""
     @objc public var spacing: Double = 12.0
     @objc public var padding: Double = 16.0
     @objc public var backgroundLight: String = ""
     @objc public var backgroundDark: String = ""
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @objc public var tabBarHidden: Bool = false
     @objc public var navigationBarBackgroundLight: String = ""
     @objc public var navigationBarBackgroundDark: String = ""
@@ -2454,6 +3014,27 @@ public final class NXTScroll: NXTNode, NextPageModel {
     @objc public var tabBarBackgroundLight: String = ""
     @objc public var tabBarBackgroundDark: String = ""
     @objc public var tabBarColorScheme: String = ""
+    @objc public var navigationSubtitle: String = ""
+    @objc public var searchEnabled: Bool = false
+    @objc public var searchText: String = ""
+    @objc public var searchPrompt: String = ""
+    @objc public var searchTokens: [NXTSearchToken] = []
+    @objc public var searchSuggestedTokens: [NXTSearchToken] = []
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
+    @ObservationIgnored var searchChanged: ((String) -> Void)?
+    @objc(setSearchChanged:)
+    public func setSearchChanged(_ handler: @escaping (String) -> Void) {
+        self.searchChanged = handler
+    }
+    @ObservationIgnored var searchTokensChanged: ((String) -> Void)?
+    @objc(setSearchTokensChanged:)
+    public func setSearchTokensChanged(_ handler: @escaping (String) -> Void) {
+        self.searchTokensChanged = handler
+    }
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -2516,12 +3097,20 @@ private struct NXTScrollView: View {
 
 @objc(NXTConfirmationDialog)
 @Observable
-public final class NXTConfirmationDialog: NXTNode {
+public final class NXTConfirmationDialog: NXTNode, NextCommonModel {
     @objc public var title: String = ""
     @objc public var message: String = ""
     @objc public var isPresented: Bool = false
     @objc public var actions: [NXTDialogAction] = []
     @objc public var titleVisible: Bool = true
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @ObservationIgnored var selected: ((String) -> Void)?
     @objc(setSelected:)
     public func setSelected(_ handler: @escaping (String) -> Void) {
@@ -2531,6 +3120,11 @@ public final class NXTConfirmationDialog: NXTNode {
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
         self.dismissed = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -2609,11 +3203,19 @@ private struct NXTConfirmationDialogView: View {
 
 @objc(NXTAlert)
 @Observable
-public final class NXTAlert: NXTNode {
+public final class NXTAlert: NXTNode, NextCommonModel {
     @objc public var title: String = ""
     @objc public var message: String = ""
     @objc public var isPresented: Bool = false
     @objc public var actions: [NXTDialogAction] = []
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @ObservationIgnored var selected: ((String) -> Void)?
     @objc(setSelected:)
     public func setSelected(_ handler: @escaping (String) -> Void) {
@@ -2623,6 +3225,11 @@ public final class NXTAlert: NXTNode {
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
         self.dismissed = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -2701,11 +3308,24 @@ private struct NXTAlertView: View {
 
 @objc(NXTMenu)
 @Observable
-public final class NXTMenu: NXTNode {
+public final class NXTMenu: NXTNode, NextCommonModel {
     @objc public var title: String = ""
     @objc public var symbol: String = ""
     @objc public var iconOnly: Bool = false
     @objc public var isEnabled: Bool = true
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -2771,11 +3391,19 @@ private struct NXTMenuView: View {
 
 @objc(NXTPhotosPicker)
 @Observable
-public final class NXTPhotosPicker: NXTNode {
+public final class NXTPhotosPicker: NXTNode, NextCommonModel {
     @objc public var title: String = ""
     @objc public var symbol: String = "photo"
     @objc public var isEnabled: Bool = true
     @objc public var style: String = "bordered"
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @ObservationIgnored var picked: ((NXTPhotoPick) -> Void)?
     @objc(setPicked:)
     public func setPicked(_ handler: @escaping (NXTPhotoPick) -> Void) {
@@ -2790,6 +3418,11 @@ public final class NXTPhotosPicker: NXTNode {
     @objc(setFailed:)
     public func setFailed(_ handler: @escaping (String) -> Void) {
         self.failed = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
     }
 }
 
@@ -2829,7 +3462,7 @@ private struct NXTPhotosPickerView: View {
 
 @objc(NXTWebView)
 @Observable
-public final class NXTWebView: NXTNode {
+public final class NXTWebView: NXTNode, NextCommonModel {
     @objc public var url: String = ""
     @objc public var html: String = ""
     @objc public var baseUrl: String = ""
@@ -2839,6 +3472,14 @@ public final class NXTWebView: NXTNode {
     @objc public var height: Double = 0.0
     @objc public var script: String = ""
     @objc public var scriptRequest: Double = 0.0
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
     @ObservationIgnored var loaded: ((String) -> Void)?
     @objc(setLoaded:)
     public func setLoaded(_ handler: @escaping (String) -> Void) {
@@ -2853,6 +3494,11 @@ public final class NXTWebView: NXTNode {
     @objc(setScriptResult:)
     public func setScriptResult(_ handler: @escaping (NXTScriptResult) -> Void) {
         self.scriptResult = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
     }
 }
 
@@ -2871,6 +3517,322 @@ private struct NXTWebViewView: View {
     }
 }
 
+@objc(NXTTextEditor)
+@Observable
+public final class NXTTextEditor: NXTNode, NextCommonModel {
+    @objc public var placeholder: String = ""
+    @objc public var value: String = ""
+    @objc public var isEnabled: Bool = true
+    @objc public var placeholderColorLight: String = ""
+    @objc public var placeholderColorDark: String = ""
+    @objc public var minHeight: Double = 120.0
+    @objc public var focused: Bool = false
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var changed: ((String) -> Void)?
+    @objc(setChanged:)
+    public func setChanged(_ handler: @escaping (String) -> Void) {
+        self.changed = handler
+    }
+    @ObservationIgnored var focusChanged: ((Bool) -> Void)?
+    @objc(setFocusChanged:)
+    public func setFocusChanged(_ handler: @escaping (Bool) -> Void) {
+        self.focusChanged = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
+}
+
+private struct NXTTextEditorView: View {
+    let model: NXTTextEditor
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.nextPalette) private var palette
+    var body: some View {
+        TextEditor(text: Binding(
+            get: { model.value },
+            set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }
+        ))
+        .frame(minHeight: model.minHeight > 0 ? model.minHeight : nil)
+        .overlay(alignment: .topLeading) {
+            if model.value.isEmpty && !model.placeholder.isEmpty {
+                Text(verbatim: model.placeholder)
+                    .foregroundStyle(palette.color(model.placeholderColorLight, model.placeholderColorDark, scheme) ?? Color.secondary)
+                    .padding(.top, 8).padding(.leading, 5)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+        }
+        .disabled(!model.isEnabled)
+        .nextFocus(model.focused) { model.focused = $0; model.focusChanged?($0) }
+        .accessibilityLabel(Text(verbatim: model.placeholder))
+        .accessibilityIdentifier(model.key)
+    }
+}
+
+@objc(NXTHScroll)
+@Observable
+public final class NXTHScroll: NXTNode, NextCommonModel {
+    @objc public var spacing: Double = 8.0
+    @objc public var showsIndicators: Bool = false
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTHScrollView: View {
+    let model: NXTHScroll
+    var body: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: model.spacing) {
+                ForEach(model.children, id: \.key) { child in nextRender(child) }
+            }
+        }
+        .scrollIndicators(model.showsIndicators ? .automatic : .hidden)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(model.key)
+    }
+}
+
+@objc(NXTFitStack)
+@Observable
+public final class NXTFitStack: NXTNode, NextCommonModel {
+    @objc public var spacing: Double = 8.0
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTFitStackView: View {
+    let model: NXTFitStack
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .top, spacing: model.spacing) {
+                ForEach(model.children, id: \.key) { child in nextRender(child) }
+            }
+            VStack(alignment: .leading, spacing: model.spacing) {
+                ForEach(model.children, id: \.key) { child in nextRender(child) }
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(model.key)
+    }
+}
+
+@objc(NXTToast)
+@Observable
+public final class NXTToast: NXTNode, NextCommonModel {
+    @objc public var message: String = ""
+    @objc public var symbol: String = ""
+    @objc public var isPresented: Bool = false
+    @objc public var duration: Double = 3.0
+    @objc public var edge: String = "bottom"
+    @objc public var backgroundLight: String = "#323232"
+    @objc public var backgroundDark: String = "#E6E6E6"
+    @objc public var foregroundLight: String = "#FFFFFF"
+    @objc public var foregroundDark: String = "#000000"
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @ObservationIgnored var dismissed: ((String) -> Void)?
+    @objc(setDismissed:)
+    public func setDismissed(_ handler: @escaping (String) -> Void) {
+        self.dismissed = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTToastView: View {
+    let model: NXTToast
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.nextPalette) private var palette
+    var body: some View {
+        ZStack {
+            ForEach(model.children, id: \.key) { child in nextRender(child) }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .accessibilityIdentifier(model.key)
+        .overlay(alignment: model.edge == "top" ? .top : .bottom) {
+            if model.isPresented {
+                NextToastBanner(message: model.message, symbol: model.symbol,
+                                background: palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .black,
+                                foreground: palette.color(model.foregroundLight, model.foregroundDark, scheme) ?? .white) {
+                    model.isPresented = false
+                    model.dismissed?("tap")
+                }
+                .accessibilityIdentifier(model.key + ".toast")
+                .transition(.move(edge: model.edge == "top" ? .top : .bottom).combined(with: .opacity))
+                .task(id: model.message) {
+                    AccessibilityNotification.Announcement(model.message).post()
+                    guard model.duration > 0 else { return }
+                    try? await Task.sleep(for: .seconds(model.duration))
+                    guard !Task.isCancelled, model.isPresented else { return }
+                    model.isPresented = false
+                    model.dismissed?("timeout")
+                }
+            }
+        }
+        .animation(.easeInOut(duration: 0.25), value: model.isPresented)
+    }
+}
+
 @objc(NXTFactory)
 public final class NXTFactory: NSObject {
     @objc(mapPin)
@@ -2885,6 +3847,10 @@ public final class NXTFactory: NSObject {
     public static func photoPick() -> NXTPhotoPick { NXTPhotoPick() }
     @objc(scriptResult)
     public static func scriptResult() -> NXTScriptResult { NXTScriptResult() }
+    @objc(swipeAction)
+    public static func swipeAction() -> NXTSwipeAction { NXTSwipeAction() }
+    @objc(searchToken)
+    public static func searchToken() -> NXTSearchToken { NXTSearchToken() }
     @objc(mapWithKey:)
     public static func map(key: String) -> NXTMap {
         NXTMap(key: key)
@@ -3053,53 +4019,73 @@ public final class NXTFactory: NSObject {
     public static func webView(key: String) -> NXTWebView {
         NXTWebView(key: key)
     }
+    @objc(textEditorWithKey:)
+    public static func textEditor(key: String) -> NXTTextEditor {
+        NXTTextEditor(key: key)
+    }
+    @objc(hScrollWithKey:)
+    public static func hScroll(key: String) -> NXTHScroll {
+        NXTHScroll(key: key)
+    }
+    @objc(fitStackWithKey:)
+    public static func fitStack(key: String) -> NXTFitStack {
+        NXTFitStack(key: key)
+    }
+    @objc(toastWithKey:)
+    public static func toast(key: String) -> NXTToast {
+        NXTToast(key: key)
+    }
 }
 
 @MainActor
 func nextRender(_ node: NXTNode) -> AnyView {
     switch node {
-    case let model as NXTMap: return AnyView(NXTMapView(model: model))
-    case let model as NXTText: return AnyView(NXTTextView(model: model))
-    case let model as NXTCaption: return AnyView(NXTCaptionView(model: model))
-    case let model as NXTTextField: return AnyView(NXTTextFieldView(model: model))
-    case let model as NXTSecureField: return AnyView(NXTSecureFieldView(model: model))
-    case let model as NXTLabeledContent: return AnyView(NXTLabeledContentView(model: model))
-    case let model as NXTVStack: return AnyView(NXTVStackView(model: model))
-    case let model as NXTHStack: return AnyView(NXTHStackView(model: model))
-    case let model as NXTSpacer: return AnyView(NXTSpacerView(model: model))
-    case let model as NXTSymbol: return AnyView(NXTSymbolView(model: model))
-    case let model as NXTList: return AnyView(NXTListView(model: model))
-    case let model as NXTButton: return AnyView(NXTButtonView(model: model))
-    case let model as NXTNavigation: return AnyView(NXTNavigationView(model: model))
-    case let model as NXTPage: return AnyView(NXTPageView(model: model))
-    case let model as NXTForm: return AnyView(NXTFormView(model: model))
-    case let model as NXTSection: return AnyView(NXTSectionView(model: model))
-    case let model as NXTToggle: return AnyView(NXTToggleView(model: model))
-    case let model as NXTSlider: return AnyView(NXTSliderView(model: model))
-    case let model as NXTPicker: return AnyView(NXTPickerView(model: model))
-    case let model as NXTProgress: return AnyView(NXTProgressView(model: model))
-    case let model as NXTActionButton: return AnyView(NXTActionButtonView(model: model))
-    case let model as NXTNavigationStack: return AnyView(NXTNavigationStackView(model: model))
-    case let model as NXTTabs: return AnyView(NXTTabsView(model: model))
-    case let model as NXTTab: return AnyView(NXTTabView(model: model))
-    case let model as NXTSplitView: return AnyView(NXTSplitViewView(model: model))
-    case let model as NXTTheme: return AnyView(NXTThemeView(model: model))
-    case let model as NXTStyledText: return AnyView(NXTStyledTextView(model: model))
-    case let model as NXTGauge: return AnyView(NXTGaugeView(model: model))
-    case let model as NXTByteImage: return AnyView(NXTByteImageView(model: model))
-    case let model as NXTSheet: return AnyView(NXTSheetView(model: model))
-    case let model as NXTCover: return AnyView(NXTCoverView(model: model))
-    case let model as NXTToolbarItem: return AnyView(NXTToolbarItemView(model: model))
-    case let model as NXTToolbar: return AnyView(NXTToolbarView(model: model))
-    case let model as NXTSurface: return AnyView(NXTSurfaceView(model: model))
-    case let model as NXTCircle: return AnyView(NXTCircleView(model: model))
-    case let model as NXTVGrid: return AnyView(NXTVGridView(model: model))
-    case let model as NXTScroll: return AnyView(NXTScrollView(model: model))
-    case let model as NXTConfirmationDialog: return AnyView(NXTConfirmationDialogView(model: model))
-    case let model as NXTAlert: return AnyView(NXTAlertView(model: model))
-    case let model as NXTMenu: return AnyView(NXTMenuView(model: model))
-    case let model as NXTPhotosPicker: return AnyView(NXTPhotosPickerView(model: model))
-    case let model as NXTWebView: return AnyView(NXTWebViewView(model: model))
+    case let model as NXTMap: return AnyView(NXTMapView(model: model).nextCommon(model))
+    case let model as NXTText: return AnyView(NXTTextView(model: model).nextCommon(model))
+    case let model as NXTCaption: return AnyView(NXTCaptionView(model: model).nextCommon(model))
+    case let model as NXTTextField: return AnyView(NXTTextFieldView(model: model).nextCommon(model))
+    case let model as NXTSecureField: return AnyView(NXTSecureFieldView(model: model).nextCommon(model))
+    case let model as NXTLabeledContent: return AnyView(NXTLabeledContentView(model: model).nextCommon(model))
+    case let model as NXTVStack: return AnyView(NXTVStackView(model: model).nextCommon(model))
+    case let model as NXTHStack: return AnyView(NXTHStackView(model: model).nextCommon(model))
+    case let model as NXTSpacer: return AnyView(NXTSpacerView(model: model).nextCommon(model))
+    case let model as NXTSymbol: return AnyView(NXTSymbolView(model: model).nextCommon(model))
+    case let model as NXTList: return AnyView(NXTListView(model: model).nextCommon(model))
+    case let model as NXTButton: return AnyView(NXTButtonView(model: model).nextCommon(model))
+    case let model as NXTNavigation: return AnyView(NXTNavigationView(model: model).nextCommon(model))
+    case let model as NXTPage: return AnyView(NXTPageView(model: model).nextCommon(model))
+    case let model as NXTForm: return AnyView(NXTFormView(model: model).nextCommon(model))
+    case let model as NXTSection: return AnyView(NXTSectionView(model: model).nextCommon(model))
+    case let model as NXTToggle: return AnyView(NXTToggleView(model: model).nextCommon(model))
+    case let model as NXTSlider: return AnyView(NXTSliderView(model: model).nextCommon(model))
+    case let model as NXTPicker: return AnyView(NXTPickerView(model: model).nextCommon(model))
+    case let model as NXTProgress: return AnyView(NXTProgressView(model: model).nextCommon(model))
+    case let model as NXTActionButton: return AnyView(NXTActionButtonView(model: model).nextCommon(model))
+    case let model as NXTNavigationStack: return AnyView(NXTNavigationStackView(model: model).nextCommon(model))
+    case let model as NXTTabs: return AnyView(NXTTabsView(model: model).nextCommon(model))
+    case let model as NXTTab: return AnyView(NXTTabView(model: model).nextCommon(model))
+    case let model as NXTSplitView: return AnyView(NXTSplitViewView(model: model).nextCommon(model))
+    case let model as NXTTheme: return AnyView(NXTThemeView(model: model).nextCommon(model))
+    case let model as NXTStyledText: return AnyView(NXTStyledTextView(model: model).nextCommon(model))
+    case let model as NXTGauge: return AnyView(NXTGaugeView(model: model).nextCommon(model))
+    case let model as NXTByteImage: return AnyView(NXTByteImageView(model: model).nextCommon(model))
+    case let model as NXTSheet: return AnyView(NXTSheetView(model: model).nextCommon(model))
+    case let model as NXTCover: return AnyView(NXTCoverView(model: model).nextCommon(model))
+    case let model as NXTToolbarItem: return AnyView(NXTToolbarItemView(model: model).nextCommon(model))
+    case let model as NXTToolbar: return AnyView(NXTToolbarView(model: model).nextCommon(model))
+    case let model as NXTSurface: return AnyView(NXTSurfaceView(model: model).nextCommon(model))
+    case let model as NXTCircle: return AnyView(NXTCircleView(model: model).nextCommon(model))
+    case let model as NXTVGrid: return AnyView(NXTVGridView(model: model).nextCommon(model))
+    case let model as NXTScroll: return AnyView(NXTScrollView(model: model).nextCommon(model))
+    case let model as NXTConfirmationDialog: return AnyView(NXTConfirmationDialogView(model: model).nextCommon(model))
+    case let model as NXTAlert: return AnyView(NXTAlertView(model: model).nextCommon(model))
+    case let model as NXTMenu: return AnyView(NXTMenuView(model: model).nextCommon(model))
+    case let model as NXTPhotosPicker: return AnyView(NXTPhotosPickerView(model: model).nextCommon(model))
+    case let model as NXTWebView: return AnyView(NXTWebViewView(model: model).nextCommon(model))
+    case let model as NXTTextEditor: return AnyView(NXTTextEditorView(model: model).nextCommon(model))
+    case let model as NXTHScroll: return AnyView(NXTHScrollView(model: model).nextCommon(model))
+    case let model as NXTFitStack: return AnyView(NXTFitStackView(model: model).nextCommon(model))
+    case let model as NXTToast: return AnyView(NXTToastView(model: model).nextCommon(model))
     default:
         NSLog("SwiftUI Next: unsupported node type %@", String(describing: type(of: node)))
         return AnyView(Text("Unsupported SwiftUI Next node").foregroundStyle(.red))

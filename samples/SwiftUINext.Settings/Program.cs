@@ -42,6 +42,14 @@ public static class Program
             GC.KeepAlive(controls);
             return;
         }
+        // -NextScreen vocab shows the slice 6 Vocabulary and Minimal Pairs sample.
+        if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "vocab")
+        {
+            var vocab = new VocabScreen();
+            NextApplication.Run(vocab.Root);
+            GC.KeepAlive(vocab);
+            return;
+        }
         if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "web")
         {
             var web = new WebScreen();

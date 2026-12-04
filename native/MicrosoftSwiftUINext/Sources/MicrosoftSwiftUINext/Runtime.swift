@@ -580,6 +580,53 @@ protocol NextPageModel: AnyObject {
     var tabBarBackgroundLight: String { get }
     var tabBarBackgroundDark: String { get }
     var tabBarColorScheme: String { get }
+    var navigationSubtitle: String { get }
+    var searchEnabled: Bool { get }
+    var searchText: String { get set }
+    var searchPrompt: String { get }
+    var searchTokens: [NXTSearchToken] { get set }
+    var searchSuggestedTokens: [NXTSearchToken] { get }
+    var searchChanged: ((String) -> Void)? { get }
+    var searchTokensChanged: ((String) -> Void)? { get }
+}
+
+/// A search token for `.searchable`. The id is the C# token identifier.
+struct NextSearchTokenItem: Identifiable, Hashable {
+    let id: String
+    let title: String
+    let symbol: String
+}
+
+private struct NextSearchModifier: ViewModifier {
+    let page: NextPageModel
+
+    func body(content: Content) -> some View {
+        content.searchable(text: Binding(
+            get: { page.searchText },
+            set: { typed in
+                nextControlledTextSet(typed, read: { page.searchText }, write: { page.searchText = $0 }, changed: page.searchChanged)
+            }
+        ), tokens: Binding(
+            get: { page.searchTokens.map(Self.item) },
+            set: { items in
+                // A token can come from the current or the suggested tokens; keep C# objects by id.
+                let known = page.searchTokens + page.searchSuggestedTokens
+                page.searchTokens = items.compactMap { item in known.first { $0.identifier == item.id } }
+                page.searchTokensChanged?(items.map(\.id).joined(separator: ";"))
+            }
+        ), suggestedTokens: .constant(page.searchSuggestedTokens.map(Self.item)),
+           prompt: page.searchPrompt.isEmpty ? nil : Text(verbatim: page.searchPrompt)) { token in
+            if token.symbol.isEmpty {
+                Text(verbatim: token.title)
+            } else {
+                Label(token.title, systemImage: token.symbol)
+            }
+        }
+    }
+
+    static func item(_ token: NXTSearchToken) -> NextSearchTokenItem {
+        NextSearchTokenItem(id: token.identifier, title: token.title, symbol: token.symbol)
+    }
 }
 
 private func nextScheme(_ name: String) -> ColorScheme? {
@@ -607,8 +654,12 @@ struct NextPageModifier: ViewModifier {
                 $0.toolbarBackground(tabBar ?? .clear, for: .tabBar).toolbarBackgroundVisibility(.visible, for: .tabBar)
             }
             .nextIf(!page.tabBarColorScheme.isEmpty) { $0.toolbarColorScheme(nextScheme(page.tabBarColorScheme), for: .tabBar) }
+            .nextIf(page.searchEnabled) { $0.modifier(NextSearchModifier(page: page)) }
+            .nextNavigationSubtitle(page.navigationSubtitle)
         #else
         content
+            .nextIf(page.searchEnabled) { $0.modifier(NextSearchModifier(page: page)) }
+            .nextNavigationSubtitle(page.navigationSubtitle)
         #endif
     }
 }
@@ -861,5 +912,154 @@ struct NextWebViewHost: View {
             .webViewElementFullscreenBehavior(.disabled)
             .task(id: NextWebState.source(of: model)) { await state.load(model) }
             .task(id: model.scriptRequest) { await state.run(model) }
+    }
+}
+
+extension View {
+    @ViewBuilder
+    func nextNavigationSubtitle(_ subtitle: String) -> some View {
+        #if os(iOS)
+        if #available(iOS 26.0, *) {
+            navigationSubtitle(Text(verbatim: subtitle))
+        } else {
+            self
+        }
+        #else
+        navigationSubtitle(Text(verbatim: subtitle))
+        #endif
+    }
+}
+
+// MARK: Common accessibility and swipe actions
+
+/// Properties that every view has (the schema "common" group). Each modifier has a neutral value,
+/// so a change applies in place and does not replace the view (a replaced view loses its state).
+protocol NextCommonModel: AnyObject {
+    var key: String { get }
+    var accessibilityText: String { get }
+    var accessibilitySelected: Bool { get }
+    var accessibilityHidden: Bool { get }
+    var speechLanguage: String { get }
+    var announcement: String { get }
+    var announcementRequest: Double { get }
+    var swipeActions: [NXTSwipeAction] { get }
+    var swipeAllowsFullSwipe: Bool { get }
+    var swipeSelected: ((String) -> Void)? { get }
+}
+
+private struct NextCommonModifier: ViewModifier {
+    let model: NextCommonModel
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.nextPalette) private var palette
+
+    /// The spoken label. A speech language without a label uses the text of a Text node.
+    private var spoken: String {
+        if !model.accessibilityText.isEmpty { return model.accessibilityText }
+        guard !model.speechLanguage.isEmpty else { return "" }
+        return (model as? NXTText)?.value ?? (model as? NXTStyledText)?.value ?? ""
+    }
+
+    private var label: Text {
+        var text = AttributedString(spoken)
+        if !model.speechLanguage.isEmpty { text.languageIdentifier = model.speechLanguage }
+        return Text(text)
+    }
+
+    func body(content: Content) -> some View {
+        swiped(combined(content))
+            .accessibilityLabel(label, isEnabled: !spoken.isEmpty)
+            .accessibilityAddTraits(model.accessibilitySelected ? .isSelected : [])
+            .accessibilityHidden(model.accessibilityHidden)
+            .transformEnvironment(\.locale) { locale in
+                if !model.speechLanguage.isEmpty { locale = Locale(identifier: model.speechLanguage) }
+            }
+            .onChange(of: model.announcementRequest) { _, _ in
+                guard !model.announcement.isEmpty else { return }
+                AccessibilityNotification.Announcement(model.announcement).post()
+            }
+    }
+
+    /// An explicit label makes the node one accessibility element (a row reads as one item), with
+    /// the node key as its identifier. Changing the label between empty and set changes view identity.
+    @ViewBuilder
+    private func combined(_ content: Content) -> some View {
+        if model.accessibilityText.isEmpty {
+            content
+        } else {
+            // A combined element has no child controls, so removing a selected trait that a child
+            // reported (for example a bordered Button in a List row) cannot hide native selection.
+            content
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier(model.key)
+                .accessibilityRemoveTraits(model.accessibilitySelected ? [] : .isSelected)
+        }
+    }
+
+    /// Swipe actions attach only when a node has them: an empty `.swipeActions` on a child view
+    /// hides the actions of its row.
+    @ViewBuilder
+    private func swiped(_ content: some View) -> some View {
+        if model.swipeActions.isEmpty {
+            content
+        } else {
+            let leading = model.swipeActions.filter { $0.edge == "leading" }
+            let trailing = model.swipeActions.filter { $0.edge != "leading" }
+            content
+                .swipeActions(edge: .trailing, allowsFullSwipe: model.swipeAllowsFullSwipe) {
+                    ForEach(trailing, id: \.identifier) { button($0) }
+                }
+                .swipeActions(edge: .leading, allowsFullSwipe: model.swipeAllowsFullSwipe) {
+                    ForEach(leading, id: \.identifier) { button($0) }
+                }
+        }
+    }
+
+    private func button(_ action: NXTSwipeAction) -> some View {
+        Button(role: nextButtonRole(action.role)) {
+            model.swipeSelected?(action.identifier)
+        } label: {
+            if action.symbol.isEmpty {
+                Text(verbatim: action.title)
+            } else {
+                Label(action.title, systemImage: action.symbol)
+            }
+        }
+        .tint(palette.color(action.tintLight, action.tintDark, scheme))
+        .accessibilityIdentifier(model.key + ".swipe." + action.identifier)
+    }
+}
+
+extension View {
+    func nextCommon(_ model: NextCommonModel) -> some View {
+        modifier(NextCommonModifier(model: model))
+    }
+}
+
+// MARK: Toast
+
+struct NextToastBanner: View {
+    let message: String
+    let symbol: String
+    let background: Color
+    let foreground: Color
+    let dismiss: () -> Void
+
+    var body: some View {
+        HStack(spacing: 8) {
+            if !symbol.isEmpty {
+                Image(systemName: symbol)
+            }
+            Text(verbatim: message)
+                .multilineTextAlignment(.leading)
+        }
+        .foregroundStyle(foreground)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(background, in: Capsule())
+        .shadow(color: .black.opacity(0.2), radius: 8, y: 4)
+        .padding(16)
+        .onTapGesture(perform: dismiss)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
     }
 }

@@ -118,6 +118,48 @@ interface NXTScriptResult
 
 }
 
+[BaseType(typeof(NSObject))]
+[DisableDefaultCtor]
+interface NXTSwipeAction
+{
+    [Export("identifier")]
+    string Identifier { get; set; }
+
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("symbol")]
+    string Symbol { get; set; }
+
+    [Export("role")]
+    string Role { get; set; }
+
+    [Export("tintLight")]
+    string TintLight { get; set; }
+
+    [Export("tintDark")]
+    string TintDark { get; set; }
+
+    [Export("edge")]
+    string Edge { get; set; }
+
+}
+
+[BaseType(typeof(NSObject))]
+[DisableDefaultCtor]
+interface NXTSearchToken
+{
+    [Export("identifier")]
+    string Identifier { get; set; }
+
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("symbol")]
+    string Symbol { get; set; }
+
+}
+
 [BaseType(typeof(NXTNode))]
 [DisableDefaultCtor]
 interface NXTMap
@@ -146,11 +188,38 @@ interface NXTMap
     [Export("height")]
     double Height { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("setPinTapped:")]
     void SetPinTapped(Action<string> handler);
 
     [Export("setCameraChanged:")]
     void SetCameraChanged(Action<NXTMapCamera> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
 }
 
@@ -161,6 +230,33 @@ interface NXTText
     [Export("value")]
     string Value { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
 }
 
 [BaseType(typeof(NXTNode))]
@@ -169,6 +265,33 @@ interface NXTCaption
 {
     [Export("value")]
     string Value { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
 }
 
@@ -200,11 +323,38 @@ interface NXTTextField
     [Export("focused")]
     bool Focused { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
     [Export("setFocusChanged:")]
     void SetFocusChanged(Action<bool> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
 }
 
@@ -230,11 +380,38 @@ interface NXTSecureField
     [Export("focused")]
     bool Focused { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
     [Export("setFocusChanged:")]
     void SetFocusChanged(Action<bool> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
 }
 
@@ -244,6 +421,33 @@ interface NXTLabeledContent
 {
     [Export("title")]
     string Title { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -260,6 +464,33 @@ interface NXTLabeledContent
 [DisableDefaultCtor]
 interface NXTVStack
 {
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
@@ -275,6 +506,33 @@ interface NXTVStack
 [DisableDefaultCtor]
 interface NXTHStack
 {
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
@@ -290,6 +548,33 @@ interface NXTHStack
 [DisableDefaultCtor]
 interface NXTSpacer
 {
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
 }
 
 [BaseType(typeof(NXTNode))]
@@ -314,6 +599,33 @@ interface NXTSymbol
     [Export("renderingMode")]
     string RenderingMode { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
 }
 
 [BaseType(typeof(NXTNode))]
@@ -325,6 +637,30 @@ interface NXTList
 
     [Export("backgroundDark")]
     string BackgroundDark { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
 
     [Export("rowBackgroundLight")]
     string RowBackgroundLight { get; set; }
@@ -356,6 +692,33 @@ interface NXTList
     [Export("tabBarColorScheme")]
     string TabBarColorScheme { get; set; }
 
+    [Export("navigationSubtitle")]
+    string NavigationSubtitle { get; set; }
+
+    [Export("searchEnabled")]
+    bool SearchEnabled { get; set; }
+
+    [Export("searchText")]
+    string SearchText { get; set; }
+
+    [Export("searchPrompt")]
+    string SearchPrompt { get; set; }
+
+    [Export("searchTokens")]
+    NXTSearchToken[] SearchTokens { get; set; }
+
+    [Export("searchSuggestedTokens")]
+    NXTSearchToken[] SearchSuggestedTokens { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
+    [Export("setSearchChanged:")]
+    void SetSearchChanged(Action<string> handler);
+
+    [Export("setSearchTokensChanged:")]
+    void SetSearchTokensChanged(Action<string> handler);
+
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
@@ -385,6 +748,30 @@ interface NXTButton
 
     [Export("isEnabled")]
     bool IsEnabled { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
 
     [Export("fillLight")]
     string FillLight { get; set; }
@@ -485,6 +872,9 @@ interface NXTButton
     [Export("fontHeading")]
     bool FontHeading { get; set; }
 
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
@@ -506,8 +896,35 @@ interface NXTNavigation
     [Export("title")]
     string Title { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -536,6 +953,30 @@ interface NXTPage
     [Export("backgroundDark")]
     string BackgroundDark { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("rowBackgroundLight")]
     string RowBackgroundLight { get; set; }
 
@@ -565,6 +1006,33 @@ interface NXTPage
 
     [Export("tabBarColorScheme")]
     string TabBarColorScheme { get; set; }
+
+    [Export("navigationSubtitle")]
+    string NavigationSubtitle { get; set; }
+
+    [Export("searchEnabled")]
+    bool SearchEnabled { get; set; }
+
+    [Export("searchText")]
+    string SearchText { get; set; }
+
+    [Export("searchPrompt")]
+    string SearchPrompt { get; set; }
+
+    [Export("searchTokens")]
+    NXTSearchToken[] SearchTokens { get; set; }
+
+    [Export("searchSuggestedTokens")]
+    NXTSearchToken[] SearchSuggestedTokens { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
+    [Export("setSearchChanged:")]
+    void SetSearchChanged(Action<string> handler);
+
+    [Export("setSearchTokensChanged:")]
+    void SetSearchTokensChanged(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -590,6 +1058,30 @@ interface NXTForm
     [Export("backgroundDark")]
     string BackgroundDark { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("rowBackgroundLight")]
     string RowBackgroundLight { get; set; }
 
@@ -619,6 +1111,33 @@ interface NXTForm
 
     [Export("tabBarColorScheme")]
     string TabBarColorScheme { get; set; }
+
+    [Export("navigationSubtitle")]
+    string NavigationSubtitle { get; set; }
+
+    [Export("searchEnabled")]
+    bool SearchEnabled { get; set; }
+
+    [Export("searchText")]
+    string SearchText { get; set; }
+
+    [Export("searchPrompt")]
+    string SearchPrompt { get; set; }
+
+    [Export("searchTokens")]
+    NXTSearchToken[] SearchTokens { get; set; }
+
+    [Export("searchSuggestedTokens")]
+    NXTSearchToken[] SearchSuggestedTokens { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
+    [Export("setSearchChanged:")]
+    void SetSearchChanged(Action<string> handler);
+
+    [Export("setSearchTokensChanged:")]
+    void SetSearchTokensChanged(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -653,6 +1172,30 @@ interface NXTSection
     [Export("headerColorDark")]
     string HeaderColorDark { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("rowBackgroundLight")]
     string RowBackgroundLight { get; set; }
 
@@ -661,6 +1204,9 @@ interface NXTSection
 
     [Export("rowSeparator")]
     string RowSeparator { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -686,8 +1232,35 @@ interface NXTToggle
     [Export("isEnabled")]
     bool IsEnabled { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<bool> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
 }
 
@@ -713,8 +1286,35 @@ interface NXTSlider
     [Export("isEnabled")]
     bool IsEnabled { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<double> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
 }
 
@@ -737,8 +1337,35 @@ interface NXTPicker
     [Export("isEnabled")]
     bool IsEnabled { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
 }
 
@@ -760,6 +1387,33 @@ interface NXTProgress
 
     [Export("tintDark")]
     string TintDark { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
 }
 
@@ -793,6 +1447,30 @@ interface NXTActionButton
 
     [Export("fullWidth")]
     bool FullWidth { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
 
     [Export("fillLight")]
     string FillLight { get; set; }
@@ -893,6 +1571,9 @@ interface NXTActionButton
     [Export("fontHeading")]
     bool FontHeading { get; set; }
 
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
     [Export("setAction:")]
     void SetAction(Action action);
 
@@ -905,8 +1586,35 @@ interface NXTNavigationStack
     [Export("canGoBack")]
     bool CanGoBack { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("setPathChanged:")]
     void SetPathChanged(Action<double> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -935,8 +1643,35 @@ interface NXTTabs
     [Export("minimizeBehavior")]
     string MinimizeBehavior { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -964,6 +1699,33 @@ interface NXTTab
 
     [Export("hidden")]
     bool Hidden { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -1001,11 +1763,38 @@ interface NXTSplitView
     [Export("sidebarMaxWidth")]
     double SidebarMaxWidth { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("setVisibilityChanged:")]
     void SetVisibilityChanged(Action<string> handler);
 
     [Export("setCompactColumnChanged:")]
     void SetCompactColumnChanged(Action<string> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -1070,11 +1859,38 @@ interface NXTTheme
     [Export("bodySize")]
     double BodySize { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("setDynamicTypeChanged:")]
     void SetDynamicTypeChanged(Action<string> handler);
 
     [Export("setWidthChanged:")]
     void SetWidthChanged(Action<double> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -1118,6 +1934,33 @@ interface NXTStyledText
     [Export("scaled")]
     bool Scaled { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
 }
 
 [BaseType(typeof(NXTNode))]
@@ -1154,6 +1997,33 @@ interface NXTGauge
     [Export("tintDark")]
     string TintDark { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
 }
 
 [BaseType(typeof(NXTNode))]
@@ -1184,6 +2054,33 @@ interface NXTByteImage
     [Export("label")]
     string Label { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
 }
 
 [BaseType(typeof(NXTNode))]
@@ -1198,6 +2095,30 @@ interface NXTSheet
 
     [Export("dismissDisabled")]
     bool DismissDisabled { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
 
     [Export("fillLight")]
     string FillLight { get; set; }
@@ -1261,6 +2182,9 @@ interface NXTSheet
 
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -1283,6 +2207,30 @@ interface NXTCover
     [Export("dismissDisabled")]
     bool DismissDisabled { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("fillLight")]
     string FillLight { get; set; }
 
@@ -1346,6 +2294,9 @@ interface NXTCover
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
 
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
@@ -1367,6 +2318,33 @@ interface NXTToolbarItem
     [Export("placement")]
     string Placement { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
@@ -1382,6 +2360,33 @@ interface NXTToolbarItem
 [DisableDefaultCtor]
 interface NXTToolbar
 {
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
@@ -1405,6 +2410,30 @@ interface NXTSurface
 
     [Export("alignment")]
     string Alignment { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
 
     [Export("fillLight")]
     string FillLight { get; set; }
@@ -1486,6 +2515,33 @@ interface NXTSurface
 
     [Export("tabBarColorScheme")]
     string TabBarColorScheme { get; set; }
+
+    [Export("navigationSubtitle")]
+    string NavigationSubtitle { get; set; }
+
+    [Export("searchEnabled")]
+    bool SearchEnabled { get; set; }
+
+    [Export("searchText")]
+    string SearchText { get; set; }
+
+    [Export("searchPrompt")]
+    string SearchPrompt { get; set; }
+
+    [Export("searchTokens")]
+    NXTSearchToken[] SearchTokens { get; set; }
+
+    [Export("searchSuggestedTokens")]
+    NXTSearchToken[] SearchSuggestedTokens { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
+    [Export("setSearchChanged:")]
+    void SetSearchChanged(Action<string> handler);
+
+    [Export("setSearchTokensChanged:")]
+    void SetSearchTokensChanged(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -1520,6 +2576,33 @@ interface NXTCircle
     [Export("borderWidth")]
     double BorderWidth { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
@@ -1546,6 +2629,33 @@ interface NXTVGrid
 
     [Export("rowSpacing")]
     double RowSpacing { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -1577,6 +2687,30 @@ interface NXTScroll
     [Export("backgroundDark")]
     string BackgroundDark { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("tabBarHidden")]
     bool TabBarHidden { get; set; }
 
@@ -1597,6 +2731,33 @@ interface NXTScroll
 
     [Export("tabBarColorScheme")]
     string TabBarColorScheme { get; set; }
+
+    [Export("navigationSubtitle")]
+    string NavigationSubtitle { get; set; }
+
+    [Export("searchEnabled")]
+    bool SearchEnabled { get; set; }
+
+    [Export("searchText")]
+    string SearchText { get; set; }
+
+    [Export("searchPrompt")]
+    string SearchPrompt { get; set; }
+
+    [Export("searchTokens")]
+    NXTSearchToken[] SearchTokens { get; set; }
+
+    [Export("searchSuggestedTokens")]
+    NXTSearchToken[] SearchSuggestedTokens { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
+    [Export("setSearchChanged:")]
+    void SetSearchChanged(Action<string> handler);
+
+    [Export("setSearchTokensChanged:")]
+    void SetSearchTokensChanged(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -1628,11 +2789,38 @@ interface NXTConfirmationDialog
     [Export("titleVisible")]
     bool TitleVisible { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("setSelected:")]
     void SetSelected(Action<string> handler);
 
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -1661,11 +2849,38 @@ interface NXTAlert
     [Export("actions")]
     NXTDialogAction[] Actions { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("setSelected:")]
     void SetSelected(Action<string> handler);
 
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -1694,6 +2909,33 @@ interface NXTMenu
     [Export("isEnabled")]
     bool IsEnabled { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
@@ -1721,6 +2963,30 @@ interface NXTPhotosPicker
     [Export("style")]
     string Style { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("setPicked:")]
     void SetPicked(Action<NXTPhotoPick> handler);
 
@@ -1729,6 +2995,9 @@ interface NXTPhotosPicker
 
     [Export("setFailed:")]
     void SetFailed(Action<string> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
 
 }
 
@@ -1763,6 +3032,30 @@ interface NXTWebView
     [Export("scriptRequest")]
     double ScriptRequest { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
     [Export("setLoaded:")]
     void SetLoaded(Action<string> handler);
 
@@ -1771,6 +3064,234 @@ interface NXTWebView
 
     [Export("setScriptResult:")]
     void SetScriptResult(Action<NXTScriptResult> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTTextEditor
+{
+    [Export("placeholder")]
+    string Placeholder { get; set; }
+
+    [Export("value")]
+    string Value { get; set; }
+
+    [Export("isEnabled")]
+    bool IsEnabled { get; set; }
+
+    [Export("placeholderColorLight")]
+    string PlaceholderColorLight { get; set; }
+
+    [Export("placeholderColorDark")]
+    string PlaceholderColorDark { get; set; }
+
+    [Export("minHeight")]
+    double MinHeight { get; set; }
+
+    [Export("focused")]
+    bool Focused { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setChanged:")]
+    void SetChanged(Action<string> handler);
+
+    [Export("setFocusChanged:")]
+    void SetFocusChanged(Action<bool> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTHScroll
+{
+    [Export("spacing")]
+    double Spacing { get; set; }
+
+    [Export("showsIndicators")]
+    bool ShowsIndicators { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTFitStack
+{
+    [Export("spacing")]
+    double Spacing { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTToast
+{
+    [Export("message")]
+    string Message { get; set; }
+
+    [Export("symbol")]
+    string Symbol { get; set; }
+
+    [Export("isPresented")]
+    bool IsPresented { get; set; }
+
+    [Export("duration")]
+    double Duration { get; set; }
+
+    [Export("edge")]
+    string Edge { get; set; }
+
+    [Export("backgroundLight")]
+    string BackgroundLight { get; set; }
+
+    [Export("backgroundDark")]
+    string BackgroundDark { get; set; }
+
+    [Export("foregroundLight")]
+    string ForegroundLight { get; set; }
+
+    [Export("foregroundDark")]
+    string ForegroundDark { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("setDismissed:")]
+    void SetDismissed(Action<string> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
 
 }
 
@@ -1794,6 +3315,12 @@ interface NXTFactory
 
     [Static, Export("scriptResult")]
     NXTScriptResult ScriptResult();
+
+    [Static, Export("swipeAction")]
+    NXTSwipeAction SwipeAction();
+
+    [Static, Export("searchToken")]
+    NXTSearchToken SearchToken();
 
     [Static, Export("mapWithKey:")]
     NXTMap Map(string key);
@@ -1920,6 +3447,18 @@ interface NXTFactory
 
     [Static, Export("webViewWithKey:")]
     NXTWebView WebView(string key);
+
+    [Static, Export("textEditorWithKey:")]
+    NXTTextEditor TextEditor(string key);
+
+    [Static, Export("hScrollWithKey:")]
+    NXTHScroll HScroll(string key);
+
+    [Static, Export("fitStackWithKey:")]
+    NXTFitStack FitStack(string key);
+
+    [Static, Export("toastWithKey:")]
+    NXTToast Toast(string key);
 
 }
 

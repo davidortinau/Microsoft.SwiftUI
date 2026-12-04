@@ -77,12 +77,48 @@ public static class NextUI
         return node;
     }
 
-    public static NXTMap Map(string key, NXTMapPin[] pins, string selectedId, string resetToken, double centerLatitude, double centerLongitude, double latitudeSpan, double longitudeSpan, double height)
+    public static NXTSwipeAction SwipeAction(string identifier, string title, string symbol, string role, string tintLight, string tintDark, string edge)
+    {
+        ArgumentNullException.ThrowIfNull(identifier);
+        ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(symbol);
+        ArgumentNullException.ThrowIfNull(role);
+        ArgumentNullException.ThrowIfNull(tintLight);
+        ArgumentNullException.ThrowIfNull(tintDark);
+        ArgumentNullException.ThrowIfNull(edge);
+        var node = NXTFactory.SwipeAction();
+        node.Identifier = identifier;
+        node.Title = title;
+        node.Symbol = symbol;
+        node.Role = role;
+        node.TintLight = tintLight;
+        node.TintDark = tintDark;
+        node.Edge = edge;
+        return node;
+    }
+
+    public static NXTSearchToken SearchToken(string identifier, string title, string symbol)
+    {
+        ArgumentNullException.ThrowIfNull(identifier);
+        ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(symbol);
+        var node = NXTFactory.SearchToken();
+        node.Identifier = identifier;
+        node.Title = title;
+        node.Symbol = symbol;
+        return node;
+    }
+
+    public static NXTMap Map(string key, NXTMapPin[] pins, string selectedId, string resetToken, double centerLatitude, double centerLongitude, double latitudeSpan, double longitudeSpan, double height, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(pins);
         ArgumentNullException.ThrowIfNull(selectedId);
         ArgumentNullException.ThrowIfNull(resetToken);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Map(key);
         node.Pins = pins;
         node.SelectedId = selectedId;
@@ -92,34 +128,70 @@ public static class NextUI
         node.LatitudeSpan = latitudeSpan;
         node.LongitudeSpan = longitudeSpan;
         node.Height = height;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         return node;
     }
 
-    public static NXTText Text(string key, string value)
+    public static NXTText Text(string key, string value, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(value);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Text(key);
         node.Value = value;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         return node;
     }
 
-    public static NXTCaption Caption(string key, string value)
+    public static NXTCaption Caption(string key, string value, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(value);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Caption(key);
         node.Value = value;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         return node;
     }
 
-    public static NXTTextField TextField(string key, string placeholder, string value, bool isEnabled, string placeholderColorLight, string placeholderColorDark, bool multiline, double minHeight, bool focused)
+    public static NXTTextField TextField(string key, string placeholder, string value, bool isEnabled, string placeholderColorLight, string placeholderColorDark, bool multiline, double minHeight, bool focused, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(placeholder);
         ArgumentNullException.ThrowIfNull(value);
         ArgumentNullException.ThrowIfNull(placeholderColorLight);
         ArgumentNullException.ThrowIfNull(placeholderColorDark);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.TextField(key);
         node.Placeholder = placeholder;
         node.Value = value;
@@ -129,15 +201,27 @@ public static class NextUI
         node.Multiline = multiline;
         node.MinHeight = minHeight;
         node.Focused = focused;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         return node;
     }
 
-    public static NXTSecureField SecureField(string key, string placeholder, string value, bool isEnabled, bool revealed, string contentType, bool focused)
+    public static NXTSecureField SecureField(string key, string placeholder, string value, bool isEnabled, bool revealed, string contentType, bool focused, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(placeholder);
         ArgumentNullException.ThrowIfNull(value);
         ArgumentNullException.ThrowIfNull(contentType);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.SecureField(key);
         node.Placeholder = placeholder;
         node.Value = value;
@@ -145,15 +229,35 @@ public static class NextUI
         node.Revealed = revealed;
         node.ContentType = contentType;
         node.Focused = focused;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         return node;
     }
 
-    public static NXTLabeledContent LabeledContent(string key, string title, params NXTNode[] children)
+    public static NXTLabeledContent LabeledContent(string key, string title, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.LabeledContent(key);
         node.Title = title;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -164,10 +268,22 @@ public static class NextUI
         return node;
     }
 
-    public static NXTVStack VStack(string key, params NXTNode[] children)
+    public static NXTVStack VStack(string key, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.VStack(key);
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -178,10 +294,22 @@ public static class NextUI
         return node;
     }
 
-    public static NXTHStack HStack(string key, params NXTNode[] children)
+    public static NXTHStack HStack(string key, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.HStack(key);
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -192,20 +320,36 @@ public static class NextUI
         return node;
     }
 
-    public static NXTSpacer Spacer(string key)
+    public static NXTSpacer Spacer(string key, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Spacer(key);
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         return node;
     }
 
-    public static NXTSymbol Symbol(string key, string name, string colorLight, string colorDark, double size, double weight, string renderingMode)
+    public static NXTSymbol Symbol(string key, string name, string colorLight, string colorDark, double size, double weight, string renderingMode, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(name);
         ArgumentNullException.ThrowIfNull(colorLight);
         ArgumentNullException.ThrowIfNull(colorDark);
         ArgumentNullException.ThrowIfNull(renderingMode);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Symbol(key);
         node.Name = name;
         node.ColorLight = colorLight;
@@ -213,14 +357,26 @@ public static class NextUI
         node.Size = size;
         node.Weight = weight;
         node.RenderingMode = renderingMode;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         return node;
     }
 
-    public static NXTList List(string key, string backgroundLight, string backgroundDark, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, params NXTNode[] children)
+    public static NXTList List(string key, string backgroundLight, string backgroundDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, string navigationSubtitle, bool searchEnabled, string searchText, string searchPrompt, NXTSearchToken[] searchTokens, NXTSearchToken[] searchSuggestedTokens, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(backgroundLight);
         ArgumentNullException.ThrowIfNull(backgroundDark);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         ArgumentNullException.ThrowIfNull(rowBackgroundLight);
         ArgumentNullException.ThrowIfNull(rowBackgroundDark);
         ArgumentNullException.ThrowIfNull(rowSeparator);
@@ -230,9 +386,22 @@ public static class NextUI
         ArgumentNullException.ThrowIfNull(tabBarBackgroundLight);
         ArgumentNullException.ThrowIfNull(tabBarBackgroundDark);
         ArgumentNullException.ThrowIfNull(tabBarColorScheme);
+        ArgumentNullException.ThrowIfNull(navigationSubtitle);
+        ArgumentNullException.ThrowIfNull(searchText);
+        ArgumentNullException.ThrowIfNull(searchPrompt);
+        ArgumentNullException.ThrowIfNull(searchTokens);
+        ArgumentNullException.ThrowIfNull(searchSuggestedTokens);
         var node = NXTFactory.List(key);
         node.BackgroundLight = backgroundLight;
         node.BackgroundDark = backgroundDark;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         node.RowBackgroundLight = rowBackgroundLight;
         node.RowBackgroundDark = rowBackgroundDark;
         node.RowSeparator = rowSeparator;
@@ -243,6 +412,12 @@ public static class NextUI
         node.TabBarBackgroundLight = tabBarBackgroundLight;
         node.TabBarBackgroundDark = tabBarBackgroundDark;
         node.TabBarColorScheme = tabBarColorScheme;
+        node.NavigationSubtitle = navigationSubtitle;
+        node.SearchEnabled = searchEnabled;
+        node.SearchText = searchText;
+        node.SearchPrompt = searchPrompt;
+        node.SearchTokens = searchTokens;
+        node.SearchSuggestedTokens = searchSuggestedTokens;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -253,13 +428,17 @@ public static class NextUI
         return node;
     }
 
-    public static NXTButton Button(string key, string style, string role, string tintLight, string tintDark, bool isEnabled, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, string foregroundLight, string foregroundDark, string disabledFillLight, string disabledFillDark, string disabledBorderLight, string disabledBorderDark, string disabledForegroundLight, string disabledForegroundDark, double disabledOpacity, double pressedOpacity, double fontSize, double fontWeight, bool fontHeading, params NXTNode[] children)
+    public static NXTButton Button(string key, string style, string role, string tintLight, string tintDark, bool isEnabled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, string foregroundLight, string foregroundDark, string disabledFillLight, string disabledFillDark, string disabledBorderLight, string disabledBorderDark, string disabledForegroundLight, string disabledForegroundDark, double disabledOpacity, double pressedOpacity, double fontSize, double fontWeight, bool fontHeading, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(style);
         ArgumentNullException.ThrowIfNull(role);
         ArgumentNullException.ThrowIfNull(tintLight);
         ArgumentNullException.ThrowIfNull(tintDark);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         ArgumentNullException.ThrowIfNull(fillLight);
         ArgumentNullException.ThrowIfNull(fillDark);
         ArgumentNullException.ThrowIfNull(borderLight);
@@ -282,6 +461,14 @@ public static class NextUI
         node.TintLight = tintLight;
         node.TintDark = tintDark;
         node.IsEnabled = isEnabled;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         node.FillLight = fillLight;
         node.FillDark = fillDark;
         node.BorderLight = borderLight;
@@ -325,12 +512,24 @@ public static class NextUI
         return node;
     }
 
-    public static NXTNavigation Navigation(string key, string title, params NXTNode[] children)
+    public static NXTNavigation Navigation(string key, string title, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Navigation(key);
         node.Title = title;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -341,12 +540,16 @@ public static class NextUI
         return node;
     }
 
-    public static NXTPage Page(string key, string title, string backgroundLight, string backgroundDark, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, params NXTNode[] children)
+    public static NXTPage Page(string key, string title, string backgroundLight, string backgroundDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, string navigationSubtitle, bool searchEnabled, string searchText, string searchPrompt, NXTSearchToken[] searchTokens, NXTSearchToken[] searchSuggestedTokens, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(backgroundLight);
         ArgumentNullException.ThrowIfNull(backgroundDark);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         ArgumentNullException.ThrowIfNull(rowBackgroundLight);
         ArgumentNullException.ThrowIfNull(rowBackgroundDark);
         ArgumentNullException.ThrowIfNull(rowSeparator);
@@ -356,10 +559,23 @@ public static class NextUI
         ArgumentNullException.ThrowIfNull(tabBarBackgroundLight);
         ArgumentNullException.ThrowIfNull(tabBarBackgroundDark);
         ArgumentNullException.ThrowIfNull(tabBarColorScheme);
+        ArgumentNullException.ThrowIfNull(navigationSubtitle);
+        ArgumentNullException.ThrowIfNull(searchText);
+        ArgumentNullException.ThrowIfNull(searchPrompt);
+        ArgumentNullException.ThrowIfNull(searchTokens);
+        ArgumentNullException.ThrowIfNull(searchSuggestedTokens);
         var node = NXTFactory.Page(key);
         node.Title = title;
         node.BackgroundLight = backgroundLight;
         node.BackgroundDark = backgroundDark;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         node.RowBackgroundLight = rowBackgroundLight;
         node.RowBackgroundDark = rowBackgroundDark;
         node.RowSeparator = rowSeparator;
@@ -370,6 +586,12 @@ public static class NextUI
         node.TabBarBackgroundLight = tabBarBackgroundLight;
         node.TabBarBackgroundDark = tabBarBackgroundDark;
         node.TabBarColorScheme = tabBarColorScheme;
+        node.NavigationSubtitle = navigationSubtitle;
+        node.SearchEnabled = searchEnabled;
+        node.SearchText = searchText;
+        node.SearchPrompt = searchPrompt;
+        node.SearchTokens = searchTokens;
+        node.SearchSuggestedTokens = searchSuggestedTokens;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -380,12 +602,16 @@ public static class NextUI
         return node;
     }
 
-    public static NXTForm Form(string key, string title, string backgroundLight, string backgroundDark, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, params NXTNode[] children)
+    public static NXTForm Form(string key, string title, string backgroundLight, string backgroundDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, string navigationSubtitle, bool searchEnabled, string searchText, string searchPrompt, NXTSearchToken[] searchTokens, NXTSearchToken[] searchSuggestedTokens, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(backgroundLight);
         ArgumentNullException.ThrowIfNull(backgroundDark);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         ArgumentNullException.ThrowIfNull(rowBackgroundLight);
         ArgumentNullException.ThrowIfNull(rowBackgroundDark);
         ArgumentNullException.ThrowIfNull(rowSeparator);
@@ -395,10 +621,23 @@ public static class NextUI
         ArgumentNullException.ThrowIfNull(tabBarBackgroundLight);
         ArgumentNullException.ThrowIfNull(tabBarBackgroundDark);
         ArgumentNullException.ThrowIfNull(tabBarColorScheme);
+        ArgumentNullException.ThrowIfNull(navigationSubtitle);
+        ArgumentNullException.ThrowIfNull(searchText);
+        ArgumentNullException.ThrowIfNull(searchPrompt);
+        ArgumentNullException.ThrowIfNull(searchTokens);
+        ArgumentNullException.ThrowIfNull(searchSuggestedTokens);
         var node = NXTFactory.Form(key);
         node.Title = title;
         node.BackgroundLight = backgroundLight;
         node.BackgroundDark = backgroundDark;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         node.RowBackgroundLight = rowBackgroundLight;
         node.RowBackgroundDark = rowBackgroundDark;
         node.RowSeparator = rowSeparator;
@@ -409,6 +648,12 @@ public static class NextUI
         node.TabBarBackgroundLight = tabBarBackgroundLight;
         node.TabBarBackgroundDark = tabBarBackgroundDark;
         node.TabBarColorScheme = tabBarColorScheme;
+        node.NavigationSubtitle = navigationSubtitle;
+        node.SearchEnabled = searchEnabled;
+        node.SearchText = searchText;
+        node.SearchPrompt = searchPrompt;
+        node.SearchTokens = searchTokens;
+        node.SearchSuggestedTokens = searchSuggestedTokens;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -419,12 +664,16 @@ public static class NextUI
         return node;
     }
 
-    public static NXTSection Section(string key, string title, double headerSize, double headerWeight, bool headerHeading, string headerColorLight, string headerColorDark, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, params NXTNode[] children)
+    public static NXTSection Section(string key, string title, double headerSize, double headerWeight, bool headerHeading, string headerColorLight, string headerColorDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(headerColorLight);
         ArgumentNullException.ThrowIfNull(headerColorDark);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         ArgumentNullException.ThrowIfNull(rowBackgroundLight);
         ArgumentNullException.ThrowIfNull(rowBackgroundDark);
         ArgumentNullException.ThrowIfNull(rowSeparator);
@@ -435,6 +684,14 @@ public static class NextUI
         node.HeaderHeading = headerHeading;
         node.HeaderColorLight = headerColorLight;
         node.HeaderColorDark = headerColorDark;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         node.RowBackgroundLight = rowBackgroundLight;
         node.RowBackgroundDark = rowBackgroundDark;
         node.RowSeparator = rowSeparator;
@@ -448,21 +705,37 @@ public static class NextUI
         return node;
     }
 
-    public static NXTToggle Toggle(string key, string title, bool isOn, bool isEnabled)
+    public static NXTToggle Toggle(string key, string title, bool isOn, bool isEnabled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Toggle(key);
         node.Title = title;
         node.IsOn = isOn;
         node.IsEnabled = isEnabled;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         return node;
     }
 
-    public static NXTSlider Slider(string key, string title, double value, double minimum, double maximum, double step, bool isEnabled)
+    public static NXTSlider Slider(string key, string title, double value, double minimum, double maximum, double step, bool isEnabled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Slider(key);
         node.Title = title;
         node.Value = value;
@@ -470,41 +743,73 @@ public static class NextUI
         node.Maximum = maximum;
         node.Step = step;
         node.IsEnabled = isEnabled;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         return node;
     }
 
-    public static NXTPicker Picker(string key, string title, NXTPickerOption[] options, string selection, string style, bool isEnabled)
+    public static NXTPicker Picker(string key, string title, NXTPickerOption[] options, string selection, string style, bool isEnabled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(options);
         ArgumentNullException.ThrowIfNull(selection);
         ArgumentNullException.ThrowIfNull(style);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Picker(key);
         node.Title = title;
         node.Options = options;
         node.Selection = selection;
         node.Style = style;
         node.IsEnabled = isEnabled;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         return node;
     }
 
-    public static NXTProgress Progress(string key, string title, double value, double total, string tintLight, string tintDark)
+    public static NXTProgress Progress(string key, string title, double value, double total, string tintLight, string tintDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(tintLight);
         ArgumentNullException.ThrowIfNull(tintDark);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Progress(key);
         node.Title = title;
         node.Value = value;
         node.Total = total;
         node.TintLight = tintLight;
         node.TintDark = tintDark;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         return node;
     }
 
-    public static NXTActionButton ActionButton(string key, string title, string symbol, bool isEnabled, string style, string role, string tintLight, string tintDark, string controlSize, bool fullWidth, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, string foregroundLight, string foregroundDark, string disabledFillLight, string disabledFillDark, string disabledBorderLight, string disabledBorderDark, string disabledForegroundLight, string disabledForegroundDark, double disabledOpacity, double pressedOpacity, double fontSize, double fontWeight, bool fontHeading)
+    public static NXTActionButton ActionButton(string key, string title, string symbol, bool isEnabled, string style, string role, string tintLight, string tintDark, string controlSize, bool fullWidth, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, string foregroundLight, string foregroundDark, string disabledFillLight, string disabledFillDark, string disabledBorderLight, string disabledBorderDark, string disabledForegroundLight, string disabledForegroundDark, double disabledOpacity, double pressedOpacity, double fontSize, double fontWeight, bool fontHeading)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -514,6 +819,10 @@ public static class NextUI
         ArgumentNullException.ThrowIfNull(tintLight);
         ArgumentNullException.ThrowIfNull(tintDark);
         ArgumentNullException.ThrowIfNull(controlSize);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         ArgumentNullException.ThrowIfNull(fillLight);
         ArgumentNullException.ThrowIfNull(fillDark);
         ArgumentNullException.ThrowIfNull(borderLight);
@@ -540,6 +849,14 @@ public static class NextUI
         node.TintDark = tintDark;
         node.ControlSize = controlSize;
         node.FullWidth = fullWidth;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         node.FillLight = fillLight;
         node.FillDark = fillDark;
         node.BorderLight = borderLight;
@@ -576,11 +893,23 @@ public static class NextUI
         return node;
     }
 
-    public static NXTNavigationStack NavigationStack(string key, bool canGoBack, params NXTNode[] children)
+    public static NXTNavigationStack NavigationStack(string key, bool canGoBack, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.NavigationStack(key);
         node.CanGoBack = canGoBack;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -591,16 +920,28 @@ public static class NextUI
         return node;
     }
 
-    public static NXTTabs Tabs(string key, string selection, string style, string minimizeBehavior, params NXTNode[] children)
+    public static NXTTabs Tabs(string key, string selection, string style, string minimizeBehavior, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(selection);
         ArgumentNullException.ThrowIfNull(style);
         ArgumentNullException.ThrowIfNull(minimizeBehavior);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Tabs(key);
         node.Selection = selection;
         node.Style = style;
         node.MinimizeBehavior = minimizeBehavior;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -611,17 +952,29 @@ public static class NextUI
         return node;
     }
 
-    public static NXTTab Tab(string key, string title, string symbol, string role, bool hidden, params NXTNode[] children)
+    public static NXTTab Tab(string key, string title, string symbol, string role, bool hidden, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(symbol);
         ArgumentNullException.ThrowIfNull(role);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Tab(key);
         node.Title = title;
         node.Symbol = symbol;
         node.Role = role;
         node.Hidden = hidden;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -632,12 +985,16 @@ public static class NextUI
         return node;
     }
 
-    public static NXTSplitView SplitView(string key, string columnVisibility, string preferredCompactColumn, string style, bool sidebarToggleHidden, double sidebarMinWidth, double sidebarIdealWidth, double sidebarMaxWidth, params NXTNode[] children)
+    public static NXTSplitView SplitView(string key, string columnVisibility, string preferredCompactColumn, string style, bool sidebarToggleHidden, double sidebarMinWidth, double sidebarIdealWidth, double sidebarMaxWidth, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(columnVisibility);
         ArgumentNullException.ThrowIfNull(preferredCompactColumn);
         ArgumentNullException.ThrowIfNull(style);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.SplitView(key);
         node.ColumnVisibility = columnVisibility;
         node.PreferredCompactColumn = preferredCompactColumn;
@@ -646,6 +1003,14 @@ public static class NextUI
         node.SidebarMinWidth = sidebarMinWidth;
         node.SidebarIdealWidth = sidebarIdealWidth;
         node.SidebarMaxWidth = sidebarMaxWidth;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -656,7 +1021,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTTheme Theme(string key, string tintLight, string tintDark, string foregroundLight, string foregroundDark, string backgroundLight, string backgroundDark, string colorScheme, string locale, string dynamicTypeSize, string palette, string fontName, string boldFontName, string headingFontName, string headingBoldFontName, double fontScale, double bodySize, params NXTNode[] children)
+    public static NXTTheme Theme(string key, string tintLight, string tintDark, string foregroundLight, string foregroundDark, string backgroundLight, string backgroundDark, string colorScheme, string locale, string dynamicTypeSize, string palette, string fontName, string boldFontName, string headingFontName, string headingBoldFontName, double fontScale, double bodySize, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(tintLight);
@@ -673,6 +1038,10 @@ public static class NextUI
         ArgumentNullException.ThrowIfNull(boldFontName);
         ArgumentNullException.ThrowIfNull(headingFontName);
         ArgumentNullException.ThrowIfNull(headingBoldFontName);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Theme(key);
         node.TintLight = tintLight;
         node.TintDark = tintDark;
@@ -690,6 +1059,14 @@ public static class NextUI
         node.HeadingBoldFontName = headingBoldFontName;
         node.FontScale = fontScale;
         node.BodySize = bodySize;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -700,13 +1077,17 @@ public static class NextUI
         return node;
     }
 
-    public static NXTStyledText StyledText(string key, string value, double size, double weight, double lineHeight, string fontName, string colorLight, string colorDark, bool heading, bool scaled)
+    public static NXTStyledText StyledText(string key, string value, double size, double weight, double lineHeight, string fontName, string colorLight, string colorDark, bool heading, bool scaled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(value);
         ArgumentNullException.ThrowIfNull(fontName);
         ArgumentNullException.ThrowIfNull(colorLight);
         ArgumentNullException.ThrowIfNull(colorDark);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.StyledText(key);
         node.Value = value;
         node.Size = size;
@@ -717,10 +1098,18 @@ public static class NextUI
         node.ColorDark = colorDark;
         node.Heading = heading;
         node.Scaled = scaled;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         return node;
     }
 
-    public static NXTGauge Gauge(string key, double value, double minimum, double maximum, string title, string valueLabel, string style, double size, double lineWidth, string tintLight, string tintDark)
+    public static NXTGauge Gauge(string key, double value, double minimum, double maximum, string title, string valueLabel, string style, double size, double lineWidth, string tintLight, string tintDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -728,6 +1117,10 @@ public static class NextUI
         ArgumentNullException.ThrowIfNull(style);
         ArgumentNullException.ThrowIfNull(tintLight);
         ArgumentNullException.ThrowIfNull(tintDark);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Gauge(key);
         node.Value = value;
         node.Minimum = minimum;
@@ -739,16 +1132,28 @@ public static class NextUI
         node.LineWidth = lineWidth;
         node.TintLight = tintLight;
         node.TintDark = tintDark;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         return node;
     }
 
-    public static NXTByteImage ByteImage(string key, NSData data, string contentMode, double width, double height, double cornerRadius, string placeholderSymbol, bool zoomable, string label)
+    public static NXTByteImage ByteImage(string key, NSData data, string contentMode, double width, double height, double cornerRadius, string placeholderSymbol, bool zoomable, string label, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(data);
         ArgumentNullException.ThrowIfNull(contentMode);
         ArgumentNullException.ThrowIfNull(placeholderSymbol);
         ArgumentNullException.ThrowIfNull(label);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.ByteImage(key);
         node.Data = data;
         node.ContentMode = contentMode;
@@ -758,14 +1163,26 @@ public static class NextUI
         node.PlaceholderSymbol = placeholderSymbol;
         node.Zoomable = zoomable;
         node.Label = label;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         return node;
     }
 
-    public static NXTSheet Sheet(string key, string detents, string dragIndicator, bool dismissDisabled, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, params NXTNode[] children)
+    public static NXTSheet Sheet(string key, string detents, string dragIndicator, bool dismissDisabled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(detents);
         ArgumentNullException.ThrowIfNull(dragIndicator);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         ArgumentNullException.ThrowIfNull(fillLight);
         ArgumentNullException.ThrowIfNull(fillDark);
         ArgumentNullException.ThrowIfNull(borderLight);
@@ -778,6 +1195,14 @@ public static class NextUI
         node.Detents = detents;
         node.DragIndicator = dragIndicator;
         node.DismissDisabled = dismissDisabled;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         node.FillLight = fillLight;
         node.FillDark = fillDark;
         node.BorderLight = borderLight;
@@ -808,9 +1233,13 @@ public static class NextUI
         return node;
     }
 
-    public static NXTCover Cover(string key, bool dismissDisabled, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, params NXTNode[] children)
+    public static NXTCover Cover(string key, bool dismissDisabled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         ArgumentNullException.ThrowIfNull(fillLight);
         ArgumentNullException.ThrowIfNull(fillDark);
         ArgumentNullException.ThrowIfNull(borderLight);
@@ -821,6 +1250,14 @@ public static class NextUI
         ArgumentNullException.ThrowIfNull(frameAlignment);
         var node = NXTFactory.Cover(key);
         node.DismissDisabled = dismissDisabled;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         node.FillLight = fillLight;
         node.FillDark = fillDark;
         node.BorderLight = borderLight;
@@ -851,12 +1288,24 @@ public static class NextUI
         return node;
     }
 
-    public static NXTToolbarItem ToolbarItem(string key, string placement, params NXTNode[] children)
+    public static NXTToolbarItem ToolbarItem(string key, string placement, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(placement);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.ToolbarItem(key);
         node.Placement = placement;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -867,10 +1316,22 @@ public static class NextUI
         return node;
     }
 
-    public static NXTToolbar Toolbar(string key, params NXTNode[] children)
+    public static NXTToolbar Toolbar(string key, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Toolbar(key);
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -881,11 +1342,15 @@ public static class NextUI
         return node;
     }
 
-    public static NXTSurface Surface(string key, string axis, double spacing, string alignment, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, params NXTNode[] children)
+    public static NXTSurface Surface(string key, string axis, double spacing, string alignment, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, string navigationSubtitle, bool searchEnabled, string searchText, string searchPrompt, NXTSearchToken[] searchTokens, NXTSearchToken[] searchSuggestedTokens, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(axis);
         ArgumentNullException.ThrowIfNull(alignment);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         ArgumentNullException.ThrowIfNull(fillLight);
         ArgumentNullException.ThrowIfNull(fillDark);
         ArgumentNullException.ThrowIfNull(borderLight);
@@ -900,10 +1365,23 @@ public static class NextUI
         ArgumentNullException.ThrowIfNull(tabBarBackgroundLight);
         ArgumentNullException.ThrowIfNull(tabBarBackgroundDark);
         ArgumentNullException.ThrowIfNull(tabBarColorScheme);
+        ArgumentNullException.ThrowIfNull(navigationSubtitle);
+        ArgumentNullException.ThrowIfNull(searchText);
+        ArgumentNullException.ThrowIfNull(searchPrompt);
+        ArgumentNullException.ThrowIfNull(searchTokens);
+        ArgumentNullException.ThrowIfNull(searchSuggestedTokens);
         var node = NXTFactory.Surface(key);
         node.Axis = axis;
         node.Spacing = spacing;
         node.Alignment = alignment;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         node.FillLight = fillLight;
         node.FillDark = fillDark;
         node.BorderLight = borderLight;
@@ -931,6 +1409,12 @@ public static class NextUI
         node.TabBarBackgroundLight = tabBarBackgroundLight;
         node.TabBarBackgroundDark = tabBarBackgroundDark;
         node.TabBarColorScheme = tabBarColorScheme;
+        node.NavigationSubtitle = navigationSubtitle;
+        node.SearchEnabled = searchEnabled;
+        node.SearchText = searchText;
+        node.SearchPrompt = searchPrompt;
+        node.SearchTokens = searchTokens;
+        node.SearchSuggestedTokens = searchSuggestedTokens;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -941,13 +1425,17 @@ public static class NextUI
         return node;
     }
 
-    public static NXTCircle Circle(string key, double diameter, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, params NXTNode[] children)
+    public static NXTCircle Circle(string key, double diameter, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(fillLight);
         ArgumentNullException.ThrowIfNull(fillDark);
         ArgumentNullException.ThrowIfNull(borderLight);
         ArgumentNullException.ThrowIfNull(borderDark);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Circle(key);
         node.Diameter = diameter;
         node.FillLight = fillLight;
@@ -955,6 +1443,14 @@ public static class NextUI
         node.BorderLight = borderLight;
         node.BorderDark = borderDark;
         node.BorderWidth = borderWidth;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -965,14 +1461,26 @@ public static class NextUI
         return node;
     }
 
-    public static NXTVGrid VGrid(string key, double columns, double minimumWidth, double spacing, double rowSpacing, params NXTNode[] children)
+    public static NXTVGrid VGrid(string key, double columns, double minimumWidth, double spacing, double rowSpacing, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.VGrid(key);
         node.Columns = columns;
         node.MinimumWidth = minimumWidth;
         node.Spacing = spacing;
         node.RowSpacing = rowSpacing;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -983,24 +1491,41 @@ public static class NextUI
         return node;
     }
 
-    public static NXTScroll Scroll(string key, string title, double spacing, double padding, string backgroundLight, string backgroundDark, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, params NXTNode[] children)
+    public static NXTScroll Scroll(string key, string title, double spacing, double padding, string backgroundLight, string backgroundDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, string navigationSubtitle, bool searchEnabled, string searchText, string searchPrompt, NXTSearchToken[] searchTokens, NXTSearchToken[] searchSuggestedTokens, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(backgroundLight);
         ArgumentNullException.ThrowIfNull(backgroundDark);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         ArgumentNullException.ThrowIfNull(navigationBarBackgroundLight);
         ArgumentNullException.ThrowIfNull(navigationBarBackgroundDark);
         ArgumentNullException.ThrowIfNull(navigationBarColorScheme);
         ArgumentNullException.ThrowIfNull(tabBarBackgroundLight);
         ArgumentNullException.ThrowIfNull(tabBarBackgroundDark);
         ArgumentNullException.ThrowIfNull(tabBarColorScheme);
+        ArgumentNullException.ThrowIfNull(navigationSubtitle);
+        ArgumentNullException.ThrowIfNull(searchText);
+        ArgumentNullException.ThrowIfNull(searchPrompt);
+        ArgumentNullException.ThrowIfNull(searchTokens);
+        ArgumentNullException.ThrowIfNull(searchSuggestedTokens);
         var node = NXTFactory.Scroll(key);
         node.Title = title;
         node.Spacing = spacing;
         node.Padding = padding;
         node.BackgroundLight = backgroundLight;
         node.BackgroundDark = backgroundDark;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         node.TabBarHidden = tabBarHidden;
         node.NavigationBarBackgroundLight = navigationBarBackgroundLight;
         node.NavigationBarBackgroundDark = navigationBarBackgroundDark;
@@ -1008,6 +1533,12 @@ public static class NextUI
         node.TabBarBackgroundLight = tabBarBackgroundLight;
         node.TabBarBackgroundDark = tabBarBackgroundDark;
         node.TabBarColorScheme = tabBarColorScheme;
+        node.NavigationSubtitle = navigationSubtitle;
+        node.SearchEnabled = searchEnabled;
+        node.SearchText = searchText;
+        node.SearchPrompt = searchPrompt;
+        node.SearchTokens = searchTokens;
+        node.SearchSuggestedTokens = searchSuggestedTokens;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -1018,18 +1549,30 @@ public static class NextUI
         return node;
     }
 
-    public static NXTConfirmationDialog ConfirmationDialog(string key, string title, string message, bool isPresented, NXTDialogAction[] actions, bool titleVisible, params NXTNode[] children)
+    public static NXTConfirmationDialog ConfirmationDialog(string key, string title, string message, bool isPresented, NXTDialogAction[] actions, bool titleVisible, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(message);
         ArgumentNullException.ThrowIfNull(actions);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.ConfirmationDialog(key);
         node.Title = title;
         node.Message = message;
         node.IsPresented = isPresented;
         node.Actions = actions;
         node.TitleVisible = titleVisible;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -1040,17 +1583,29 @@ public static class NextUI
         return node;
     }
 
-    public static NXTAlert Alert(string key, string title, string message, bool isPresented, NXTDialogAction[] actions, params NXTNode[] children)
+    public static NXTAlert Alert(string key, string title, string message, bool isPresented, NXTDialogAction[] actions, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(message);
         ArgumentNullException.ThrowIfNull(actions);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Alert(key);
         node.Title = title;
         node.Message = message;
         node.IsPresented = isPresented;
         node.Actions = actions;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -1061,16 +1616,28 @@ public static class NextUI
         return node;
     }
 
-    public static NXTMenu Menu(string key, string title, string symbol, bool iconOnly, bool isEnabled, params NXTNode[] children)
+    public static NXTMenu Menu(string key, string title, string symbol, bool iconOnly, bool isEnabled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(symbol);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.Menu(key);
         node.Title = title;
         node.Symbol = symbol;
         node.IconOnly = iconOnly;
         node.IsEnabled = isEnabled;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -1081,21 +1648,33 @@ public static class NextUI
         return node;
     }
 
-    public static NXTPhotosPicker PhotosPicker(string key, string title, string symbol, bool isEnabled, string style)
+    public static NXTPhotosPicker PhotosPicker(string key, string title, string symbol, bool isEnabled, string style, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(symbol);
         ArgumentNullException.ThrowIfNull(style);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.PhotosPicker(key);
         node.Title = title;
         node.Symbol = symbol;
         node.IsEnabled = isEnabled;
         node.Style = style;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
         return node;
     }
 
-    public static NXTWebView WebView(string key, string url, string html, string baseUrl, string referer, string allowedHosts, bool inlineMedia, double height, string script, double scriptRequest)
+    public static NXTWebView WebView(string key, string url, string html, string baseUrl, string referer, string allowedHosts, bool inlineMedia, double height, string script, double scriptRequest, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(url);
@@ -1104,6 +1683,10 @@ public static class NextUI
         ArgumentNullException.ThrowIfNull(referer);
         ArgumentNullException.ThrowIfNull(allowedHosts);
         ArgumentNullException.ThrowIfNull(script);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
         var node = NXTFactory.WebView(key);
         node.Url = url;
         node.Html = html;
@@ -1114,6 +1697,141 @@ public static class NextUI
         node.Height = height;
         node.Script = script;
         node.ScriptRequest = scriptRequest;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
+        return node;
+    }
+
+    public static NXTTextEditor TextEditor(string key, string placeholder, string value, bool isEnabled, string placeholderColorLight, string placeholderColorDark, double minHeight, bool focused, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(placeholder);
+        ArgumentNullException.ThrowIfNull(value);
+        ArgumentNullException.ThrowIfNull(placeholderColorLight);
+        ArgumentNullException.ThrowIfNull(placeholderColorDark);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
+        var node = NXTFactory.TextEditor(key);
+        node.Placeholder = placeholder;
+        node.Value = value;
+        node.IsEnabled = isEnabled;
+        node.PlaceholderColorLight = placeholderColorLight;
+        node.PlaceholderColorDark = placeholderColorDark;
+        node.MinHeight = minHeight;
+        node.Focused = focused;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
+        return node;
+    }
+
+    public static NXTHScroll HScroll(string key, double spacing, bool showsIndicators, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
+        var node = NXTFactory.HScroll(key);
+        node.Spacing = spacing;
+        node.ShowsIndicators = showsIndicators;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
+        return node;
+    }
+
+    public static NXTFitStack FitStack(string key, double spacing, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
+        var node = NXTFactory.FitStack(key);
+        node.Spacing = spacing;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
+        return node;
+    }
+
+    public static NXTToast Toast(string key, string message, string symbol, bool isPresented, double duration, string edge, string backgroundLight, string backgroundDark, string foregroundLight, string foregroundDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(message);
+        ArgumentNullException.ThrowIfNull(symbol);
+        ArgumentNullException.ThrowIfNull(edge);
+        ArgumentNullException.ThrowIfNull(backgroundLight);
+        ArgumentNullException.ThrowIfNull(backgroundDark);
+        ArgumentNullException.ThrowIfNull(foregroundLight);
+        ArgumentNullException.ThrowIfNull(foregroundDark);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(swipeActions);
+        var node = NXTFactory.Toast(key);
+        node.Message = message;
+        node.Symbol = symbol;
+        node.IsPresented = isPresented;
+        node.Duration = duration;
+        node.Edge = edge;
+        node.BackgroundLight = backgroundLight;
+        node.BackgroundDark = backgroundDark;
+        node.ForegroundLight = foregroundLight;
+        node.ForegroundDark = foregroundDark;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SwipeActions = swipeActions;
+        node.SwipeAllowsFullSwipe = swipeAllowsFullSwipe;
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
         return node;
     }
 
