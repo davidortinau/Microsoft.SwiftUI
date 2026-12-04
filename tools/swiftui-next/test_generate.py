@@ -111,6 +111,42 @@ class GeneratorTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Invalid event", result.stderr)
 
+    def test_bool_properties_and_primitive_events_generate(self):
+        schema = {"version": 1, "views": [{
+            "name": "Switch",
+            "properties": [{"name": "isOn", "type": "bool", "default": True}],
+            "events": [{"name": "toggled", "type": "bool"}, {"name": "slid", "type": "double"}],
+            "body": "Toggle(\"\", isOn: .constant(model.isOn))",
+        }]}
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text()
+        binding = (self.root / "src/Microsoft.SwiftUI.Next/Native/ApiDefinition.g.cs").read_text()
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
+        self.assertIn("@objc public var isOn: Bool = true", swift)
+        self.assertIn("var toggled: ((Bool) -> Void)?", swift)
+        self.assertIn("void SetToggled(Action<bool> handler);", binding)
+        self.assertIn("void SetSlid(Action<double> handler);", binding)
+        self.assertIn("public System.Action<double>? Slid", elements)
+        self.assertNotIn("ArgumentNullException.ThrowIfNull(isOn)", (self.root / "src/Microsoft.SwiftUI.Next/NextUI.g.cs").read_text())
+        schema["views"][0]["properties"][0]["default"] = "yes"
+        result = self.run_generator(schema)
+        self.assertNotEqual(result.returncode, 0)
+
+    def test_controlled_properties_are_written_on_every_apply(self):
+        schema = {"version": 1, "views": [{
+            "name": "Dial",
+            "properties": [{"name": "value", "type": "double", "default": 0.0, "controlled": True},
+                           {"name": "title", "type": "string", "default": ""}],
+            "events": [{"name": "changed", "type": "double"}],
+            "body": "Text(model.title)",
+        }]}
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
+        self.assertIn("        native.Value = Value;\n        if (old is null || old.Value != Value)", elements)
+        self.assertIn("        if (old is null || old.Title != Title)\n        {\n            native.Title = Title;", elements)
+
     def test_elements_use_default_getters_and_unchanged_outputs_are_not_rewritten(self):
         schema = {"version": 1, "views": [
             {"name": "Label", "properties": [{"name": "size", "type": "double", "default": 12.0}],

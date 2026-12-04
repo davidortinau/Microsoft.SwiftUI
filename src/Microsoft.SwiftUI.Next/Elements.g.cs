@@ -20,6 +20,8 @@ public static class NextDefaults
     public static double MapCameraPitch => 0.0;
     public static double MapCameraWidth => 0.0;
     public static double MapCameraHeight => 0.0;
+    public static string PickerOptionValue => "";
+    public static string PickerOptionTitle => "";
     public static MapPin[] MapPins => System.Array.Empty<MapPin>();
     public static string MapSelectedId => "";
     public static string MapResetToken => "";
@@ -35,6 +37,23 @@ public static class NextDefaults
     public static string SymbolName => "";
     public static string NavigationTitle => "";
     public static string PageTitle => "";
+    public static string FormTitle => "";
+    public static string SectionTitle => "";
+    public static string ToggleTitle => "";
+    public static bool ToggleIsOn => false;
+    public static string SliderTitle => "";
+    public static double SliderValue => 0.0;
+    public static double SliderMinimum => 0.0;
+    public static double SliderMaximum => 1.0;
+    public static double SliderStep => 0.0;
+    public static string PickerTitle => "";
+    public static PickerOption[] PickerOptions => System.Array.Empty<PickerOption>();
+    public static string PickerSelection => "";
+    public static string PickerStyle => "menu";
+    public static string ProgressTitle => "";
+    public static string ActionButtonTitle => "";
+    public static string ActionButtonSymbol => "";
+    public static bool ActionButtonIsEnabled => true;
 }
 
 public sealed record MapPin
@@ -77,6 +96,20 @@ public sealed record MapCamera
         native.Pitch = Pitch;
         native.Width = Width;
         native.Height = Height;
+        return native;
+    }
+}
+
+public sealed record PickerOption
+{
+    public string Value { get; init; } = NextDefaults.PickerOptionValue;
+    public string Title { get; init; } = NextDefaults.PickerOptionTitle;
+
+    internal NXTPickerOption ToNative()
+    {
+        var native = NXTFactory.PickerOption();
+        native.Value = Value;
+        native.Title = Title;
         return native;
     }
 }
@@ -407,5 +440,254 @@ public sealed class Page : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTPage)node).SetChildren(children);
+
+}
+
+public sealed class Form : Element
+{
+    public Form(string key) : base(key) { }
+
+    public string Title { get; init; } = NextDefaults.FormTitle;
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.Form(Key);
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTForm)node;
+        var old = previous as Form;
+        if (old is null || old.Title != Title)
+        {
+            native.Title = Title;
+            changed.Add("title");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTForm)node).SetChildren(children);
+
+}
+
+public sealed class Section : Element
+{
+    public Section(string key) : base(key) { }
+
+    public string Title { get; init; } = NextDefaults.SectionTitle;
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.Section(Key);
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTSection)node;
+        var old = previous as Section;
+        if (old is null || old.Title != Title)
+        {
+            native.Title = Title;
+            changed.Add("title");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTSection)node).SetChildren(children);
+
+}
+
+public sealed class Toggle : Element
+{
+    public Toggle(string key) : base(key) { }
+
+    public string Title { get; init; } = NextDefaults.ToggleTitle;
+    public bool IsOn { get; init; } = NextDefaults.ToggleIsOn;
+    public System.Action<bool>? Changed { get; init; }
+
+    internal override NXTNode CreateNode() => NXTFactory.Toggle(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTToggle)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetChanged(value => Mounted.Invoke(target, current => ((Toggle)current.Element).Changed?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTToggle)node;
+        var old = previous as Toggle;
+        if (old is null || old.Title != Title)
+        {
+            native.Title = Title;
+            changed.Add("title");
+        }
+        native.IsOn = IsOn;
+        if (old is null || old.IsOn != IsOn)
+        {
+            changed.Add("isOn");
+        }
+    }
+
+}
+
+public sealed class Slider : Element
+{
+    public Slider(string key) : base(key) { }
+
+    public string Title { get; init; } = NextDefaults.SliderTitle;
+    public double Value { get; init; } = NextDefaults.SliderValue;
+    public double Minimum { get; init; } = NextDefaults.SliderMinimum;
+    public double Maximum { get; init; } = NextDefaults.SliderMaximum;
+    public double Step { get; init; } = NextDefaults.SliderStep;
+    public System.Action<double>? Changed { get; init; }
+
+    internal override NXTNode CreateNode() => NXTFactory.Slider(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTSlider)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetChanged(value => Mounted.Invoke(target, current => ((Slider)current.Element).Changed?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTSlider)node;
+        var old = previous as Slider;
+        if (old is null || old.Title != Title)
+        {
+            native.Title = Title;
+            changed.Add("title");
+        }
+        native.Value = Value;
+        if (old is null || old.Value != Value)
+        {
+            changed.Add("value");
+        }
+        if (old is null || old.Minimum != Minimum)
+        {
+            native.Minimum = Minimum;
+            changed.Add("minimum");
+        }
+        if (old is null || old.Maximum != Maximum)
+        {
+            native.Maximum = Maximum;
+            changed.Add("maximum");
+        }
+        if (old is null || old.Step != Step)
+        {
+            native.Step = Step;
+            changed.Add("step");
+        }
+    }
+
+}
+
+public sealed class Picker : Element
+{
+    public Picker(string key) : base(key) { }
+
+    public string Title { get; init; } = NextDefaults.PickerTitle;
+    public PickerOption[] Options { get; init; } = NextDefaults.PickerOptions;
+    public string Selection { get; init; } = NextDefaults.PickerSelection;
+    public string Style { get; init; } = NextDefaults.PickerStyle;
+    public System.Action<string>? Changed { get; init; }
+
+    internal override NXTNode CreateNode() => NXTFactory.Picker(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTPicker)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetChanged(value => Mounted.Invoke(target, current => ((Picker)current.Element).Changed?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTPicker)node;
+        var old = previous as Picker;
+        if (old is null || old.Title != Title)
+        {
+            native.Title = Title;
+            changed.Add("title");
+        }
+        if (old is null || !old.Options.SequenceEqual(Options))
+        {
+            native.Options = System.Array.ConvertAll(Options, item => item.ToNative());
+            changed.Add("options");
+        }
+        native.Selection = Selection;
+        if (old is null || old.Selection != Selection)
+        {
+            changed.Add("selection");
+        }
+        if (old is null || old.Style != Style)
+        {
+            native.Style = Style;
+            changed.Add("style");
+        }
+    }
+
+}
+
+public sealed class Progress : Element
+{
+    public Progress(string key) : base(key) { }
+
+    public string Title { get; init; } = NextDefaults.ProgressTitle;
+
+    internal override NXTNode CreateNode() => NXTFactory.Progress(Key);
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTProgress)node;
+        var old = previous as Progress;
+        if (old is null || old.Title != Title)
+        {
+            native.Title = Title;
+            changed.Add("title");
+        }
+    }
+
+}
+
+public sealed class ActionButton : Element
+{
+    public ActionButton(string key) : base(key) { }
+
+    public string Title { get; init; } = NextDefaults.ActionButtonTitle;
+    public string Symbol { get; init; } = NextDefaults.ActionButtonSymbol;
+    public bool IsEnabled { get; init; } = NextDefaults.ActionButtonIsEnabled;
+    public System.Action? Action { get; init; }
+
+    internal override NXTNode CreateNode() => NXTFactory.ActionButton(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTActionButton)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetAction(() => Mounted.Invoke(target, current => ((ActionButton)current.Element).Action?.Invoke()));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTActionButton)node;
+        var old = previous as ActionButton;
+        if (old is null || old.Title != Title)
+        {
+            native.Title = Title;
+            changed.Add("title");
+        }
+        if (old is null || old.Symbol != Symbol)
+        {
+            native.Symbol = Symbol;
+            changed.Add("symbol");
+        }
+        if (old is null || old.IsEnabled != IsEnabled)
+        {
+            native.IsEnabled = IsEnabled;
+            changed.Add("isEnabled");
+        }
+    }
 
 }

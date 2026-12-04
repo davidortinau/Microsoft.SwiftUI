@@ -1,0 +1,39 @@
+name: SettingsTests
+options:
+  bundleIdPrefix: com.microsoft.swiftuinext
+  deploymentTarget:
+    iOS: "18.0"
+    macOS: "15.0"
+targets:
+  SettingsTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [QuizSettingsTests.swift]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
+  SettingsMacTests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources: [QuizSettingsMacTests.swift]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+schemes:
+  SettingsTests:
+    build:
+      targets:
+        SettingsTests: [test]
+    test:
+      targets: [SettingsTests]
+  SettingsMacTests:
+    build:
+      targets:
+        SettingsMacTests: [test]
+    test:
+      targets: [SettingsMacTests]

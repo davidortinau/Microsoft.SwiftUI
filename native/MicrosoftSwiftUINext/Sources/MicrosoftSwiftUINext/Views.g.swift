@@ -27,6 +27,13 @@ public final class NXTMapCamera: NSObject {
     @objc public var height: Double = 0.0
 }
 
+@objc(NXTPickerOption)
+@Observable
+public final class NXTPickerOption: NSObject {
+    @objc public var value: String = ""
+    @objc public var title: String = ""
+}
+
 @objc(NXTMap)
 @Observable
 public final class NXTMap: NXTNode {
@@ -598,12 +605,275 @@ private struct NXTPageView: View {
     }
 }
 
+@objc(NXTForm)
+@Observable
+public final class NXTForm: NXTNode {
+    @objc public var title: String = ""
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTFormView: View {
+    let model: NXTForm
+    var body: some View {
+        Form {
+            ForEach(model.children, id: \.key) { child in
+                nextRender(child)
+            }
+        }
+        .formStyle(.grouped)
+        .navigationTitle(model.title)
+        .accessibilityIdentifier(model.key)
+    }
+}
+
+@objc(NXTSection)
+@Observable
+public final class NXTSection: NXTNode {
+    @objc public var title: String = ""
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTSectionView: View {
+    let model: NXTSection
+    var body: some View {
+        Section {
+            ForEach(model.children, id: \.key) { child in
+                nextRender(child)
+            }
+        } header: {
+            if !model.title.isEmpty {
+                Text(verbatim: model.title)
+            }
+        }
+    }
+}
+
+@objc(NXTToggle)
+@Observable
+public final class NXTToggle: NXTNode {
+    @objc public var title: String = ""
+    @objc public var isOn: Bool = false
+    @ObservationIgnored var changed: ((Bool) -> Void)?
+    @objc(setChanged:)
+    public func setChanged(_ handler: @escaping (Bool) -> Void) {
+        self.changed = handler
+    }
+}
+
+private struct NXTToggleView: View {
+    let model: NXTToggle
+    var body: some View {
+        Toggle(isOn: Binding(
+            get: { model.isOn },
+            set: { model.isOn = $0; model.changed?($0) }
+        )) {
+            Text(verbatim: model.title)
+        }
+        .accessibilityIdentifier(model.key)
+    }
+}
+
+@objc(NXTSlider)
+@Observable
+public final class NXTSlider: NXTNode {
+    @objc public var title: String = ""
+    @objc public var value: Double = 0.0
+    @objc public var minimum: Double = 0.0
+    @objc public var maximum: Double = 1.0
+    @objc public var step: Double = 0.0
+    @ObservationIgnored var changed: ((Double) -> Void)?
+    @objc(setChanged:)
+    public func setChanged(_ handler: @escaping (Double) -> Void) {
+        self.changed = handler
+    }
+}
+
+private struct NXTSliderView: View {
+    let model: NXTSlider
+    private var value: Binding<Double> {
+        Binding(get: { model.value }, set: { model.value = $0; model.changed?($0) })
+    }
+    private var range: ClosedRange<Double> { model.minimum...max(model.minimum, model.maximum) }
+    var body: some View {
+        Group {
+            if model.step > 0 {
+                Slider(value: value, in: range, step: model.step) { Text(verbatim: model.title) }
+            } else {
+                Slider(value: value, in: range) { Text(verbatim: model.title) }
+            }
+        }
+        .accessibilityLabel(Text(verbatim: model.title))
+        .accessibilityIdentifier(model.key)
+    }
+}
+
+@objc(NXTPicker)
+@Observable
+public final class NXTPicker: NXTNode {
+    @objc public var title: String = ""
+    @objc public var options: [NXTPickerOption] = []
+    @objc public var selection: String = ""
+    @objc public var style: String = "menu"
+    @ObservationIgnored var changed: ((String) -> Void)?
+    @objc(setChanged:)
+    public func setChanged(_ handler: @escaping (String) -> Void) {
+        self.changed = handler
+    }
+}
+
+private struct NXTPickerView: View {
+    let model: NXTPicker
+    private var selection: Binding<String> {
+        Binding(get: { model.selection }, set: { model.selection = $0; model.changed?($0) })
+    }
+    private var picker: some View {
+        Picker(selection: selection) {
+            ForEach(model.options, id: \.value) { option in
+                Text(verbatim: option.title).tag(option.value)
+            }
+        } label: {
+            Text(verbatim: model.title)
+        }
+    }
+    var body: some View {
+        Group {
+            if model.style == "segmented" {
+                picker.pickerStyle(.segmented).labelsHidden()
+            } else {
+                picker.pickerStyle(.menu)
+            }
+        }
+        .accessibilityIdentifier(model.key)
+    }
+}
+
+@objc(NXTProgress)
+@Observable
+public final class NXTProgress: NXTNode {
+    @objc public var title: String = ""
+}
+
+private struct NXTProgressView: View {
+    let model: NXTProgress
+    var body: some View {
+        ProgressView(model.title)
+        .accessibilityIdentifier(model.key)
+    }
+}
+
+@objc(NXTActionButton)
+@Observable
+public final class NXTActionButton: NXTNode {
+    @objc public var title: String = ""
+    @objc public var symbol: String = ""
+    @objc public var isEnabled: Bool = true
+    @ObservationIgnored var action: (() -> Void)?
+
+    @objc(setAction:)
+    public func setAction(_ action: @escaping () -> Void) {
+        self.action = action
+    }
+}
+
+private struct NXTActionButtonView: View {
+    let model: NXTActionButton
+    var body: some View {
+        Button {
+            model.action?()
+        } label: {
+            Label(model.title, systemImage: model.symbol)
+        }
+        .disabled(!model.isEnabled)
+        .accessibilityIdentifier(model.key)
+    }
+}
+
 @objc(NXTFactory)
 public final class NXTFactory: NSObject {
     @objc(mapPin)
     public static func mapPin() -> NXTMapPin { NXTMapPin() }
     @objc(mapCamera)
     public static func mapCamera() -> NXTMapCamera { NXTMapCamera() }
+    @objc(pickerOption)
+    public static func pickerOption() -> NXTPickerOption { NXTPickerOption() }
     @objc(mapWithKey:)
     public static func map(key: String) -> NXTMap {
         NXTMap(key: key)
@@ -652,6 +922,34 @@ public final class NXTFactory: NSObject {
     public static func page(key: String) -> NXTPage {
         NXTPage(key: key)
     }
+    @objc(formWithKey:)
+    public static func form(key: String) -> NXTForm {
+        NXTForm(key: key)
+    }
+    @objc(sectionWithKey:)
+    public static func section(key: String) -> NXTSection {
+        NXTSection(key: key)
+    }
+    @objc(toggleWithKey:)
+    public static func toggle(key: String) -> NXTToggle {
+        NXTToggle(key: key)
+    }
+    @objc(sliderWithKey:)
+    public static func slider(key: String) -> NXTSlider {
+        NXTSlider(key: key)
+    }
+    @objc(pickerWithKey:)
+    public static func picker(key: String) -> NXTPicker {
+        NXTPicker(key: key)
+    }
+    @objc(progressWithKey:)
+    public static func progress(key: String) -> NXTProgress {
+        NXTProgress(key: key)
+    }
+    @objc(actionButtonWithKey:)
+    public static func actionButton(key: String) -> NXTActionButton {
+        NXTActionButton(key: key)
+    }
 }
 
 @MainActor
@@ -669,6 +967,13 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTButton: return AnyView(NXTButtonView(model: model))
     case let model as NXTNavigation: return AnyView(NXTNavigationView(model: model))
     case let model as NXTPage: return AnyView(NXTPageView(model: model))
+    case let model as NXTForm: return AnyView(NXTFormView(model: model))
+    case let model as NXTSection: return AnyView(NXTSectionView(model: model))
+    case let model as NXTToggle: return AnyView(NXTToggleView(model: model))
+    case let model as NXTSlider: return AnyView(NXTSliderView(model: model))
+    case let model as NXTPicker: return AnyView(NXTPickerView(model: model))
+    case let model as NXTProgress: return AnyView(NXTProgressView(model: model))
+    case let model as NXTActionButton: return AnyView(NXTActionButtonView(model: model))
     default:
         NSLog("SwiftUI Next: unsupported node type %@", String(describing: type(of: node)))
         return AnyView(Text("Unsupported SwiftUI Next node").foregroundStyle(.red))

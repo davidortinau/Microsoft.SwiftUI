@@ -61,6 +61,18 @@ interface NXTMapCamera
 
 }
 
+[BaseType(typeof(NSObject))]
+[DisableDefaultCtor]
+interface NXTPickerOption
+{
+    [Export("value")]
+    string Value { get; set; }
+
+    [Export("title")]
+    string Title { get; set; }
+
+}
+
 [BaseType(typeof(NXTNode))]
 [DisableDefaultCtor]
 interface NXTMap
@@ -250,6 +262,129 @@ interface NXTPage
 
 }
 
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTForm
+{
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTSection
+{
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTToggle
+{
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("isOn")]
+    bool IsOn { get; set; }
+
+    [Export("setChanged:")]
+    void SetChanged(Action<bool> handler);
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTSlider
+{
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("value")]
+    double Value { get; set; }
+
+    [Export("minimum")]
+    double Minimum { get; set; }
+
+    [Export("maximum")]
+    double Maximum { get; set; }
+
+    [Export("step")]
+    double Step { get; set; }
+
+    [Export("setChanged:")]
+    void SetChanged(Action<double> handler);
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTPicker
+{
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("options")]
+    NXTPickerOption[] Options { get; set; }
+
+    [Export("selection")]
+    string Selection { get; set; }
+
+    [Export("style")]
+    string Style { get; set; }
+
+    [Export("setChanged:")]
+    void SetChanged(Action<string> handler);
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTProgress
+{
+    [Export("title")]
+    string Title { get; set; }
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTActionButton
+{
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("symbol")]
+    string Symbol { get; set; }
+
+    [Export("isEnabled")]
+    bool IsEnabled { get; set; }
+
+    [Export("setAction:")]
+    void SetAction(Action action);
+
+}
+
 [BaseType(typeof(NSObject))]
 interface NXTFactory
 {
@@ -258,6 +393,9 @@ interface NXTFactory
 
     [Static, Export("mapCamera")]
     NXTMapCamera MapCamera();
+
+    [Static, Export("pickerOption")]
+    NXTPickerOption PickerOption();
 
     [Static, Export("mapWithKey:")]
     NXTMap Map(string key);
@@ -294,6 +432,27 @@ interface NXTFactory
 
     [Static, Export("pageWithKey:")]
     NXTPage Page(string key);
+
+    [Static, Export("formWithKey:")]
+    NXTForm Form(string key);
+
+    [Static, Export("sectionWithKey:")]
+    NXTSection Section(string key);
+
+    [Static, Export("toggleWithKey:")]
+    NXTToggle Toggle(string key);
+
+    [Static, Export("sliderWithKey:")]
+    NXTSlider Slider(string key);
+
+    [Static, Export("pickerWithKey:")]
+    NXTPicker Picker(string key);
+
+    [Static, Export("progressWithKey:")]
+    NXTProgress Progress(string key);
+
+    [Static, Export("actionButtonWithKey:")]
+    NXTActionButton ActionButton(string key);
 
 }
 

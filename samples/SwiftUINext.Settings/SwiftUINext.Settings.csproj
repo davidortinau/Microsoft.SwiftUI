@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net11.0-ios;net11.0-macos</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationId>com.microsoft.swiftuinext.quizsettings.sample</ApplicationId>
+    <ApplicationTitle>Quiz Settings</ApplicationTitle>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-ios'">
+    <SupportedOSPlatformVersion>18.0</SupportedOSPlatformVersion>
+    <AppBundleManifest>Platforms/iOS/Info.plist</AppBundleManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-macos'">
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <AppBundleManifest>Platforms/macOS/Info.plist</AppBundleManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Platforms/**" />
+    <Compile Remove="Platforms/macOS/**" Condition="'$(TargetFramework)' != 'net11.0-macos'" />
+    <ProjectReference Include="../../src/Microsoft.SwiftUI.Next/Microsoft.SwiftUI.Next.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,12 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net11.0-ios</TargetFramework>
+    <TargetFrameworks>net11.0-ios;net11.0-macos</TargetFrameworks>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsBindingProject>true</IsBindingProject>
     <IsTrimmable>true</IsTrimmable>
-    <IsPackable>false</IsPackable>
-    <SupportedOSPlatformVersion>18.0</SupportedOSPlatformVersion>
+    <IsPackable>true</IsPackable>
+    <PackageId>Microsoft.SwiftUI.Next</PackageId>
+    <Version Condition="'$(Version)' == ''">0.2.0-next.0</Version>
+    <Authors>Microsoft</Authors>
+    <Description>Preview: schema-generated SwiftUI bindings and runtime for .NET on iOS and macOS. Not for production use.</Description>
+    <SupportedOSPlatformVersion Condition="'$(TargetFramework)' == 'net11.0-ios'">18.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="'$(TargetFramework)' == 'net11.0-macos'">15.0</SupportedOSPlatformVersion>
     <NextNativeFramework Condition="'$(NextNativeFramework)' == ''">$(MSBuildProjectDirectory)/../../.build/swiftui-next/MicrosoftSwiftUINext.xcframework</NextNativeFramework>
   </PropertyGroup>
   <ItemGroup>
@@ -18,6 +23,6 @@
   </ItemGroup>
   <Target Name="RequireNextNativeFramework" BeforeTargets="PrepareForBuild"
           Condition="!Exists('$(NextNativeFramework)/Info.plist')">
-    <Error Text="Build the simulator framework first: bash scripts/build-next-ios-simulator.sh" />
+    <Error Text="Build the native framework first: bash scripts/build-next-ios-simulator.sh" />
   </Target>
 </Project>

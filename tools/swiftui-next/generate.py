@@ -16,7 +16,7 @@ OUTPUTS = {
     "facade": "src/Microsoft.SwiftUI.Next/NextUI.g.cs",
     "elements": "src/Microsoft.SwiftUI.Next/Elements.g.cs",
 }
-PRIMITIVES = {"string": ("String", "string"), "double": ("Double", "double")}
+PRIMITIVES = {"string": ("String", "string"), "double": ("Double", "double"), "bool": ("Bool", "bool")}
 
 
 def source_text(value):
@@ -68,7 +68,7 @@ def load_schema(path):
             if (not isinstance(event, dict) or not isinstance(event.get("name"), str)
                     or not IDENTIFIER.fullmatch(event["name"]) or not event["name"][0].islower()
                     or event["name"] in property_names
-                    or event.get("type") not in {"string"} | record_names):
+                    or event.get("type") not in set(PRIMITIVES) | record_names):
                 raise ValueError(f"Invalid event in {name}")
             property_names.add(event["name"])
         for prop in properties:
@@ -85,6 +85,7 @@ def load_schema(path):
             default = prop.get("default")
             valid = (kind == "string" and isinstance(default, str)
                      or kind == "double" and type(default) in (float, int)
+                     or kind == "bool" and isinstance(default, bool)
                      or isinstance(kind, str) and kind.endswith("[]")
                      and kind[:-2] in record_names and default == [])
             if not valid:
@@ -343,7 +344,7 @@ def facade_source(views, records):
         if view not in records:
             lines.append("        ArgumentException.ThrowIfNullOrWhiteSpace(key);")
         for prop in props:
-            if prop["type"] != "double":
+            if prop["type"] not in ("double", "bool"):
                 lines.append(f'        ArgumentNullException.ThrowIfNull({prop["name"]});')
         lines.append(f'        var node = NXTFactory.{name}({"" if view in records else "key"});')
         for prop in props:
@@ -373,6 +374,8 @@ def csharp_default(prop):
         return json.dumps(prop["default"])
     if prop["type"] == "double":
         return repr(float(prop["default"]))
+    if prop["type"] == "bool":
+        return "true" if prop["default"] else "false"
     return f'System.Array.Empty<{prop["type"][:-2]}>()'
 
 
@@ -415,7 +418,7 @@ def elements_source(views, records):
         for prop in props:
             lines.append(f'    public {element_type(prop["type"])} {pascal(prop["name"])} {{ get; init; }} = NextDefaults.{name}{pascal(prop["name"])};')
         for event in view.get("events", []):
-            kind = "string" if event["type"] == "string" else "NXT" + event["type"]
+            kind = type_name(event["type"], "csharp")
             lines.append(f'    public System.Action<{kind}>? {pascal(event["name"])} {{ get; init; }}')
         if view.get("action"):
             lines.append("    public System.Action? Action { get; init; }")
@@ -444,6 +447,11 @@ def elements_source(views, records):
             if prop["type"].endswith("[]"):
                 lines += [f"        if (old is null || !old.{member}.SequenceEqual({member}))", "        {",
                           f"            native.{member} = System.Array.ConvertAll({member}, item => item.ToNative());"]
+            elif prop.get("controlled"):
+                # The native binding sets its own value before the event; C# can reject or change it,
+                # so the C# value is written every time, not only when the element changes.
+                lines += [f"        native.{member} = {member};",
+                          f"        if (old is null || old.{member} != {member})", "        {"]
             else:
                 lines += [f"        if (old is null || old.{member} != {member})", "        {",
                           f"            native.{member} = {member};"]

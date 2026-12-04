@@ -22,6 +22,13 @@
         { "name": "width", "type": "double", "default": 0.0 },
         { "name": "height", "type": "double", "default": 0.0 }
       ]
+    },
+    {
+      "name": "PickerOption",
+      "properties": [
+        { "name": "value", "type": "string", "default": "" },
+        { "name": "title", "type": "string", "default": "" }
+      ]
     }
   ],
   "views": [
@@ -200,6 +207,142 @@
       "properties": [{ "name": "title", "type": "string", "default": "" }],
       "children": true,
       "body": "List {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n    }\n}\n.navigationTitle(model.title)\n.accessibilityIdentifier(model.key)"
+    },
+    {
+      "name": "Form",
+      "properties": [{ "name": "title", "type": "string", "default": "" }],
+      "children": true,
+      "body": [
+        "Form {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "    }",
+        "}",
+        ".formStyle(.grouped)",
+        ".navigationTitle(model.title)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Section",
+      "properties": [{ "name": "title", "type": "string", "default": "" }],
+      "children": true,
+      "body": [
+        "Section {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "    }",
+        "} header: {",
+        "    if !model.title.isEmpty {",
+        "        Text(verbatim: model.title)",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "Toggle",
+      "properties": [
+        { "name": "title", "type": "string", "default": "" },
+        { "name": "isOn", "type": "bool", "default": false, "controlled": true }
+      ],
+      "events": [{ "name": "changed", "type": "bool" }],
+      "body": [
+        "Toggle(isOn: Binding(",
+        "    get: { model.isOn },",
+        "    set: { model.isOn = $0; model.changed?($0) }",
+        ")) {",
+        "    Text(verbatim: model.title)",
+        "}",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Slider",
+      "properties": [
+        { "name": "title", "type": "string", "default": "" },
+        { "name": "value", "type": "double", "default": 0.0, "controlled": true },
+        { "name": "minimum", "type": "double", "default": 0.0 },
+        { "name": "maximum", "type": "double", "default": 1.0 },
+        { "name": "step", "type": "double", "default": 0.0 }
+      ],
+      "events": [{ "name": "changed", "type": "double" }],
+      "members": [
+        "private var value: Binding<Double> {",
+        "    Binding(get: { model.value }, set: { model.value = $0; model.changed?($0) })",
+        "}",
+        "private var range: ClosedRange<Double> { model.minimum...max(model.minimum, model.maximum) }"
+      ],
+      "body": [
+        "Group {",
+        "    if model.step > 0 {",
+        "        Slider(value: value, in: range, step: model.step) { Text(verbatim: model.title) }",
+        "    } else {",
+        "        Slider(value: value, in: range) { Text(verbatim: model.title) }",
+        "    }",
+        "}",
+        ".accessibilityLabel(Text(verbatim: model.title))",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Picker",
+      "properties": [
+        { "name": "title", "type": "string", "default": "" },
+        { "name": "options", "type": "PickerOption[]", "default": [] },
+        { "name": "selection", "type": "string", "default": "", "controlled": true },
+        { "name": "style", "type": "string", "default": "menu" }
+      ],
+      "events": [{ "name": "changed", "type": "string" }],
+      "members": [
+        "private var selection: Binding<String> {",
+        "    Binding(get: { model.selection }, set: { model.selection = $0; model.changed?($0) })",
+        "}",
+        "private var picker: some View {",
+        "    Picker(selection: selection) {",
+        "        ForEach(model.options, id: \\.value) { option in",
+        "            Text(verbatim: option.title).tag(option.value)",
+        "        }",
+        "    } label: {",
+        "        Text(verbatim: model.title)",
+        "    }",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if model.style == \"segmented\" {",
+        "        picker.pickerStyle(.segmented).labelsHidden()",
+        "    } else {",
+        "        picker.pickerStyle(.menu)",
+        "    }",
+        "}",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Progress",
+      "properties": [{ "name": "title", "type": "string", "default": "" }],
+      "body": [
+        "ProgressView(model.title)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "ActionButton",
+      "properties": [
+        { "name": "title", "type": "string", "default": "" },
+        { "name": "symbol", "type": "string", "default": "" },
+        { "name": "isEnabled", "type": "bool", "default": true }
+      ],
+      "action": true,
+      "body": [
+        "Button {",
+        "    model.action?()",
+        "} label: {",
+        "    Label(model.title, systemImage: model.symbol)",
+        "}",
+        ".disabled(!model.isEnabled)",
+        ".accessibilityIdentifier(model.key)"
+      ]
     }
   ]
 }

@@ -32,6 +32,16 @@ public static class NextUI
         return node;
     }
 
+    public static NXTPickerOption PickerOption(string value, string title)
+    {
+        ArgumentNullException.ThrowIfNull(value);
+        ArgumentNullException.ThrowIfNull(title);
+        var node = NXTFactory.PickerOption();
+        node.Value = value;
+        node.Title = title;
+        return node;
+    }
+
     public static NXTMap Map(string key, NXTMapPin[] pins, string selectedId, string resetToken, double centerLatitude, double centerLongitude, double latitudeSpan, double longitudeSpan, double height)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
@@ -180,6 +190,97 @@ public static class NextUI
             if (!node.AddChild(child))
                 throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
         }
+        return node;
+    }
+
+    public static NXTForm Form(string key, string title, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(title);
+        var node = NXTFactory.Form(key);
+        node.Title = title;
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
+        return node;
+    }
+
+    public static NXTSection Section(string key, string title, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(title);
+        var node = NXTFactory.Section(key);
+        node.Title = title;
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
+        return node;
+    }
+
+    public static NXTToggle Toggle(string key, string title, bool isOn)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(title);
+        var node = NXTFactory.Toggle(key);
+        node.Title = title;
+        node.IsOn = isOn;
+        return node;
+    }
+
+    public static NXTSlider Slider(string key, string title, double value, double minimum, double maximum, double step)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(title);
+        var node = NXTFactory.Slider(key);
+        node.Title = title;
+        node.Value = value;
+        node.Minimum = minimum;
+        node.Maximum = maximum;
+        node.Step = step;
+        return node;
+    }
+
+    public static NXTPicker Picker(string key, string title, NXTPickerOption[] options, string selection, string style)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(options);
+        ArgumentNullException.ThrowIfNull(selection);
+        ArgumentNullException.ThrowIfNull(style);
+        var node = NXTFactory.Picker(key);
+        node.Title = title;
+        node.Options = options;
+        node.Selection = selection;
+        node.Style = style;
+        return node;
+    }
+
+    public static NXTProgress Progress(string key, string title)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(title);
+        var node = NXTFactory.Progress(key);
+        node.Title = title;
+        return node;
+    }
+
+    public static NXTActionButton ActionButton(string key, string title, string symbol, bool isEnabled)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(symbol);
+        var node = NXTFactory.ActionButton(key);
+        node.Title = title;
+        node.Symbol = symbol;
+        node.IsEnabled = isEnabled;
         return node;
     }
 

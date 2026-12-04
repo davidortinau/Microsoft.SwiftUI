@@ -16,7 +16,7 @@ archive() {
             -destination "generic/platform=$1" \
             -archivePath "$run/$2.xcarchive" \
             -derivedDataPath "$run/DerivedData-$2" \
-            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO SKIP_INSTALL=NO \
+            ARCHS="${3:-arm64}" ONLY_ACTIVE_ARCH=NO SKIP_INSTALL=NO \
             BUILD_LIBRARY_FOR_DISTRIBUTION=YES CODE_SIGNING_ALLOWED=NO -quiet
     )
     local framework
@@ -34,6 +34,10 @@ archive "iOS Simulator" ios-simulator
 # NEXT_SKIP_DEVICE=1 skips the iPhoneOS slice for a faster simulator-only build.
 if [[ "${NEXT_SKIP_DEVICE:-0}" != 1 ]]; then
     archive "iOS" ios-device
+fi
+# NEXT_SKIP_MACOS=1 skips the macOS slice.
+if [[ "${NEXT_SKIP_MACOS:-0}" != 1 ]]; then
+    archive "macOS" macos "arm64 x86_64"
 fi
 xcodebuild -create-xcframework "${frameworks[@]}" \
     -output "$run/MicrosoftSwiftUINext.xcframework"
