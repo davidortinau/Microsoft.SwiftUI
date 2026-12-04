@@ -38,6 +38,18 @@ final class SplitViewTests: XCTestCase {
         }
     }
 
+    @MainActor
+    func testASplitViewCanCollapseBelowAWidth() {
+        for columns in [2, 3] {
+            let node = split(columns: columns)
+            XCTAssertEqual(node.splitCollapseBelowWidth, 0)
+            node.splitCollapseBelowWidth = 640
+            node.splitViewStyle = "balanced"
+            buildHosted(node)
+            _ = SplitViewNodeView(node: node).body
+        }
+    }
+
     func testVisibilityAndColumnNamesRoundTrip() {
         // A platform may resolve .automatic to an equal visibility (macOS: .doubleColumn), so
         // the check is that each name maps back to an equal visibility.

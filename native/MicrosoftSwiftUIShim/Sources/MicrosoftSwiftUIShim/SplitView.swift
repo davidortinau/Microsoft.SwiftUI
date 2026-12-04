@@ -14,27 +14,46 @@ struct SplitViewNodeView: View {
 
     /// Only a collapsed split view (compact width) has a stack the person can go back in; a
     /// write while it is expanded (or while the width class changes) is not a Back.
-    private var isCollapsed: Bool {
+    /// `narrow` is the node's collapse-below-width rule met by the width the split view has.
+    private func isCollapsed(narrow: Bool) -> Bool {
         #if os(iOS)
-        horizontalSizeClass == .compact
+        narrow || horizontalSizeClass == .compact
         #else
         false
         #endif
     }
 
     var body: some View {
-        switch node.splitViewStyle {
-        case "balanced":
-            split.navigationSplitViewStyle(.balanced)
-        case "prominentDetail":
-            split.navigationSplitViewStyle(.prominentDetail)
-        default:
-            split
+        if node.splitCollapseBelowWidth > 0 {
+            // The width the split view itself has (a window with a panel beside the page has
+            // less than the window); under the node's width it collapses as in a compact width.
+            GeometryReader { proxy in
+                let narrow = proxy.size.width < CGFloat(node.splitCollapseBelowWidth)
+                styled(narrow: narrow)
+                    #if os(iOS)
+                    .environment(\.horizontalSizeClass, narrow ? .compact : horizontalSizeClass)
+                    #endif
+            }
+        } else {
+            styled(narrow: false)
         }
     }
 
     @ViewBuilder
-    private var split: some View {
+    private func styled(narrow: Bool) -> some View {
+        switch node.splitViewStyle {
+        case "balanced":
+            split(narrow: narrow).navigationSplitViewStyle(.balanced)
+        case "prominentDetail":
+            split(narrow: narrow).navigationSplitViewStyle(.prominentDetail)
+        default:
+            split(narrow: narrow)
+        }
+    }
+
+    @ViewBuilder
+    private func split(narrow: Bool) -> some View {
+        let compactColumn = compactColumn(narrow: narrow)
         let columns = node.children
         if columns.count >= 3 {
             NavigationSplitView(columnVisibility: visibility, preferredCompactColumn: compactColumn) {
@@ -73,14 +92,14 @@ struct SplitViewNodeView: View {
         )
     }
 
-    private var compactColumn: Binding<NavigationSplitViewColumn> {
+    private func compactColumn(narrow: Bool) -> Binding<NavigationSplitViewColumn> {
         Binding(
             get: { msuSplitColumn(node.splitCompactColumn) },
             set: { next in
                 let name = msuSplitColumnName(next)
                 if name == node.splitCompactColumn { return }
                 node.splitCompactColumn = name
-                if isCollapsed {
+                if isCollapsed(narrow: narrow) {
                     node.selectionChangedHandler?(msuSplitColumnIndex(name))
                 }
             }
