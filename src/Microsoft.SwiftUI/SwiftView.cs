@@ -1487,6 +1487,28 @@ public sealed class SwiftView : IDisposable
     }
 
     /// <summary>
+    /// Makes this split view collapse to one column, as it does in a compact width, while the
+    /// width it has is under <paramref name="width"/> points: a window with a panel beside the
+    /// page has less width than the window, and its size class does not say so. 0 (the default)
+    /// leaves the choice to the system.
+    /// </summary>
+    public SwiftView WithSplitCollapsedBelowWidth(double width)
+    {
+        RequireKind("splitView");
+        RequireActive();
+        if (!double.IsFinite(width) || width < 0)
+            throw new ArgumentOutOfRangeException(nameof(width));
+        _native.SplitCollapseBelowWidth = width;
+        return this;
+    }
+
+    /// <summary>The width set by <see cref="WithSplitCollapsedBelowWidth"/>; 0 when none.</summary>
+    public double SplitCollapsedBelowWidth
+    {
+        get { RequireKind("splitView"); RequireActive(); return _native.SplitCollapseBelowWidth; }
+    }
+
+    /// <summary>
     /// Sets this split view column's width (SwiftUI <c>navigationSplitViewColumnWidth(min:ideal:max:)</c>);
     /// call it on the column passed to <c>NavigationSplitView</c>. Omitted bounds stay
     /// system-defined. It has no effect outside a split view.

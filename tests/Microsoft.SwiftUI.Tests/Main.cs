@@ -894,6 +894,13 @@ var cases = new (string Name, Action Test)[]
         split.SidebarToggleHidden = false;
         Assert(!split.SidebarToggleHidden);
         Throws<InvalidOperationException>(() => root.SidebarToggleHidden = true);
+        // A split view leaves its collapse to the system until a host gives it a width.
+        Assert(split.SplitCollapsedBelowWidth == 0);
+        Assert(ReferenceEquals(split.WithSplitCollapsedBelowWidth(640), split)
+            && split.SplitCollapsedBelowWidth == 640);
+        Throws<ArgumentOutOfRangeException>(() => split.WithSplitCollapsedBelowWidth(-1));
+        Throws<ArgumentOutOfRangeException>(() => split.WithSplitCollapsedBelowWidth(double.NaN));
+        Throws<InvalidOperationException>(() => root.WithSplitCollapsedBelowWidth(640));
         // A host's own change reports nothing.
         Assert(visibilityChanges.Count == 0 && columnChanges.Count == 0);
         Throws<ArgumentOutOfRangeException>(() => split.SplitColumnVisibility = (SwiftSplitViewVisibility)9);

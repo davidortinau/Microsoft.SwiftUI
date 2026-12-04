@@ -123,6 +123,9 @@ interface MSUNode
     [Export("splitViewStyle")]
     string SplitViewStyle { get; set; }
 
+    [Export("splitCollapseBelowWidth")]
+    double SplitCollapseBelowWidth { get; set; }
+
     [Export("splitSidebarToggleHidden")]
     bool SplitSidebarToggleHidden { get; set; }
 

@@ -68,6 +68,10 @@ public final class MSUNode: NSObject, ObservableObject {
             objectWillChange.send()
         }
     }
+    /// A split view that collapses to one column (as in a compact width) while the width it
+    /// has is under this many points, whatever the window's size class; 0 leaves it to the
+    /// system.
+    @objc public var splitCollapseBelowWidth: Double = 0 { willSet { objectWillChange.send() } }
     /// A split view without its sidebar toggle (`toolbar(removing: .sidebarToggle)` on the
     /// sidebar column), for a host that shows the sidebar's contents elsewhere.
     @objc public var splitSidebarToggleHidden = false { willSet { objectWillChange.send() } }
