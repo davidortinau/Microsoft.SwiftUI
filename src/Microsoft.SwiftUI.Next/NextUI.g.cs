@@ -42,6 +42,41 @@ public static class NextUI
         return node;
     }
 
+    public static NXTDialogAction DialogAction(string identifier, string title, string role)
+    {
+        ArgumentNullException.ThrowIfNull(identifier);
+        ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(role);
+        var node = NXTFactory.DialogAction();
+        node.Identifier = identifier;
+        node.Title = title;
+        node.Role = role;
+        return node;
+    }
+
+    public static NXTPhotoPick PhotoPick(NSData bytes, string contentType, string mimeType)
+    {
+        ArgumentNullException.ThrowIfNull(bytes);
+        ArgumentNullException.ThrowIfNull(contentType);
+        ArgumentNullException.ThrowIfNull(mimeType);
+        var node = NXTFactory.PhotoPick();
+        node.Bytes = bytes;
+        node.ContentType = contentType;
+        node.MimeType = mimeType;
+        return node;
+    }
+
+    public static NXTScriptResult ScriptResult(double request, string value, string error)
+    {
+        ArgumentNullException.ThrowIfNull(value);
+        ArgumentNullException.ThrowIfNull(error);
+        var node = NXTFactory.ScriptResult();
+        node.Request = request;
+        node.Value = value;
+        node.Error = error;
+        return node;
+    }
+
     public static NXTMap Map(string key, NXTMapPin[] pins, string selectedId, string resetToken, double centerLatitude, double centerLongitude, double latitudeSpan, double longitudeSpan, double height)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
@@ -78,7 +113,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTTextField TextField(string key, string placeholder, string value, bool isEnabled, string placeholderColorLight, string placeholderColorDark, bool multiline, double minHeight)
+    public static NXTTextField TextField(string key, string placeholder, string value, bool isEnabled, string placeholderColorLight, string placeholderColorDark, bool multiline, double minHeight, bool focused)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(placeholder);
@@ -93,18 +128,23 @@ public static class NextUI
         node.PlaceholderColorDark = placeholderColorDark;
         node.Multiline = multiline;
         node.MinHeight = minHeight;
+        node.Focused = focused;
         return node;
     }
 
-    public static NXTSecureField SecureField(string key, string placeholder, string value, bool isEnabled)
+    public static NXTSecureField SecureField(string key, string placeholder, string value, bool isEnabled, bool revealed, string contentType, bool focused)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(placeholder);
         ArgumentNullException.ThrowIfNull(value);
+        ArgumentNullException.ThrowIfNull(contentType);
         var node = NXTFactory.SecureField(key);
         node.Placeholder = placeholder;
         node.Value = value;
         node.IsEnabled = isEnabled;
+        node.Revealed = revealed;
+        node.ContentType = contentType;
+        node.Focused = focused;
         return node;
     }
 
@@ -419,7 +459,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTSlider Slider(string key, string title, double value, double minimum, double maximum, double step)
+    public static NXTSlider Slider(string key, string title, double value, double minimum, double maximum, double step, bool isEnabled)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -429,10 +469,11 @@ public static class NextUI
         node.Minimum = minimum;
         node.Maximum = maximum;
         node.Step = step;
+        node.IsEnabled = isEnabled;
         return node;
     }
 
-    public static NXTPicker Picker(string key, string title, NXTPickerOption[] options, string selection, string style)
+    public static NXTPicker Picker(string key, string title, NXTPickerOption[] options, string selection, string style, bool isEnabled)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -444,6 +485,7 @@ public static class NextUI
         node.Options = options;
         node.Selection = selection;
         node.Style = style;
+        node.IsEnabled = isEnabled;
         return node;
     }
 
@@ -973,6 +1015,105 @@ public static class NextUI
             if (!node.AddChild(child))
                 throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
         }
+        return node;
+    }
+
+    public static NXTConfirmationDialog ConfirmationDialog(string key, string title, string message, bool isPresented, NXTDialogAction[] actions, bool titleVisible, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(message);
+        ArgumentNullException.ThrowIfNull(actions);
+        var node = NXTFactory.ConfirmationDialog(key);
+        node.Title = title;
+        node.Message = message;
+        node.IsPresented = isPresented;
+        node.Actions = actions;
+        node.TitleVisible = titleVisible;
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
+        return node;
+    }
+
+    public static NXTAlert Alert(string key, string title, string message, bool isPresented, NXTDialogAction[] actions, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(message);
+        ArgumentNullException.ThrowIfNull(actions);
+        var node = NXTFactory.Alert(key);
+        node.Title = title;
+        node.Message = message;
+        node.IsPresented = isPresented;
+        node.Actions = actions;
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
+        return node;
+    }
+
+    public static NXTMenu Menu(string key, string title, string symbol, bool iconOnly, bool isEnabled, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(symbol);
+        var node = NXTFactory.Menu(key);
+        node.Title = title;
+        node.Symbol = symbol;
+        node.IconOnly = iconOnly;
+        node.IsEnabled = isEnabled;
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
+        return node;
+    }
+
+    public static NXTPhotosPicker PhotosPicker(string key, string title, string symbol, bool isEnabled, string style)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(symbol);
+        ArgumentNullException.ThrowIfNull(style);
+        var node = NXTFactory.PhotosPicker(key);
+        node.Title = title;
+        node.Symbol = symbol;
+        node.IsEnabled = isEnabled;
+        node.Style = style;
+        return node;
+    }
+
+    public static NXTWebView WebView(string key, string url, string html, string baseUrl, string referer, string allowedHosts, bool inlineMedia, double height, string script, double scriptRequest)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(url);
+        ArgumentNullException.ThrowIfNull(html);
+        ArgumentNullException.ThrowIfNull(baseUrl);
+        ArgumentNullException.ThrowIfNull(referer);
+        ArgumentNullException.ThrowIfNull(allowedHosts);
+        ArgumentNullException.ThrowIfNull(script);
+        var node = NXTFactory.WebView(key);
+        node.Url = url;
+        node.Html = html;
+        node.BaseUrl = baseUrl;
+        node.Referer = referer;
+        node.AllowedHosts = allowedHosts;
+        node.InlineMedia = inlineMedia;
+        node.Height = height;
+        node.Script = script;
+        node.ScriptRequest = scriptRequest;
         return node;
     }
 

@@ -185,6 +185,20 @@ class GeneratorTests(unittest.TestCase):
         schema["records"] = [{"name": "Blob", "properties": schema["views"][0]["properties"]}]
         self.assertNotEqual(self.run_generator(schema).returncode, 0)
 
+    def test_managed_record_events_reach_csharp_as_records_with_bytes(self):
+        schema = {"version": 1,
+                  "records": [{"name": "Pick", "managed": True, "properties": [
+                      {"name": "bytes", "type": "data", "default": None},
+                      {"name": "contentType", "type": "string", "default": ""}]}],
+                  "views": [{"name": "Picker2", "events": [{"name": "picked", "type": "Pick"}], "body": "EmptyView()"}]}
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
+        self.assertIn("public System.Action<Pick>? Picked", elements)
+        self.assertIn("Picked?.Invoke(global::Microsoft.SwiftUI.Next.Elements.Pick.FromNative(value))", elements)
+        self.assertIn("Bytes = native.Bytes.ToArray(),", elements)
+        self.assertIn("native.Bytes = NSData.FromArray(Bytes);", elements)
+
     def test_controlled_properties_are_written_on_every_apply(self):
         schema = {"version": 1, "views": [{
             "name": "Dial",

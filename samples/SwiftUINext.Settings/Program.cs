@@ -34,6 +34,21 @@ public static class Program
             GC.KeepAlive(slice2);
             return;
         }
+        // UI tests pass -NextScreen controls or -NextScreen web to show the .7 control samples.
+        if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "controls")
+        {
+            var controls = new ControlsScreen();
+            NextApplication.Run(controls.Root);
+            GC.KeepAlive(controls);
+            return;
+        }
+        if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "web")
+        {
+            var web = new WebScreen();
+            NextApplication.Run(web.Root);
+            GC.KeepAlive(web);
+            return;
+        }
         // The SentenceStudio slice 1 shell: sign-in, tabs, splits, theme, and localized strings.
         var shell = new ShellScreen(store);
         NextApplication.Run(shell.Root, shell.ScenePhaseChanged);

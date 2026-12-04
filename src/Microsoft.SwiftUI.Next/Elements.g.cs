@@ -23,6 +23,15 @@ public static class NextDefaults
     public static double MapCameraHeight => 0.0;
     public static string PickerOptionValue => "";
     public static string PickerOptionTitle => "";
+    public static string DialogActionIdentifier => "";
+    public static string DialogActionTitle => "";
+    public static string DialogActionRole => "";
+    public static byte[] PhotoPickBytes => System.Array.Empty<byte>();
+    public static string PhotoPickContentType => "";
+    public static string PhotoPickMimeType => "";
+    public static double ScriptResultRequest => 0.0;
+    public static string ScriptResultValue => "";
+    public static string ScriptResultError => "";
     public static MapPin[] MapPins => System.Array.Empty<MapPin>();
     public static string MapSelectedId => "";
     public static string MapResetToken => "";
@@ -40,9 +49,13 @@ public static class NextDefaults
     public static string TextFieldPlaceholderColorDark => "";
     public static bool TextFieldMultiline => false;
     public static double TextFieldMinHeight => 0.0;
+    public static bool TextFieldFocused => false;
     public static string SecureFieldPlaceholder => "";
     public static string SecureFieldValue => "";
     public static bool SecureFieldIsEnabled => true;
+    public static bool SecureFieldRevealed => false;
+    public static string SecureFieldContentType => "";
+    public static bool SecureFieldFocused => false;
     public static string LabeledContentTitle => "";
     public static string SymbolName => "";
     public static string SymbolColorLight => "";
@@ -144,10 +157,12 @@ public static class NextDefaults
     public static double SliderMinimum => 0.0;
     public static double SliderMaximum => 1.0;
     public static double SliderStep => 0.0;
+    public static bool SliderIsEnabled => true;
     public static string PickerTitle => "";
     public static PickerOption[] PickerOptions => System.Array.Empty<PickerOption>();
     public static string PickerSelection => "";
     public static string PickerStyle => "menu";
+    public static bool PickerIsEnabled => true;
     public static string ProgressTitle => "";
     public static double ProgressValue => -1.0;
     public static double ProgressTotal => 1.0;
@@ -350,6 +365,32 @@ public static class NextDefaults
     public static string ScrollTabBarBackgroundLight => "";
     public static string ScrollTabBarBackgroundDark => "";
     public static string ScrollTabBarColorScheme => "";
+    public static string ConfirmationDialogTitle => "";
+    public static string ConfirmationDialogMessage => "";
+    public static bool ConfirmationDialogIsPresented => false;
+    public static DialogAction[] ConfirmationDialogActions => System.Array.Empty<DialogAction>();
+    public static bool ConfirmationDialogTitleVisible => true;
+    public static string AlertTitle => "";
+    public static string AlertMessage => "";
+    public static bool AlertIsPresented => false;
+    public static DialogAction[] AlertActions => System.Array.Empty<DialogAction>();
+    public static string MenuTitle => "";
+    public static string MenuSymbol => "";
+    public static bool MenuIconOnly => false;
+    public static bool MenuIsEnabled => true;
+    public static string PhotosPickerTitle => "";
+    public static string PhotosPickerSymbol => "photo";
+    public static bool PhotosPickerIsEnabled => true;
+    public static string PhotosPickerStyle => "bordered";
+    public static string WebViewUrl => "";
+    public static string WebViewHtml => "";
+    public static string WebViewBaseUrl => "";
+    public static string WebViewReferer => "";
+    public static string WebViewAllowedHosts => "";
+    public static bool WebViewInlineMedia => true;
+    public static double WebViewHeight => 0.0;
+    public static string WebViewScript => "";
+    public static double WebViewScriptRequest => 0.0;
 }
 
 public sealed record MapPin
@@ -408,6 +449,68 @@ public sealed record PickerOption
         native.Title = Title;
         return native;
     }
+}
+
+public sealed record DialogAction
+{
+    public string Identifier { get; init; } = NextDefaults.DialogActionIdentifier;
+    public string Title { get; init; } = NextDefaults.DialogActionTitle;
+    public string Role { get; init; } = NextDefaults.DialogActionRole;
+
+    internal NXTDialogAction ToNative()
+    {
+        var native = NXTFactory.DialogAction();
+        native.Identifier = Identifier;
+        native.Title = Title;
+        native.Role = Role;
+        return native;
+    }
+}
+
+public sealed record PhotoPick
+{
+    public byte[] Bytes { get; init; } = NextDefaults.PhotoPickBytes;
+    public string ContentType { get; init; } = NextDefaults.PhotoPickContentType;
+    public string MimeType { get; init; } = NextDefaults.PhotoPickMimeType;
+
+    internal NXTPhotoPick ToNative()
+    {
+        var native = NXTFactory.PhotoPick();
+        native.Bytes = NSData.FromArray(Bytes);
+        native.ContentType = ContentType;
+        native.MimeType = MimeType;
+        return native;
+    }
+
+    internal static PhotoPick FromNative(NXTPhotoPick native) => new()
+    {
+        Bytes = native.Bytes.ToArray(),
+        ContentType = native.ContentType,
+        MimeType = native.MimeType,
+    };
+}
+
+public sealed record ScriptResult
+{
+    public double Request { get; init; } = NextDefaults.ScriptResultRequest;
+    public string Value { get; init; } = NextDefaults.ScriptResultValue;
+    public string Error { get; init; } = NextDefaults.ScriptResultError;
+
+    internal NXTScriptResult ToNative()
+    {
+        var native = NXTFactory.ScriptResult();
+        native.Request = Request;
+        native.Value = Value;
+        native.Error = Error;
+        return native;
+    }
+
+    internal static ScriptResult FromNative(NXTScriptResult native) => new()
+    {
+        Request = native.Request,
+        Value = native.Value,
+        Error = native.Error,
+    };
 }
 
 public sealed class Map : Element
@@ -536,7 +639,9 @@ public sealed class TextField : Element
     public string PlaceholderColorDark { get; init; } = NextDefaults.TextFieldPlaceholderColorDark;
     public bool Multiline { get; init; } = NextDefaults.TextFieldMultiline;
     public double MinHeight { get; init; } = NextDefaults.TextFieldMinHeight;
+    public bool Focused { get; init; } = NextDefaults.TextFieldFocused;
     public System.Action<string>? Changed { get; init; }
+    public System.Action<bool>? FocusChanged { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.TextField(Key);
 
@@ -545,6 +650,7 @@ public sealed class TextField : Element
         var native = (NXTTextField)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((TextField)current.Element).Changed?.Invoke(value)));
+        native.SetFocusChanged(value => Mounted.Invoke(target, current => ((TextField)current.Element).FocusChanged?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -587,6 +693,11 @@ public sealed class TextField : Element
             native.MinHeight = MinHeight;
             changed.Add("minHeight");
         }
+        if (old is null || old.Focused != Focused)
+        {
+            native.Focused = Focused;
+            changed.Add("focused");
+        }
     }
 
 }
@@ -598,7 +709,11 @@ public sealed class SecureField : Element
     public string Placeholder { get; init; } = NextDefaults.SecureFieldPlaceholder;
     public string Value { get; init; } = NextDefaults.SecureFieldValue;
     public bool IsEnabled { get; init; } = NextDefaults.SecureFieldIsEnabled;
+    public bool Revealed { get; init; } = NextDefaults.SecureFieldRevealed;
+    public string ContentType { get; init; } = NextDefaults.SecureFieldContentType;
+    public bool Focused { get; init; } = NextDefaults.SecureFieldFocused;
     public System.Action<string>? Changed { get; init; }
+    public System.Action<bool>? FocusChanged { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.SecureField(Key);
 
@@ -607,6 +722,7 @@ public sealed class SecureField : Element
         var native = (NXTSecureField)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((SecureField)current.Element).Changed?.Invoke(value)));
+        native.SetFocusChanged(value => Mounted.Invoke(target, current => ((SecureField)current.Element).FocusChanged?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -628,6 +744,21 @@ public sealed class SecureField : Element
         {
             native.IsEnabled = IsEnabled;
             changed.Add("isEnabled");
+        }
+        if (old is null || old.Revealed != Revealed)
+        {
+            native.Revealed = Revealed;
+            changed.Add("revealed");
+        }
+        if (old is null || old.ContentType != ContentType)
+        {
+            native.ContentType = ContentType;
+            changed.Add("contentType");
+        }
+        if (old is null || old.Focused != Focused)
+        {
+            native.Focused = Focused;
+            changed.Add("focused");
         }
     }
 
@@ -1470,6 +1601,7 @@ public sealed class Slider : Element
     public double Minimum { get; init; } = NextDefaults.SliderMinimum;
     public double Maximum { get; init; } = NextDefaults.SliderMaximum;
     public double Step { get; init; } = NextDefaults.SliderStep;
+    public bool IsEnabled { get; init; } = NextDefaults.SliderIsEnabled;
     public System.Action<double>? Changed { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Slider(Key);
@@ -1511,6 +1643,11 @@ public sealed class Slider : Element
             native.Step = Step;
             changed.Add("step");
         }
+        if (old is null || old.IsEnabled != IsEnabled)
+        {
+            native.IsEnabled = IsEnabled;
+            changed.Add("isEnabled");
+        }
     }
 
 }
@@ -1523,6 +1660,7 @@ public sealed class Picker : Element
     public PickerOption[] Options { get; init; } = NextDefaults.PickerOptions;
     public string Selection { get; init; } = NextDefaults.PickerSelection;
     public string Style { get; init; } = NextDefaults.PickerStyle;
+    public bool IsEnabled { get; init; } = NextDefaults.PickerIsEnabled;
     public System.Action<string>? Changed { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Picker(Key);
@@ -1558,6 +1696,11 @@ public sealed class Picker : Element
         {
             native.Style = Style;
             changed.Add("style");
+        }
+        if (old is null || old.IsEnabled != IsEnabled)
+        {
+            native.IsEnabled = IsEnabled;
+            changed.Add("isEnabled");
         }
     }
 
@@ -3189,5 +3332,297 @@ public sealed class Scroll : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTScroll)node).SetChildren(children);
+
+}
+
+public sealed class ConfirmationDialog : Element
+{
+    public ConfirmationDialog(string key) : base(key) { }
+
+    public string Title { get; init; } = NextDefaults.ConfirmationDialogTitle;
+    public string Message { get; init; } = NextDefaults.ConfirmationDialogMessage;
+    public bool IsPresented { get; init; } = NextDefaults.ConfirmationDialogIsPresented;
+    public DialogAction[] Actions { get; init; } = NextDefaults.ConfirmationDialogActions;
+    public bool TitleVisible { get; init; } = NextDefaults.ConfirmationDialogTitleVisible;
+    public System.Action<string>? Selected { get; init; }
+    public System.Action<string>? Dismissed { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.ConfirmationDialog(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTConfirmationDialog)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSelected(value => Mounted.Invoke(target, current => ((ConfirmationDialog)current.Element).Selected?.Invoke(value)));
+        native.SetDismissed(value => Mounted.Invoke(target, current => ((ConfirmationDialog)current.Element).Dismissed?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTConfirmationDialog)node;
+        var old = previous as ConfirmationDialog;
+        if (old is null || old.Title != Title)
+        {
+            native.Title = Title;
+            changed.Add("title");
+        }
+        if (old is null || old.Message != Message)
+        {
+            native.Message = Message;
+            changed.Add("message");
+        }
+        if (native.IsPresented != IsPresented)
+            native.IsPresented = IsPresented;
+        if (old is null || old.IsPresented != IsPresented)
+        {
+            changed.Add("isPresented");
+        }
+        if (old is null || !old.Actions.SequenceEqual(Actions))
+        {
+            native.Actions = System.Array.ConvertAll(Actions, item => item.ToNative());
+            changed.Add("actions");
+        }
+        if (old is null || old.TitleVisible != TitleVisible)
+        {
+            native.TitleVisible = TitleVisible;
+            changed.Add("titleVisible");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTConfirmationDialog)node).SetChildren(children);
+
+}
+
+public sealed class Alert : Element
+{
+    public Alert(string key) : base(key) { }
+
+    public string Title { get; init; } = NextDefaults.AlertTitle;
+    public string Message { get; init; } = NextDefaults.AlertMessage;
+    public bool IsPresented { get; init; } = NextDefaults.AlertIsPresented;
+    public DialogAction[] Actions { get; init; } = NextDefaults.AlertActions;
+    public System.Action<string>? Selected { get; init; }
+    public System.Action<string>? Dismissed { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.Alert(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTAlert)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSelected(value => Mounted.Invoke(target, current => ((Alert)current.Element).Selected?.Invoke(value)));
+        native.SetDismissed(value => Mounted.Invoke(target, current => ((Alert)current.Element).Dismissed?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTAlert)node;
+        var old = previous as Alert;
+        if (old is null || old.Title != Title)
+        {
+            native.Title = Title;
+            changed.Add("title");
+        }
+        if (old is null || old.Message != Message)
+        {
+            native.Message = Message;
+            changed.Add("message");
+        }
+        if (native.IsPresented != IsPresented)
+            native.IsPresented = IsPresented;
+        if (old is null || old.IsPresented != IsPresented)
+        {
+            changed.Add("isPresented");
+        }
+        if (old is null || !old.Actions.SequenceEqual(Actions))
+        {
+            native.Actions = System.Array.ConvertAll(Actions, item => item.ToNative());
+            changed.Add("actions");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTAlert)node).SetChildren(children);
+
+}
+
+public sealed class Menu : Element
+{
+    public Menu(string key) : base(key) { }
+
+    public string Title { get; init; } = NextDefaults.MenuTitle;
+    public string Symbol { get; init; } = NextDefaults.MenuSymbol;
+    public bool IconOnly { get; init; } = NextDefaults.MenuIconOnly;
+    public bool IsEnabled { get; init; } = NextDefaults.MenuIsEnabled;
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.Menu(Key);
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTMenu)node;
+        var old = previous as Menu;
+        if (old is null || old.Title != Title)
+        {
+            native.Title = Title;
+            changed.Add("title");
+        }
+        if (old is null || old.Symbol != Symbol)
+        {
+            native.Symbol = Symbol;
+            changed.Add("symbol");
+        }
+        if (old is null || old.IconOnly != IconOnly)
+        {
+            native.IconOnly = IconOnly;
+            changed.Add("iconOnly");
+        }
+        if (old is null || old.IsEnabled != IsEnabled)
+        {
+            native.IsEnabled = IsEnabled;
+            changed.Add("isEnabled");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTMenu)node).SetChildren(children);
+
+}
+
+public sealed class PhotosPicker : Element
+{
+    public PhotosPicker(string key) : base(key) { }
+
+    public string Title { get; init; } = NextDefaults.PhotosPickerTitle;
+    public string Symbol { get; init; } = NextDefaults.PhotosPickerSymbol;
+    public bool IsEnabled { get; init; } = NextDefaults.PhotosPickerIsEnabled;
+    public string Style { get; init; } = NextDefaults.PhotosPickerStyle;
+    public System.Action<PhotoPick>? Picked { get; init; }
+    public System.Action<string>? Cancelled { get; init; }
+    public System.Action<string>? Failed { get; init; }
+
+    internal override NXTNode CreateNode() => NXTFactory.PhotosPicker(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTPhotosPicker)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetPicked(value => Mounted.Invoke(target, current => ((PhotosPicker)current.Element).Picked?.Invoke(global::Microsoft.SwiftUI.Next.Elements.PhotoPick.FromNative(value))));
+        native.SetCancelled(value => Mounted.Invoke(target, current => ((PhotosPicker)current.Element).Cancelled?.Invoke(value)));
+        native.SetFailed(value => Mounted.Invoke(target, current => ((PhotosPicker)current.Element).Failed?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTPhotosPicker)node;
+        var old = previous as PhotosPicker;
+        if (old is null || old.Title != Title)
+        {
+            native.Title = Title;
+            changed.Add("title");
+        }
+        if (old is null || old.Symbol != Symbol)
+        {
+            native.Symbol = Symbol;
+            changed.Add("symbol");
+        }
+        if (old is null || old.IsEnabled != IsEnabled)
+        {
+            native.IsEnabled = IsEnabled;
+            changed.Add("isEnabled");
+        }
+        if (old is null || old.Style != Style)
+        {
+            native.Style = Style;
+            changed.Add("style");
+        }
+    }
+
+}
+
+public sealed class WebView : Element
+{
+    public WebView(string key) : base(key) { }
+
+    public string Url { get; init; } = NextDefaults.WebViewUrl;
+    public string Html { get; init; } = NextDefaults.WebViewHtml;
+    public string BaseUrl { get; init; } = NextDefaults.WebViewBaseUrl;
+    public string Referer { get; init; } = NextDefaults.WebViewReferer;
+    public string AllowedHosts { get; init; } = NextDefaults.WebViewAllowedHosts;
+    public bool InlineMedia { get; init; } = NextDefaults.WebViewInlineMedia;
+    public double Height { get; init; } = NextDefaults.WebViewHeight;
+    public string Script { get; init; } = NextDefaults.WebViewScript;
+    public double ScriptRequest { get; init; } = NextDefaults.WebViewScriptRequest;
+    public System.Action<string>? Loaded { get; init; }
+    public System.Action<string>? Failed { get; init; }
+    public System.Action<ScriptResult>? ScriptResult { get; init; }
+
+    internal override NXTNode CreateNode() => NXTFactory.WebView(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTWebView)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetLoaded(value => Mounted.Invoke(target, current => ((WebView)current.Element).Loaded?.Invoke(value)));
+        native.SetFailed(value => Mounted.Invoke(target, current => ((WebView)current.Element).Failed?.Invoke(value)));
+        native.SetScriptResult(value => Mounted.Invoke(target, current => ((WebView)current.Element).ScriptResult?.Invoke(global::Microsoft.SwiftUI.Next.Elements.ScriptResult.FromNative(value))));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTWebView)node;
+        var old = previous as WebView;
+        if (old is null || old.Url != Url)
+        {
+            native.Url = Url;
+            changed.Add("url");
+        }
+        if (old is null || old.Html != Html)
+        {
+            native.Html = Html;
+            changed.Add("html");
+        }
+        if (old is null || old.BaseUrl != BaseUrl)
+        {
+            native.BaseUrl = BaseUrl;
+            changed.Add("baseUrl");
+        }
+        if (old is null || old.Referer != Referer)
+        {
+            native.Referer = Referer;
+            changed.Add("referer");
+        }
+        if (old is null || old.AllowedHosts != AllowedHosts)
+        {
+            native.AllowedHosts = AllowedHosts;
+            changed.Add("allowedHosts");
+        }
+        if (old is null || old.InlineMedia != InlineMedia)
+        {
+            native.InlineMedia = InlineMedia;
+            changed.Add("inlineMedia");
+        }
+        if (old is null || old.Height != Height)
+        {
+            native.Height = Height;
+            changed.Add("height");
+        }
+        if (old is null || old.Script != Script)
+        {
+            native.Script = Script;
+            changed.Add("script");
+        }
+        if (old is null || old.ScriptRequest != ScriptRequest)
+        {
+            native.ScriptRequest = ScriptRequest;
+            changed.Add("scriptRequest");
+        }
+    }
 
 }

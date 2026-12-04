@@ -4,6 +4,8 @@ import Observation
 import SwiftUI
 
 import MapKit
+import PhotosUI
+import WebKit
 
 @objc(NXTMapPin)
 @Observable
@@ -32,6 +34,30 @@ public final class NXTMapCamera: NSObject {
 public final class NXTPickerOption: NSObject {
     @objc public var value: String = ""
     @objc public var title: String = ""
+}
+
+@objc(NXTDialogAction)
+@Observable
+public final class NXTDialogAction: NSObject {
+    @objc public var identifier: String = ""
+    @objc public var title: String = ""
+    @objc public var role: String = ""
+}
+
+@objc(NXTPhotoPick)
+@Observable
+public final class NXTPhotoPick: NSObject {
+    @objc public var bytes: Data = Data()
+    @objc public var contentType: String = ""
+    @objc public var mimeType: String = ""
+}
+
+@objc(NXTScriptResult)
+@Observable
+public final class NXTScriptResult: NSObject {
+    @objc public var request: Double = 0.0
+    @objc public var value: String = ""
+    @objc public var error: String = ""
 }
 
 @objc(NXTMap)
@@ -194,10 +220,16 @@ public final class NXTTextField: NXTNode {
     @objc public var placeholderColorDark: String = ""
     @objc public var multiline: Bool = false
     @objc public var minHeight: Double = 0.0
+    @objc public var focused: Bool = false
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
         self.changed = handler
+    }
+    @ObservationIgnored var focusChanged: ((Bool) -> Void)?
+    @objc(setFocusChanged:)
+    public func setFocusChanged(_ handler: @escaping (Bool) -> Void) {
+        self.focusChanged = handler
     }
 }
 
@@ -217,6 +249,7 @@ private struct NXTTextFieldView: View {
         }
         .frame(minHeight: model.minHeight > 0 ? model.minHeight : nil, alignment: .topLeading)
         .disabled(!model.isEnabled)
+        .nextFocus(model.focused) { model.focused = $0; model.focusChanged?($0) }
         .accessibilityIdentifier(model.key)
     }
 }
@@ -227,22 +260,52 @@ public final class NXTSecureField: NXTNode {
     @objc public var placeholder: String = ""
     @objc public var value: String = ""
     @objc public var isEnabled: Bool = true
+    @objc public var revealed: Bool = false
+    @objc public var contentType: String = ""
+    @objc public var focused: Bool = false
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
         self.changed = handler
     }
+    @ObservationIgnored var focusChanged: ((Bool) -> Void)?
+    @objc(setFocusChanged:)
+    public func setFocusChanged(_ handler: @escaping (Bool) -> Void) {
+        self.focusChanged = handler
+    }
 }
 
 private struct NXTSecureFieldView: View {
     let model: NXTSecureField
-    var body: some View {
-        SecureField(model.placeholder, text: Binding(
+    private var text: Binding<String> {
+        Binding(
             get: { model.value },
             set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }
-        ))
+        )
+    }
+    private func report(_ focused: Bool) {
+        model.focused = focused
+        model.focusChanged?(focused)
+    }
+    var body: some View {
+        // The SecureField stays in the tree while the text is shown. iOS offers "Save Password?" when a
+        // secure field with text leaves the tree, and that prompt takes the next tap.
+        ZStack {
+            SecureField(model.placeholder, text: text)
+                .nextContentType(model.contentType)
+                .opacity(model.revealed ? 0 : 1)
+                .allowsHitTesting(!model.revealed)
+                .accessibilityHidden(model.revealed)
+                .accessibilityIdentifier(model.revealed ? model.key + ".secure" : model.key)
+                .nextFocus(model.focused && !model.revealed, active: !model.revealed, report: report)
+            if model.revealed {
+                TextField(model.placeholder, text: text)
+                    .nextPlainInput()
+                    .accessibilityIdentifier(model.key)
+                    .nextFocus(model.focused, report: report)
+            }
+        }
         .disabled(!model.isEnabled)
-        .accessibilityIdentifier(model.key)
     }
 }
 
@@ -999,6 +1062,7 @@ public final class NXTSlider: NXTNode {
     @objc public var minimum: Double = 0.0
     @objc public var maximum: Double = 1.0
     @objc public var step: Double = 0.0
+    @objc public var isEnabled: Bool = true
     @ObservationIgnored var changed: ((Double) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (Double) -> Void) {
@@ -1021,6 +1085,7 @@ private struct NXTSliderView: View {
             }
         }
         .accessibilityLabel(Text(verbatim: model.title))
+        .disabled(!model.isEnabled)
         .accessibilityIdentifier(model.key)
     }
 }
@@ -1032,6 +1097,7 @@ public final class NXTPicker: NXTNode {
     @objc public var options: [NXTPickerOption] = []
     @objc public var selection: String = ""
     @objc public var style: String = "menu"
+    @objc public var isEnabled: Bool = true
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
@@ -1057,10 +1123,13 @@ private struct NXTPickerView: View {
         Group {
             if model.style == "segmented" {
                 picker.pickerStyle(.segmented).labelsHidden()
+            } else if model.style == "inline" {
+                picker.pickerStyle(.inline)
             } else {
                 picker.pickerStyle(.menu)
             }
         }
+        .disabled(!model.isEnabled)
         .accessibilityIdentifier(model.key)
     }
 }
@@ -2445,6 +2514,363 @@ private struct NXTScrollView: View {
     }
 }
 
+@objc(NXTConfirmationDialog)
+@Observable
+public final class NXTConfirmationDialog: NXTNode {
+    @objc public var title: String = ""
+    @objc public var message: String = ""
+    @objc public var isPresented: Bool = false
+    @objc public var actions: [NXTDialogAction] = []
+    @objc public var titleVisible: Bool = true
+    @ObservationIgnored var selected: ((String) -> Void)?
+    @objc(setSelected:)
+    public func setSelected(_ handler: @escaping (String) -> Void) {
+        self.selected = handler
+    }
+    @ObservationIgnored var dismissed: ((String) -> Void)?
+    @objc(setDismissed:)
+    public func setDismissed(_ handler: @escaping (String) -> Void) {
+        self.dismissed = handler
+    }
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTConfirmationDialogView: View {
+    let model: NXTConfirmationDialog
+    private var presented: Binding<Bool> {
+        Binding(
+            get: { model.isPresented },
+            set: { if !$0 && model.isPresented { model.isPresented = false; model.dismissed?("dismissed") } }
+        )
+    }
+    private func select(_ action: NXTDialogAction) {
+        model.isPresented = false
+        model.selected?(action.identifier)
+    }
+    var body: some View {
+        Group {
+            if let root = model.children.first {
+                nextRender(root)
+            } else {
+                Color.clear
+            }
+        }
+        .confirmationDialog(Text(verbatim: model.title), isPresented: presented, titleVisibility: model.titleVisible ? .visible : .hidden) {
+            ForEach(model.actions, id: \.identifier) { action in
+                Button(role: nextButtonRole(action.role)) { select(action) } label: { Text(verbatim: action.title) }
+                    .accessibilityIdentifier(model.key + "." + action.identifier)
+            }
+        } message: {
+            if !model.message.isEmpty {
+                Text(verbatim: model.message)
+            }
+        }
+    }
+}
+
+@objc(NXTAlert)
+@Observable
+public final class NXTAlert: NXTNode {
+    @objc public var title: String = ""
+    @objc public var message: String = ""
+    @objc public var isPresented: Bool = false
+    @objc public var actions: [NXTDialogAction] = []
+    @ObservationIgnored var selected: ((String) -> Void)?
+    @objc(setSelected:)
+    public func setSelected(_ handler: @escaping (String) -> Void) {
+        self.selected = handler
+    }
+    @ObservationIgnored var dismissed: ((String) -> Void)?
+    @objc(setDismissed:)
+    public func setDismissed(_ handler: @escaping (String) -> Void) {
+        self.dismissed = handler
+    }
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTAlertView: View {
+    let model: NXTAlert
+    private var presented: Binding<Bool> {
+        Binding(
+            get: { model.isPresented },
+            set: { if !$0 && model.isPresented { model.isPresented = false; model.dismissed?("dismissed") } }
+        )
+    }
+    private func select(_ action: NXTDialogAction) {
+        model.isPresented = false
+        model.selected?(action.identifier)
+    }
+    var body: some View {
+        Group {
+            if let root = model.children.first {
+                nextRender(root)
+            } else {
+                Color.clear
+            }
+        }
+        .alert(Text(verbatim: model.title), isPresented: presented) {
+            ForEach(model.actions, id: \.identifier) { action in
+                Button(role: nextButtonRole(action.role)) { select(action) } label: { Text(verbatim: action.title) }
+                    .accessibilityIdentifier(model.key + "." + action.identifier)
+            }
+        } message: {
+            if !model.message.isEmpty {
+                Text(verbatim: model.message)
+            }
+        }
+    }
+}
+
+@objc(NXTMenu)
+@Observable
+public final class NXTMenu: NXTNode {
+    @objc public var title: String = ""
+    @objc public var symbol: String = ""
+    @objc public var iconOnly: Bool = false
+    @objc public var isEnabled: Bool = true
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTMenuView: View {
+    let model: NXTMenu
+    var body: some View {
+        Menu {
+            ForEach(model.children, id: \.key) { child in
+                nextRender(child)
+            }
+        } label: {
+            if model.symbol.isEmpty {
+                Text(verbatim: model.title)
+            } else if model.iconOnly {
+                Label(model.title, systemImage: model.symbol).labelStyle(.iconOnly)
+            } else {
+                Label(model.title, systemImage: model.symbol)
+            }
+        }
+        .disabled(!model.isEnabled)
+        .accessibilityIdentifier(model.key)
+    }
+}
+
+@objc(NXTPhotosPicker)
+@Observable
+public final class NXTPhotosPicker: NXTNode {
+    @objc public var title: String = ""
+    @objc public var symbol: String = "photo"
+    @objc public var isEnabled: Bool = true
+    @objc public var style: String = "bordered"
+    @ObservationIgnored var picked: ((NXTPhotoPick) -> Void)?
+    @objc(setPicked:)
+    public func setPicked(_ handler: @escaping (NXTPhotoPick) -> Void) {
+        self.picked = handler
+    }
+    @ObservationIgnored var cancelled: ((String) -> Void)?
+    @objc(setCancelled:)
+    public func setCancelled(_ handler: @escaping (String) -> Void) {
+        self.cancelled = handler
+    }
+    @ObservationIgnored var failed: ((String) -> Void)?
+    @objc(setFailed:)
+    public func setFailed(_ handler: @escaping (String) -> Void) {
+        self.failed = handler
+    }
+}
+
+private struct NXTPhotosPickerView: View {
+    let model: NXTPhotosPicker
+    @State private var presented = false
+    @State private var item: PhotosPickerItem?
+    var body: some View {
+        Button {
+            item = nil
+            presented = true
+        } label: {
+            if model.symbol.isEmpty {
+                Text(verbatim: model.title)
+            } else {
+                Label(model.title, systemImage: model.symbol)
+            }
+        }
+        .nextButtonStyle(model.style)
+        .photosPicker(isPresented: $presented, selection: $item, matching: .images, photoLibrary: .shared())
+        .onChange(of: presented) { _, shown in
+            // A pick sets the selection; a close without one is a cancel. The selection can arrive
+            // just after the picker closes, so the check waits briefly.
+            if !shown {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+                    if item == nil && !presented { model.cancelled?("cancelled") }
+                }
+            }
+        }
+        .onChange(of: item) { _, picked in
+            if let picked { nextLoadPhoto(picked, into: model) }
+        }
+        .disabled(!model.isEnabled)
+        .accessibilityIdentifier(model.key)
+    }
+}
+
+@objc(NXTWebView)
+@Observable
+public final class NXTWebView: NXTNode {
+    @objc public var url: String = ""
+    @objc public var html: String = ""
+    @objc public var baseUrl: String = ""
+    @objc public var referer: String = ""
+    @objc public var allowedHosts: String = ""
+    @objc public var inlineMedia: Bool = true
+    @objc public var height: Double = 0.0
+    @objc public var script: String = ""
+    @objc public var scriptRequest: Double = 0.0
+    @ObservationIgnored var loaded: ((String) -> Void)?
+    @objc(setLoaded:)
+    public func setLoaded(_ handler: @escaping (String) -> Void) {
+        self.loaded = handler
+    }
+    @ObservationIgnored var failed: ((String) -> Void)?
+    @objc(setFailed:)
+    public func setFailed(_ handler: @escaping (String) -> Void) {
+        self.failed = handler
+    }
+    @ObservationIgnored var scriptResult: ((NXTScriptResult) -> Void)?
+    @objc(setScriptResult:)
+    public func setScriptResult(_ handler: @escaping (NXTScriptResult) -> Void) {
+        self.scriptResult = handler
+    }
+}
+
+private struct NXTWebViewView: View {
+    let model: NXTWebView
+    var body: some View {
+        Group {
+            if #available(iOS 26.0, macOS 26.0, *) {
+                NextWebViewHost(model: model)
+            } else {
+                Text(verbatim: "WebView requires iOS 26 or macOS 26.")
+            }
+        }
+        .frame(height: model.height > 0 ? model.height : nil)
+        .accessibilityIdentifier(model.key)
+    }
+}
+
 @objc(NXTFactory)
 public final class NXTFactory: NSObject {
     @objc(mapPin)
@@ -2453,6 +2879,12 @@ public final class NXTFactory: NSObject {
     public static func mapCamera() -> NXTMapCamera { NXTMapCamera() }
     @objc(pickerOption)
     public static func pickerOption() -> NXTPickerOption { NXTPickerOption() }
+    @objc(dialogAction)
+    public static func dialogAction() -> NXTDialogAction { NXTDialogAction() }
+    @objc(photoPick)
+    public static func photoPick() -> NXTPhotoPick { NXTPhotoPick() }
+    @objc(scriptResult)
+    public static func scriptResult() -> NXTScriptResult { NXTScriptResult() }
     @objc(mapWithKey:)
     public static func map(key: String) -> NXTMap {
         NXTMap(key: key)
@@ -2601,6 +3033,26 @@ public final class NXTFactory: NSObject {
     public static func scroll(key: String) -> NXTScroll {
         NXTScroll(key: key)
     }
+    @objc(confirmationDialogWithKey:)
+    public static func confirmationDialog(key: String) -> NXTConfirmationDialog {
+        NXTConfirmationDialog(key: key)
+    }
+    @objc(alertWithKey:)
+    public static func alert(key: String) -> NXTAlert {
+        NXTAlert(key: key)
+    }
+    @objc(menuWithKey:)
+    public static func menu(key: String) -> NXTMenu {
+        NXTMenu(key: key)
+    }
+    @objc(photosPickerWithKey:)
+    public static func photosPicker(key: String) -> NXTPhotosPicker {
+        NXTPhotosPicker(key: key)
+    }
+    @objc(webViewWithKey:)
+    public static func webView(key: String) -> NXTWebView {
+        NXTWebView(key: key)
+    }
 }
 
 @MainActor
@@ -2643,6 +3095,11 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTCircle: return AnyView(NXTCircleView(model: model))
     case let model as NXTVGrid: return AnyView(NXTVGridView(model: model))
     case let model as NXTScroll: return AnyView(NXTScrollView(model: model))
+    case let model as NXTConfirmationDialog: return AnyView(NXTConfirmationDialogView(model: model))
+    case let model as NXTAlert: return AnyView(NXTAlertView(model: model))
+    case let model as NXTMenu: return AnyView(NXTMenuView(model: model))
+    case let model as NXTPhotosPicker: return AnyView(NXTPhotosPickerView(model: model))
+    case let model as NXTWebView: return AnyView(NXTWebViewView(model: model))
     default:
         NSLog("SwiftUI Next: unsupported node type %@", String(describing: type(of: node)))
         return AnyView(Text("Unsupported SwiftUI Next node").foregroundStyle(.red))

@@ -73,6 +73,51 @@ interface NXTPickerOption
 
 }
 
+[BaseType(typeof(NSObject))]
+[DisableDefaultCtor]
+interface NXTDialogAction
+{
+    [Export("identifier")]
+    string Identifier { get; set; }
+
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("role")]
+    string Role { get; set; }
+
+}
+
+[BaseType(typeof(NSObject))]
+[DisableDefaultCtor]
+interface NXTPhotoPick
+{
+    [Export("bytes")]
+    NSData Bytes { get; set; }
+
+    [Export("contentType")]
+    string ContentType { get; set; }
+
+    [Export("mimeType")]
+    string MimeType { get; set; }
+
+}
+
+[BaseType(typeof(NSObject))]
+[DisableDefaultCtor]
+interface NXTScriptResult
+{
+    [Export("request")]
+    double Request { get; set; }
+
+    [Export("value")]
+    string Value { get; set; }
+
+    [Export("error")]
+    string Error { get; set; }
+
+}
+
 [BaseType(typeof(NXTNode))]
 [DisableDefaultCtor]
 interface NXTMap
@@ -152,8 +197,14 @@ interface NXTTextField
     [Export("minHeight")]
     double MinHeight { get; set; }
 
+    [Export("focused")]
+    bool Focused { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
+
+    [Export("setFocusChanged:")]
+    void SetFocusChanged(Action<bool> handler);
 
 }
 
@@ -170,8 +221,20 @@ interface NXTSecureField
     [Export("isEnabled")]
     bool IsEnabled { get; set; }
 
+    [Export("revealed")]
+    bool Revealed { get; set; }
+
+    [Export("contentType")]
+    string ContentType { get; set; }
+
+    [Export("focused")]
+    bool Focused { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
+
+    [Export("setFocusChanged:")]
+    void SetFocusChanged(Action<bool> handler);
 
 }
 
@@ -647,6 +710,9 @@ interface NXTSlider
     [Export("step")]
     double Step { get; set; }
 
+    [Export("isEnabled")]
+    bool IsEnabled { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<double> handler);
 
@@ -667,6 +733,9 @@ interface NXTPicker
 
     [Export("style")]
     string Style { get; set; }
+
+    [Export("isEnabled")]
+    bool IsEnabled { get; set; }
 
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
@@ -1540,6 +1609,171 @@ interface NXTScroll
 
 }
 
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTConfirmationDialog
+{
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("message")]
+    string Message { get; set; }
+
+    [Export("isPresented")]
+    bool IsPresented { get; set; }
+
+    [Export("actions")]
+    NXTDialogAction[] Actions { get; set; }
+
+    [Export("titleVisible")]
+    bool TitleVisible { get; set; }
+
+    [Export("setSelected:")]
+    void SetSelected(Action<string> handler);
+
+    [Export("setDismissed:")]
+    void SetDismissed(Action<string> handler);
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTAlert
+{
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("message")]
+    string Message { get; set; }
+
+    [Export("isPresented")]
+    bool IsPresented { get; set; }
+
+    [Export("actions")]
+    NXTDialogAction[] Actions { get; set; }
+
+    [Export("setSelected:")]
+    void SetSelected(Action<string> handler);
+
+    [Export("setDismissed:")]
+    void SetDismissed(Action<string> handler);
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTMenu
+{
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("symbol")]
+    string Symbol { get; set; }
+
+    [Export("iconOnly")]
+    bool IconOnly { get; set; }
+
+    [Export("isEnabled")]
+    bool IsEnabled { get; set; }
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTPhotosPicker
+{
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("symbol")]
+    string Symbol { get; set; }
+
+    [Export("isEnabled")]
+    bool IsEnabled { get; set; }
+
+    [Export("style")]
+    string Style { get; set; }
+
+    [Export("setPicked:")]
+    void SetPicked(Action<NXTPhotoPick> handler);
+
+    [Export("setCancelled:")]
+    void SetCancelled(Action<string> handler);
+
+    [Export("setFailed:")]
+    void SetFailed(Action<string> handler);
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTWebView
+{
+    [Export("url")]
+    string Url { get; set; }
+
+    [Export("html")]
+    string Html { get; set; }
+
+    [Export("baseUrl")]
+    string BaseUrl { get; set; }
+
+    [Export("referer")]
+    string Referer { get; set; }
+
+    [Export("allowedHosts")]
+    string AllowedHosts { get; set; }
+
+    [Export("inlineMedia")]
+    bool InlineMedia { get; set; }
+
+    [Export("height")]
+    double Height { get; set; }
+
+    [Export("script")]
+    string Script { get; set; }
+
+    [Export("scriptRequest")]
+    double ScriptRequest { get; set; }
+
+    [Export("setLoaded:")]
+    void SetLoaded(Action<string> handler);
+
+    [Export("setFailed:")]
+    void SetFailed(Action<string> handler);
+
+    [Export("setScriptResult:")]
+    void SetScriptResult(Action<NXTScriptResult> handler);
+
+}
+
 [BaseType(typeof(NSObject))]
 interface NXTFactory
 {
@@ -1551,6 +1785,15 @@ interface NXTFactory
 
     [Static, Export("pickerOption")]
     NXTPickerOption PickerOption();
+
+    [Static, Export("dialogAction")]
+    NXTDialogAction DialogAction();
+
+    [Static, Export("photoPick")]
+    NXTPhotoPick PhotoPick();
+
+    [Static, Export("scriptResult")]
+    NXTScriptResult ScriptResult();
 
     [Static, Export("mapWithKey:")]
     NXTMap Map(string key);
@@ -1662,6 +1905,21 @@ interface NXTFactory
 
     [Static, Export("scrollWithKey:")]
     NXTScroll Scroll(string key);
+
+    [Static, Export("confirmationDialogWithKey:")]
+    NXTConfirmationDialog ConfirmationDialog(string key);
+
+    [Static, Export("alertWithKey:")]
+    NXTAlert Alert(string key);
+
+    [Static, Export("menuWithKey:")]
+    NXTMenu Menu(string key);
+
+    [Static, Export("photosPickerWithKey:")]
+    NXTPhotosPicker PhotosPicker(string key);
+
+    [Static, Export("webViewWithKey:")]
+    NXTWebView WebView(string key);
 
 }
 

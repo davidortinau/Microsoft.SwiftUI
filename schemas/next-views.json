@@ -85,6 +85,68 @@
           "default": ""
         }
       ]
+    },
+    {
+      "name": "DialogAction",
+      "properties": [
+        {
+          "name": "identifier",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "PhotoPick",
+      "managed": true,
+      "properties": [
+        {
+          "name": "bytes",
+          "type": "data",
+          "default": null
+        },
+        {
+          "name": "contentType",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "mimeType",
+          "type": "string",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "ScriptResult",
+      "managed": true,
+      "properties": [
+        {
+          "name": "request",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "default": ""
+        }
+      ]
     }
   ],
   "propertyGroups": {
@@ -546,12 +608,21 @@
           "name": "minHeight",
           "type": "double",
           "default": 0.0
+        },
+        {
+          "name": "focused",
+          "type": "bool",
+          "default": false
         }
       ],
       "events": [
         {
           "name": "changed",
           "type": "string"
+        },
+        {
+          "name": "focusChanged",
+          "type": "bool"
         }
       ],
       "body": [
@@ -563,6 +634,7 @@
         "}",
         ".frame(minHeight: model.minHeight > 0 ? model.minHeight : nil, alignment: .topLeading)",
         ".disabled(!model.isEnabled)",
+        ".nextFocus(model.focused) { model.focused = $0; model.focusChanged?($0) }",
         ".accessibilityIdentifier(model.key)"
       ],
       "members": [
@@ -591,21 +663,64 @@
           "name": "isEnabled",
           "type": "bool",
           "default": true
+        },
+        {
+          "name": "revealed",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "contentType",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "focused",
+          "type": "bool",
+          "default": false
         }
       ],
       "events": [
         {
           "name": "changed",
           "type": "string"
+        },
+        {
+          "name": "focusChanged",
+          "type": "bool"
         }
       ],
       "body": [
-        "SecureField(model.placeholder, text: Binding(",
-        "    get: { model.value },",
-        "    set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }",
-        "))",
-        ".disabled(!model.isEnabled)",
-        ".accessibilityIdentifier(model.key)"
+        "// The SecureField stays in the tree while the text is shown. iOS offers \"Save Password?\" when a",
+        "// secure field with text leaves the tree, and that prompt takes the next tap.",
+        "ZStack {",
+        "    SecureField(model.placeholder, text: text)",
+        "        .nextContentType(model.contentType)",
+        "        .opacity(model.revealed ? 0 : 1)",
+        "        .allowsHitTesting(!model.revealed)",
+        "        .accessibilityHidden(model.revealed)",
+        "        .accessibilityIdentifier(model.revealed ? model.key + \".secure\" : model.key)",
+        "        .nextFocus(model.focused && !model.revealed, active: !model.revealed, report: report)",
+        "    if model.revealed {",
+        "        TextField(model.placeholder, text: text)",
+        "            .nextPlainInput()",
+        "            .accessibilityIdentifier(model.key)",
+        "            .nextFocus(model.focused, report: report)",
+        "    }",
+        "}",
+        ".disabled(!model.isEnabled)"
+      ],
+      "members": [
+        "private var text: Binding<String> {",
+        "    Binding(",
+        "        get: { model.value },",
+        "        set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }",
+        "    )",
+        "}",
+        "private func report(_ focused: Bool) {",
+        "    model.focused = focused",
+        "    model.focusChanged?(focused)",
+        "}"
       ]
     },
     {
@@ -1059,6 +1174,11 @@
           "name": "step",
           "type": "double",
           "default": 0.0
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
         }
       ],
       "events": [
@@ -1082,6 +1202,7 @@
         "    }",
         "}",
         ".accessibilityLabel(Text(verbatim: model.title))",
+        ".disabled(!model.isEnabled)",
         ".accessibilityIdentifier(model.key)"
       ]
     },
@@ -1108,6 +1229,11 @@
           "name": "style",
           "type": "string",
           "default": "menu"
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
         }
       ],
       "events": [
@@ -1134,10 +1260,13 @@
         "Group {",
         "    if model.style == \"segmented\" {",
         "        picker.pickerStyle(.segmented).labelsHidden()",
+        "    } else if model.style == \"inline\" {",
+        "        picker.pickerStyle(.inline)",
         "    } else {",
         "        picker.pickerStyle(.menu)",
         "    }",
         "}",
+        ".disabled(!model.isEnabled)",
         ".accessibilityIdentifier(model.key)"
       ]
     },
@@ -2237,6 +2366,342 @@
         ".navigationTitle(model.title)",
         ".accessibilityIdentifier(model.key)",
         ".nextPage(model)"
+      ]
+    },
+    {
+      "name": "ConfirmationDialog",
+      "children": true,
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "isPresented",
+          "type": "bool",
+          "default": false,
+          "controlled": true
+        },
+        {
+          "name": "actions",
+          "type": "DialogAction[]",
+          "default": []
+        },
+        {
+          "name": "titleVisible",
+          "type": "bool",
+          "default": true
+        }
+      ],
+      "events": [
+        {
+          "name": "selected",
+          "type": "string"
+        },
+        {
+          "name": "dismissed",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "private var presented: Binding<Bool> {",
+        "    Binding(",
+        "        get: { model.isPresented },",
+        "        set: { if !$0 && model.isPresented { model.isPresented = false; model.dismissed?(\"dismissed\") } }",
+        "    )",
+        "}",
+        "private func select(_ action: NXTDialogAction) {",
+        "    model.isPresented = false",
+        "    model.selected?(action.identifier)",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if let root = model.children.first {",
+        "        nextRender(root)",
+        "    } else {",
+        "        Color.clear",
+        "    }",
+        "}",
+        ".confirmationDialog(Text(verbatim: model.title), isPresented: presented, titleVisibility: model.titleVisible ? .visible : .hidden) {",
+        "    ForEach(model.actions, id: \\.identifier) { action in",
+        "        Button(role: nextButtonRole(action.role)) { select(action) } label: { Text(verbatim: action.title) }",
+        "            .accessibilityIdentifier(model.key + \".\" + action.identifier)",
+        "    }",
+        "} message: {",
+        "    if !model.message.isEmpty {",
+        "        Text(verbatim: model.message)",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "Alert",
+      "children": true,
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "isPresented",
+          "type": "bool",
+          "default": false,
+          "controlled": true
+        },
+        {
+          "name": "actions",
+          "type": "DialogAction[]",
+          "default": []
+        }
+      ],
+      "events": [
+        {
+          "name": "selected",
+          "type": "string"
+        },
+        {
+          "name": "dismissed",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "private var presented: Binding<Bool> {",
+        "    Binding(",
+        "        get: { model.isPresented },",
+        "        set: { if !$0 && model.isPresented { model.isPresented = false; model.dismissed?(\"dismissed\") } }",
+        "    )",
+        "}",
+        "private func select(_ action: NXTDialogAction) {",
+        "    model.isPresented = false",
+        "    model.selected?(action.identifier)",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if let root = model.children.first {",
+        "        nextRender(root)",
+        "    } else {",
+        "        Color.clear",
+        "    }",
+        "}",
+        ".alert(Text(verbatim: model.title), isPresented: presented) {",
+        "    ForEach(model.actions, id: \\.identifier) { action in",
+        "        Button(role: nextButtonRole(action.role)) { select(action) } label: { Text(verbatim: action.title) }",
+        "            .accessibilityIdentifier(model.key + \".\" + action.identifier)",
+        "    }",
+        "} message: {",
+        "    if !model.message.isEmpty {",
+        "        Text(verbatim: model.message)",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "Menu",
+      "children": true,
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "iconOnly",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
+        }
+      ],
+      "body": [
+        "Menu {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "    }",
+        "} label: {",
+        "    if model.symbol.isEmpty {",
+        "        Text(verbatim: model.title)",
+        "    } else if model.iconOnly {",
+        "        Label(model.title, systemImage: model.symbol).labelStyle(.iconOnly)",
+        "    } else {",
+        "        Label(model.title, systemImage: model.symbol)",
+        "    }",
+        "}",
+        ".disabled(!model.isEnabled)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "PhotosPicker",
+      "imports": [
+        "PhotosUI"
+      ],
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "default": "photo"
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "default": "bordered"
+        }
+      ],
+      "events": [
+        {
+          "name": "picked",
+          "type": "PhotoPick"
+        },
+        {
+          "name": "cancelled",
+          "type": "string"
+        },
+        {
+          "name": "failed",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "@State private var presented = false",
+        "@State private var item: PhotosPickerItem?"
+      ],
+      "body": [
+        "Button {",
+        "    item = nil",
+        "    presented = true",
+        "} label: {",
+        "    if model.symbol.isEmpty {",
+        "        Text(verbatim: model.title)",
+        "    } else {",
+        "        Label(model.title, systemImage: model.symbol)",
+        "    }",
+        "}",
+        ".nextButtonStyle(model.style)",
+        ".photosPicker(isPresented: $presented, selection: $item, matching: .images, photoLibrary: .shared())",
+        ".onChange(of: presented) { _, shown in",
+        "    // A pick sets the selection; a close without one is a cancel. The selection can arrive",
+        "    // just after the picker closes, so the check waits briefly.",
+        "    if !shown {",
+        "        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {",
+        "            if item == nil && !presented { model.cancelled?(\"cancelled\") }",
+        "        }",
+        "    }",
+        "}",
+        ".onChange(of: item) { _, picked in",
+        "    if let picked { nextLoadPhoto(picked, into: model) }",
+        "}",
+        ".disabled(!model.isEnabled)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "WebView",
+      "imports": [
+        "WebKit"
+      ],
+      "properties": [
+        {
+          "name": "url",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "baseUrl",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "referer",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "allowedHosts",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "inlineMedia",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "height",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "script",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "scriptRequest",
+          "type": "double",
+          "default": 0.0
+        }
+      ],
+      "events": [
+        {
+          "name": "loaded",
+          "type": "string"
+        },
+        {
+          "name": "failed",
+          "type": "string"
+        },
+        {
+          "name": "scriptResult",
+          "type": "ScriptResult"
+        }
+      ],
+      "body": [
+        "Group {",
+        "    if #available(iOS 26.0, macOS 26.0, *) {",
+        "        NextWebViewHost(model: model)",
+        "    } else {",
+        "        Text(verbatim: \"WebView requires iOS 26 or macOS 26.\")",
+        "    }",
+        "}",
+        ".frame(height: model.height > 0 ? model.height : nil)",
+        ".accessibilityIdentifier(model.key)"
       ]
     }
   ]

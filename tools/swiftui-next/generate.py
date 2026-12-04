@@ -55,7 +55,7 @@ def load_schema(path):
         if not isinstance(imports, list) or any(
                 not isinstance(item, str) or not IDENTIFIER.fullmatch(item) for item in imports):
             raise ValueError(f"{name}.imports must contain module names")
-        for flag in ("children", "action", "destination", "path"):
+        for flag in ("children", "action", "destination", "path", "managed"):
             if flag in view and not isinstance(view[flag], bool):
                 raise ValueError(f"{name}.{flag} must be a boolean")
         properties = view.get("properties", [])
@@ -87,7 +87,7 @@ def load_schema(path):
             valid = (kind == "string" and isinstance(default, str)
                      or kind == "double" and type(default) in (float, int)
                      or kind == "bool" and isinstance(default, bool)
-                     or kind == "data" and default is None and view not in records
+                     or kind == "data" and default is None and (view not in records or view.get("managed"))
                      or isinstance(kind, str) and kind.endswith("[]")
                      and kind[:-2] in record_names and default == [])
             if not valid:
@@ -477,14 +477,23 @@ def elements_source(views, records):
         for prop in view.get("properties", []):
             lines.append(f'    public static {element_type(prop["type"])} {view["name"]}{pascal(prop["name"])} => {csharp_default(prop)};')
     lines += ["}", ""]
+    managed = {record["name"] for record in records if record.get("managed")}
     for record in records:
         name = record["name"]
         lines += [f"public sealed record {name}", "{"]
         for prop in record.get("properties", []):
             lines.append(f'    public {element_type(prop["type"])} {pascal(prop["name"])} {{ get; init; }} = NextDefaults.{name}{pascal(prop["name"])};')
         lines += ["", f"    internal NXT{name} ToNative()", "    {", f"        var native = NXTFactory.{name}();"]
-        lines += [f'        native.{pascal(prop["name"])} = {pascal(prop["name"])};' for prop in record.get("properties", [])]
-        lines += ["        return native;", "    }", "}", ""]
+        lines += [f'        native.{pascal(prop["name"])} = NSData.FromArray({pascal(prop["name"])});' if prop["type"] == "data"
+                  else f'        native.{pascal(prop["name"])} = {pascal(prop["name"])};' for prop in record.get("properties", [])]
+        lines += ["        return native;", "    }"]
+        if record.get("managed"):
+            # A managed record reaches event handlers as this C# record, not as the native object.
+            lines += ["", f"    internal static {name} FromNative(NXT{name} native) => new()", "    {"]
+            lines += [f'        {pascal(prop["name"])} = native.{pascal(prop["name"])}.ToArray(),' if prop["type"] == "data"
+                      else f'        {pascal(prop["name"])} = native.{pascal(prop["name"])},' for prop in record.get("properties", [])]
+            lines += ["    };"]
+        lines += ["}", ""]
     for view in views:
         name = view["name"]
         props = view.get("properties", [])
@@ -492,7 +501,7 @@ def elements_source(views, records):
         for prop in props:
             lines.append(f'    public {element_type(prop["type"])} {pascal(prop["name"])} {{ get; init; }} = NextDefaults.{name}{pascal(prop["name"])};')
         for event in view.get("events", []):
-            kind = type_name(event["type"], "csharp")
+            kind = event["type"] if event["type"] in managed else type_name(event["type"], "csharp")
             lines.append(f'    public System.Action<{kind}>? {pascal(event["name"])} {{ get; init; }}')
         if view.get("action"):
             lines.append("    public System.Action? Action { get; init; }")
@@ -512,7 +521,9 @@ def elements_source(views, records):
                       "        var target = new WeakReference<Mounted>(mounted);"]
             for event in view.get("events", []):
                 handler = pascal(event["name"])
-                lines.append(f"        native.Set{handler}(value => Mounted.Invoke(target, current => (({name})current.Element).{handler}?.Invoke(value)));")
+                # Qualified: an event can have the same name as its record type (WebView.ScriptResult).
+                value = f'global::Microsoft.SwiftUI.Next.Elements.{event["type"]}.FromNative(value)' if event["type"] in managed else "value"
+                lines.append(f"        native.Set{handler}(value => Mounted.Invoke(target, current => (({name})current.Element).{handler}?.Invoke({value})));")
             if view.get("action"):
                 lines.append(f"        native.SetAction(() => Mounted.Invoke(target, current => (({name})current.Element).Action?.Invoke()));")
             lines += ["    }", ""]

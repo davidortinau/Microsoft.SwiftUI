@@ -1,6 +1,8 @@
 import Foundation
 import ImageIO
+import PhotosUI
 import SwiftUI
+import WebKit
 
 @objc(NXTNode)
 public class NXTNode: NSObject {
@@ -653,5 +655,211 @@ extension View {
     @ViewBuilder
     func nextIf(_ condition: Bool, _ transform: (Self) -> some View) -> some View {
         if condition { transform(self) } else { self }
+    }
+}
+
+// MARK: Focus and text input
+
+/// Connects a C# focus flag to SwiftUI focus. `requested` moves focus when C# changes it.
+/// A change that the user makes is reported only while `active`, so a field that is being
+/// swapped out (the hidden SecureField while the text shows) does not report a focus loss.
+private struct NextFocusRequest: Equatable {
+    let requested: Bool
+    let active: Bool
+}
+
+private struct NextFocusModifier: ViewModifier {
+    let requested: Bool
+    let active: Bool
+    let report: (Bool) -> Void
+    @FocusState private var focus: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .focused($focus)
+            .onAppear {
+                if requested && active {
+                    DispatchQueue.main.async { focus = true }
+                }
+            }
+            .onChange(of: NextFocusRequest(requested: requested, active: active)) { old, new in
+                // A field that becomes active again (a SecureField after its text is hidden) does not
+                // take focus back: a new secure editing session clears the text on the next keystroke.
+                if new.active && !old.active {
+                    if new.requested { report(false) }
+                    return
+                }
+                if focus != new.requested { focus = new.requested }
+            }
+            .onChange(of: focus) { _, value in
+                if active && value != requested { report(value) }
+            }
+    }
+}
+
+extension View {
+    func nextFocus(_ requested: Bool, active: Bool = true, report: @escaping (Bool) -> Void) -> some View {
+        modifier(NextFocusModifier(requested: requested, active: active, report: report))
+    }
+
+    /// "password", "newPassword", "oneTimeCode", "username", or "none". Empty leaves the default.
+    @ViewBuilder func nextContentType(_ name: String) -> some View {
+        #if os(iOS)
+        switch name {
+        case "password": textContentType(.password)
+        case "newPassword": textContentType(.newPassword)
+        case "oneTimeCode": textContentType(.oneTimeCode)
+        case "username": textContentType(.username)
+        case "none": textContentType(nil)
+        default: self
+        }
+        #else
+        self
+        #endif
+    }
+
+    /// No automatic capitals or corrections: the shown password must be the typed text.
+    @ViewBuilder func nextPlainInput() -> some View {
+        #if os(iOS)
+        textInputAutocapitalization(.never).autocorrectionDisabled()
+        #else
+        autocorrectionDisabled()
+        #endif
+    }
+}
+
+// MARK: PhotosPicker
+
+/// Loads the picked image as bytes. An empty load is a failure, never an empty pick.
+@MainActor
+func nextLoadPhoto(_ item: PhotosPickerItem, into model: NXTPhotosPicker) {
+    let type = item.supportedContentTypes.first
+    Task { @MainActor in
+        do {
+            guard let data = try await item.loadTransferable(type: Data.self), !data.isEmpty else {
+                model.failed?("The photo has no image data.")
+                return
+            }
+            let pick = NXTPhotoPick()
+            pick.bytes = data
+            pick.contentType = type?.identifier ?? ""
+            pick.mimeType = type?.preferredMIMEType ?? ""
+            model.picked?(pick)
+        } catch {
+            model.failed?(error.localizedDescription)
+        }
+    }
+}
+
+// MARK: WebView
+
+/// Allows only the hosts that the node lists (";" separated; a host also allows its subdomains).
+/// An empty list allows every host.
+@available(iOS 26.0, macOS 26.0, *)
+private struct NextWebDecider: WebPage.NavigationDeciding {
+    weak var model: NXTWebView?
+
+    mutating func decidePolicy(for action: WebPage.NavigationAction, preferences: inout WebPage.NavigationPreferences) async -> WKNavigationActionPolicy {
+        guard let model else { return .cancel }
+        guard !model.allowedHosts.isEmpty else { return .allow }
+        guard let url = action.request.url else { return .cancel }
+        if url.scheme == "about" { return .allow }
+        guard let host = url.host?.lowercased() else { return .cancel }
+        let allowed = model.allowedHosts.split(separator: ";").map { $0.trimmingCharacters(in: .whitespaces).lowercased() }
+        return allowed.contains { host == $0 || host.hasSuffix("." + $0) } ? .allow : .cancel
+    }
+}
+
+/// The page lives as long as the node, not the SwiftUI view: a re-render or a view that leaves
+/// and comes back keeps the same page, so playback does not restart.
+@available(iOS 26.0, macOS 26.0, *)
+@MainActor
+final class NextWebState {
+    private static var key: UInt8 = 0
+
+    /// The state is an associated object of the node, so the page is released with the node.
+    static func state(for model: NXTWebView) -> NextWebState {
+        if let state = objc_getAssociatedObject(model, &key) as? NextWebState { return state }
+        let state = NextWebState(model: model)
+        objc_setAssociatedObject(model, &key, state, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+        return state
+    }
+
+    let page: WebPage
+    private var loadedSource = ""
+    private var handledRequest = 0.0
+
+    private init(model: NXTWebView) {
+        var configuration = WebPage.Configuration()
+        configuration.websiteDataStore = .nonPersistent()
+        #if os(iOS)
+        configuration.mediaPlaybackBehavior = model.inlineMedia ? .allowsInlinePlayback : .automatic
+        #endif
+        page = WebPage(configuration: configuration, navigationDecider: NextWebDecider(model: model))
+    }
+
+    static func source(of model: NXTWebView) -> String {
+        [model.url, model.html, model.baseUrl, model.referer].joined(separator: "\u{1F}")
+    }
+
+    func load(_ model: NXTWebView) async {
+        let source = Self.source(of: model)
+        guard source != loadedSource, !model.url.isEmpty || !model.html.isEmpty else { return }
+        loadedSource = source
+        do {
+            if !model.html.isEmpty {
+                let base = URL(string: model.baseUrl) ?? URL(string: "about:blank")!
+                for try await event in page.load(html: model.html, baseURL: base) where event == .finished {
+                    model.loaded?(page.url?.absoluteString ?? "")
+                }
+            } else {
+                guard let url = URL(string: model.url) else {
+                    model.failed?("Invalid URL: \(model.url)")
+                    return
+                }
+                var request = URLRequest(url: url)
+                if !model.referer.isEmpty { request.setValue(model.referer, forHTTPHeaderField: "Referer") }
+                for try await event in page.load(request) where event == .finished {
+                    model.loaded?(page.url?.absoluteString ?? "")
+                }
+            }
+        } catch is CancellationError {
+            // The view left during the load: load again when it comes back.
+            loadedSource = ""
+        } catch {
+            loadedSource = ""
+            model.failed?(String(describing: error))
+        }
+    }
+
+    /// Runs the script once for each new request number. The script is a function body:
+    /// use `return` to send a value back. A returned promise is awaited.
+    func run(_ model: NXTWebView) async {
+        let request = model.scriptRequest
+        guard request != 0, request != handledRequest, !model.script.isEmpty else { return }
+        handledRequest = request
+        let result = NXTScriptResult()
+        result.request = request
+        do {
+            if let value = try await page.callJavaScript(model.script) {
+                result.value = String(describing: value)
+            }
+        } catch {
+            result.error = String(describing: error)
+        }
+        model.scriptResult?(result)
+    }
+}
+
+@available(iOS 26.0, macOS 26.0, *)
+struct NextWebViewHost: View {
+    let model: NXTWebView
+
+    var body: some View {
+        let state = NextWebState.state(for: model)
+        WebView(state.page)
+            .webViewElementFullscreenBehavior(.disabled)
+            .task(id: NextWebState.source(of: model)) { await state.load(model) }
+            .task(id: model.scriptRequest) { await state.run(model) }
     }
 }
