@@ -163,7 +163,7 @@ extension View {
     /// disabled color of a button label. The label gets its color again here: white on a prominent
     /// fill, the tint (or red for a destructive role) on other styles, and tertiary when disabled.
     @ViewBuilder func nextButtonLabel(style: String, role: String, enabled: Bool) -> some View {
-        if style == "plain" && enabled {
+        if style == "bootstrap" || style == "plain" && enabled {
             self
         } else if style == "borderedProminent" && enabled {
             foregroundStyle(.white)
@@ -275,5 +275,383 @@ struct NextRingGaugeStyle: GaugeStyle {
             configuration.currentValueLabel
         }
         .frame(width: size, height: size)
+    }
+}
+
+// MARK: Theme palette and typography
+
+/// Named color roles from the Theme. The format is "role=#light/#dark;role2=#light". A color
+/// property elsewhere can name a role as "@role", so a theme change patches only the Theme node.
+struct NextPalette: Equatable {
+    var light: [String: String] = [:]
+    var dark: [String: String] = [:]
+
+    init() {}
+
+    init(_ text: String) {
+        for entry in text.split(separator: ";") {
+            let parts = entry.split(separator: "=", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }
+            guard parts.count == 2, !parts[0].isEmpty else { continue }
+            let values = parts[1].split(separator: "/", maxSplits: 1, omittingEmptySubsequences: false)
+                .map { $0.trimmingCharacters(in: .whitespaces) }
+            light[parts[0]] = values[0]
+            if values.count == 2, !values[1].isEmpty { dark[parts[0]] = values[1] }
+        }
+    }
+
+    /// A hex value or an "@role" for one scheme. An empty dark value uses the light one.
+    func color(_ light: String, _ dark: String, _ scheme: ColorScheme) -> Color? {
+        let value = scheme == .dark && !dark.isEmpty ? dark : light
+        guard value.hasPrefix("@") else { return Color(nextHex: value) }
+        let role = String(value.dropFirst())
+        let hex = scheme == .dark ? self.dark[role] ?? self.light[role] : self.light[role]
+        return hex.flatMap { Color(nextHex: $0) }
+    }
+}
+
+/// The body point size at each dynamic type size, divided by the large (default) size, 17.
+private let nextDynamicTypeScale: [DynamicTypeSize: Double] = [
+    .xSmall: 14, .small: 15, .medium: 16, .large: 17, .xLarge: 19, .xxLarge: 21, .xxxLarge: 23,
+    .accessibility1: 28, .accessibility2: 33, .accessibility3: 40, .accessibility4: 47, .accessibility5: 53,
+].mapValues { $0 / 17 }
+
+/// The theme fonts. Sizes are multiplied by the dynamic type scale and the theme scale, as the
+/// released app did (DynamicTypeScale x FontScale). A named face is its own weight.
+struct NextTypography: Equatable {
+    var regular = ""
+    var bold = ""
+    var heading = ""
+    var headingBold = ""
+    var scale = 1.0
+    var bodySize = 17.0
+
+    func size(_ points: Double, _ dynamicType: DynamicTypeSize) -> Double {
+        points * (nextDynamicTypeScale[dynamicType] ?? 1) * (scale > 0 ? scale : 1)
+    }
+
+    var isSet: Bool { !regular.isEmpty || !heading.isEmpty || scale != 1 || bodySize != 17 }
+
+    /// The theme face for a weight. Empty means the system font.
+    func faceName(weight: Double, heading isHeading: Bool) -> String {
+        let bold = weight >= 600
+        let body = bold ? self.bold.nonEmpty ?? regular : regular
+        guard isHeading else { return body }
+        return (bold ? headingBold.nonEmpty ?? heading : heading).nonEmpty ?? body
+    }
+
+    /// A font at exactly `points`, in the theme face.
+    func font(points: Double, weight: Double = 400, heading isHeading: Bool = false) -> Font {
+        let name = faceName(weight: weight, heading: isHeading)
+        return name.isEmpty ? .system(size: points, weight: nextFontWeight(weight)) : .custom(name, fixedSize: points)
+    }
+
+    /// A font at a role size (0 is the body size), scaled by dynamic type and the theme scale.
+    func font(size points: Double, weight: Double = 400, heading isHeading: Bool = false,
+              dynamicType: DynamicTypeSize) -> Font {
+        font(points: size(points > 0 ? points : bodySize, dynamicType), weight: weight, heading: isHeading)
+    }
+}
+
+private extension String {
+    var nonEmpty: String? { isEmpty ? nil : self }
+}
+
+func nextFontWeight(_ value: Double) -> Font.Weight {
+    switch value {
+    case ..<150: return .ultraLight
+    case ..<250: return .thin
+    case ..<350: return .light
+    case ..<450: return .regular
+    case ..<550: return .medium
+    case ..<650: return .semibold
+    case ..<750: return .bold
+    case ..<850: return .heavy
+    default: return .black
+    }
+}
+
+extension EnvironmentValues {
+    @Entry var nextPalette = NextPalette()
+    @Entry var nextTypography = NextTypography()
+    @Entry var nextRowBackground: Color? = nil
+    @Entry var nextRowSeparator = ""
+}
+
+// MARK: Box styling (Surface, buttons, circles)
+
+/// Properties of the "box" group in the schema.
+protocol NextBoxModel: AnyObject {
+    var fillLight: String { get }
+    var fillDark: String { get }
+    var borderLight: String { get }
+    var borderDark: String { get }
+    var borderWidth: Double { get }
+    var cornerRadius: Double { get }
+    var corners: String { get }
+    var shadowColorLight: String { get }
+    var shadowColorDark: String { get }
+    var shadowRadius: Double { get }
+    var shadowOpacity: Double { get }
+    var shadowX: Double { get }
+    var shadowY: Double { get }
+    var paddingTop: Double { get }
+    var paddingLeading: Double { get }
+    var paddingBottom: Double { get }
+    var paddingTrailing: Double { get }
+    var minHeight: Double { get }
+    var flexibleWidth: Bool { get }
+    var frameAlignment: String { get }
+}
+
+/// Properties of the "buttonBox" group: colors for the enabled and disabled states, and the label font.
+protocol NextButtonBoxModel: NextBoxModel {
+    var foregroundLight: String { get }
+    var foregroundDark: String { get }
+    var disabledFillLight: String { get }
+    var disabledFillDark: String { get }
+    var disabledBorderLight: String { get }
+    var disabledBorderDark: String { get }
+    var disabledForegroundLight: String { get }
+    var disabledForegroundDark: String { get }
+    var disabledOpacity: Double { get }
+    var pressedOpacity: Double { get }
+    var fontSize: Double { get }
+    var fontWeight: Double { get }
+    var fontHeading: Bool { get }
+}
+
+/// A rectangle with an elliptical radius at each corner, as CSS border-radius draws it. `corners` is
+/// eight numbers: top-left x y, top-right x y, bottom-right x y, bottom-left x y. Empty uses `radius`
+/// at every corner. Radii that do not fit are reduced together, as CSS does.
+struct NextBoxShape: InsettableShape {
+    var radii: [Double]
+    var inset = 0.0
+
+    init(radius: Double, corners: String) {
+        let values = corners.split(whereSeparator: { $0 == "," || $0 == " " }).compactMap { Double($0) }
+        radii = values.count == 8 ? values.map { max(0, $0) } : Array(repeating: max(0, radius), count: 8)
+    }
+
+    func inset(by amount: CGFloat) -> NextBoxShape {
+        var shape = self
+        shape.inset += amount
+        return shape
+    }
+
+    func path(in bounds: CGRect) -> Path {
+        let rect = bounds.insetBy(dx: inset, dy: inset)
+        guard rect.width > 0, rect.height > 0 else { return Path() }
+        let r = radii
+        let sums = [r[0] + r[2], r[6] + r[4], r[1] + r[7], r[3] + r[5]]
+        let limits = [rect.width, rect.width, rect.height, rect.height]
+        var factor = 1.0
+        for (sum, limit) in zip(sums, limits) where sum > limit { factor = min(factor, limit / sum) }
+        let s = r.map { max(0, $0 * factor - inset) }
+        let k = 0.5522847498
+        var path = Path()
+        let (minX, minY, maxX, maxY) = (rect.minX, rect.minY, rect.maxX, rect.maxY)
+        path.move(to: CGPoint(x: minX + s[0], y: minY))
+        path.addLine(to: CGPoint(x: maxX - s[2], y: minY))
+        path.addCurve(to: CGPoint(x: maxX, y: minY + s[3]),
+                      control1: CGPoint(x: maxX - s[2] + s[2] * k, y: minY),
+                      control2: CGPoint(x: maxX, y: minY + s[3] - s[3] * k))
+        path.addLine(to: CGPoint(x: maxX, y: maxY - s[5]))
+        path.addCurve(to: CGPoint(x: maxX - s[4], y: maxY),
+                      control1: CGPoint(x: maxX, y: maxY - s[5] + s[5] * k),
+                      control2: CGPoint(x: maxX - s[4] + s[4] * k, y: maxY))
+        path.addLine(to: CGPoint(x: minX + s[6], y: maxY))
+        path.addCurve(to: CGPoint(x: minX, y: maxY - s[7]),
+                      control1: CGPoint(x: minX + s[6] - s[6] * k, y: maxY),
+                      control2: CGPoint(x: minX, y: maxY - s[7] + s[7] * k))
+        path.addLine(to: CGPoint(x: minX, y: minY + s[1]))
+        path.addCurve(to: CGPoint(x: minX + s[0], y: minY),
+                      control1: CGPoint(x: minX, y: minY + s[1] - s[1] * k),
+                      control2: CGPoint(x: minX + s[0] - s[0] * k, y: minY))
+        path.closeSubpath()
+        return path
+    }
+}
+
+func nextHorizontalAlignment(_ name: String) -> Alignment {
+    switch name {
+    case "center": return .center
+    case "trailing": return .trailing
+    default: return .leading
+    }
+}
+
+/// Padding, size, fill, border, and shadow from a box model. Unset values keep the same view
+/// structure (clear colors, zero widths), so a theme change does not replace the content.
+struct NextBoxModifier: ViewModifier {
+    let box: NextBoxModel
+    var fill: Color? = nil
+    var border: Color? = nil
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.nextPalette) private var palette
+
+    func body(content: Content) -> some View {
+        let shape = NextBoxShape(radius: box.cornerRadius, corners: box.corners)
+        let shadow = (palette.color(box.shadowColorLight, box.shadowColorDark, scheme) ?? .clear)
+            .opacity(box.shadowOpacity)
+        content
+            .padding(EdgeInsets(top: box.paddingTop, leading: box.paddingLeading,
+                                bottom: box.paddingBottom, trailing: box.paddingTrailing))
+            .frame(maxWidth: box.flexibleWidth ? .infinity : nil, minHeight: box.minHeight > 0 ? box.minHeight : nil,
+                   alignment: nextHorizontalAlignment(box.frameAlignment))
+            .background {
+                shape.fill(fill ?? palette.color(box.fillLight, box.fillDark, scheme) ?? .clear)
+                    .shadow(color: shadow, radius: box.shadowRadius, x: box.shadowX, y: box.shadowY)
+            }
+            .overlay {
+                shape.strokeBorder(border ?? palette.color(box.borderLight, box.borderDark, scheme) ?? .clear,
+                                   lineWidth: max(0, box.borderWidth))
+            }
+            .contentShape(shape)
+    }
+}
+
+extension View {
+    func nextBox(_ box: NextBoxModel) -> some View {
+        modifier(NextBoxModifier(box: box))
+    }
+}
+
+/// The Bootstrap button from the released app: a box with its own enabled, pressed, and disabled
+/// colors. The label color is set here, so the Theme foreground does not replace it.
+struct NextBootstrapButtonStyle: ButtonStyle {
+    let box: NextButtonBoxModel
+
+    func makeBody(configuration: Configuration) -> some View {
+        NextBootstrapButtonBody(box: box, configuration: configuration)
+    }
+}
+
+private struct NextBootstrapButtonBody: View {
+    let box: NextButtonBoxModel
+    let configuration: ButtonStyleConfiguration
+    @Environment(\.isEnabled) private var enabled
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.nextPalette) private var palette
+    @Environment(\.nextTypography) private var typography
+    @Environment(\.dynamicTypeSize) private var dynamicType
+
+    var body: some View {
+        let fill = enabled ? palette.color(box.fillLight, box.fillDark, scheme)
+            : palette.color(box.disabledFillLight, box.disabledFillDark, scheme) ?? palette.color(box.fillLight, box.fillDark, scheme)
+        let border = enabled ? palette.color(box.borderLight, box.borderDark, scheme)
+            : palette.color(box.disabledBorderLight, box.disabledBorderDark, scheme) ?? palette.color(box.borderLight, box.borderDark, scheme)
+        let foreground = enabled ? palette.color(box.foregroundLight, box.foregroundDark, scheme)
+            : palette.color(box.disabledForegroundLight, box.disabledForegroundDark, scheme) ?? palette.color(box.foregroundLight, box.foregroundDark, scheme)
+        configuration.label
+            .font(box.fontSize > 0 || box.fontWeight > 0
+                  ? typography.font(size: box.fontSize, weight: box.fontWeight > 0 ? box.fontWeight : 400,
+                                    heading: box.fontHeading, dynamicType: dynamicType)
+                  : nil)
+            .nextForeground(foreground)
+            .modifier(NextBoxModifier(box: box, fill: fill ?? .clear, border: border ?? .clear))
+            .opacity(enabled ? (configuration.isPressed ? box.pressedOpacity : 1) : box.disabledOpacity)
+    }
+}
+
+extension View {
+    /// The "bootstrap" style uses the box properties of the node. Other names use the system styles.
+    @ViewBuilder func nextButtonStyle(_ name: String, box: NextButtonBoxModel) -> some View {
+        if name == "bootstrap" { buttonStyle(NextBootstrapButtonStyle(box: box)) } else { nextButtonStyle(name) }
+    }
+}
+
+// MARK: Rows and pages
+
+/// Properties of the "rows" group (Form, List, and Section).
+protocol NextRowsModel: AnyObject {
+    var rowBackgroundLight: String { get }
+    var rowBackgroundDark: String { get }
+    var rowSeparator: String { get }
+}
+
+/// Properties of the "page" group: tab bar and navigation bar appearance of one page.
+protocol NextPageModel: AnyObject {
+    var tabBarHidden: Bool { get }
+    var navigationBarBackgroundLight: String { get }
+    var navigationBarBackgroundDark: String { get }
+    var navigationBarColorScheme: String { get }
+    var tabBarBackgroundLight: String { get }
+    var tabBarBackgroundDark: String { get }
+    var tabBarColorScheme: String { get }
+}
+
+private func nextScheme(_ name: String) -> ColorScheme? {
+    name == "light" ? .light : name == "dark" ? .dark : nil
+}
+
+struct NextPageModifier: ViewModifier {
+    let page: NextPageModel
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.nextPalette) private var palette
+
+    func body(content: Content) -> some View {
+        #if os(iOS)
+        let navigation = palette.color(page.navigationBarBackgroundLight, page.navigationBarBackgroundDark, scheme)
+        let tabBar = palette.color(page.tabBarBackgroundLight, page.tabBarBackgroundDark, scheme)
+        // Apply only the values that are set, so a page without bar colors (or a card nested in a
+        // page) keeps the system bar material and does not override the page's own settings.
+        content
+            .nextIf(page.tabBarHidden) { $0.toolbarVisibility(.hidden, for: .tabBar) }
+            .nextIf(navigation != nil) { $0.toolbarBackground(navigation ?? .clear, for: .navigationBar) }
+            .nextIf(!page.navigationBarColorScheme.isEmpty) {
+                $0.toolbarColorScheme(nextScheme(page.navigationBarColorScheme), for: .navigationBar)
+            }
+            .nextIf(tabBar != nil) {
+                $0.toolbarBackground(tabBar ?? .clear, for: .tabBar).toolbarBackgroundVisibility(.visible, for: .tabBar)
+            }
+            .nextIf(!page.tabBarColorScheme.isEmpty) { $0.toolbarColorScheme(nextScheme(page.tabBarColorScheme), for: .tabBar) }
+        #else
+        content
+        #endif
+    }
+}
+
+extension View {
+    func nextPage(_ page: NextPageModel) -> some View {
+        modifier(NextPageModifier(page: page))
+    }
+
+    /// A grouped container background. An unset color keeps the system background.
+    func nextContainerBackground(_ color: Color?) -> some View {
+        scrollContentBackground(color == nil ? .automatic : .hidden)
+            .background(color ?? .clear)
+    }
+
+    /// The row background from the row model, or from the nearest Form or List above it.
+    func nextRow(_ color: Color?, separator: String) -> some View {
+        listRowBackground(color)
+            .listRowSeparator(nextVisibility(separator))
+    }
+}
+
+extension View {
+    /// "onScrollDown", "onScrollUp", or "never". The tab bar minimizes only on iOS.
+    @ViewBuilder func nextTabBarMinimize(_ name: String) -> some View {
+        #if os(iOS)
+        if #available(iOS 26.0, *) {
+            switch name {
+            case "onScrollDown": tabBarMinimizeBehavior(.onScrollDown)
+            case "onScrollUp": tabBarMinimizeBehavior(.onScrollUp)
+            case "never": tabBarMinimizeBehavior(.never)
+            default: tabBarMinimizeBehavior(.automatic)
+            }
+        } else {
+            self
+        }
+        #else
+        self
+        #endif
+    }
+}
+
+extension View {
+    @ViewBuilder
+    func nextIf(_ condition: Bool, _ transform: (Self) -> some View) -> some View {
+        if condition { transform(self) } else { self }
     }
 }

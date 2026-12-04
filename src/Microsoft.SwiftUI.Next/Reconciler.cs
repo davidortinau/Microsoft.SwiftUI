@@ -85,6 +85,11 @@ public abstract class Component
     private Mounted? _root;
     private int _renders;
 
+    /// <summary>
+    /// Builds the UI. The root element must have the same type and key on every render. If the root
+    /// changes, the render is skipped and a NEXT_RENDER_ERROR line is written. Put variable content
+    /// inside a stable root (for example a Surface or Scroll) instead.
+    /// </summary>
     protected abstract Element Body();
 
     public NXTNode Root
@@ -119,7 +124,13 @@ public abstract class Component
         }
         else if (_root.Element.GetType() != element.GetType() || _root.Element.Key != element.Key)
         {
-            throw new InvalidOperationException($"The root of {GetType().Name} must keep key {_root.Element.Key}.");
+            // The host holds the root node, so it cannot be replaced. Keep the current tree and report
+            // the error instead of throwing: a throw from a native event callback ends the app.
+            Console.WriteLine(
+                $"NEXT_RENDER_ERROR component={GetType().Name} reason={reason} error=RootChanged " +
+                $"expected={_root.Element.GetType().Name}:{_root.Element.Key} actual={element.GetType().Name}:{element.Key} " +
+                "fix=Return the same root element type and key from every Body(); change the children instead.");
+            return;
         }
         else
         {

@@ -87,6 +87,243 @@
       ]
     }
   ],
+  "propertyGroups": {
+    "box": {
+      "protocol": "NextBoxModel",
+      "properties": [
+        {
+          "name": "fillLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "fillDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "borderLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "borderDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "borderWidth",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "cornerRadius",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "corners",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "shadowColorLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "shadowColorDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "shadowRadius",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "shadowOpacity",
+          "type": "double",
+          "default": 1.0
+        },
+        {
+          "name": "shadowX",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "shadowY",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "paddingTop",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "paddingLeading",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "paddingBottom",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "paddingTrailing",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "minHeight",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "flexibleWidth",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "frameAlignment",
+          "type": "string",
+          "default": "leading"
+        }
+      ]
+    },
+    "buttonBox": {
+      "protocol": "NextButtonBoxModel",
+      "properties": [
+        {
+          "name": "foregroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "foregroundDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "disabledFillLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "disabledFillDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "disabledBorderLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "disabledBorderDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "disabledForegroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "disabledForegroundDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "disabledOpacity",
+          "type": "double",
+          "default": 1.0
+        },
+        {
+          "name": "pressedOpacity",
+          "type": "double",
+          "default": 0.85
+        },
+        {
+          "name": "fontSize",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "fontWeight",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "fontHeading",
+          "type": "bool",
+          "default": false
+        }
+      ]
+    },
+    "rows": {
+      "protocol": "NextRowsModel",
+      "properties": [
+        {
+          "name": "rowBackgroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "rowBackgroundDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "rowSeparator",
+          "type": "string",
+          "default": ""
+        }
+      ]
+    },
+    "page": {
+      "protocol": "NextPageModel",
+      "properties": [
+        {
+          "name": "tabBarHidden",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "navigationBarBackgroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "navigationBarBackgroundDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "navigationBarColorScheme",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tabBarBackgroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tabBarBackgroundDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tabBarColorScheme",
+          "type": "string",
+          "default": ""
+        }
+      ]
+    }
+  },
   "views": [
     {
       "name": "Map",
@@ -250,7 +487,10 @@
           "default": ""
         }
       ],
-      "body": "Text(verbatim: model.value)\n    .accessibilityIdentifier(model.key)"
+      "body": [
+        "Text(verbatim: model.value)",
+        "    .accessibilityIdentifier(model.key)"
+      ]
     },
     {
       "name": "Caption",
@@ -261,7 +501,12 @@
           "default": ""
         }
       ],
-      "body": "Text(verbatim: model.value)\n    .font(.caption)\n    .foregroundStyle(.secondary)\n    .accessibilityIdentifier(model.key)"
+      "body": [
+        "Text(verbatim: model.value)",
+        "    .font(.caption)",
+        "    .foregroundStyle(.secondary)",
+        "    .accessibilityIdentifier(model.key)"
+      ]
     },
     {
       "name": "TextField",
@@ -281,6 +526,26 @@
           "name": "isEnabled",
           "type": "bool",
           "default": true
+        },
+        {
+          "name": "placeholderColorLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "placeholderColorDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "multiline",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "minHeight",
+          "type": "double",
+          "default": 0.0
         }
       ],
       "events": [
@@ -290,12 +555,22 @@
         }
       ],
       "body": [
-        "TextField(model.placeholder, text: Binding(",
+        "TextField(text: Binding(",
         "    get: { model.value },",
         "    set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }",
-        "))",
+        "), prompt: prompt, axis: model.multiline ? .vertical : .horizontal) {",
+        "    Text(verbatim: model.placeholder)",
+        "}",
+        ".frame(minHeight: model.minHeight > 0 ? model.minHeight : nil, alignment: .topLeading)",
         ".disabled(!model.isEnabled)",
         ".accessibilityIdentifier(model.key)"
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.nextPalette) private var palette",
+        "private var prompt: Text? {",
+        "    palette.color(model.placeholderColorLight, model.placeholderColorDark, scheme).map { Text(verbatim: model.placeholder).foregroundStyle($0) }",
+        "}"
       ]
     },
     {
@@ -358,16 +633,30 @@
     {
       "name": "VStack",
       "children": true,
-      "body": "VStack(alignment: .leading, spacing: 4) {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n    }\n}"
+      "body": [
+        "VStack(alignment: .leading, spacing: 4) {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "    }",
+        "}"
+      ]
     },
     {
       "name": "HStack",
       "children": true,
-      "body": "HStack {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n    }\n}"
+      "body": [
+        "HStack {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "    }",
+        "}"
+      ]
     },
     {
       "name": "Spacer",
-      "body": "Spacer()"
+      "body": [
+        "Spacer()"
+      ]
     },
     {
       "name": "Symbol",
@@ -376,14 +665,90 @@
           "name": "name",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "colorLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "colorDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "size",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "weight",
+          "type": "double",
+          "default": 400.0
+        },
+        {
+          "name": "renderingMode",
+          "type": "string",
+          "default": ""
         }
       ],
-      "body": "Image(systemName: model.name)\n    .foregroundStyle(.secondary)"
+      "body": [
+        "Image(systemName: model.name)",
+        "    .symbolRenderingMode(renderingMode)",
+        "    .font(model.size > 0 ? .system(size: model.size, weight: nextFontWeight(model.weight)) : nil)",
+        "    .foregroundStyle(palette.color(model.colorLight, model.colorDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary))"
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.nextPalette) private var palette",
+        "private var renderingMode: SymbolRenderingMode? {",
+        "    switch model.renderingMode {",
+        "    case \"monochrome\": return .monochrome",
+        "    case \"hierarchical\": return .hierarchical",
+        "    case \"multicolor\": return .multicolor",
+        "    case \"palette\": return .palette",
+        "    default: return nil",
+        "    }",
+        "}"
+      ]
     },
     {
       "name": "List",
       "children": true,
-      "body": "List {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n    }\n}\n.listStyle(.plain)\n.accessibilityIdentifier(model.key)"
+      "body": [
+        "List {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child).nextRow(rowColor, separator: model.rowSeparator)",
+        "    }",
+        "}",
+        ".listStyle(.plain)",
+        ".accessibilityIdentifier(model.key)",
+        ".nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))",
+        ".environment(\\.nextRowBackground, rowColor)",
+        ".environment(\\.nextRowSeparator, model.rowSeparator)",
+        ".nextPage(model)"
+      ],
+      "groups": [
+        "rows",
+        "page"
+      ],
+      "properties": [
+        {
+          "name": "backgroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "backgroundDark",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.nextPalette) private var palette",
+        "private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) }"
+      ]
     },
     {
       "name": "Button",
@@ -398,8 +763,8 @@
         "            .contentShape(Rectangle())",
         "    }",
         "}",
-        ".nextButtonStyle(model.style)",
-        ".nextTint(Color.next(model.tintLight, model.tintDark, scheme))",
+        ".nextButtonStyle(model.style, box: model)",
+        ".nextTint(palette.color(model.tintLight, model.tintDark, scheme))",
         ".disabled(!model.isEnabled)",
         ".accessibilityIdentifier(model.key)"
       ],
@@ -431,7 +796,12 @@
         }
       ],
       "members": [
+        "@Environment(\\.nextPalette) private var palette",
         "@Environment(\\.colorScheme) private var scheme"
+      ],
+      "groups": [
+        "box",
+        "buttonBox"
       ]
     },
     {
@@ -451,7 +821,26 @@
           "type": "string"
         }
       ],
-      "body": "NavigationStack {\n    Group {\n        if let root = model.children.first {\n            nextRender(root)\n        } else {\n            Text(\"Navigation has no root\")\n        }\n    }\n    .navigationTitle(model.title)\n    .navigationDestination(isPresented: Binding(\n        get: { model.destination != nil },\n        set: { if !$0 && model.destination != nil { model.destination = nil; model.dismissed?(\"back\") } }\n    )) {\n        if let destination = model.destination {\n            nextRender(destination)\n        }\n    }\n}"
+      "body": [
+        "NavigationStack {",
+        "    Group {",
+        "        if let root = model.children.first {",
+        "            nextRender(root)",
+        "        } else {",
+        "            Text(\"Navigation has no root\")",
+        "        }",
+        "    }",
+        "    .navigationTitle(model.title)",
+        "    .navigationDestination(isPresented: Binding(",
+        "        get: { model.destination != nil },",
+        "        set: { if !$0 && model.destination != nil { model.destination = nil; model.dismissed?(\"back\") } }",
+        "    )) {",
+        "        if let destination = model.destination {",
+        "            nextRender(destination)",
+        "        }",
+        "    }",
+        "}"
+      ]
     },
     {
       "name": "Page",
@@ -460,10 +849,41 @@
           "name": "title",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "backgroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "backgroundDark",
+          "type": "string",
+          "default": ""
         }
       ],
       "children": true,
-      "body": "List {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n    }\n}\n.navigationTitle(model.title)\n.accessibilityIdentifier(model.key)"
+      "body": [
+        "List {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child).nextRow(rowColor, separator: model.rowSeparator)",
+        "    }",
+        "}",
+        ".navigationTitle(model.title)",
+        ".accessibilityIdentifier(model.key)",
+        ".nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))",
+        ".environment(\\.nextRowBackground, rowColor)",
+        ".environment(\\.nextRowSeparator, model.rowSeparator)",
+        ".nextPage(model)"
+      ],
+      "groups": [
+        "rows",
+        "page"
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.nextPalette) private var palette",
+        "private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) }"
+      ]
     },
     {
       "name": "Form",
@@ -472,18 +892,41 @@
           "name": "title",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "backgroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "backgroundDark",
+          "type": "string",
+          "default": ""
         }
       ],
       "children": true,
       "body": [
         "Form {",
         "    ForEach(model.children, id: \\.key) { child in",
-        "        nextRender(child)",
+        "        nextRender(child).nextRow(rowColor, separator: model.rowSeparator)",
         "    }",
         "}",
         ".formStyle(.grouped)",
         ".navigationTitle(model.title)",
-        ".accessibilityIdentifier(model.key)"
+        ".accessibilityIdentifier(model.key)",
+        ".nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))",
+        ".environment(\\.nextRowBackground, rowColor)",
+        ".environment(\\.nextRowSeparator, model.rowSeparator)",
+        ".nextPage(model)"
+      ],
+      "groups": [
+        "rows",
+        "page"
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.nextPalette) private var palette",
+        "private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) }"
       ]
     },
     {
@@ -493,18 +936,61 @@
           "name": "title",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "headerSize",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "headerWeight",
+          "type": "double",
+          "default": 400.0
+        },
+        {
+          "name": "headerHeading",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "headerColorLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "headerColorDark",
+          "type": "string",
+          "default": ""
         }
       ],
       "children": true,
       "body": [
         "Section {",
         "    ForEach(model.children, id: \\.key) { child in",
-        "        nextRender(child)",
+        "        nextRender(child).nextRow(rowColor, separator: separator)",
         "    }",
         "} header: {",
         "    if !model.title.isEmpty {",
         "        Text(verbatim: model.title)",
+        "            .font(model.headerSize > 0 ? typography.font(size: model.headerSize, weight: model.headerWeight, heading: model.headerHeading, dynamicType: dynamicType) : nil)",
+        "            .foregroundStyle(headerColor)",
         "    }",
+        "}"
+      ],
+      "groups": [
+        "rows"
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.nextPalette) private var palette",
+        "@Environment(\\.nextTypography) private var typography",
+        "@Environment(\\.dynamicTypeSize) private var dynamicType",
+        "@Environment(\\.nextRowBackground) private var inheritedRow",
+        "@Environment(\\.nextRowSeparator) private var inheritedSeparator",
+        "private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) ?? inheritedRow }",
+        "private var separator: String { model.rowSeparator.isEmpty ? inheritedSeparator : model.rowSeparator }",
+        "private var headerColor: AnyShapeStyle {",
+        "    palette.color(model.headerColorLight, model.headerColorDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary)",
         "}"
       ]
     },
@@ -695,10 +1181,11 @@
         "        ProgressView(model.title)",
         "    }",
         "}",
-        ".nextTint(Color.next(model.tintLight, model.tintDark, scheme))",
+        ".nextTint(palette.color(model.tintLight, model.tintDark, scheme))",
         ".accessibilityIdentifier(model.key)"
       ],
       "members": [
+        "@Environment(\\.nextPalette) private var palette",
         "@Environment(\\.colorScheme) private var scheme",
         "private var total: Double { model.total > 0 ? model.total : 1 }"
       ]
@@ -767,14 +1254,19 @@
         "    .frame(maxWidth: model.fullWidth ? .infinity : nil)",
         "    .nextButtonLabel(style: model.style, role: model.role, enabled: model.isEnabled)",
         "}",
-        ".nextButtonStyle(model.style)",
+        ".nextButtonStyle(model.style, box: model)",
         ".nextControlSize(model.controlSize)",
-        ".nextTint(Color.next(model.tintLight, model.tintDark, scheme))",
+        ".nextTint(palette.color(model.tintLight, model.tintDark, scheme))",
         ".disabled(!model.isEnabled)",
         ".accessibilityIdentifier(model.key)"
       ],
       "members": [
+        "@Environment(\\.nextPalette) private var palette",
         "@Environment(\\.colorScheme) private var scheme"
+      ],
+      "groups": [
+        "box",
+        "buttonBox"
       ]
     },
     {
@@ -836,6 +1328,11 @@
           "name": "style",
           "type": "string",
           "default": "automatic"
+        },
+        {
+          "name": "minimizeBehavior",
+          "type": "string",
+          "default": ""
         }
       ],
       "children": true,
@@ -852,11 +1349,13 @@
         "private var tabs: some View {",
         "    TabView(selection: selection) {",
         "        ForEach(model.children.compactMap { $0 as? NXTTab }, id: \\.key) { tab in",
-        "            Tab(tab.title, systemImage: tab.symbol, value: tab.key) {",
+        "            Tab(tab.title, systemImage: tab.symbol, value: tab.key, role: tab.role == \"search\" ? .search : nil) {",
         "                ForEach(tab.children, id: \\.key) { child in",
         "                    nextRender(child)",
         "                }",
         "            }",
+        "            .hidden(tab.hidden)",
+        "            .accessibilityIdentifier(tab.key)",
         "        }",
         "    }",
         "}"
@@ -868,7 +1367,8 @@
         "    case \"sidebarAdaptable\": tabs.tabViewStyle(.sidebarAdaptable)",
         "    default: tabs.tabViewStyle(.automatic)",
         "    }",
-        "}"
+        "}",
+        ".nextTabBarMinimize(model.minimizeBehavior)"
       ]
     },
     {
@@ -883,6 +1383,16 @@
           "name": "symbol",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "hidden",
+          "type": "bool",
+          "default": false
         }
       ],
       "children": true,
@@ -1062,6 +1572,41 @@
           "name": "dynamicTypeSize",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "palette",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "fontName",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "boldFontName",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "headingFontName",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "headingBoldFontName",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "fontScale",
+          "type": "double",
+          "default": 1.0
+        },
+        {
+          "name": "bodySize",
+          "type": "double",
+          "default": 17.0
         }
       ],
       "children": true,
@@ -1088,7 +1633,13 @@
         "}",
         "private var preferredScheme: ColorScheme? {",
         "    model.colorScheme == \"light\" ? .light : model.colorScheme == \"dark\" ? .dark : nil",
-        "}"
+        "}",
+        "private var ownPalette: NextPalette { NextPalette(model.palette) }",
+        "private var typography: NextTypography {",
+        "    NextTypography(regular: model.fontName, bold: model.boldFontName, heading: model.headingFontName,",
+        "                   headingBold: model.headingBoldFontName, scale: model.fontScale, bodySize: model.bodySize)",
+        "}",
+        "private var dynamicType: DynamicTypeSize { nextDynamicTypeSize(model.dynamicTypeSize) ?? systemDynamicType }"
       ],
       "body": [
         "VStack(spacing: 0) {",
@@ -1097,12 +1648,15 @@
         "    }",
         "}",
         ".frame(maxWidth: .infinity, maxHeight: .infinity)",
-        ".nextForeground(Color.next(model.foregroundLight, model.foregroundDark, scheme))",
-        ".tint(Color.next(model.tintLight, model.tintDark, scheme))",
-        ".nextBackground(Color.next(model.backgroundLight, model.backgroundDark, scheme))",
+        ".font(typography.isSet ? typography.font(size: 0, dynamicType: dynamicType) : nil)",
+        ".environment(\\.nextPalette, ownPalette)",
+        ".environment(\\.nextTypography, typography)",
+        ".nextForeground(ownPalette.color(model.foregroundLight, model.foregroundDark, scheme))",
+        ".tint(ownPalette.color(model.tintLight, model.tintDark, scheme))",
+        ".nextBackground(ownPalette.color(model.backgroundLight, model.backgroundDark, scheme))",
         ".preferredColorScheme(preferredScheme)",
         ".environment(\\.locale, model.locale.isEmpty ? Locale.current : Locale(identifier: model.locale))",
-        ".dynamicTypeSize(nextDynamicTypeSize(model.dynamicTypeSize) ?? systemDynamicType)",
+        ".dynamicTypeSize(dynamicType)",
         ".onGeometryChange(for: Double.self) { $0.size.width } action: { model.widthChanged?($0) }",
         ".onChange(of: systemDynamicType, initial: true) { _, size in",
         "    model.dynamicTypeChanged?(nextDynamicTypeName(size))",
@@ -1146,35 +1700,36 @@
           "name": "colorDark",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "heading",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "scaled",
+          "type": "bool",
+          "default": false
         }
       ],
       "members": [
+        "@Environment(\\.nextTypography) private var typography",
+        "@Environment(\\.dynamicTypeSize) private var dynamicType",
+        "@Environment(\\.nextPalette) private var palette",
         "@Environment(\\.colorScheme) private var scheme",
         "// C# computes the size from its own type scale (SourceUiStyle); the system does not scale it again.",
-        "private var font: Font {",
-        "    if model.size <= 0 { return .body }",
-        "    if !model.fontName.isEmpty { return .custom(model.fontName, fixedSize: model.size) }",
-        "    return .system(size: model.size, weight: Self.weight(model.weight))",
-        "}",
-        "private static func weight(_ value: Double) -> Font.Weight {",
-        "    switch value {",
-        "    case ..<150: return .ultraLight",
-        "    case ..<250: return .thin",
-        "    case ..<350: return .light",
-        "    case ..<450: return .regular",
-        "    case ..<550: return .medium",
-        "    case ..<650: return .semibold",
-        "    case ..<750: return .bold",
-        "    case ..<850: return .heavy",
-        "    default: return .black",
-        "    }",
+        "private var points: Double { model.scaled ? typography.size(model.size, dynamicType) : model.size }",
+        "private var font: Font? {",
+        "    if model.size <= 0 { return nil }",
+        "    if !model.fontName.isEmpty { return .custom(model.fontName, fixedSize: points) }",
+        "    return typography.font(points: points, weight: model.weight, heading: model.heading)",
         "}"
       ],
       "body": [
         "Text(verbatim: model.value)",
         "    .font(font)",
-        "    .lineSpacing(model.size > 0 && model.lineHeight > 1 ? model.size * (model.lineHeight - 1) : 0)",
-        "    .nextForeground(Color.next(model.colorLight, model.colorDark, scheme))",
+        "    .lineSpacing(model.size > 0 && model.lineHeight > 1 ? points * (model.lineHeight - 1) : 0)",
+        "    .nextForeground(palette.color(model.colorLight, model.colorDark, scheme))",
         "    .accessibilityIdentifier(model.key)"
       ]
     },
@@ -1233,6 +1788,7 @@
         }
       ],
       "members": [
+        "@Environment(\\.nextPalette) private var palette",
         "@Environment(\\.colorScheme) private var scheme",
         "private var upper: Double { max(model.maximum, model.minimum + 0.000001) }",
         "private var value: Double { min(max(model.value, model.minimum), upper) }",
@@ -1253,7 +1809,7 @@
         "    default: gauge.gaugeStyle(NextRingGaugeStyle(size: model.size, lineWidth: model.lineWidth))",
         "    }",
         "}",
-        ".nextTint(Color.next(model.tintLight, model.tintDark, scheme))",
+        ".nextTint(palette.color(model.tintLight, model.tintDark, scheme))",
         ".accessibilityElement(children: .ignore)",
         ".accessibilityLabel(model.title)",
         ".accessibilityValue(model.valueLabel.isEmpty ? \"\\(Int(((value - model.minimum) / (upper - model.minimum) * 100).rounded())) percent\" : model.valueLabel)",
@@ -1398,10 +1954,14 @@
         "            nextRender(destination)",
         "        }",
         "    }",
+        "    .nextBox(model)",
         "    .presentationDetents(nextDetents(model.detents))",
         "    .presentationDragIndicator(nextVisibility(model.dragIndicator))",
         "    .interactiveDismissDisabled(model.dismissDisabled)",
         "}"
+      ],
+      "groups": [
+        "box"
       ]
     },
     {
@@ -1443,8 +2003,12 @@
         "            nextRender(destination)",
         "        }",
         "    }",
+        "    .nextBox(model)",
         "    .interactiveDismissDisabled(model.dismissDisabled)",
         "}"
+      ],
+      "groups": [
+        "box"
       ]
     },
     {
@@ -1487,6 +2051,192 @@
         "        }",
         "    }",
         "}"
+      ]
+    },
+    {
+      "name": "Surface",
+      "children": true,
+      "groups": [
+        "box",
+        "page"
+      ],
+      "properties": [
+        {
+          "name": "axis",
+          "type": "string",
+          "default": "vertical"
+        },
+        {
+          "name": "spacing",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "alignment",
+          "type": "string",
+          "default": "leading"
+        }
+      ],
+      "members": [
+        "private var stackAlignment: HorizontalAlignment {",
+        "    model.alignment == \"center\" ? .center : model.alignment == \"trailing\" ? .trailing : .leading",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if model.axis == \"horizontal\" {",
+        "        HStack(spacing: model.spacing) {",
+        "            ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "        }",
+        "    } else {",
+        "        VStack(alignment: stackAlignment, spacing: model.spacing) {",
+        "            ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "        }",
+        "    }",
+        "}",
+        ".nextBox(model)",
+        ".nextPage(model)",
+        ".accessibilityElement(children: .contain)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Circle",
+      "children": true,
+      "properties": [
+        {
+          "name": "diameter",
+          "type": "double",
+          "default": 24.0
+        },
+        {
+          "name": "fillLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "fillDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "borderLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "borderDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "borderWidth",
+          "type": "double",
+          "default": 0.0
+        }
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.nextPalette) private var palette"
+      ],
+      "body": [
+        "ZStack {",
+        "    ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "}",
+        ".frame(width: model.diameter, height: model.diameter)",
+        ".background(Circle().fill(palette.color(model.fillLight, model.fillDark, scheme) ?? .clear))",
+        ".overlay(Circle().strokeBorder(palette.color(model.borderLight, model.borderDark, scheme) ?? .clear, lineWidth: max(0, model.borderWidth)))",
+        ".accessibilityElement(children: .contain)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "VGrid",
+      "children": true,
+      "properties": [
+        {
+          "name": "columns",
+          "type": "double",
+          "default": 2.0
+        },
+        {
+          "name": "minimumWidth",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "spacing",
+          "type": "double",
+          "default": 8.0
+        },
+        {
+          "name": "rowSpacing",
+          "type": "double",
+          "default": 8.0
+        }
+      ],
+      "members": [
+        "private var columns: [GridItem] {",
+        "    model.minimumWidth > 0 ? [GridItem(.adaptive(minimum: model.minimumWidth), spacing: model.spacing)]",
+        "        : Array(repeating: GridItem(.flexible(), spacing: model.spacing), count: max(1, Int(model.columns)))",
+        "}"
+      ],
+      "body": [
+        "LazyVGrid(columns: columns, alignment: .leading, spacing: model.rowSpacing) {",
+        "    ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "}",
+        ".accessibilityElement(children: .contain)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Scroll",
+      "children": true,
+      "groups": [
+        "page"
+      ],
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "spacing",
+          "type": "double",
+          "default": 12.0
+        },
+        {
+          "name": "padding",
+          "type": "double",
+          "default": 16.0
+        },
+        {
+          "name": "backgroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "backgroundDark",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "members": [
+        "@Environment(\\.nextPalette) private var palette",
+        "@Environment(\\.colorScheme) private var scheme"
+      ],
+      "body": [
+        "ScrollView {",
+        "    LazyVStack(alignment: .leading, spacing: model.spacing) {",
+        "        ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "    }",
+        "    .padding(model.padding)",
+        "}",
+        ".background(palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .clear)",
+        ".navigationTitle(model.title)",
+        ".accessibilityIdentifier(model.key)",
+        ".nextPage(model)"
       ]
     }
   ]

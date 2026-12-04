@@ -78,15 +78,21 @@ public static class NextUI
         return node;
     }
 
-    public static NXTTextField TextField(string key, string placeholder, string value, bool isEnabled)
+    public static NXTTextField TextField(string key, string placeholder, string value, bool isEnabled, string placeholderColorLight, string placeholderColorDark, bool multiline, double minHeight)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(placeholder);
         ArgumentNullException.ThrowIfNull(value);
+        ArgumentNullException.ThrowIfNull(placeholderColorLight);
+        ArgumentNullException.ThrowIfNull(placeholderColorDark);
         var node = NXTFactory.TextField(key);
         node.Placeholder = placeholder;
         node.Value = value;
         node.IsEnabled = isEnabled;
+        node.PlaceholderColorLight = placeholderColorLight;
+        node.PlaceholderColorDark = placeholderColorDark;
+        node.Multiline = multiline;
+        node.MinHeight = minHeight;
         return node;
     }
 
@@ -153,19 +159,50 @@ public static class NextUI
         return node;
     }
 
-    public static NXTSymbol Symbol(string key, string name)
+    public static NXTSymbol Symbol(string key, string name, string colorLight, string colorDark, double size, double weight, string renderingMode)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(name);
+        ArgumentNullException.ThrowIfNull(colorLight);
+        ArgumentNullException.ThrowIfNull(colorDark);
+        ArgumentNullException.ThrowIfNull(renderingMode);
         var node = NXTFactory.Symbol(key);
         node.Name = name;
+        node.ColorLight = colorLight;
+        node.ColorDark = colorDark;
+        node.Size = size;
+        node.Weight = weight;
+        node.RenderingMode = renderingMode;
         return node;
     }
 
-    public static NXTList List(string key, params NXTNode[] children)
+    public static NXTList List(string key, string backgroundLight, string backgroundDark, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(backgroundLight);
+        ArgumentNullException.ThrowIfNull(backgroundDark);
+        ArgumentNullException.ThrowIfNull(rowBackgroundLight);
+        ArgumentNullException.ThrowIfNull(rowBackgroundDark);
+        ArgumentNullException.ThrowIfNull(rowSeparator);
+        ArgumentNullException.ThrowIfNull(navigationBarBackgroundLight);
+        ArgumentNullException.ThrowIfNull(navigationBarBackgroundDark);
+        ArgumentNullException.ThrowIfNull(navigationBarColorScheme);
+        ArgumentNullException.ThrowIfNull(tabBarBackgroundLight);
+        ArgumentNullException.ThrowIfNull(tabBarBackgroundDark);
+        ArgumentNullException.ThrowIfNull(tabBarColorScheme);
         var node = NXTFactory.List(key);
+        node.BackgroundLight = backgroundLight;
+        node.BackgroundDark = backgroundDark;
+        node.RowBackgroundLight = rowBackgroundLight;
+        node.RowBackgroundDark = rowBackgroundDark;
+        node.RowSeparator = rowSeparator;
+        node.TabBarHidden = tabBarHidden;
+        node.NavigationBarBackgroundLight = navigationBarBackgroundLight;
+        node.NavigationBarBackgroundDark = navigationBarBackgroundDark;
+        node.NavigationBarColorScheme = navigationBarColorScheme;
+        node.TabBarBackgroundLight = tabBarBackgroundLight;
+        node.TabBarBackgroundDark = tabBarBackgroundDark;
+        node.TabBarColorScheme = tabBarColorScheme;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -176,19 +213,68 @@ public static class NextUI
         return node;
     }
 
-    public static NXTButton Button(string key, string style, string role, string tintLight, string tintDark, bool isEnabled, params NXTNode[] children)
+    public static NXTButton Button(string key, string style, string role, string tintLight, string tintDark, bool isEnabled, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, string foregroundLight, string foregroundDark, string disabledFillLight, string disabledFillDark, string disabledBorderLight, string disabledBorderDark, string disabledForegroundLight, string disabledForegroundDark, double disabledOpacity, double pressedOpacity, double fontSize, double fontWeight, bool fontHeading, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(style);
         ArgumentNullException.ThrowIfNull(role);
         ArgumentNullException.ThrowIfNull(tintLight);
         ArgumentNullException.ThrowIfNull(tintDark);
+        ArgumentNullException.ThrowIfNull(fillLight);
+        ArgumentNullException.ThrowIfNull(fillDark);
+        ArgumentNullException.ThrowIfNull(borderLight);
+        ArgumentNullException.ThrowIfNull(borderDark);
+        ArgumentNullException.ThrowIfNull(corners);
+        ArgumentNullException.ThrowIfNull(shadowColorLight);
+        ArgumentNullException.ThrowIfNull(shadowColorDark);
+        ArgumentNullException.ThrowIfNull(frameAlignment);
+        ArgumentNullException.ThrowIfNull(foregroundLight);
+        ArgumentNullException.ThrowIfNull(foregroundDark);
+        ArgumentNullException.ThrowIfNull(disabledFillLight);
+        ArgumentNullException.ThrowIfNull(disabledFillDark);
+        ArgumentNullException.ThrowIfNull(disabledBorderLight);
+        ArgumentNullException.ThrowIfNull(disabledBorderDark);
+        ArgumentNullException.ThrowIfNull(disabledForegroundLight);
+        ArgumentNullException.ThrowIfNull(disabledForegroundDark);
         var node = NXTFactory.Button(key);
         node.Style = style;
         node.Role = role;
         node.TintLight = tintLight;
         node.TintDark = tintDark;
         node.IsEnabled = isEnabled;
+        node.FillLight = fillLight;
+        node.FillDark = fillDark;
+        node.BorderLight = borderLight;
+        node.BorderDark = borderDark;
+        node.BorderWidth = borderWidth;
+        node.CornerRadius = cornerRadius;
+        node.Corners = corners;
+        node.ShadowColorLight = shadowColorLight;
+        node.ShadowColorDark = shadowColorDark;
+        node.ShadowRadius = shadowRadius;
+        node.ShadowOpacity = shadowOpacity;
+        node.ShadowX = shadowX;
+        node.ShadowY = shadowY;
+        node.PaddingTop = paddingTop;
+        node.PaddingLeading = paddingLeading;
+        node.PaddingBottom = paddingBottom;
+        node.PaddingTrailing = paddingTrailing;
+        node.MinHeight = minHeight;
+        node.FlexibleWidth = flexibleWidth;
+        node.FrameAlignment = frameAlignment;
+        node.ForegroundLight = foregroundLight;
+        node.ForegroundDark = foregroundDark;
+        node.DisabledFillLight = disabledFillLight;
+        node.DisabledFillDark = disabledFillDark;
+        node.DisabledBorderLight = disabledBorderLight;
+        node.DisabledBorderDark = disabledBorderDark;
+        node.DisabledForegroundLight = disabledForegroundLight;
+        node.DisabledForegroundDark = disabledForegroundDark;
+        node.DisabledOpacity = disabledOpacity;
+        node.PressedOpacity = pressedOpacity;
+        node.FontSize = fontSize;
+        node.FontWeight = fontWeight;
+        node.FontHeading = fontHeading;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -215,12 +301,35 @@ public static class NextUI
         return node;
     }
 
-    public static NXTPage Page(string key, string title, params NXTNode[] children)
+    public static NXTPage Page(string key, string title, string backgroundLight, string backgroundDark, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(backgroundLight);
+        ArgumentNullException.ThrowIfNull(backgroundDark);
+        ArgumentNullException.ThrowIfNull(rowBackgroundLight);
+        ArgumentNullException.ThrowIfNull(rowBackgroundDark);
+        ArgumentNullException.ThrowIfNull(rowSeparator);
+        ArgumentNullException.ThrowIfNull(navigationBarBackgroundLight);
+        ArgumentNullException.ThrowIfNull(navigationBarBackgroundDark);
+        ArgumentNullException.ThrowIfNull(navigationBarColorScheme);
+        ArgumentNullException.ThrowIfNull(tabBarBackgroundLight);
+        ArgumentNullException.ThrowIfNull(tabBarBackgroundDark);
+        ArgumentNullException.ThrowIfNull(tabBarColorScheme);
         var node = NXTFactory.Page(key);
         node.Title = title;
+        node.BackgroundLight = backgroundLight;
+        node.BackgroundDark = backgroundDark;
+        node.RowBackgroundLight = rowBackgroundLight;
+        node.RowBackgroundDark = rowBackgroundDark;
+        node.RowSeparator = rowSeparator;
+        node.TabBarHidden = tabBarHidden;
+        node.NavigationBarBackgroundLight = navigationBarBackgroundLight;
+        node.NavigationBarBackgroundDark = navigationBarBackgroundDark;
+        node.NavigationBarColorScheme = navigationBarColorScheme;
+        node.TabBarBackgroundLight = tabBarBackgroundLight;
+        node.TabBarBackgroundDark = tabBarBackgroundDark;
+        node.TabBarColorScheme = tabBarColorScheme;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -231,12 +340,35 @@ public static class NextUI
         return node;
     }
 
-    public static NXTForm Form(string key, string title, params NXTNode[] children)
+    public static NXTForm Form(string key, string title, string backgroundLight, string backgroundDark, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(backgroundLight);
+        ArgumentNullException.ThrowIfNull(backgroundDark);
+        ArgumentNullException.ThrowIfNull(rowBackgroundLight);
+        ArgumentNullException.ThrowIfNull(rowBackgroundDark);
+        ArgumentNullException.ThrowIfNull(rowSeparator);
+        ArgumentNullException.ThrowIfNull(navigationBarBackgroundLight);
+        ArgumentNullException.ThrowIfNull(navigationBarBackgroundDark);
+        ArgumentNullException.ThrowIfNull(navigationBarColorScheme);
+        ArgumentNullException.ThrowIfNull(tabBarBackgroundLight);
+        ArgumentNullException.ThrowIfNull(tabBarBackgroundDark);
+        ArgumentNullException.ThrowIfNull(tabBarColorScheme);
         var node = NXTFactory.Form(key);
         node.Title = title;
+        node.BackgroundLight = backgroundLight;
+        node.BackgroundDark = backgroundDark;
+        node.RowBackgroundLight = rowBackgroundLight;
+        node.RowBackgroundDark = rowBackgroundDark;
+        node.RowSeparator = rowSeparator;
+        node.TabBarHidden = tabBarHidden;
+        node.NavigationBarBackgroundLight = navigationBarBackgroundLight;
+        node.NavigationBarBackgroundDark = navigationBarBackgroundDark;
+        node.NavigationBarColorScheme = navigationBarColorScheme;
+        node.TabBarBackgroundLight = tabBarBackgroundLight;
+        node.TabBarBackgroundDark = tabBarBackgroundDark;
+        node.TabBarColorScheme = tabBarColorScheme;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -247,12 +379,25 @@ public static class NextUI
         return node;
     }
 
-    public static NXTSection Section(string key, string title, params NXTNode[] children)
+    public static NXTSection Section(string key, string title, double headerSize, double headerWeight, bool headerHeading, string headerColorLight, string headerColorDark, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(headerColorLight);
+        ArgumentNullException.ThrowIfNull(headerColorDark);
+        ArgumentNullException.ThrowIfNull(rowBackgroundLight);
+        ArgumentNullException.ThrowIfNull(rowBackgroundDark);
+        ArgumentNullException.ThrowIfNull(rowSeparator);
         var node = NXTFactory.Section(key);
         node.Title = title;
+        node.HeaderSize = headerSize;
+        node.HeaderWeight = headerWeight;
+        node.HeaderHeading = headerHeading;
+        node.HeaderColorLight = headerColorLight;
+        node.HeaderColorDark = headerColorDark;
+        node.RowBackgroundLight = rowBackgroundLight;
+        node.RowBackgroundDark = rowBackgroundDark;
+        node.RowSeparator = rowSeparator;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -317,7 +462,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTActionButton ActionButton(string key, string title, string symbol, bool isEnabled, string style, string role, string tintLight, string tintDark, string controlSize, bool fullWidth)
+    public static NXTActionButton ActionButton(string key, string title, string symbol, bool isEnabled, string style, string role, string tintLight, string tintDark, string controlSize, bool fullWidth, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, string foregroundLight, string foregroundDark, string disabledFillLight, string disabledFillDark, string disabledBorderLight, string disabledBorderDark, string disabledForegroundLight, string disabledForegroundDark, double disabledOpacity, double pressedOpacity, double fontSize, double fontWeight, bool fontHeading)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -327,6 +472,22 @@ public static class NextUI
         ArgumentNullException.ThrowIfNull(tintLight);
         ArgumentNullException.ThrowIfNull(tintDark);
         ArgumentNullException.ThrowIfNull(controlSize);
+        ArgumentNullException.ThrowIfNull(fillLight);
+        ArgumentNullException.ThrowIfNull(fillDark);
+        ArgumentNullException.ThrowIfNull(borderLight);
+        ArgumentNullException.ThrowIfNull(borderDark);
+        ArgumentNullException.ThrowIfNull(corners);
+        ArgumentNullException.ThrowIfNull(shadowColorLight);
+        ArgumentNullException.ThrowIfNull(shadowColorDark);
+        ArgumentNullException.ThrowIfNull(frameAlignment);
+        ArgumentNullException.ThrowIfNull(foregroundLight);
+        ArgumentNullException.ThrowIfNull(foregroundDark);
+        ArgumentNullException.ThrowIfNull(disabledFillLight);
+        ArgumentNullException.ThrowIfNull(disabledFillDark);
+        ArgumentNullException.ThrowIfNull(disabledBorderLight);
+        ArgumentNullException.ThrowIfNull(disabledBorderDark);
+        ArgumentNullException.ThrowIfNull(disabledForegroundLight);
+        ArgumentNullException.ThrowIfNull(disabledForegroundDark);
         var node = NXTFactory.ActionButton(key);
         node.Title = title;
         node.Symbol = symbol;
@@ -337,6 +498,39 @@ public static class NextUI
         node.TintDark = tintDark;
         node.ControlSize = controlSize;
         node.FullWidth = fullWidth;
+        node.FillLight = fillLight;
+        node.FillDark = fillDark;
+        node.BorderLight = borderLight;
+        node.BorderDark = borderDark;
+        node.BorderWidth = borderWidth;
+        node.CornerRadius = cornerRadius;
+        node.Corners = corners;
+        node.ShadowColorLight = shadowColorLight;
+        node.ShadowColorDark = shadowColorDark;
+        node.ShadowRadius = shadowRadius;
+        node.ShadowOpacity = shadowOpacity;
+        node.ShadowX = shadowX;
+        node.ShadowY = shadowY;
+        node.PaddingTop = paddingTop;
+        node.PaddingLeading = paddingLeading;
+        node.PaddingBottom = paddingBottom;
+        node.PaddingTrailing = paddingTrailing;
+        node.MinHeight = minHeight;
+        node.FlexibleWidth = flexibleWidth;
+        node.FrameAlignment = frameAlignment;
+        node.ForegroundLight = foregroundLight;
+        node.ForegroundDark = foregroundDark;
+        node.DisabledFillLight = disabledFillLight;
+        node.DisabledFillDark = disabledFillDark;
+        node.DisabledBorderLight = disabledBorderLight;
+        node.DisabledBorderDark = disabledBorderDark;
+        node.DisabledForegroundLight = disabledForegroundLight;
+        node.DisabledForegroundDark = disabledForegroundDark;
+        node.DisabledOpacity = disabledOpacity;
+        node.PressedOpacity = pressedOpacity;
+        node.FontSize = fontSize;
+        node.FontWeight = fontWeight;
+        node.FontHeading = fontHeading;
         return node;
     }
 
@@ -355,14 +549,16 @@ public static class NextUI
         return node;
     }
 
-    public static NXTTabs Tabs(string key, string selection, string style, params NXTNode[] children)
+    public static NXTTabs Tabs(string key, string selection, string style, string minimizeBehavior, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(selection);
         ArgumentNullException.ThrowIfNull(style);
+        ArgumentNullException.ThrowIfNull(minimizeBehavior);
         var node = NXTFactory.Tabs(key);
         node.Selection = selection;
         node.Style = style;
+        node.MinimizeBehavior = minimizeBehavior;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -373,14 +569,17 @@ public static class NextUI
         return node;
     }
 
-    public static NXTTab Tab(string key, string title, string symbol, params NXTNode[] children)
+    public static NXTTab Tab(string key, string title, string symbol, string role, bool hidden, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(symbol);
+        ArgumentNullException.ThrowIfNull(role);
         var node = NXTFactory.Tab(key);
         node.Title = title;
         node.Symbol = symbol;
+        node.Role = role;
+        node.Hidden = hidden;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -415,7 +614,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTTheme Theme(string key, string tintLight, string tintDark, string foregroundLight, string foregroundDark, string backgroundLight, string backgroundDark, string colorScheme, string locale, string dynamicTypeSize, params NXTNode[] children)
+    public static NXTTheme Theme(string key, string tintLight, string tintDark, string foregroundLight, string foregroundDark, string backgroundLight, string backgroundDark, string colorScheme, string locale, string dynamicTypeSize, string palette, string fontName, string boldFontName, string headingFontName, string headingBoldFontName, double fontScale, double bodySize, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(tintLight);
@@ -427,6 +626,11 @@ public static class NextUI
         ArgumentNullException.ThrowIfNull(colorScheme);
         ArgumentNullException.ThrowIfNull(locale);
         ArgumentNullException.ThrowIfNull(dynamicTypeSize);
+        ArgumentNullException.ThrowIfNull(palette);
+        ArgumentNullException.ThrowIfNull(fontName);
+        ArgumentNullException.ThrowIfNull(boldFontName);
+        ArgumentNullException.ThrowIfNull(headingFontName);
+        ArgumentNullException.ThrowIfNull(headingBoldFontName);
         var node = NXTFactory.Theme(key);
         node.TintLight = tintLight;
         node.TintDark = tintDark;
@@ -437,6 +641,13 @@ public static class NextUI
         node.ColorScheme = colorScheme;
         node.Locale = locale;
         node.DynamicTypeSize = dynamicTypeSize;
+        node.Palette = palette;
+        node.FontName = fontName;
+        node.BoldFontName = boldFontName;
+        node.HeadingFontName = headingFontName;
+        node.HeadingBoldFontName = headingBoldFontName;
+        node.FontScale = fontScale;
+        node.BodySize = bodySize;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -447,7 +658,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTStyledText StyledText(string key, string value, double size, double weight, double lineHeight, string fontName, string colorLight, string colorDark)
+    public static NXTStyledText StyledText(string key, string value, double size, double weight, double lineHeight, string fontName, string colorLight, string colorDark, bool heading, bool scaled)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(value);
@@ -462,6 +673,8 @@ public static class NextUI
         node.FontName = fontName;
         node.ColorLight = colorLight;
         node.ColorDark = colorDark;
+        node.Heading = heading;
+        node.Scaled = scaled;
         return node;
     }
 
@@ -506,15 +719,43 @@ public static class NextUI
         return node;
     }
 
-    public static NXTSheet Sheet(string key, string detents, string dragIndicator, bool dismissDisabled, params NXTNode[] children)
+    public static NXTSheet Sheet(string key, string detents, string dragIndicator, bool dismissDisabled, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(detents);
         ArgumentNullException.ThrowIfNull(dragIndicator);
+        ArgumentNullException.ThrowIfNull(fillLight);
+        ArgumentNullException.ThrowIfNull(fillDark);
+        ArgumentNullException.ThrowIfNull(borderLight);
+        ArgumentNullException.ThrowIfNull(borderDark);
+        ArgumentNullException.ThrowIfNull(corners);
+        ArgumentNullException.ThrowIfNull(shadowColorLight);
+        ArgumentNullException.ThrowIfNull(shadowColorDark);
+        ArgumentNullException.ThrowIfNull(frameAlignment);
         var node = NXTFactory.Sheet(key);
         node.Detents = detents;
         node.DragIndicator = dragIndicator;
         node.DismissDisabled = dismissDisabled;
+        node.FillLight = fillLight;
+        node.FillDark = fillDark;
+        node.BorderLight = borderLight;
+        node.BorderDark = borderDark;
+        node.BorderWidth = borderWidth;
+        node.CornerRadius = cornerRadius;
+        node.Corners = corners;
+        node.ShadowColorLight = shadowColorLight;
+        node.ShadowColorDark = shadowColorDark;
+        node.ShadowRadius = shadowRadius;
+        node.ShadowOpacity = shadowOpacity;
+        node.ShadowX = shadowX;
+        node.ShadowY = shadowY;
+        node.PaddingTop = paddingTop;
+        node.PaddingLeading = paddingLeading;
+        node.PaddingBottom = paddingBottom;
+        node.PaddingTrailing = paddingTrailing;
+        node.MinHeight = minHeight;
+        node.FlexibleWidth = flexibleWidth;
+        node.FrameAlignment = frameAlignment;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -525,11 +766,39 @@ public static class NextUI
         return node;
     }
 
-    public static NXTCover Cover(string key, bool dismissDisabled, params NXTNode[] children)
+    public static NXTCover Cover(string key, bool dismissDisabled, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(fillLight);
+        ArgumentNullException.ThrowIfNull(fillDark);
+        ArgumentNullException.ThrowIfNull(borderLight);
+        ArgumentNullException.ThrowIfNull(borderDark);
+        ArgumentNullException.ThrowIfNull(corners);
+        ArgumentNullException.ThrowIfNull(shadowColorLight);
+        ArgumentNullException.ThrowIfNull(shadowColorDark);
+        ArgumentNullException.ThrowIfNull(frameAlignment);
         var node = NXTFactory.Cover(key);
         node.DismissDisabled = dismissDisabled;
+        node.FillLight = fillLight;
+        node.FillDark = fillDark;
+        node.BorderLight = borderLight;
+        node.BorderDark = borderDark;
+        node.BorderWidth = borderWidth;
+        node.CornerRadius = cornerRadius;
+        node.Corners = corners;
+        node.ShadowColorLight = shadowColorLight;
+        node.ShadowColorDark = shadowColorDark;
+        node.ShadowRadius = shadowRadius;
+        node.ShadowOpacity = shadowOpacity;
+        node.ShadowX = shadowX;
+        node.ShadowY = shadowY;
+        node.PaddingTop = paddingTop;
+        node.PaddingLeading = paddingLeading;
+        node.PaddingBottom = paddingBottom;
+        node.PaddingTrailing = paddingTrailing;
+        node.MinHeight = minHeight;
+        node.FlexibleWidth = flexibleWidth;
+        node.FrameAlignment = frameAlignment;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -560,6 +829,143 @@ public static class NextUI
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         var node = NXTFactory.Toolbar(key);
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
+        return node;
+    }
+
+    public static NXTSurface Surface(string key, string axis, double spacing, string alignment, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(axis);
+        ArgumentNullException.ThrowIfNull(alignment);
+        ArgumentNullException.ThrowIfNull(fillLight);
+        ArgumentNullException.ThrowIfNull(fillDark);
+        ArgumentNullException.ThrowIfNull(borderLight);
+        ArgumentNullException.ThrowIfNull(borderDark);
+        ArgumentNullException.ThrowIfNull(corners);
+        ArgumentNullException.ThrowIfNull(shadowColorLight);
+        ArgumentNullException.ThrowIfNull(shadowColorDark);
+        ArgumentNullException.ThrowIfNull(frameAlignment);
+        ArgumentNullException.ThrowIfNull(navigationBarBackgroundLight);
+        ArgumentNullException.ThrowIfNull(navigationBarBackgroundDark);
+        ArgumentNullException.ThrowIfNull(navigationBarColorScheme);
+        ArgumentNullException.ThrowIfNull(tabBarBackgroundLight);
+        ArgumentNullException.ThrowIfNull(tabBarBackgroundDark);
+        ArgumentNullException.ThrowIfNull(tabBarColorScheme);
+        var node = NXTFactory.Surface(key);
+        node.Axis = axis;
+        node.Spacing = spacing;
+        node.Alignment = alignment;
+        node.FillLight = fillLight;
+        node.FillDark = fillDark;
+        node.BorderLight = borderLight;
+        node.BorderDark = borderDark;
+        node.BorderWidth = borderWidth;
+        node.CornerRadius = cornerRadius;
+        node.Corners = corners;
+        node.ShadowColorLight = shadowColorLight;
+        node.ShadowColorDark = shadowColorDark;
+        node.ShadowRadius = shadowRadius;
+        node.ShadowOpacity = shadowOpacity;
+        node.ShadowX = shadowX;
+        node.ShadowY = shadowY;
+        node.PaddingTop = paddingTop;
+        node.PaddingLeading = paddingLeading;
+        node.PaddingBottom = paddingBottom;
+        node.PaddingTrailing = paddingTrailing;
+        node.MinHeight = minHeight;
+        node.FlexibleWidth = flexibleWidth;
+        node.FrameAlignment = frameAlignment;
+        node.TabBarHidden = tabBarHidden;
+        node.NavigationBarBackgroundLight = navigationBarBackgroundLight;
+        node.NavigationBarBackgroundDark = navigationBarBackgroundDark;
+        node.NavigationBarColorScheme = navigationBarColorScheme;
+        node.TabBarBackgroundLight = tabBarBackgroundLight;
+        node.TabBarBackgroundDark = tabBarBackgroundDark;
+        node.TabBarColorScheme = tabBarColorScheme;
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
+        return node;
+    }
+
+    public static NXTCircle Circle(string key, double diameter, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(fillLight);
+        ArgumentNullException.ThrowIfNull(fillDark);
+        ArgumentNullException.ThrowIfNull(borderLight);
+        ArgumentNullException.ThrowIfNull(borderDark);
+        var node = NXTFactory.Circle(key);
+        node.Diameter = diameter;
+        node.FillLight = fillLight;
+        node.FillDark = fillDark;
+        node.BorderLight = borderLight;
+        node.BorderDark = borderDark;
+        node.BorderWidth = borderWidth;
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
+        return node;
+    }
+
+    public static NXTVGrid VGrid(string key, double columns, double minimumWidth, double spacing, double rowSpacing, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        var node = NXTFactory.VGrid(key);
+        node.Columns = columns;
+        node.MinimumWidth = minimumWidth;
+        node.Spacing = spacing;
+        node.RowSpacing = rowSpacing;
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
+        return node;
+    }
+
+    public static NXTScroll Scroll(string key, string title, double spacing, double padding, string backgroundLight, string backgroundDark, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(backgroundLight);
+        ArgumentNullException.ThrowIfNull(backgroundDark);
+        ArgumentNullException.ThrowIfNull(navigationBarBackgroundLight);
+        ArgumentNullException.ThrowIfNull(navigationBarBackgroundDark);
+        ArgumentNullException.ThrowIfNull(navigationBarColorScheme);
+        ArgumentNullException.ThrowIfNull(tabBarBackgroundLight);
+        ArgumentNullException.ThrowIfNull(tabBarBackgroundDark);
+        ArgumentNullException.ThrowIfNull(tabBarColorScheme);
+        var node = NXTFactory.Scroll(key);
+        node.Title = title;
+        node.Spacing = spacing;
+        node.Padding = padding;
+        node.BackgroundLight = backgroundLight;
+        node.BackgroundDark = backgroundDark;
+        node.TabBarHidden = tabBarHidden;
+        node.NavigationBarBackgroundLight = navigationBarBackgroundLight;
+        node.NavigationBarBackgroundDark = navigationBarBackgroundDark;
+        node.NavigationBarColorScheme = navigationBarColorScheme;
+        node.TabBarBackgroundLight = tabBarBackgroundLight;
+        node.TabBarBackgroundDark = tabBarBackgroundDark;
+        node.TabBarColorScheme = tabBarColorScheme;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {

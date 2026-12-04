@@ -18,6 +18,14 @@ public static class Program
         NextApplication.Run(screen.Root);
         GC.KeepAlive(screen);
 #else
+        // UI tests pass -NextScreen styling (and -NextTheme <id>) to show the theme system sample.
+        if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "styling")
+        {
+            var styling = new StylingScreen(Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextTheme"));
+            NextApplication.Run(styling.Root);
+            GC.KeepAlive(styling);
+            return;
+        }
         // UI tests pass -NextScreen slice2 to show the slice 2 control sample instead of the shell.
         if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "slice2")
         {

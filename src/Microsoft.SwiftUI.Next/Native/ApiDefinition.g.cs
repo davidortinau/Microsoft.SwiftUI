@@ -140,6 +140,18 @@ interface NXTTextField
     [Export("isEnabled")]
     bool IsEnabled { get; set; }
 
+    [Export("placeholderColorLight")]
+    string PlaceholderColorLight { get; set; }
+
+    [Export("placeholderColorDark")]
+    string PlaceholderColorDark { get; set; }
+
+    [Export("multiline")]
+    bool Multiline { get; set; }
+
+    [Export("minHeight")]
+    double MinHeight { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
@@ -224,12 +236,63 @@ interface NXTSymbol
     [Export("name")]
     string Name { get; set; }
 
+    [Export("colorLight")]
+    string ColorLight { get; set; }
+
+    [Export("colorDark")]
+    string ColorDark { get; set; }
+
+    [Export("size")]
+    double Size { get; set; }
+
+    [Export("weight")]
+    double Weight { get; set; }
+
+    [Export("renderingMode")]
+    string RenderingMode { get; set; }
+
 }
 
 [BaseType(typeof(NXTNode))]
 [DisableDefaultCtor]
 interface NXTList
 {
+    [Export("backgroundLight")]
+    string BackgroundLight { get; set; }
+
+    [Export("backgroundDark")]
+    string BackgroundDark { get; set; }
+
+    [Export("rowBackgroundLight")]
+    string RowBackgroundLight { get; set; }
+
+    [Export("rowBackgroundDark")]
+    string RowBackgroundDark { get; set; }
+
+    [Export("rowSeparator")]
+    string RowSeparator { get; set; }
+
+    [Export("tabBarHidden")]
+    bool TabBarHidden { get; set; }
+
+    [Export("navigationBarBackgroundLight")]
+    string NavigationBarBackgroundLight { get; set; }
+
+    [Export("navigationBarBackgroundDark")]
+    string NavigationBarBackgroundDark { get; set; }
+
+    [Export("navigationBarColorScheme")]
+    string NavigationBarColorScheme { get; set; }
+
+    [Export("tabBarBackgroundLight")]
+    string TabBarBackgroundLight { get; set; }
+
+    [Export("tabBarBackgroundDark")]
+    string TabBarBackgroundDark { get; set; }
+
+    [Export("tabBarColorScheme")]
+    string TabBarColorScheme { get; set; }
+
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
@@ -259,6 +322,105 @@ interface NXTButton
 
     [Export("isEnabled")]
     bool IsEnabled { get; set; }
+
+    [Export("fillLight")]
+    string FillLight { get; set; }
+
+    [Export("fillDark")]
+    string FillDark { get; set; }
+
+    [Export("borderLight")]
+    string BorderLight { get; set; }
+
+    [Export("borderDark")]
+    string BorderDark { get; set; }
+
+    [Export("borderWidth")]
+    double BorderWidth { get; set; }
+
+    [Export("cornerRadius")]
+    double CornerRadius { get; set; }
+
+    [Export("corners")]
+    string Corners { get; set; }
+
+    [Export("shadowColorLight")]
+    string ShadowColorLight { get; set; }
+
+    [Export("shadowColorDark")]
+    string ShadowColorDark { get; set; }
+
+    [Export("shadowRadius")]
+    double ShadowRadius { get; set; }
+
+    [Export("shadowOpacity")]
+    double ShadowOpacity { get; set; }
+
+    [Export("shadowX")]
+    double ShadowX { get; set; }
+
+    [Export("shadowY")]
+    double ShadowY { get; set; }
+
+    [Export("paddingTop")]
+    double PaddingTop { get; set; }
+
+    [Export("paddingLeading")]
+    double PaddingLeading { get; set; }
+
+    [Export("paddingBottom")]
+    double PaddingBottom { get; set; }
+
+    [Export("paddingTrailing")]
+    double PaddingTrailing { get; set; }
+
+    [Export("minHeight")]
+    double MinHeight { get; set; }
+
+    [Export("flexibleWidth")]
+    bool FlexibleWidth { get; set; }
+
+    [Export("frameAlignment")]
+    string FrameAlignment { get; set; }
+
+    [Export("foregroundLight")]
+    string ForegroundLight { get; set; }
+
+    [Export("foregroundDark")]
+    string ForegroundDark { get; set; }
+
+    [Export("disabledFillLight")]
+    string DisabledFillLight { get; set; }
+
+    [Export("disabledFillDark")]
+    string DisabledFillDark { get; set; }
+
+    [Export("disabledBorderLight")]
+    string DisabledBorderLight { get; set; }
+
+    [Export("disabledBorderDark")]
+    string DisabledBorderDark { get; set; }
+
+    [Export("disabledForegroundLight")]
+    string DisabledForegroundLight { get; set; }
+
+    [Export("disabledForegroundDark")]
+    string DisabledForegroundDark { get; set; }
+
+    [Export("disabledOpacity")]
+    double DisabledOpacity { get; set; }
+
+    [Export("pressedOpacity")]
+    double PressedOpacity { get; set; }
+
+    [Export("fontSize")]
+    double FontSize { get; set; }
+
+    [Export("fontWeight")]
+    double FontWeight { get; set; }
+
+    [Export("fontHeading")]
+    bool FontHeading { get; set; }
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -305,6 +467,42 @@ interface NXTPage
     [Export("title")]
     string Title { get; set; }
 
+    [Export("backgroundLight")]
+    string BackgroundLight { get; set; }
+
+    [Export("backgroundDark")]
+    string BackgroundDark { get; set; }
+
+    [Export("rowBackgroundLight")]
+    string RowBackgroundLight { get; set; }
+
+    [Export("rowBackgroundDark")]
+    string RowBackgroundDark { get; set; }
+
+    [Export("rowSeparator")]
+    string RowSeparator { get; set; }
+
+    [Export("tabBarHidden")]
+    bool TabBarHidden { get; set; }
+
+    [Export("navigationBarBackgroundLight")]
+    string NavigationBarBackgroundLight { get; set; }
+
+    [Export("navigationBarBackgroundDark")]
+    string NavigationBarBackgroundDark { get; set; }
+
+    [Export("navigationBarColorScheme")]
+    string NavigationBarColorScheme { get; set; }
+
+    [Export("tabBarBackgroundLight")]
+    string TabBarBackgroundLight { get; set; }
+
+    [Export("tabBarBackgroundDark")]
+    string TabBarBackgroundDark { get; set; }
+
+    [Export("tabBarColorScheme")]
+    string TabBarColorScheme { get; set; }
+
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
@@ -323,6 +521,42 @@ interface NXTForm
     [Export("title")]
     string Title { get; set; }
 
+    [Export("backgroundLight")]
+    string BackgroundLight { get; set; }
+
+    [Export("backgroundDark")]
+    string BackgroundDark { get; set; }
+
+    [Export("rowBackgroundLight")]
+    string RowBackgroundLight { get; set; }
+
+    [Export("rowBackgroundDark")]
+    string RowBackgroundDark { get; set; }
+
+    [Export("rowSeparator")]
+    string RowSeparator { get; set; }
+
+    [Export("tabBarHidden")]
+    bool TabBarHidden { get; set; }
+
+    [Export("navigationBarBackgroundLight")]
+    string NavigationBarBackgroundLight { get; set; }
+
+    [Export("navigationBarBackgroundDark")]
+    string NavigationBarBackgroundDark { get; set; }
+
+    [Export("navigationBarColorScheme")]
+    string NavigationBarColorScheme { get; set; }
+
+    [Export("tabBarBackgroundLight")]
+    string TabBarBackgroundLight { get; set; }
+
+    [Export("tabBarBackgroundDark")]
+    string TabBarBackgroundDark { get; set; }
+
+    [Export("tabBarColorScheme")]
+    string TabBarColorScheme { get; set; }
+
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
@@ -340,6 +574,30 @@ interface NXTSection
 {
     [Export("title")]
     string Title { get; set; }
+
+    [Export("headerSize")]
+    double HeaderSize { get; set; }
+
+    [Export("headerWeight")]
+    double HeaderWeight { get; set; }
+
+    [Export("headerHeading")]
+    bool HeaderHeading { get; set; }
+
+    [Export("headerColorLight")]
+    string HeaderColorLight { get; set; }
+
+    [Export("headerColorDark")]
+    string HeaderColorDark { get; set; }
+
+    [Export("rowBackgroundLight")]
+    string RowBackgroundLight { get; set; }
+
+    [Export("rowBackgroundDark")]
+    string RowBackgroundDark { get; set; }
+
+    [Export("rowSeparator")]
+    string RowSeparator { get; set; }
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -467,6 +725,105 @@ interface NXTActionButton
     [Export("fullWidth")]
     bool FullWidth { get; set; }
 
+    [Export("fillLight")]
+    string FillLight { get; set; }
+
+    [Export("fillDark")]
+    string FillDark { get; set; }
+
+    [Export("borderLight")]
+    string BorderLight { get; set; }
+
+    [Export("borderDark")]
+    string BorderDark { get; set; }
+
+    [Export("borderWidth")]
+    double BorderWidth { get; set; }
+
+    [Export("cornerRadius")]
+    double CornerRadius { get; set; }
+
+    [Export("corners")]
+    string Corners { get; set; }
+
+    [Export("shadowColorLight")]
+    string ShadowColorLight { get; set; }
+
+    [Export("shadowColorDark")]
+    string ShadowColorDark { get; set; }
+
+    [Export("shadowRadius")]
+    double ShadowRadius { get; set; }
+
+    [Export("shadowOpacity")]
+    double ShadowOpacity { get; set; }
+
+    [Export("shadowX")]
+    double ShadowX { get; set; }
+
+    [Export("shadowY")]
+    double ShadowY { get; set; }
+
+    [Export("paddingTop")]
+    double PaddingTop { get; set; }
+
+    [Export("paddingLeading")]
+    double PaddingLeading { get; set; }
+
+    [Export("paddingBottom")]
+    double PaddingBottom { get; set; }
+
+    [Export("paddingTrailing")]
+    double PaddingTrailing { get; set; }
+
+    [Export("minHeight")]
+    double MinHeight { get; set; }
+
+    [Export("flexibleWidth")]
+    bool FlexibleWidth { get; set; }
+
+    [Export("frameAlignment")]
+    string FrameAlignment { get; set; }
+
+    [Export("foregroundLight")]
+    string ForegroundLight { get; set; }
+
+    [Export("foregroundDark")]
+    string ForegroundDark { get; set; }
+
+    [Export("disabledFillLight")]
+    string DisabledFillLight { get; set; }
+
+    [Export("disabledFillDark")]
+    string DisabledFillDark { get; set; }
+
+    [Export("disabledBorderLight")]
+    string DisabledBorderLight { get; set; }
+
+    [Export("disabledBorderDark")]
+    string DisabledBorderDark { get; set; }
+
+    [Export("disabledForegroundLight")]
+    string DisabledForegroundLight { get; set; }
+
+    [Export("disabledForegroundDark")]
+    string DisabledForegroundDark { get; set; }
+
+    [Export("disabledOpacity")]
+    double DisabledOpacity { get; set; }
+
+    [Export("pressedOpacity")]
+    double PressedOpacity { get; set; }
+
+    [Export("fontSize")]
+    double FontSize { get; set; }
+
+    [Export("fontWeight")]
+    double FontWeight { get; set; }
+
+    [Export("fontHeading")]
+    bool FontHeading { get; set; }
+
     [Export("setAction:")]
     void SetAction(Action action);
 
@@ -506,6 +863,9 @@ interface NXTTabs
     [Export("style")]
     string Style { get; set; }
 
+    [Export("minimizeBehavior")]
+    string MinimizeBehavior { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
@@ -529,6 +889,12 @@ interface NXTTab
 
     [Export("symbol")]
     string Symbol { get; set; }
+
+    [Export("role")]
+    string Role { get; set; }
+
+    [Export("hidden")]
+    bool Hidden { get; set; }
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -614,6 +980,27 @@ interface NXTTheme
     [Export("dynamicTypeSize")]
     string DynamicTypeSize { get; set; }
 
+    [Export("palette")]
+    string Palette { get; set; }
+
+    [Export("fontName")]
+    string FontName { get; set; }
+
+    [Export("boldFontName")]
+    string BoldFontName { get; set; }
+
+    [Export("headingFontName")]
+    string HeadingFontName { get; set; }
+
+    [Export("headingBoldFontName")]
+    string HeadingBoldFontName { get; set; }
+
+    [Export("fontScale")]
+    double FontScale { get; set; }
+
+    [Export("bodySize")]
+    double BodySize { get; set; }
+
     [Export("setDynamicTypeChanged:")]
     void SetDynamicTypeChanged(Action<string> handler);
 
@@ -655,6 +1042,12 @@ interface NXTStyledText
 
     [Export("colorDark")]
     string ColorDark { get; set; }
+
+    [Export("heading")]
+    bool Heading { get; set; }
+
+    [Export("scaled")]
+    bool Scaled { get; set; }
 
 }
 
@@ -737,6 +1130,66 @@ interface NXTSheet
     [Export("dismissDisabled")]
     bool DismissDisabled { get; set; }
 
+    [Export("fillLight")]
+    string FillLight { get; set; }
+
+    [Export("fillDark")]
+    string FillDark { get; set; }
+
+    [Export("borderLight")]
+    string BorderLight { get; set; }
+
+    [Export("borderDark")]
+    string BorderDark { get; set; }
+
+    [Export("borderWidth")]
+    double BorderWidth { get; set; }
+
+    [Export("cornerRadius")]
+    double CornerRadius { get; set; }
+
+    [Export("corners")]
+    string Corners { get; set; }
+
+    [Export("shadowColorLight")]
+    string ShadowColorLight { get; set; }
+
+    [Export("shadowColorDark")]
+    string ShadowColorDark { get; set; }
+
+    [Export("shadowRadius")]
+    double ShadowRadius { get; set; }
+
+    [Export("shadowOpacity")]
+    double ShadowOpacity { get; set; }
+
+    [Export("shadowX")]
+    double ShadowX { get; set; }
+
+    [Export("shadowY")]
+    double ShadowY { get; set; }
+
+    [Export("paddingTop")]
+    double PaddingTop { get; set; }
+
+    [Export("paddingLeading")]
+    double PaddingLeading { get; set; }
+
+    [Export("paddingBottom")]
+    double PaddingBottom { get; set; }
+
+    [Export("paddingTrailing")]
+    double PaddingTrailing { get; set; }
+
+    [Export("minHeight")]
+    double MinHeight { get; set; }
+
+    [Export("flexibleWidth")]
+    bool FlexibleWidth { get; set; }
+
+    [Export("frameAlignment")]
+    string FrameAlignment { get; set; }
+
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
 
@@ -760,6 +1213,66 @@ interface NXTCover
 {
     [Export("dismissDisabled")]
     bool DismissDisabled { get; set; }
+
+    [Export("fillLight")]
+    string FillLight { get; set; }
+
+    [Export("fillDark")]
+    string FillDark { get; set; }
+
+    [Export("borderLight")]
+    string BorderLight { get; set; }
+
+    [Export("borderDark")]
+    string BorderDark { get; set; }
+
+    [Export("borderWidth")]
+    double BorderWidth { get; set; }
+
+    [Export("cornerRadius")]
+    double CornerRadius { get; set; }
+
+    [Export("corners")]
+    string Corners { get; set; }
+
+    [Export("shadowColorLight")]
+    string ShadowColorLight { get; set; }
+
+    [Export("shadowColorDark")]
+    string ShadowColorDark { get; set; }
+
+    [Export("shadowRadius")]
+    double ShadowRadius { get; set; }
+
+    [Export("shadowOpacity")]
+    double ShadowOpacity { get; set; }
+
+    [Export("shadowX")]
+    double ShadowX { get; set; }
+
+    [Export("shadowY")]
+    double ShadowY { get; set; }
+
+    [Export("paddingTop")]
+    double PaddingTop { get; set; }
+
+    [Export("paddingLeading")]
+    double PaddingLeading { get; set; }
+
+    [Export("paddingBottom")]
+    double PaddingBottom { get; set; }
+
+    [Export("paddingTrailing")]
+    double PaddingTrailing { get; set; }
+
+    [Export("minHeight")]
+    double MinHeight { get; set; }
+
+    [Export("flexibleWidth")]
+    bool FlexibleWidth { get; set; }
+
+    [Export("frameAlignment")]
+    string FrameAlignment { get; set; }
 
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
@@ -800,6 +1313,222 @@ interface NXTToolbarItem
 [DisableDefaultCtor]
 interface NXTToolbar
 {
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTSurface
+{
+    [Export("axis")]
+    string Axis { get; set; }
+
+    [Export("spacing")]
+    double Spacing { get; set; }
+
+    [Export("alignment")]
+    string Alignment { get; set; }
+
+    [Export("fillLight")]
+    string FillLight { get; set; }
+
+    [Export("fillDark")]
+    string FillDark { get; set; }
+
+    [Export("borderLight")]
+    string BorderLight { get; set; }
+
+    [Export("borderDark")]
+    string BorderDark { get; set; }
+
+    [Export("borderWidth")]
+    double BorderWidth { get; set; }
+
+    [Export("cornerRadius")]
+    double CornerRadius { get; set; }
+
+    [Export("corners")]
+    string Corners { get; set; }
+
+    [Export("shadowColorLight")]
+    string ShadowColorLight { get; set; }
+
+    [Export("shadowColorDark")]
+    string ShadowColorDark { get; set; }
+
+    [Export("shadowRadius")]
+    double ShadowRadius { get; set; }
+
+    [Export("shadowOpacity")]
+    double ShadowOpacity { get; set; }
+
+    [Export("shadowX")]
+    double ShadowX { get; set; }
+
+    [Export("shadowY")]
+    double ShadowY { get; set; }
+
+    [Export("paddingTop")]
+    double PaddingTop { get; set; }
+
+    [Export("paddingLeading")]
+    double PaddingLeading { get; set; }
+
+    [Export("paddingBottom")]
+    double PaddingBottom { get; set; }
+
+    [Export("paddingTrailing")]
+    double PaddingTrailing { get; set; }
+
+    [Export("minHeight")]
+    double MinHeight { get; set; }
+
+    [Export("flexibleWidth")]
+    bool FlexibleWidth { get; set; }
+
+    [Export("frameAlignment")]
+    string FrameAlignment { get; set; }
+
+    [Export("tabBarHidden")]
+    bool TabBarHidden { get; set; }
+
+    [Export("navigationBarBackgroundLight")]
+    string NavigationBarBackgroundLight { get; set; }
+
+    [Export("navigationBarBackgroundDark")]
+    string NavigationBarBackgroundDark { get; set; }
+
+    [Export("navigationBarColorScheme")]
+    string NavigationBarColorScheme { get; set; }
+
+    [Export("tabBarBackgroundLight")]
+    string TabBarBackgroundLight { get; set; }
+
+    [Export("tabBarBackgroundDark")]
+    string TabBarBackgroundDark { get; set; }
+
+    [Export("tabBarColorScheme")]
+    string TabBarColorScheme { get; set; }
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTCircle
+{
+    [Export("diameter")]
+    double Diameter { get; set; }
+
+    [Export("fillLight")]
+    string FillLight { get; set; }
+
+    [Export("fillDark")]
+    string FillDark { get; set; }
+
+    [Export("borderLight")]
+    string BorderLight { get; set; }
+
+    [Export("borderDark")]
+    string BorderDark { get; set; }
+
+    [Export("borderWidth")]
+    double BorderWidth { get; set; }
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTVGrid
+{
+    [Export("columns")]
+    double Columns { get; set; }
+
+    [Export("minimumWidth")]
+    double MinimumWidth { get; set; }
+
+    [Export("spacing")]
+    double Spacing { get; set; }
+
+    [Export("rowSpacing")]
+    double RowSpacing { get; set; }
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTScroll
+{
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("spacing")]
+    double Spacing { get; set; }
+
+    [Export("padding")]
+    double Padding { get; set; }
+
+    [Export("backgroundLight")]
+    string BackgroundLight { get; set; }
+
+    [Export("backgroundDark")]
+    string BackgroundDark { get; set; }
+
+    [Export("tabBarHidden")]
+    bool TabBarHidden { get; set; }
+
+    [Export("navigationBarBackgroundLight")]
+    string NavigationBarBackgroundLight { get; set; }
+
+    [Export("navigationBarBackgroundDark")]
+    string NavigationBarBackgroundDark { get; set; }
+
+    [Export("navigationBarColorScheme")]
+    string NavigationBarColorScheme { get; set; }
+
+    [Export("tabBarBackgroundLight")]
+    string TabBarBackgroundLight { get; set; }
+
+    [Export("tabBarBackgroundDark")]
+    string TabBarBackgroundDark { get; set; }
+
+    [Export("tabBarColorScheme")]
+    string TabBarColorScheme { get; set; }
+
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
@@ -921,6 +1650,18 @@ interface NXTFactory
 
     [Static, Export("toolbarWithKey:")]
     NXTToolbar Toolbar(string key);
+
+    [Static, Export("surfaceWithKey:")]
+    NXTSurface Surface(string key);
+
+    [Static, Export("circleWithKey:")]
+    NXTCircle Circle(string key);
+
+    [Static, Export("vGridWithKey:")]
+    NXTVGrid VGrid(string key);
+
+    [Static, Export("scrollWithKey:")]
+    NXTScroll Scroll(string key);
 
 }
 

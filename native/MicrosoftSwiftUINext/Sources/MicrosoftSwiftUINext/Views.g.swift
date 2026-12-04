@@ -190,6 +190,10 @@ public final class NXTTextField: NXTNode {
     @objc public var placeholder: String = ""
     @objc public var value: String = ""
     @objc public var isEnabled: Bool = true
+    @objc public var placeholderColorLight: String = ""
+    @objc public var placeholderColorDark: String = ""
+    @objc public var multiline: Bool = false
+    @objc public var minHeight: Double = 0.0
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
@@ -199,11 +203,19 @@ public final class NXTTextField: NXTNode {
 
 private struct NXTTextFieldView: View {
     let model: NXTTextField
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.nextPalette) private var palette
+    private var prompt: Text? {
+        palette.color(model.placeholderColorLight, model.placeholderColorDark, scheme).map { Text(verbatim: model.placeholder).foregroundStyle($0) }
+    }
     var body: some View {
-        TextField(model.placeholder, text: Binding(
+        TextField(text: Binding(
             get: { model.value },
             set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }
-        ))
+        ), prompt: prompt, axis: model.multiline ? .vertical : .horizontal) {
+            Text(verbatim: model.placeholder)
+        }
+        .frame(minHeight: model.minHeight > 0 ? model.minHeight : nil, alignment: .topLeading)
         .disabled(!model.isEnabled)
         .accessibilityIdentifier(model.key)
     }
@@ -423,19 +435,49 @@ private struct NXTSpacerView: View {
 @Observable
 public final class NXTSymbol: NXTNode {
     @objc public var name: String = ""
+    @objc public var colorLight: String = ""
+    @objc public var colorDark: String = ""
+    @objc public var size: Double = 0.0
+    @objc public var weight: Double = 400.0
+    @objc public var renderingMode: String = ""
 }
 
 private struct NXTSymbolView: View {
     let model: NXTSymbol
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.nextPalette) private var palette
+    private var renderingMode: SymbolRenderingMode? {
+        switch model.renderingMode {
+        case "monochrome": return .monochrome
+        case "hierarchical": return .hierarchical
+        case "multicolor": return .multicolor
+        case "palette": return .palette
+        default: return nil
+        }
+    }
     var body: some View {
         Image(systemName: model.name)
-            .foregroundStyle(.secondary)
+            .symbolRenderingMode(renderingMode)
+            .font(model.size > 0 ? .system(size: model.size, weight: nextFontWeight(model.weight)) : nil)
+            .foregroundStyle(palette.color(model.colorLight, model.colorDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary))
     }
 }
 
 @objc(NXTList)
 @Observable
-public final class NXTList: NXTNode {
+public final class NXTList: NXTNode, NextRowsModel, NextPageModel {
+    @objc public var backgroundLight: String = ""
+    @objc public var backgroundDark: String = ""
+    @objc public var rowBackgroundLight: String = ""
+    @objc public var rowBackgroundDark: String = ""
+    @objc public var rowSeparator: String = ""
+    @objc public var tabBarHidden: Bool = false
+    @objc public var navigationBarBackgroundLight: String = ""
+    @objc public var navigationBarBackgroundDark: String = ""
+    @objc public var navigationBarColorScheme: String = ""
+    @objc public var tabBarBackgroundLight: String = ""
+    @objc public var tabBarBackgroundDark: String = ""
+    @objc public var tabBarColorScheme: String = ""
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -480,25 +522,65 @@ public final class NXTList: NXTNode {
 
 private struct NXTListView: View {
     let model: NXTList
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.nextPalette) private var palette
+    private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) }
     var body: some View {
         List {
             ForEach(model.children, id: \.key) { child in
-                nextRender(child)
+                nextRender(child).nextRow(rowColor, separator: model.rowSeparator)
             }
         }
         .listStyle(.plain)
         .accessibilityIdentifier(model.key)
+        .nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))
+        .environment(\.nextRowBackground, rowColor)
+        .environment(\.nextRowSeparator, model.rowSeparator)
+        .nextPage(model)
     }
 }
 
 @objc(NXTButton)
 @Observable
-public final class NXTButton: NXTNode {
+public final class NXTButton: NXTNode, NextBoxModel, NextButtonBoxModel {
     @objc public var style: String = "plain"
     @objc public var role: String = ""
     @objc public var tintLight: String = ""
     @objc public var tintDark: String = ""
     @objc public var isEnabled: Bool = true
+    @objc public var fillLight: String = ""
+    @objc public var fillDark: String = ""
+    @objc public var borderLight: String = ""
+    @objc public var borderDark: String = ""
+    @objc public var borderWidth: Double = 0.0
+    @objc public var cornerRadius: Double = 0.0
+    @objc public var corners: String = ""
+    @objc public var shadowColorLight: String = ""
+    @objc public var shadowColorDark: String = ""
+    @objc public var shadowRadius: Double = 0.0
+    @objc public var shadowOpacity: Double = 1.0
+    @objc public var shadowX: Double = 0.0
+    @objc public var shadowY: Double = 0.0
+    @objc public var paddingTop: Double = 0.0
+    @objc public var paddingLeading: Double = 0.0
+    @objc public var paddingBottom: Double = 0.0
+    @objc public var paddingTrailing: Double = 0.0
+    @objc public var minHeight: Double = 0.0
+    @objc public var flexibleWidth: Bool = false
+    @objc public var frameAlignment: String = "leading"
+    @objc public var foregroundLight: String = ""
+    @objc public var foregroundDark: String = ""
+    @objc public var disabledFillLight: String = ""
+    @objc public var disabledFillDark: String = ""
+    @objc public var disabledBorderLight: String = ""
+    @objc public var disabledBorderDark: String = ""
+    @objc public var disabledForegroundLight: String = ""
+    @objc public var disabledForegroundDark: String = ""
+    @objc public var disabledOpacity: Double = 1.0
+    @objc public var pressedOpacity: Double = 0.85
+    @objc public var fontSize: Double = 0.0
+    @objc public var fontWeight: Double = 0.0
+    @objc public var fontHeading: Bool = false
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -549,6 +631,7 @@ public final class NXTButton: NXTNode {
 
 private struct NXTButtonView: View {
     let model: NXTButton
+    @Environment(\.nextPalette) private var palette
     @Environment(\.colorScheme) private var scheme
     var body: some View {
         Button(role: nextButtonRole(model.role)) {
@@ -559,8 +642,8 @@ private struct NXTButtonView: View {
                     .contentShape(Rectangle())
             }
         }
-        .nextButtonStyle(model.style)
-        .nextTint(Color.next(model.tintLight, model.tintDark, scheme))
+        .nextButtonStyle(model.style, box: model)
+        .nextTint(palette.color(model.tintLight, model.tintDark, scheme))
         .disabled(!model.isEnabled)
         .accessibilityIdentifier(model.key)
     }
@@ -644,8 +727,20 @@ private struct NXTNavigationView: View {
 
 @objc(NXTPage)
 @Observable
-public final class NXTPage: NXTNode {
+public final class NXTPage: NXTNode, NextRowsModel, NextPageModel {
     @objc public var title: String = ""
+    @objc public var backgroundLight: String = ""
+    @objc public var backgroundDark: String = ""
+    @objc public var rowBackgroundLight: String = ""
+    @objc public var rowBackgroundDark: String = ""
+    @objc public var rowSeparator: String = ""
+    @objc public var tabBarHidden: Bool = false
+    @objc public var navigationBarBackgroundLight: String = ""
+    @objc public var navigationBarBackgroundDark: String = ""
+    @objc public var navigationBarColorScheme: String = ""
+    @objc public var tabBarBackgroundLight: String = ""
+    @objc public var tabBarBackgroundDark: String = ""
+    @objc public var tabBarColorScheme: String = ""
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -690,21 +785,40 @@ public final class NXTPage: NXTNode {
 
 private struct NXTPageView: View {
     let model: NXTPage
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.nextPalette) private var palette
+    private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) }
     var body: some View {
         List {
             ForEach(model.children, id: \.key) { child in
-                nextRender(child)
+                nextRender(child).nextRow(rowColor, separator: model.rowSeparator)
             }
         }
         .navigationTitle(model.title)
         .accessibilityIdentifier(model.key)
+        .nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))
+        .environment(\.nextRowBackground, rowColor)
+        .environment(\.nextRowSeparator, model.rowSeparator)
+        .nextPage(model)
     }
 }
 
 @objc(NXTForm)
 @Observable
-public final class NXTForm: NXTNode {
+public final class NXTForm: NXTNode, NextRowsModel, NextPageModel {
     @objc public var title: String = ""
+    @objc public var backgroundLight: String = ""
+    @objc public var backgroundDark: String = ""
+    @objc public var rowBackgroundLight: String = ""
+    @objc public var rowBackgroundDark: String = ""
+    @objc public var rowSeparator: String = ""
+    @objc public var tabBarHidden: Bool = false
+    @objc public var navigationBarBackgroundLight: String = ""
+    @objc public var navigationBarBackgroundDark: String = ""
+    @objc public var navigationBarColorScheme: String = ""
+    @objc public var tabBarBackgroundLight: String = ""
+    @objc public var tabBarBackgroundDark: String = ""
+    @objc public var tabBarColorScheme: String = ""
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -749,22 +863,37 @@ public final class NXTForm: NXTNode {
 
 private struct NXTFormView: View {
     let model: NXTForm
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.nextPalette) private var palette
+    private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) }
     var body: some View {
         Form {
             ForEach(model.children, id: \.key) { child in
-                nextRender(child)
+                nextRender(child).nextRow(rowColor, separator: model.rowSeparator)
             }
         }
         .formStyle(.grouped)
         .navigationTitle(model.title)
         .accessibilityIdentifier(model.key)
+        .nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))
+        .environment(\.nextRowBackground, rowColor)
+        .environment(\.nextRowSeparator, model.rowSeparator)
+        .nextPage(model)
     }
 }
 
 @objc(NXTSection)
 @Observable
-public final class NXTSection: NXTNode {
+public final class NXTSection: NXTNode, NextRowsModel {
     @objc public var title: String = ""
+    @objc public var headerSize: Double = 0.0
+    @objc public var headerWeight: Double = 400.0
+    @objc public var headerHeading: Bool = false
+    @objc public var headerColorLight: String = ""
+    @objc public var headerColorDark: String = ""
+    @objc public var rowBackgroundLight: String = ""
+    @objc public var rowBackgroundDark: String = ""
+    @objc public var rowSeparator: String = ""
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -809,14 +938,27 @@ public final class NXTSection: NXTNode {
 
 private struct NXTSectionView: View {
     let model: NXTSection
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.nextPalette) private var palette
+    @Environment(\.nextTypography) private var typography
+    @Environment(\.dynamicTypeSize) private var dynamicType
+    @Environment(\.nextRowBackground) private var inheritedRow
+    @Environment(\.nextRowSeparator) private var inheritedSeparator
+    private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) ?? inheritedRow }
+    private var separator: String { model.rowSeparator.isEmpty ? inheritedSeparator : model.rowSeparator }
+    private var headerColor: AnyShapeStyle {
+        palette.color(model.headerColorLight, model.headerColorDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary)
+    }
     var body: some View {
         Section {
             ForEach(model.children, id: \.key) { child in
-                nextRender(child)
+                nextRender(child).nextRow(rowColor, separator: separator)
             }
         } header: {
             if !model.title.isEmpty {
                 Text(verbatim: model.title)
+                    .font(model.headerSize > 0 ? typography.font(size: model.headerSize, weight: model.headerWeight, heading: model.headerHeading, dynamicType: dynamicType) : nil)
+                    .foregroundStyle(headerColor)
             }
         }
     }
@@ -935,6 +1077,7 @@ public final class NXTProgress: NXTNode {
 
 private struct NXTProgressView: View {
     let model: NXTProgress
+    @Environment(\.nextPalette) private var palette
     @Environment(\.colorScheme) private var scheme
     private var total: Double { model.total > 0 ? model.total : 1 }
     var body: some View {
@@ -948,14 +1091,14 @@ private struct NXTProgressView: View {
                 ProgressView(model.title)
             }
         }
-        .nextTint(Color.next(model.tintLight, model.tintDark, scheme))
+        .nextTint(palette.color(model.tintLight, model.tintDark, scheme))
         .accessibilityIdentifier(model.key)
     }
 }
 
 @objc(NXTActionButton)
 @Observable
-public final class NXTActionButton: NXTNode {
+public final class NXTActionButton: NXTNode, NextBoxModel, NextButtonBoxModel {
     @objc public var title: String = ""
     @objc public var symbol: String = ""
     @objc public var isEnabled: Bool = true
@@ -965,6 +1108,39 @@ public final class NXTActionButton: NXTNode {
     @objc public var tintDark: String = ""
     @objc public var controlSize: String = "regular"
     @objc public var fullWidth: Bool = false
+    @objc public var fillLight: String = ""
+    @objc public var fillDark: String = ""
+    @objc public var borderLight: String = ""
+    @objc public var borderDark: String = ""
+    @objc public var borderWidth: Double = 0.0
+    @objc public var cornerRadius: Double = 0.0
+    @objc public var corners: String = ""
+    @objc public var shadowColorLight: String = ""
+    @objc public var shadowColorDark: String = ""
+    @objc public var shadowRadius: Double = 0.0
+    @objc public var shadowOpacity: Double = 1.0
+    @objc public var shadowX: Double = 0.0
+    @objc public var shadowY: Double = 0.0
+    @objc public var paddingTop: Double = 0.0
+    @objc public var paddingLeading: Double = 0.0
+    @objc public var paddingBottom: Double = 0.0
+    @objc public var paddingTrailing: Double = 0.0
+    @objc public var minHeight: Double = 0.0
+    @objc public var flexibleWidth: Bool = false
+    @objc public var frameAlignment: String = "leading"
+    @objc public var foregroundLight: String = ""
+    @objc public var foregroundDark: String = ""
+    @objc public var disabledFillLight: String = ""
+    @objc public var disabledFillDark: String = ""
+    @objc public var disabledBorderLight: String = ""
+    @objc public var disabledBorderDark: String = ""
+    @objc public var disabledForegroundLight: String = ""
+    @objc public var disabledForegroundDark: String = ""
+    @objc public var disabledOpacity: Double = 1.0
+    @objc public var pressedOpacity: Double = 0.85
+    @objc public var fontSize: Double = 0.0
+    @objc public var fontWeight: Double = 0.0
+    @objc public var fontHeading: Bool = false
     @ObservationIgnored var action: (() -> Void)?
 
     @objc(setAction:)
@@ -975,6 +1151,7 @@ public final class NXTActionButton: NXTNode {
 
 private struct NXTActionButtonView: View {
     let model: NXTActionButton
+    @Environment(\.nextPalette) private var palette
     @Environment(\.colorScheme) private var scheme
     var body: some View {
         Button(role: nextButtonRole(model.role)) {
@@ -990,9 +1167,9 @@ private struct NXTActionButtonView: View {
             .frame(maxWidth: model.fullWidth ? .infinity : nil)
             .nextButtonLabel(style: model.style, role: model.role, enabled: model.isEnabled)
         }
-        .nextButtonStyle(model.style)
+        .nextButtonStyle(model.style, box: model)
         .nextControlSize(model.controlSize)
-        .nextTint(Color.next(model.tintLight, model.tintDark, scheme))
+        .nextTint(palette.color(model.tintLight, model.tintDark, scheme))
         .disabled(!model.isEnabled)
         .accessibilityIdentifier(model.key)
     }
@@ -1110,6 +1287,7 @@ private struct NXTNavigationStackView: View {
 public final class NXTTabs: NXTNode {
     @objc public var selection: String = ""
     @objc public var style: String = "automatic"
+    @objc public var minimizeBehavior: String = ""
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
@@ -1165,11 +1343,13 @@ private struct NXTTabsView: View {
     private var tabs: some View {
         TabView(selection: selection) {
             ForEach(model.children.compactMap { $0 as? NXTTab }, id: \.key) { tab in
-                Tab(tab.title, systemImage: tab.symbol, value: tab.key) {
+                Tab(tab.title, systemImage: tab.symbol, value: tab.key, role: tab.role == "search" ? .search : nil) {
                     ForEach(tab.children, id: \.key) { child in
                         nextRender(child)
                     }
                 }
+                .hidden(tab.hidden)
+                .accessibilityIdentifier(tab.key)
             }
         }
     }
@@ -1181,6 +1361,7 @@ private struct NXTTabsView: View {
             default: tabs.tabViewStyle(.automatic)
             }
         }
+        .nextTabBarMinimize(model.minimizeBehavior)
     }
 }
 
@@ -1189,6 +1370,8 @@ private struct NXTTabsView: View {
 public final class NXTTab: NXTNode {
     @objc public var title: String = ""
     @objc public var symbol: String = ""
+    @objc public var role: String = ""
+    @objc public var hidden: Bool = false
     public private(set) var children: [NXTNode] = []
 
     @objc(addChild:)
@@ -1386,6 +1569,13 @@ public final class NXTTheme: NXTNode {
     @objc public var colorScheme: String = "system"
     @objc public var locale: String = ""
     @objc public var dynamicTypeSize: String = ""
+    @objc public var palette: String = ""
+    @objc public var fontName: String = ""
+    @objc public var boldFontName: String = ""
+    @objc public var headingFontName: String = ""
+    @objc public var headingBoldFontName: String = ""
+    @objc public var fontScale: Double = 1.0
+    @objc public var bodySize: Double = 17.0
     @ObservationIgnored var dynamicTypeChanged: ((String) -> Void)?
     @objc(setDynamicTypeChanged:)
     public func setDynamicTypeChanged(_ handler: @escaping (String) -> Void) {
@@ -1453,6 +1643,12 @@ private struct NXTThemeView: View {
     private var preferredScheme: ColorScheme? {
         model.colorScheme == "light" ? .light : model.colorScheme == "dark" ? .dark : nil
     }
+    private var ownPalette: NextPalette { NextPalette(model.palette) }
+    private var typography: NextTypography {
+        NextTypography(regular: model.fontName, bold: model.boldFontName, heading: model.headingFontName,
+                       headingBold: model.headingBoldFontName, scale: model.fontScale, bodySize: model.bodySize)
+    }
+    private var dynamicType: DynamicTypeSize { nextDynamicTypeSize(model.dynamicTypeSize) ?? systemDynamicType }
     var body: some View {
         VStack(spacing: 0) {
             ForEach(model.children, id: \.key) { child in
@@ -1460,12 +1656,15 @@ private struct NXTThemeView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .nextForeground(Color.next(model.foregroundLight, model.foregroundDark, scheme))
-        .tint(Color.next(model.tintLight, model.tintDark, scheme))
-        .nextBackground(Color.next(model.backgroundLight, model.backgroundDark, scheme))
+        .font(typography.isSet ? typography.font(size: 0, dynamicType: dynamicType) : nil)
+        .environment(\.nextPalette, ownPalette)
+        .environment(\.nextTypography, typography)
+        .nextForeground(ownPalette.color(model.foregroundLight, model.foregroundDark, scheme))
+        .tint(ownPalette.color(model.tintLight, model.tintDark, scheme))
+        .nextBackground(ownPalette.color(model.backgroundLight, model.backgroundDark, scheme))
         .preferredColorScheme(preferredScheme)
         .environment(\.locale, model.locale.isEmpty ? Locale.current : Locale(identifier: model.locale))
-        .dynamicTypeSize(nextDynamicTypeSize(model.dynamicTypeSize) ?? systemDynamicType)
+        .dynamicTypeSize(dynamicType)
         .onGeometryChange(for: Double.self) { $0.size.width } action: { model.widthChanged?($0) }
         .onChange(of: systemDynamicType, initial: true) { _, size in
             model.dynamicTypeChanged?(nextDynamicTypeName(size))
@@ -1483,35 +1682,28 @@ public final class NXTStyledText: NXTNode {
     @objc public var fontName: String = ""
     @objc public var colorLight: String = ""
     @objc public var colorDark: String = ""
+    @objc public var heading: Bool = false
+    @objc public var scaled: Bool = false
 }
 
 private struct NXTStyledTextView: View {
     let model: NXTStyledText
+    @Environment(\.nextTypography) private var typography
+    @Environment(\.dynamicTypeSize) private var dynamicType
+    @Environment(\.nextPalette) private var palette
     @Environment(\.colorScheme) private var scheme
     // C# computes the size from its own type scale (SourceUiStyle); the system does not scale it again.
-    private var font: Font {
-        if model.size <= 0 { return .body }
-        if !model.fontName.isEmpty { return .custom(model.fontName, fixedSize: model.size) }
-        return .system(size: model.size, weight: Self.weight(model.weight))
-    }
-    private static func weight(_ value: Double) -> Font.Weight {
-        switch value {
-        case ..<150: return .ultraLight
-        case ..<250: return .thin
-        case ..<350: return .light
-        case ..<450: return .regular
-        case ..<550: return .medium
-        case ..<650: return .semibold
-        case ..<750: return .bold
-        case ..<850: return .heavy
-        default: return .black
-        }
+    private var points: Double { model.scaled ? typography.size(model.size, dynamicType) : model.size }
+    private var font: Font? {
+        if model.size <= 0 { return nil }
+        if !model.fontName.isEmpty { return .custom(model.fontName, fixedSize: points) }
+        return typography.font(points: points, weight: model.weight, heading: model.heading)
     }
     var body: some View {
         Text(verbatim: model.value)
             .font(font)
-            .lineSpacing(model.size > 0 && model.lineHeight > 1 ? model.size * (model.lineHeight - 1) : 0)
-            .nextForeground(Color.next(model.colorLight, model.colorDark, scheme))
+            .lineSpacing(model.size > 0 && model.lineHeight > 1 ? points * (model.lineHeight - 1) : 0)
+            .nextForeground(palette.color(model.colorLight, model.colorDark, scheme))
             .accessibilityIdentifier(model.key)
     }
 }
@@ -1533,6 +1725,7 @@ public final class NXTGauge: NXTNode {
 
 private struct NXTGaugeView: View {
     let model: NXTGauge
+    @Environment(\.nextPalette) private var palette
     @Environment(\.colorScheme) private var scheme
     private var upper: Double { max(model.maximum, model.minimum + 0.000001) }
     private var value: Double { min(max(model.value, model.minimum), upper) }
@@ -1552,7 +1745,7 @@ private struct NXTGaugeView: View {
             default: gauge.gaugeStyle(NextRingGaugeStyle(size: model.size, lineWidth: model.lineWidth))
             }
         }
-        .nextTint(Color.next(model.tintLight, model.tintDark, scheme))
+        .nextTint(palette.color(model.tintLight, model.tintDark, scheme))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(model.title)
         .accessibilityValue(model.valueLabel.isEmpty ? "\(Int(((value - model.minimum) / (upper - model.minimum) * 100).rounded())) percent" : model.valueLabel)
@@ -1621,10 +1814,30 @@ private struct NXTByteImageView: View {
 
 @objc(NXTSheet)
 @Observable
-public final class NXTSheet: NXTNode {
+public final class NXTSheet: NXTNode, NextBoxModel {
     @objc public var detents: String = "large"
     @objc public var dragIndicator: String = "automatic"
     @objc public var dismissDisabled: Bool = false
+    @objc public var fillLight: String = ""
+    @objc public var fillDark: String = ""
+    @objc public var borderLight: String = ""
+    @objc public var borderDark: String = ""
+    @objc public var borderWidth: Double = 0.0
+    @objc public var cornerRadius: Double = 0.0
+    @objc public var corners: String = ""
+    @objc public var shadowColorLight: String = ""
+    @objc public var shadowColorDark: String = ""
+    @objc public var shadowRadius: Double = 0.0
+    @objc public var shadowOpacity: Double = 1.0
+    @objc public var shadowX: Double = 0.0
+    @objc public var shadowY: Double = 0.0
+    @objc public var paddingTop: Double = 0.0
+    @objc public var paddingLeading: Double = 0.0
+    @objc public var paddingBottom: Double = 0.0
+    @objc public var paddingTrailing: Double = 0.0
+    @objc public var minHeight: Double = 0.0
+    @objc public var flexibleWidth: Bool = false
+    @objc public var frameAlignment: String = "leading"
     @ObservationIgnored var dismissed: ((String) -> Void)?
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
@@ -1695,6 +1908,7 @@ private struct NXTSheetView: View {
                     nextRender(destination)
                 }
             }
+            .nextBox(model)
             .presentationDetents(nextDetents(model.detents))
             .presentationDragIndicator(nextVisibility(model.dragIndicator))
             .interactiveDismissDisabled(model.dismissDisabled)
@@ -1704,8 +1918,28 @@ private struct NXTSheetView: View {
 
 @objc(NXTCover)
 @Observable
-public final class NXTCover: NXTNode {
+public final class NXTCover: NXTNode, NextBoxModel {
     @objc public var dismissDisabled: Bool = false
+    @objc public var fillLight: String = ""
+    @objc public var fillDark: String = ""
+    @objc public var borderLight: String = ""
+    @objc public var borderDark: String = ""
+    @objc public var borderWidth: Double = 0.0
+    @objc public var cornerRadius: Double = 0.0
+    @objc public var corners: String = ""
+    @objc public var shadowColorLight: String = ""
+    @objc public var shadowColorDark: String = ""
+    @objc public var shadowRadius: Double = 0.0
+    @objc public var shadowOpacity: Double = 1.0
+    @objc public var shadowX: Double = 0.0
+    @objc public var shadowY: Double = 0.0
+    @objc public var paddingTop: Double = 0.0
+    @objc public var paddingLeading: Double = 0.0
+    @objc public var paddingBottom: Double = 0.0
+    @objc public var paddingTrailing: Double = 0.0
+    @objc public var minHeight: Double = 0.0
+    @objc public var flexibleWidth: Bool = false
+    @objc public var frameAlignment: String = "leading"
     @ObservationIgnored var dismissed: ((String) -> Void)?
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
@@ -1776,6 +2010,7 @@ private struct NXTCoverView: View {
                     nextRender(destination)
                 }
             }
+            .nextBox(model)
             .interactiveDismissDisabled(model.dismissDisabled)
         }
     }
@@ -1902,6 +2137,311 @@ private struct NXTToolbarView: View {
                 }
             }
         }
+    }
+}
+
+@objc(NXTSurface)
+@Observable
+public final class NXTSurface: NXTNode, NextBoxModel, NextPageModel {
+    @objc public var axis: String = "vertical"
+    @objc public var spacing: Double = 0.0
+    @objc public var alignment: String = "leading"
+    @objc public var fillLight: String = ""
+    @objc public var fillDark: String = ""
+    @objc public var borderLight: String = ""
+    @objc public var borderDark: String = ""
+    @objc public var borderWidth: Double = 0.0
+    @objc public var cornerRadius: Double = 0.0
+    @objc public var corners: String = ""
+    @objc public var shadowColorLight: String = ""
+    @objc public var shadowColorDark: String = ""
+    @objc public var shadowRadius: Double = 0.0
+    @objc public var shadowOpacity: Double = 1.0
+    @objc public var shadowX: Double = 0.0
+    @objc public var shadowY: Double = 0.0
+    @objc public var paddingTop: Double = 0.0
+    @objc public var paddingLeading: Double = 0.0
+    @objc public var paddingBottom: Double = 0.0
+    @objc public var paddingTrailing: Double = 0.0
+    @objc public var minHeight: Double = 0.0
+    @objc public var flexibleWidth: Bool = false
+    @objc public var frameAlignment: String = "leading"
+    @objc public var tabBarHidden: Bool = false
+    @objc public var navigationBarBackgroundLight: String = ""
+    @objc public var navigationBarBackgroundDark: String = ""
+    @objc public var navigationBarColorScheme: String = ""
+    @objc public var tabBarBackgroundLight: String = ""
+    @objc public var tabBarBackgroundDark: String = ""
+    @objc public var tabBarColorScheme: String = ""
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTSurfaceView: View {
+    let model: NXTSurface
+    private var stackAlignment: HorizontalAlignment {
+        model.alignment == "center" ? .center : model.alignment == "trailing" ? .trailing : .leading
+    }
+    var body: some View {
+        Group {
+            if model.axis == "horizontal" {
+                HStack(spacing: model.spacing) {
+                    ForEach(model.children, id: \.key) { child in nextRender(child) }
+                }
+            } else {
+                VStack(alignment: stackAlignment, spacing: model.spacing) {
+                    ForEach(model.children, id: \.key) { child in nextRender(child) }
+                }
+            }
+        }
+        .nextBox(model)
+        .nextPage(model)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(model.key)
+    }
+}
+
+@objc(NXTCircle)
+@Observable
+public final class NXTCircle: NXTNode {
+    @objc public var diameter: Double = 24.0
+    @objc public var fillLight: String = ""
+    @objc public var fillDark: String = ""
+    @objc public var borderLight: String = ""
+    @objc public var borderDark: String = ""
+    @objc public var borderWidth: Double = 0.0
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTCircleView: View {
+    let model: NXTCircle
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.nextPalette) private var palette
+    var body: some View {
+        ZStack {
+            ForEach(model.children, id: \.key) { child in nextRender(child) }
+        }
+        .frame(width: model.diameter, height: model.diameter)
+        .background(Circle().fill(palette.color(model.fillLight, model.fillDark, scheme) ?? .clear))
+        .overlay(Circle().strokeBorder(palette.color(model.borderLight, model.borderDark, scheme) ?? .clear, lineWidth: max(0, model.borderWidth)))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(model.key)
+    }
+}
+
+@objc(NXTVGrid)
+@Observable
+public final class NXTVGrid: NXTNode {
+    @objc public var columns: Double = 2.0
+    @objc public var minimumWidth: Double = 0.0
+    @objc public var spacing: Double = 8.0
+    @objc public var rowSpacing: Double = 8.0
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTVGridView: View {
+    let model: NXTVGrid
+    private var columns: [GridItem] {
+        model.minimumWidth > 0 ? [GridItem(.adaptive(minimum: model.minimumWidth), spacing: model.spacing)]
+            : Array(repeating: GridItem(.flexible(), spacing: model.spacing), count: max(1, Int(model.columns)))
+    }
+    var body: some View {
+        LazyVGrid(columns: columns, alignment: .leading, spacing: model.rowSpacing) {
+            ForEach(model.children, id: \.key) { child in nextRender(child) }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(model.key)
+    }
+}
+
+@objc(NXTScroll)
+@Observable
+public final class NXTScroll: NXTNode, NextPageModel {
+    @objc public var title: String = ""
+    @objc public var spacing: Double = 12.0
+    @objc public var padding: Double = 16.0
+    @objc public var backgroundLight: String = ""
+    @objc public var backgroundDark: String = ""
+    @objc public var tabBarHidden: Bool = false
+    @objc public var navigationBarBackgroundLight: String = ""
+    @objc public var navigationBarBackgroundDark: String = ""
+    @objc public var navigationBarColorScheme: String = ""
+    @objc public var tabBarBackgroundLight: String = ""
+    @objc public var tabBarBackgroundDark: String = ""
+    @objc public var tabBarColorScheme: String = ""
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTScrollView: View {
+    let model: NXTScroll
+    @Environment(\.nextPalette) private var palette
+    @Environment(\.colorScheme) private var scheme
+    var body: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: model.spacing) {
+                ForEach(model.children, id: \.key) { child in nextRender(child) }
+            }
+            .padding(model.padding)
+        }
+        .background(palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .clear)
+        .navigationTitle(model.title)
+        .accessibilityIdentifier(model.key)
+        .nextPage(model)
     }
 }
 
@@ -2045,6 +2585,22 @@ public final class NXTFactory: NSObject {
     public static func toolbar(key: String) -> NXTToolbar {
         NXTToolbar(key: key)
     }
+    @objc(surfaceWithKey:)
+    public static func surface(key: String) -> NXTSurface {
+        NXTSurface(key: key)
+    }
+    @objc(circleWithKey:)
+    public static func circle(key: String) -> NXTCircle {
+        NXTCircle(key: key)
+    }
+    @objc(vGridWithKey:)
+    public static func vGrid(key: String) -> NXTVGrid {
+        NXTVGrid(key: key)
+    }
+    @objc(scrollWithKey:)
+    public static func scroll(key: String) -> NXTScroll {
+        NXTScroll(key: key)
+    }
 }
 
 @MainActor
@@ -2083,6 +2639,10 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTCover: return AnyView(NXTCoverView(model: model))
     case let model as NXTToolbarItem: return AnyView(NXTToolbarItemView(model: model))
     case let model as NXTToolbar: return AnyView(NXTToolbarView(model: model))
+    case let model as NXTSurface: return AnyView(NXTSurfaceView(model: model))
+    case let model as NXTCircle: return AnyView(NXTCircleView(model: model))
+    case let model as NXTVGrid: return AnyView(NXTVGridView(model: model))
+    case let model as NXTScroll: return AnyView(NXTScrollView(model: model))
     default:
         NSLog("SwiftUI Next: unsupported node type %@", String(describing: type(of: node)))
         return AnyView(Text("Unsupported SwiftUI Next node").foregroundStyle(.red))

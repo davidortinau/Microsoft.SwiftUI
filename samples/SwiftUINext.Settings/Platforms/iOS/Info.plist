@@ -27,5 +27,13 @@
     <key>UISceneConfigurations</key>
     <dict/>
   </dict>
+  <key>UIAppFonts</key>
+  <array>
+    <string>Fonts/Lato-Regular.ttf</string>
+    <string>Fonts/Lato-Bold.ttf</string>
+    <string>Fonts/CabinSketch-Regular.ttf</string>
+    <string>Fonts/CabinSketch-Bold.ttf</string>
+    <string>Fonts/Neucha.ttf</string>
+  </array>
 </dict>
 </plist>

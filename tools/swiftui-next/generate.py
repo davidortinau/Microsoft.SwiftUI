@@ -34,6 +34,7 @@ def load_schema(path):
     records = schema.get("records", [])
     if not isinstance(records, list):
         raise ValueError("records must be an array")
+    expand_property_groups(schema)
     record_names = {record.get("name") for record in records if isinstance(record, dict)}
     names = set()
     for view in records + schema["views"]:
@@ -108,6 +109,35 @@ def load_schema(path):
     return schema
 
 
+def expand_property_groups(schema):
+    """A view lists property groups in "groups". Each group adds its properties to the view, and its
+    optional Swift "protocol" is added to the model class, so runtime helpers can read every view in
+    the group the same way. The usual property checks then apply to the expanded list."""
+    groups = schema.get("propertyGroups", {})
+    if not isinstance(groups, dict):
+        raise ValueError("propertyGroups must be an object")
+    for group_name, group in groups.items():
+        if (not isinstance(group, dict) or not isinstance(group.get("properties"), list)
+                or not isinstance(group.get("protocol", ""), str)
+                or group.get("protocol") and not IDENTIFIER.fullmatch(group["protocol"])):
+            raise ValueError(f"Invalid property group: {group_name!r}")
+    for view in schema["views"]:
+        if not isinstance(view, dict) or "groups" not in view:
+            continue
+        names = view["groups"]
+        if not isinstance(names, list) or len(set(map(str, names))) != len(names):
+            raise ValueError(f"{view.get('name')}.groups must be a list of distinct group names")
+        protocols = []
+        for group_name in names:
+            if group_name not in groups:
+                raise ValueError(f"{view.get('name')} uses an unknown property group: {group_name!r}")
+            view.setdefault("properties", [])
+            view["properties"] = view["properties"] + [dict(prop) for prop in groups[group_name]["properties"]]
+            if groups[group_name].get("protocol"):
+                protocols.append(groups[group_name]["protocol"])
+        view["protocols"] = protocols
+
+
 def type_name(kind, language):
     if kind in PRIMITIVES:
         return PRIMITIVES[kind][0 if language == "swift" else 1]
@@ -140,7 +170,8 @@ def swift_source(views, records):
     for view in records + views:
         name = view["name"]
         base = "NSObject" if view in records else "NXTNode"
-        lines += [f"@objc(NXT{name})", "@Observable", f"public final class NXT{name}: {base} {{"]
+        conformances = "".join(", " + protocol for protocol in view.get("protocols", []))
+        lines += [f"@objc(NXT{name})", "@Observable", f"public final class NXT{name}: {base}{conformances} {{"]
         for prop in view.get("properties", []):
             default = (swift_string(prop["default"]) if prop["type"] == "string"
                        else "Data()" if prop["type"] == "data" else json.dumps(prop["default"]))

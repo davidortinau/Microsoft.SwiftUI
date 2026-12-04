@@ -20,6 +20,8 @@
     <None Remove="Platforms/**" />
     <Compile Remove="Platforms/macOS/**" Condition="'$(TargetFramework)' != 'net11.0-macos'" />
     <EmbeddedResource Include="Resources/sample-photo.jpg" LogicalName="sample-photo.jpg" />
+    <!-- OFL fonts from SentenceStudio (see Resources/Fonts/Licenses and font-provenance.json). -->
+    <BundleResource Include="Resources/Fonts/*.ttf" LogicalName="Fonts/%(Filename)%(Extension)" Condition="'$(TargetFramework)' == 'net11.0-ios'" />
     <ProjectReference Include="../../src/Microsoft.SwiftUI.Next/Microsoft.SwiftUI.Next.csproj" />
   </ItemGroup>
 </Project>

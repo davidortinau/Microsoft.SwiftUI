@@ -48,6 +48,33 @@ class GeneratorTests(unittest.TestCase):
             result = subprocess.run(["swiftc", "-parse", str(swift)], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_property_groups_add_properties_and_protocols(self):
+        group = {"protocol": "BoxModel", "properties": [{"name": "fillLight", "type": "string", "default": ""}]}
+        schema = {
+            "version": 1,
+            "propertyGroups": {"box": group},
+            "views": [{"name": "Card", "groups": ["box"], "children": True, "body": "EmptyView()"},
+                      {"name": "Dot", "groups": ["box"], "body": "EmptyView()"}],
+        }
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text()
+        self.assertIn("public final class NXTCard: NXTNode, BoxModel {", swift)
+        self.assertIn("public final class NXTDot: NXTNode, BoxModel {", swift)
+        self.assertEqual(swift.count('@objc public var fillLight: String = ""'), 2)
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
+        self.assertIn("FillLight", elements)
+        for bad, message in [
+            ({**schema, "views": [{"name": "Card", "groups": ["none"], "body": "EmptyView()"}]}, "unknown property group"),
+            ({**schema, "views": [{"name": "Card", "groups": ["box", "box"], "body": "EmptyView()"}]}, "distinct"),
+            ({**schema, "views": [{"name": "Card", "groups": ["box"], "body": "EmptyView()",
+                                   "properties": [{"name": "fillLight", "type": "string", "default": ""}]}]},
+             "duplicate property"),
+        ]:
+            result = self.run_generator(bad)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(message, result.stderr)
+
     def test_invalid_or_duplicate_entries_are_rejected(self):
         view = {"name": "Greeting", "body": 'Text("Hi")'}
         invalid = [

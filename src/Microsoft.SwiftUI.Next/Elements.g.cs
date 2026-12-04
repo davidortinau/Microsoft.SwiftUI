@@ -36,20 +36,106 @@ public static class NextDefaults
     public static string TextFieldPlaceholder => "";
     public static string TextFieldValue => "";
     public static bool TextFieldIsEnabled => true;
+    public static string TextFieldPlaceholderColorLight => "";
+    public static string TextFieldPlaceholderColorDark => "";
+    public static bool TextFieldMultiline => false;
+    public static double TextFieldMinHeight => 0.0;
     public static string SecureFieldPlaceholder => "";
     public static string SecureFieldValue => "";
     public static bool SecureFieldIsEnabled => true;
     public static string LabeledContentTitle => "";
     public static string SymbolName => "";
+    public static string SymbolColorLight => "";
+    public static string SymbolColorDark => "";
+    public static double SymbolSize => 0.0;
+    public static double SymbolWeight => 400.0;
+    public static string SymbolRenderingMode => "";
+    public static string ListBackgroundLight => "";
+    public static string ListBackgroundDark => "";
+    public static string ListRowBackgroundLight => "";
+    public static string ListRowBackgroundDark => "";
+    public static string ListRowSeparator => "";
+    public static bool ListTabBarHidden => false;
+    public static string ListNavigationBarBackgroundLight => "";
+    public static string ListNavigationBarBackgroundDark => "";
+    public static string ListNavigationBarColorScheme => "";
+    public static string ListTabBarBackgroundLight => "";
+    public static string ListTabBarBackgroundDark => "";
+    public static string ListTabBarColorScheme => "";
     public static string ButtonStyle => "plain";
     public static string ButtonRole => "";
     public static string ButtonTintLight => "";
     public static string ButtonTintDark => "";
     public static bool ButtonIsEnabled => true;
+    public static string ButtonFillLight => "";
+    public static string ButtonFillDark => "";
+    public static string ButtonBorderLight => "";
+    public static string ButtonBorderDark => "";
+    public static double ButtonBorderWidth => 0.0;
+    public static double ButtonCornerRadius => 0.0;
+    public static string ButtonCorners => "";
+    public static string ButtonShadowColorLight => "";
+    public static string ButtonShadowColorDark => "";
+    public static double ButtonShadowRadius => 0.0;
+    public static double ButtonShadowOpacity => 1.0;
+    public static double ButtonShadowX => 0.0;
+    public static double ButtonShadowY => 0.0;
+    public static double ButtonPaddingTop => 0.0;
+    public static double ButtonPaddingLeading => 0.0;
+    public static double ButtonPaddingBottom => 0.0;
+    public static double ButtonPaddingTrailing => 0.0;
+    public static double ButtonMinHeight => 0.0;
+    public static bool ButtonFlexibleWidth => false;
+    public static string ButtonFrameAlignment => "leading";
+    public static string ButtonForegroundLight => "";
+    public static string ButtonForegroundDark => "";
+    public static string ButtonDisabledFillLight => "";
+    public static string ButtonDisabledFillDark => "";
+    public static string ButtonDisabledBorderLight => "";
+    public static string ButtonDisabledBorderDark => "";
+    public static string ButtonDisabledForegroundLight => "";
+    public static string ButtonDisabledForegroundDark => "";
+    public static double ButtonDisabledOpacity => 1.0;
+    public static double ButtonPressedOpacity => 0.85;
+    public static double ButtonFontSize => 0.0;
+    public static double ButtonFontWeight => 0.0;
+    public static bool ButtonFontHeading => false;
     public static string NavigationTitle => "";
     public static string PageTitle => "";
+    public static string PageBackgroundLight => "";
+    public static string PageBackgroundDark => "";
+    public static string PageRowBackgroundLight => "";
+    public static string PageRowBackgroundDark => "";
+    public static string PageRowSeparator => "";
+    public static bool PageTabBarHidden => false;
+    public static string PageNavigationBarBackgroundLight => "";
+    public static string PageNavigationBarBackgroundDark => "";
+    public static string PageNavigationBarColorScheme => "";
+    public static string PageTabBarBackgroundLight => "";
+    public static string PageTabBarBackgroundDark => "";
+    public static string PageTabBarColorScheme => "";
     public static string FormTitle => "";
+    public static string FormBackgroundLight => "";
+    public static string FormBackgroundDark => "";
+    public static string FormRowBackgroundLight => "";
+    public static string FormRowBackgroundDark => "";
+    public static string FormRowSeparator => "";
+    public static bool FormTabBarHidden => false;
+    public static string FormNavigationBarBackgroundLight => "";
+    public static string FormNavigationBarBackgroundDark => "";
+    public static string FormNavigationBarColorScheme => "";
+    public static string FormTabBarBackgroundLight => "";
+    public static string FormTabBarBackgroundDark => "";
+    public static string FormTabBarColorScheme => "";
     public static string SectionTitle => "";
+    public static double SectionHeaderSize => 0.0;
+    public static double SectionHeaderWeight => 400.0;
+    public static bool SectionHeaderHeading => false;
+    public static string SectionHeaderColorLight => "";
+    public static string SectionHeaderColorDark => "";
+    public static string SectionRowBackgroundLight => "";
+    public static string SectionRowBackgroundDark => "";
+    public static string SectionRowSeparator => "";
     public static string ToggleTitle => "";
     public static bool ToggleIsOn => false;
     public static bool ToggleIsEnabled => true;
@@ -76,11 +162,47 @@ public static class NextDefaults
     public static string ActionButtonTintDark => "";
     public static string ActionButtonControlSize => "regular";
     public static bool ActionButtonFullWidth => false;
+    public static string ActionButtonFillLight => "";
+    public static string ActionButtonFillDark => "";
+    public static string ActionButtonBorderLight => "";
+    public static string ActionButtonBorderDark => "";
+    public static double ActionButtonBorderWidth => 0.0;
+    public static double ActionButtonCornerRadius => 0.0;
+    public static string ActionButtonCorners => "";
+    public static string ActionButtonShadowColorLight => "";
+    public static string ActionButtonShadowColorDark => "";
+    public static double ActionButtonShadowRadius => 0.0;
+    public static double ActionButtonShadowOpacity => 1.0;
+    public static double ActionButtonShadowX => 0.0;
+    public static double ActionButtonShadowY => 0.0;
+    public static double ActionButtonPaddingTop => 0.0;
+    public static double ActionButtonPaddingLeading => 0.0;
+    public static double ActionButtonPaddingBottom => 0.0;
+    public static double ActionButtonPaddingTrailing => 0.0;
+    public static double ActionButtonMinHeight => 0.0;
+    public static bool ActionButtonFlexibleWidth => false;
+    public static string ActionButtonFrameAlignment => "leading";
+    public static string ActionButtonForegroundLight => "";
+    public static string ActionButtonForegroundDark => "";
+    public static string ActionButtonDisabledFillLight => "";
+    public static string ActionButtonDisabledFillDark => "";
+    public static string ActionButtonDisabledBorderLight => "";
+    public static string ActionButtonDisabledBorderDark => "";
+    public static string ActionButtonDisabledForegroundLight => "";
+    public static string ActionButtonDisabledForegroundDark => "";
+    public static double ActionButtonDisabledOpacity => 1.0;
+    public static double ActionButtonPressedOpacity => 0.85;
+    public static double ActionButtonFontSize => 0.0;
+    public static double ActionButtonFontWeight => 0.0;
+    public static bool ActionButtonFontHeading => false;
     public static bool NavigationStackCanGoBack => true;
     public static string TabsSelection => "";
     public static string TabsStyle => "automatic";
+    public static string TabsMinimizeBehavior => "";
     public static string TabTitle => "";
     public static string TabSymbol => "";
+    public static string TabRole => "";
+    public static bool TabHidden => false;
     public static string SplitViewColumnVisibility => "automatic";
     public static string SplitViewPreferredCompactColumn => "sidebar";
     public static string SplitViewStyle => "automatic";
@@ -97,6 +219,13 @@ public static class NextDefaults
     public static string ThemeColorScheme => "system";
     public static string ThemeLocale => "";
     public static string ThemeDynamicTypeSize => "";
+    public static string ThemePalette => "";
+    public static string ThemeFontName => "";
+    public static string ThemeBoldFontName => "";
+    public static string ThemeHeadingFontName => "";
+    public static string ThemeHeadingBoldFontName => "";
+    public static double ThemeFontScale => 1.0;
+    public static double ThemeBodySize => 17.0;
     public static string StyledTextValue => "";
     public static double StyledTextSize => 0.0;
     public static double StyledTextWeight => 400.0;
@@ -104,6 +233,8 @@ public static class NextDefaults
     public static string StyledTextFontName => "";
     public static string StyledTextColorLight => "";
     public static string StyledTextColorDark => "";
+    public static bool StyledTextHeading => false;
+    public static bool StyledTextScaled => false;
     public static double GaugeValue => 0.0;
     public static double GaugeMinimum => 0.0;
     public static double GaugeMaximum => 1.0;
@@ -125,8 +256,100 @@ public static class NextDefaults
     public static string SheetDetents => "large";
     public static string SheetDragIndicator => "automatic";
     public static bool SheetDismissDisabled => false;
+    public static string SheetFillLight => "";
+    public static string SheetFillDark => "";
+    public static string SheetBorderLight => "";
+    public static string SheetBorderDark => "";
+    public static double SheetBorderWidth => 0.0;
+    public static double SheetCornerRadius => 0.0;
+    public static string SheetCorners => "";
+    public static string SheetShadowColorLight => "";
+    public static string SheetShadowColorDark => "";
+    public static double SheetShadowRadius => 0.0;
+    public static double SheetShadowOpacity => 1.0;
+    public static double SheetShadowX => 0.0;
+    public static double SheetShadowY => 0.0;
+    public static double SheetPaddingTop => 0.0;
+    public static double SheetPaddingLeading => 0.0;
+    public static double SheetPaddingBottom => 0.0;
+    public static double SheetPaddingTrailing => 0.0;
+    public static double SheetMinHeight => 0.0;
+    public static bool SheetFlexibleWidth => false;
+    public static string SheetFrameAlignment => "leading";
     public static bool CoverDismissDisabled => false;
+    public static string CoverFillLight => "";
+    public static string CoverFillDark => "";
+    public static string CoverBorderLight => "";
+    public static string CoverBorderDark => "";
+    public static double CoverBorderWidth => 0.0;
+    public static double CoverCornerRadius => 0.0;
+    public static string CoverCorners => "";
+    public static string CoverShadowColorLight => "";
+    public static string CoverShadowColorDark => "";
+    public static double CoverShadowRadius => 0.0;
+    public static double CoverShadowOpacity => 1.0;
+    public static double CoverShadowX => 0.0;
+    public static double CoverShadowY => 0.0;
+    public static double CoverPaddingTop => 0.0;
+    public static double CoverPaddingLeading => 0.0;
+    public static double CoverPaddingBottom => 0.0;
+    public static double CoverPaddingTrailing => 0.0;
+    public static double CoverMinHeight => 0.0;
+    public static bool CoverFlexibleWidth => false;
+    public static string CoverFrameAlignment => "leading";
     public static string ToolbarItemPlacement => "automatic";
+    public static string SurfaceAxis => "vertical";
+    public static double SurfaceSpacing => 0.0;
+    public static string SurfaceAlignment => "leading";
+    public static string SurfaceFillLight => "";
+    public static string SurfaceFillDark => "";
+    public static string SurfaceBorderLight => "";
+    public static string SurfaceBorderDark => "";
+    public static double SurfaceBorderWidth => 0.0;
+    public static double SurfaceCornerRadius => 0.0;
+    public static string SurfaceCorners => "";
+    public static string SurfaceShadowColorLight => "";
+    public static string SurfaceShadowColorDark => "";
+    public static double SurfaceShadowRadius => 0.0;
+    public static double SurfaceShadowOpacity => 1.0;
+    public static double SurfaceShadowX => 0.0;
+    public static double SurfaceShadowY => 0.0;
+    public static double SurfacePaddingTop => 0.0;
+    public static double SurfacePaddingLeading => 0.0;
+    public static double SurfacePaddingBottom => 0.0;
+    public static double SurfacePaddingTrailing => 0.0;
+    public static double SurfaceMinHeight => 0.0;
+    public static bool SurfaceFlexibleWidth => false;
+    public static string SurfaceFrameAlignment => "leading";
+    public static bool SurfaceTabBarHidden => false;
+    public static string SurfaceNavigationBarBackgroundLight => "";
+    public static string SurfaceNavigationBarBackgroundDark => "";
+    public static string SurfaceNavigationBarColorScheme => "";
+    public static string SurfaceTabBarBackgroundLight => "";
+    public static string SurfaceTabBarBackgroundDark => "";
+    public static string SurfaceTabBarColorScheme => "";
+    public static double CircleDiameter => 24.0;
+    public static string CircleFillLight => "";
+    public static string CircleFillDark => "";
+    public static string CircleBorderLight => "";
+    public static string CircleBorderDark => "";
+    public static double CircleBorderWidth => 0.0;
+    public static double VGridColumns => 2.0;
+    public static double VGridMinimumWidth => 0.0;
+    public static double VGridSpacing => 8.0;
+    public static double VGridRowSpacing => 8.0;
+    public static string ScrollTitle => "";
+    public static double ScrollSpacing => 12.0;
+    public static double ScrollPadding => 16.0;
+    public static string ScrollBackgroundLight => "";
+    public static string ScrollBackgroundDark => "";
+    public static bool ScrollTabBarHidden => false;
+    public static string ScrollNavigationBarBackgroundLight => "";
+    public static string ScrollNavigationBarBackgroundDark => "";
+    public static string ScrollNavigationBarColorScheme => "";
+    public static string ScrollTabBarBackgroundLight => "";
+    public static string ScrollTabBarBackgroundDark => "";
+    public static string ScrollTabBarColorScheme => "";
 }
 
 public sealed record MapPin
@@ -309,6 +532,10 @@ public sealed class TextField : Element
     public string Placeholder { get; init; } = NextDefaults.TextFieldPlaceholder;
     public string Value { get; init; } = NextDefaults.TextFieldValue;
     public bool IsEnabled { get; init; } = NextDefaults.TextFieldIsEnabled;
+    public string PlaceholderColorLight { get; init; } = NextDefaults.TextFieldPlaceholderColorLight;
+    public string PlaceholderColorDark { get; init; } = NextDefaults.TextFieldPlaceholderColorDark;
+    public bool Multiline { get; init; } = NextDefaults.TextFieldMultiline;
+    public double MinHeight { get; init; } = NextDefaults.TextFieldMinHeight;
     public System.Action<string>? Changed { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.TextField(Key);
@@ -339,6 +566,26 @@ public sealed class TextField : Element
         {
             native.IsEnabled = IsEnabled;
             changed.Add("isEnabled");
+        }
+        if (old is null || old.PlaceholderColorLight != PlaceholderColorLight)
+        {
+            native.PlaceholderColorLight = PlaceholderColorLight;
+            changed.Add("placeholderColorLight");
+        }
+        if (old is null || old.PlaceholderColorDark != PlaceholderColorDark)
+        {
+            native.PlaceholderColorDark = PlaceholderColorDark;
+            changed.Add("placeholderColorDark");
+        }
+        if (old is null || old.Multiline != Multiline)
+        {
+            native.Multiline = Multiline;
+            changed.Add("multiline");
+        }
+        if (old is null || old.MinHeight != MinHeight)
+        {
+            native.MinHeight = MinHeight;
+            changed.Add("minHeight");
         }
     }
 
@@ -466,6 +713,11 @@ public sealed class Symbol : Element
     public Symbol(string key) : base(key) { }
 
     public string Name { get; init; } = NextDefaults.SymbolName;
+    public string ColorLight { get; init; } = NextDefaults.SymbolColorLight;
+    public string ColorDark { get; init; } = NextDefaults.SymbolColorDark;
+    public double Size { get; init; } = NextDefaults.SymbolSize;
+    public double Weight { get; init; } = NextDefaults.SymbolWeight;
+    public string RenderingMode { get; init; } = NextDefaults.SymbolRenderingMode;
 
     internal override NXTNode CreateNode() => NXTFactory.Symbol(Key);
 
@@ -478,6 +730,31 @@ public sealed class Symbol : Element
             native.Name = Name;
             changed.Add("name");
         }
+        if (old is null || old.ColorLight != ColorLight)
+        {
+            native.ColorLight = ColorLight;
+            changed.Add("colorLight");
+        }
+        if (old is null || old.ColorDark != ColorDark)
+        {
+            native.ColorDark = ColorDark;
+            changed.Add("colorDark");
+        }
+        if (old is null || old.Size != Size)
+        {
+            native.Size = Size;
+            changed.Add("size");
+        }
+        if (old is null || old.Weight != Weight)
+        {
+            native.Weight = Weight;
+            changed.Add("weight");
+        }
+        if (old is null || old.RenderingMode != RenderingMode)
+        {
+            native.RenderingMode = RenderingMode;
+            changed.Add("renderingMode");
+        }
     }
 
 }
@@ -486,6 +763,18 @@ public sealed class List : Element
 {
     public List(string key) : base(key) { }
 
+    public string BackgroundLight { get; init; } = NextDefaults.ListBackgroundLight;
+    public string BackgroundDark { get; init; } = NextDefaults.ListBackgroundDark;
+    public string RowBackgroundLight { get; init; } = NextDefaults.ListRowBackgroundLight;
+    public string RowBackgroundDark { get; init; } = NextDefaults.ListRowBackgroundDark;
+    public string RowSeparator { get; init; } = NextDefaults.ListRowSeparator;
+    public bool TabBarHidden { get; init; } = NextDefaults.ListTabBarHidden;
+    public string NavigationBarBackgroundLight { get; init; } = NextDefaults.ListNavigationBarBackgroundLight;
+    public string NavigationBarBackgroundDark { get; init; } = NextDefaults.ListNavigationBarBackgroundDark;
+    public string NavigationBarColorScheme { get; init; } = NextDefaults.ListNavigationBarColorScheme;
+    public string TabBarBackgroundLight { get; init; } = NextDefaults.ListTabBarBackgroundLight;
+    public string TabBarBackgroundDark { get; init; } = NextDefaults.ListTabBarBackgroundDark;
+    public string TabBarColorScheme { get; init; } = NextDefaults.ListTabBarColorScheme;
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -493,6 +782,68 @@ public sealed class List : Element
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
+        var native = (NXTList)node;
+        var old = previous as List;
+        if (old is null || old.BackgroundLight != BackgroundLight)
+        {
+            native.BackgroundLight = BackgroundLight;
+            changed.Add("backgroundLight");
+        }
+        if (old is null || old.BackgroundDark != BackgroundDark)
+        {
+            native.BackgroundDark = BackgroundDark;
+            changed.Add("backgroundDark");
+        }
+        if (old is null || old.RowBackgroundLight != RowBackgroundLight)
+        {
+            native.RowBackgroundLight = RowBackgroundLight;
+            changed.Add("rowBackgroundLight");
+        }
+        if (old is null || old.RowBackgroundDark != RowBackgroundDark)
+        {
+            native.RowBackgroundDark = RowBackgroundDark;
+            changed.Add("rowBackgroundDark");
+        }
+        if (old is null || old.RowSeparator != RowSeparator)
+        {
+            native.RowSeparator = RowSeparator;
+            changed.Add("rowSeparator");
+        }
+        if (old is null || old.TabBarHidden != TabBarHidden)
+        {
+            native.TabBarHidden = TabBarHidden;
+            changed.Add("tabBarHidden");
+        }
+        if (old is null || old.NavigationBarBackgroundLight != NavigationBarBackgroundLight)
+        {
+            native.NavigationBarBackgroundLight = NavigationBarBackgroundLight;
+            changed.Add("navigationBarBackgroundLight");
+        }
+        if (old is null || old.NavigationBarBackgroundDark != NavigationBarBackgroundDark)
+        {
+            native.NavigationBarBackgroundDark = NavigationBarBackgroundDark;
+            changed.Add("navigationBarBackgroundDark");
+        }
+        if (old is null || old.NavigationBarColorScheme != NavigationBarColorScheme)
+        {
+            native.NavigationBarColorScheme = NavigationBarColorScheme;
+            changed.Add("navigationBarColorScheme");
+        }
+        if (old is null || old.TabBarBackgroundLight != TabBarBackgroundLight)
+        {
+            native.TabBarBackgroundLight = TabBarBackgroundLight;
+            changed.Add("tabBarBackgroundLight");
+        }
+        if (old is null || old.TabBarBackgroundDark != TabBarBackgroundDark)
+        {
+            native.TabBarBackgroundDark = TabBarBackgroundDark;
+            changed.Add("tabBarBackgroundDark");
+        }
+        if (old is null || old.TabBarColorScheme != TabBarColorScheme)
+        {
+            native.TabBarColorScheme = TabBarColorScheme;
+            changed.Add("tabBarColorScheme");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -509,6 +860,39 @@ public sealed class Button : Element
     public string TintLight { get; init; } = NextDefaults.ButtonTintLight;
     public string TintDark { get; init; } = NextDefaults.ButtonTintDark;
     public bool IsEnabled { get; init; } = NextDefaults.ButtonIsEnabled;
+    public string FillLight { get; init; } = NextDefaults.ButtonFillLight;
+    public string FillDark { get; init; } = NextDefaults.ButtonFillDark;
+    public string BorderLight { get; init; } = NextDefaults.ButtonBorderLight;
+    public string BorderDark { get; init; } = NextDefaults.ButtonBorderDark;
+    public double BorderWidth { get; init; } = NextDefaults.ButtonBorderWidth;
+    public double CornerRadius { get; init; } = NextDefaults.ButtonCornerRadius;
+    public string Corners { get; init; } = NextDefaults.ButtonCorners;
+    public string ShadowColorLight { get; init; } = NextDefaults.ButtonShadowColorLight;
+    public string ShadowColorDark { get; init; } = NextDefaults.ButtonShadowColorDark;
+    public double ShadowRadius { get; init; } = NextDefaults.ButtonShadowRadius;
+    public double ShadowOpacity { get; init; } = NextDefaults.ButtonShadowOpacity;
+    public double ShadowX { get; init; } = NextDefaults.ButtonShadowX;
+    public double ShadowY { get; init; } = NextDefaults.ButtonShadowY;
+    public double PaddingTop { get; init; } = NextDefaults.ButtonPaddingTop;
+    public double PaddingLeading { get; init; } = NextDefaults.ButtonPaddingLeading;
+    public double PaddingBottom { get; init; } = NextDefaults.ButtonPaddingBottom;
+    public double PaddingTrailing { get; init; } = NextDefaults.ButtonPaddingTrailing;
+    public double MinHeight { get; init; } = NextDefaults.ButtonMinHeight;
+    public bool FlexibleWidth { get; init; } = NextDefaults.ButtonFlexibleWidth;
+    public string FrameAlignment { get; init; } = NextDefaults.ButtonFrameAlignment;
+    public string ForegroundLight { get; init; } = NextDefaults.ButtonForegroundLight;
+    public string ForegroundDark { get; init; } = NextDefaults.ButtonForegroundDark;
+    public string DisabledFillLight { get; init; } = NextDefaults.ButtonDisabledFillLight;
+    public string DisabledFillDark { get; init; } = NextDefaults.ButtonDisabledFillDark;
+    public string DisabledBorderLight { get; init; } = NextDefaults.ButtonDisabledBorderLight;
+    public string DisabledBorderDark { get; init; } = NextDefaults.ButtonDisabledBorderDark;
+    public string DisabledForegroundLight { get; init; } = NextDefaults.ButtonDisabledForegroundLight;
+    public string DisabledForegroundDark { get; init; } = NextDefaults.ButtonDisabledForegroundDark;
+    public double DisabledOpacity { get; init; } = NextDefaults.ButtonDisabledOpacity;
+    public double PressedOpacity { get; init; } = NextDefaults.ButtonPressedOpacity;
+    public double FontSize { get; init; } = NextDefaults.ButtonFontSize;
+    public double FontWeight { get; init; } = NextDefaults.ButtonFontWeight;
+    public bool FontHeading { get; init; } = NextDefaults.ButtonFontHeading;
     public System.Action? Action { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -550,6 +934,171 @@ public sealed class Button : Element
         {
             native.IsEnabled = IsEnabled;
             changed.Add("isEnabled");
+        }
+        if (old is null || old.FillLight != FillLight)
+        {
+            native.FillLight = FillLight;
+            changed.Add("fillLight");
+        }
+        if (old is null || old.FillDark != FillDark)
+        {
+            native.FillDark = FillDark;
+            changed.Add("fillDark");
+        }
+        if (old is null || old.BorderLight != BorderLight)
+        {
+            native.BorderLight = BorderLight;
+            changed.Add("borderLight");
+        }
+        if (old is null || old.BorderDark != BorderDark)
+        {
+            native.BorderDark = BorderDark;
+            changed.Add("borderDark");
+        }
+        if (old is null || old.BorderWidth != BorderWidth)
+        {
+            native.BorderWidth = BorderWidth;
+            changed.Add("borderWidth");
+        }
+        if (old is null || old.CornerRadius != CornerRadius)
+        {
+            native.CornerRadius = CornerRadius;
+            changed.Add("cornerRadius");
+        }
+        if (old is null || old.Corners != Corners)
+        {
+            native.Corners = Corners;
+            changed.Add("corners");
+        }
+        if (old is null || old.ShadowColorLight != ShadowColorLight)
+        {
+            native.ShadowColorLight = ShadowColorLight;
+            changed.Add("shadowColorLight");
+        }
+        if (old is null || old.ShadowColorDark != ShadowColorDark)
+        {
+            native.ShadowColorDark = ShadowColorDark;
+            changed.Add("shadowColorDark");
+        }
+        if (old is null || old.ShadowRadius != ShadowRadius)
+        {
+            native.ShadowRadius = ShadowRadius;
+            changed.Add("shadowRadius");
+        }
+        if (old is null || old.ShadowOpacity != ShadowOpacity)
+        {
+            native.ShadowOpacity = ShadowOpacity;
+            changed.Add("shadowOpacity");
+        }
+        if (old is null || old.ShadowX != ShadowX)
+        {
+            native.ShadowX = ShadowX;
+            changed.Add("shadowX");
+        }
+        if (old is null || old.ShadowY != ShadowY)
+        {
+            native.ShadowY = ShadowY;
+            changed.Add("shadowY");
+        }
+        if (old is null || old.PaddingTop != PaddingTop)
+        {
+            native.PaddingTop = PaddingTop;
+            changed.Add("paddingTop");
+        }
+        if (old is null || old.PaddingLeading != PaddingLeading)
+        {
+            native.PaddingLeading = PaddingLeading;
+            changed.Add("paddingLeading");
+        }
+        if (old is null || old.PaddingBottom != PaddingBottom)
+        {
+            native.PaddingBottom = PaddingBottom;
+            changed.Add("paddingBottom");
+        }
+        if (old is null || old.PaddingTrailing != PaddingTrailing)
+        {
+            native.PaddingTrailing = PaddingTrailing;
+            changed.Add("paddingTrailing");
+        }
+        if (old is null || old.MinHeight != MinHeight)
+        {
+            native.MinHeight = MinHeight;
+            changed.Add("minHeight");
+        }
+        if (old is null || old.FlexibleWidth != FlexibleWidth)
+        {
+            native.FlexibleWidth = FlexibleWidth;
+            changed.Add("flexibleWidth");
+        }
+        if (old is null || old.FrameAlignment != FrameAlignment)
+        {
+            native.FrameAlignment = FrameAlignment;
+            changed.Add("frameAlignment");
+        }
+        if (old is null || old.ForegroundLight != ForegroundLight)
+        {
+            native.ForegroundLight = ForegroundLight;
+            changed.Add("foregroundLight");
+        }
+        if (old is null || old.ForegroundDark != ForegroundDark)
+        {
+            native.ForegroundDark = ForegroundDark;
+            changed.Add("foregroundDark");
+        }
+        if (old is null || old.DisabledFillLight != DisabledFillLight)
+        {
+            native.DisabledFillLight = DisabledFillLight;
+            changed.Add("disabledFillLight");
+        }
+        if (old is null || old.DisabledFillDark != DisabledFillDark)
+        {
+            native.DisabledFillDark = DisabledFillDark;
+            changed.Add("disabledFillDark");
+        }
+        if (old is null || old.DisabledBorderLight != DisabledBorderLight)
+        {
+            native.DisabledBorderLight = DisabledBorderLight;
+            changed.Add("disabledBorderLight");
+        }
+        if (old is null || old.DisabledBorderDark != DisabledBorderDark)
+        {
+            native.DisabledBorderDark = DisabledBorderDark;
+            changed.Add("disabledBorderDark");
+        }
+        if (old is null || old.DisabledForegroundLight != DisabledForegroundLight)
+        {
+            native.DisabledForegroundLight = DisabledForegroundLight;
+            changed.Add("disabledForegroundLight");
+        }
+        if (old is null || old.DisabledForegroundDark != DisabledForegroundDark)
+        {
+            native.DisabledForegroundDark = DisabledForegroundDark;
+            changed.Add("disabledForegroundDark");
+        }
+        if (old is null || old.DisabledOpacity != DisabledOpacity)
+        {
+            native.DisabledOpacity = DisabledOpacity;
+            changed.Add("disabledOpacity");
+        }
+        if (old is null || old.PressedOpacity != PressedOpacity)
+        {
+            native.PressedOpacity = PressedOpacity;
+            changed.Add("pressedOpacity");
+        }
+        if (old is null || old.FontSize != FontSize)
+        {
+            native.FontSize = FontSize;
+            changed.Add("fontSize");
+        }
+        if (old is null || old.FontWeight != FontWeight)
+        {
+            native.FontWeight = FontWeight;
+            changed.Add("fontWeight");
+        }
+        if (old is null || old.FontHeading != FontHeading)
+        {
+            native.FontHeading = FontHeading;
+            changed.Add("fontHeading");
         }
     }
 
@@ -605,6 +1154,18 @@ public sealed class Page : Element
     public Page(string key) : base(key) { }
 
     public string Title { get; init; } = NextDefaults.PageTitle;
+    public string BackgroundLight { get; init; } = NextDefaults.PageBackgroundLight;
+    public string BackgroundDark { get; init; } = NextDefaults.PageBackgroundDark;
+    public string RowBackgroundLight { get; init; } = NextDefaults.PageRowBackgroundLight;
+    public string RowBackgroundDark { get; init; } = NextDefaults.PageRowBackgroundDark;
+    public string RowSeparator { get; init; } = NextDefaults.PageRowSeparator;
+    public bool TabBarHidden { get; init; } = NextDefaults.PageTabBarHidden;
+    public string NavigationBarBackgroundLight { get; init; } = NextDefaults.PageNavigationBarBackgroundLight;
+    public string NavigationBarBackgroundDark { get; init; } = NextDefaults.PageNavigationBarBackgroundDark;
+    public string NavigationBarColorScheme { get; init; } = NextDefaults.PageNavigationBarColorScheme;
+    public string TabBarBackgroundLight { get; init; } = NextDefaults.PageTabBarBackgroundLight;
+    public string TabBarBackgroundDark { get; init; } = NextDefaults.PageTabBarBackgroundDark;
+    public string TabBarColorScheme { get; init; } = NextDefaults.PageTabBarColorScheme;
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -619,6 +1180,66 @@ public sealed class Page : Element
             native.Title = Title;
             changed.Add("title");
         }
+        if (old is null || old.BackgroundLight != BackgroundLight)
+        {
+            native.BackgroundLight = BackgroundLight;
+            changed.Add("backgroundLight");
+        }
+        if (old is null || old.BackgroundDark != BackgroundDark)
+        {
+            native.BackgroundDark = BackgroundDark;
+            changed.Add("backgroundDark");
+        }
+        if (old is null || old.RowBackgroundLight != RowBackgroundLight)
+        {
+            native.RowBackgroundLight = RowBackgroundLight;
+            changed.Add("rowBackgroundLight");
+        }
+        if (old is null || old.RowBackgroundDark != RowBackgroundDark)
+        {
+            native.RowBackgroundDark = RowBackgroundDark;
+            changed.Add("rowBackgroundDark");
+        }
+        if (old is null || old.RowSeparator != RowSeparator)
+        {
+            native.RowSeparator = RowSeparator;
+            changed.Add("rowSeparator");
+        }
+        if (old is null || old.TabBarHidden != TabBarHidden)
+        {
+            native.TabBarHidden = TabBarHidden;
+            changed.Add("tabBarHidden");
+        }
+        if (old is null || old.NavigationBarBackgroundLight != NavigationBarBackgroundLight)
+        {
+            native.NavigationBarBackgroundLight = NavigationBarBackgroundLight;
+            changed.Add("navigationBarBackgroundLight");
+        }
+        if (old is null || old.NavigationBarBackgroundDark != NavigationBarBackgroundDark)
+        {
+            native.NavigationBarBackgroundDark = NavigationBarBackgroundDark;
+            changed.Add("navigationBarBackgroundDark");
+        }
+        if (old is null || old.NavigationBarColorScheme != NavigationBarColorScheme)
+        {
+            native.NavigationBarColorScheme = NavigationBarColorScheme;
+            changed.Add("navigationBarColorScheme");
+        }
+        if (old is null || old.TabBarBackgroundLight != TabBarBackgroundLight)
+        {
+            native.TabBarBackgroundLight = TabBarBackgroundLight;
+            changed.Add("tabBarBackgroundLight");
+        }
+        if (old is null || old.TabBarBackgroundDark != TabBarBackgroundDark)
+        {
+            native.TabBarBackgroundDark = TabBarBackgroundDark;
+            changed.Add("tabBarBackgroundDark");
+        }
+        if (old is null || old.TabBarColorScheme != TabBarColorScheme)
+        {
+            native.TabBarColorScheme = TabBarColorScheme;
+            changed.Add("tabBarColorScheme");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -631,6 +1252,18 @@ public sealed class Form : Element
     public Form(string key) : base(key) { }
 
     public string Title { get; init; } = NextDefaults.FormTitle;
+    public string BackgroundLight { get; init; } = NextDefaults.FormBackgroundLight;
+    public string BackgroundDark { get; init; } = NextDefaults.FormBackgroundDark;
+    public string RowBackgroundLight { get; init; } = NextDefaults.FormRowBackgroundLight;
+    public string RowBackgroundDark { get; init; } = NextDefaults.FormRowBackgroundDark;
+    public string RowSeparator { get; init; } = NextDefaults.FormRowSeparator;
+    public bool TabBarHidden { get; init; } = NextDefaults.FormTabBarHidden;
+    public string NavigationBarBackgroundLight { get; init; } = NextDefaults.FormNavigationBarBackgroundLight;
+    public string NavigationBarBackgroundDark { get; init; } = NextDefaults.FormNavigationBarBackgroundDark;
+    public string NavigationBarColorScheme { get; init; } = NextDefaults.FormNavigationBarColorScheme;
+    public string TabBarBackgroundLight { get; init; } = NextDefaults.FormTabBarBackgroundLight;
+    public string TabBarBackgroundDark { get; init; } = NextDefaults.FormTabBarBackgroundDark;
+    public string TabBarColorScheme { get; init; } = NextDefaults.FormTabBarColorScheme;
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -645,6 +1278,66 @@ public sealed class Form : Element
             native.Title = Title;
             changed.Add("title");
         }
+        if (old is null || old.BackgroundLight != BackgroundLight)
+        {
+            native.BackgroundLight = BackgroundLight;
+            changed.Add("backgroundLight");
+        }
+        if (old is null || old.BackgroundDark != BackgroundDark)
+        {
+            native.BackgroundDark = BackgroundDark;
+            changed.Add("backgroundDark");
+        }
+        if (old is null || old.RowBackgroundLight != RowBackgroundLight)
+        {
+            native.RowBackgroundLight = RowBackgroundLight;
+            changed.Add("rowBackgroundLight");
+        }
+        if (old is null || old.RowBackgroundDark != RowBackgroundDark)
+        {
+            native.RowBackgroundDark = RowBackgroundDark;
+            changed.Add("rowBackgroundDark");
+        }
+        if (old is null || old.RowSeparator != RowSeparator)
+        {
+            native.RowSeparator = RowSeparator;
+            changed.Add("rowSeparator");
+        }
+        if (old is null || old.TabBarHidden != TabBarHidden)
+        {
+            native.TabBarHidden = TabBarHidden;
+            changed.Add("tabBarHidden");
+        }
+        if (old is null || old.NavigationBarBackgroundLight != NavigationBarBackgroundLight)
+        {
+            native.NavigationBarBackgroundLight = NavigationBarBackgroundLight;
+            changed.Add("navigationBarBackgroundLight");
+        }
+        if (old is null || old.NavigationBarBackgroundDark != NavigationBarBackgroundDark)
+        {
+            native.NavigationBarBackgroundDark = NavigationBarBackgroundDark;
+            changed.Add("navigationBarBackgroundDark");
+        }
+        if (old is null || old.NavigationBarColorScheme != NavigationBarColorScheme)
+        {
+            native.NavigationBarColorScheme = NavigationBarColorScheme;
+            changed.Add("navigationBarColorScheme");
+        }
+        if (old is null || old.TabBarBackgroundLight != TabBarBackgroundLight)
+        {
+            native.TabBarBackgroundLight = TabBarBackgroundLight;
+            changed.Add("tabBarBackgroundLight");
+        }
+        if (old is null || old.TabBarBackgroundDark != TabBarBackgroundDark)
+        {
+            native.TabBarBackgroundDark = TabBarBackgroundDark;
+            changed.Add("tabBarBackgroundDark");
+        }
+        if (old is null || old.TabBarColorScheme != TabBarColorScheme)
+        {
+            native.TabBarColorScheme = TabBarColorScheme;
+            changed.Add("tabBarColorScheme");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -657,6 +1350,14 @@ public sealed class Section : Element
     public Section(string key) : base(key) { }
 
     public string Title { get; init; } = NextDefaults.SectionTitle;
+    public double HeaderSize { get; init; } = NextDefaults.SectionHeaderSize;
+    public double HeaderWeight { get; init; } = NextDefaults.SectionHeaderWeight;
+    public bool HeaderHeading { get; init; } = NextDefaults.SectionHeaderHeading;
+    public string HeaderColorLight { get; init; } = NextDefaults.SectionHeaderColorLight;
+    public string HeaderColorDark { get; init; } = NextDefaults.SectionHeaderColorDark;
+    public string RowBackgroundLight { get; init; } = NextDefaults.SectionRowBackgroundLight;
+    public string RowBackgroundDark { get; init; } = NextDefaults.SectionRowBackgroundDark;
+    public string RowSeparator { get; init; } = NextDefaults.SectionRowSeparator;
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -670,6 +1371,46 @@ public sealed class Section : Element
         {
             native.Title = Title;
             changed.Add("title");
+        }
+        if (old is null || old.HeaderSize != HeaderSize)
+        {
+            native.HeaderSize = HeaderSize;
+            changed.Add("headerSize");
+        }
+        if (old is null || old.HeaderWeight != HeaderWeight)
+        {
+            native.HeaderWeight = HeaderWeight;
+            changed.Add("headerWeight");
+        }
+        if (old is null || old.HeaderHeading != HeaderHeading)
+        {
+            native.HeaderHeading = HeaderHeading;
+            changed.Add("headerHeading");
+        }
+        if (old is null || old.HeaderColorLight != HeaderColorLight)
+        {
+            native.HeaderColorLight = HeaderColorLight;
+            changed.Add("headerColorLight");
+        }
+        if (old is null || old.HeaderColorDark != HeaderColorDark)
+        {
+            native.HeaderColorDark = HeaderColorDark;
+            changed.Add("headerColorDark");
+        }
+        if (old is null || old.RowBackgroundLight != RowBackgroundLight)
+        {
+            native.RowBackgroundLight = RowBackgroundLight;
+            changed.Add("rowBackgroundLight");
+        }
+        if (old is null || old.RowBackgroundDark != RowBackgroundDark)
+        {
+            native.RowBackgroundDark = RowBackgroundDark;
+            changed.Add("rowBackgroundDark");
+        }
+        if (old is null || old.RowSeparator != RowSeparator)
+        {
+            native.RowSeparator = RowSeparator;
+            changed.Add("rowSeparator");
         }
     }
 
@@ -880,6 +1621,39 @@ public sealed class ActionButton : Element
     public string TintDark { get; init; } = NextDefaults.ActionButtonTintDark;
     public string ControlSize { get; init; } = NextDefaults.ActionButtonControlSize;
     public bool FullWidth { get; init; } = NextDefaults.ActionButtonFullWidth;
+    public string FillLight { get; init; } = NextDefaults.ActionButtonFillLight;
+    public string FillDark { get; init; } = NextDefaults.ActionButtonFillDark;
+    public string BorderLight { get; init; } = NextDefaults.ActionButtonBorderLight;
+    public string BorderDark { get; init; } = NextDefaults.ActionButtonBorderDark;
+    public double BorderWidth { get; init; } = NextDefaults.ActionButtonBorderWidth;
+    public double CornerRadius { get; init; } = NextDefaults.ActionButtonCornerRadius;
+    public string Corners { get; init; } = NextDefaults.ActionButtonCorners;
+    public string ShadowColorLight { get; init; } = NextDefaults.ActionButtonShadowColorLight;
+    public string ShadowColorDark { get; init; } = NextDefaults.ActionButtonShadowColorDark;
+    public double ShadowRadius { get; init; } = NextDefaults.ActionButtonShadowRadius;
+    public double ShadowOpacity { get; init; } = NextDefaults.ActionButtonShadowOpacity;
+    public double ShadowX { get; init; } = NextDefaults.ActionButtonShadowX;
+    public double ShadowY { get; init; } = NextDefaults.ActionButtonShadowY;
+    public double PaddingTop { get; init; } = NextDefaults.ActionButtonPaddingTop;
+    public double PaddingLeading { get; init; } = NextDefaults.ActionButtonPaddingLeading;
+    public double PaddingBottom { get; init; } = NextDefaults.ActionButtonPaddingBottom;
+    public double PaddingTrailing { get; init; } = NextDefaults.ActionButtonPaddingTrailing;
+    public double MinHeight { get; init; } = NextDefaults.ActionButtonMinHeight;
+    public bool FlexibleWidth { get; init; } = NextDefaults.ActionButtonFlexibleWidth;
+    public string FrameAlignment { get; init; } = NextDefaults.ActionButtonFrameAlignment;
+    public string ForegroundLight { get; init; } = NextDefaults.ActionButtonForegroundLight;
+    public string ForegroundDark { get; init; } = NextDefaults.ActionButtonForegroundDark;
+    public string DisabledFillLight { get; init; } = NextDefaults.ActionButtonDisabledFillLight;
+    public string DisabledFillDark { get; init; } = NextDefaults.ActionButtonDisabledFillDark;
+    public string DisabledBorderLight { get; init; } = NextDefaults.ActionButtonDisabledBorderLight;
+    public string DisabledBorderDark { get; init; } = NextDefaults.ActionButtonDisabledBorderDark;
+    public string DisabledForegroundLight { get; init; } = NextDefaults.ActionButtonDisabledForegroundLight;
+    public string DisabledForegroundDark { get; init; } = NextDefaults.ActionButtonDisabledForegroundDark;
+    public double DisabledOpacity { get; init; } = NextDefaults.ActionButtonDisabledOpacity;
+    public double PressedOpacity { get; init; } = NextDefaults.ActionButtonPressedOpacity;
+    public double FontSize { get; init; } = NextDefaults.ActionButtonFontSize;
+    public double FontWeight { get; init; } = NextDefaults.ActionButtonFontWeight;
+    public bool FontHeading { get; init; } = NextDefaults.ActionButtonFontHeading;
     public System.Action? Action { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.ActionButton(Key);
@@ -940,6 +1714,171 @@ public sealed class ActionButton : Element
             native.FullWidth = FullWidth;
             changed.Add("fullWidth");
         }
+        if (old is null || old.FillLight != FillLight)
+        {
+            native.FillLight = FillLight;
+            changed.Add("fillLight");
+        }
+        if (old is null || old.FillDark != FillDark)
+        {
+            native.FillDark = FillDark;
+            changed.Add("fillDark");
+        }
+        if (old is null || old.BorderLight != BorderLight)
+        {
+            native.BorderLight = BorderLight;
+            changed.Add("borderLight");
+        }
+        if (old is null || old.BorderDark != BorderDark)
+        {
+            native.BorderDark = BorderDark;
+            changed.Add("borderDark");
+        }
+        if (old is null || old.BorderWidth != BorderWidth)
+        {
+            native.BorderWidth = BorderWidth;
+            changed.Add("borderWidth");
+        }
+        if (old is null || old.CornerRadius != CornerRadius)
+        {
+            native.CornerRadius = CornerRadius;
+            changed.Add("cornerRadius");
+        }
+        if (old is null || old.Corners != Corners)
+        {
+            native.Corners = Corners;
+            changed.Add("corners");
+        }
+        if (old is null || old.ShadowColorLight != ShadowColorLight)
+        {
+            native.ShadowColorLight = ShadowColorLight;
+            changed.Add("shadowColorLight");
+        }
+        if (old is null || old.ShadowColorDark != ShadowColorDark)
+        {
+            native.ShadowColorDark = ShadowColorDark;
+            changed.Add("shadowColorDark");
+        }
+        if (old is null || old.ShadowRadius != ShadowRadius)
+        {
+            native.ShadowRadius = ShadowRadius;
+            changed.Add("shadowRadius");
+        }
+        if (old is null || old.ShadowOpacity != ShadowOpacity)
+        {
+            native.ShadowOpacity = ShadowOpacity;
+            changed.Add("shadowOpacity");
+        }
+        if (old is null || old.ShadowX != ShadowX)
+        {
+            native.ShadowX = ShadowX;
+            changed.Add("shadowX");
+        }
+        if (old is null || old.ShadowY != ShadowY)
+        {
+            native.ShadowY = ShadowY;
+            changed.Add("shadowY");
+        }
+        if (old is null || old.PaddingTop != PaddingTop)
+        {
+            native.PaddingTop = PaddingTop;
+            changed.Add("paddingTop");
+        }
+        if (old is null || old.PaddingLeading != PaddingLeading)
+        {
+            native.PaddingLeading = PaddingLeading;
+            changed.Add("paddingLeading");
+        }
+        if (old is null || old.PaddingBottom != PaddingBottom)
+        {
+            native.PaddingBottom = PaddingBottom;
+            changed.Add("paddingBottom");
+        }
+        if (old is null || old.PaddingTrailing != PaddingTrailing)
+        {
+            native.PaddingTrailing = PaddingTrailing;
+            changed.Add("paddingTrailing");
+        }
+        if (old is null || old.MinHeight != MinHeight)
+        {
+            native.MinHeight = MinHeight;
+            changed.Add("minHeight");
+        }
+        if (old is null || old.FlexibleWidth != FlexibleWidth)
+        {
+            native.FlexibleWidth = FlexibleWidth;
+            changed.Add("flexibleWidth");
+        }
+        if (old is null || old.FrameAlignment != FrameAlignment)
+        {
+            native.FrameAlignment = FrameAlignment;
+            changed.Add("frameAlignment");
+        }
+        if (old is null || old.ForegroundLight != ForegroundLight)
+        {
+            native.ForegroundLight = ForegroundLight;
+            changed.Add("foregroundLight");
+        }
+        if (old is null || old.ForegroundDark != ForegroundDark)
+        {
+            native.ForegroundDark = ForegroundDark;
+            changed.Add("foregroundDark");
+        }
+        if (old is null || old.DisabledFillLight != DisabledFillLight)
+        {
+            native.DisabledFillLight = DisabledFillLight;
+            changed.Add("disabledFillLight");
+        }
+        if (old is null || old.DisabledFillDark != DisabledFillDark)
+        {
+            native.DisabledFillDark = DisabledFillDark;
+            changed.Add("disabledFillDark");
+        }
+        if (old is null || old.DisabledBorderLight != DisabledBorderLight)
+        {
+            native.DisabledBorderLight = DisabledBorderLight;
+            changed.Add("disabledBorderLight");
+        }
+        if (old is null || old.DisabledBorderDark != DisabledBorderDark)
+        {
+            native.DisabledBorderDark = DisabledBorderDark;
+            changed.Add("disabledBorderDark");
+        }
+        if (old is null || old.DisabledForegroundLight != DisabledForegroundLight)
+        {
+            native.DisabledForegroundLight = DisabledForegroundLight;
+            changed.Add("disabledForegroundLight");
+        }
+        if (old is null || old.DisabledForegroundDark != DisabledForegroundDark)
+        {
+            native.DisabledForegroundDark = DisabledForegroundDark;
+            changed.Add("disabledForegroundDark");
+        }
+        if (old is null || old.DisabledOpacity != DisabledOpacity)
+        {
+            native.DisabledOpacity = DisabledOpacity;
+            changed.Add("disabledOpacity");
+        }
+        if (old is null || old.PressedOpacity != PressedOpacity)
+        {
+            native.PressedOpacity = PressedOpacity;
+            changed.Add("pressedOpacity");
+        }
+        if (old is null || old.FontSize != FontSize)
+        {
+            native.FontSize = FontSize;
+            changed.Add("fontSize");
+        }
+        if (old is null || old.FontWeight != FontWeight)
+        {
+            native.FontWeight = FontWeight;
+            changed.Add("fontWeight");
+        }
+        if (old is null || old.FontHeading != FontHeading)
+        {
+            native.FontHeading = FontHeading;
+            changed.Add("fontHeading");
+        }
     }
 
 }
@@ -989,6 +1928,7 @@ public sealed class Tabs : Element
 
     public string Selection { get; init; } = NextDefaults.TabsSelection;
     public string Style { get; init; } = NextDefaults.TabsStyle;
+    public string MinimizeBehavior { get; init; } = NextDefaults.TabsMinimizeBehavior;
     public System.Action<string>? Changed { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -1017,6 +1957,11 @@ public sealed class Tabs : Element
             native.Style = Style;
             changed.Add("style");
         }
+        if (old is null || old.MinimizeBehavior != MinimizeBehavior)
+        {
+            native.MinimizeBehavior = MinimizeBehavior;
+            changed.Add("minimizeBehavior");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -1030,6 +1975,8 @@ public sealed class Tab : Element
 
     public string Title { get; init; } = NextDefaults.TabTitle;
     public string Symbol { get; init; } = NextDefaults.TabSymbol;
+    public string Role { get; init; } = NextDefaults.TabRole;
+    public bool Hidden { get; init; } = NextDefaults.TabHidden;
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -1048,6 +1995,16 @@ public sealed class Tab : Element
         {
             native.Symbol = Symbol;
             changed.Add("symbol");
+        }
+        if (old is null || old.Role != Role)
+        {
+            native.Role = Role;
+            changed.Add("role");
+        }
+        if (old is null || old.Hidden != Hidden)
+        {
+            native.Hidden = Hidden;
+            changed.Add("hidden");
         }
     }
 
@@ -1143,6 +2100,13 @@ public sealed class Theme : Element
     public string ColorScheme { get; init; } = NextDefaults.ThemeColorScheme;
     public string Locale { get; init; } = NextDefaults.ThemeLocale;
     public string DynamicTypeSize { get; init; } = NextDefaults.ThemeDynamicTypeSize;
+    public string Palette { get; init; } = NextDefaults.ThemePalette;
+    public string FontName { get; init; } = NextDefaults.ThemeFontName;
+    public string BoldFontName { get; init; } = NextDefaults.ThemeBoldFontName;
+    public string HeadingFontName { get; init; } = NextDefaults.ThemeHeadingFontName;
+    public string HeadingBoldFontName { get; init; } = NextDefaults.ThemeHeadingBoldFontName;
+    public double FontScale { get; init; } = NextDefaults.ThemeFontScale;
+    public double BodySize { get; init; } = NextDefaults.ThemeBodySize;
     public System.Action<string>? DynamicTypeChanged { get; init; }
     public System.Action<double>? WidthChanged { get; init; }
     public Element[] Children { get; init; } = [];
@@ -1207,6 +2171,41 @@ public sealed class Theme : Element
             native.DynamicTypeSize = DynamicTypeSize;
             changed.Add("dynamicTypeSize");
         }
+        if (old is null || old.Palette != Palette)
+        {
+            native.Palette = Palette;
+            changed.Add("palette");
+        }
+        if (old is null || old.FontName != FontName)
+        {
+            native.FontName = FontName;
+            changed.Add("fontName");
+        }
+        if (old is null || old.BoldFontName != BoldFontName)
+        {
+            native.BoldFontName = BoldFontName;
+            changed.Add("boldFontName");
+        }
+        if (old is null || old.HeadingFontName != HeadingFontName)
+        {
+            native.HeadingFontName = HeadingFontName;
+            changed.Add("headingFontName");
+        }
+        if (old is null || old.HeadingBoldFontName != HeadingBoldFontName)
+        {
+            native.HeadingBoldFontName = HeadingBoldFontName;
+            changed.Add("headingBoldFontName");
+        }
+        if (old is null || old.FontScale != FontScale)
+        {
+            native.FontScale = FontScale;
+            changed.Add("fontScale");
+        }
+        if (old is null || old.BodySize != BodySize)
+        {
+            native.BodySize = BodySize;
+            changed.Add("bodySize");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -1225,6 +2224,8 @@ public sealed class StyledText : Element
     public string FontName { get; init; } = NextDefaults.StyledTextFontName;
     public string ColorLight { get; init; } = NextDefaults.StyledTextColorLight;
     public string ColorDark { get; init; } = NextDefaults.StyledTextColorDark;
+    public bool Heading { get; init; } = NextDefaults.StyledTextHeading;
+    public bool Scaled { get; init; } = NextDefaults.StyledTextScaled;
 
     internal override NXTNode CreateNode() => NXTFactory.StyledText(Key);
 
@@ -1266,6 +2267,16 @@ public sealed class StyledText : Element
         {
             native.ColorDark = ColorDark;
             changed.Add("colorDark");
+        }
+        if (old is null || old.Heading != Heading)
+        {
+            native.Heading = Heading;
+            changed.Add("heading");
+        }
+        if (old is null || old.Scaled != Scaled)
+        {
+            native.Scaled = Scaled;
+            changed.Add("scaled");
         }
     }
 
@@ -1416,6 +2427,26 @@ public sealed class Sheet : Element
     public string Detents { get; init; } = NextDefaults.SheetDetents;
     public string DragIndicator { get; init; } = NextDefaults.SheetDragIndicator;
     public bool DismissDisabled { get; init; } = NextDefaults.SheetDismissDisabled;
+    public string FillLight { get; init; } = NextDefaults.SheetFillLight;
+    public string FillDark { get; init; } = NextDefaults.SheetFillDark;
+    public string BorderLight { get; init; } = NextDefaults.SheetBorderLight;
+    public string BorderDark { get; init; } = NextDefaults.SheetBorderDark;
+    public double BorderWidth { get; init; } = NextDefaults.SheetBorderWidth;
+    public double CornerRadius { get; init; } = NextDefaults.SheetCornerRadius;
+    public string Corners { get; init; } = NextDefaults.SheetCorners;
+    public string ShadowColorLight { get; init; } = NextDefaults.SheetShadowColorLight;
+    public string ShadowColorDark { get; init; } = NextDefaults.SheetShadowColorDark;
+    public double ShadowRadius { get; init; } = NextDefaults.SheetShadowRadius;
+    public double ShadowOpacity { get; init; } = NextDefaults.SheetShadowOpacity;
+    public double ShadowX { get; init; } = NextDefaults.SheetShadowX;
+    public double ShadowY { get; init; } = NextDefaults.SheetShadowY;
+    public double PaddingTop { get; init; } = NextDefaults.SheetPaddingTop;
+    public double PaddingLeading { get; init; } = NextDefaults.SheetPaddingLeading;
+    public double PaddingBottom { get; init; } = NextDefaults.SheetPaddingBottom;
+    public double PaddingTrailing { get; init; } = NextDefaults.SheetPaddingTrailing;
+    public double MinHeight { get; init; } = NextDefaults.SheetMinHeight;
+    public bool FlexibleWidth { get; init; } = NextDefaults.SheetFlexibleWidth;
+    public string FrameAlignment { get; init; } = NextDefaults.SheetFrameAlignment;
     public System.Action<string>? Dismissed { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -1450,6 +2481,106 @@ public sealed class Sheet : Element
             native.DismissDisabled = DismissDisabled;
             changed.Add("dismissDisabled");
         }
+        if (old is null || old.FillLight != FillLight)
+        {
+            native.FillLight = FillLight;
+            changed.Add("fillLight");
+        }
+        if (old is null || old.FillDark != FillDark)
+        {
+            native.FillDark = FillDark;
+            changed.Add("fillDark");
+        }
+        if (old is null || old.BorderLight != BorderLight)
+        {
+            native.BorderLight = BorderLight;
+            changed.Add("borderLight");
+        }
+        if (old is null || old.BorderDark != BorderDark)
+        {
+            native.BorderDark = BorderDark;
+            changed.Add("borderDark");
+        }
+        if (old is null || old.BorderWidth != BorderWidth)
+        {
+            native.BorderWidth = BorderWidth;
+            changed.Add("borderWidth");
+        }
+        if (old is null || old.CornerRadius != CornerRadius)
+        {
+            native.CornerRadius = CornerRadius;
+            changed.Add("cornerRadius");
+        }
+        if (old is null || old.Corners != Corners)
+        {
+            native.Corners = Corners;
+            changed.Add("corners");
+        }
+        if (old is null || old.ShadowColorLight != ShadowColorLight)
+        {
+            native.ShadowColorLight = ShadowColorLight;
+            changed.Add("shadowColorLight");
+        }
+        if (old is null || old.ShadowColorDark != ShadowColorDark)
+        {
+            native.ShadowColorDark = ShadowColorDark;
+            changed.Add("shadowColorDark");
+        }
+        if (old is null || old.ShadowRadius != ShadowRadius)
+        {
+            native.ShadowRadius = ShadowRadius;
+            changed.Add("shadowRadius");
+        }
+        if (old is null || old.ShadowOpacity != ShadowOpacity)
+        {
+            native.ShadowOpacity = ShadowOpacity;
+            changed.Add("shadowOpacity");
+        }
+        if (old is null || old.ShadowX != ShadowX)
+        {
+            native.ShadowX = ShadowX;
+            changed.Add("shadowX");
+        }
+        if (old is null || old.ShadowY != ShadowY)
+        {
+            native.ShadowY = ShadowY;
+            changed.Add("shadowY");
+        }
+        if (old is null || old.PaddingTop != PaddingTop)
+        {
+            native.PaddingTop = PaddingTop;
+            changed.Add("paddingTop");
+        }
+        if (old is null || old.PaddingLeading != PaddingLeading)
+        {
+            native.PaddingLeading = PaddingLeading;
+            changed.Add("paddingLeading");
+        }
+        if (old is null || old.PaddingBottom != PaddingBottom)
+        {
+            native.PaddingBottom = PaddingBottom;
+            changed.Add("paddingBottom");
+        }
+        if (old is null || old.PaddingTrailing != PaddingTrailing)
+        {
+            native.PaddingTrailing = PaddingTrailing;
+            changed.Add("paddingTrailing");
+        }
+        if (old is null || old.MinHeight != MinHeight)
+        {
+            native.MinHeight = MinHeight;
+            changed.Add("minHeight");
+        }
+        if (old is null || old.FlexibleWidth != FlexibleWidth)
+        {
+            native.FlexibleWidth = FlexibleWidth;
+            changed.Add("flexibleWidth");
+        }
+        if (old is null || old.FrameAlignment != FrameAlignment)
+        {
+            native.FrameAlignment = FrameAlignment;
+            changed.Add("frameAlignment");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -1468,6 +2599,26 @@ public sealed class Cover : Element
     public Cover(string key) : base(key) { }
 
     public bool DismissDisabled { get; init; } = NextDefaults.CoverDismissDisabled;
+    public string FillLight { get; init; } = NextDefaults.CoverFillLight;
+    public string FillDark { get; init; } = NextDefaults.CoverFillDark;
+    public string BorderLight { get; init; } = NextDefaults.CoverBorderLight;
+    public string BorderDark { get; init; } = NextDefaults.CoverBorderDark;
+    public double BorderWidth { get; init; } = NextDefaults.CoverBorderWidth;
+    public double CornerRadius { get; init; } = NextDefaults.CoverCornerRadius;
+    public string Corners { get; init; } = NextDefaults.CoverCorners;
+    public string ShadowColorLight { get; init; } = NextDefaults.CoverShadowColorLight;
+    public string ShadowColorDark { get; init; } = NextDefaults.CoverShadowColorDark;
+    public double ShadowRadius { get; init; } = NextDefaults.CoverShadowRadius;
+    public double ShadowOpacity { get; init; } = NextDefaults.CoverShadowOpacity;
+    public double ShadowX { get; init; } = NextDefaults.CoverShadowX;
+    public double ShadowY { get; init; } = NextDefaults.CoverShadowY;
+    public double PaddingTop { get; init; } = NextDefaults.CoverPaddingTop;
+    public double PaddingLeading { get; init; } = NextDefaults.CoverPaddingLeading;
+    public double PaddingBottom { get; init; } = NextDefaults.CoverPaddingBottom;
+    public double PaddingTrailing { get; init; } = NextDefaults.CoverPaddingTrailing;
+    public double MinHeight { get; init; } = NextDefaults.CoverMinHeight;
+    public bool FlexibleWidth { get; init; } = NextDefaults.CoverFlexibleWidth;
+    public string FrameAlignment { get; init; } = NextDefaults.CoverFrameAlignment;
     public System.Action<string>? Dismissed { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -1491,6 +2642,106 @@ public sealed class Cover : Element
         {
             native.DismissDisabled = DismissDisabled;
             changed.Add("dismissDisabled");
+        }
+        if (old is null || old.FillLight != FillLight)
+        {
+            native.FillLight = FillLight;
+            changed.Add("fillLight");
+        }
+        if (old is null || old.FillDark != FillDark)
+        {
+            native.FillDark = FillDark;
+            changed.Add("fillDark");
+        }
+        if (old is null || old.BorderLight != BorderLight)
+        {
+            native.BorderLight = BorderLight;
+            changed.Add("borderLight");
+        }
+        if (old is null || old.BorderDark != BorderDark)
+        {
+            native.BorderDark = BorderDark;
+            changed.Add("borderDark");
+        }
+        if (old is null || old.BorderWidth != BorderWidth)
+        {
+            native.BorderWidth = BorderWidth;
+            changed.Add("borderWidth");
+        }
+        if (old is null || old.CornerRadius != CornerRadius)
+        {
+            native.CornerRadius = CornerRadius;
+            changed.Add("cornerRadius");
+        }
+        if (old is null || old.Corners != Corners)
+        {
+            native.Corners = Corners;
+            changed.Add("corners");
+        }
+        if (old is null || old.ShadowColorLight != ShadowColorLight)
+        {
+            native.ShadowColorLight = ShadowColorLight;
+            changed.Add("shadowColorLight");
+        }
+        if (old is null || old.ShadowColorDark != ShadowColorDark)
+        {
+            native.ShadowColorDark = ShadowColorDark;
+            changed.Add("shadowColorDark");
+        }
+        if (old is null || old.ShadowRadius != ShadowRadius)
+        {
+            native.ShadowRadius = ShadowRadius;
+            changed.Add("shadowRadius");
+        }
+        if (old is null || old.ShadowOpacity != ShadowOpacity)
+        {
+            native.ShadowOpacity = ShadowOpacity;
+            changed.Add("shadowOpacity");
+        }
+        if (old is null || old.ShadowX != ShadowX)
+        {
+            native.ShadowX = ShadowX;
+            changed.Add("shadowX");
+        }
+        if (old is null || old.ShadowY != ShadowY)
+        {
+            native.ShadowY = ShadowY;
+            changed.Add("shadowY");
+        }
+        if (old is null || old.PaddingTop != PaddingTop)
+        {
+            native.PaddingTop = PaddingTop;
+            changed.Add("paddingTop");
+        }
+        if (old is null || old.PaddingLeading != PaddingLeading)
+        {
+            native.PaddingLeading = PaddingLeading;
+            changed.Add("paddingLeading");
+        }
+        if (old is null || old.PaddingBottom != PaddingBottom)
+        {
+            native.PaddingBottom = PaddingBottom;
+            changed.Add("paddingBottom");
+        }
+        if (old is null || old.PaddingTrailing != PaddingTrailing)
+        {
+            native.PaddingTrailing = PaddingTrailing;
+            changed.Add("paddingTrailing");
+        }
+        if (old is null || old.MinHeight != MinHeight)
+        {
+            native.MinHeight = MinHeight;
+            changed.Add("minHeight");
+        }
+        if (old is null || old.FlexibleWidth != FlexibleWidth)
+        {
+            native.FlexibleWidth = FlexibleWidth;
+            changed.Add("flexibleWidth");
+        }
+        if (old is null || old.FrameAlignment != FrameAlignment)
+        {
+            native.FrameAlignment = FrameAlignment;
+            changed.Add("frameAlignment");
         }
     }
 
@@ -1546,5 +2797,397 @@ public sealed class Toolbar : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTToolbar)node).SetChildren(children);
+
+}
+
+public sealed class Surface : Element
+{
+    public Surface(string key) : base(key) { }
+
+    public string Axis { get; init; } = NextDefaults.SurfaceAxis;
+    public double Spacing { get; init; } = NextDefaults.SurfaceSpacing;
+    public string Alignment { get; init; } = NextDefaults.SurfaceAlignment;
+    public string FillLight { get; init; } = NextDefaults.SurfaceFillLight;
+    public string FillDark { get; init; } = NextDefaults.SurfaceFillDark;
+    public string BorderLight { get; init; } = NextDefaults.SurfaceBorderLight;
+    public string BorderDark { get; init; } = NextDefaults.SurfaceBorderDark;
+    public double BorderWidth { get; init; } = NextDefaults.SurfaceBorderWidth;
+    public double CornerRadius { get; init; } = NextDefaults.SurfaceCornerRadius;
+    public string Corners { get; init; } = NextDefaults.SurfaceCorners;
+    public string ShadowColorLight { get; init; } = NextDefaults.SurfaceShadowColorLight;
+    public string ShadowColorDark { get; init; } = NextDefaults.SurfaceShadowColorDark;
+    public double ShadowRadius { get; init; } = NextDefaults.SurfaceShadowRadius;
+    public double ShadowOpacity { get; init; } = NextDefaults.SurfaceShadowOpacity;
+    public double ShadowX { get; init; } = NextDefaults.SurfaceShadowX;
+    public double ShadowY { get; init; } = NextDefaults.SurfaceShadowY;
+    public double PaddingTop { get; init; } = NextDefaults.SurfacePaddingTop;
+    public double PaddingLeading { get; init; } = NextDefaults.SurfacePaddingLeading;
+    public double PaddingBottom { get; init; } = NextDefaults.SurfacePaddingBottom;
+    public double PaddingTrailing { get; init; } = NextDefaults.SurfacePaddingTrailing;
+    public double MinHeight { get; init; } = NextDefaults.SurfaceMinHeight;
+    public bool FlexibleWidth { get; init; } = NextDefaults.SurfaceFlexibleWidth;
+    public string FrameAlignment { get; init; } = NextDefaults.SurfaceFrameAlignment;
+    public bool TabBarHidden { get; init; } = NextDefaults.SurfaceTabBarHidden;
+    public string NavigationBarBackgroundLight { get; init; } = NextDefaults.SurfaceNavigationBarBackgroundLight;
+    public string NavigationBarBackgroundDark { get; init; } = NextDefaults.SurfaceNavigationBarBackgroundDark;
+    public string NavigationBarColorScheme { get; init; } = NextDefaults.SurfaceNavigationBarColorScheme;
+    public string TabBarBackgroundLight { get; init; } = NextDefaults.SurfaceTabBarBackgroundLight;
+    public string TabBarBackgroundDark { get; init; } = NextDefaults.SurfaceTabBarBackgroundDark;
+    public string TabBarColorScheme { get; init; } = NextDefaults.SurfaceTabBarColorScheme;
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.Surface(Key);
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTSurface)node;
+        var old = previous as Surface;
+        if (old is null || old.Axis != Axis)
+        {
+            native.Axis = Axis;
+            changed.Add("axis");
+        }
+        if (old is null || old.Spacing != Spacing)
+        {
+            native.Spacing = Spacing;
+            changed.Add("spacing");
+        }
+        if (old is null || old.Alignment != Alignment)
+        {
+            native.Alignment = Alignment;
+            changed.Add("alignment");
+        }
+        if (old is null || old.FillLight != FillLight)
+        {
+            native.FillLight = FillLight;
+            changed.Add("fillLight");
+        }
+        if (old is null || old.FillDark != FillDark)
+        {
+            native.FillDark = FillDark;
+            changed.Add("fillDark");
+        }
+        if (old is null || old.BorderLight != BorderLight)
+        {
+            native.BorderLight = BorderLight;
+            changed.Add("borderLight");
+        }
+        if (old is null || old.BorderDark != BorderDark)
+        {
+            native.BorderDark = BorderDark;
+            changed.Add("borderDark");
+        }
+        if (old is null || old.BorderWidth != BorderWidth)
+        {
+            native.BorderWidth = BorderWidth;
+            changed.Add("borderWidth");
+        }
+        if (old is null || old.CornerRadius != CornerRadius)
+        {
+            native.CornerRadius = CornerRadius;
+            changed.Add("cornerRadius");
+        }
+        if (old is null || old.Corners != Corners)
+        {
+            native.Corners = Corners;
+            changed.Add("corners");
+        }
+        if (old is null || old.ShadowColorLight != ShadowColorLight)
+        {
+            native.ShadowColorLight = ShadowColorLight;
+            changed.Add("shadowColorLight");
+        }
+        if (old is null || old.ShadowColorDark != ShadowColorDark)
+        {
+            native.ShadowColorDark = ShadowColorDark;
+            changed.Add("shadowColorDark");
+        }
+        if (old is null || old.ShadowRadius != ShadowRadius)
+        {
+            native.ShadowRadius = ShadowRadius;
+            changed.Add("shadowRadius");
+        }
+        if (old is null || old.ShadowOpacity != ShadowOpacity)
+        {
+            native.ShadowOpacity = ShadowOpacity;
+            changed.Add("shadowOpacity");
+        }
+        if (old is null || old.ShadowX != ShadowX)
+        {
+            native.ShadowX = ShadowX;
+            changed.Add("shadowX");
+        }
+        if (old is null || old.ShadowY != ShadowY)
+        {
+            native.ShadowY = ShadowY;
+            changed.Add("shadowY");
+        }
+        if (old is null || old.PaddingTop != PaddingTop)
+        {
+            native.PaddingTop = PaddingTop;
+            changed.Add("paddingTop");
+        }
+        if (old is null || old.PaddingLeading != PaddingLeading)
+        {
+            native.PaddingLeading = PaddingLeading;
+            changed.Add("paddingLeading");
+        }
+        if (old is null || old.PaddingBottom != PaddingBottom)
+        {
+            native.PaddingBottom = PaddingBottom;
+            changed.Add("paddingBottom");
+        }
+        if (old is null || old.PaddingTrailing != PaddingTrailing)
+        {
+            native.PaddingTrailing = PaddingTrailing;
+            changed.Add("paddingTrailing");
+        }
+        if (old is null || old.MinHeight != MinHeight)
+        {
+            native.MinHeight = MinHeight;
+            changed.Add("minHeight");
+        }
+        if (old is null || old.FlexibleWidth != FlexibleWidth)
+        {
+            native.FlexibleWidth = FlexibleWidth;
+            changed.Add("flexibleWidth");
+        }
+        if (old is null || old.FrameAlignment != FrameAlignment)
+        {
+            native.FrameAlignment = FrameAlignment;
+            changed.Add("frameAlignment");
+        }
+        if (old is null || old.TabBarHidden != TabBarHidden)
+        {
+            native.TabBarHidden = TabBarHidden;
+            changed.Add("tabBarHidden");
+        }
+        if (old is null || old.NavigationBarBackgroundLight != NavigationBarBackgroundLight)
+        {
+            native.NavigationBarBackgroundLight = NavigationBarBackgroundLight;
+            changed.Add("navigationBarBackgroundLight");
+        }
+        if (old is null || old.NavigationBarBackgroundDark != NavigationBarBackgroundDark)
+        {
+            native.NavigationBarBackgroundDark = NavigationBarBackgroundDark;
+            changed.Add("navigationBarBackgroundDark");
+        }
+        if (old is null || old.NavigationBarColorScheme != NavigationBarColorScheme)
+        {
+            native.NavigationBarColorScheme = NavigationBarColorScheme;
+            changed.Add("navigationBarColorScheme");
+        }
+        if (old is null || old.TabBarBackgroundLight != TabBarBackgroundLight)
+        {
+            native.TabBarBackgroundLight = TabBarBackgroundLight;
+            changed.Add("tabBarBackgroundLight");
+        }
+        if (old is null || old.TabBarBackgroundDark != TabBarBackgroundDark)
+        {
+            native.TabBarBackgroundDark = TabBarBackgroundDark;
+            changed.Add("tabBarBackgroundDark");
+        }
+        if (old is null || old.TabBarColorScheme != TabBarColorScheme)
+        {
+            native.TabBarColorScheme = TabBarColorScheme;
+            changed.Add("tabBarColorScheme");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTSurface)node).SetChildren(children);
+
+}
+
+public sealed class Circle : Element
+{
+    public Circle(string key) : base(key) { }
+
+    public double Diameter { get; init; } = NextDefaults.CircleDiameter;
+    public string FillLight { get; init; } = NextDefaults.CircleFillLight;
+    public string FillDark { get; init; } = NextDefaults.CircleFillDark;
+    public string BorderLight { get; init; } = NextDefaults.CircleBorderLight;
+    public string BorderDark { get; init; } = NextDefaults.CircleBorderDark;
+    public double BorderWidth { get; init; } = NextDefaults.CircleBorderWidth;
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.Circle(Key);
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTCircle)node;
+        var old = previous as Circle;
+        if (old is null || old.Diameter != Diameter)
+        {
+            native.Diameter = Diameter;
+            changed.Add("diameter");
+        }
+        if (old is null || old.FillLight != FillLight)
+        {
+            native.FillLight = FillLight;
+            changed.Add("fillLight");
+        }
+        if (old is null || old.FillDark != FillDark)
+        {
+            native.FillDark = FillDark;
+            changed.Add("fillDark");
+        }
+        if (old is null || old.BorderLight != BorderLight)
+        {
+            native.BorderLight = BorderLight;
+            changed.Add("borderLight");
+        }
+        if (old is null || old.BorderDark != BorderDark)
+        {
+            native.BorderDark = BorderDark;
+            changed.Add("borderDark");
+        }
+        if (old is null || old.BorderWidth != BorderWidth)
+        {
+            native.BorderWidth = BorderWidth;
+            changed.Add("borderWidth");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTCircle)node).SetChildren(children);
+
+}
+
+public sealed class VGrid : Element
+{
+    public VGrid(string key) : base(key) { }
+
+    public double Columns { get; init; } = NextDefaults.VGridColumns;
+    public double MinimumWidth { get; init; } = NextDefaults.VGridMinimumWidth;
+    public double Spacing { get; init; } = NextDefaults.VGridSpacing;
+    public double RowSpacing { get; init; } = NextDefaults.VGridRowSpacing;
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.VGrid(Key);
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTVGrid)node;
+        var old = previous as VGrid;
+        if (old is null || old.Columns != Columns)
+        {
+            native.Columns = Columns;
+            changed.Add("columns");
+        }
+        if (old is null || old.MinimumWidth != MinimumWidth)
+        {
+            native.MinimumWidth = MinimumWidth;
+            changed.Add("minimumWidth");
+        }
+        if (old is null || old.Spacing != Spacing)
+        {
+            native.Spacing = Spacing;
+            changed.Add("spacing");
+        }
+        if (old is null || old.RowSpacing != RowSpacing)
+        {
+            native.RowSpacing = RowSpacing;
+            changed.Add("rowSpacing");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTVGrid)node).SetChildren(children);
+
+}
+
+public sealed class Scroll : Element
+{
+    public Scroll(string key) : base(key) { }
+
+    public string Title { get; init; } = NextDefaults.ScrollTitle;
+    public double Spacing { get; init; } = NextDefaults.ScrollSpacing;
+    public double Padding { get; init; } = NextDefaults.ScrollPadding;
+    public string BackgroundLight { get; init; } = NextDefaults.ScrollBackgroundLight;
+    public string BackgroundDark { get; init; } = NextDefaults.ScrollBackgroundDark;
+    public bool TabBarHidden { get; init; } = NextDefaults.ScrollTabBarHidden;
+    public string NavigationBarBackgroundLight { get; init; } = NextDefaults.ScrollNavigationBarBackgroundLight;
+    public string NavigationBarBackgroundDark { get; init; } = NextDefaults.ScrollNavigationBarBackgroundDark;
+    public string NavigationBarColorScheme { get; init; } = NextDefaults.ScrollNavigationBarColorScheme;
+    public string TabBarBackgroundLight { get; init; } = NextDefaults.ScrollTabBarBackgroundLight;
+    public string TabBarBackgroundDark { get; init; } = NextDefaults.ScrollTabBarBackgroundDark;
+    public string TabBarColorScheme { get; init; } = NextDefaults.ScrollTabBarColorScheme;
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.Scroll(Key);
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTScroll)node;
+        var old = previous as Scroll;
+        if (old is null || old.Title != Title)
+        {
+            native.Title = Title;
+            changed.Add("title");
+        }
+        if (old is null || old.Spacing != Spacing)
+        {
+            native.Spacing = Spacing;
+            changed.Add("spacing");
+        }
+        if (old is null || old.Padding != Padding)
+        {
+            native.Padding = Padding;
+            changed.Add("padding");
+        }
+        if (old is null || old.BackgroundLight != BackgroundLight)
+        {
+            native.BackgroundLight = BackgroundLight;
+            changed.Add("backgroundLight");
+        }
+        if (old is null || old.BackgroundDark != BackgroundDark)
+        {
+            native.BackgroundDark = BackgroundDark;
+            changed.Add("backgroundDark");
+        }
+        if (old is null || old.TabBarHidden != TabBarHidden)
+        {
+            native.TabBarHidden = TabBarHidden;
+            changed.Add("tabBarHidden");
+        }
+        if (old is null || old.NavigationBarBackgroundLight != NavigationBarBackgroundLight)
+        {
+            native.NavigationBarBackgroundLight = NavigationBarBackgroundLight;
+            changed.Add("navigationBarBackgroundLight");
+        }
+        if (old is null || old.NavigationBarBackgroundDark != NavigationBarBackgroundDark)
+        {
+            native.NavigationBarBackgroundDark = NavigationBarBackgroundDark;
+            changed.Add("navigationBarBackgroundDark");
+        }
+        if (old is null || old.NavigationBarColorScheme != NavigationBarColorScheme)
+        {
+            native.NavigationBarColorScheme = NavigationBarColorScheme;
+            changed.Add("navigationBarColorScheme");
+        }
+        if (old is null || old.TabBarBackgroundLight != TabBarBackgroundLight)
+        {
+            native.TabBarBackgroundLight = TabBarBackgroundLight;
+            changed.Add("tabBarBackgroundLight");
+        }
+        if (old is null || old.TabBarBackgroundDark != TabBarBackgroundDark)
+        {
+            native.TabBarBackgroundDark = TabBarBackgroundDark;
+            changed.Add("tabBarBackgroundDark");
+        }
+        if (old is null || old.TabBarColorScheme != TabBarColorScheme)
+        {
+            native.TabBarColorScheme = TabBarColorScheme;
+            changed.Add("tabBarColorScheme");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTScroll)node).SetChildren(children);
 
 }
