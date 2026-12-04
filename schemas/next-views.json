@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "name": "MapPin",
+      "properties": [
+        { "name": "identifier", "type": "string", "default": "" },
+        { "name": "title", "type": "string", "default": "" },
+        { "name": "latitude", "type": "double", "default": 0.0 },
+        { "name": "longitude", "type": "double", "default": 0.0 }
+      ]
+    },
+    {
+      "name": "MapCamera",
+      "properties": [
+        { "name": "reason", "type": "string", "default": "" },
+        { "name": "latitude", "type": "double", "default": 0.0 },
+        { "name": "longitude", "type": "double", "default": 0.0 },
+        { "name": "distance", "type": "double", "default": 0.0 },
+        { "name": "heading", "type": "double", "default": 0.0 },
+        { "name": "pitch", "type": "double", "default": 0.0 },
+        { "name": "width", "type": "double", "default": 0.0 },
+        { "name": "height", "type": "double", "default": 0.0 }
+      ]
+    },
+    {
+      "name": "PickerOption",
+      "properties": [
+        { "name": "value", "type": "string", "default": "" },
+        { "name": "title", "type": "string", "default": "" }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "name": "Map",
+      "imports": ["MapKit"],
+      "properties": [
+        { "name": "pins", "type": "MapPin[]", "default": [] },
+        { "name": "selectedId", "type": "string", "default": "" },
+        { "name": "resetToken", "type": "string", "default": "" },
+        { "name": "centerLatitude", "type": "double", "default": 0.0 },
+        { "name": "centerLongitude", "type": "double", "default": 0.0 },
+        { "name": "latitudeSpan", "type": "double", "default": 1.0 },
+        { "name": "longitudeSpan", "type": "double", "default": 1.0 },
+        { "name": "height", "type": "double", "default": 320.0 }
+      ],
+      "events": [
+        { "name": "pinTapped", "type": "string" },
+        { "name": "cameraChanged", "type": "MapCamera" }
+      ],
+      "members": [
+        "@State private var position: MapCameraPosition",
+        "@State private var projectedPins: [ProjectedPin] = []",
+        "@State private var lastCamera: NXTMapCamera?",
+        "init(model: NXTMap) {",
+        "    self.model = model",
+        "    _position = State(initialValue: .region(Self.initialRegion(for: model)))",
+        "}",
+        "private struct ProjectedPin {",
+        "    let pin: NXTMapPin",
+        "    let point: CGPoint",
+        "}",
+        "private static func initialRegion(for model: NXTMap) -> MKCoordinateRegion {",
+        "    MKCoordinateRegion(center: CLLocationCoordinate2D(",
+        "        latitude: model.centerLatitude, longitude: model.centerLongitude),",
+        "        span: MKCoordinateSpan(latitudeDelta: model.latitudeSpan, longitudeDelta: model.longitudeSpan))",
+        "}",
+        "private func project(_ proxy: MapProxy) {",
+        "    projectedPins = model.pins.compactMap { pin in",
+        "        guard let point = proxy.convert(CLLocationCoordinate2D(",
+        "            latitude: pin.latitude, longitude: pin.longitude), to: .local) else { return nil }",
+        "        return ProjectedPin(pin: pin, point: point)",
+        "    }",
+        "}",
+        "private func cameraEnded(_ context: MapCameraUpdateContext, size: CGSize) {",
+        "    let camera = NXTMapCamera()",
+        "    camera.latitude = context.camera.centerCoordinate.latitude",
+        "    camera.longitude = context.camera.centerCoordinate.longitude",
+        "    camera.distance = context.camera.distance",
+        "    camera.heading = context.camera.heading",
+        "    camera.pitch = context.camera.pitch",
+        "    camera.width = size.width",
+        "    camera.height = size.height",
+        "    if let previous = lastCamera {",
+        "        if abs(previous.width - camera.width) > 0.5 || abs(previous.height - camera.height) > 0.5 {",
+        "            camera.reason = \"layout\"",
+        "        } else {",
+        "            let moved = abs(previous.latitude - camera.latitude) > 0.0000001",
+        "                || abs(previous.longitude - camera.longitude) > 0.0000001",
+        "                || abs(previous.distance - camera.distance) > max(0.01, previous.distance * 0.000001)",
+        "                || abs(previous.heading - camera.heading) > 0.00001",
+        "                || abs(previous.pitch - camera.pitch) > 0.00001",
+        "            guard moved else { return }",
+        "            camera.reason = position.positionedByUser ? \"user\" : \"programmatic\"",
+        "        }",
+        "    } else {",
+        "        camera.reason = \"initial\"",
+        "    }",
+        "    lastCamera = camera",
+        "    model.cameraChanged?(camera)",
+        "}",
+        "private func pinButton(_ item: ProjectedPin) -> some View {",
+        "    Button {",
+        "        model.pinTapped?(item.pin.identifier)",
+        "    } label: {",
+        "        Text(verbatim: item.pin.title)",
+        "            .font(.caption.bold())",
+        "            .lineLimit(2)",
+        "            .frame(width: 96, height: 44)",
+        "            .foregroundStyle(.white)",
+        "            .background(model.selectedId == item.pin.identifier ? Color.red : Color.brown, in: Capsule())",
+        "            .contentShape(Rectangle())",
+        "    }",
+        "    .buttonStyle(.plain)",
+        "    .accessibilityIdentifier(model.key + \".pin.\" + item.pin.identifier)",
+        "    .accessibilityValue(model.selectedId == item.pin.identifier ? \"Selected\" : \"Not selected\")",
+        "    .position(item.point)",
+        "}"
+      ],
+      "body": [
+        "MapReader { proxy in",
+        "    GeometryReader { geometry in",
+        "        ZStack(alignment: .topLeading) {",
+        "            Map(position: $position)",
+        "                .mapStyle(.standard(pointsOfInterest: .excludingAll))",
+        "                .accessibilityIdentifier(model.key)",
+        "                .onTapGesture { model.pinTapped?(\"\") }",
+        "                .onMapCameraChange(frequency: .continuous) { _ in project(proxy) }",
+        "                .onMapCameraChange(frequency: .onEnd) { context in",
+        "                    cameraEnded(context, size: geometry.size)",
+        "                }",
+        "            ForEach(projectedPins, id: \\.pin.identifier) { item in",
+        "                pinButton(item)",
+        "            }",
+        "        }",
+        "        .contentShape(Rectangle())",
+        "        .clipped()",
+        "        .onAppear { project(proxy) }",
+        "        .onChange(of: model.pins) { project(proxy) }",
+        "        .onChange(of: geometry.size) { project(proxy) }",
+        "        .onChange(of: model.resetToken) { position = .region(Self.initialRegion(for: model)) }",
+        "    }",
+        "}",
+        ".frame(height: model.height)"
+      ]
+    },
+    {
+      "name": "Text",
+      "properties": [{ "name": "value", "type": "string", "default": "" }],
+      "body": "Text(verbatim: model.value)\n    .accessibilityIdentifier(model.key)"
+    },
+    {
+      "name": "Caption",
+      "properties": [{ "name": "value", "type": "string", "default": "" }],
+      "body": "Text(verbatim: model.value)\n    .font(.caption)\n    .foregroundStyle(.secondary)\n    .accessibilityIdentifier(model.key)"
+    },
+    {
+      "name": "TextField",
+      "properties": [
+        { "name": "placeholder", "type": "string", "default": "" },
+        { "name": "value", "type": "string", "default": "" }
+      ],
+      "events": [{ "name": "changed", "type": "string" }],
+      "body": "TextField(model.placeholder, text: Binding(\n    get: { model.value },\n    set: { model.value = $0; model.changed?($0) }\n))\n.accessibilityIdentifier(model.key)"
+    },
+    {
+      "name": "VStack",
+      "children": true,
+      "body": "VStack(alignment: .leading, spacing: 4) {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n    }\n}"
+    },
+    {
+      "name": "HStack",
+      "children": true,
+      "body": "HStack {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n    }\n}"
+    },
+    {
+      "name": "Spacer",
+      "body": "Spacer()"
+    },
+    {
+      "name": "Symbol",
+      "properties": [{ "name": "name", "type": "string", "default": "" }],
+      "body": "Image(systemName: model.name)\n    .foregroundStyle(.secondary)"
+    },
+    {
+      "name": "List",
+      "children": true,
+      "body": "List {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n    }\n}\n.listStyle(.plain)\n.accessibilityIdentifier(model.key)"
+    },
+    {
+      "name": "Button",
+      "children": true,
+      "action": true,
+      "body": "Button {\n    model.action?()\n} label: {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n            .contentShape(Rectangle())\n    }\n}\n.buttonStyle(.plain)\n.accessibilityIdentifier(model.key)"
+    },
+    {
+      "name": "Navigation",
+      "properties": [{ "name": "title", "type": "string", "default": "" }],
+      "children": true,
+      "destination": true,
+      "events": [{ "name": "dismissed", "type": "string" }],
+      "body": "NavigationStack {\n    Group {\n        if let root = model.children.first {\n            nextRender(root)\n        } else {\n            Text(\"Navigation has no root\")\n        }\n    }\n    .navigationTitle(model.title)\n    .navigationDestination(isPresented: Binding(\n        get: { model.destination != nil },\n        set: { if !$0 && model.destination != nil { model.destination = nil; model.dismissed?(\"back\") } }\n    )) {\n        if let destination = model.destination {\n            nextRender(destination)\n        }\n    }\n}"
+    },
+    {
+      "name": "Page",
+      "properties": [{ "name": "title", "type": "string", "default": "" }],
+      "children": true,
+      "body": "List {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n    }\n}\n.navigationTitle(model.title)\n.accessibilityIdentifier(model.key)"
+    },
+    {
+      "name": "Form",
+      "properties": [{ "name": "title", "type": "string", "default": "" }],
+      "children": true,
+      "body": [
+        "Form {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "    }",
+        "}",
+        ".formStyle(.grouped)",
+        ".navigationTitle(model.title)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Section",
+      "properties": [{ "name": "title", "type": "string", "default": "" }],
+      "children": true,
+      "body": [
+        "Section {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "    }",
+        "} header: {",
+        "    if !model.title.isEmpty {",
+        "        Text(verbatim: model.title)",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "Toggle",
+      "properties": [
+        { "name": "title", "type": "string", "default": "" },
+        { "name": "isOn", "type": "bool", "default": false, "controlled": true }
+      ],
+      "events": [{ "name": "changed", "type": "bool" }],
+      "body": [
+        "Toggle(isOn: Binding(",
+        "    get: { model.isOn },",
+        "    set: { model.isOn = $0; model.changed?($0) }",
+        ")) {",
+        "    Text(verbatim: model.title)",
+        "}",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Slider",
+      "properties": [
+        { "name": "title", "type": "string", "default": "" },
+        { "name": "value", "type": "double", "default": 0.0, "controlled": true },
+        { "name": "minimum", "type": "double", "default": 0.0 },
+        { "name": "maximum", "type": "double", "default": 1.0 },
+        { "name": "step", "type": "double", "default": 0.0 }
+      ],
+      "events": [{ "name": "changed", "type": "double" }],
+      "members": [
+        "private var value: Binding<Double> {",
+        "    Binding(get: { model.value }, set: { model.value = $0; model.changed?($0) })",
+        "}",
+        "private var range: ClosedRange<Double> { model.minimum...max(model.minimum, model.maximum) }"
+      ],
+      "body": [
+        "Group {",
+        "    if model.step > 0 {",
+        "        Slider(value: value, in: range, step: model.step) { Text(verbatim: model.title) }",
+        "    } else {",
+        "        Slider(value: value, in: range) { Text(verbatim: model.title) }",
+        "    }",
+        "}",
+        ".accessibilityLabel(Text(verbatim: model.title))",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Picker",
+      "properties": [
+        { "name": "title", "type": "string", "default": "" },
+        { "name": "options", "type": "PickerOption[]", "default": [] },
+        { "name": "selection", "type": "string", "default": "", "controlled": true },
+        { "name": "style", "type": "string", "default": "menu" }
+      ],
+      "events": [{ "name": "changed", "type": "string" }],
+      "members": [
+        "private var selection: Binding<String> {",
+        "    Binding(get: { model.selection }, set: { model.selection = $0; model.changed?($0) })",
+        "}",
+        "private var picker: some View {",
+        "    Picker(selection: selection) {",
+        "        ForEach(model.options, id: \\.value) { option in",
+        "            Text(verbatim: option.title).tag(option.value)",
+        "        }",
+        "    } label: {",
+        "        Text(verbatim: model.title)",
+        "    }",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if model.style == \"segmented\" {",
+        "        picker.pickerStyle(.segmented).labelsHidden()",
+        "    } else {",
+        "        picker.pickerStyle(.menu)",
+        "    }",
+        "}",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Progress",
+      "properties": [{ "name": "title", "type": "string", "default": "" }],
+      "body": [
+        "ProgressView(model.title)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "ActionButton",
+      "properties": [
+        { "name": "title", "type": "string", "default": "" },
+        { "name": "symbol", "type": "string", "default": "" },
+        { "name": "isEnabled", "type": "bool", "default": true }
+      ],
+      "action": true,
+      "body": [
+        "Button {",
+        "    model.action?()",
+        "} label: {",
+        "    Label(model.title, systemImage: model.symbol)",
+        "}",
+        ".disabled(!model.isEnabled)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    }
+  ]
+}
