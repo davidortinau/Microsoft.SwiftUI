@@ -34,6 +34,11 @@ public static class NextDefaults
     public static string CaptionValue => "";
     public static string TextFieldPlaceholder => "";
     public static string TextFieldValue => "";
+    public static bool TextFieldIsEnabled => true;
+    public static string SecureFieldPlaceholder => "";
+    public static string SecureFieldValue => "";
+    public static bool SecureFieldIsEnabled => true;
+    public static string LabeledContentTitle => "";
     public static string SymbolName => "";
     public static string NavigationTitle => "";
     public static string PageTitle => "";
@@ -41,6 +46,7 @@ public static class NextDefaults
     public static string SectionTitle => "";
     public static string ToggleTitle => "";
     public static bool ToggleIsOn => false;
+    public static bool ToggleIsEnabled => true;
     public static string SliderTitle => "";
     public static double SliderValue => 0.0;
     public static double SliderMinimum => 0.0;
@@ -54,6 +60,34 @@ public static class NextDefaults
     public static string ActionButtonTitle => "";
     public static string ActionButtonSymbol => "";
     public static bool ActionButtonIsEnabled => true;
+    public static bool NavigationStackCanGoBack => true;
+    public static string TabsSelection => "";
+    public static string TabsStyle => "automatic";
+    public static string TabTitle => "";
+    public static string TabSymbol => "";
+    public static string SplitViewColumnVisibility => "automatic";
+    public static string SplitViewPreferredCompactColumn => "sidebar";
+    public static string SplitViewStyle => "automatic";
+    public static bool SplitViewSidebarToggleHidden => false;
+    public static double SplitViewSidebarMinWidth => 0.0;
+    public static double SplitViewSidebarIdealWidth => 0.0;
+    public static double SplitViewSidebarMaxWidth => 0.0;
+    public static string ThemeTintLight => "";
+    public static string ThemeTintDark => "";
+    public static string ThemeForegroundLight => "";
+    public static string ThemeForegroundDark => "";
+    public static string ThemeBackgroundLight => "";
+    public static string ThemeBackgroundDark => "";
+    public static string ThemeColorScheme => "system";
+    public static string ThemeLocale => "";
+    public static string ThemeDynamicTypeSize => "";
+    public static string StyledTextValue => "";
+    public static double StyledTextSize => 0.0;
+    public static double StyledTextWeight => 400.0;
+    public static double StyledTextLineHeight => 0.0;
+    public static string StyledTextFontName => "";
+    public static string StyledTextColorLight => "";
+    public static string StyledTextColorDark => "";
 }
 
 public sealed record MapPin
@@ -235,6 +269,7 @@ public sealed class TextField : Element
 
     public string Placeholder { get; init; } = NextDefaults.TextFieldPlaceholder;
     public string Value { get; init; } = NextDefaults.TextFieldValue;
+    public bool IsEnabled { get; init; } = NextDefaults.TextFieldIsEnabled;
     public System.Action<string>? Changed { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.TextField(Key);
@@ -255,12 +290,86 @@ public sealed class TextField : Element
             native.Placeholder = Placeholder;
             changed.Add("placeholder");
         }
+        if (native.Value != Value)
+            native.Value = Value;
         if (old is null || old.Value != Value)
         {
-            native.Value = Value;
             changed.Add("value");
         }
+        if (old is null || old.IsEnabled != IsEnabled)
+        {
+            native.IsEnabled = IsEnabled;
+            changed.Add("isEnabled");
+        }
     }
+
+}
+
+public sealed class SecureField : Element
+{
+    public SecureField(string key) : base(key) { }
+
+    public string Placeholder { get; init; } = NextDefaults.SecureFieldPlaceholder;
+    public string Value { get; init; } = NextDefaults.SecureFieldValue;
+    public bool IsEnabled { get; init; } = NextDefaults.SecureFieldIsEnabled;
+    public System.Action<string>? Changed { get; init; }
+
+    internal override NXTNode CreateNode() => NXTFactory.SecureField(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTSecureField)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetChanged(value => Mounted.Invoke(target, current => ((SecureField)current.Element).Changed?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTSecureField)node;
+        var old = previous as SecureField;
+        if (old is null || old.Placeholder != Placeholder)
+        {
+            native.Placeholder = Placeholder;
+            changed.Add("placeholder");
+        }
+        if (native.Value != Value)
+            native.Value = Value;
+        if (old is null || old.Value != Value)
+        {
+            changed.Add("value");
+        }
+        if (old is null || old.IsEnabled != IsEnabled)
+        {
+            native.IsEnabled = IsEnabled;
+            changed.Add("isEnabled");
+        }
+    }
+
+}
+
+public sealed class LabeledContent : Element
+{
+    public LabeledContent(string key) : base(key) { }
+
+    public string Title { get; init; } = NextDefaults.LabeledContentTitle;
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.LabeledContent(Key);
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTLabeledContent)node;
+        var old = previous as LabeledContent;
+        if (old is null || old.Title != Title)
+        {
+            native.Title = Title;
+            changed.Add("title");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTLabeledContent)node).SetChildren(children);
 
 }
 
@@ -501,6 +610,7 @@ public sealed class Toggle : Element
 
     public string Title { get; init; } = NextDefaults.ToggleTitle;
     public bool IsOn { get; init; } = NextDefaults.ToggleIsOn;
+    public bool IsEnabled { get; init; } = NextDefaults.ToggleIsEnabled;
     public System.Action<bool>? Changed { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Toggle(Key);
@@ -521,10 +631,16 @@ public sealed class Toggle : Element
             native.Title = Title;
             changed.Add("title");
         }
-        native.IsOn = IsOn;
+        if (native.IsOn != IsOn)
+            native.IsOn = IsOn;
         if (old is null || old.IsOn != IsOn)
         {
             changed.Add("isOn");
+        }
+        if (old is null || old.IsEnabled != IsEnabled)
+        {
+            native.IsEnabled = IsEnabled;
+            changed.Add("isEnabled");
         }
     }
 
@@ -559,7 +675,8 @@ public sealed class Slider : Element
             native.Title = Title;
             changed.Add("title");
         }
-        native.Value = Value;
+        if (native.Value != Value)
+            native.Value = Value;
         if (old is null || old.Value != Value)
         {
             changed.Add("value");
@@ -616,7 +733,8 @@ public sealed class Picker : Element
             native.Options = System.Array.ConvertAll(Options, item => item.ToNative());
             changed.Add("options");
         }
-        native.Selection = Selection;
+        if (native.Selection != Selection)
+            native.Selection = Selection;
         if (old is null || old.Selection != Selection)
         {
             changed.Add("selection");
@@ -687,6 +805,333 @@ public sealed class ActionButton : Element
         {
             native.IsEnabled = IsEnabled;
             changed.Add("isEnabled");
+        }
+    }
+
+}
+
+public sealed class NavigationStack : Element
+{
+    public NavigationStack(string key) : base(key) { }
+
+    public bool CanGoBack { get; init; } = NextDefaults.NavigationStackCanGoBack;
+    public System.Action<double>? PathChanged { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+    public Element[] Path { get; init; } = [];
+    internal override Element[]? PathElements => Path;
+
+    internal override NXTNode CreateNode() => NXTFactory.NavigationStack(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTNavigationStack)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetPathChanged(value => Mounted.Invoke(target, current => ((NavigationStack)current.Element).PathChanged?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTNavigationStack)node;
+        var old = previous as NavigationStack;
+        if (old is null || old.CanGoBack != CanGoBack)
+        {
+            native.CanGoBack = CanGoBack;
+            changed.Add("canGoBack");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTNavigationStack)node).SetChildren(children);
+
+    internal override bool SetPath(NXTNode node, NXTNode[] path) =>
+        ((NXTNavigationStack)node).SetPath(path);
+
+}
+
+public sealed class Tabs : Element
+{
+    public Tabs(string key) : base(key) { }
+
+    public string Selection { get; init; } = NextDefaults.TabsSelection;
+    public string Style { get; init; } = NextDefaults.TabsStyle;
+    public System.Action<string>? Changed { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.Tabs(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTTabs)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetChanged(value => Mounted.Invoke(target, current => ((Tabs)current.Element).Changed?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTTabs)node;
+        var old = previous as Tabs;
+        if (native.Selection != Selection)
+            native.Selection = Selection;
+        if (old is null || old.Selection != Selection)
+        {
+            changed.Add("selection");
+        }
+        if (old is null || old.Style != Style)
+        {
+            native.Style = Style;
+            changed.Add("style");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTTabs)node).SetChildren(children);
+
+}
+
+public sealed class Tab : Element
+{
+    public Tab(string key) : base(key) { }
+
+    public string Title { get; init; } = NextDefaults.TabTitle;
+    public string Symbol { get; init; } = NextDefaults.TabSymbol;
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.Tab(Key);
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTTab)node;
+        var old = previous as Tab;
+        if (old is null || old.Title != Title)
+        {
+            native.Title = Title;
+            changed.Add("title");
+        }
+        if (old is null || old.Symbol != Symbol)
+        {
+            native.Symbol = Symbol;
+            changed.Add("symbol");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTTab)node).SetChildren(children);
+
+}
+
+public sealed class SplitView : Element
+{
+    public SplitView(string key) : base(key) { }
+
+    public string ColumnVisibility { get; init; } = NextDefaults.SplitViewColumnVisibility;
+    public string PreferredCompactColumn { get; init; } = NextDefaults.SplitViewPreferredCompactColumn;
+    public string Style { get; init; } = NextDefaults.SplitViewStyle;
+    public bool SidebarToggleHidden { get; init; } = NextDefaults.SplitViewSidebarToggleHidden;
+    public double SidebarMinWidth { get; init; } = NextDefaults.SplitViewSidebarMinWidth;
+    public double SidebarIdealWidth { get; init; } = NextDefaults.SplitViewSidebarIdealWidth;
+    public double SidebarMaxWidth { get; init; } = NextDefaults.SplitViewSidebarMaxWidth;
+    public System.Action<string>? VisibilityChanged { get; init; }
+    public System.Action<string>? CompactColumnChanged { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.SplitView(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTSplitView)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetVisibilityChanged(value => Mounted.Invoke(target, current => ((SplitView)current.Element).VisibilityChanged?.Invoke(value)));
+        native.SetCompactColumnChanged(value => Mounted.Invoke(target, current => ((SplitView)current.Element).CompactColumnChanged?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTSplitView)node;
+        var old = previous as SplitView;
+        if (native.ColumnVisibility != ColumnVisibility)
+            native.ColumnVisibility = ColumnVisibility;
+        if (old is null || old.ColumnVisibility != ColumnVisibility)
+        {
+            changed.Add("columnVisibility");
+        }
+        if (native.PreferredCompactColumn != PreferredCompactColumn)
+            native.PreferredCompactColumn = PreferredCompactColumn;
+        if (old is null || old.PreferredCompactColumn != PreferredCompactColumn)
+        {
+            changed.Add("preferredCompactColumn");
+        }
+        if (old is null || old.Style != Style)
+        {
+            native.Style = Style;
+            changed.Add("style");
+        }
+        if (old is null || old.SidebarToggleHidden != SidebarToggleHidden)
+        {
+            native.SidebarToggleHidden = SidebarToggleHidden;
+            changed.Add("sidebarToggleHidden");
+        }
+        if (old is null || old.SidebarMinWidth != SidebarMinWidth)
+        {
+            native.SidebarMinWidth = SidebarMinWidth;
+            changed.Add("sidebarMinWidth");
+        }
+        if (old is null || old.SidebarIdealWidth != SidebarIdealWidth)
+        {
+            native.SidebarIdealWidth = SidebarIdealWidth;
+            changed.Add("sidebarIdealWidth");
+        }
+        if (old is null || old.SidebarMaxWidth != SidebarMaxWidth)
+        {
+            native.SidebarMaxWidth = SidebarMaxWidth;
+            changed.Add("sidebarMaxWidth");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTSplitView)node).SetChildren(children);
+
+}
+
+public sealed class Theme : Element
+{
+    public Theme(string key) : base(key) { }
+
+    public string TintLight { get; init; } = NextDefaults.ThemeTintLight;
+    public string TintDark { get; init; } = NextDefaults.ThemeTintDark;
+    public string ForegroundLight { get; init; } = NextDefaults.ThemeForegroundLight;
+    public string ForegroundDark { get; init; } = NextDefaults.ThemeForegroundDark;
+    public string BackgroundLight { get; init; } = NextDefaults.ThemeBackgroundLight;
+    public string BackgroundDark { get; init; } = NextDefaults.ThemeBackgroundDark;
+    public string ColorScheme { get; init; } = NextDefaults.ThemeColorScheme;
+    public string Locale { get; init; } = NextDefaults.ThemeLocale;
+    public string DynamicTypeSize { get; init; } = NextDefaults.ThemeDynamicTypeSize;
+    public System.Action<string>? DynamicTypeChanged { get; init; }
+    public System.Action<double>? WidthChanged { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.Theme(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTTheme)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetDynamicTypeChanged(value => Mounted.Invoke(target, current => ((Theme)current.Element).DynamicTypeChanged?.Invoke(value)));
+        native.SetWidthChanged(value => Mounted.Invoke(target, current => ((Theme)current.Element).WidthChanged?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTTheme)node;
+        var old = previous as Theme;
+        if (old is null || old.TintLight != TintLight)
+        {
+            native.TintLight = TintLight;
+            changed.Add("tintLight");
+        }
+        if (old is null || old.TintDark != TintDark)
+        {
+            native.TintDark = TintDark;
+            changed.Add("tintDark");
+        }
+        if (old is null || old.ForegroundLight != ForegroundLight)
+        {
+            native.ForegroundLight = ForegroundLight;
+            changed.Add("foregroundLight");
+        }
+        if (old is null || old.ForegroundDark != ForegroundDark)
+        {
+            native.ForegroundDark = ForegroundDark;
+            changed.Add("foregroundDark");
+        }
+        if (old is null || old.BackgroundLight != BackgroundLight)
+        {
+            native.BackgroundLight = BackgroundLight;
+            changed.Add("backgroundLight");
+        }
+        if (old is null || old.BackgroundDark != BackgroundDark)
+        {
+            native.BackgroundDark = BackgroundDark;
+            changed.Add("backgroundDark");
+        }
+        if (old is null || old.ColorScheme != ColorScheme)
+        {
+            native.ColorScheme = ColorScheme;
+            changed.Add("colorScheme");
+        }
+        if (old is null || old.Locale != Locale)
+        {
+            native.Locale = Locale;
+            changed.Add("locale");
+        }
+        if (old is null || old.DynamicTypeSize != DynamicTypeSize)
+        {
+            native.DynamicTypeSize = DynamicTypeSize;
+            changed.Add("dynamicTypeSize");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTTheme)node).SetChildren(children);
+
+}
+
+public sealed class StyledText : Element
+{
+    public StyledText(string key) : base(key) { }
+
+    public string Value { get; init; } = NextDefaults.StyledTextValue;
+    public double Size { get; init; } = NextDefaults.StyledTextSize;
+    public double Weight { get; init; } = NextDefaults.StyledTextWeight;
+    public double LineHeight { get; init; } = NextDefaults.StyledTextLineHeight;
+    public string FontName { get; init; } = NextDefaults.StyledTextFontName;
+    public string ColorLight { get; init; } = NextDefaults.StyledTextColorLight;
+    public string ColorDark { get; init; } = NextDefaults.StyledTextColorDark;
+
+    internal override NXTNode CreateNode() => NXTFactory.StyledText(Key);
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTStyledText)node;
+        var old = previous as StyledText;
+        if (old is null || old.Value != Value)
+        {
+            native.Value = Value;
+            changed.Add("value");
+        }
+        if (old is null || old.Size != Size)
+        {
+            native.Size = Size;
+            changed.Add("size");
+        }
+        if (old is null || old.Weight != Weight)
+        {
+            native.Weight = Weight;
+            changed.Add("weight");
+        }
+        if (old is null || old.LineHeight != LineHeight)
+        {
+            native.LineHeight = LineHeight;
+            changed.Add("lineHeight");
+        }
+        if (old is null || old.FontName != FontName)
+        {
+            native.FontName = FontName;
+            changed.Add("fontName");
+        }
+        if (old is null || old.ColorLight != ColorLight)
+        {
+            native.ColorLight = ColorLight;
+            changed.Add("colorLight");
+        }
+        if (old is null || old.ColorDark != ColorDark)
+        {
+            native.ColorDark = ColorDark;
+            changed.Add("colorDark");
         }
     }
 

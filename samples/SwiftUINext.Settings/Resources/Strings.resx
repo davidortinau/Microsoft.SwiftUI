@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Tab.Study" xml:space="preserve"><value>Study</value></data>
+  <data name="Tab.Library" xml:space="preserve"><value>Library</value></data>
+  <data name="Tab.Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="SignIn.Title" xml:space="preserve"><value>Sign In</value></data>
+  <data name="SignIn.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="SignIn.Password" xml:space="preserve"><value>Password</value></data>
+  <data name="SignIn.Remember" xml:space="preserve"><value>Keep me signed in</value></data>
+  <data name="SignIn.Submit" xml:space="preserve"><value>Sign In</value></data>
+  <data name="SignIn.Hint" xml:space="preserve"><value>Demo account: {0} / {1}</value></data>
+  <data name="SignIn.Error" xml:space="preserve"><value>The email or password is not correct.</value></data>
+  <data name="Study.Title" xml:space="preserve"><value>Study</value></data>
+  <data name="Study.Scene" xml:space="preserve"><value>Scene: {0} · {1} changes · {2}</value></data>
+  <data name="Study.Open" xml:space="preserve"><value>Open lesson {0}</value></data>
+  <data name="Study.Lesson" xml:space="preserve"><value>Lesson {0}</value></data>
+  <data name="Study.BlockBack" xml:space="preserve"><value>Block back</value></data>
+  <data name="Study.HideBack" xml:space="preserve"><value>Hide back button</value></data>
+  <data name="Study.BackBlocked" xml:space="preserve"><value>Back is blocked. Turn off Block back to go back.</value></data>
+  <data name="Study.Home" xml:space="preserve"><value>Back to start</value></data>
+  <data name="Library.Collections" xml:space="preserve"><value>Collections</value></data>
+  <data name="Library.PickCollection" xml:space="preserve"><value>Select a collection</value></data>
+  <data name="Library.PickResource" xml:space="preserve"><value>Select a resource</value></data>
+  <data name="Library.Vocabulary" xml:space="preserve"><value>Vocabulary</value></data>
+  <data name="Settings.Pick" xml:space="preserve"><value>Select a setting</value></data>
+  <data name="Settings.Quiz" xml:space="preserve"><value>Voice &amp; Quiz</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings.Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Settings.SignOut" xml:space="preserve"><value>Sign Out</value></data>
+  <data name="Settings.SaveFirst" xml:space="preserve"><value>Save or discard your changes before you go back.</value></data>
+  <data name="Language.Sample" xml:space="preserve"><value>Today: {0}</value></data>
+  <data name="Language.Practice" xml:space="preserve"><value>Practice</value></data>
+  <data name="Language.Count" xml:space="preserve"><value>{0} characters: {1}</value></data>
+  <data name="Appearance.TextSize" xml:space="preserve"><value>Text size</value></data>
+  <data name="Appearance.System" xml:space="preserve"><value>System</value></data>
+  <data name="Appearance.FontScale" xml:space="preserve"><value>Font scale: {0}</value></data>
+  <data name="Appearance.Scheme" xml:space="preserve"><value>Color scheme</value></data>
+  <data name="Appearance.Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Appearance.Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Appearance.Environment" xml:space="preserve"><value>System size: {0} · Used: {1} · Width: {2}</value></data>
+  <data name="Appearance.Roles" xml:space="preserve"><value>Text roles</value></data>
+  <data name="Appearance.Sample.Title" xml:space="preserve"><value>Title role</value></data>
+  <data name="Appearance.Sample.Body" xml:space="preserve"><value>Body role: the quick study session.</value></data>
+  <data name="Appearance.Sample.Caption" xml:space="preserve"><value>Caption role</value></data>
+  <data name="SignIn.Working" xml:space="preserve"><value>Signing in...</value></data>
+</root>

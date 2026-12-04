@@ -8,12 +8,16 @@
 
 /* Begin PBXBuildFile section */
 		3BF85BA39D3E6DA6C3D5ED4C /* QuizSettingsMacTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65FA7FA5E8EF9722791FFD8C /* QuizSettingsMacTests.swift */; };
+		6E1BBF1E3C3051484C8D05BA /* Slice1Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A163537E809FF2DE0C112A8A /* Slice1Tests.swift */; };
+		885BA41CFAFA0590E1E99E16 /* NextShellSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8330188BEE2CC90247C35BCF /* NextShellSupport.swift */; };
 		8E35BB649EE1045E2FA20AEB /* QuizSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A42470D7E47C3FFCEB83A4E2 /* QuizSettingsTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		40123EC094EF3434BF3C2D1D /* SettingsTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SettingsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		65FA7FA5E8EF9722791FFD8C /* QuizSettingsMacTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizSettingsMacTests.swift; sourceTree = "<group>"; };
+		8330188BEE2CC90247C35BCF /* NextShellSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextShellSupport.swift; sourceTree = "<group>"; };
+		A163537E809FF2DE0C112A8A /* Slice1Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Slice1Tests.swift; sourceTree = "<group>"; };
 		A42470D7E47C3FFCEB83A4E2 /* QuizSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizSettingsTests.swift; sourceTree = "<group>"; };
 		CB0AD5F3DDEFAF1889812543 /* SettingsMacTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SettingsMacTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -31,8 +35,10 @@
 		A618D0F7191E76A01B6D40E3 = {
 			isa = PBXGroup;
 			children = (
+				8330188BEE2CC90247C35BCF /* NextShellSupport.swift */,
 				65FA7FA5E8EF9722791FFD8C /* QuizSettingsMacTests.swift */,
 				A42470D7E47C3FFCEB83A4E2 /* QuizSettingsTests.swift */,
+				A163537E809FF2DE0C112A8A /* Slice1Tests.swift */,
 				5E0349B3D6AB9EE9CBD04B26 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -121,7 +127,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				885BA41CFAFA0590E1E99E16 /* NextShellSupport.swift in Sources */,
 				8E35BB649EE1045E2FA20AEB /* QuizSettingsTests.swift in Sources */,
+				6E1BBF1E3C3051484C8D05BA /* Slice1Tests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

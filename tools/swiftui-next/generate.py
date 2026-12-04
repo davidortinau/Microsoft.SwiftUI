@@ -54,13 +54,13 @@ def load_schema(path):
         if not isinstance(imports, list) or any(
                 not isinstance(item, str) or not IDENTIFIER.fullmatch(item) for item in imports):
             raise ValueError(f"{name}.imports must contain module names")
-        for flag in ("children", "action", "destination"):
+        for flag in ("children", "action", "destination", "path"):
             if flag in view and not isinstance(view[flag], bool):
                 raise ValueError(f"{name}.{flag} must be a boolean")
         properties = view.get("properties", [])
         if not isinstance(properties, list):
             raise ValueError(f"{name}.properties must be an array")
-        property_names = {"key", "children", "action", "destination"}
+        property_names = {"key", "children", "action", "destination", "path"}
         events = view.get("events", [])
         if not isinstance(events, list):
             raise ValueError(f"{name}.events must be an array")
@@ -77,7 +77,7 @@ def load_schema(path):
             prop_name = prop.get("name")
             if (not isinstance(prop_name, str) or not IDENTIFIER.fullmatch(prop_name)
                     or not prop_name[0].islower()
-                    or prop_name in {"key", "children", "action", "destination"}
+                    or prop_name in {"key", "children", "action", "destination", "path"}
                     or prop_name in property_names):
                 raise ValueError(f"Invalid or duplicate property in {name}: {prop_name!r}")
             property_names.add(prop_name)
@@ -90,6 +90,11 @@ def load_schema(path):
                      and kind[:-2] in record_names and default == [])
             if not valid:
                 raise ValueError(f"{name}.{prop_name} has an invalid type or default")
+    # Each view also makes a Swift struct NXT<name>View, so a view named <name>View would collide with it.
+    view_names = {view["name"] for view in schema["views"]}
+    for name in sorted(view_names):
+        if name + "View" in view_names:
+            raise ValueError(f"View name collision: NXT{name}View is both the {name} view struct and a view class")
     # NextDefaults joins the type and property names, so Map.pinTitle and MapPin.title would both be MapPinTitle.
     defaults = {}
     for view in records + schema["views"]:
@@ -203,6 +208,35 @@ def swift_source(views, records):
             ]
         if view.get("destination"):
             lines.append("    @objc public var destination: NXTNode?")
+        if view.get("path"):
+            lines += [
+                "    public private(set) var path: [NXTNode] = []",
+                "",
+                "    // C# sets the path after each render. The same nodes are not assigned again, so",
+                "    // SwiftUI sees a change only when a page is pushed, popped, or put back.",
+                "    @objc(setPath:)",
+                "    public func setPath(_ nodes: [NXTNode]) -> Bool {",
+                "        guard Thread.isMainThread else {",
+                '            NSLog("SwiftUI Next: setPath must run on the main thread")',
+                "            return false",
+                "        }",
+                "        guard !nodes.contains(where: { $0 === self }),",
+                "              Set(nodes.map(\\.key)).count == nodes.count else {",
+                '            NSLog("SwiftUI Next: invalid or duplicate path keys in %@", key)',
+                "            return false",
+                "        }",
+                "        if nodes.count != path.count || zip(nodes, path).contains(where: { $0 !== $1 }) {",
+                "            path = nodes",
+                "        }",
+                "        return true",
+                "    }",
+                "",
+                "    func popPath(to count: Int) {",
+                "        if count < path.count {",
+                "            path = Array(path.prefix(max(0, count)))",
+                "        }",
+                "    }",
+            ]
         if view in records:
             lines += ["}", ""]
             continue
@@ -296,6 +330,8 @@ def binding_source(views, records):
             lines += ['    [Export("setAction:")]', "    void SetAction(Action action);", ""]
         if view.get("destination"):
             lines += ['    [NullAllowed, Export("destination", ArgumentSemantic.Strong)]', "    NXTNode Destination { get; set; }", ""]
+        if view.get("path"):
+            lines += ['    [Export("setPath:")]', "    bool SetPath(NXTNode[] path);", ""]
         lines += ["}", ""]
     lines += ["[BaseType(typeof(NSObject))]", "interface NXTFactory", "{"]
     for record in records:
@@ -312,8 +348,8 @@ def binding_source(views, records):
         "[BaseType(typeof(NSObject))]",
         "interface NXTApplication",
         "{",
-        '    [Static, Export("runWithRoot:")]',
-        "    void Run(NXTNode root);",
+        '    [Static, Export("runWithRoot:scenePhaseChanged:")]',
+        "    void Run(NXTNode root, [NullAllowed] Action<string> scenePhaseChanged);",
         "}",
         "",
     ]
@@ -428,6 +464,9 @@ def elements_source(views, records):
         if view.get("destination"):
             lines += ["    public Element? Destination { get; init; }",
                       "    internal override Element? DestinationElement => Destination;"]
+        if view.get("path"):
+            lines += ["    public Element[] Path { get; init; } = [];",
+                      "    internal override Element[]? PathElements => Path;"]
         lines += ["", f"    internal override NXTNode CreateNode() => NXTFactory.{name}(Key);", ""]
         handlers = view.get("events", []) + ([{"name": "action"}] if view.get("action") else [])
         if handlers:
@@ -449,8 +488,11 @@ def elements_source(views, records):
                           f"            native.{member} = System.Array.ConvertAll({member}, item => item.ToNative());"]
             elif prop.get("controlled"):
                 # The native binding sets its own value before the event; C# can reject or change it,
-                # so the C# value is written every time, not only when the element changes.
-                lines += [f"        native.{member} = {member};",
+                # so the C# value is compared with the native value every time, not only when the
+                # element changes. An equal value is not written again: a write during text input
+                # would reset the field and end IME composition.
+                lines += [f"        if (native.{member} != {member})",
+                          f"            native.{member} = {member};",
                           f"        if (old is null || old.{member} != {member})", "        {"]
             else:
                 lines += [f"        if (old is null || old.{member} != {member})", "        {",
@@ -463,6 +505,9 @@ def elements_source(views, records):
         if view.get("destination"):
             lines += ["    internal override void SetDestination(NXTNode node, NXTNode? destination) =>",
                       f"        ((NXT{name})node).Destination = destination!;", ""]
+        if view.get("path"):
+            lines += ["    internal override bool SetPath(NXTNode node, NXTNode[] path) =>",
+                      f"        ((NXT{name})node).SetPath(path);", ""]
         lines += ["}", ""]
     return "\n".join(lines)
 

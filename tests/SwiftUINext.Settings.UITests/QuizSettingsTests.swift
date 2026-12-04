@@ -2,7 +2,6 @@ import XCTest
 
 // Voice & Quiz journey on SwiftUI Next: edit -> save -> back -> cold relaunch -> reopen -> values kept.
 final class QuizSettingsTests: XCTestCase {
-    private let bundle = "com.microsoft.swiftuinext.quizsettings.sample"
     private func log(_ s: String) { print("QUIZ_TEST \(s)") }
 
     private func element(_ app: XCUIApplication, _ id: String) -> XCUIElement {
@@ -40,6 +39,13 @@ final class QuizSettingsTests: XCTestCase {
         XCTAssertTrue(element(app, "native.settings.quiz.voice").waitForExistence(timeout: 10), "voices loaded")
     }
 
+    // Slice 1: Voice & Quiz is in the Settings tab, after sign-in.
+    private func launch() -> XCUIApplication {
+        let app = NextShell.launch(signedOut: false)
+        NextShell.openSettings(app)
+        return app
+    }
+
     private func summary(_ app: XCUIApplication) -> String {
         let s = app.staticTexts.matching(identifier: "native.settings.quiz.summary").firstMatch
         XCTAssertTrue(s.waitForExistence(timeout: 10))
@@ -51,8 +57,7 @@ final class QuizSettingsTests: XCTestCase {
     }
 
     func testEditSaveRelaunchKeepsValues() {
-        let app = XCUIApplication(bundleIdentifier: bundle)
-        app.launch()
+        let app = launch()
         log("before=\(summary(app))")
         open(app)
         shot("01-form-open")
@@ -108,6 +113,7 @@ final class QuizSettingsTests: XCTestCase {
         app.terminate()
         let start = Date()
         app.launch()
+        NextShell.openSettings(app)
         let relaunched = summary(app)
         log("relaunch_ms=\(Int(Date().timeIntervalSince(start) * 1000)) after_relaunch=\(relaunched)")
         XCTAssertEqual(relaunched, after)
@@ -122,8 +128,7 @@ final class QuizSettingsTests: XCTestCase {
     }
 
     func testModalityRuleAndLanguageChange() {
-        let app = XCUIApplication(bundleIdentifier: bundle)
-        app.launch()
+        let app = launch()
         let target = summary(app).hasPrefix("French") ? "Spanish" : "French"
         log("language_target=\(target)")
         open(app)

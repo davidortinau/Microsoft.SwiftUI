@@ -78,7 +78,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTTextField TextField(string key, string placeholder, string value)
+    public static NXTTextField TextField(string key, string placeholder, string value, bool isEnabled)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(placeholder);
@@ -86,6 +86,35 @@ public static class NextUI
         var node = NXTFactory.TextField(key);
         node.Placeholder = placeholder;
         node.Value = value;
+        node.IsEnabled = isEnabled;
+        return node;
+    }
+
+    public static NXTSecureField SecureField(string key, string placeholder, string value, bool isEnabled)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(placeholder);
+        ArgumentNullException.ThrowIfNull(value);
+        var node = NXTFactory.SecureField(key);
+        node.Placeholder = placeholder;
+        node.Value = value;
+        node.IsEnabled = isEnabled;
+        return node;
+    }
+
+    public static NXTLabeledContent LabeledContent(string key, string title, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(title);
+        var node = NXTFactory.LabeledContent(key);
+        node.Title = title;
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
         return node;
     }
 
@@ -225,13 +254,14 @@ public static class NextUI
         return node;
     }
 
-    public static NXTToggle Toggle(string key, string title, bool isOn)
+    public static NXTToggle Toggle(string key, string title, bool isOn, bool isEnabled)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
         var node = NXTFactory.Toggle(key);
         node.Title = title;
         node.IsOn = isOn;
+        node.IsEnabled = isEnabled;
         return node;
     }
 
@@ -281,6 +311,131 @@ public static class NextUI
         node.Title = title;
         node.Symbol = symbol;
         node.IsEnabled = isEnabled;
+        return node;
+    }
+
+    public static NXTNavigationStack NavigationStack(string key, bool canGoBack, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        var node = NXTFactory.NavigationStack(key);
+        node.CanGoBack = canGoBack;
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
+        return node;
+    }
+
+    public static NXTTabs Tabs(string key, string selection, string style, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(selection);
+        ArgumentNullException.ThrowIfNull(style);
+        var node = NXTFactory.Tabs(key);
+        node.Selection = selection;
+        node.Style = style;
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
+        return node;
+    }
+
+    public static NXTTab Tab(string key, string title, string symbol, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(symbol);
+        var node = NXTFactory.Tab(key);
+        node.Title = title;
+        node.Symbol = symbol;
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
+        return node;
+    }
+
+    public static NXTSplitView SplitView(string key, string columnVisibility, string preferredCompactColumn, string style, bool sidebarToggleHidden, double sidebarMinWidth, double sidebarIdealWidth, double sidebarMaxWidth, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(columnVisibility);
+        ArgumentNullException.ThrowIfNull(preferredCompactColumn);
+        ArgumentNullException.ThrowIfNull(style);
+        var node = NXTFactory.SplitView(key);
+        node.ColumnVisibility = columnVisibility;
+        node.PreferredCompactColumn = preferredCompactColumn;
+        node.Style = style;
+        node.SidebarToggleHidden = sidebarToggleHidden;
+        node.SidebarMinWidth = sidebarMinWidth;
+        node.SidebarIdealWidth = sidebarIdealWidth;
+        node.SidebarMaxWidth = sidebarMaxWidth;
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
+        return node;
+    }
+
+    public static NXTTheme Theme(string key, string tintLight, string tintDark, string foregroundLight, string foregroundDark, string backgroundLight, string backgroundDark, string colorScheme, string locale, string dynamicTypeSize, params NXTNode[] children)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(tintLight);
+        ArgumentNullException.ThrowIfNull(tintDark);
+        ArgumentNullException.ThrowIfNull(foregroundLight);
+        ArgumentNullException.ThrowIfNull(foregroundDark);
+        ArgumentNullException.ThrowIfNull(backgroundLight);
+        ArgumentNullException.ThrowIfNull(backgroundDark);
+        ArgumentNullException.ThrowIfNull(colorScheme);
+        ArgumentNullException.ThrowIfNull(locale);
+        ArgumentNullException.ThrowIfNull(dynamicTypeSize);
+        var node = NXTFactory.Theme(key);
+        node.TintLight = tintLight;
+        node.TintDark = tintDark;
+        node.ForegroundLight = foregroundLight;
+        node.ForegroundDark = foregroundDark;
+        node.BackgroundLight = backgroundLight;
+        node.BackgroundDark = backgroundDark;
+        node.ColorScheme = colorScheme;
+        node.Locale = locale;
+        node.DynamicTypeSize = dynamicTypeSize;
+        ArgumentNullException.ThrowIfNull(children);
+        foreach (var child in children)
+        {
+            ArgumentNullException.ThrowIfNull(child);
+            if (!node.AddChild(child))
+                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
+        }
+        return node;
+    }
+
+    public static NXTStyledText StyledText(string key, string value, double size, double weight, double lineHeight, string fontName, string colorLight, string colorDark)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(value);
+        ArgumentNullException.ThrowIfNull(fontName);
+        ArgumentNullException.ThrowIfNull(colorLight);
+        ArgumentNullException.ThrowIfNull(colorDark);
+        var node = NXTFactory.StyledText(key);
+        node.Value = value;
+        node.Size = size;
+        node.Weight = weight;
+        node.LineHeight = lineHeight;
+        node.FontName = fontName;
+        node.ColorLight = colorLight;
+        node.ColorDark = colorDark;
         return node;
     }
 

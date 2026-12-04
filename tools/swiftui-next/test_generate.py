@@ -63,6 +63,9 @@ class GeneratorTests(unittest.TestCase):
                 {"name": "pinTitle", "type": "string", "default": ""}]}]},
              "NextDefaults name collision: MapPinTitle"),
             ({"version": 1, "views": [None]}, "Each view must be an object"),
+            ({"version": 1, "views": [{"name": "Tab", "body": "EmptyView()"},
+                                      {"name": "TabView", "body": "EmptyView()"}]},
+             "View name collision: NXTTabView"),
         ]
         for schema, message in invalid:
             with self.subTest(message=message):
@@ -144,8 +147,31 @@ class GeneratorTests(unittest.TestCase):
         result = self.run_generator(schema)
         self.assertEqual(result.returncode, 0, result.stderr)
         elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
-        self.assertIn("        native.Value = Value;\n        if (old is null || old.Value != Value)", elements)
+        # Compared with the native value on every apply; an equal value is not written (IME-safe).
+        self.assertIn("        if (native.Value != Value)\n            native.Value = Value;\n"
+                      "        if (old is null || old.Value != Value)", elements)
         self.assertIn("        if (old is null || old.Title != Title)\n        {\n            native.Title = Title;", elements)
+
+    def test_path_views_generate_native_setter_and_element_path(self):
+        schema = {"version": 1, "views": [{
+            "name": "Stack", "children": True, "path": True,
+            "events": [{"name": "pathChanged", "type": "double"}],
+            "body": "EmptyView()",
+        }]}
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text()
+        binding = (self.root / "src/Microsoft.SwiftUI.Next/Native/ApiDefinition.g.cs").read_text()
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
+        self.assertIn("public func setPath(_ nodes: [NXTNode]) -> Bool", swift)
+        self.assertIn("zip(nodes, path).contains(where: { $0 !== $1 })", swift)
+        self.assertIn('[Export("setPath:")]\n    bool SetPath(NXTNode[] path);', binding)
+        self.assertIn("public Element[] Path { get; init; } = [];", elements)
+        self.assertIn("((NXTStack)node).SetPath(path)", elements)
+        if shutil.which("swiftc"):
+            parsed = subprocess.run(["swiftc", "-parse", str(self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift")],
+                                    capture_output=True, text=True)
+            self.assertEqual(parsed.returncode, 0, parsed.stderr)
 
     def test_elements_use_default_getters_and_unchanged_outputs_are_not_rewritten(self):
         schema = {"version": 1, "views": [

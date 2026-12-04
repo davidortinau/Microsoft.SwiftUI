@@ -137,8 +137,47 @@ interface NXTTextField
     [Export("value")]
     string Value { get; set; }
 
+    [Export("isEnabled")]
+    bool IsEnabled { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTSecureField
+{
+    [Export("placeholder")]
+    string Placeholder { get; set; }
+
+    [Export("value")]
+    string Value { get; set; }
+
+    [Export("isEnabled")]
+    bool IsEnabled { get; set; }
+
+    [Export("setChanged:")]
+    void SetChanged(Action<string> handler);
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTLabeledContent
+{
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
 
 }
 
@@ -308,6 +347,9 @@ interface NXTToggle
     [Export("isOn")]
     bool IsOn { get; set; }
 
+    [Export("isEnabled")]
+    bool IsEnabled { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<bool> handler);
 
@@ -385,6 +427,192 @@ interface NXTActionButton
 
 }
 
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTNavigationStack
+{
+    [Export("canGoBack")]
+    bool CanGoBack { get; set; }
+
+    [Export("setPathChanged:")]
+    void SetPathChanged(Action<double> handler);
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+    [Export("setPath:")]
+    bool SetPath(NXTNode[] path);
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTTabs
+{
+    [Export("selection")]
+    string Selection { get; set; }
+
+    [Export("style")]
+    string Style { get; set; }
+
+    [Export("setChanged:")]
+    void SetChanged(Action<string> handler);
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTTab
+{
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("symbol")]
+    string Symbol { get; set; }
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTSplitView
+{
+    [Export("columnVisibility")]
+    string ColumnVisibility { get; set; }
+
+    [Export("preferredCompactColumn")]
+    string PreferredCompactColumn { get; set; }
+
+    [Export("style")]
+    string Style { get; set; }
+
+    [Export("sidebarToggleHidden")]
+    bool SidebarToggleHidden { get; set; }
+
+    [Export("sidebarMinWidth")]
+    double SidebarMinWidth { get; set; }
+
+    [Export("sidebarIdealWidth")]
+    double SidebarIdealWidth { get; set; }
+
+    [Export("sidebarMaxWidth")]
+    double SidebarMaxWidth { get; set; }
+
+    [Export("setVisibilityChanged:")]
+    void SetVisibilityChanged(Action<string> handler);
+
+    [Export("setCompactColumnChanged:")]
+    void SetCompactColumnChanged(Action<string> handler);
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTTheme
+{
+    [Export("tintLight")]
+    string TintLight { get; set; }
+
+    [Export("tintDark")]
+    string TintDark { get; set; }
+
+    [Export("foregroundLight")]
+    string ForegroundLight { get; set; }
+
+    [Export("foregroundDark")]
+    string ForegroundDark { get; set; }
+
+    [Export("backgroundLight")]
+    string BackgroundLight { get; set; }
+
+    [Export("backgroundDark")]
+    string BackgroundDark { get; set; }
+
+    [Export("colorScheme")]
+    string ColorScheme { get; set; }
+
+    [Export("locale")]
+    string Locale { get; set; }
+
+    [Export("dynamicTypeSize")]
+    string DynamicTypeSize { get; set; }
+
+    [Export("setDynamicTypeChanged:")]
+    void SetDynamicTypeChanged(Action<string> handler);
+
+    [Export("setWidthChanged:")]
+    void SetWidthChanged(Action<double> handler);
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTStyledText
+{
+    [Export("value")]
+    string Value { get; set; }
+
+    [Export("size")]
+    double Size { get; set; }
+
+    [Export("weight")]
+    double Weight { get; set; }
+
+    [Export("lineHeight")]
+    double LineHeight { get; set; }
+
+    [Export("fontName")]
+    string FontName { get; set; }
+
+    [Export("colorLight")]
+    string ColorLight { get; set; }
+
+    [Export("colorDark")]
+    string ColorDark { get; set; }
+
+}
+
 [BaseType(typeof(NSObject))]
 interface NXTFactory
 {
@@ -408,6 +636,12 @@ interface NXTFactory
 
     [Static, Export("textFieldWithKey:")]
     NXTTextField TextField(string key);
+
+    [Static, Export("secureFieldWithKey:")]
+    NXTSecureField SecureField(string key);
+
+    [Static, Export("labeledContentWithKey:")]
+    NXTLabeledContent LabeledContent(string key);
 
     [Static, Export("vStackWithKey:")]
     NXTVStack VStack(string key);
@@ -454,11 +688,29 @@ interface NXTFactory
     [Static, Export("actionButtonWithKey:")]
     NXTActionButton ActionButton(string key);
 
+    [Static, Export("navigationStackWithKey:")]
+    NXTNavigationStack NavigationStack(string key);
+
+    [Static, Export("tabsWithKey:")]
+    NXTTabs Tabs(string key);
+
+    [Static, Export("tabWithKey:")]
+    NXTTab Tab(string key);
+
+    [Static, Export("splitViewWithKey:")]
+    NXTSplitView SplitView(string key);
+
+    [Static, Export("themeWithKey:")]
+    NXTTheme Theme(string key);
+
+    [Static, Export("styledTextWithKey:")]
+    NXTStyledText StyledText(string key);
+
 }
 
 [BaseType(typeof(NSObject))]
 interface NXTApplication
 {
-    [Static, Export("runWithRoot:")]
-    void Run(NXTNode root);
+    [Static, Export("runWithRoot:scenePhaseChanged:")]
+    void Run(NXTNode root, [NullAllowed] Action<string> scenePhaseChanged);
 }

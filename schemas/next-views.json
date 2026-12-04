@@ -4,50 +4,146 @@
     {
       "name": "MapPin",
       "properties": [
-        { "name": "identifier", "type": "string", "default": "" },
-        { "name": "title", "type": "string", "default": "" },
-        { "name": "latitude", "type": "double", "default": 0.0 },
-        { "name": "longitude", "type": "double", "default": 0.0 }
+        {
+          "name": "identifier",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "latitude",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "longitude",
+          "type": "double",
+          "default": 0.0
+        }
       ]
     },
     {
       "name": "MapCamera",
       "properties": [
-        { "name": "reason", "type": "string", "default": "" },
-        { "name": "latitude", "type": "double", "default": 0.0 },
-        { "name": "longitude", "type": "double", "default": 0.0 },
-        { "name": "distance", "type": "double", "default": 0.0 },
-        { "name": "heading", "type": "double", "default": 0.0 },
-        { "name": "pitch", "type": "double", "default": 0.0 },
-        { "name": "width", "type": "double", "default": 0.0 },
-        { "name": "height", "type": "double", "default": 0.0 }
+        {
+          "name": "reason",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "latitude",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "longitude",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "distance",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "heading",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "pitch",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "width",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "height",
+          "type": "double",
+          "default": 0.0
+        }
       ]
     },
     {
       "name": "PickerOption",
       "properties": [
-        { "name": "value", "type": "string", "default": "" },
-        { "name": "title", "type": "string", "default": "" }
+        {
+          "name": "value",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        }
       ]
     }
   ],
   "views": [
     {
       "name": "Map",
-      "imports": ["MapKit"],
+      "imports": [
+        "MapKit"
+      ],
       "properties": [
-        { "name": "pins", "type": "MapPin[]", "default": [] },
-        { "name": "selectedId", "type": "string", "default": "" },
-        { "name": "resetToken", "type": "string", "default": "" },
-        { "name": "centerLatitude", "type": "double", "default": 0.0 },
-        { "name": "centerLongitude", "type": "double", "default": 0.0 },
-        { "name": "latitudeSpan", "type": "double", "default": 1.0 },
-        { "name": "longitudeSpan", "type": "double", "default": 1.0 },
-        { "name": "height", "type": "double", "default": 320.0 }
+        {
+          "name": "pins",
+          "type": "MapPin[]",
+          "default": []
+        },
+        {
+          "name": "selectedId",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "resetToken",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "centerLatitude",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "centerLongitude",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "latitudeSpan",
+          "type": "double",
+          "default": 1.0
+        },
+        {
+          "name": "longitudeSpan",
+          "type": "double",
+          "default": 1.0
+        },
+        {
+          "name": "height",
+          "type": "double",
+          "default": 320.0
+        }
       ],
       "events": [
-        { "name": "pinTapped", "type": "string" },
-        { "name": "cameraChanged", "type": "MapCamera" }
+        {
+          "name": "pinTapped",
+          "type": "string"
+        },
+        {
+          "name": "cameraChanged",
+          "type": "MapCamera"
+        }
       ],
       "members": [
         "@State private var position: MapCameraPosition",
@@ -147,22 +243,117 @@
     },
     {
       "name": "Text",
-      "properties": [{ "name": "value", "type": "string", "default": "" }],
+      "properties": [
+        {
+          "name": "value",
+          "type": "string",
+          "default": ""
+        }
+      ],
       "body": "Text(verbatim: model.value)\n    .accessibilityIdentifier(model.key)"
     },
     {
       "name": "Caption",
-      "properties": [{ "name": "value", "type": "string", "default": "" }],
+      "properties": [
+        {
+          "name": "value",
+          "type": "string",
+          "default": ""
+        }
+      ],
       "body": "Text(verbatim: model.value)\n    .font(.caption)\n    .foregroundStyle(.secondary)\n    .accessibilityIdentifier(model.key)"
     },
     {
       "name": "TextField",
       "properties": [
-        { "name": "placeholder", "type": "string", "default": "" },
-        { "name": "value", "type": "string", "default": "" }
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "",
+          "controlled": true
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
+        }
       ],
-      "events": [{ "name": "changed", "type": "string" }],
-      "body": "TextField(model.placeholder, text: Binding(\n    get: { model.value },\n    set: { model.value = $0; model.changed?($0) }\n))\n.accessibilityIdentifier(model.key)"
+      "events": [
+        {
+          "name": "changed",
+          "type": "string"
+        }
+      ],
+      "body": [
+        "TextField(model.placeholder, text: Binding(",
+        "    get: { model.value },",
+        "    set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }",
+        "))",
+        ".disabled(!model.isEnabled)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "SecureField",
+      "properties": [
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "",
+          "controlled": true
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
+        }
+      ],
+      "events": [
+        {
+          "name": "changed",
+          "type": "string"
+        }
+      ],
+      "body": [
+        "SecureField(model.placeholder, text: Binding(",
+        "    get: { model.value },",
+        "    set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }",
+        "))",
+        ".disabled(!model.isEnabled)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "LabeledContent",
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "children": true,
+      "body": [
+        "LabeledContent {",
+        "    HStack {",
+        "        ForEach(model.children, id: \\.key) { child in",
+        "            nextRender(child)",
+        "        }",
+        "    }",
+        "} label: {",
+        "    Text(verbatim: model.title)",
+        "}"
+      ]
     },
     {
       "name": "VStack",
@@ -180,7 +371,13 @@
     },
     {
       "name": "Symbol",
-      "properties": [{ "name": "name", "type": "string", "default": "" }],
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "default": ""
+        }
+      ],
       "body": "Image(systemName: model.name)\n    .foregroundStyle(.secondary)"
     },
     {
@@ -196,21 +393,44 @@
     },
     {
       "name": "Navigation",
-      "properties": [{ "name": "title", "type": "string", "default": "" }],
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        }
+      ],
       "children": true,
       "destination": true,
-      "events": [{ "name": "dismissed", "type": "string" }],
+      "events": [
+        {
+          "name": "dismissed",
+          "type": "string"
+        }
+      ],
       "body": "NavigationStack {\n    Group {\n        if let root = model.children.first {\n            nextRender(root)\n        } else {\n            Text(\"Navigation has no root\")\n        }\n    }\n    .navigationTitle(model.title)\n    .navigationDestination(isPresented: Binding(\n        get: { model.destination != nil },\n        set: { if !$0 && model.destination != nil { model.destination = nil; model.dismissed?(\"back\") } }\n    )) {\n        if let destination = model.destination {\n            nextRender(destination)\n        }\n    }\n}"
     },
     {
       "name": "Page",
-      "properties": [{ "name": "title", "type": "string", "default": "" }],
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        }
+      ],
       "children": true,
       "body": "List {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n    }\n}\n.navigationTitle(model.title)\n.accessibilityIdentifier(model.key)"
     },
     {
       "name": "Form",
-      "properties": [{ "name": "title", "type": "string", "default": "" }],
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        }
+      ],
       "children": true,
       "body": [
         "Form {",
@@ -225,7 +445,13 @@
     },
     {
       "name": "Section",
-      "properties": [{ "name": "title", "type": "string", "default": "" }],
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        }
+      ],
       "children": true,
       "body": [
         "Section {",
@@ -242,10 +468,29 @@
     {
       "name": "Toggle",
       "properties": [
-        { "name": "title", "type": "string", "default": "" },
-        { "name": "isOn", "type": "bool", "default": false, "controlled": true }
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "isOn",
+          "type": "bool",
+          "default": false,
+          "controlled": true
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
+        }
       ],
-      "events": [{ "name": "changed", "type": "bool" }],
+      "events": [
+        {
+          "name": "changed",
+          "type": "bool"
+        }
+      ],
       "body": [
         "Toggle(isOn: Binding(",
         "    get: { model.isOn },",
@@ -253,19 +498,46 @@
         ")) {",
         "    Text(verbatim: model.title)",
         "}",
+        ".disabled(!model.isEnabled)",
         ".accessibilityIdentifier(model.key)"
       ]
     },
     {
       "name": "Slider",
       "properties": [
-        { "name": "title", "type": "string", "default": "" },
-        { "name": "value", "type": "double", "default": 0.0, "controlled": true },
-        { "name": "minimum", "type": "double", "default": 0.0 },
-        { "name": "maximum", "type": "double", "default": 1.0 },
-        { "name": "step", "type": "double", "default": 0.0 }
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "type": "double",
+          "default": 0.0,
+          "controlled": true
+        },
+        {
+          "name": "minimum",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "maximum",
+          "type": "double",
+          "default": 1.0
+        },
+        {
+          "name": "step",
+          "type": "double",
+          "default": 0.0
+        }
       ],
-      "events": [{ "name": "changed", "type": "double" }],
+      "events": [
+        {
+          "name": "changed",
+          "type": "double"
+        }
+      ],
       "members": [
         "private var value: Binding<Double> {",
         "    Binding(get: { model.value }, set: { model.value = $0; model.changed?($0) })",
@@ -287,12 +559,34 @@
     {
       "name": "Picker",
       "properties": [
-        { "name": "title", "type": "string", "default": "" },
-        { "name": "options", "type": "PickerOption[]", "default": [] },
-        { "name": "selection", "type": "string", "default": "", "controlled": true },
-        { "name": "style", "type": "string", "default": "menu" }
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "options",
+          "type": "PickerOption[]",
+          "default": []
+        },
+        {
+          "name": "selection",
+          "type": "string",
+          "default": "",
+          "controlled": true
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "default": "menu"
+        }
       ],
-      "events": [{ "name": "changed", "type": "string" }],
+      "events": [
+        {
+          "name": "changed",
+          "type": "string"
+        }
+      ],
       "members": [
         "private var selection: Binding<String> {",
         "    Binding(get: { model.selection }, set: { model.selection = $0; model.changed?($0) })",
@@ -320,7 +614,13 @@
     },
     {
       "name": "Progress",
-      "properties": [{ "name": "title", "type": "string", "default": "" }],
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        }
+      ],
       "body": [
         "ProgressView(model.title)",
         ".accessibilityIdentifier(model.key)"
@@ -329,9 +629,21 @@
     {
       "name": "ActionButton",
       "properties": [
-        { "name": "title", "type": "string", "default": "" },
-        { "name": "symbol", "type": "string", "default": "" },
-        { "name": "isEnabled", "type": "bool", "default": true }
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
+        }
       ],
       "action": true,
       "body": [
@@ -342,6 +654,407 @@
         "}",
         ".disabled(!model.isEnabled)",
         ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "NavigationStack",
+      "properties": [
+        {
+          "name": "canGoBack",
+          "type": "bool",
+          "default": true
+        }
+      ],
+      "children": true,
+      "path": true,
+      "events": [
+        {
+          "name": "pathChanged",
+          "type": "double"
+        }
+      ],
+      "members": [
+        "// SwiftUI pops before C# decides. The pop is reported with the new page count; C# keeps",
+        "// or puts back the path on its next render (a back gate).",
+        "private var keys: Binding<[String]> {",
+        "    Binding(get: { model.path.map(\\.key) }, set: { keys in",
+        "        guard keys.count < model.path.count else { return }",
+        "        model.popPath(to: keys.count)",
+        "        model.pathChanged?(Double(keys.count))",
+        "    })",
+        "}"
+      ],
+      "body": [
+        "NavigationStack(path: keys) {",
+        "    Group {",
+        "        if let root = model.children.first {",
+        "            nextRender(root)",
+        "        }",
+        "    }",
+        "    .navigationDestination(for: String.self) { key in",
+        "        Group {",
+        "            if let page = model.path.first(where: { $0.key == key }) {",
+        "                nextRender(page)",
+        "            }",
+        "        }",
+        "        .navigationBarBackButtonHidden(!model.canGoBack)",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "Tabs",
+      "properties": [
+        {
+          "name": "selection",
+          "type": "string",
+          "default": "",
+          "controlled": true
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "default": "automatic"
+        }
+      ],
+      "children": true,
+      "events": [
+        {
+          "name": "changed",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "private var selection: Binding<String> {",
+        "    Binding(get: { model.selection }, set: { model.selection = $0; model.changed?($0) })",
+        "}",
+        "private var tabs: some View {",
+        "    TabView(selection: selection) {",
+        "        ForEach(model.children.compactMap { $0 as? NXTTab }, id: \\.key) { tab in",
+        "            Tab(tab.title, systemImage: tab.symbol, value: tab.key) {",
+        "                ForEach(tab.children, id: \\.key) { child in",
+        "                    nextRender(child)",
+        "                }",
+        "            }",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    switch model.style {",
+        "    case \"tabBarOnly\": tabs.tabViewStyle(.tabBarOnly)",
+        "    case \"sidebarAdaptable\": tabs.tabViewStyle(.sidebarAdaptable)",
+        "    default: tabs.tabViewStyle(.automatic)",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "Tab",
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "children": true,
+      "body": [
+        "// A Tab is drawn by its Tabs parent. Alone it shows its content.",
+        "VStack(spacing: 0) {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "SplitView",
+      "properties": [
+        {
+          "name": "columnVisibility",
+          "type": "string",
+          "default": "automatic",
+          "controlled": true
+        },
+        {
+          "name": "preferredCompactColumn",
+          "type": "string",
+          "default": "sidebar",
+          "controlled": true
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "default": "automatic"
+        },
+        {
+          "name": "sidebarToggleHidden",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "sidebarMinWidth",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "sidebarIdealWidth",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "sidebarMaxWidth",
+          "type": "double",
+          "default": 0.0
+        }
+      ],
+      "children": true,
+      "events": [
+        {
+          "name": "visibilityChanged",
+          "type": "string"
+        },
+        {
+          "name": "compactColumnChanged",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "private static let visibilities: [(String, NavigationSplitViewVisibility)] = [",
+        "    (\"automatic\", .automatic), (\"all\", .all), (\"doubleColumn\", .doubleColumn), (\"detailOnly\", .detailOnly),",
+        "]",
+        "private static let columns: [(String, NavigationSplitViewColumn)] = [",
+        "    (\"sidebar\", .sidebar), (\"content\", .content), (\"detail\", .detail),",
+        "]",
+        "// A collapsed split view reports Back as a change to the sidebar column; C# can put the",
+        "// detail column back (a back gate), as the controlled value is written again after the event.",
+        "private var visibility: Binding<NavigationSplitViewVisibility> {",
+        "    Binding(get: { Self.visibilities.first { $0.0 == model.columnVisibility }?.1 ?? .automatic },",
+        "            set: { value in",
+        "                let name = Self.visibilities.first { $0.1 == value }?.0 ?? \"automatic\"",
+        "                guard name != model.columnVisibility else { return }",
+        "                model.columnVisibility = name",
+        "                model.visibilityChanged?(name)",
+        "            })",
+        "}",
+        "private var compactColumn: Binding<NavigationSplitViewColumn> {",
+        "    Binding(get: { Self.columns.first { $0.0 == model.preferredCompactColumn }?.1 ?? .sidebar },",
+        "            set: { value in",
+        "                let name = Self.columns.first { $0.1 == value }?.0 ?? \"sidebar\"",
+        "                guard name != model.preferredCompactColumn else { return }",
+        "                model.preferredCompactColumn = name",
+        "                model.compactColumnChanged?(name)",
+        "            })",
+        "}",
+        "@ViewBuilder private func column(_ index: Int) -> some View {",
+        "    if index < model.children.count {",
+        "        nextRender(model.children[index])",
+        "    }",
+        "}",
+        "private var sidebar: some View {",
+        "    column(0)",
+        "        .navigationSplitViewColumnWidth(",
+        "            min: model.sidebarMinWidth > 0 ? model.sidebarMinWidth : nil,",
+        "            ideal: model.sidebarIdealWidth > 0 ? model.sidebarIdealWidth : 320,",
+        "            max: model.sidebarMaxWidth > 0 ? model.sidebarMaxWidth : nil)",
+        "        .toolbar(removing: model.sidebarToggleHidden ? .sidebarToggle : nil)",
+        "}",
+        "@ViewBuilder private var split: some View {",
+        "    if model.children.count >= 3 {",
+        "        NavigationSplitView(columnVisibility: visibility, preferredCompactColumn: compactColumn) {",
+        "            sidebar",
+        "        } content: {",
+        "            column(1)",
+        "        } detail: {",
+        "            column(2)",
+        "        }",
+        "    } else {",
+        "        NavigationSplitView(columnVisibility: visibility, preferredCompactColumn: compactColumn) {",
+        "            sidebar",
+        "        } detail: {",
+        "            column(1)",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    switch model.style {",
+        "    case \"balanced\": split.navigationSplitViewStyle(.balanced)",
+        "    case \"prominentDetail\": split.navigationSplitViewStyle(.prominentDetail)",
+        "    default: split.navigationSplitViewStyle(.automatic)",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "Theme",
+      "properties": [
+        {
+          "name": "tintLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tintDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "foregroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "foregroundDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "backgroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "backgroundDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "colorScheme",
+          "type": "string",
+          "default": "system"
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "dynamicTypeSize",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "children": true,
+      "events": [
+        {
+          "name": "dynamicTypeChanged",
+          "type": "string"
+        },
+        {
+          "name": "widthChanged",
+          "type": "double"
+        }
+      ],
+      "members": [
+        "// The system values below this view, before the theme's own overrides.",
+        "@Environment(\\.colorScheme) private var systemScheme",
+        "@Environment(\\.dynamicTypeSize) private var systemDynamicType",
+        "private var scheme: ColorScheme {",
+        "    switch model.colorScheme {",
+        "    case \"light\": return .light",
+        "    case \"dark\": return .dark",
+        "    default: return systemScheme",
+        "    }",
+        "}",
+        "private var preferredScheme: ColorScheme? {",
+        "    model.colorScheme == \"light\" ? .light : model.colorScheme == \"dark\" ? .dark : nil",
+        "}"
+      ],
+      "body": [
+        "VStack(spacing: 0) {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "    }",
+        "}",
+        ".frame(maxWidth: .infinity, maxHeight: .infinity)",
+        ".nextForeground(Color.next(model.foregroundLight, model.foregroundDark, scheme))",
+        ".tint(Color.next(model.tintLight, model.tintDark, scheme))",
+        ".nextBackground(Color.next(model.backgroundLight, model.backgroundDark, scheme))",
+        ".preferredColorScheme(preferredScheme)",
+        ".environment(\\.locale, model.locale.isEmpty ? Locale.current : Locale(identifier: model.locale))",
+        ".dynamicTypeSize(nextDynamicTypeSize(model.dynamicTypeSize) ?? systemDynamicType)",
+        ".onGeometryChange(for: Double.self) { $0.size.width } action: { model.widthChanged?($0) }",
+        ".onChange(of: systemDynamicType, initial: true) { _, size in",
+        "    model.dynamicTypeChanged?(nextDynamicTypeName(size))",
+        "}"
+      ]
+    },
+    {
+      "name": "StyledText",
+      "properties": [
+        {
+          "name": "value",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "size",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "weight",
+          "type": "double",
+          "default": 400.0
+        },
+        {
+          "name": "lineHeight",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "fontName",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "colorLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "colorDark",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "// C# computes the size from its own type scale (SourceUiStyle); the system does not scale it again.",
+        "private var font: Font {",
+        "    if model.size <= 0 { return .body }",
+        "    if !model.fontName.isEmpty { return .custom(model.fontName, fixedSize: model.size) }",
+        "    return .system(size: model.size, weight: Self.weight(model.weight))",
+        "}",
+        "private static func weight(_ value: Double) -> Font.Weight {",
+        "    switch value {",
+        "    case ..<150: return .ultraLight",
+        "    case ..<250: return .thin",
+        "    case ..<350: return .light",
+        "    case ..<450: return .regular",
+        "    case ..<550: return .medium",
+        "    case ..<650: return .semibold",
+        "    case ..<750: return .bold",
+        "    case ..<850: return .heavy",
+        "    default: return .black",
+        "    }",
+        "}"
+      ],
+      "body": [
+        "Text(verbatim: model.value)",
+        "    .font(font)",
+        "    .lineSpacing(model.size > 0 && model.lineHeight > 1 ? model.size * (model.lineHeight - 1) : 0)",
+        "    .nextForeground(Color.next(model.colorLight, model.colorDark, scheme))",
+        "    .accessibilityIdentifier(model.key)"
       ]
     }
   ]

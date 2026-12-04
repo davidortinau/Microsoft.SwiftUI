@@ -189,6 +189,7 @@ private struct NXTCaptionView: View {
 public final class NXTTextField: NXTNode {
     @objc public var placeholder: String = ""
     @objc public var value: String = ""
+    @objc public var isEnabled: Bool = true
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
@@ -201,9 +202,96 @@ private struct NXTTextFieldView: View {
     var body: some View {
         TextField(model.placeholder, text: Binding(
             get: { model.value },
-            set: { model.value = $0; model.changed?($0) }
+            set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }
         ))
+        .disabled(!model.isEnabled)
         .accessibilityIdentifier(model.key)
+    }
+}
+
+@objc(NXTSecureField)
+@Observable
+public final class NXTSecureField: NXTNode {
+    @objc public var placeholder: String = ""
+    @objc public var value: String = ""
+    @objc public var isEnabled: Bool = true
+    @ObservationIgnored var changed: ((String) -> Void)?
+    @objc(setChanged:)
+    public func setChanged(_ handler: @escaping (String) -> Void) {
+        self.changed = handler
+    }
+}
+
+private struct NXTSecureFieldView: View {
+    let model: NXTSecureField
+    var body: some View {
+        SecureField(model.placeholder, text: Binding(
+            get: { model.value },
+            set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }
+        ))
+        .disabled(!model.isEnabled)
+        .accessibilityIdentifier(model.key)
+    }
+}
+
+@objc(NXTLabeledContent)
+@Observable
+public final class NXTLabeledContent: NXTNode {
+    @objc public var title: String = ""
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTLabeledContentView: View {
+    let model: NXTLabeledContent
+    var body: some View {
+        LabeledContent {
+            HStack {
+                ForEach(model.children, id: \.key) { child in
+                    nextRender(child)
+                }
+            }
+        } label: {
+            Text(verbatim: model.title)
+        }
     }
 }
 
@@ -731,6 +819,7 @@ private struct NXTSectionView: View {
 public final class NXTToggle: NXTNode {
     @objc public var title: String = ""
     @objc public var isOn: Bool = false
+    @objc public var isEnabled: Bool = true
     @ObservationIgnored var changed: ((Bool) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (Bool) -> Void) {
@@ -747,6 +836,7 @@ private struct NXTToggleView: View {
         )) {
             Text(verbatim: model.title)
         }
+        .disabled(!model.isEnabled)
         .accessibilityIdentifier(model.key)
     }
 }
@@ -866,6 +956,524 @@ private struct NXTActionButtonView: View {
     }
 }
 
+@objc(NXTNavigationStack)
+@Observable
+public final class NXTNavigationStack: NXTNode {
+    @objc public var canGoBack: Bool = true
+    @ObservationIgnored var pathChanged: ((Double) -> Void)?
+    @objc(setPathChanged:)
+    public func setPathChanged(_ handler: @escaping (Double) -> Void) {
+        self.pathChanged = handler
+    }
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+    public private(set) var path: [NXTNode] = []
+
+    // C# sets the path after each render. The same nodes are not assigned again, so
+    // SwiftUI sees a change only when a page is pushed, popped, or put back.
+    @objc(setPath:)
+    public func setPath(_ nodes: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setPath must run on the main thread")
+            return false
+        }
+        guard !nodes.contains(where: { $0 === self }),
+              Set(nodes.map(\.key)).count == nodes.count else {
+            NSLog("SwiftUI Next: invalid or duplicate path keys in %@", key)
+            return false
+        }
+        if nodes.count != path.count || zip(nodes, path).contains(where: { $0 !== $1 }) {
+            path = nodes
+        }
+        return true
+    }
+
+    func popPath(to count: Int) {
+        if count < path.count {
+            path = Array(path.prefix(max(0, count)))
+        }
+    }
+}
+
+private struct NXTNavigationStackView: View {
+    let model: NXTNavigationStack
+    // SwiftUI pops before C# decides. The pop is reported with the new page count; C# keeps
+    // or puts back the path on its next render (a back gate).
+    private var keys: Binding<[String]> {
+        Binding(get: { model.path.map(\.key) }, set: { keys in
+            guard keys.count < model.path.count else { return }
+            model.popPath(to: keys.count)
+            model.pathChanged?(Double(keys.count))
+        })
+    }
+    var body: some View {
+        NavigationStack(path: keys) {
+            Group {
+                if let root = model.children.first {
+                    nextRender(root)
+                }
+            }
+            .navigationDestination(for: String.self) { key in
+                Group {
+                    if let page = model.path.first(where: { $0.key == key }) {
+                        nextRender(page)
+                    }
+                }
+                .navigationBarBackButtonHidden(!model.canGoBack)
+            }
+        }
+    }
+}
+
+@objc(NXTTabs)
+@Observable
+public final class NXTTabs: NXTNode {
+    @objc public var selection: String = ""
+    @objc public var style: String = "automatic"
+    @ObservationIgnored var changed: ((String) -> Void)?
+    @objc(setChanged:)
+    public func setChanged(_ handler: @escaping (String) -> Void) {
+        self.changed = handler
+    }
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTTabsView: View {
+    let model: NXTTabs
+    private var selection: Binding<String> {
+        Binding(get: { model.selection }, set: { model.selection = $0; model.changed?($0) })
+    }
+    private var tabs: some View {
+        TabView(selection: selection) {
+            ForEach(model.children.compactMap { $0 as? NXTTab }, id: \.key) { tab in
+                Tab(tab.title, systemImage: tab.symbol, value: tab.key) {
+                    ForEach(tab.children, id: \.key) { child in
+                        nextRender(child)
+                    }
+                }
+            }
+        }
+    }
+    var body: some View {
+        Group {
+            switch model.style {
+            case "tabBarOnly": tabs.tabViewStyle(.tabBarOnly)
+            case "sidebarAdaptable": tabs.tabViewStyle(.sidebarAdaptable)
+            default: tabs.tabViewStyle(.automatic)
+            }
+        }
+    }
+}
+
+@objc(NXTTab)
+@Observable
+public final class NXTTab: NXTNode {
+    @objc public var title: String = ""
+    @objc public var symbol: String = ""
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTTabView: View {
+    let model: NXTTab
+    var body: some View {
+        // A Tab is drawn by its Tabs parent. Alone it shows its content.
+        VStack(spacing: 0) {
+            ForEach(model.children, id: \.key) { child in
+                nextRender(child)
+            }
+        }
+    }
+}
+
+@objc(NXTSplitView)
+@Observable
+public final class NXTSplitView: NXTNode {
+    @objc public var columnVisibility: String = "automatic"
+    @objc public var preferredCompactColumn: String = "sidebar"
+    @objc public var style: String = "automatic"
+    @objc public var sidebarToggleHidden: Bool = false
+    @objc public var sidebarMinWidth: Double = 0.0
+    @objc public var sidebarIdealWidth: Double = 0.0
+    @objc public var sidebarMaxWidth: Double = 0.0
+    @ObservationIgnored var visibilityChanged: ((String) -> Void)?
+    @objc(setVisibilityChanged:)
+    public func setVisibilityChanged(_ handler: @escaping (String) -> Void) {
+        self.visibilityChanged = handler
+    }
+    @ObservationIgnored var compactColumnChanged: ((String) -> Void)?
+    @objc(setCompactColumnChanged:)
+    public func setCompactColumnChanged(_ handler: @escaping (String) -> Void) {
+        self.compactColumnChanged = handler
+    }
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTSplitViewView: View {
+    let model: NXTSplitView
+    private static let visibilities: [(String, NavigationSplitViewVisibility)] = [
+        ("automatic", .automatic), ("all", .all), ("doubleColumn", .doubleColumn), ("detailOnly", .detailOnly),
+    ]
+    private static let columns: [(String, NavigationSplitViewColumn)] = [
+        ("sidebar", .sidebar), ("content", .content), ("detail", .detail),
+    ]
+    // A collapsed split view reports Back as a change to the sidebar column; C# can put the
+    // detail column back (a back gate), as the controlled value is written again after the event.
+    private var visibility: Binding<NavigationSplitViewVisibility> {
+        Binding(get: { Self.visibilities.first { $0.0 == model.columnVisibility }?.1 ?? .automatic },
+                set: { value in
+                    let name = Self.visibilities.first { $0.1 == value }?.0 ?? "automatic"
+                    guard name != model.columnVisibility else { return }
+                    model.columnVisibility = name
+                    model.visibilityChanged?(name)
+                })
+    }
+    private var compactColumn: Binding<NavigationSplitViewColumn> {
+        Binding(get: { Self.columns.first { $0.0 == model.preferredCompactColumn }?.1 ?? .sidebar },
+                set: { value in
+                    let name = Self.columns.first { $0.1 == value }?.0 ?? "sidebar"
+                    guard name != model.preferredCompactColumn else { return }
+                    model.preferredCompactColumn = name
+                    model.compactColumnChanged?(name)
+                })
+    }
+    @ViewBuilder private func column(_ index: Int) -> some View {
+        if index < model.children.count {
+            nextRender(model.children[index])
+        }
+    }
+    private var sidebar: some View {
+        column(0)
+            .navigationSplitViewColumnWidth(
+                min: model.sidebarMinWidth > 0 ? model.sidebarMinWidth : nil,
+                ideal: model.sidebarIdealWidth > 0 ? model.sidebarIdealWidth : 320,
+                max: model.sidebarMaxWidth > 0 ? model.sidebarMaxWidth : nil)
+            .toolbar(removing: model.sidebarToggleHidden ? .sidebarToggle : nil)
+    }
+    @ViewBuilder private var split: some View {
+        if model.children.count >= 3 {
+            NavigationSplitView(columnVisibility: visibility, preferredCompactColumn: compactColumn) {
+                sidebar
+            } content: {
+                column(1)
+            } detail: {
+                column(2)
+            }
+        } else {
+            NavigationSplitView(columnVisibility: visibility, preferredCompactColumn: compactColumn) {
+                sidebar
+            } detail: {
+                column(1)
+            }
+        }
+    }
+    var body: some View {
+        Group {
+            switch model.style {
+            case "balanced": split.navigationSplitViewStyle(.balanced)
+            case "prominentDetail": split.navigationSplitViewStyle(.prominentDetail)
+            default: split.navigationSplitViewStyle(.automatic)
+            }
+        }
+    }
+}
+
+@objc(NXTTheme)
+@Observable
+public final class NXTTheme: NXTNode {
+    @objc public var tintLight: String = ""
+    @objc public var tintDark: String = ""
+    @objc public var foregroundLight: String = ""
+    @objc public var foregroundDark: String = ""
+    @objc public var backgroundLight: String = ""
+    @objc public var backgroundDark: String = ""
+    @objc public var colorScheme: String = "system"
+    @objc public var locale: String = ""
+    @objc public var dynamicTypeSize: String = ""
+    @ObservationIgnored var dynamicTypeChanged: ((String) -> Void)?
+    @objc(setDynamicTypeChanged:)
+    public func setDynamicTypeChanged(_ handler: @escaping (String) -> Void) {
+        self.dynamicTypeChanged = handler
+    }
+    @ObservationIgnored var widthChanged: ((Double) -> Void)?
+    @objc(setWidthChanged:)
+    public func setWidthChanged(_ handler: @escaping (Double) -> Void) {
+        self.widthChanged = handler
+    }
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTThemeView: View {
+    let model: NXTTheme
+    // The system values below this view, before the theme's own overrides.
+    @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.dynamicTypeSize) private var systemDynamicType
+    private var scheme: ColorScheme {
+        switch model.colorScheme {
+        case "light": return .light
+        case "dark": return .dark
+        default: return systemScheme
+        }
+    }
+    private var preferredScheme: ColorScheme? {
+        model.colorScheme == "light" ? .light : model.colorScheme == "dark" ? .dark : nil
+    }
+    var body: some View {
+        VStack(spacing: 0) {
+            ForEach(model.children, id: \.key) { child in
+                nextRender(child)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .nextForeground(Color.next(model.foregroundLight, model.foregroundDark, scheme))
+        .tint(Color.next(model.tintLight, model.tintDark, scheme))
+        .nextBackground(Color.next(model.backgroundLight, model.backgroundDark, scheme))
+        .preferredColorScheme(preferredScheme)
+        .environment(\.locale, model.locale.isEmpty ? Locale.current : Locale(identifier: model.locale))
+        .dynamicTypeSize(nextDynamicTypeSize(model.dynamicTypeSize) ?? systemDynamicType)
+        .onGeometryChange(for: Double.self) { $0.size.width } action: { model.widthChanged?($0) }
+        .onChange(of: systemDynamicType, initial: true) { _, size in
+            model.dynamicTypeChanged?(nextDynamicTypeName(size))
+        }
+    }
+}
+
+@objc(NXTStyledText)
+@Observable
+public final class NXTStyledText: NXTNode {
+    @objc public var value: String = ""
+    @objc public var size: Double = 0.0
+    @objc public var weight: Double = 400.0
+    @objc public var lineHeight: Double = 0.0
+    @objc public var fontName: String = ""
+    @objc public var colorLight: String = ""
+    @objc public var colorDark: String = ""
+}
+
+private struct NXTStyledTextView: View {
+    let model: NXTStyledText
+    @Environment(\.colorScheme) private var scheme
+    // C# computes the size from its own type scale (SourceUiStyle); the system does not scale it again.
+    private var font: Font {
+        if model.size <= 0 { return .body }
+        if !model.fontName.isEmpty { return .custom(model.fontName, fixedSize: model.size) }
+        return .system(size: model.size, weight: Self.weight(model.weight))
+    }
+    private static func weight(_ value: Double) -> Font.Weight {
+        switch value {
+        case ..<150: return .ultraLight
+        case ..<250: return .thin
+        case ..<350: return .light
+        case ..<450: return .regular
+        case ..<550: return .medium
+        case ..<650: return .semibold
+        case ..<750: return .bold
+        case ..<850: return .heavy
+        default: return .black
+        }
+    }
+    var body: some View {
+        Text(verbatim: model.value)
+            .font(font)
+            .lineSpacing(model.size > 0 && model.lineHeight > 1 ? model.size * (model.lineHeight - 1) : 0)
+            .nextForeground(Color.next(model.colorLight, model.colorDark, scheme))
+            .accessibilityIdentifier(model.key)
+    }
+}
+
 @objc(NXTFactory)
 public final class NXTFactory: NSObject {
     @objc(mapPin)
@@ -889,6 +1497,14 @@ public final class NXTFactory: NSObject {
     @objc(textFieldWithKey:)
     public static func textField(key: String) -> NXTTextField {
         NXTTextField(key: key)
+    }
+    @objc(secureFieldWithKey:)
+    public static func secureField(key: String) -> NXTSecureField {
+        NXTSecureField(key: key)
+    }
+    @objc(labeledContentWithKey:)
+    public static func labeledContent(key: String) -> NXTLabeledContent {
+        NXTLabeledContent(key: key)
     }
     @objc(vStackWithKey:)
     public static func vStack(key: String) -> NXTVStack {
@@ -950,6 +1566,30 @@ public final class NXTFactory: NSObject {
     public static func actionButton(key: String) -> NXTActionButton {
         NXTActionButton(key: key)
     }
+    @objc(navigationStackWithKey:)
+    public static func navigationStack(key: String) -> NXTNavigationStack {
+        NXTNavigationStack(key: key)
+    }
+    @objc(tabsWithKey:)
+    public static func tabs(key: String) -> NXTTabs {
+        NXTTabs(key: key)
+    }
+    @objc(tabWithKey:)
+    public static func tab(key: String) -> NXTTab {
+        NXTTab(key: key)
+    }
+    @objc(splitViewWithKey:)
+    public static func splitView(key: String) -> NXTSplitView {
+        NXTSplitView(key: key)
+    }
+    @objc(themeWithKey:)
+    public static func theme(key: String) -> NXTTheme {
+        NXTTheme(key: key)
+    }
+    @objc(styledTextWithKey:)
+    public static func styledText(key: String) -> NXTStyledText {
+        NXTStyledText(key: key)
+    }
 }
 
 @MainActor
@@ -959,6 +1599,8 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTText: return AnyView(NXTTextView(model: model))
     case let model as NXTCaption: return AnyView(NXTCaptionView(model: model))
     case let model as NXTTextField: return AnyView(NXTTextFieldView(model: model))
+    case let model as NXTSecureField: return AnyView(NXTSecureFieldView(model: model))
+    case let model as NXTLabeledContent: return AnyView(NXTLabeledContentView(model: model))
     case let model as NXTVStack: return AnyView(NXTVStackView(model: model))
     case let model as NXTHStack: return AnyView(NXTHStackView(model: model))
     case let model as NXTSpacer: return AnyView(NXTSpacerView(model: model))
@@ -974,6 +1616,12 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTPicker: return AnyView(NXTPickerView(model: model))
     case let model as NXTProgress: return AnyView(NXTProgressView(model: model))
     case let model as NXTActionButton: return AnyView(NXTActionButtonView(model: model))
+    case let model as NXTNavigationStack: return AnyView(NXTNavigationStackView(model: model))
+    case let model as NXTTabs: return AnyView(NXTTabsView(model: model))
+    case let model as NXTTab: return AnyView(NXTTabView(model: model))
+    case let model as NXTSplitView: return AnyView(NXTSplitViewView(model: model))
+    case let model as NXTTheme: return AnyView(NXTThemeView(model: model))
+    case let model as NXTStyledText: return AnyView(NXTStyledTextView(model: model))
     default:
         NSLog("SwiftUI Next: unsupported node type %@", String(describing: type(of: node)))
         return AnyView(Text("Unsupported SwiftUI Next node").foregroundStyle(.red))

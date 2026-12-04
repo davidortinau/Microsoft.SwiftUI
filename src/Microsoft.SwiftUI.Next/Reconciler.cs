@@ -21,11 +21,13 @@ public abstract class Element
 
     internal virtual Element[] ChildElements => [];
     internal virtual Element? DestinationElement => null;
+    internal virtual Element[]? PathElements => null;
     internal abstract NXTNode CreateNode();
     internal virtual void Attach(NXTNode node, Mounted mounted) { }
     internal abstract void Apply(NXTNode node, Element? previous, List<string> changed);
     internal virtual bool SetChildren(NXTNode node, NXTNode[] children) => false;
     internal virtual void SetDestination(NXTNode node, NXTNode? destination) { }
+    internal virtual bool SetPath(NXTNode node, NXTNode[] path) => false;
     internal virtual bool CanPatch(Element previous) => true;
 }
 
@@ -61,6 +63,7 @@ internal sealed class Mounted
     internal NXTNode Node { get; }
     internal List<Mounted> Children { get; set; } = [];
     internal Mounted? Destination { get; set; }
+    internal List<Mounted> Path { get; set; } = [];
 
     // Native callbacks are attached once per node and always run the current element's handler.
     // They hold the node weakly: a strong reference would make a loop (native block -> delegate ->
@@ -166,6 +169,12 @@ public abstract class Component
             mounted.Destination = Mount(destination, log);
             element.SetDestination(node, mounted.Destination.Node);
         }
+        if (element.PathElements is { } path)
+        {
+            mounted.Path = path.Select(page => Mount(page, log)).ToList();
+            if (!element.SetPath(node, mounted.Path.Select(page => page.Node).ToArray()))
+                throw new InvalidOperationException($"Could not set the path of {element.Key}.");
+        }
         return mounted;
     }
 
@@ -176,15 +185,7 @@ public abstract class Component
         log.Updated.AddRange(changed.Select(name => $"{element.Key}.{name}"));
         mounted.Element = element;
 
-        var previous = mounted.Children.ToDictionary(child => child.Element.Key);
-        var next = new List<Mounted>();
-        var keys = new HashSet<string>();
-        foreach (var child in element.ChildElements)
-        {
-            if (!keys.Add(child.Key))
-                throw new InvalidOperationException($"Duplicate key {child.Key} in {element.Key}.");
-            next.Add(Reuse(previous.GetValueOrDefault(child.Key), child, log));
-        }
+        var next = ReuseKeyed(element, mounted.Children, element.ChildElements, log);
         if (!next.Select(child => child.Node).SequenceEqual(mounted.Children.Select(child => child.Node)))
         {
             // One native assignment applies all inserts, deletes, and moves. Kept children are the same
@@ -203,6 +204,35 @@ public abstract class Component
             log.Restructured.Add(element.Key + ".destination");
         }
         mounted.Destination = destination;
+
+        if (element.PathElements is { } path)
+        {
+            var pages = ReuseKeyed(element, mounted.Path, path, log);
+            // Sent on every render: the native stack pops before C# decides, so a rejected Back
+            // (the same path) must put the page back. The native side skips an unchanged path.
+            if (!element.SetPath(mounted.Node, pages.Select(page => page.Node).ToArray()))
+                throw new InvalidOperationException($"Could not set the path of {element.Key}.");
+            if (!pages.Select(page => page.Node).SequenceEqual(mounted.Path.Select(page => page.Node)))
+            {
+                log.Restructured.Add(element.Key + ".path");
+                log.Keyed.Add(KeyedDiff.Describe(element.Key + ".path", mounted.Path, pages));
+            }
+            mounted.Path = pages;
+        }
+    }
+
+    private List<Mounted> ReuseKeyed(Element parent, List<Mounted> current, Element[] elements, RenderLog log)
+    {
+        var previous = current.ToDictionary(child => child.Element.Key);
+        var next = new List<Mounted>();
+        var keys = new HashSet<string>();
+        foreach (var child in elements)
+        {
+            if (!keys.Add(child.Key))
+                throw new InvalidOperationException($"Duplicate key {child.Key} in {parent.Key}.");
+            next.Add(Reuse(previous.GetValueOrDefault(child.Key), child, log));
+        }
+        return next;
     }
 
     // Identity is key plus element type. A different type or key is a new native node.

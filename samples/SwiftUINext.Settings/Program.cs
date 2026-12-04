@@ -11,12 +11,18 @@ public static class Program
     public static void Main()
     {
         Console.WriteLine($"SwiftUI Next settings: RuntimeFeature.IsDynamicCodeSupported={RuntimeFeature.IsDynamicCodeSupported}");
-        var screen = new SettingsScreen(new QuizSettingsStore());
+        var store = new QuizSettingsStore();
 #if __MACOS__
+        var screen = new SettingsScreen(store, embedded: false);
         screen.StartSelfCheck();
-#endif
         NextApplication.Run(screen.Root);
         GC.KeepAlive(screen);
+#else
+        // The SentenceStudio slice 1 shell: sign-in, tabs, splits, theme, and localized strings.
+        var shell = new ShellScreen(store);
+        NextApplication.Run(shell.Root, shell.ScenePhaseChanged);
+        GC.KeepAlive(shell);
+#endif
     }
 }
 
@@ -26,14 +32,26 @@ internal sealed partial class SettingsScreen : Component
 {
     private readonly QuizSettingsStore _store;
     private QuizSettings? _draft;
+    // The values that count as unchanged: the stored values plus the automatic voice choice.
+    private QuizSettings? _baseline;
     private (string Id, string Name)[] _voices = [];
     private bool _voiceLoading;
     private int _voiceGeneration;
     private string? _feedback;
+    private readonly bool _embedded;
 
-    public SettingsScreen(QuizSettingsStore store) => _store = store;
+    // Embedded: the form alone, for a detail column that the shell owns. Not embedded: a list and a pushed form.
+    public SettingsScreen(QuizSettingsStore store, bool embedded)
+    {
+        _store = store;
+        _embedded = embedded;
+    }
 
-    protected override Element Body() => new Navigation("native.settings.navigation")
+    public bool HasUnsavedChanges => _draft is { } draft && draft != _baseline;
+
+    protected override Element Body() => _embedded ? QuizForm(_draft ?? _store.Read()) : Standalone();
+
+    private Element Standalone() => new Navigation("native.settings.navigation")
     {
         Title = "Settings",
         Children =
@@ -52,8 +70,14 @@ internal sealed partial class SettingsScreen : Component
             },
         ],
         Destination = _draft is { } draft ? QuizForm(draft) : null,
-        Dismissed = _ => SetState(() => { _draft = null; _feedback = null; ++_voiceGeneration; _voiceLoading = false; }),
+        Dismissed = _ => Close(),
     };
+
+    public void Close() => SetState(() => { _draft = null; _baseline = null; _feedback = null; ++_voiceGeneration; _voiceLoading = false; });
+
+    public void Notice(string text) => SetState(() => _feedback = text);
+
+    private void Discard() => SetState(() => { _draft = _baseline ?? _store.Read(); _feedback = null; });
 
     private Element QuizForm(QuizSettings quiz)
     {
@@ -119,6 +143,8 @@ internal sealed partial class SettingsScreen : Component
             },
             new ActionButton("native.settings.quiz.save") { Title = "Save Preferences", Symbol = "checkmark.circle", IsEnabled = !_voiceLoading, Action = Save },
         };
+        if (_embedded && HasUnsavedChanges)
+            last.Add(new ActionButton("native.settings.quiz.discard") { Title = "Discard Changes", Symbol = "arrow.uturn.backward", Action = Discard });
         if (_feedback is { } feedback)
             last.Add(new Caption("native.settings.quiz.feedback") { Value = feedback });
 
@@ -147,10 +173,10 @@ internal sealed partial class SettingsScreen : Component
     private Toggle Switch(string key, string title, bool isOn, Func<bool, Func<QuizSettings, QuizSettings>> change) =>
         new(key) { Title = title, IsOn = isOn, Changed = value => Edit(change(value)) };
 
-    private void Open()
+    public void Open()
     {
         var settings = _store.Read();
-        SetState(() => { _draft = settings; _voices = []; _feedback = null; });
+        SetState(() => { _draft = settings; _baseline = settings; _voices = []; _feedback = null; });
         LoadVoices(settings.VoiceLanguage);
     }
 
@@ -184,7 +210,11 @@ internal sealed partial class SettingsScreen : Component
                     _voices = voices;
                     _voiceLoading = false;
                     if (_draft is { } draft && !voices.Any(voice => voice.Id == draft.VoiceId))
+                    {
                         _draft = draft with { VoiceId = voices[0].Id };
+                        if (_baseline is { } baseline && baseline.VoiceLanguage == language && baseline.VoiceId == draft.VoiceId)
+                            _baseline = baseline with { VoiceId = voices[0].Id };
+                    }
                 });
             });
         });
@@ -200,13 +230,14 @@ internal sealed partial class SettingsScreen : Component
         {
             _feedback = saved.TextPrompt != draft.TextPrompt ? "At least one prompt modality is required." : "Preferences saved.";
             _draft = saved;
+            _baseline = saved;
         });
     }
 
     private static string DurationTitle(double seconds) =>
         string.Format(CultureInfo.CurrentCulture, "Auto-Advance Duration: {0} s", seconds.ToString("0.#", CultureInfo.CurrentCulture));
 
-    private static string Summary(QuizSettings s) =>
+    internal static string Summary(QuizSettings s) =>
         $"{s.VoiceLanguage} · {s.VoiceId} · {s.Direction} · autoplay {On(s.AutoplayAudio)} · mnemonics {On(s.ShowMnemonics)} · text {On(s.TextPrompt)} audio {On(s.AudioPrompt)} photo {On(s.PhotoPrompt)} · {s.AutoAdvanceSeconds:0.#} s";
 
     private static string On(bool value) => value ? "on" : "off";
