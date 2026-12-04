@@ -2,6 +2,7 @@
 #nullable enable
 using System.Collections.Generic;
 using System.Linq;
+using Foundation;
 using Microsoft.SwiftUI.Next.Native;
 
 namespace Microsoft.SwiftUI.Next.Elements;
@@ -40,6 +41,11 @@ public static class NextDefaults
     public static bool SecureFieldIsEnabled => true;
     public static string LabeledContentTitle => "";
     public static string SymbolName => "";
+    public static string ButtonStyle => "plain";
+    public static string ButtonRole => "";
+    public static string ButtonTintLight => "";
+    public static string ButtonTintDark => "";
+    public static bool ButtonIsEnabled => true;
     public static string NavigationTitle => "";
     public static string PageTitle => "";
     public static string FormTitle => "";
@@ -57,9 +63,19 @@ public static class NextDefaults
     public static string PickerSelection => "";
     public static string PickerStyle => "menu";
     public static string ProgressTitle => "";
+    public static double ProgressValue => -1.0;
+    public static double ProgressTotal => 1.0;
+    public static string ProgressTintLight => "";
+    public static string ProgressTintDark => "";
     public static string ActionButtonTitle => "";
     public static string ActionButtonSymbol => "";
     public static bool ActionButtonIsEnabled => true;
+    public static string ActionButtonStyle => "automatic";
+    public static string ActionButtonRole => "";
+    public static string ActionButtonTintLight => "";
+    public static string ActionButtonTintDark => "";
+    public static string ActionButtonControlSize => "regular";
+    public static bool ActionButtonFullWidth => false;
     public static bool NavigationStackCanGoBack => true;
     public static string TabsSelection => "";
     public static string TabsStyle => "automatic";
@@ -88,6 +104,29 @@ public static class NextDefaults
     public static string StyledTextFontName => "";
     public static string StyledTextColorLight => "";
     public static string StyledTextColorDark => "";
+    public static double GaugeValue => 0.0;
+    public static double GaugeMinimum => 0.0;
+    public static double GaugeMaximum => 1.0;
+    public static string GaugeTitle => "";
+    public static string GaugeValueLabel => "";
+    public static string GaugeStyle => "ring";
+    public static double GaugeSize => 56.0;
+    public static double GaugeLineWidth => 6.0;
+    public static string GaugeTintLight => "";
+    public static string GaugeTintDark => "";
+    public static byte[] ByteImageData => System.Array.Empty<byte>();
+    public static string ByteImageContentMode => "fit";
+    public static double ByteImageWidth => 0.0;
+    public static double ByteImageHeight => 0.0;
+    public static double ByteImageCornerRadius => 0.0;
+    public static string ByteImagePlaceholderSymbol => "photo";
+    public static bool ByteImageZoomable => false;
+    public static string ByteImageLabel => "";
+    public static string SheetDetents => "large";
+    public static string SheetDragIndicator => "automatic";
+    public static bool SheetDismissDisabled => false;
+    public static bool CoverDismissDisabled => false;
+    public static string ToolbarItemPlacement => "automatic";
 }
 
 public sealed record MapPin
@@ -465,6 +504,11 @@ public sealed class Button : Element
 {
     public Button(string key) : base(key) { }
 
+    public string Style { get; init; } = NextDefaults.ButtonStyle;
+    public string Role { get; init; } = NextDefaults.ButtonRole;
+    public string TintLight { get; init; } = NextDefaults.ButtonTintLight;
+    public string TintDark { get; init; } = NextDefaults.ButtonTintDark;
+    public bool IsEnabled { get; init; } = NextDefaults.ButtonIsEnabled;
     public System.Action? Action { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -480,6 +524,33 @@ public sealed class Button : Element
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
     {
+        var native = (NXTButton)node;
+        var old = previous as Button;
+        if (old is null || old.Style != Style)
+        {
+            native.Style = Style;
+            changed.Add("style");
+        }
+        if (old is null || old.Role != Role)
+        {
+            native.Role = Role;
+            changed.Add("role");
+        }
+        if (old is null || old.TintLight != TintLight)
+        {
+            native.TintLight = TintLight;
+            changed.Add("tintLight");
+        }
+        if (old is null || old.TintDark != TintDark)
+        {
+            native.TintDark = TintDark;
+            changed.Add("tintDark");
+        }
+        if (old is null || old.IsEnabled != IsEnabled)
+        {
+            native.IsEnabled = IsEnabled;
+            changed.Add("isEnabled");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -523,6 +594,9 @@ public sealed class Navigation : Element
 
     internal override void SetDestination(NXTNode node, NXTNode? destination) =>
         ((NXTNavigation)node).Destination = destination!;
+
+    internal override IntPtr GetDestinationHandle(NXTNode node) =>
+        ((NXTNavigation)node).Destination?.Handle ?? IntPtr.Zero;
 
 }
 
@@ -753,6 +827,10 @@ public sealed class Progress : Element
     public Progress(string key) : base(key) { }
 
     public string Title { get; init; } = NextDefaults.ProgressTitle;
+    public double Value { get; init; } = NextDefaults.ProgressValue;
+    public double Total { get; init; } = NextDefaults.ProgressTotal;
+    public string TintLight { get; init; } = NextDefaults.ProgressTintLight;
+    public string TintDark { get; init; } = NextDefaults.ProgressTintDark;
 
     internal override NXTNode CreateNode() => NXTFactory.Progress(Key);
 
@@ -765,6 +843,26 @@ public sealed class Progress : Element
             native.Title = Title;
             changed.Add("title");
         }
+        if (old is null || old.Value != Value)
+        {
+            native.Value = Value;
+            changed.Add("value");
+        }
+        if (old is null || old.Total != Total)
+        {
+            native.Total = Total;
+            changed.Add("total");
+        }
+        if (old is null || old.TintLight != TintLight)
+        {
+            native.TintLight = TintLight;
+            changed.Add("tintLight");
+        }
+        if (old is null || old.TintDark != TintDark)
+        {
+            native.TintDark = TintDark;
+            changed.Add("tintDark");
+        }
     }
 
 }
@@ -776,6 +874,12 @@ public sealed class ActionButton : Element
     public string Title { get; init; } = NextDefaults.ActionButtonTitle;
     public string Symbol { get; init; } = NextDefaults.ActionButtonSymbol;
     public bool IsEnabled { get; init; } = NextDefaults.ActionButtonIsEnabled;
+    public string Style { get; init; } = NextDefaults.ActionButtonStyle;
+    public string Role { get; init; } = NextDefaults.ActionButtonRole;
+    public string TintLight { get; init; } = NextDefaults.ActionButtonTintLight;
+    public string TintDark { get; init; } = NextDefaults.ActionButtonTintDark;
+    public string ControlSize { get; init; } = NextDefaults.ActionButtonControlSize;
+    public bool FullWidth { get; init; } = NextDefaults.ActionButtonFullWidth;
     public System.Action? Action { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.ActionButton(Key);
@@ -805,6 +909,36 @@ public sealed class ActionButton : Element
         {
             native.IsEnabled = IsEnabled;
             changed.Add("isEnabled");
+        }
+        if (old is null || old.Style != Style)
+        {
+            native.Style = Style;
+            changed.Add("style");
+        }
+        if (old is null || old.Role != Role)
+        {
+            native.Role = Role;
+            changed.Add("role");
+        }
+        if (old is null || old.TintLight != TintLight)
+        {
+            native.TintLight = TintLight;
+            changed.Add("tintLight");
+        }
+        if (old is null || old.TintDark != TintDark)
+        {
+            native.TintDark = TintDark;
+            changed.Add("tintDark");
+        }
+        if (old is null || old.ControlSize != ControlSize)
+        {
+            native.ControlSize = ControlSize;
+            changed.Add("controlSize");
+        }
+        if (old is null || old.FullWidth != FullWidth)
+        {
+            native.FullWidth = FullWidth;
+            changed.Add("fullWidth");
         }
     }
 
@@ -1134,5 +1268,283 @@ public sealed class StyledText : Element
             changed.Add("colorDark");
         }
     }
+
+}
+
+public sealed class Gauge : Element
+{
+    public Gauge(string key) : base(key) { }
+
+    public double Value { get; init; } = NextDefaults.GaugeValue;
+    public double Minimum { get; init; } = NextDefaults.GaugeMinimum;
+    public double Maximum { get; init; } = NextDefaults.GaugeMaximum;
+    public string Title { get; init; } = NextDefaults.GaugeTitle;
+    public string ValueLabel { get; init; } = NextDefaults.GaugeValueLabel;
+    public string Style { get; init; } = NextDefaults.GaugeStyle;
+    public double Size { get; init; } = NextDefaults.GaugeSize;
+    public double LineWidth { get; init; } = NextDefaults.GaugeLineWidth;
+    public string TintLight { get; init; } = NextDefaults.GaugeTintLight;
+    public string TintDark { get; init; } = NextDefaults.GaugeTintDark;
+
+    internal override NXTNode CreateNode() => NXTFactory.Gauge(Key);
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTGauge)node;
+        var old = previous as Gauge;
+        if (old is null || old.Value != Value)
+        {
+            native.Value = Value;
+            changed.Add("value");
+        }
+        if (old is null || old.Minimum != Minimum)
+        {
+            native.Minimum = Minimum;
+            changed.Add("minimum");
+        }
+        if (old is null || old.Maximum != Maximum)
+        {
+            native.Maximum = Maximum;
+            changed.Add("maximum");
+        }
+        if (old is null || old.Title != Title)
+        {
+            native.Title = Title;
+            changed.Add("title");
+        }
+        if (old is null || old.ValueLabel != ValueLabel)
+        {
+            native.ValueLabel = ValueLabel;
+            changed.Add("valueLabel");
+        }
+        if (old is null || old.Style != Style)
+        {
+            native.Style = Style;
+            changed.Add("style");
+        }
+        if (old is null || old.Size != Size)
+        {
+            native.Size = Size;
+            changed.Add("size");
+        }
+        if (old is null || old.LineWidth != LineWidth)
+        {
+            native.LineWidth = LineWidth;
+            changed.Add("lineWidth");
+        }
+        if (old is null || old.TintLight != TintLight)
+        {
+            native.TintLight = TintLight;
+            changed.Add("tintLight");
+        }
+        if (old is null || old.TintDark != TintDark)
+        {
+            native.TintDark = TintDark;
+            changed.Add("tintDark");
+        }
+    }
+
+}
+
+public sealed class ByteImage : Element
+{
+    public ByteImage(string key) : base(key) { }
+
+    public byte[] Data { get; init; } = NextDefaults.ByteImageData;
+    public string ContentMode { get; init; } = NextDefaults.ByteImageContentMode;
+    public double Width { get; init; } = NextDefaults.ByteImageWidth;
+    public double Height { get; init; } = NextDefaults.ByteImageHeight;
+    public double CornerRadius { get; init; } = NextDefaults.ByteImageCornerRadius;
+    public string PlaceholderSymbol { get; init; } = NextDefaults.ByteImagePlaceholderSymbol;
+    public bool Zoomable { get; init; } = NextDefaults.ByteImageZoomable;
+    public string Label { get; init; } = NextDefaults.ByteImageLabel;
+
+    internal override NXTNode CreateNode() => NXTFactory.ByteImage(Key);
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTByteImage)node;
+        var old = previous as ByteImage;
+        if (old is null || !ReferenceEquals(old.Data, Data))
+        {
+            native.Data = NSData.FromArray(Data);
+            changed.Add("data");
+        }
+        if (old is null || old.ContentMode != ContentMode)
+        {
+            native.ContentMode = ContentMode;
+            changed.Add("contentMode");
+        }
+        if (old is null || old.Width != Width)
+        {
+            native.Width = Width;
+            changed.Add("width");
+        }
+        if (old is null || old.Height != Height)
+        {
+            native.Height = Height;
+            changed.Add("height");
+        }
+        if (old is null || old.CornerRadius != CornerRadius)
+        {
+            native.CornerRadius = CornerRadius;
+            changed.Add("cornerRadius");
+        }
+        if (old is null || old.PlaceholderSymbol != PlaceholderSymbol)
+        {
+            native.PlaceholderSymbol = PlaceholderSymbol;
+            changed.Add("placeholderSymbol");
+        }
+        if (old is null || old.Zoomable != Zoomable)
+        {
+            native.Zoomable = Zoomable;
+            changed.Add("zoomable");
+        }
+        if (old is null || old.Label != Label)
+        {
+            native.Label = Label;
+            changed.Add("label");
+        }
+    }
+
+}
+
+public sealed class Sheet : Element
+{
+    public Sheet(string key) : base(key) { }
+
+    public string Detents { get; init; } = NextDefaults.SheetDetents;
+    public string DragIndicator { get; init; } = NextDefaults.SheetDragIndicator;
+    public bool DismissDisabled { get; init; } = NextDefaults.SheetDismissDisabled;
+    public System.Action<string>? Dismissed { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+    public Element? Destination { get; init; }
+    internal override Element? DestinationElement => Destination;
+
+    internal override NXTNode CreateNode() => NXTFactory.Sheet(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTSheet)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetDismissed(value => Mounted.Invoke(target, current => ((Sheet)current.Element).Dismissed?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTSheet)node;
+        var old = previous as Sheet;
+        if (old is null || old.Detents != Detents)
+        {
+            native.Detents = Detents;
+            changed.Add("detents");
+        }
+        if (old is null || old.DragIndicator != DragIndicator)
+        {
+            native.DragIndicator = DragIndicator;
+            changed.Add("dragIndicator");
+        }
+        if (old is null || old.DismissDisabled != DismissDisabled)
+        {
+            native.DismissDisabled = DismissDisabled;
+            changed.Add("dismissDisabled");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTSheet)node).SetChildren(children);
+
+    internal override void SetDestination(NXTNode node, NXTNode? destination) =>
+        ((NXTSheet)node).Destination = destination!;
+
+    internal override IntPtr GetDestinationHandle(NXTNode node) =>
+        ((NXTSheet)node).Destination?.Handle ?? IntPtr.Zero;
+
+}
+
+public sealed class Cover : Element
+{
+    public Cover(string key) : base(key) { }
+
+    public bool DismissDisabled { get; init; } = NextDefaults.CoverDismissDisabled;
+    public System.Action<string>? Dismissed { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+    public Element? Destination { get; init; }
+    internal override Element? DestinationElement => Destination;
+
+    internal override NXTNode CreateNode() => NXTFactory.Cover(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTCover)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetDismissed(value => Mounted.Invoke(target, current => ((Cover)current.Element).Dismissed?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTCover)node;
+        var old = previous as Cover;
+        if (old is null || old.DismissDisabled != DismissDisabled)
+        {
+            native.DismissDisabled = DismissDisabled;
+            changed.Add("dismissDisabled");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTCover)node).SetChildren(children);
+
+    internal override void SetDestination(NXTNode node, NXTNode? destination) =>
+        ((NXTCover)node).Destination = destination!;
+
+    internal override IntPtr GetDestinationHandle(NXTNode node) =>
+        ((NXTCover)node).Destination?.Handle ?? IntPtr.Zero;
+
+}
+
+public sealed class ToolbarItem : Element
+{
+    public ToolbarItem(string key) : base(key) { }
+
+    public string Placement { get; init; } = NextDefaults.ToolbarItemPlacement;
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.ToolbarItem(Key);
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTToolbarItem)node;
+        var old = previous as ToolbarItem;
+        if (old is null || old.Placement != Placement)
+        {
+            native.Placement = Placement;
+            changed.Add("placement");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTToolbarItem)node).SetChildren(children);
+
+}
+
+public sealed class Toolbar : Element
+{
+    public Toolbar(string key) : base(key) { }
+
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.Toolbar(Key);
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTToolbar)node).SetChildren(children);
 
 }

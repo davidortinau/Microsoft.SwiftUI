@@ -245,6 +245,21 @@ interface NXTList
 [DisableDefaultCtor]
 interface NXTButton
 {
+    [Export("style")]
+    string Style { get; set; }
+
+    [Export("role")]
+    string Role { get; set; }
+
+    [Export("tintLight")]
+    string TintLight { get; set; }
+
+    [Export("tintDark")]
+    string TintDark { get; set; }
+
+    [Export("isEnabled")]
+    bool IsEnabled { get; set; }
+
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
@@ -407,6 +422,18 @@ interface NXTProgress
     [Export("title")]
     string Title { get; set; }
 
+    [Export("value")]
+    double Value { get; set; }
+
+    [Export("total")]
+    double Total { get; set; }
+
+    [Export("tintLight")]
+    string TintLight { get; set; }
+
+    [Export("tintDark")]
+    string TintDark { get; set; }
+
 }
 
 [BaseType(typeof(NXTNode))]
@@ -421,6 +448,24 @@ interface NXTActionButton
 
     [Export("isEnabled")]
     bool IsEnabled { get; set; }
+
+    [Export("style")]
+    string Style { get; set; }
+
+    [Export("role")]
+    string Role { get; set; }
+
+    [Export("tintLight")]
+    string TintLight { get; set; }
+
+    [Export("tintDark")]
+    string TintDark { get; set; }
+
+    [Export("controlSize")]
+    string ControlSize { get; set; }
+
+    [Export("fullWidth")]
+    bool FullWidth { get; set; }
 
     [Export("setAction:")]
     void SetAction(Action action);
@@ -613,6 +658,159 @@ interface NXTStyledText
 
 }
 
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTGauge
+{
+    [Export("value")]
+    double Value { get; set; }
+
+    [Export("minimum")]
+    double Minimum { get; set; }
+
+    [Export("maximum")]
+    double Maximum { get; set; }
+
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("valueLabel")]
+    string ValueLabel { get; set; }
+
+    [Export("style")]
+    string Style { get; set; }
+
+    [Export("size")]
+    double Size { get; set; }
+
+    [Export("lineWidth")]
+    double LineWidth { get; set; }
+
+    [Export("tintLight")]
+    string TintLight { get; set; }
+
+    [Export("tintDark")]
+    string TintDark { get; set; }
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTByteImage
+{
+    [Export("data")]
+    NSData Data { get; set; }
+
+    [Export("contentMode")]
+    string ContentMode { get; set; }
+
+    [Export("width")]
+    double Width { get; set; }
+
+    [Export("height")]
+    double Height { get; set; }
+
+    [Export("cornerRadius")]
+    double CornerRadius { get; set; }
+
+    [Export("placeholderSymbol")]
+    string PlaceholderSymbol { get; set; }
+
+    [Export("zoomable")]
+    bool Zoomable { get; set; }
+
+    [Export("label")]
+    string Label { get; set; }
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTSheet
+{
+    [Export("detents")]
+    string Detents { get; set; }
+
+    [Export("dragIndicator")]
+    string DragIndicator { get; set; }
+
+    [Export("dismissDisabled")]
+    bool DismissDisabled { get; set; }
+
+    [Export("setDismissed:")]
+    void SetDismissed(Action<string> handler);
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+    [NullAllowed, Export("destination", ArgumentSemantic.Strong)]
+    NXTNode Destination { get; set; }
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTCover
+{
+    [Export("dismissDisabled")]
+    bool DismissDisabled { get; set; }
+
+    [Export("setDismissed:")]
+    void SetDismissed(Action<string> handler);
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+    [NullAllowed, Export("destination", ArgumentSemantic.Strong)]
+    NXTNode Destination { get; set; }
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTToolbarItem
+{
+    [Export("placement")]
+    string Placement { get; set; }
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTToolbar
+{
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
 [BaseType(typeof(NSObject))]
 interface NXTFactory
 {
@@ -705,6 +903,24 @@ interface NXTFactory
 
     [Static, Export("styledTextWithKey:")]
     NXTStyledText StyledText(string key);
+
+    [Static, Export("gaugeWithKey:")]
+    NXTGauge Gauge(string key);
+
+    [Static, Export("byteImageWithKey:")]
+    NXTByteImage ByteImage(string key);
+
+    [Static, Export("sheetWithKey:")]
+    NXTSheet Sheet(string key);
+
+    [Static, Export("coverWithKey:")]
+    NXTCover Cover(string key);
+
+    [Static, Export("toolbarItemWithKey:")]
+    NXTToolbarItem ToolbarItem(string key);
+
+    [Static, Export("toolbarWithKey:")]
+    NXTToolbar Toolbar(string key);
 
 }
 

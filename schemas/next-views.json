@@ -389,7 +389,50 @@
       "name": "Button",
       "children": true,
       "action": true,
-      "body": "Button {\n    model.action?()\n} label: {\n    ForEach(model.children, id: \\.key) { child in\n        nextRender(child)\n            .contentShape(Rectangle())\n    }\n}\n.buttonStyle(.plain)\n.accessibilityIdentifier(model.key)"
+      "body": [
+        "Button(role: nextButtonRole(model.role)) {",
+        "    model.action?()",
+        "} label: {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "            .contentShape(Rectangle())",
+        "    }",
+        "}",
+        ".nextButtonStyle(model.style)",
+        ".nextTint(Color.next(model.tintLight, model.tintDark, scheme))",
+        ".disabled(!model.isEnabled)",
+        ".accessibilityIdentifier(model.key)"
+      ],
+      "properties": [
+        {
+          "name": "style",
+          "type": "string",
+          "default": "plain"
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tintLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tintDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
+        }
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme"
+      ]
     },
     {
       "name": "Navigation",
@@ -619,11 +662,45 @@
           "name": "title",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "value",
+          "type": "double",
+          "default": -1
+        },
+        {
+          "name": "total",
+          "type": "double",
+          "default": 1
+        },
+        {
+          "name": "tintLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tintDark",
+          "type": "string",
+          "default": ""
         }
       ],
       "body": [
-        "ProgressView(model.title)",
+        "Group {",
+        "    // A negative value is indeterminate.",
+        "    if model.value >= 0 {",
+        "        ProgressView(value: min(model.value, total), total: total) {",
+        "            if !model.title.isEmpty { Text(model.title) }",
+        "        }",
+        "    } else {",
+        "        ProgressView(model.title)",
+        "    }",
+        "}",
+        ".nextTint(Color.next(model.tintLight, model.tintDark, scheme))",
         ".accessibilityIdentifier(model.key)"
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "private var total: Double { model.total > 0 ? model.total : 1 }"
       ]
     },
     {
@@ -643,17 +720,61 @@
           "name": "isEnabled",
           "type": "bool",
           "default": true
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "default": "automatic"
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tintLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tintDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "controlSize",
+          "type": "string",
+          "default": "regular"
+        },
+        {
+          "name": "fullWidth",
+          "type": "bool",
+          "default": false
         }
       ],
       "action": true,
       "body": [
-        "Button {",
+        "Button(role: nextButtonRole(model.role)) {",
         "    model.action?()",
         "} label: {",
-        "    Label(model.title, systemImage: model.symbol)",
+        "    Group {",
+        "        if model.symbol.isEmpty {",
+        "            Text(model.title)",
+        "        } else {",
+        "            Label(model.title, systemImage: model.symbol)",
+        "        }",
+        "    }",
+        "    .frame(maxWidth: model.fullWidth ? .infinity : nil)",
+        "    .nextButtonLabel(style: model.style, role: model.role, enabled: model.isEnabled)",
         "}",
+        ".nextButtonStyle(model.style)",
+        ".nextControlSize(model.controlSize)",
+        ".nextTint(Color.next(model.tintLight, model.tintDark, scheme))",
         ".disabled(!model.isEnabled)",
         ".accessibilityIdentifier(model.key)"
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme"
       ]
     },
     {
@@ -1055,6 +1176,317 @@
         "    .lineSpacing(model.size > 0 && model.lineHeight > 1 ? model.size * (model.lineHeight - 1) : 0)",
         "    .nextForeground(Color.next(model.colorLight, model.colorDark, scheme))",
         "    .accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Gauge",
+      "properties": [
+        {
+          "name": "value",
+          "type": "double",
+          "default": 0
+        },
+        {
+          "name": "minimum",
+          "type": "double",
+          "default": 0
+        },
+        {
+          "name": "maximum",
+          "type": "double",
+          "default": 1
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "valueLabel",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "default": "ring"
+        },
+        {
+          "name": "size",
+          "type": "double",
+          "default": 56
+        },
+        {
+          "name": "lineWidth",
+          "type": "double",
+          "default": 6
+        },
+        {
+          "name": "tintLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tintDark",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "private var upper: Double { max(model.maximum, model.minimum + 0.000001) }",
+        "private var value: Double { min(max(model.value, model.minimum), upper) }",
+        "private var gauge: some View {",
+        "    Gauge(value: value, in: model.minimum...upper) {",
+        "        Text(model.title)",
+        "    } currentValueLabel: {",
+        "        Text(model.valueLabel).font(.caption.monospacedDigit())",
+        "    }",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    switch model.style {",
+        "    case \"circular\": gauge.gaugeStyle(.accessoryCircular)",
+        "    case \"circularCapacity\": gauge.gaugeStyle(.accessoryCircularCapacity)",
+        "    case \"linear\": gauge.gaugeStyle(.linearCapacity)",
+        "    default: gauge.gaugeStyle(NextRingGaugeStyle(size: model.size, lineWidth: model.lineWidth))",
+        "    }",
+        "}",
+        ".nextTint(Color.next(model.tintLight, model.tintDark, scheme))",
+        ".accessibilityElement(children: .ignore)",
+        ".accessibilityLabel(model.title)",
+        ".accessibilityValue(model.valueLabel.isEmpty ? \"\\(Int(((value - model.minimum) / (upper - model.minimum) * 100).rounded())) percent\" : model.valueLabel)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "ByteImage",
+      "properties": [
+        {
+          "name": "data",
+          "type": "data",
+          "default": null
+        },
+        {
+          "name": "contentMode",
+          "type": "string",
+          "default": "fit"
+        },
+        {
+          "name": "width",
+          "type": "double",
+          "default": 0
+        },
+        {
+          "name": "height",
+          "type": "double",
+          "default": 0
+        },
+        {
+          "name": "cornerRadius",
+          "type": "double",
+          "default": 0
+        },
+        {
+          "name": "placeholderSymbol",
+          "type": "string",
+          "default": "photo"
+        },
+        {
+          "name": "zoomable",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "members": [
+        "@State private var scale: CGFloat = 1",
+        "@State private var settledScale: CGFloat = 1",
+        "@State private var offset: CGSize = .zero",
+        "@State private var settledOffset: CGSize = .zero",
+        "private var zoom: some Gesture {",
+        "    MagnifyGesture()",
+        "        .onChanged { scale = min(max(settledScale * $0.magnification, 1), 6) }",
+        "        .onEnded { _ in settledScale = scale; if scale == 1 { offset = .zero; settledOffset = .zero } }",
+        "        .simultaneously(with: DragGesture()",
+        "            .onChanged { value in if scale > 1 { offset = CGSize(width: settledOffset.width + value.translation.width, height: settledOffset.height + value.translation.height) } }",
+        "            .onEnded { _ in settledOffset = offset })",
+        "}",
+        "private func reset() { scale = 1; settledScale = 1; offset = .zero; settledOffset = .zero }",
+        "@ViewBuilder private func fitted(_ image: Image) -> some View {",
+        "    if model.contentMode == \"fill\" { image.resizable().scaledToFill() } else { image.resizable().scaledToFit() }",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if let image = nextImage(model.data) {",
+        "        fitted(image)",
+        "            .scaleEffect(scale)",
+        "            .offset(offset)",
+        "    } else {",
+        "        Image(systemName: model.placeholderSymbol)",
+        "            .font(.largeTitle)",
+        "            .foregroundStyle(.secondary)",
+        "    }",
+        "}",
+        ".frame(width: model.width > 0 ? model.width : nil, height: model.height > 0 ? model.height : nil)",
+        ".frame(maxWidth: model.width > 0 ? nil : .infinity)",
+        ".clipShape(RoundedRectangle(cornerRadius: model.cornerRadius))",
+        ".contentShape(Rectangle())",
+        ".gesture(zoom, including: model.zoomable ? .all : .subviews)",
+        ".onTapGesture(count: 2) { if model.zoomable { withAnimation { reset() } } }",
+        ".onChange(of: model.data) { reset() }",
+        ".accessibilityElement(children: .ignore)",
+        ".accessibilityAddTraits(.isImage)",
+        ".accessibilityLabel(model.label)",
+        "// The zoom scale, for UI tests and assistive technology.",
+        ".accessibilityValue(model.zoomable ? String(format: \"zoom %.1f\", scale) : \"\")",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Sheet",
+      "properties": [
+        {
+          "name": "detents",
+          "type": "string",
+          "default": "large"
+        },
+        {
+          "name": "dragIndicator",
+          "type": "string",
+          "default": "automatic"
+        },
+        {
+          "name": "dismissDisabled",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "children": true,
+      "destination": true,
+      "events": [
+        {
+          "name": "dismissed",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "private var presented: Binding<Bool> {",
+        "    Binding(",
+        "        get: { model.destination != nil },",
+        "        set: { if !$0 && model.destination != nil { model.destination = nil; model.dismissed?(\"dismissed\") } }",
+        "    )",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if let root = model.children.first {",
+        "        nextRender(root)",
+        "    } else {",
+        "        Color.clear",
+        "    }",
+        "}",
+        ".sheet(isPresented: presented) {",
+        "    Group {",
+        "        if let destination = model.destination {",
+        "            nextRender(destination)",
+        "        }",
+        "    }",
+        "    .presentationDetents(nextDetents(model.detents))",
+        "    .presentationDragIndicator(nextVisibility(model.dragIndicator))",
+        "    .interactiveDismissDisabled(model.dismissDisabled)",
+        "}"
+      ]
+    },
+    {
+      "name": "Cover",
+      "properties": [
+        {
+          "name": "dismissDisabled",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "children": true,
+      "destination": true,
+      "events": [
+        {
+          "name": "dismissed",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "private var presented: Binding<Bool> {",
+        "    Binding(",
+        "        get: { model.destination != nil },",
+        "        set: { if !$0 && model.destination != nil { model.destination = nil; model.dismissed?(\"dismissed\") } }",
+        "    )",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if let root = model.children.first {",
+        "        nextRender(root)",
+        "    } else {",
+        "        Color.clear",
+        "    }",
+        "}",
+        ".nextCover(isPresented: presented) {",
+        "    Group {",
+        "        if let destination = model.destination {",
+        "            nextRender(destination)",
+        "        }",
+        "    }",
+        "    .interactiveDismissDisabled(model.dismissDisabled)",
+        "}"
+      ]
+    },
+    {
+      "name": "ToolbarItem",
+      "properties": [
+        {
+          "name": "placement",
+          "type": "string",
+          "default": "automatic"
+        }
+      ],
+      "children": true,
+      "body": [
+        "HStack {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "Toolbar",
+      "children": true,
+      "members": [
+        "// The first child is the content; the other children are ToolbarItem nodes.",
+        "private var items: [NXTToolbarItem] { model.children.dropFirst().compactMap { $0 as? NXTToolbarItem } }"
+      ],
+      "body": [
+        "Group {",
+        "    if let root = model.children.first {",
+        "        nextRender(root)",
+        "    } else {",
+        "        Color.clear",
+        "    }",
+        "}",
+        ".toolbar {",
+        "    ForEach(items, id: \\.key) { item in",
+        "        ToolbarItem(placement: nextToolbarPlacement(item.placement)) {",
+        "            nextRender(item)",
+        "        }",
+        "    }",
+        "}"
       ]
     }
   ]

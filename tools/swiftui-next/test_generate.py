@@ -136,6 +136,28 @@ class GeneratorTests(unittest.TestCase):
         result = self.run_generator(schema)
         self.assertNotEqual(result.returncode, 0)
 
+    def test_data_properties_generate_bytes_compared_by_reference(self):
+        schema = {"version": 1, "views": [{
+            "name": "Picture",
+            "properties": [{"name": "data", "type": "data", "default": None}],
+            "body": "Text(\"\\(model.data.count)\")",
+        }]}
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text()
+        binding = (self.root / "src/Microsoft.SwiftUI.Next/Native/ApiDefinition.g.cs").read_text()
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
+        self.assertIn("@objc public var data: Data = Data()", swift)
+        self.assertIn("NSData Data { get; set; }", binding)
+        self.assertIn("public byte[] Data { get; init; } = NextDefaults.PictureData;", elements)
+        self.assertIn("!ReferenceEquals(old.Data, Data)", elements)
+        self.assertIn("NSData.FromArray(Data)", elements)
+        schema["views"][0]["properties"][0]["default"] = "bytes"
+        self.assertNotEqual(self.run_generator(schema).returncode, 0)
+        schema["views"][0]["properties"][0]["default"] = None
+        schema["records"] = [{"name": "Blob", "properties": schema["views"][0]["properties"]}]
+        self.assertNotEqual(self.run_generator(schema).returncode, 0)
+
     def test_controlled_properties_are_written_on_every_apply(self):
         schema = {"version": 1, "views": [{
             "name": "Dial",

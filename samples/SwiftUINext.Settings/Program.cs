@@ -18,6 +18,14 @@ public static class Program
         NextApplication.Run(screen.Root);
         GC.KeepAlive(screen);
 #else
+        // UI tests pass -NextScreen slice2 to show the slice 2 control sample instead of the shell.
+        if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "slice2")
+        {
+            var slice2 = new Slice2Screen();
+            NextApplication.Run(slice2.Root);
+            GC.KeepAlive(slice2);
+            return;
+        }
         // The SentenceStudio slice 1 shell: sign-in, tabs, splits, theme, and localized strings.
         var shell = new ShellScreen(store);
         NextApplication.Run(shell.Root, shell.ScenePhaseChanged);

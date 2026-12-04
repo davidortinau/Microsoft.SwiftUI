@@ -1,4 +1,5 @@
 import Foundation
+import ImageIO
 import SwiftUI
 
 @objc(NXTNode)
@@ -124,5 +125,155 @@ func nextControlledTextSet(_ typed: String, read: @escaping () -> String, write:
     write(typed)
     DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
         if ControlledText.generation == generation && read() == typed { write(controlled) }
+    }
+}
+
+// MARK: Buttons
+
+func nextButtonRole(_ name: String) -> ButtonRole? {
+    switch name {
+    case "destructive": return .destructive
+    case "cancel": return .cancel
+    default: return nil
+    }
+}
+
+extension View {
+    @ViewBuilder func nextButtonStyle(_ name: String) -> some View {
+        switch name {
+        case "bordered": buttonStyle(.bordered)
+        case "borderedProminent": buttonStyle(.borderedProminent)
+        case "borderless": buttonStyle(.borderless)
+        case "plain": buttonStyle(.plain)
+        default: buttonStyle(.automatic)
+        }
+    }
+
+    @ViewBuilder func nextControlSize(_ name: String) -> some View {
+        switch name {
+        case "mini": controlSize(.mini)
+        case "small": controlSize(.small)
+        case "large": controlSize(.large)
+        case "extraLarge": controlSize(.extraLarge)
+        default: controlSize(.regular)
+        }
+    }
+
+    /// A Theme sets a foreground style on the whole tree, and that style replaces the tint and the
+    /// disabled color of a button label. The label gets its color again here: white on a prominent
+    /// fill, the tint (or red for a destructive role) on other styles, and tertiary when disabled.
+    @ViewBuilder func nextButtonLabel(style: String, role: String, enabled: Bool) -> some View {
+        if style == "plain" && enabled {
+            self
+        } else if style == "borderedProminent" && enabled {
+            foregroundStyle(.white)
+        } else {
+            foregroundStyle(!enabled ? AnyShapeStyle(.tertiary)
+                            : role == "destructive" ? AnyShapeStyle(.red) : AnyShapeStyle(.tint))
+        }
+    }
+
+    /// Applies the tint only when it is set, so an unset value keeps the tint from the Theme.
+    @ViewBuilder func nextTint(_ color: Color?) -> some View {
+        if let color { tint(color) } else { self }
+    }
+}
+
+// MARK: Presentation
+
+/// "medium", "large", "fraction:0.4", or "height:300", separated by commas. Empty is large.
+func nextDetents(_ value: String) -> Set<PresentationDetent> {
+    var detents = Set<PresentationDetent>()
+    for item in value.split(separator: ",").map({ $0.trimmingCharacters(in: .whitespaces) }) {
+        if item == "medium" { detents.insert(.medium) }
+        else if item == "large" { detents.insert(.large) }
+        else if item.hasPrefix("fraction:"), let number = Double(item.dropFirst(9)), number > 0 { detents.insert(.fraction(number)) }
+        else if item.hasPrefix("height:"), let number = Double(item.dropFirst(7)), number > 0 { detents.insert(.height(number)) }
+    }
+    return detents.isEmpty ? [.large] : detents
+}
+
+func nextVisibility(_ value: String) -> Visibility {
+    value == "visible" ? .visible : value == "hidden" ? .hidden : .automatic
+}
+
+extension View {
+    /// A full-screen cover on iOS. macOS has no full-screen cover, so it uses a sheet.
+    func nextCover<Content: View>(isPresented: Binding<Bool>, @ViewBuilder content: @escaping () -> Content) -> some View {
+        #if os(iOS)
+        fullScreenCover(isPresented: isPresented, content: content)
+        #else
+        sheet(isPresented: isPresented, content: content)
+        #endif
+    }
+}
+
+func nextToolbarPlacement(_ name: String) -> ToolbarItemPlacement {
+    switch name {
+    case "primaryAction": return .primaryAction
+    case "secondaryAction": return .secondaryAction
+    case "cancellationAction": return .cancellationAction
+    case "confirmationAction": return .confirmationAction
+    case "destructiveAction": return .destructiveAction
+    case "principal": return .principal
+    case "status": return .status
+    #if os(iOS)
+    case "topBarLeading": return .topBarLeading
+    case "topBarTrailing": return .topBarTrailing
+    case "bottomBar": return .bottomBar
+    case "keyboard": return .keyboard
+    #endif
+    default: return .automatic
+    }
+}
+
+// MARK: Images
+
+private enum ImageCache {
+    nonisolated(unsafe) static let images: NSCache<NSData, CGImage> = {
+        let cache = NSCache<NSData, CGImage>()
+        cache.countLimit = 32
+        cache.totalCostLimit = 96 * 1024 * 1024
+        return cache
+    }()
+}
+
+/// Decodes image bytes with ImageIO on every platform. The EXIF orientation is applied, and a large
+/// photo is reduced to `maxPixels` on its longest side. Decoded images are cached by their bytes.
+func nextImage(_ data: Data, maxPixels: Int = 2048) -> Image? {
+    guard !data.isEmpty else { return nil }
+    let key = data as NSData
+    if let cached = ImageCache.images.object(forKey: key) {
+        return Image(decorative: cached, scale: 1)
+    }
+    guard let source = CGImageSourceCreateWithData(key as CFData, nil) else { return nil }
+    let options: [CFString: Any] = [
+        kCGImageSourceCreateThumbnailFromImageAlways: true,
+        kCGImageSourceCreateThumbnailWithTransform: true,
+        kCGImageSourceThumbnailMaxPixelSize: maxPixels,
+    ]
+    guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
+    ImageCache.images.setObject(image, forKey: key, cost: image.bytesPerRow * image.height + data.count)
+    return Image(decorative: image, scale: 1)
+}
+
+// MARK: Gauges
+
+/// A ring that C# fills from 0 to 1, for a countdown or a score. The value label is in the center.
+struct NextRingGaugeStyle: GaugeStyle {
+    var size: Double
+    var lineWidth: Double
+
+    func makeBody(configuration: Configuration) -> some View {
+        ZStack {
+            Circle().stroke(.tint.opacity(0.2), lineWidth: lineWidth)
+            Circle()
+                .trim(from: 0, to: configuration.value)
+                .stroke(.tint, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+                .animation(.linear(duration: 0.25), value: configuration.value)
+            configuration.currentValueLabel
+        }
+        .frame(width: size, height: size)
     }
 }

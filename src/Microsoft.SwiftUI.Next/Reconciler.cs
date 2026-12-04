@@ -27,6 +27,7 @@ public abstract class Element
     internal abstract void Apply(NXTNode node, Element? previous, List<string> changed);
     internal virtual bool SetChildren(NXTNode node, NXTNode[] children) => false;
     internal virtual void SetDestination(NXTNode node, NXTNode? destination) { }
+    internal virtual IntPtr GetDestinationHandle(NXTNode node) => IntPtr.Zero;
     internal virtual bool SetPath(NXTNode node, NXTNode[] path) => false;
     internal virtual bool CanPatch(Element previous) => true;
 }
@@ -198,7 +199,10 @@ public abstract class Component
         mounted.Children = next;
 
         var destination = element.DestinationElement is { } target ? Reuse(mounted.Destination, target, log) : null;
-        if (!ReferenceEquals(destination?.Node, mounted.Destination?.Node))
+        // A swipe-dismiss clears the native destination before C# decides. If C# still presents the
+        // same node (no handler, or a rejected dismiss), put it back, as SetPath does for Back.
+        if (!ReferenceEquals(destination?.Node, mounted.Destination?.Node)
+            || element.GetDestinationHandle(mounted.Node) != (destination?.Node.Handle ?? IntPtr.Zero))
         {
             element.SetDestination(mounted.Node, destination?.Node);
             log.Restructured.Add(element.Key + ".destination");

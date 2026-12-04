@@ -16,7 +16,7 @@ OUTPUTS = {
     "facade": "src/Microsoft.SwiftUI.Next/NextUI.g.cs",
     "elements": "src/Microsoft.SwiftUI.Next/Elements.g.cs",
 }
-PRIMITIVES = {"string": ("String", "string"), "double": ("Double", "double"), "bool": ("Bool", "bool")}
+PRIMITIVES = {"string": ("String", "string"), "double": ("Double", "double"), "bool": ("Bool", "bool"), "data": ("Data", "NSData")}
 
 
 def source_text(value):
@@ -86,6 +86,7 @@ def load_schema(path):
             valid = (kind == "string" and isinstance(default, str)
                      or kind == "double" and type(default) in (float, int)
                      or kind == "bool" and isinstance(default, bool)
+                     or kind == "data" and default is None and view not in records
                      or isinstance(kind, str) and kind.endswith("[]")
                      and kind[:-2] in record_names and default == [])
             if not valid:
@@ -141,7 +142,8 @@ def swift_source(views, records):
         base = "NSObject" if view in records else "NXTNode"
         lines += [f"@objc(NXT{name})", "@Observable", f"public final class NXT{name}: {base} {{"]
         for prop in view.get("properties", []):
-            default = swift_string(prop["default"]) if prop["type"] == "string" else json.dumps(prop["default"])
+            default = (swift_string(prop["default"]) if prop["type"] == "string"
+                       else "Data()" if prop["type"] == "data" else json.dumps(prop["default"]))
             lines.append(f'    @objc public var {prop["name"]}: {type_name(prop["type"], "swift")} = {default}')
         for event in view.get("events", []):
             event_name = event["name"]
@@ -412,10 +414,14 @@ def csharp_default(prop):
         return repr(float(prop["default"]))
     if prop["type"] == "bool":
         return "true" if prop["default"] else "false"
+    if prop["type"] == "data":
+        return "System.Array.Empty<byte>()"
     return f'System.Array.Empty<{prop["type"][:-2]}>()'
 
 
 def element_type(kind):
+    if kind == "data":
+        return "byte[]"
     if kind in PRIMITIVES:
         return PRIMITIVES[kind][1]
     return kind[:-2] + "[]"
@@ -428,6 +434,7 @@ def elements_source(views, records):
         "#nullable enable",
         "using System.Collections.Generic;",
         "using System.Linq;",
+        "using Foundation;",
         "using Microsoft.SwiftUI.Next.Native;",
         "",
         "namespace Microsoft.SwiftUI.Next.Elements;",
@@ -483,7 +490,11 @@ def elements_source(views, records):
             lines += [f"        var native = (NXT{name})node;", f"        var old = previous as {name};"]
         for prop in props:
             member = pascal(prop["name"])
-            if prop["type"].endswith("[]"):
+            if prop["type"] == "data":
+                # Bytes are compared by reference, not by content: keep the same array in state to avoid a copy.
+                lines += [f"        if (old is null || !ReferenceEquals(old.{member}, {member}))", "        {",
+                          f"            native.{member} = NSData.FromArray({member});"]
+            elif prop["type"].endswith("[]"):
                 lines += [f"        if (old is null || !old.{member}.SequenceEqual({member}))", "        {",
                           f"            native.{member} = System.Array.ConvertAll({member}, item => item.ToNative());"]
             elif prop.get("controlled"):
@@ -504,7 +515,9 @@ def elements_source(views, records):
                       f"        ((NXT{name})node).SetChildren(children);", ""]
         if view.get("destination"):
             lines += ["    internal override void SetDestination(NXTNode node, NXTNode? destination) =>",
-                      f"        ((NXT{name})node).Destination = destination!;", ""]
+                      f"        ((NXT{name})node).Destination = destination!;", "",
+                      "    internal override IntPtr GetDestinationHandle(NXTNode node) =>",
+                      f"        ((NXT{name})node).Destination?.Handle ?? IntPtr.Zero;", ""]
         if view.get("path"):
             lines += ["    internal override bool SetPath(NXTNode node, NXTNode[] path) =>",
                       f"        ((NXT{name})node).SetPath(path);", ""]

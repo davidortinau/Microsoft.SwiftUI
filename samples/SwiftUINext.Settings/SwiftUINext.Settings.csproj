@@ -19,6 +19,7 @@
   <ItemGroup>
     <None Remove="Platforms/**" />
     <Compile Remove="Platforms/macOS/**" Condition="'$(TargetFramework)' != 'net11.0-macos'" />
+    <EmbeddedResource Include="Resources/sample-photo.jpg" LogicalName="sample-photo.jpg" />
     <ProjectReference Include="../../src/Microsoft.SwiftUI.Next/Microsoft.SwiftUI.Next.csproj" />
   </ItemGroup>
 </Project>
