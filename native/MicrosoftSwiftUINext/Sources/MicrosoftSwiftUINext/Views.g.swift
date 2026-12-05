@@ -1621,6 +1621,8 @@ public final class NXTToggle: NXTNode, NextCommonModel {
     @objc public var isOn: Bool = false
     @objc public var isEnabled: Bool = true
     @objc public var labelsHidden: Bool = false
+    @objc public var tintLight: String = ""
+    @objc public var tintDark: String = ""
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -1656,6 +1658,8 @@ public final class NXTToggle: NXTNode, NextCommonModel {
 
 private struct NXTToggleView: View {
     let model: NXTToggle
+    @Environment(\.nextPalette) private var palette
+    @Environment(\.colorScheme) private var scheme
     var body: some View {
         Toggle(isOn: Binding(
             get: { model.isOn },
@@ -1664,6 +1668,7 @@ private struct NXTToggleView: View {
             Text(verbatim: model.title)
         }
         .nextIf(model.labelsHidden) { $0.labelsHidden() }
+        .nextTint(palette.color(model.tintLight, model.tintDark, scheme))
         .disabled(!model.isEnabled)
         .accessibilityIdentifier(model.key)
     }
@@ -1717,15 +1722,24 @@ private struct NXTSliderView: View {
         Binding(get: { model.value }, set: { model.value = $0; model.changed?($0) })
     }
     private var range: ClosedRange<Double> { model.minimum...max(model.minimum, model.maximum) }
+    // iOS: the label view is the spoken name (an added accessibility label reads it twice), so
+    // AccessibilityText names the slider without the Title. macOS draws the label: it shows the
+    // Title, and the common modifier adds AccessibilityText as the label.
+    private var name: String {
+        #if os(macOS)
+        model.title
+        #else
+        model.accessibilityText.isEmpty ? model.title : model.accessibilityText
+        #endif
+    }
     var body: some View {
         Group {
             if model.step > 0 {
-                Slider(value: value, in: range, step: model.step) { Text(verbatim: model.title) }
+                Slider(value: value, in: range, step: model.step) { Text(verbatim: name) }
             } else {
-                Slider(value: value, in: range) { Text(verbatim: model.title) }
+                Slider(value: value, in: range) { Text(verbatim: name) }
             }
         }
-        .accessibilityLabel(Text(verbatim: model.title))
         .disabled(!model.isEnabled)
         .accessibilityIdentifier(model.key)
     }
@@ -1739,6 +1753,8 @@ public final class NXTPicker: NXTNode, NextCommonModel {
     @objc public var selection: String = ""
     @objc public var style: String = "menu"
     @objc public var isEnabled: Bool = true
+    @objc public var tintLight: String = ""
+    @objc public var tintDark: String = ""
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -1774,6 +1790,8 @@ public final class NXTPicker: NXTNode, NextCommonModel {
 
 private struct NXTPickerView: View {
     let model: NXTPicker
+    @Environment(\.nextPalette) private var palette
+    @Environment(\.colorScheme) private var scheme
     private var selection: Binding<String> {
         Binding(get: { model.selection }, set: { model.selection = $0; model.changed?($0) })
     }
@@ -1796,6 +1814,7 @@ private struct NXTPickerView: View {
                 picker.pickerStyle(.menu)
             }
         }
+        .nextTint(palette.color(model.tintLight, model.tintDark, scheme))
         .disabled(!model.isEnabled)
         .accessibilityIdentifier(model.key)
     }
@@ -1809,6 +1828,9 @@ public final class NXTProgress: NXTNode, NextCommonModel {
     @objc public var total: Double = 1
     @objc public var tintLight: String = ""
     @objc public var tintDark: String = ""
+    @objc public var trackLight: String = ""
+    @objc public var trackDark: String = ""
+    @objc public var height: Double = 0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -1842,12 +1864,23 @@ private struct NXTProgressView: View {
     @Environment(\.nextPalette) private var palette
     @Environment(\.colorScheme) private var scheme
     private var total: Double { model.total > 0 ? model.total : 1 }
+    private var drawn: Bool { model.height > 0 || !model.trackLight.isEmpty || !model.trackDark.isEmpty }
     var body: some View {
         Group {
             // A negative value is indeterminate.
             if model.value >= 0 {
-                ProgressView(value: min(model.value, total), total: total) {
-                    if !model.title.isEmpty { Text(model.title) }
+                if drawn {
+                    // As the 0.1.x bridge SourceHeightProgressStyle: a track and a fill with round ends.
+                    ProgressView(value: min(model.value, total), total: total)
+                        .progressViewStyle(NextBarProgressStyle(
+                            height: model.height > 0 ? model.height : 4,
+                            tint: palette.color(model.tintLight, model.tintDark, scheme) ?? .accentColor,
+                            track: palette.color(model.trackLight, model.trackDark, scheme) ?? Color.secondary.opacity(0.2)))
+                        .nextIf(!model.title.isEmpty) { $0.accessibilityLabel(Text(verbatim: model.title)) }
+                } else {
+                    ProgressView(value: min(model.value, total), total: total) {
+                        if !model.title.isEmpty { Text(model.title) }
+                    }
                 }
             } else {
                 // No title: no empty label line, so the spinner stays centered in its row.

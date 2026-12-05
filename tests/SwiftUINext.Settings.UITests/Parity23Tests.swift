@@ -52,7 +52,7 @@ final class Parity23Tests: XCTestCase {
     func test2ReaddedOffscreenToolbarItemRunsActionAfterGC() { readd(from: "other", label: "p23-toolbar-other-tab") }
 }
 
-private extension XCUIElement {
+extension XCUIElement {
     func waitForLabel(containing text: String, timeout: TimeInterval = 5) -> Bool {
         let predicate = NSPredicate(format: "label CONTAINS %@", text)
         return XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: predicate, object: self)], timeout: timeout) == .completed

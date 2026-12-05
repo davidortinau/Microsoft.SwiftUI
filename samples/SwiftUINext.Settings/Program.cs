@@ -125,6 +125,14 @@ public static class Program
             GC.KeepAlive(p17);
             return;
         }
+        // -NextScreen p24controls shows the slice 1 control gaps (field labels, tints, progress, slider).
+        if (screen15 is "p24controls")
+        {
+            var p24 = new Parity24Screen();
+            NextApplication.Run(p24.Root);
+            GC.KeepAlive(p24);
+            return;
+        }
         // -NextScreen p23toolbar removes and adds again a ToolbarItem with the same key.
         if (screen15 is "p23toolbar")
         {

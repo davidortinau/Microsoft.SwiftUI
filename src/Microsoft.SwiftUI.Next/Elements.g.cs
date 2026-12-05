@@ -494,6 +494,8 @@ public static class NextDefaults
     public static bool ToggleIsOn => false;
     public static bool ToggleIsEnabled => true;
     public static bool ToggleLabelsHidden => false;
+    public static string ToggleTintLight => "";
+    public static string ToggleTintDark => "";
     public static string ToggleAccessibilityText => "";
     public static bool ToggleAccessibilitySelected => false;
     public static bool ToggleAccessibilityHidden => false;
@@ -537,6 +539,8 @@ public static class NextDefaults
     public static string PickerSelection => "";
     public static string PickerStyle => "menu";
     public static bool PickerIsEnabled => true;
+    public static string PickerTintLight => "";
+    public static string PickerTintDark => "";
     public static string PickerAccessibilityText => "";
     public static bool PickerAccessibilitySelected => false;
     public static bool PickerAccessibilityHidden => false;
@@ -558,6 +562,9 @@ public static class NextDefaults
     public static double ProgressTotal => 1.0;
     public static string ProgressTintLight => "";
     public static string ProgressTintDark => "";
+    public static string ProgressTrackLight => "";
+    public static string ProgressTrackDark => "";
+    public static double ProgressHeight => 0.0;
     public static string ProgressAccessibilityText => "";
     public static bool ProgressAccessibilitySelected => false;
     public static bool ProgressAccessibilityHidden => false;
@@ -4796,6 +4803,14 @@ public sealed class Toggle : Element
     public bool IsOn { get; init; } = NextDefaults.ToggleIsOn;
     public bool IsEnabled { get; init; } = NextDefaults.ToggleIsEnabled;
     public bool LabelsHidden { get; init; } = NextDefaults.ToggleLabelsHidden;
+    /// <summary>
+    /// The on-state track tint in light mode (a palette role or hex). Empty keeps the native tint.
+    /// </summary>
+    public string TintLight { get; init; } = NextDefaults.ToggleTintLight;
+    /// <summary>
+    /// The on-state track tint in dark mode (a palette role or hex). Empty keeps the native tint.
+    /// </summary>
+    public string TintDark { get; init; } = NextDefaults.ToggleTintDark;
     public string AccessibilityText { get; init; } = NextDefaults.ToggleAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.ToggleAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.ToggleAccessibilityHidden;
@@ -4851,6 +4866,16 @@ public sealed class Toggle : Element
         {
             native.LabelsHidden = LabelsHidden;
             changed.Add("labelsHidden");
+        }
+        if (old is null || old.TintLight != TintLight)
+        {
+            native.TintLight = TintLight;
+            changed.Add("tintLight");
+        }
+        if (old is null || old.TintDark != TintDark)
+        {
+            native.TintDark = TintDark;
+            changed.Add("tintDark");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -5105,6 +5130,16 @@ public sealed class Picker : Element
     public string Selection { get; init; } = NextDefaults.PickerSelection;
     public string Style { get; init; } = NextDefaults.PickerStyle;
     public bool IsEnabled { get; init; } = NextDefaults.PickerIsEnabled;
+    /// <summary>
+    /// The selection tint in light mode (a palette role or hex). Empty keeps the native tint. The iOS
+    /// segmented style keeps the system selection color, as with SwiftUI .tint.
+    /// </summary>
+    public string TintLight { get; init; } = NextDefaults.PickerTintLight;
+    /// <summary>
+    /// The selection tint in dark mode (a palette role or hex). Empty keeps the native tint. The iOS
+    /// segmented style keeps the system selection color, as with SwiftUI .tint.
+    /// </summary>
+    public string TintDark { get; init; } = NextDefaults.PickerTintDark;
     public string AccessibilityText { get; init; } = NextDefaults.PickerAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.PickerAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.PickerAccessibilityHidden;
@@ -5165,6 +5200,16 @@ public sealed class Picker : Element
         {
             native.IsEnabled = IsEnabled;
             changed.Add("isEnabled");
+        }
+        if (old is null || old.TintLight != TintLight)
+        {
+            native.TintLight = TintLight;
+            changed.Add("tintLight");
+        }
+        if (old is null || old.TintDark != TintDark)
+        {
+            native.TintDark = TintDark;
+            changed.Add("tintDark");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -5259,6 +5304,21 @@ public sealed class Progress : Element
     public double Total { get; init; } = NextDefaults.ProgressTotal;
     public string TintLight { get; init; } = NextDefaults.ProgressTintLight;
     public string TintDark { get; init; } = NextDefaults.ProgressTintDark;
+    /// <summary>
+    /// Unfilled track color of a determinate bar in light mode (a palette role or hex). With Height or
+    /// a track color the bar is drawn as the 0.1.x bridge draws it; the default track is secondary at
+    /// 20% opacity.
+    /// </summary>
+    public string TrackLight { get; init; } = NextDefaults.ProgressTrackLight;
+    /// <summary>
+    /// Unfilled track color of a determinate bar in dark mode (a palette role or hex).
+    /// </summary>
+    public string TrackDark { get; init; } = NextDefaults.ProgressTrackDark;
+    /// <summary>
+    /// Bar height (thickness) of a determinate bar in points, with round ends. 0 (the default) keeps
+    /// the native bar.
+    /// </summary>
+    public double Height { get; init; } = NextDefaults.ProgressHeight;
     public string AccessibilityText { get; init; } = NextDefaults.ProgressAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.ProgressAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.ProgressAccessibilityHidden;
@@ -5316,6 +5376,21 @@ public sealed class Progress : Element
         {
             native.TintDark = TintDark;
             changed.Add("tintDark");
+        }
+        if (old is null || old.TrackLight != TrackLight)
+        {
+            native.TrackLight = TrackLight;
+            changed.Add("trackLight");
+        }
+        if (old is null || old.TrackDark != TrackDark)
+        {
+            native.TrackDark = TrackDark;
+            changed.Add("trackDark");
+        }
+        if (old is null || old.Height != Height)
+        {
+            native.Height = Height;
+            changed.Add("height");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {

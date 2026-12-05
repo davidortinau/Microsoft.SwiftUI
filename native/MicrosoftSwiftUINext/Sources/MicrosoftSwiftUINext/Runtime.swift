@@ -301,6 +301,28 @@ func nextImage(_ data: Data, maxPixels: Int = 2048) -> Image? {
 // MARK: Gauges
 
 /// A ring that C# fills from 0 to 1, for a countdown or a score. The value label is in the center.
+/// A determinate bar with a set height, track color and round ends, as the 0.1.x bridge draws a
+/// progress bar (SourceHeightProgressStyle). The native linear style has no track color or height.
+struct NextBarProgressStyle: ProgressViewStyle {
+    let height: CGFloat
+    let tint: Color
+    let track: Color
+
+    func makeBody(configuration: Configuration) -> some View {
+        GeometryReader { geometry in
+            let fraction = CGFloat(min(1, max(0, configuration.fractionCompleted ?? 0)))
+            ZStack(alignment: .leading) {
+                RoundedRectangle(cornerRadius: height / 2).fill(track)
+                RoundedRectangle(cornerRadius: height / 2).fill(tint)
+                    .frame(width: geometry.size.width * fraction)
+            }
+        }
+        .frame(height: height)
+        .accessibilityElement()
+        .accessibilityValue(Text(verbatim: "\(Int(((configuration.fractionCompleted ?? 0) * 100).rounded()))%"))
+    }
+}
+
 struct NextRingGaugeStyle: GaugeStyle {
     var size: Double
     var lineWidth: Double
@@ -1451,7 +1473,7 @@ private struct NextCommonModifier: ViewModifier {
             .nextIf(scrollTargets) { $0.id(model.key) }
             .opacity(model.opacity)
             .layoutPriority(model.layoutPriority)
-            .accessibilityLabel(label, isEnabled: !spoken.isEmpty && !(model is NXTTextEditor))
+            .accessibilityLabel(label, isEnabled: !spoken.isEmpty && !ownsLabel)
             .accessibilityAddTraits(model.accessibilitySelected ? .isSelected : [])
             .accessibilityHidden(model.accessibilityHidden)
             .transformEnvironment(\.locale) { locale in
@@ -1463,12 +1485,29 @@ private struct NextCommonModifier: ViewModifier {
             }
     }
 
+    /// A TextEditor and an iOS Slider set their own label (an iOS Slider label view is its spoken
+    /// name, so an added label reads it twice). A macOS Slider draws its label, so it keeps the Title
+    /// visible and gets the generic label.
+    private var ownsLabel: Bool {
+        #if os(macOS)
+        model is NXTTextEditor
+        #else
+        model is NXTTextEditor || model is NXTSlider
+        #endif
+    }
+
+    /// A control that must stay its own accessibility element: a combined element hides an editable
+    /// field (it becomes a generic element that does not accept typing) and the adjustable trait.
+    private var isControl: Bool {
+        model is NXTTextEditor || model is NXTTextField || model is NXTSecureField || model is NXTSlider
+    }
+
     /// An explicit label makes the node one accessibility element (a row reads as one item), with
     /// the node key as its identifier. Changing the label between empty and set changes view identity.
-    /// A TextEditor sets its own label: a combined element hides its editable text view.
+    /// A text field or a Slider keeps its own element and only gets the label.
     @ViewBuilder
     private func combined(_ content: some View) -> some View {
-        if model.accessibilityText.isEmpty || model is NXTTextEditor {
+        if model.accessibilityText.isEmpty || isControl {
             content
         } else {
             // A combined element has no child controls, so removing a selected trait that a child

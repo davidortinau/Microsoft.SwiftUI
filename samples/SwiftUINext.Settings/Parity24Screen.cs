@@ -1,0 +1,125 @@
+using Microsoft.SwiftUI.Next;
+using Microsoft.SwiftUI.Next.Elements;
+
+namespace SwiftUINext.Settings;
+
+// -NextScreen p24controls: the SentenceStudio slice 1 control gaps.
+// F-1: a TextField or SecureField with AccessibilityText stays a text field that accepts typing.
+// F-11/F-24: Toggle and Picker tint. F-16: Progress track color and height.
+// Slider: AccessibilityText names the slider without the Title, and the name is read once.
+// Do not rely on field initializers: Hot Reload does not run them.
+internal sealed class Parity24Screen : Component
+{
+    private string _email;
+    private string _password;
+    private bool _on;
+    private string _speed;
+    private double _duration;
+
+    public Parity24Screen()
+    {
+        _email = "";
+        _password = "";
+        _on = true;
+        _speed = "slow";
+        _duration = 3;
+    }
+
+    protected override Element Body() => new NavigationStack("native.p24.stack")
+    {
+        Children =
+        [
+            new Surface("native.p24.page")
+            {
+                Title = "Controls",
+                TitleDisplayMode = "inline",
+                Spacing = 16,
+                Children =
+                [
+                    new TextField("native.p24.email")
+                    {
+                        Placeholder = "Email",
+                        AccessibilityText = "Email address",
+                        Value = _email,
+                        Changed = value => SetState(() => _email = value),
+                    },
+                    new SecureField("native.p24.password")
+                    {
+                        Placeholder = "Password",
+                        AccessibilityText = "Account password",
+                        Value = _password,
+                        Changed = value => SetState(() => _password = value),
+                    },
+                    new Caption("native.p24.status")
+                    {
+                        Value = $"email={_email} password={_password.Length}",
+                    },
+                    new Toggle("native.p24.toggle")
+                    {
+                        Title = "Red toggle",
+                        IsOn = _on,
+                        TintLight = "#FF0000",
+                        TintDark = "#FF0000",
+                        Changed = value => SetState(() => _on = value),
+                    },
+                    new Picker("native.p24.picker")
+                    {
+                        Title = "Speed",
+                        Style = "segmented",
+                        TintLight = "#FF0000",
+                        TintDark = "#FF0000",
+                        Selection = _speed,
+                        Options =
+                        [
+                            new PickerOption { Value = "slow", Title = "Slow" },
+                            new PickerOption { Value = "fast", Title = "Fast" },
+                        ],
+                        Changed = value => SetState(() => _speed = value),
+                    },
+                    new Picker("native.p24.menu")
+                    {
+                        Title = "Menu speed",
+                        TintLight = "#FF0000",
+                        TintDark = "#FF0000",
+                        Selection = _speed,
+                        Options =
+                        [
+                            new PickerOption { Value = "slow", Title = "Slow" },
+                            new PickerOption { Value = "fast", Title = "Fast" },
+                        ],
+                        Changed = value => SetState(() => _speed = value),
+                    },
+                    new Progress("native.p24.native")
+                    {
+                        Title = "Native progress",
+                        Value = 0.5,
+                    },
+                    new Progress("native.p24.bar")
+                    {
+                        Title = "Drawn progress",
+                        Value = 0.5,
+                        Height = 12,
+                        TintLight = "#FF0000",
+                        TintDark = "#FF0000",
+                        TrackLight = "#00C800",
+                        TrackDark = "#00C800",
+                    },
+                    new Slider("native.p24.duration")
+                    {
+                        Title = "Duration title",
+                        AccessibilityText = $"Duration {_duration:0} s",
+                        Minimum = 1,
+                        Maximum = 10,
+                        Value = _duration,
+                        Changed = value => SetState(() => _duration = Math.Round(value)),
+                    },
+                    new Slider("native.p24.volume")
+                    {
+                        Title = "Volume",
+                        Value = 0.5,
+                    },
+                ],
+            },
+        ],
+    };
+}

@@ -1853,6 +1853,12 @@ interface NXTToggle
     [Export("labelsHidden")]
     bool LabelsHidden { get; set; }
 
+    [Export("tintLight")]
+    string TintLight { get; set; }
+
+    [Export("tintDark")]
+    string TintDark { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -2012,6 +2018,12 @@ interface NXTPicker
     [Export("isEnabled")]
     bool IsEnabled { get; set; }
 
+    [Export("tintLight")]
+    string TintLight { get; set; }
+
+    [Export("tintDark")]
+    string TintDark { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -2089,6 +2101,15 @@ interface NXTProgress
 
     [Export("tintDark")]
     string TintDark { get; set; }
+
+    [Export("trackLight")]
+    string TrackLight { get; set; }
+
+    [Export("trackDark")]
+    string TrackDark { get; set; }
+
+    [Export("height")]
+    double Height { get; set; }
 
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
