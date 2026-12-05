@@ -24,6 +24,8 @@ internal sealed class Parity10Screen : Component
     private string _word;
     private bool _detail;
     private string _answer;
+    private bool _hosted;
+    private readonly HostedDetail _hostedDetail;
 
     public Parity10Screen()
     {
@@ -39,6 +41,8 @@ internal sealed class Parity10Screen : Component
         _request = 0;
         _word = "none";
         _answer = "";
+        _hosted = false;
+        _hostedDetail = new HostedDetail();
     }
 
     private void Log(string value)
@@ -56,9 +60,12 @@ internal sealed class Parity10Screen : Component
 
     protected override Element Body() => new Tabs("native.p10.tabs")
     {
+        // The SentenceStudio shell (NextAppComponent.Shell): tab bar only, a controlled selection,
+        // and minimize on scroll down.
         Selection = _tab,
+        Style = "tabBarOnly",
         MinimizeBehavior = "onScrollDown",
-        Changed = tab => SetState(() => _tab = tab),
+        Changed = tab => SetState(() => { _tab = tab; Log("tab:" + tab); }),
         Children =
         [
             new Tab("native.p10.tab.pairs")
@@ -74,8 +81,13 @@ internal sealed class Parity10Screen : Component
                     new NavigationStack("native.p10.reading.stack")
                     {
                         Children = [ReadingPage()],
-                        Path = _detail ? [DetailPage()] : [],
-                        PathChanged = count => SetState(() => { _detail = count > 0; Log("path:" + count); }),
+                        // SentenceStudio StudyStack: one pushed page, either inline or in a ComponentHost.
+                        Path = _detail ? [DetailPage()] : _hosted ? [new ComponentHost("native.p10.hosted.host", _hostedDetail)] : [],
+                        PathChanged = count => SetState(() =>
+                        {
+                            if (count == 0) { _detail = false; _hosted = false; }
+                            Log("path:" + count);
+                        }),
                     },
                 ],
             },
@@ -208,6 +220,12 @@ internal sealed class Parity10Screen : Component
                         Action = () => SetState(() => { _detail = true; Log("open:detail"); }),
                         Children = [new Text("native.p10.reading.open.title") { Value = "Open" }],
                     },
+                    new Button("native.p10.reading.hosted")
+                    {
+                        Style = "bordered",
+                        Action = () => SetState(() => { _hosted = true; Log("open:hosted"); }),
+                        Children = [new Text("native.p10.reading.hosted.title") { Value = "Hosted" }],
+                    },
                     new Button("native.p10.reading.word")
                     {
                         AccessibilityText = "사과",
@@ -222,6 +240,7 @@ internal sealed class Parity10Screen : Component
             new Divider("native.p10.reading.divider") { ColorLight = "#0D6EFD", ColorDark = "#6EA8FE" },
             .. Enumerable.Range(1, 40).Select(i => (Element)new Text("native.p10.reading.p" + i) { Value = $"Paragraph {i}. 오늘은 날씨가 좋아서 공원에 갔어요." }),
             new Button("native.p10.reading.top") { Style = "bordered", Action = () => SetState(() => { _target = "native.p10.reading.status"; _request++; Log("jump:top"); }), Children = [new Text("native.p10.reading.top.title") { Value = "Back to top" }] },
+            new Button("native.p10.reading.hostedBottom") { Style = "bordered", Action = () => SetState(() => { _hosted = true; Log("open:hosted"); }), Children = [new Text("native.p10.reading.hostedBottom.title") { Value = "Hosted (bottom)" }] },
         ],
     };
 
@@ -314,4 +333,16 @@ internal sealed class Parity10Screen : Component
             },
         ],
     };
+
+    // A pushed page in its own component, as SentenceStudio pushes activity pages through ComponentHost.
+    private sealed class HostedDetail : Component
+    {
+        protected override Element Body() => new Scroll("native.p10.hosted")
+        {
+            Title = "Activity",
+            TitleDisplayMode = "inline",
+            TabBarHidden = true,
+            Children = [.. Enumerable.Range(1, 30).Select(i => (Element)new Text("native.p10.hosted.line." + i) { Value = $"Activity line {i}" })],
+        };
+    }
 }

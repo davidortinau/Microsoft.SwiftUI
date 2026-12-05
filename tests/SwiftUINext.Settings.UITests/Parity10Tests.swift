@@ -211,4 +211,90 @@ final class Parity10Tests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(waitFor { library.exists && library.isHittable }, "the tab bar returns after a second Back")
     }
+
+    private func tab(_ app: XCUIApplication, _ title: String) -> XCUIElement { app.tabBars.buttons[title].firstMatch }
+
+    private func minimize(_ app: XCUIApplication) -> Bool {
+        let collapsed = tab(app, "Reading")
+        for _ in 0..<3 {
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+            start.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)))
+            if waitFor(2, { (collapsed.value as? String ?? "").contains("Collapsed") }) { return true }
+        }
+        return false
+    }
+
+    // .8 bug: a tab tap can miss when the tab bar is minimized. Shell as in SentenceStudio
+    // (tabBarOnly, controlled selection, three tabs, minimize on scroll down). StylingTests.test7 covers a search-role tab.
+    func test7MinimizedTabBarTaps() {
+        let app = launch()
+        NextShell.selectTab(app, "Reading")
+        XCTAssertTrue(el(app, "native.p10.reading.status").waitForExistence(timeout: 5))
+        let library = tab(app, "Library")
+        let libraryPoint = library.frame
+        print("P10_TABS expanded library=\(libraryPoint) reading=\(tab(app, "Reading").frame)")
+        XCTAssertTrue(minimize(app), "the bar minimizes on scroll down")
+        print("P10_TABS minimized reading=\(tab(app, "Reading").frame) library.exists=\(library.exists)")
+        shot("p10-tabs-minimized")
+
+        // A tap where Library was before the bar minimized.
+        app.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: libraryPoint.midX, dy: libraryPoint.midY)).tap()
+        RunLoop.current.run(until: Date().addingTimeInterval(1))
+        let pairsShown = library.exists && library.isSelected
+        print("P10_TABS old-position tap: library selected=\(pairsShown) library.exists=\(library.exists) expanded=\(library.exists && library.isHittable)")
+        shot("p10-tabs-old-position-tap")
+        if !pairsShown {
+            // Expand, then one tap on Library selects it.
+            NextShell.selectTab(app, "Library")
+        }
+        XCTAssertTrue(waitFor { library.isSelected }, "Library is selected")
+
+        // Back to Reading from the expanded bar: one tap selects it.
+        NextShell.selectTab(app, "Reading")
+        XCTAssertTrue(waitFor { tab(app, "Reading").isSelected }, "Reading is selected")
+
+        // Minimize again, and tap the collapsed button: it expands the bar, and the next tap selects.
+        XCTAssertTrue(minimize(app))
+        let collapsed = app.tabBars.buttons.matching(NSPredicate(format: "value CONTAINS 'Collapsed'")).firstMatch
+        collapsed.tap()
+        XCTAssertTrue(waitFor { library.exists && library.isHittable }, "one tap on the collapsed button expands the bar")
+        shot("p10-tabs-expanded-after-tap")
+        library.tap()
+        XCTAssertTrue(waitFor { library.isSelected }, "one tap after expand selects Library")
+    }
+
+    // SentenceStudio pushes activity pages through ComponentHost with TabBarHidden. Back must show
+    // the bar again, also when the bar was minimized before the push.
+    func test8HostedPageTabBarAfterBack() {
+        let app = launch()
+        NextShell.selectTab(app, "Reading")
+        let hosted = el(app, "native.p10.reading.hosted")
+        XCTAssertTrue(hosted.waitForExistence(timeout: 5))
+        let library = tab(app, "Library")
+        for round in 1...2 {
+            hosted.tap()
+            XCTAssertTrue(el(app, "native.p10.hosted.line.1").waitForExistence(timeout: 5))
+            XCTAssertTrue(waitFor { !(library.exists && library.isHittable) && !tab(app, "Reading").exists }, "TabBarHidden in a ComponentHost hides the bar (\(round))")
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            XCTAssertTrue(hosted.waitForExistence(timeout: 5))
+            XCTAssertTrue(waitFor { library.exists && library.isHittable }, "the bar returns after Back (\(round))")
+        }
+        // Minimized before the push: scroll down to the bottom button, so the bar stays collapsed.
+        XCTAssertTrue(minimize(app))
+        let bottom = el(app, "native.p10.reading.hostedBottom")
+        for _ in 0..<6 where !(bottom.exists && bottom.isHittable) { app.swipeUp() }
+        XCTAssertTrue(waitFor { bottom.exists && bottom.isHittable })
+        let reading = tab(app, "Reading")
+        XCTAssertTrue((reading.value as? String ?? "").contains("Collapsed"), "the bar is collapsed before the push")
+        shot("p10-hosted-before-push-collapsed")
+        bottom.tap()
+        XCTAssertTrue(el(app, "native.p10.hosted.line.1").waitForExistence(timeout: 5))
+        XCTAssertTrue(waitFor { !reading.exists }, "TabBarHidden hides the collapsed bar")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(bottom.waitForExistence(timeout: 5))
+        XCTAssertTrue(waitFor { reading.exists && reading.isHittable }, "the bar returns after Back from a minimized start")
+        print("P10_TABS after Back from minimized: value=\(reading.value as? String ?? "")")
+        shot("p10-hosted-back-tabbar")
+    }
 }
