@@ -1804,10 +1804,22 @@ private struct NXTPickerView: View {
             Text(verbatim: model.title)
         }
     }
+    // An untinted segmented Picker keeps the SwiftUI control.
+    @ViewBuilder private var segmented: some View {
+        #if os(iOS)
+        if let tint = palette.color(model.tintLight, model.tintDark, scheme) {
+            NextTintedSegmentedControl(identifier: model.key, title: model.accessibilityText.isEmpty ? model.title : model.accessibilityText, titles: model.options.map(\.title), values: model.options.map(\.value), selection: selection, tint: UIColor(tint), isEnabled: model.isEnabled)
+        } else {
+            picker.pickerStyle(.segmented).labelsHidden()
+        }
+        #else
+        picker.pickerStyle(.segmented).labelsHidden()
+        #endif
+    }
     var body: some View {
         Group {
             if model.style == "segmented" {
-                picker.pickerStyle(.segmented).labelsHidden()
+                segmented
             } else if model.style == "inline" {
                 picker.pickerStyle(.inline)
             } else {

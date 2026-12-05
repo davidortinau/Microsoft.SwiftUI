@@ -5131,13 +5131,15 @@ public sealed class Picker : Element
     public string Style { get; init; } = NextDefaults.PickerStyle;
     public bool IsEnabled { get; init; } = NextDefaults.PickerIsEnabled;
     /// <summary>
-    /// The selection tint in light mode (a palette role or hex). Empty keeps the native tint. The iOS
-    /// segmented style keeps the system selection color, as with SwiftUI .tint.
+    /// The selection tint in light mode (a palette role or hex). Empty keeps the native tint. SwiftUI
+    /// .tint does not color the iOS segmented style, so a tinted iOS segmented Picker is a
+    /// UISegmentedControl with this selected-segment color and a white selected title.
     /// </summary>
     public string TintLight { get; init; } = NextDefaults.PickerTintLight;
     /// <summary>
-    /// The selection tint in dark mode (a palette role or hex). Empty keeps the native tint. The iOS
-    /// segmented style keeps the system selection color, as with SwiftUI .tint.
+    /// The selection tint in dark mode (a palette role or hex). Empty keeps the native tint. SwiftUI
+    /// .tint does not color the iOS segmented style, so a tinted iOS segmented Picker is a
+    /// UISegmentedControl with this selected-segment color and a white selected title.
     /// </summary>
     public string TintDark { get; init; } = NextDefaults.PickerTintDark;
     public string AccessibilityText { get; init; } = NextDefaults.PickerAccessibilityText;

@@ -1677,13 +1677,13 @@
           "name": "tintLight",
           "type": "string",
           "default": "",
-          "doc": "The selection tint in light mode (a palette role or hex). Empty keeps the native tint. The iOS segmented style keeps the system selection color, as with SwiftUI .tint."
+          "doc": "The selection tint in light mode (a palette role or hex). Empty keeps the native tint. SwiftUI .tint does not color the iOS segmented style, so a tinted iOS segmented Picker is a UISegmentedControl with this selected-segment color and a white selected title."
         },
         {
           "name": "tintDark",
           "type": "string",
           "default": "",
-          "doc": "The selection tint in dark mode (a palette role or hex). Empty keeps the native tint. The iOS segmented style keeps the system selection color, as with SwiftUI .tint."
+          "doc": "The selection tint in dark mode (a palette role or hex). Empty keeps the native tint. SwiftUI .tint does not color the iOS segmented style, so a tinted iOS segmented Picker is a UISegmentedControl with this selected-segment color and a white selected title."
         }
       ],
       "events": [
@@ -1706,12 +1706,24 @@
         "    } label: {",
         "        Text(verbatim: model.title)",
         "    }",
+        "}",
+        "// An untinted segmented Picker keeps the SwiftUI control.",
+        "@ViewBuilder private var segmented: some View {",
+        "    #if os(iOS)",
+        "    if let tint = palette.color(model.tintLight, model.tintDark, scheme) {",
+        "        NextTintedSegmentedControl(identifier: model.key, title: model.accessibilityText.isEmpty ? model.title : model.accessibilityText, titles: model.options.map(\\.title), values: model.options.map(\\.value), selection: selection, tint: UIColor(tint), isEnabled: model.isEnabled)",
+        "    } else {",
+        "        picker.pickerStyle(.segmented).labelsHidden()",
+        "    }",
+        "    #else",
+        "    picker.pickerStyle(.segmented).labelsHidden()",
+        "    #endif",
         "}"
       ],
       "body": [
         "Group {",
         "    if model.style == \"segmented\" {",
-        "        picker.pickerStyle(.segmented).labelsHidden()",
+        "        segmented",
         "    } else if model.style == \"inline\" {",
         "        picker.pickerStyle(.inline)",
         "    } else {",

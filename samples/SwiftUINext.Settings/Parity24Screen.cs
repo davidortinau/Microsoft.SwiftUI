@@ -52,7 +52,7 @@ internal sealed class Parity24Screen : Component
                     },
                     new Caption("native.p24.status")
                     {
-                        Value = $"email={_email} password={_password.Length}",
+                        Value = $"email={_email} password={_password.Length} speed={_speed}",
                     },
                     new Toggle("native.p24.toggle")
                     {

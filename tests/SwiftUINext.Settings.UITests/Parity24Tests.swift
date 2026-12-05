@@ -69,6 +69,17 @@ final class Parity24Tests: XCTestCase {
         print("P24_TINT toggle=\(toggle.frame) red=\(toggleRed) menu=\(menu.frame) red=\(menuRed) segmented=\(segmented.frame) red=\(segmentedRed)")
         XCTAssertGreaterThan(toggleRed, 50, "the on-state track uses the Toggle tint")
         XCTAssertGreaterThan(menuRed, 20, "the menu Picker label uses the Picker tint")
+        XCTAssertGreaterThan(segmentedRed, 50, "the selected segment uses the Picker tint")
+        // The tinted segmented Picker still changes the selection.
+        let other = segmented.buttons.element(boundBy: 1)
+        XCTAssertTrue(other.waitForExistence(timeout: 5), "the segments are buttons")
+        other.tap()
+        XCTAssertTrue(el(app, "native.p24.status").waitForLabel(containing: "speed=fast"), el(app, "native.p24.status").label)
+        let movedRed = count(pixels(segmented.frame), red: true)
+        let half = segmented.frame.width / 2
+        let rightRed = count(pixels(CGRect(x: segmented.frame.minX + half, y: segmented.frame.minY, width: half, height: segmented.frame.height)), red: true)
+        print("P24_SEGMENT red=\(movedRed) right=\(rightRed)")
+        XCTAssertGreaterThan(rightRed, movedRed / 2, "the tint follows the selected segment")
         shot("p24-tint")
     }
 

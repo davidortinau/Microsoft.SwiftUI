@@ -1765,3 +1765,61 @@ extension View {
         }
     }
 }
+
+#if os(iOS)
+/// A segmented Picker with a selection tint. SwiftUI `.tint` does not color the iOS segmented
+/// style, so a tinted segmented Picker is a UISegmentedControl with `selectedSegmentTintColor`.
+/// The selected title is white, as in a tinted UIKit segmented control. It fills the proposed
+/// width, as the SwiftUI segmented style does.
+struct NextTintedSegmentedControl: UIViewRepresentable {
+    let identifier: String
+    /// The accessibility label: AccessibilityText, else the Title (hidden, as in the SwiftUI style).
+    let title: String
+    let titles: [String]
+    let values: [String]
+    @Binding var selection: String
+    let tint: UIColor
+    let isEnabled: Bool
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> UISegmentedControl {
+        let control = UISegmentedControl()
+        control.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .valueChanged)
+        return control
+    }
+
+    func updateUIView(_ control: UISegmentedControl, context: Context) {
+        context.coordinator.parent = self
+        let current = (0..<control.numberOfSegments).map { control.titleForSegment(at: $0) ?? "" }
+        if current != titles {
+            control.removeAllSegments()
+            for (index, segment) in titles.enumerated() {
+                control.insertSegment(withTitle: segment, at: index, animated: false)
+            }
+        }
+        control.selectedSegmentIndex = values.firstIndex(of: selection) ?? UISegmentedControl.noSegment
+        control.selectedSegmentTintColor = tint
+        control.setTitleTextAttributes([.foregroundColor: UIColor.white], for: .selected)
+        control.isEnabled = isEnabled
+        control.accessibilityIdentifier = identifier
+        control.accessibilityLabel = title.isEmpty ? nil : title
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UISegmentedControl, context: Context) -> CGSize? {
+        let natural = uiView.intrinsicContentSize
+        return CGSize(width: proposal.width ?? natural.width, height: natural.height)
+    }
+
+    final class Coordinator: NSObject {
+        var parent: NextTintedSegmentedControl
+        init(_ parent: NextTintedSegmentedControl) { self.parent = parent }
+
+        @objc func changed(_ control: UISegmentedControl) {
+            let index = control.selectedSegmentIndex
+            guard parent.values.indices.contains(index) else { return }
+            parent.selection = parent.values[index]
+        }
+    }
+}
+#endif
