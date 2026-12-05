@@ -19,6 +19,24 @@ OUTPUTS = {
 PRIMITIVES = {"string": ("String", "string"), "double": ("Double", "double"), "bool": ("Bool", "bool"), "data": ("Data", "NSData")}
 
 
+
+def doc_comment(prop: dict) -> list[str]:
+    """An optional schema "doc" becomes the C# XML summary of the element property."""
+    doc = prop.get("doc")
+    if not doc:
+        return []
+    text = " ".join(doc if isinstance(doc, list) else [doc])
+    text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    words, rows, row = text.split(), [], ""
+    for word in words:
+        if row and len(row) + 1 + len(word) > 96:
+            rows.append(row)
+            row = word
+        else:
+            row = f"{row} {word}" if row else word
+    rows.append(row)
+    return ["    /// <summary>"] + [f"    /// {r}" for r in rows] + ["    /// </summary>"]
+
 def source_text(value):
     if isinstance(value, str):
         return value
@@ -497,6 +515,7 @@ def elements_source(views, records):
         name = record["name"]
         lines += [f"public sealed record {name}", "{"]
         for prop in record.get("properties", []):
+            lines += doc_comment(prop)
             lines.append(f'    public {element_type(prop["type"])} {pascal(prop["name"])} {{ get; init; }} = NextDefaults.{name}{pascal(prop["name"])};')
         lines += ["", f"    internal NXT{name} ToNative()", "    {", f"        var native = NXTFactory.{name}();"]
         lines += [f'        native.{pascal(prop["name"])} = NSData.FromArray({pascal(prop["name"])});' if prop["type"] == "data"
@@ -514,6 +533,7 @@ def elements_source(views, records):
         props = view.get("properties", [])
         lines += [f"public sealed class {name} : Element", "{", f"    public {name}(string key) : base(key) {{ }}", ""]
         for prop in props:
+            lines += doc_comment(prop)
             lines.append(f'    public {element_type(prop["type"])} {pascal(prop["name"])} {{ get; init; }} = NextDefaults.{name}{pascal(prop["name"])};')
         for event in view.get("events", []):
             kind = event["type"] if event["type"] in managed else type_name(event["type"], "csharp")

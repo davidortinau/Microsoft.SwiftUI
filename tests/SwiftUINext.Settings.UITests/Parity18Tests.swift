@@ -66,4 +66,35 @@ final class Parity18Tests: XCTestCase {
         XCTAssertFalse(tabBarShown(app))
         shot("p18-tabbar-always-hidden")
     }
+
+    /// The split rule applies to column roots. A TabBarHidden page pushed on a column's stack is not
+    /// a column root and hides the tab bar in every width, as the released 0.1.x bridge does
+    /// (msuInSplitColumn is set on the column view only; SentenceStudio p20tb-ipad-ytchannel pair).
+    func test4PushedPageInSplitColumnHidesTabBar() { pushedPage(onlyCompact: false) }
+
+    /// A pushed page that sets TabBarHiddenOnlyInCompactWidth itself keeps the tab bar in regular width.
+    func test5PushedPageWithOwnFlagKeepsTabBar() { pushedPage(onlyCompact: true) }
+
+    private func pushedPage(onlyCompact: Bool) {
+        continueAfterFailure = true
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p18split", "-NextSplitKeepsTabBar", "1",
+                                                             "-NextPushedOnlyCompact", onlyCompact ? "1" : "0"])
+        let text = status(app)
+        let compact = text.contains("sizeClass=compact")
+        if !compact {
+            var shown = tabBarShown(app)
+            let deadline = Date().addingTimeInterval(5)
+            while !shown && Date() < deadline { Thread.sleep(forTimeInterval: 0.5); shown = tabBarShown(app) }
+            XCTAssertTrue(shown, "column root keeps the tab bar in regular width")
+        }
+        let push = el(app, "native.p18.push")
+        XCTAssertTrue(push.waitForExistence(timeout: 10))
+        push.tap()
+        XCTAssertTrue(el(app, "native.p18.pushed.caption").waitForExistence(timeout: 10))
+        Thread.sleep(forTimeInterval: 2)
+        let shownAfter = tabBarShown(app)
+        print("P18_PUSH compact=\(compact) ownFlag=\(onlyCompact) tabBarShown=\(shownAfter)")
+        XCTAssertEqual(shownAfter, onlyCompact && !compact)
+        shot((compact ? "p18-push-compact" : "p18-push-regular") + (onlyCompact ? "-ownflag" : ""))
+    }
 }

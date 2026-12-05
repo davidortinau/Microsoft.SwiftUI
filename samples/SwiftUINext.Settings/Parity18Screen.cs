@@ -18,15 +18,19 @@ internal sealed class Parity18Screen : Component
 {
     private readonly bool _onlyCompact;
     private readonly bool _splitKeepsTabBar;
+    private readonly bool _pushedOnlyCompact;
     private string _sizeClass;
     private int _reports;
+    private bool _pushed;
 
-    public Parity18Screen(bool onlyCompact, bool splitKeepsTabBar)
+    public Parity18Screen(bool onlyCompact, bool splitKeepsTabBar, bool pushedOnlyCompact)
     {
+        _pushedOnlyCompact = pushedOnlyCompact;
         _onlyCompact = onlyCompact;
         _splitKeepsTabBar = splitKeepsTabBar;
         _sizeClass = "none";
         _reports = 0;
+        _pushed = false;
     }
 
     protected override Element Body() => new Tabs("native.p18.tabs")
@@ -63,7 +67,14 @@ internal sealed class Parity18Screen : Component
                 Title = "Resources",
                 Children = [new Section("native.p18.items") { Children = [new Caption("native.p18.item") { Value = "Resource 1" }] }],
             },
-            new NavigationStack("native.p18.detail.stack") { Children = [Detail()] },
+            // A page pushed on the detail stack (source ApplicationScene.YouTube.cs:102, a
+            // WithTabBarHidden page pushed from the resource editor) is not a column root.
+            new NavigationStack("native.p18.detail.stack")
+            {
+                Children = [Detail()],
+                Path = _pushed ? [Pushed(_pushedOnlyCompact)] : [],
+                PathChanged = count => SetState(() => _pushed = count > 0),
+            },
         ],
     };
 
@@ -85,6 +96,7 @@ internal sealed class Parity18Screen : Component
                         [
                             new Caption("native.p18.status") { Value = $"sizeClass={_sizeClass} reports={_reports}" },
                             new Caption("native.p18.regularOnly") { Value = "Regular width only", HiddenInCompactWidth = true },
+                            new ActionButton("native.p18.push") { Title = "Add Channel", Action = () => SetState(() => _pushed = true) },
                         ],
                     },
                 ],
@@ -96,5 +108,14 @@ internal sealed class Parity18Screen : Component
                 Children = [new ActionButton("native.p18.fullScreen") { Title = "Full Screen", Symbol = "arrow.up.left.and.arrow.down.right" }],
             },
         ],
+    };
+
+    private static Element Pushed(bool onlyCompact) => new Form("native.p18.pushed")
+    {
+        Title = "Add Channel",
+        TitleDisplayMode = "inline",
+        TabBarHidden = true,
+        TabBarHiddenOnlyInCompactWidth = onlyCompact,
+        Children = [new Section("native.p18.pushed.section") { Children = [new Caption("native.p18.pushed.caption") { Value = "Pushed page" }] }],
     };
 }

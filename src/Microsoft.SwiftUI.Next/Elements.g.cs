@@ -3110,7 +3110,15 @@ public sealed class List : Element
     public double RowInsetLeading { get; init; } = NextDefaults.ListRowInsetLeading;
     public double RowInsetBottom { get; init; } = NextDefaults.ListRowInsetBottom;
     public double RowInsetTrailing { get; init; } = NextDefaults.ListRowInsetTrailing;
+    /// <summary>
+    /// Hides the tab bar while this page shows. By default it is hidden in every width. See
+    /// TabBarHiddenOnlyInCompactWidth.
+    /// </summary>
     public bool TabBarHidden { get; init; } = NextDefaults.ListTabBarHidden;
+    /// <summary>
+    /// With TabBarHidden: hide the tab bar only in a compact horizontal size class (iPhone, narrow iPad
+    /// window). In a regular width the tab bar stays. iOS only; no effect without TabBarHidden.
+    /// </summary>
     public bool TabBarHiddenOnlyInCompactWidth { get; init; } = NextDefaults.ListTabBarHiddenOnlyInCompactWidth;
     public string NavigationBarBackgroundLight { get; init; } = NextDefaults.ListNavigationBarBackgroundLight;
     public string NavigationBarBackgroundDark { get; init; } = NextDefaults.ListNavigationBarBackgroundDark;
@@ -3937,7 +3945,15 @@ public sealed class Page : Element
     public double RowInsetLeading { get; init; } = NextDefaults.PageRowInsetLeading;
     public double RowInsetBottom { get; init; } = NextDefaults.PageRowInsetBottom;
     public double RowInsetTrailing { get; init; } = NextDefaults.PageRowInsetTrailing;
+    /// <summary>
+    /// Hides the tab bar while this page shows. By default it is hidden in every width. See
+    /// TabBarHiddenOnlyInCompactWidth.
+    /// </summary>
     public bool TabBarHidden { get; init; } = NextDefaults.PageTabBarHidden;
+    /// <summary>
+    /// With TabBarHidden: hide the tab bar only in a compact horizontal size class (iPhone, narrow iPad
+    /// window). In a regular width the tab bar stays. iOS only; no effect without TabBarHidden.
+    /// </summary>
     public bool TabBarHiddenOnlyInCompactWidth { get; init; } = NextDefaults.PageTabBarHiddenOnlyInCompactWidth;
     public string NavigationBarBackgroundLight { get; init; } = NextDefaults.PageNavigationBarBackgroundLight;
     public string NavigationBarBackgroundDark { get; init; } = NextDefaults.PageNavigationBarBackgroundDark;
@@ -4250,7 +4266,15 @@ public sealed class Form : Element
     public double RowInsetLeading { get; init; } = NextDefaults.FormRowInsetLeading;
     public double RowInsetBottom { get; init; } = NextDefaults.FormRowInsetBottom;
     public double RowInsetTrailing { get; init; } = NextDefaults.FormRowInsetTrailing;
+    /// <summary>
+    /// Hides the tab bar while this page shows. By default it is hidden in every width. See
+    /// TabBarHiddenOnlyInCompactWidth.
+    /// </summary>
     public bool TabBarHidden { get; init; } = NextDefaults.FormTabBarHidden;
+    /// <summary>
+    /// With TabBarHidden: hide the tab bar only in a compact horizontal size class (iPhone, narrow iPad
+    /// window). In a regular width the tab bar stays. iOS only; no effect without TabBarHidden.
+    /// </summary>
     public bool TabBarHiddenOnlyInCompactWidth { get; init; } = NextDefaults.FormTabBarHiddenOnlyInCompactWidth;
     public string NavigationBarBackgroundLight { get; init; } = NextDefaults.FormNavigationBarBackgroundLight;
     public string NavigationBarBackgroundDark { get; init; } = NextDefaults.FormNavigationBarBackgroundDark;
@@ -6219,6 +6243,14 @@ public sealed class SplitView : Element
     public double ContentMinWidth { get; init; } = NextDefaults.SplitViewContentMinWidth;
     public double ContentIdealWidth { get; init; } = NextDefaults.SplitViewContentIdealWidth;
     public double ContentMaxWidth { get; init; } = NextDefaults.SplitViewContentMaxWidth;
+    /// <summary>
+    /// When true, a page with TabBarHidden that is the root of a column (sidebar, content or detail,
+    /// including the root of a NavigationStack in a column) hides the tab bar only in a compact width,
+    /// as the 0.1.x bridge does for every split column. A page pushed on a column's NavigationStack is
+    /// not a column root: it hides the tab bar in every width unless it sets
+    /// TabBarHiddenOnlyInCompactWidth itself. A nested SplitView sets the value for its own columns.
+    /// Default false (no change). iOS only.
+    /// </summary>
     public bool TabBarHiddenOnlyInCompactWidth { get; init; } = NextDefaults.SplitViewTabBarHiddenOnlyInCompactWidth;
     public string AccessibilityText { get; init; } = NextDefaults.SplitViewAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.SplitViewAccessibilitySelected;
@@ -8038,7 +8070,15 @@ public sealed class Surface : Element
     public string FrameAlignment { get; init; } = NextDefaults.SurfaceFrameAlignment;
     public double MaxWidth { get; init; } = NextDefaults.SurfaceMaxWidth;
     public bool FlexibleHeight { get; init; } = NextDefaults.SurfaceFlexibleHeight;
+    /// <summary>
+    /// Hides the tab bar while this page shows. By default it is hidden in every width. See
+    /// TabBarHiddenOnlyInCompactWidth.
+    /// </summary>
     public bool TabBarHidden { get; init; } = NextDefaults.SurfaceTabBarHidden;
+    /// <summary>
+    /// With TabBarHidden: hide the tab bar only in a compact horizontal size class (iPhone, narrow iPad
+    /// window). In a regular width the tab bar stays. iOS only; no effect without TabBarHidden.
+    /// </summary>
     public bool TabBarHiddenOnlyInCompactWidth { get; init; } = NextDefaults.SurfaceTabBarHiddenOnlyInCompactWidth;
     public string NavigationBarBackgroundLight { get; init; } = NextDefaults.SurfaceNavigationBarBackgroundLight;
     public string NavigationBarBackgroundDark { get; init; } = NextDefaults.SurfaceNavigationBarBackgroundDark;
@@ -8740,7 +8780,15 @@ public sealed class Scroll : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ScrollDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ScrollDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.ScrollHiddenInCompactWidth;
+    /// <summary>
+    /// Hides the tab bar while this page shows. By default it is hidden in every width. See
+    /// TabBarHiddenOnlyInCompactWidth.
+    /// </summary>
     public bool TabBarHidden { get; init; } = NextDefaults.ScrollTabBarHidden;
+    /// <summary>
+    /// With TabBarHidden: hide the tab bar only in a compact horizontal size class (iPhone, narrow iPad
+    /// window). In a regular width the tab bar stays. iOS only; no effect without TabBarHidden.
+    /// </summary>
     public bool TabBarHiddenOnlyInCompactWidth { get; init; } = NextDefaults.ScrollTabBarHiddenOnlyInCompactWidth;
     public string NavigationBarBackgroundLight { get; init; } = NextDefaults.ScrollNavigationBarBackgroundLight;
     public string NavigationBarBackgroundDark { get; init; } = NextDefaults.ScrollNavigationBarBackgroundDark;

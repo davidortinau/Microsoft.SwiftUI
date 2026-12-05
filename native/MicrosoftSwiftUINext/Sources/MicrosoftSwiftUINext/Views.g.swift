@@ -2450,7 +2450,8 @@ private struct NXTSplitViewView: View {
     }
     @ViewBuilder private func column(_ index: Int) -> some View {
         if index < model.children.count {
-            // TabBarHiddenOnlyInCompactWidth: pages in a column keep the tab bar in a regular width.
+            // TabBarHiddenOnlyInCompactWidth: a column root keeps the tab bar in a regular width. Pages
+            // pushed on the column's NavigationStack do not get the value (same as 0.1.x).
             nextRender(model.children[index])
                 .environment(\.nextSplitColumnKeepsTabBar, model.tabBarHiddenOnlyInCompactWidth)
         }

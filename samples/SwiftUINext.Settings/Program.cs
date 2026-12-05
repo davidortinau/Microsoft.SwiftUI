@@ -126,13 +126,15 @@ public static class Program
             return;
         }
         // -NextScreen p18split shows the iPad size-class needs (-NextTabBarAlways 1 for the .18 rule;
-        // -NextSplitKeepsTabBar 1 sets the rule on the SplitView instead of the page).
+        // -NextSplitKeepsTabBar 1 sets the rule on the SplitView instead of the page;
+        // -NextPushedOnlyCompact 1 sets the page flag on the page pushed on the detail stack).
         if (screen15 is "p18split")
         {
             var defaults = Foundation.NSUserDefaults.StandardUserDefaults;
             var always = defaults.StringForKey("NextTabBarAlways") == "1";
             var splitRule = defaults.StringForKey("NextSplitKeepsTabBar") == "1";
-            var p18 = new Parity18Screen(onlyCompact: !always && !splitRule, splitKeepsTabBar: splitRule);
+            var pushedOnlyCompact = defaults.StringForKey("NextPushedOnlyCompact") == "1";
+            var p18 = new Parity18Screen(onlyCompact: !always && !splitRule, splitKeepsTabBar: splitRule, pushedOnlyCompact: pushedOnlyCompact);
             NextApplication.Run(p18.Root);
             GC.KeepAlive(p18);
             return;

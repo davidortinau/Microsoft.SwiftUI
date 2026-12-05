@@ -6,6 +6,9 @@
     <IsBindingProject>true</IsBindingProject>
     <IsTrimmable>true</IsTrimmable>
     <IsPackable>true</IsPackable>
+    <!-- The package carries XML docs for the documented (schema "doc") element properties. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
     <PackageId>Microsoft.SwiftUI.Next</PackageId>
     <Version Condition="'$(Version)' == ''">0.2.0-next.0</Version>
     <Authors>Microsoft</Authors>
