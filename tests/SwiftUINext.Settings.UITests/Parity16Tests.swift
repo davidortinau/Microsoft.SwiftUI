@@ -36,6 +36,56 @@ final class Parity16Tests: XCTestCase {
         XCTAssertEqual(el(app, "native.p16.status").label, "taps=1")
     }
 
+    /// The RGB of the screenshot at a point (in points), 0-255.
+    private func rgb(_ shot: XCUIScreenshot, _ point: CGPoint) -> (Int, Int, Int) {
+        let image = shot.image
+        guard let cg = image.cgImage else { return (-1, -1, -1) }
+        let scale = CGFloat(cg.width) / image.size.width
+        var pixel = [UInt8](repeating: 0, count: 4)
+        let space = CGColorSpaceCreateDeviceRGB()
+        let context = CGContext(data: &pixel, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                                space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        context.draw(cg, in: CGRect(x: -point.x * scale, y: -(CGFloat(cg.height) - point.y * scale),
+                                    width: CGFloat(cg.width), height: CGFloat(cg.height)))
+        return (Int(pixel[0]), Int(pixel[1]), Int(pixel[2]))
+    }
+
+    /// Asserts the page fill #14213D (20, 33, 61) under the navigation bar and at the home indicator.
+    private func assertPageFillUnderSafeArea(_ app: XCUIApplication, _ label: String) {
+        let window = app.windows.firstMatch.frame
+        let bar = app.navigationBars["Matching"].frame
+        let screenshot = XCUIScreen.main.screenshot()
+        let points = [CGPoint(x: 12, y: bar.minY + 4), CGPoint(x: 12, y: (bar.minY + bar.maxY) / 2),
+                      CGPoint(x: 12, y: 4), CGPoint(x: 12, y: window.maxY - 6),
+                      CGPoint(x: window.midX - 60, y: window.maxY - 20)]
+        for point in points {
+            let (r, g, b) = rgb(screenshot, point)
+            print("\(label) point=\(point) rgb=(\(r),\(g),\(b)) bar=\(bar) window=\(window)")
+            XCTAssertEqual(r, 20, accuracy: 10, "\(label) \(point)")
+            XCTAssertEqual(g, 33, accuracy: 10, "\(label) \(point)")
+            XCTAssertEqual(b, 61, accuracy: 10, "\(label) \(point)")
+        }
+    }
+
+    /// .17: the fill of a titled Surface page goes under the navigation bar, the status bar, and
+    /// the home indicator, as a Scroll background does. The tile layout does not change.
+    func test3TitledSurfaceFillUnderSafeArea() {
+        continueAfterFailure = true
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p16"])
+        XCTAssertTrue(el(app, "native.p16.grid").waitForExistence(timeout: 15))
+        assertPageFillUnderSafeArea(app, "P16_FILL")
+        shot("p16-fill-titled-surface")
+    }
+
+    /// The reference: a Scroll background already goes under the safe area.
+    func test4ScrollBackgroundUnderSafeArea() {
+        continueAfterFailure = true
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p16scroll"])
+        XCTAssertTrue(el(app, "native.p16.grid").waitForExistence(timeout: 15))
+        assertPageFillUnderSafeArea(app, "P16SCROLL_FILL")
+        shot("p16-fill-scroll")
+    }
+
     /// The current port shape: in a Scroll, FlexibleHeight has no bounded height to fill, and a
     /// VGrid row takes the tile's own height, so the tiles stay at the minimum.
     func test2ScrollAndVGridKeepTileHeight() {

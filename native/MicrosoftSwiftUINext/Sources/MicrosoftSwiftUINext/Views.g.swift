@@ -3410,6 +3410,8 @@ private struct NXTSurfaceView: View {
             }
         }
         .nextBox(model)
+        // A titled Surface is a page: its fill goes under the navigation bar and the home indicator.
+        .modifier(NextPageFillModifier(box: model, active: !model.title.isEmpty))
         // A titled Surface is a page that does not scroll (VStack { ... }.navigationTitle), so
         // FlexibleHeight children share the height below the navigation bar.
         .nextIf(!model.title.isEmpty) { $0.navigationTitle(model.title) }

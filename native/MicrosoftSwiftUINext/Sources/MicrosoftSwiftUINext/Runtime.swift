@@ -681,6 +681,21 @@ struct NextBoxModifier: ViewModifier {
     }
 }
 
+/// The fill of a page box (a titled Surface) behind the navigation bar and the home indicator.
+/// The box fill is a `background { }` view and stays in the safe area; `background(_:ignoresSafeAreaEdges:)`
+/// with a color extends to every edge the box touches, as the Scroll, Form, and Page backgrounds do.
+struct NextPageFillModifier: ViewModifier {
+    let box: NextBoxModel
+    let active: Bool
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.nextPalette) private var palette
+
+    func body(content: Content) -> some View {
+        content.background(active ? palette.color(box.fillLight, box.fillDark, scheme) ?? .clear : .clear,
+                           ignoresSafeAreaEdges: .all)
+    }
+}
+
 /// Proposes at most `cap` points of width and reports the child's own size. A cap of 0 adds no
 /// layout, so boxes without MaxWidth keep their structure and alignment guides.
 struct NextWidthCap: ViewModifier {

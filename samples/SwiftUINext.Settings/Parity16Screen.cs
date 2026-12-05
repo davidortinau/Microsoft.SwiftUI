@@ -48,10 +48,15 @@ internal sealed class Parity16Screen : Component
         ],
     };
 
+    private const string PageFill = "#14213D";
+
     private Element Board() => new Surface("native.p16.page")
     {
         Title = "Matching",
         TitleDisplayMode = "inline",
+        // The page fill goes under the navigation bar and the home indicator (.17).
+        FillLight = PageFill,
+        FillDark = PageFill,
         Spacing = 12,
         FlexibleWidth = true,
         FlexibleHeight = true,
@@ -76,6 +81,8 @@ internal sealed class Parity16Screen : Component
     {
         Title = "Matching",
         TitleDisplayMode = "inline",
+        BackgroundLight = PageFill,
+        BackgroundDark = PageFill,
         Padding = 16,
         Children =
         [
