@@ -133,6 +133,32 @@
       ]
     },
     {
+      "name": "ImportedFile",
+      "managed": true,
+      "properties": [
+        {
+          "name": "bytes",
+          "type": "data",
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "contentType",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "mimeType",
+          "type": "string",
+          "default": ""
+        }
+      ]
+    },
+    {
       "name": "ScriptResult",
       "managed": true,
       "properties": [
@@ -543,6 +569,11 @@
           "name": "dismissKeyboardOnTap",
           "type": "bool",
           "default": false
+        },
+        {
+          "name": "scrollDismissesKeyboard",
+          "type": "string",
+          "default": ""
         }
       ],
       "events": [
@@ -3014,6 +3045,73 @@
         "}",
         ".disabled(!model.isEnabled)",
         ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "FileImporter",
+      "children": true,
+      "properties": [
+        {
+          "name": "isPresented",
+          "type": "bool",
+          "default": false,
+          "controlled": true
+        },
+        {
+          "name": "contentTypes",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "allowsMultiple",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "maxBytes",
+          "type": "double",
+          "default": 0.0
+        }
+      ],
+      "events": [
+        {
+          "name": "imported",
+          "type": "ImportedFile"
+        },
+        {
+          "name": "cancelled",
+          "type": "string"
+        },
+        {
+          "name": "failed",
+          "type": "string"
+        },
+        {
+          "name": "dismissed",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "private var presented: Binding<Bool> {",
+        "    Binding(",
+        "        get: { model.isPresented },",
+        "        set: { if !$0 && model.isPresented { model.isPresented = false; model.dismissed?(\"dismissed\") } }",
+        "    )",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if let root = model.children.first {",
+        "        nextRender(root)",
+        "    } else {",
+        "        Color.clear",
+        "    }",
+        "}",
+        ".fileImporter(isPresented: presented, allowedContentTypes: nextContentTypes(model.contentTypes), allowsMultipleSelection: model.allowsMultiple, onCompletion: { result in",
+        "    nextImportFiles(result, into: model)",
+        "}, onCancellation: {",
+        "    model.cancelled?(\"cancelled\")",
+        "})"
       ]
     },
     {

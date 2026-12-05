@@ -30,6 +30,10 @@ public static class NextDefaults
     public static byte[] PhotoPickBytes => System.Array.Empty<byte>();
     public static string PhotoPickContentType => "";
     public static string PhotoPickMimeType => "";
+    public static byte[] ImportedFileBytes => System.Array.Empty<byte>();
+    public static string ImportedFileName => "";
+    public static string ImportedFileContentType => "";
+    public static string ImportedFileMimeType => "";
     public static double ScriptResultRequest => 0.0;
     public static string ScriptResultValue => "";
     public static string ScriptResultError => "";
@@ -273,6 +277,7 @@ public static class NextDefaults
     public static string ListSearchPlacement => "";
     public static bool ListSearchKeepsToolbar => false;
     public static bool ListDismissKeyboardOnTap => false;
+    public static string ListScrollDismissesKeyboard => "";
     public static string ButtonStyle => "plain";
     public static string ButtonRole => "";
     public static string ButtonTintLight => "";
@@ -386,6 +391,7 @@ public static class NextDefaults
     public static string PageSearchPlacement => "";
     public static bool PageSearchKeepsToolbar => false;
     public static bool PageDismissKeyboardOnTap => false;
+    public static string PageScrollDismissesKeyboard => "";
     public static string FormTitle => "";
     public static string FormBackgroundLight => "";
     public static string FormBackgroundDark => "";
@@ -431,6 +437,7 @@ public static class NextDefaults
     public static string FormSearchPlacement => "";
     public static bool FormSearchKeepsToolbar => false;
     public static bool FormDismissKeyboardOnTap => false;
+    public static string FormScrollDismissesKeyboard => "";
     public static string SectionTitle => "";
     public static double SectionHeaderSize => 0.0;
     public static double SectionHeaderWeight => 400.0;
@@ -937,6 +944,7 @@ public static class NextDefaults
     public static string SurfaceSearchPlacement => "";
     public static bool SurfaceSearchKeepsToolbar => false;
     public static bool SurfaceDismissKeyboardOnTap => false;
+    public static string SurfaceScrollDismissesKeyboard => "";
     public static double CircleDiameter => 24.0;
     public static string CircleFillLight => "";
     public static string CircleFillDark => "";
@@ -1019,6 +1027,7 @@ public static class NextDefaults
     public static string ScrollSearchPlacement => "";
     public static bool ScrollSearchKeepsToolbar => false;
     public static bool ScrollDismissKeyboardOnTap => false;
+    public static string ScrollScrollDismissesKeyboard => "";
     public static string ConfirmationDialogTitle => "";
     public static string ConfirmationDialogMessage => "";
     public static bool ConfirmationDialogIsPresented => false;
@@ -1097,6 +1106,25 @@ public static class NextDefaults
     public static bool PhotosPickerRowBackgroundHidden => false;
     public static bool PhotosPickerDoubleTapEnabled => false;
     public static string PhotosPickerDoubleTapActionName => "";
+    public static bool FileImporterIsPresented => false;
+    public static string FileImporterContentTypes => "";
+    public static bool FileImporterAllowsMultiple => false;
+    public static double FileImporterMaxBytes => 0.0;
+    public static string FileImporterAccessibilityText => "";
+    public static bool FileImporterAccessibilitySelected => false;
+    public static bool FileImporterAccessibilityHidden => false;
+    public static string FileImporterSpeechLanguage => "";
+    public static string FileImporterAnnouncement => "";
+    public static double FileImporterAnnouncementRequest => 0.0;
+    public static SwipeAction[] FileImporterSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool FileImporterSwipeAllowsFullSwipe => false;
+    public static double FileImporterOpacity => 1.0;
+    public static bool FileImporterSystemFont => false;
+    public static double FileImporterLayoutPriority => 0.0;
+    public static bool FileImporterFixedWidth => false;
+    public static bool FileImporterRowBackgroundHidden => false;
+    public static bool FileImporterDoubleTapEnabled => false;
+    public static string FileImporterDoubleTapActionName => "";
     public static string WebViewUrl => "";
     public static string WebViewHtml => "";
     public static string WebViewBaseUrl => "";
@@ -1386,6 +1414,32 @@ public sealed record PhotoPick
     internal static PhotoPick FromNative(NXTPhotoPick native) => new()
     {
         Bytes = native.Bytes.ToArray(),
+        ContentType = native.ContentType,
+        MimeType = native.MimeType,
+    };
+}
+
+public sealed record ImportedFile
+{
+    public byte[] Bytes { get; init; } = NextDefaults.ImportedFileBytes;
+    public string Name { get; init; } = NextDefaults.ImportedFileName;
+    public string ContentType { get; init; } = NextDefaults.ImportedFileContentType;
+    public string MimeType { get; init; } = NextDefaults.ImportedFileMimeType;
+
+    internal NXTImportedFile ToNative()
+    {
+        var native = NXTFactory.ImportedFile();
+        native.Bytes = NSData.FromArray(Bytes);
+        native.Name = Name;
+        native.ContentType = ContentType;
+        native.MimeType = MimeType;
+        return native;
+    }
+
+    internal static ImportedFile FromNative(NXTImportedFile native) => new()
+    {
+        Bytes = native.Bytes.ToArray(),
+        Name = native.Name,
         ContentType = native.ContentType,
         MimeType = native.MimeType,
     };
@@ -2902,6 +2956,7 @@ public sealed class List : Element
     public string SearchPlacement { get; init; } = NextDefaults.ListSearchPlacement;
     public bool SearchKeepsToolbar { get; init; } = NextDefaults.ListSearchKeepsToolbar;
     public bool DismissKeyboardOnTap { get; init; } = NextDefaults.ListDismissKeyboardOnTap;
+    public string ScrollDismissesKeyboard { get; init; } = NextDefaults.ListScrollDismissesKeyboard;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public System.Action<string>? SearchChanged { get; init; }
@@ -3140,6 +3195,11 @@ public sealed class List : Element
         {
             native.DismissKeyboardOnTap = DismissKeyboardOnTap;
             changed.Add("dismissKeyboardOnTap");
+        }
+        if (old is null || old.ScrollDismissesKeyboard != ScrollDismissesKeyboard)
+        {
+            native.ScrollDismissesKeyboard = ScrollDismissesKeyboard;
+            changed.Add("scrollDismissesKeyboard");
         }
     }
 
@@ -3687,6 +3747,7 @@ public sealed class Page : Element
     public string SearchPlacement { get; init; } = NextDefaults.PageSearchPlacement;
     public bool SearchKeepsToolbar { get; init; } = NextDefaults.PageSearchKeepsToolbar;
     public bool DismissKeyboardOnTap { get; init; } = NextDefaults.PageDismissKeyboardOnTap;
+    public string ScrollDismissesKeyboard { get; init; } = NextDefaults.PageScrollDismissesKeyboard;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public System.Action<string>? SearchChanged { get; init; }
@@ -3926,6 +3987,11 @@ public sealed class Page : Element
             native.DismissKeyboardOnTap = DismissKeyboardOnTap;
             changed.Add("dismissKeyboardOnTap");
         }
+        if (old is null || old.ScrollDismissesKeyboard != ScrollDismissesKeyboard)
+        {
+            native.ScrollDismissesKeyboard = ScrollDismissesKeyboard;
+            changed.Add("scrollDismissesKeyboard");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -3982,6 +4048,7 @@ public sealed class Form : Element
     public string SearchPlacement { get; init; } = NextDefaults.FormSearchPlacement;
     public bool SearchKeepsToolbar { get; init; } = NextDefaults.FormSearchKeepsToolbar;
     public bool DismissKeyboardOnTap { get; init; } = NextDefaults.FormDismissKeyboardOnTap;
+    public string ScrollDismissesKeyboard { get; init; } = NextDefaults.FormScrollDismissesKeyboard;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public System.Action<string>? SearchChanged { get; init; }
@@ -4230,6 +4297,11 @@ public sealed class Form : Element
         {
             native.DismissKeyboardOnTap = DismissKeyboardOnTap;
             changed.Add("dismissKeyboardOnTap");
+        }
+        if (old is null || old.ScrollDismissesKeyboard != ScrollDismissesKeyboard)
+        {
+            native.ScrollDismissesKeyboard = ScrollDismissesKeyboard;
+            changed.Add("scrollDismissesKeyboard");
         }
     }
 
@@ -7549,6 +7621,7 @@ public sealed class Surface : Element
     public string SearchPlacement { get; init; } = NextDefaults.SurfaceSearchPlacement;
     public bool SearchKeepsToolbar { get; init; } = NextDefaults.SurfaceSearchKeepsToolbar;
     public bool DismissKeyboardOnTap { get; init; } = NextDefaults.SurfaceDismissKeyboardOnTap;
+    public string ScrollDismissesKeyboard { get; init; } = NextDefaults.SurfaceScrollDismissesKeyboard;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public System.Action<string>? SearchChanged { get; init; }
@@ -7852,6 +7925,11 @@ public sealed class Surface : Element
         {
             native.DismissKeyboardOnTap = DismissKeyboardOnTap;
             changed.Add("dismissKeyboardOnTap");
+        }
+        if (old is null || old.ScrollDismissesKeyboard != ScrollDismissesKeyboard)
+        {
+            native.ScrollDismissesKeyboard = ScrollDismissesKeyboard;
+            changed.Add("scrollDismissesKeyboard");
         }
     }
 
@@ -8206,6 +8284,7 @@ public sealed class Scroll : Element
     public string SearchPlacement { get; init; } = NextDefaults.ScrollSearchPlacement;
     public bool SearchKeepsToolbar { get; init; } = NextDefaults.ScrollSearchKeepsToolbar;
     public bool DismissKeyboardOnTap { get; init; } = NextDefaults.ScrollDismissKeyboardOnTap;
+    public string ScrollDismissesKeyboard { get; init; } = NextDefaults.ScrollScrollDismissesKeyboard;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public System.Action<string>? SearchChanged { get; init; }
@@ -8439,6 +8518,11 @@ public sealed class Scroll : Element
         {
             native.DismissKeyboardOnTap = DismissKeyboardOnTap;
             changed.Add("dismissKeyboardOnTap");
+        }
+        if (old is null || old.ScrollDismissesKeyboard != ScrollDismissesKeyboard)
+        {
+            native.ScrollDismissesKeyboard = ScrollDismissesKeyboard;
+            changed.Add("scrollDismissesKeyboard");
         }
     }
 
@@ -9043,6 +9127,159 @@ public sealed class PhotosPicker : Element
             changed.Add("doubleTapActionName");
         }
     }
+
+}
+
+public sealed class FileImporter : Element
+{
+    public FileImporter(string key) : base(key) { }
+
+    public bool IsPresented { get; init; } = NextDefaults.FileImporterIsPresented;
+    public string ContentTypes { get; init; } = NextDefaults.FileImporterContentTypes;
+    public bool AllowsMultiple { get; init; } = NextDefaults.FileImporterAllowsMultiple;
+    public double MaxBytes { get; init; } = NextDefaults.FileImporterMaxBytes;
+    public string AccessibilityText { get; init; } = NextDefaults.FileImporterAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.FileImporterAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.FileImporterAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.FileImporterSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.FileImporterAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.FileImporterAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.FileImporterSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.FileImporterSwipeAllowsFullSwipe;
+    public double Opacity { get; init; } = NextDefaults.FileImporterOpacity;
+    public bool SystemFont { get; init; } = NextDefaults.FileImporterSystemFont;
+    public double LayoutPriority { get; init; } = NextDefaults.FileImporterLayoutPriority;
+    public bool FixedWidth { get; init; } = NextDefaults.FileImporterFixedWidth;
+    public bool RowBackgroundHidden { get; init; } = NextDefaults.FileImporterRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.FileImporterDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.FileImporterDoubleTapActionName;
+    public System.Action<ImportedFile>? Imported { get; init; }
+    public System.Action<string>? Cancelled { get; init; }
+    public System.Action<string>? Failed { get; init; }
+    public System.Action<string>? Dismissed { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.FileImporter(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTFileImporter)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetImported(value => Mounted.Invoke(target, current => ((FileImporter)current.Element).Imported?.Invoke(global::Microsoft.SwiftUI.Next.Elements.ImportedFile.FromNative(value))));
+        native.SetCancelled(value => Mounted.Invoke(target, current => ((FileImporter)current.Element).Cancelled?.Invoke(value)));
+        native.SetFailed(value => Mounted.Invoke(target, current => ((FileImporter)current.Element).Failed?.Invoke(value)));
+        native.SetDismissed(value => Mounted.Invoke(target, current => ((FileImporter)current.Element).Dismissed?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((FileImporter)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((FileImporter)current.Element).DoubleTapped?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTFileImporter)node;
+        var old = previous as FileImporter;
+        if (native.IsPresented != IsPresented)
+            native.IsPresented = IsPresented;
+        if (old is null || old.IsPresented != IsPresented)
+        {
+            changed.Add("isPresented");
+        }
+        if (old is null || old.ContentTypes != ContentTypes)
+        {
+            native.ContentTypes = ContentTypes;
+            changed.Add("contentTypes");
+        }
+        if (old is null || old.AllowsMultiple != AllowsMultiple)
+        {
+            native.AllowsMultiple = AllowsMultiple;
+            changed.Add("allowsMultiple");
+        }
+        if (old is null || old.MaxBytes != MaxBytes)
+        {
+            native.MaxBytes = MaxBytes;
+            changed.Add("maxBytes");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
+        if (old is null || old.Opacity != Opacity)
+        {
+            native.Opacity = Opacity;
+            changed.Add("opacity");
+        }
+        if (old is null || old.SystemFont != SystemFont)
+        {
+            native.SystemFont = SystemFont;
+            changed.Add("systemFont");
+        }
+        if (old is null || old.LayoutPriority != LayoutPriority)
+        {
+            native.LayoutPriority = LayoutPriority;
+            changed.Add("layoutPriority");
+        }
+        if (old is null || old.FixedWidth != FixedWidth)
+        {
+            native.FixedWidth = FixedWidth;
+            changed.Add("fixedWidth");
+        }
+        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
+        {
+            native.RowBackgroundHidden = RowBackgroundHidden;
+            changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTFileImporter)node).SetChildren(children);
 
 }
 

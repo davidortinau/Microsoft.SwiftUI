@@ -27,6 +27,11 @@
     <key>UISceneConfigurations</key>
     <dict/>
   </dict>
+  <!-- The .11 file import sample: Files shows the sample files in Documents under On My iPhone. -->
+  <key>UIFileSharingEnabled</key>
+  <true/>
+  <key>LSSupportsOpeningDocumentsInPlace</key>
+  <true/>
   <key>UIAppFonts</key>
   <array>
     <string>Fonts/Lato-Regular.ttf</string>

@@ -53,6 +53,15 @@ public final class NXTPhotoPick: NSObject {
     @objc public var mimeType: String = ""
 }
 
+@objc(NXTImportedFile)
+@Observable
+public final class NXTImportedFile: NSObject {
+    @objc public var bytes: Data = Data()
+    @objc public var name: String = ""
+    @objc public var contentType: String = ""
+    @objc public var mimeType: String = ""
+}
+
 @objc(NXTScriptResult)
 @Observable
 public final class NXTScriptResult: NSObject {
@@ -865,6 +874,7 @@ public final class NXTList: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var searchPlacement: String = ""
     @objc public var searchKeepsToolbar: Bool = false
     @objc public var dismissKeyboardOnTap: Bool = false
+    @objc public var scrollDismissesKeyboard: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -1236,6 +1246,7 @@ public final class NXTPage: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var searchPlacement: String = ""
     @objc public var searchKeepsToolbar: Bool = false
     @objc public var dismissKeyboardOnTap: Bool = false
+    @objc public var scrollDismissesKeyboard: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -1366,6 +1377,7 @@ public final class NXTForm: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var searchPlacement: String = ""
     @objc public var searchKeepsToolbar: Bool = false
     @objc public var dismissKeyboardOnTap: Bool = false
+    @objc public var scrollDismissesKeyboard: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -3256,6 +3268,7 @@ public final class NXTSurface: NXTNode, NextCommonModel, NextBoxModel, NextPageM
     @objc public var searchPlacement: String = ""
     @objc public var searchKeepsToolbar: Bool = false
     @objc public var dismissKeyboardOnTap: Bool = false
+    @objc public var scrollDismissesKeyboard: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -3568,6 +3581,7 @@ public final class NXTScroll: NXTNode, NextCommonModel, NextPageModel {
     @objc public var searchPlacement: String = ""
     @objc public var searchKeepsToolbar: Bool = false
     @objc public var dismissKeyboardOnTap: Bool = false
+    @objc public var scrollDismissesKeyboard: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -4067,6 +4081,124 @@ private struct NXTPhotosPickerView: View {
         }
         .disabled(!model.isEnabled)
         .accessibilityIdentifier(model.key)
+    }
+}
+
+@objc(NXTFileImporter)
+@Observable
+public final class NXTFileImporter: NXTNode, NextCommonModel {
+    @objc public var isPresented: Bool = false
+    @objc public var contentTypes: String = ""
+    @objc public var allowsMultiple: Bool = false
+    @objc public var maxBytes: Double = 0.0
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @objc public var opacity: Double = 1.0
+    @objc public var systemFont: Bool = false
+    @objc public var layoutPriority: Double = 0.0
+    @objc public var fixedWidth: Bool = false
+    @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
+    @ObservationIgnored var imported: ((NXTImportedFile) -> Void)?
+    @objc(setImported:)
+    public func setImported(_ handler: @escaping (NXTImportedFile) -> Void) {
+        self.imported = handler
+    }
+    @ObservationIgnored var cancelled: ((String) -> Void)?
+    @objc(setCancelled:)
+    public func setCancelled(_ handler: @escaping (String) -> Void) {
+        self.cancelled = handler
+    }
+    @ObservationIgnored var failed: ((String) -> Void)?
+    @objc(setFailed:)
+    public func setFailed(_ handler: @escaping (String) -> Void) {
+        self.failed = handler
+    }
+    @ObservationIgnored var dismissed: ((String) -> Void)?
+    @objc(setDismissed:)
+    public func setDismissed(_ handler: @escaping (String) -> Void) {
+        self.dismissed = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTFileImporterView: View {
+    let model: NXTFileImporter
+    private var presented: Binding<Bool> {
+        Binding(
+            get: { model.isPresented },
+            set: { if !$0 && model.isPresented { model.isPresented = false; model.dismissed?("dismissed") } }
+        )
+    }
+    var body: some View {
+        Group {
+            if let root = model.children.first {
+                nextRender(root)
+            } else {
+                Color.clear
+            }
+        }
+        .fileImporter(isPresented: presented, allowedContentTypes: nextContentTypes(model.contentTypes), allowsMultipleSelection: model.allowsMultiple, onCompletion: { result in
+            nextImportFiles(result, into: model)
+        }, onCancellation: {
+            model.cancelled?("cancelled")
+        })
     }
 }
 
@@ -4850,6 +4982,8 @@ public final class NXTFactory: NSObject {
     public static func dialogAction() -> NXTDialogAction { NXTDialogAction() }
     @objc(photoPick)
     public static func photoPick() -> NXTPhotoPick { NXTPhotoPick() }
+    @objc(importedFile)
+    public static func importedFile() -> NXTImportedFile { NXTImportedFile() }
     @objc(scriptResult)
     public static func scriptResult() -> NXTScriptResult { NXTScriptResult() }
     @objc(swipeAction)
@@ -5022,6 +5156,10 @@ public final class NXTFactory: NSObject {
     public static func photosPicker(key: String) -> NXTPhotosPicker {
         NXTPhotosPicker(key: key)
     }
+    @objc(fileImporterWithKey:)
+    public static func fileImporter(key: String) -> NXTFileImporter {
+        NXTFileImporter(key: key)
+    }
     @objc(webViewWithKey:)
     public static func webView(key: String) -> NXTWebView {
         NXTWebView(key: key)
@@ -5104,6 +5242,7 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTAlert: return AnyView(NXTAlertView(model: model).nextCommon(model))
     case let model as NXTMenu: return AnyView(NXTMenuView(model: model).nextCommon(model))
     case let model as NXTPhotosPicker: return AnyView(NXTPhotosPickerView(model: model).nextCommon(model))
+    case let model as NXTFileImporter: return AnyView(NXTFileImporterView(model: model).nextCommon(model))
     case let model as NXTWebView: return AnyView(NXTWebViewView(model: model).nextCommon(model))
     case let model as NXTTextEditor: return AnyView(NXTTextEditorView(model: model).nextCommon(model))
     case let model as NXTHScroll: return AnyView(NXTHScrollView(model: model).nextCommon(model))

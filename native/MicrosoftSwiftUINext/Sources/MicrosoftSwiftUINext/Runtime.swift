@@ -2,6 +2,7 @@ import Foundation
 import ImageIO
 import PhotosUI
 import SwiftUI
+import UniformTypeIdentifiers
 import WebKit
 
 @objc(NXTNode)
@@ -203,6 +204,16 @@ func nextDetents(_ value: String) -> Set<PresentationDetent> {
 
 func nextVisibility(_ value: String) -> Visibility {
     value == "visible" ? .visible : value == "hidden" ? .hidden : .automatic
+}
+
+/// "immediately", "interactively", or "never". Any other value is the system default.
+func nextKeyboardDismissMode(_ value: String) -> ScrollDismissesKeyboardMode {
+    switch value {
+    case "immediately": return .immediately
+    case "interactively": return .interactively
+    case "never": return .never
+    default: return .automatic
+    }
 }
 
 extension View {
@@ -712,6 +723,7 @@ protocol NextPageModel: AnyObject {
     var navigationSubtitle: String { get }
     var searchEnabled: Bool { get }
     var dismissKeyboardOnTap: Bool { get }
+    var scrollDismissesKeyboard: String { get }
     var searchText: String { get set }
     var searchPrompt: String { get }
     var searchTokens: [NXTSearchToken] { get set }
@@ -872,10 +884,12 @@ struct NextPageModifier: ViewModifier {
             .nextIf(page.searchEnabled) { $0.modifier(NextSearchModifier(page: page)) }
             .nextNavigationSubtitle(page.navigationSubtitle)
             .nextIf(page.dismissKeyboardOnTap) { $0.modifier(NextKeyboardTapModifier()) }
+            .nextIf(!page.scrollDismissesKeyboard.isEmpty) { $0.scrollDismissesKeyboard(nextKeyboardDismissMode(page.scrollDismissesKeyboard)) }
         #else
         content
             .nextIf(page.searchEnabled) { $0.modifier(NextSearchModifier(page: page)) }
             .nextNavigationSubtitle(page.navigationSubtitle)
+            .nextIf(!page.scrollDismissesKeyboard.isEmpty) { $0.scrollDismissesKeyboard(nextKeyboardDismissMode(page.scrollDismissesKeyboard)) }
         #endif
     }
 }
@@ -1034,6 +1048,78 @@ func nextLoadPhoto(_ item: PhotosPickerItem, into model: NXTPhotosPicker) {
             model.picked?(pick)
         } catch {
             model.failed?(error.localizedDescription)
+        }
+    }
+}
+
+// MARK: FileImporter
+
+/// UTType identifiers separated by ";". An empty or unknown list allows every file.
+func nextContentTypes(_ list: String) -> [UTType] {
+    let types = list.split(separator: ";").compactMap { UTType(String($0).trimmingCharacters(in: .whitespaces)) }
+    return types.isEmpty ? [.item] : types
+}
+
+enum NextImportOutcome: Sendable {
+    case file(Data, name: String, contentType: String, mimeType: String)
+    case failure(String)
+}
+
+/// Reads one picked file off the main thread, inside its security scope. The error codes are
+/// the source codes: "accessDenied", "readFailed", and "tooLarge" (more than `limit` bytes).
+nonisolated func nextReadImportedFile(_ url: URL, limit: Int?) async -> NextImportOutcome {
+    let scoped = url.startAccessingSecurityScopedResource()
+    defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+    var coordinationError: NSError?
+    var data: Data?
+    NSFileCoordinator().coordinate(readingItemAt: url, options: [], error: &coordinationError) { coordinated in
+        guard let reader = try? FileHandle(forReadingFrom: coordinated) else { return }
+        defer { try? reader.close() }
+        let read = limit.map { limit in Result { try reader.read(upToCount: limit + 1) } } ?? Result { try reader.readToEnd() }
+        if case let .success(bytes) = read { data = bytes ?? Data() }
+    }
+    guard coordinationError == nil, let data else { return .failure(scoped ? "readFailed" : "accessDenied") }
+    if let limit, data.count > limit { return .failure("tooLarge") }
+    let type = UTType(filenameExtension: url.pathExtension)
+    return .file(data, name: url.lastPathComponent, contentType: type?.identifier ?? "", mimeType: type?.preferredMIMEType ?? "")
+}
+
+/// Sends one `imported` event for each picked file, in order, or one `failed` event for a file
+/// that cannot be read. A close without a file is `cancelled`, never an empty import.
+@MainActor
+func nextImportFiles(_ result: Result<[URL], Error>, into model: NXTFileImporter) {
+    let urls: [URL]
+    switch result {
+    case .success(let picked):
+        urls = picked
+    case .failure(let error):
+        let failure = error as NSError
+        if failure.domain == NSCocoaErrorDomain && failure.code == NSUserCancelledError {
+            model.cancelled?("cancelled")
+        } else {
+            model.failed?("readFailed")
+        }
+        return
+    }
+    guard !urls.isEmpty else {
+        model.cancelled?("cancelled")
+        return
+    }
+    // A value that is not finite or is too large for Int means no limit (Int(Double) traps on these).
+    let limit = model.maxBytes > 0 && model.maxBytes < Double(Int32.max) * 1024 ? Int(model.maxBytes) : nil
+    Task { @MainActor in
+        for url in urls {
+            switch await nextReadImportedFile(url, limit: limit) {
+            case let .file(data, name, contentType, mimeType):
+                let file = NXTImportedFile()
+                file.bytes = data
+                file.name = name
+                file.contentType = contentType
+                file.mimeType = mimeType
+                model.imported?(file)
+            case let .failure(code):
+                model.failed?(code)
+            }
         }
     }
 }

@@ -108,6 +108,24 @@ interface NXTPhotoPick
 
 [BaseType(typeof(NSObject))]
 [DisableDefaultCtor]
+interface NXTImportedFile
+{
+    [Export("bytes")]
+    NSData Bytes { get; set; }
+
+    [Export("name")]
+    string Name { get; set; }
+
+    [Export("contentType")]
+    string ContentType { get; set; }
+
+    [Export("mimeType")]
+    string MimeType { get; set; }
+
+}
+
+[BaseType(typeof(NSObject))]
+[DisableDefaultCtor]
 interface NXTScriptResult
 {
     [Export("request")]
@@ -1031,6 +1049,9 @@ interface NXTList
     [Export("dismissKeyboardOnTap")]
     bool DismissKeyboardOnTap { get; set; }
 
+    [Export("scrollDismissesKeyboard")]
+    string ScrollDismissesKeyboard { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -1448,6 +1469,9 @@ interface NXTPage
     [Export("dismissKeyboardOnTap")]
     bool DismissKeyboardOnTap { get; set; }
 
+    [Export("scrollDismissesKeyboard")]
+    string ScrollDismissesKeyboard { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -1609,6 +1633,9 @@ interface NXTForm
 
     [Export("dismissKeyboardOnTap")]
     bool DismissKeyboardOnTap { get; set; }
+
+    [Export("scrollDismissesKeyboard")]
+    string ScrollDismissesKeyboard { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -3506,6 +3533,9 @@ interface NXTSurface
     [Export("dismissKeyboardOnTap")]
     bool DismissKeyboardOnTap { get; set; }
 
+    [Export("scrollDismissesKeyboard")]
+    string ScrollDismissesKeyboard { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -3820,6 +3850,9 @@ interface NXTScroll
 
     [Export("dismissKeyboardOnTap")]
     bool DismissKeyboardOnTap { get; set; }
+
+    [Export("scrollDismissesKeyboard")]
+    string ScrollDismissesKeyboard { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -4171,6 +4204,96 @@ interface NXTPhotosPicker
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTFileImporter
+{
+    [Export("isPresented")]
+    bool IsPresented { get; set; }
+
+    [Export("contentTypes")]
+    string ContentTypes { get; set; }
+
+    [Export("allowsMultiple")]
+    bool AllowsMultiple { get; set; }
+
+    [Export("maxBytes")]
+    double MaxBytes { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
+    [Export("setImported:")]
+    void SetImported(Action<NXTImportedFile> handler);
+
+    [Export("setCancelled:")]
+    void SetCancelled(Action<string> handler);
+
+    [Export("setFailed:")]
+    void SetFailed(Action<string> handler);
+
+    [Export("setDismissed:")]
+    void SetDismissed(Action<string> handler);
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
 
 }
 
@@ -4945,6 +5068,9 @@ interface NXTFactory
     [Static, Export("photoPick")]
     NXTPhotoPick PhotoPick();
 
+    [Static, Export("importedFile")]
+    NXTImportedFile ImportedFile();
+
     [Static, Export("scriptResult")]
     NXTScriptResult ScriptResult();
 
@@ -5079,6 +5205,9 @@ interface NXTFactory
 
     [Static, Export("photosPickerWithKey:")]
     NXTPhotosPicker PhotosPicker(string key);
+
+    [Static, Export("fileImporterWithKey:")]
+    NXTFileImporter FileImporter(string key);
 
     [Static, Export("webViewWithKey:")]
     NXTWebView WebView(string key);

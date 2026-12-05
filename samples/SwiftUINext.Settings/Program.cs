@@ -67,6 +67,14 @@ public static class Program
             GC.KeepAlive(p10);
             return;
         }
+        // -NextScreen p11 shows the .11 SentenceStudio items (file import, scroll closes the keyboard).
+        if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "p11")
+        {
+            var p11 = new Parity11Screen();
+            NextApplication.Run(p11.Root);
+            GC.KeepAlive(p11);
+            return;
+        }
         if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "web")
         {
             var web = new WebScreen();
