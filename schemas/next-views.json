@@ -1868,6 +1868,8 @@
         "                }",
         "            }",
         "            .hidden(tab.hidden)",
+        "            // SwiftUI .badge(Int): 0 shows no badge. NaN, negative, and large values are clamped.",
+        "            .badge(tab.badgeCount > 0 ? Int(min(tab.badgeCount, 99_999)) : 0)",
         "            .accessibilityIdentifier(tab.key)",
         "        }",
         "    }",
@@ -1906,6 +1908,11 @@
           "name": "hidden",
           "type": "bool",
           "default": false
+        },
+        {
+          "name": "badgeCount",
+          "type": "double",
+          "default": 0.0
         }
       ],
       "children": true,
@@ -3513,6 +3520,94 @@
         ".nextIf(model.placement == \"inset\") { $0.safeAreaInset(edge: edge, spacing: 0) { banner } }",
         ".nextIf(model.placement != \"inset\") { $0.overlay(alignment: model.edge == \"top\" ? .top : .bottom) { banner } }",
         ".animation(.easeInOut(duration: 0.25), value: model.isPresented)"
+      ]
+    },
+    {
+      "name": "BlockingOverlay",
+      "children": true,
+      "properties": [
+        {
+          "name": "isPresented",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "cancelTitle",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "cancelIdentifier",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "scrimOpacity",
+          "type": "double",
+          "default": 0.6
+        }
+      ],
+      "events": [
+        {
+          "name": "cancelled",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "// The content stays in place but takes no touches and is hidden from VoiceOver while the",
+        "// overlay shows. A tap on the scrim does nothing: only C# (or the Cancel button) ends the wait.",
+        "@ViewBuilder private var card: some View {",
+        "    if model.isPresented {",
+        "        ZStack {",
+        "            Color.black.opacity(min(max(model.scrimOpacity, 0), 1))",
+        "                .ignoresSafeArea()",
+        "                .contentShape(Rectangle())",
+        "                .onTapGesture {}",
+        "                .accessibilityHidden(true)",
+        "            VStack(spacing: 12) {",
+        "                ProgressView()",
+        "                    .progressViewStyle(.circular)",
+        "                    .tint(.white)",
+        "                    .accessibilityLabel(model.status)",
+        "                    .accessibilityIdentifier(model.key + \".spinner\")",
+        "                if !model.status.isEmpty {",
+        "                    Text(model.status)",
+        "                        .foregroundStyle(.white)",
+        "                        .multilineTextAlignment(.center)",
+        "                        .accessibilityIdentifier(model.key + \".status\")",
+        "                }",
+        "                if !model.cancelTitle.isEmpty {",
+        "                    Button(model.cancelTitle) { model.cancelled?(\"cancel\") }",
+        "                        .buttonStyle(.bordered)",
+        "                        .tint(.white)",
+        "                        .accessibilityIdentifier(model.cancelIdentifier.isEmpty ? model.key + \".cancel\" : model.cancelIdentifier)",
+        "                }",
+        "            }",
+        "            .padding(24)",
+        "            .accessibilityElement(children: .contain)",
+        "            .accessibilityAddTraits(.isModal)",
+        "            .accessibilityIdentifier(model.key)",
+        "        }",
+        "        .transition(.opacity)",
+        "    }",
+        "}"
+      ],
+      "body": [
+        "ZStack {",
+        "    ZStack {",
+        "        ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "    }",
+        "    .allowsHitTesting(!model.isPresented)",
+        "    .accessibilityHidden(model.isPresented)",
+        "    card",
+        "}",
+        ".frame(maxWidth: .infinity, maxHeight: .infinity)",
+        ".animation(.easeInOut(duration: 0.2), value: model.isPresented)"
       ]
     },
     {

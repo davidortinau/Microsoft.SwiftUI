@@ -2164,6 +2164,8 @@ private struct NXTTabsView: View {
                     }
                 }
                 .hidden(tab.hidden)
+                // SwiftUI .badge(Int): 0 shows no badge. NaN, negative, and large values are clamped.
+                .badge(tab.badgeCount > 0 ? Int(min(tab.badgeCount, 99_999)) : 0)
                 .accessibilityIdentifier(tab.key)
             }
         }
@@ -2187,6 +2189,7 @@ public final class NXTTab: NXTNode, NextCommonModel {
     @objc public var symbol: String = ""
     @objc public var role: String = ""
     @objc public var hidden: Bool = false
+    @objc public var badgeCount: Double = 0.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -4696,6 +4699,139 @@ private struct NXTToastView: View {
     }
 }
 
+@objc(NXTBlockingOverlay)
+@Observable
+public final class NXTBlockingOverlay: NXTNode, NextCommonModel {
+    @objc public var isPresented: Bool = false
+    @objc public var status: String = ""
+    @objc public var cancelTitle: String = ""
+    @objc public var cancelIdentifier: String = ""
+    @objc public var scrimOpacity: Double = 0.6
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @objc public var opacity: Double = 1.0
+    @objc public var systemFont: Bool = false
+    @objc public var layoutPriority: Double = 0.0
+    @objc public var fixedWidth: Bool = false
+    @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
+    @ObservationIgnored var cancelled: ((String) -> Void)?
+    @objc(setCancelled:)
+    public func setCancelled(_ handler: @escaping (String) -> Void) {
+        self.cancelled = handler
+    }
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTBlockingOverlayView: View {
+    let model: NXTBlockingOverlay
+    // The content stays in place but takes no touches and is hidden from VoiceOver while the
+    // overlay shows. A tap on the scrim does nothing: only C# (or the Cancel button) ends the wait.
+    @ViewBuilder private var card: some View {
+        if model.isPresented {
+            ZStack {
+                Color.black.opacity(min(max(model.scrimOpacity, 0), 1))
+                    .ignoresSafeArea()
+                    .contentShape(Rectangle())
+                    .onTapGesture {}
+                    .accessibilityHidden(true)
+                VStack(spacing: 12) {
+                    ProgressView()
+                        .progressViewStyle(.circular)
+                        .tint(.white)
+                        .accessibilityLabel(model.status)
+                        .accessibilityIdentifier(model.key + ".spinner")
+                    if !model.status.isEmpty {
+                        Text(model.status)
+                            .foregroundStyle(.white)
+                            .multilineTextAlignment(.center)
+                            .accessibilityIdentifier(model.key + ".status")
+                    }
+                    if !model.cancelTitle.isEmpty {
+                        Button(model.cancelTitle) { model.cancelled?("cancel") }
+                            .buttonStyle(.bordered)
+                            .tint(.white)
+                            .accessibilityIdentifier(model.cancelIdentifier.isEmpty ? model.key + ".cancel" : model.cancelIdentifier)
+                    }
+                }
+                .padding(24)
+                .accessibilityElement(children: .contain)
+                .accessibilityAddTraits(.isModal)
+                .accessibilityIdentifier(model.key)
+            }
+            .transition(.opacity)
+        }
+    }
+    var body: some View {
+        ZStack {
+            ZStack {
+                ForEach(model.children, id: \.key) { child in nextRender(child) }
+            }
+            .allowsHitTesting(!model.isPresented)
+            .accessibilityHidden(model.isPresented)
+            card
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .animation(.easeInOut(duration: 0.2), value: model.isPresented)
+    }
+}
+
 @objc(NXTBottomInset)
 @Observable
 public final class NXTBottomInset: NXTNode, NextCommonModel {
@@ -5220,6 +5356,10 @@ public final class NXTFactory: NSObject {
     public static func toast(key: String) -> NXTToast {
         NXTToast(key: key)
     }
+    @objc(blockingOverlayWithKey:)
+    public static func blockingOverlay(key: String) -> NXTBlockingOverlay {
+        NXTBlockingOverlay(key: key)
+    }
     @objc(bottomInsetWithKey:)
     public static func bottomInset(key: String) -> NXTBottomInset {
         NXTBottomInset(key: key)
@@ -5288,6 +5428,7 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTHScroll: return AnyView(NXTHScrollView(model: model).nextCommon(model))
     case let model as NXTFitStack: return AnyView(NXTFitStackView(model: model).nextCommon(model))
     case let model as NXTToast: return AnyView(NXTToastView(model: model).nextCommon(model))
+    case let model as NXTBlockingOverlay: return AnyView(NXTBlockingOverlayView(model: model).nextCommon(model))
     case let model as NXTBottomInset: return AnyView(NXTBottomInsetView(model: model).nextCommon(model))
     case let model as NXTWaveform: return AnyView(NXTWaveformView(model: model).nextCommon(model))
     case let model as NXTFlow: return AnyView(NXTFlowView(model: model).nextCommon(model))

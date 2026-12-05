@@ -91,6 +91,14 @@ public static class Program
             GC.KeepAlive(p13);
             return;
         }
+        // -NextScreen p14 shows the .14 SentenceStudio items (Form button hit area, tab badge, blocking overlay).
+        if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "p14")
+        {
+            var p14 = new Parity14Screen();
+            NextApplication.Run(p14.Root);
+            GC.KeepAlive(p14);
+            return;
+        }
         if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "web")
         {
             var web = new WebScreen();

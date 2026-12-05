@@ -643,6 +643,7 @@ public static class NextDefaults
     public static string TabSymbol => "";
     public static string TabRole => "";
     public static bool TabHidden => false;
+    public static double TabBadgeCount => 0.0;
     public static string TabAccessibilityText => "";
     public static bool TabAccessibilitySelected => false;
     public static bool TabAccessibilityHidden => false;
@@ -1240,6 +1241,26 @@ public static class NextDefaults
     public static bool ToastRowBackgroundHidden => false;
     public static bool ToastDoubleTapEnabled => false;
     public static string ToastDoubleTapActionName => "";
+    public static bool BlockingOverlayIsPresented => false;
+    public static string BlockingOverlayStatus => "";
+    public static string BlockingOverlayCancelTitle => "";
+    public static string BlockingOverlayCancelIdentifier => "";
+    public static double BlockingOverlayScrimOpacity => 0.6;
+    public static string BlockingOverlayAccessibilityText => "";
+    public static bool BlockingOverlayAccessibilitySelected => false;
+    public static bool BlockingOverlayAccessibilityHidden => false;
+    public static string BlockingOverlaySpeechLanguage => "";
+    public static string BlockingOverlayAnnouncement => "";
+    public static double BlockingOverlayAnnouncementRequest => 0.0;
+    public static SwipeAction[] BlockingOverlaySwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool BlockingOverlaySwipeAllowsFullSwipe => false;
+    public static double BlockingOverlayOpacity => 1.0;
+    public static bool BlockingOverlaySystemFont => false;
+    public static double BlockingOverlayLayoutPriority => 0.0;
+    public static bool BlockingOverlayFixedWidth => false;
+    public static bool BlockingOverlayRowBackgroundHidden => false;
+    public static bool BlockingOverlayDoubleTapEnabled => false;
+    public static string BlockingOverlayDoubleTapActionName => "";
     public static double BottomInsetSpacing => 0.0;
     public static string BottomInsetBackgroundLight => "";
     public static string BottomInsetBackgroundDark => "";
@@ -5763,6 +5784,7 @@ public sealed class Tab : Element
     public string Symbol { get; init; } = NextDefaults.TabSymbol;
     public string Role { get; init; } = NextDefaults.TabRole;
     public bool Hidden { get; init; } = NextDefaults.TabHidden;
+    public double BadgeCount { get; init; } = NextDefaults.TabBadgeCount;
     public string AccessibilityText { get; init; } = NextDefaults.TabAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.TabAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.TabAccessibilityHidden;
@@ -5816,6 +5838,11 @@ public sealed class Tab : Element
         {
             native.Hidden = Hidden;
             changed.Add("hidden");
+        }
+        if (old is null || old.BadgeCount != BadgeCount)
+        {
+            native.BadgeCount = BadgeCount;
+            changed.Add("badgeCount");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -10127,6 +10154,158 @@ public sealed class Toast : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTToast)node).SetChildren(children);
+
+}
+
+public sealed class BlockingOverlay : Element
+{
+    public BlockingOverlay(string key) : base(key) { }
+
+    public bool IsPresented { get; init; } = NextDefaults.BlockingOverlayIsPresented;
+    public string Status { get; init; } = NextDefaults.BlockingOverlayStatus;
+    public string CancelTitle { get; init; } = NextDefaults.BlockingOverlayCancelTitle;
+    public string CancelIdentifier { get; init; } = NextDefaults.BlockingOverlayCancelIdentifier;
+    public double ScrimOpacity { get; init; } = NextDefaults.BlockingOverlayScrimOpacity;
+    public string AccessibilityText { get; init; } = NextDefaults.BlockingOverlayAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.BlockingOverlayAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.BlockingOverlayAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.BlockingOverlaySpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.BlockingOverlayAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.BlockingOverlayAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.BlockingOverlaySwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.BlockingOverlaySwipeAllowsFullSwipe;
+    public double Opacity { get; init; } = NextDefaults.BlockingOverlayOpacity;
+    public bool SystemFont { get; init; } = NextDefaults.BlockingOverlaySystemFont;
+    public double LayoutPriority { get; init; } = NextDefaults.BlockingOverlayLayoutPriority;
+    public bool FixedWidth { get; init; } = NextDefaults.BlockingOverlayFixedWidth;
+    public bool RowBackgroundHidden { get; init; } = NextDefaults.BlockingOverlayRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.BlockingOverlayDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.BlockingOverlayDoubleTapActionName;
+    public System.Action<string>? Cancelled { get; init; }
+    public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.BlockingOverlay(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTBlockingOverlay)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetCancelled(value => Mounted.Invoke(target, current => ((BlockingOverlay)current.Element).Cancelled?.Invoke(value)));
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((BlockingOverlay)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((BlockingOverlay)current.Element).DoubleTapped?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTBlockingOverlay)node;
+        var old = previous as BlockingOverlay;
+        if (old is null || old.IsPresented != IsPresented)
+        {
+            native.IsPresented = IsPresented;
+            changed.Add("isPresented");
+        }
+        if (old is null || old.Status != Status)
+        {
+            native.Status = Status;
+            changed.Add("status");
+        }
+        if (old is null || old.CancelTitle != CancelTitle)
+        {
+            native.CancelTitle = CancelTitle;
+            changed.Add("cancelTitle");
+        }
+        if (old is null || old.CancelIdentifier != CancelIdentifier)
+        {
+            native.CancelIdentifier = CancelIdentifier;
+            changed.Add("cancelIdentifier");
+        }
+        if (old is null || old.ScrimOpacity != ScrimOpacity)
+        {
+            native.ScrimOpacity = ScrimOpacity;
+            changed.Add("scrimOpacity");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
+        if (old is null || old.Opacity != Opacity)
+        {
+            native.Opacity = Opacity;
+            changed.Add("opacity");
+        }
+        if (old is null || old.SystemFont != SystemFont)
+        {
+            native.SystemFont = SystemFont;
+            changed.Add("systemFont");
+        }
+        if (old is null || old.LayoutPriority != LayoutPriority)
+        {
+            native.LayoutPriority = LayoutPriority;
+            changed.Add("layoutPriority");
+        }
+        if (old is null || old.FixedWidth != FixedWidth)
+        {
+            native.FixedWidth = FixedWidth;
+            changed.Add("fixedWidth");
+        }
+        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
+        {
+            native.RowBackgroundHidden = RowBackgroundHidden;
+            changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTBlockingOverlay)node).SetChildren(children);
 
 }
 
