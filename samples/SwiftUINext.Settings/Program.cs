@@ -99,6 +99,16 @@ public static class Program
             GC.KeepAlive(p14);
             return;
         }
+        // -NextScreen p15 shows the .15 SentenceStudio items (bootstrap ActionButton FixedWidth, Caption and ActionButton line limits).
+        // -NextScreen p15board shows the Matching board (Surface FlexibleHeight and MaxWidth).
+        var screen15 = Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen");
+        if (screen15 == "p15" || screen15 == "p15board")
+        {
+            var p15 = new Parity15Screen(screen15 == "p15board");
+            NextApplication.Run(p15.Root);
+            GC.KeepAlive(p15);
+            return;
+        }
         if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "web")
         {
             var web = new WebScreen();

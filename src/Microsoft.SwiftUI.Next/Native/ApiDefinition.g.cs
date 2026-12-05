@@ -353,6 +353,9 @@ interface NXTCaption
     [Export("value")]
     string Value { get; set; }
 
+    [Export("lineLimit")]
+    double LineLimit { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -1204,6 +1207,12 @@ interface NXTButton
 
     [Export("frameAlignment")]
     string FrameAlignment { get; set; }
+
+    [Export("maxWidth")]
+    double MaxWidth { get; set; }
+
+    [Export("flexibleHeight")]
+    bool FlexibleHeight { get; set; }
 
     [Export("foregroundLight")]
     string ForegroundLight { get; set; }
@@ -2099,6 +2108,12 @@ interface NXTActionButton
     [Export("borderRadius")]
     double BorderRadius { get; set; }
 
+    [Export("iconSpacing")]
+    double IconSpacing { get; set; }
+
+    [Export("lineLimit")]
+    double LineLimit { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -2203,6 +2218,12 @@ interface NXTActionButton
 
     [Export("frameAlignment")]
     string FrameAlignment { get; set; }
+
+    [Export("maxWidth")]
+    double MaxWidth { get; set; }
+
+    [Export("flexibleHeight")]
+    bool FlexibleHeight { get; set; }
 
     [Export("foregroundLight")]
     string ForegroundLight { get; set; }
@@ -3080,6 +3101,12 @@ interface NXTSheet
     [Export("frameAlignment")]
     string FrameAlignment { get; set; }
 
+    [Export("maxWidth")]
+    double MaxWidth { get; set; }
+
+    [Export("flexibleHeight")]
+    bool FlexibleHeight { get; set; }
+
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
 
@@ -3214,6 +3241,12 @@ interface NXTCover
 
     [Export("frameAlignment")]
     string FrameAlignment { get; set; }
+
+    [Export("maxWidth")]
+    double MaxWidth { get; set; }
+
+    [Export("flexibleHeight")]
+    bool FlexibleHeight { get; set; }
 
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
@@ -3490,6 +3523,12 @@ interface NXTSurface
 
     [Export("frameAlignment")]
     string FrameAlignment { get; set; }
+
+    [Export("maxWidth")]
+    double MaxWidth { get; set; }
+
+    [Export("flexibleHeight")]
+    bool FlexibleHeight { get; set; }
 
     [Export("tabBarHidden")]
     bool TabBarHidden { get; set; }

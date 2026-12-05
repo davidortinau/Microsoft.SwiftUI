@@ -8,7 +8,7 @@ targets:
   SettingsTests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [QuizSettingsTests.swift, NextShellSupport.swift, Slice1Tests.swift, Slice2Tests.swift, StylingTests.swift, ControlsTests.swift, WebTests.swift, VocabTests.swift, ParityTests.swift, Parity10Tests.swift, Parity11Tests.swift, Parity12Tests.swift, Parity13Tests.swift, Parity14Tests.swift]
+    sources: [QuizSettingsTests.swift, NextShellSupport.swift, Slice1Tests.swift, Slice2Tests.swift, StylingTests.swift, ControlsTests.swift, WebTests.swift, VocabTests.swift, ParityTests.swift, Parity10Tests.swift, Parity11Tests.swift, Parity12Tests.swift, Parity13Tests.swift, Parity14Tests.swift, Parity15Tests.swift]
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES

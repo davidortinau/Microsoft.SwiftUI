@@ -182,9 +182,30 @@ extension View {
         }
     }
 
+    /// A Label in a Form or List row gets the row's icon column, and under fixedSize its title gets
+    /// almost no width (one character per line). A bootstrap button or a set spacing draws the
+    /// symbol and the title in an HStack, as the released app does. Other buttons keep the Label.
+    @ViewBuilder func nextIconSpacing(_ spacing: Double, style: String) -> some View {
+        if spacing >= 0 || style == "bootstrap" {
+            labelStyle(NextIconTitleLabelStyle(spacing: spacing >= 0 ? spacing : nil))
+        } else { self }
+    }
+
     /// Applies the tint only when it is set, so an unset value keeps the tint from the Theme.
     @ViewBuilder func nextTint(_ color: Color?) -> some View {
         if let color { tint(color) } else { self }
+    }
+}
+
+/// The symbol and the title side by side, without the icon column of a list row.
+struct NextIconTitleLabelStyle: LabelStyle {
+    let spacing: CGFloat?
+
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: spacing) {
+            configuration.icon
+            configuration.title
+        }
     }
 }
 
@@ -540,6 +561,8 @@ protocol NextBoxModel: AnyObject {
     var minHeight: Double { get }
     var flexibleWidth: Bool { get }
     var frameAlignment: String { get }
+    var maxWidth: Double { get }
+    var flexibleHeight: Bool { get }
 }
 
 /// Properties of the "buttonBox" group: colors for the enabled and disabled states, and the label font.
@@ -635,7 +658,12 @@ struct NextBoxModifier: ViewModifier {
         content
             .padding(EdgeInsets(top: box.paddingTop, leading: box.paddingLeading,
                                 bottom: box.paddingBottom, trailing: box.paddingTrailing))
-            .frame(maxWidth: box.flexibleWidth ? .infinity : nil, minHeight: box.minHeight > 0 ? box.minHeight : nil,
+            // MaxWidth without FlexibleWidth only caps the natural width; frame(maxWidth:) would
+            // also stretch a short box up to the cap.
+            .modifier(NextWidthCap(cap: box.maxWidth > 0 && !box.flexibleWidth ? box.maxWidth : 0))
+            .frame(maxWidth: box.flexibleWidth ? (box.maxWidth > 0 ? box.maxWidth : .infinity) : nil,
+                   minHeight: box.minHeight > 0 ? box.minHeight : nil,
+                   maxHeight: box.flexibleHeight ? .infinity : nil,
                    alignment: nextHorizontalAlignment(box.frameAlignment))
             .background {
                 shape.fill(fill ?? palette.color(box.fillLight, box.fillDark, scheme) ?? .clear)
@@ -646,6 +674,58 @@ struct NextBoxModifier: ViewModifier {
                                    lineWidth: max(0, box.borderWidth))
             }
             .contentShape(shape)
+            // MaxWidth with FlexibleWidth: the box is as wide as offered up to MaxWidth, and that
+            // box is placed at the alignment in the full width (a centered column).
+            .frame(maxWidth: box.maxWidth > 0 && box.flexibleWidth ? .infinity : nil,
+                   alignment: nextHorizontalAlignment(box.frameAlignment))
+    }
+}
+
+/// Proposes at most `cap` points of width and reports the child's own size. A cap of 0 adds no
+/// layout, so boxes without MaxWidth keep their structure and alignment guides.
+struct NextWidthCap: ViewModifier {
+    let cap: Double
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if cap > 0 {
+            NextWidthCapLayout(cap: cap) { content }
+        } else {
+            content
+        }
+    }
+}
+
+struct NextWidthCapLayout: Layout {
+    let cap: Double
+
+    private func capped(_ proposal: ProposedViewSize) -> ProposedViewSize {
+        return ProposedViewSize(width: min(proposal.width ?? cap, cap), height: proposal.height)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let child = subviews.first else { return .zero }
+        let size = child.sizeThatFits(capped(proposal))
+        return CGSize(width: min(size.width, cap), height: size.height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let child = subviews.first else { return }
+        child.place(at: bounds.origin, anchor: .topLeading,
+                    proposal: ProposedViewSize(width: bounds.width, height: bounds.height))
+    }
+
+    // Forward the child's guides (text baselines, list-row separators) so the wrapper is invisible.
+    func explicitAlignment(of guide: HorizontalAlignment, in bounds: CGRect, proposal: ProposedViewSize,
+                           subviews: Subviews, cache: inout ()) -> CGFloat? {
+        guard let child = subviews.first else { return nil }
+        return bounds.minX + child.dimensions(in: ProposedViewSize(width: bounds.width, height: bounds.height))[guide]
+    }
+
+    func explicitAlignment(of guide: VerticalAlignment, in bounds: CGRect, proposal: ProposedViewSize,
+                           subviews: Subviews, cache: inout ()) -> CGFloat? {
+        guard let child = subviews.first else { return nil }
+        return bounds.minY + child.dimensions(in: ProposedViewSize(width: bounds.width, height: bounds.height))[guide]
     }
 }
 

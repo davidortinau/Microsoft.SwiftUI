@@ -289,6 +289,7 @@ private struct NXTTextView: View {
 @Observable
 public final class NXTCaption: NXTNode, NextCommonModel {
     @objc public var value: String = ""
+    @objc public var lineLimit: Double = 0.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -322,6 +323,8 @@ private struct NXTCaptionView: View {
         Text(verbatim: model.value)
             .font(.caption)
             .foregroundStyle(.secondary)
+            .lineLimit(nextLineLimit(model.lineLimit))
+            .truncationMode(.tail)
             .accessibilityIdentifier(model.key)
     }
 }
@@ -1010,6 +1013,8 @@ public final class NXTButton: NXTNode, NextCommonModel, NextBoxModel, NextButton
     @objc public var minHeight: Double = 0.0
     @objc public var flexibleWidth: Bool = false
     @objc public var frameAlignment: String = "leading"
+    @objc public var maxWidth: Double = 0.0
+    @objc public var flexibleHeight: Bool = false
     @objc public var foregroundLight: String = ""
     @objc public var foregroundDark: String = ""
     @objc public var disabledFillLight: String = ""
@@ -1844,6 +1849,8 @@ public final class NXTActionButton: NXTNode, NextCommonModel, NextBoxModel, Next
     @objc public var controlSize: String = "regular"
     @objc public var fullWidth: Bool = false
     @objc public var borderRadius: Double = -1.0
+    @objc public var iconSpacing: Double = -1.0
+    @objc public var lineLimit: Double = 0.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -1879,6 +1886,8 @@ public final class NXTActionButton: NXTNode, NextCommonModel, NextBoxModel, Next
     @objc public var minHeight: Double = 0.0
     @objc public var flexibleWidth: Bool = false
     @objc public var frameAlignment: String = "leading"
+    @objc public var maxWidth: Double = 0.0
+    @objc public var flexibleHeight: Bool = false
     @objc public var foregroundLight: String = ""
     @objc public var foregroundDark: String = ""
     @objc public var disabledFillLight: String = ""
@@ -1925,9 +1934,11 @@ private struct NXTActionButtonView: View {
                     // Icon-only: the toolbar and VoiceOver read the accessibility text, not the symbol name.
                     Label(model.accessibilityText, systemImage: model.symbol).labelStyle(.iconOnly)
                 } else {
-                    Label(model.title, systemImage: model.symbol)
+                    Label(model.title, systemImage: model.symbol).nextIconSpacing(model.iconSpacing, style: model.style)
                 }
             }
+            .lineLimit(nextLineLimit(model.lineLimit))
+            .truncationMode(.tail)
             .frame(maxWidth: model.fullWidth ? .infinity : nil)
             .nextButtonLabel(style: model.style, role: model.role, enabled: model.isEnabled)
         }
@@ -2830,6 +2841,8 @@ public final class NXTSheet: NXTNode, NextCommonModel, NextBoxModel {
     @objc public var minHeight: Double = 0.0
     @objc public var flexibleWidth: Bool = false
     @objc public var frameAlignment: String = "leading"
+    @objc public var maxWidth: Double = 0.0
+    @objc public var flexibleHeight: Bool = false
     @ObservationIgnored var dismissed: ((String) -> Void)?
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
@@ -2973,6 +2986,8 @@ public final class NXTCover: NXTNode, NextCommonModel, NextBoxModel {
     @objc public var minHeight: Double = 0.0
     @objc public var flexibleWidth: Bool = false
     @objc public var frameAlignment: String = "leading"
+    @objc public var maxWidth: Double = 0.0
+    @objc public var flexibleHeight: Bool = false
     @ObservationIgnored var dismissed: ((String) -> Void)?
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
@@ -3293,6 +3308,8 @@ public final class NXTSurface: NXTNode, NextCommonModel, NextBoxModel, NextPageM
     @objc public var minHeight: Double = 0.0
     @objc public var flexibleWidth: Bool = false
     @objc public var frameAlignment: String = "leading"
+    @objc public var maxWidth: Double = 0.0
+    @objc public var flexibleHeight: Bool = false
     @objc public var tabBarHidden: Bool = false
     @objc public var navigationBarBackgroundLight: String = ""
     @objc public var navigationBarBackgroundDark: String = ""

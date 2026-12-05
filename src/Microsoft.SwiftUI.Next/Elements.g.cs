@@ -91,6 +91,7 @@ public static class NextDefaults
     public static bool TextDoubleTapEnabled => false;
     public static string TextDoubleTapActionName => "";
     public static string CaptionValue => "";
+    public static double CaptionLineLimit => 0.0;
     public static string CaptionAccessibilityText => "";
     public static bool CaptionAccessibilitySelected => false;
     public static bool CaptionAccessibilityHidden => false;
@@ -320,6 +321,8 @@ public static class NextDefaults
     public static double ButtonMinHeight => 0.0;
     public static bool ButtonFlexibleWidth => false;
     public static string ButtonFrameAlignment => "leading";
+    public static double ButtonMaxWidth => 0.0;
+    public static bool ButtonFlexibleHeight => false;
     public static string ButtonForegroundLight => "";
     public static string ButtonForegroundDark => "";
     public static string ButtonDisabledFillLight => "";
@@ -557,6 +560,8 @@ public static class NextDefaults
     public static string ActionButtonControlSize => "regular";
     public static bool ActionButtonFullWidth => false;
     public static double ActionButtonBorderRadius => -1.0;
+    public static double ActionButtonIconSpacing => -1.0;
+    public static double ActionButtonLineLimit => 0.0;
     public static string ActionButtonAccessibilityText => "";
     public static bool ActionButtonAccessibilitySelected => false;
     public static bool ActionButtonAccessibilityHidden => false;
@@ -592,6 +597,8 @@ public static class NextDefaults
     public static double ActionButtonMinHeight => 0.0;
     public static bool ActionButtonFlexibleWidth => false;
     public static string ActionButtonFrameAlignment => "leading";
+    public static double ActionButtonMaxWidth => 0.0;
+    public static bool ActionButtonFlexibleHeight => false;
     public static string ActionButtonForegroundLight => "";
     public static string ActionButtonForegroundDark => "";
     public static string ActionButtonDisabledFillLight => "";
@@ -825,6 +832,8 @@ public static class NextDefaults
     public static double SheetMinHeight => 0.0;
     public static bool SheetFlexibleWidth => false;
     public static string SheetFrameAlignment => "leading";
+    public static double SheetMaxWidth => 0.0;
+    public static bool SheetFlexibleHeight => false;
     public static bool CoverDismissDisabled => false;
     public static string CoverAccessibilityText => "";
     public static bool CoverAccessibilitySelected => false;
@@ -861,6 +870,8 @@ public static class NextDefaults
     public static double CoverMinHeight => 0.0;
     public static bool CoverFlexibleWidth => false;
     public static string CoverFrameAlignment => "leading";
+    public static double CoverMaxWidth => 0.0;
+    public static bool CoverFlexibleHeight => false;
     public static string ToolbarItemPlacement => "automatic";
     public static string ToolbarItemAccessibilityText => "";
     public static bool ToolbarItemAccessibilitySelected => false;
@@ -930,6 +941,8 @@ public static class NextDefaults
     public static double SurfaceMinHeight => 0.0;
     public static bool SurfaceFlexibleWidth => false;
     public static string SurfaceFrameAlignment => "leading";
+    public static double SurfaceMaxWidth => 0.0;
+    public static bool SurfaceFlexibleHeight => false;
     public static bool SurfaceTabBarHidden => false;
     public static string SurfaceNavigationBarBackgroundLight => "";
     public static string SurfaceNavigationBarBackgroundDark => "";
@@ -1847,6 +1860,7 @@ public sealed class Caption : Element
     public Caption(string key) : base(key) { }
 
     public string Value { get; init; } = NextDefaults.CaptionValue;
+    public double LineLimit { get; init; } = NextDefaults.CaptionLineLimit;
     public string AccessibilityText { get; init; } = NextDefaults.CaptionAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.CaptionAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.CaptionAccessibilityHidden;
@@ -1883,6 +1897,11 @@ public sealed class Caption : Element
         {
             native.Value = Value;
             changed.Add("value");
+        }
+        if (old is null || old.LineLimit != LineLimit)
+        {
+            native.LineLimit = LineLimit;
+            changed.Add("lineLimit");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -3283,6 +3302,8 @@ public sealed class Button : Element
     public double MinHeight { get; init; } = NextDefaults.ButtonMinHeight;
     public bool FlexibleWidth { get; init; } = NextDefaults.ButtonFlexibleWidth;
     public string FrameAlignment { get; init; } = NextDefaults.ButtonFrameAlignment;
+    public double MaxWidth { get; init; } = NextDefaults.ButtonMaxWidth;
+    public bool FlexibleHeight { get; init; } = NextDefaults.ButtonFlexibleHeight;
     public string ForegroundLight { get; init; } = NextDefaults.ButtonForegroundLight;
     public string ForegroundDark { get; init; } = NextDefaults.ButtonForegroundDark;
     public string DisabledFillLight { get; init; } = NextDefaults.ButtonDisabledFillLight;
@@ -3521,6 +3542,16 @@ public sealed class Button : Element
         {
             native.FrameAlignment = FrameAlignment;
             changed.Add("frameAlignment");
+        }
+        if (old is null || old.MaxWidth != MaxWidth)
+        {
+            native.MaxWidth = MaxWidth;
+            changed.Add("maxWidth");
+        }
+        if (old is null || old.FlexibleHeight != FlexibleHeight)
+        {
+            native.FlexibleHeight = FlexibleHeight;
+            changed.Add("flexibleHeight");
         }
         if (old is null || old.ForegroundLight != ForegroundLight)
         {
@@ -5141,6 +5172,8 @@ public sealed class ActionButton : Element
     public string ControlSize { get; init; } = NextDefaults.ActionButtonControlSize;
     public bool FullWidth { get; init; } = NextDefaults.ActionButtonFullWidth;
     public double BorderRadius { get; init; } = NextDefaults.ActionButtonBorderRadius;
+    public double IconSpacing { get; init; } = NextDefaults.ActionButtonIconSpacing;
+    public double LineLimit { get; init; } = NextDefaults.ActionButtonLineLimit;
     public string AccessibilityText { get; init; } = NextDefaults.ActionButtonAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.ActionButtonAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.ActionButtonAccessibilityHidden;
@@ -5176,6 +5209,8 @@ public sealed class ActionButton : Element
     public double MinHeight { get; init; } = NextDefaults.ActionButtonMinHeight;
     public bool FlexibleWidth { get; init; } = NextDefaults.ActionButtonFlexibleWidth;
     public string FrameAlignment { get; init; } = NextDefaults.ActionButtonFrameAlignment;
+    public double MaxWidth { get; init; } = NextDefaults.ActionButtonMaxWidth;
+    public bool FlexibleHeight { get; init; } = NextDefaults.ActionButtonFlexibleHeight;
     public string ForegroundLight { get; init; } = NextDefaults.ActionButtonForegroundLight;
     public string ForegroundDark { get; init; } = NextDefaults.ActionButtonForegroundDark;
     public string DisabledFillLight { get; init; } = NextDefaults.ActionButtonDisabledFillLight;
@@ -5257,6 +5292,16 @@ public sealed class ActionButton : Element
         {
             native.BorderRadius = BorderRadius;
             changed.Add("borderRadius");
+        }
+        if (old is null || old.IconSpacing != IconSpacing)
+        {
+            native.IconSpacing = IconSpacing;
+            changed.Add("iconSpacing");
+        }
+        if (old is null || old.LineLimit != LineLimit)
+        {
+            native.LineLimit = LineLimit;
+            changed.Add("lineLimit");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -5432,6 +5477,16 @@ public sealed class ActionButton : Element
         {
             native.FrameAlignment = FrameAlignment;
             changed.Add("frameAlignment");
+        }
+        if (old is null || old.MaxWidth != MaxWidth)
+        {
+            native.MaxWidth = MaxWidth;
+            changed.Add("maxWidth");
+        }
+        if (old is null || old.FlexibleHeight != FlexibleHeight)
+        {
+            native.FlexibleHeight = FlexibleHeight;
+            changed.Add("flexibleHeight");
         }
         if (old is null || old.ForegroundLight != ForegroundLight)
         {
@@ -6881,6 +6936,8 @@ public sealed class Sheet : Element
     public double MinHeight { get; init; } = NextDefaults.SheetMinHeight;
     public bool FlexibleWidth { get; init; } = NextDefaults.SheetFlexibleWidth;
     public string FrameAlignment { get; init; } = NextDefaults.SheetFrameAlignment;
+    public double MaxWidth { get; init; } = NextDefaults.SheetMaxWidth;
+    public bool FlexibleHeight { get; init; } = NextDefaults.SheetFlexibleHeight;
     public System.Action<string>? Dismissed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -7094,6 +7151,16 @@ public sealed class Sheet : Element
             native.FrameAlignment = FrameAlignment;
             changed.Add("frameAlignment");
         }
+        if (old is null || old.MaxWidth != MaxWidth)
+        {
+            native.MaxWidth = MaxWidth;
+            changed.Add("maxWidth");
+        }
+        if (old is null || old.FlexibleHeight != FlexibleHeight)
+        {
+            native.FlexibleHeight = FlexibleHeight;
+            changed.Add("flexibleHeight");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -7147,6 +7214,8 @@ public sealed class Cover : Element
     public double MinHeight { get; init; } = NextDefaults.CoverMinHeight;
     public bool FlexibleWidth { get; init; } = NextDefaults.CoverFlexibleWidth;
     public string FrameAlignment { get; init; } = NextDefaults.CoverFrameAlignment;
+    public double MaxWidth { get; init; } = NextDefaults.CoverMaxWidth;
+    public bool FlexibleHeight { get; init; } = NextDefaults.CoverFlexibleHeight;
     public System.Action<string>? Dismissed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -7349,6 +7418,16 @@ public sealed class Cover : Element
         {
             native.FrameAlignment = FrameAlignment;
             changed.Add("frameAlignment");
+        }
+        if (old is null || old.MaxWidth != MaxWidth)
+        {
+            native.MaxWidth = MaxWidth;
+            changed.Add("maxWidth");
+        }
+        if (old is null || old.FlexibleHeight != FlexibleHeight)
+        {
+            native.FlexibleHeight = FlexibleHeight;
+            changed.Add("flexibleHeight");
         }
     }
 
@@ -7651,6 +7730,8 @@ public sealed class Surface : Element
     public double MinHeight { get; init; } = NextDefaults.SurfaceMinHeight;
     public bool FlexibleWidth { get; init; } = NextDefaults.SurfaceFlexibleWidth;
     public string FrameAlignment { get; init; } = NextDefaults.SurfaceFrameAlignment;
+    public double MaxWidth { get; init; } = NextDefaults.SurfaceMaxWidth;
+    public bool FlexibleHeight { get; init; } = NextDefaults.SurfaceFlexibleHeight;
     public bool TabBarHidden { get; init; } = NextDefaults.SurfaceTabBarHidden;
     public string NavigationBarBackgroundLight { get; init; } = NextDefaults.SurfaceNavigationBarBackgroundLight;
     public string NavigationBarBackgroundDark { get; init; } = NextDefaults.SurfaceNavigationBarBackgroundDark;
@@ -7882,6 +7963,16 @@ public sealed class Surface : Element
         {
             native.FrameAlignment = FrameAlignment;
             changed.Add("frameAlignment");
+        }
+        if (old is null || old.MaxWidth != MaxWidth)
+        {
+            native.MaxWidth = MaxWidth;
+            changed.Add("maxWidth");
+        }
+        if (old is null || old.FlexibleHeight != FlexibleHeight)
+        {
+            native.FlexibleHeight = FlexibleHeight;
+            changed.Add("flexibleHeight");
         }
         if (old is null || old.TabBarHidden != TabBarHidden)
         {
