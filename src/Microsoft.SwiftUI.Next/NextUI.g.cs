@@ -135,7 +135,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTMap Map(string key, NXTMapPin[] pins, string selectedId, string resetToken, double centerLatitude, double centerLongitude, double latitudeSpan, double longitudeSpan, double height, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTMap Map(string key, NXTMapPin[] pins, string selectedId, string resetToken, double centerLatitude, double centerLongitude, double latitudeSpan, double longitudeSpan, double height, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(pins);
@@ -170,10 +170,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTText Text(string key, string value, double lineLimit, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTText Text(string key, string value, double lineLimit, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(value);
@@ -200,10 +201,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTCaption Caption(string key, string value, double lineLimit, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTCaption Caption(string key, string value, double lineLimit, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(value);
@@ -230,10 +232,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTTextField TextField(string key, string placeholder, string value, bool isEnabled, string placeholderColorLight, string placeholderColorDark, bool multiline, double minHeight, bool focused, string submitBehavior, string textAlignment, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTTextField TextField(string key, string placeholder, string value, bool isEnabled, string placeholderColorLight, string placeholderColorDark, bool multiline, double minHeight, bool focused, string submitBehavior, string textAlignment, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(placeholder);
@@ -273,10 +276,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTSecureField SecureField(string key, string placeholder, string value, bool isEnabled, bool revealed, string contentType, bool focused, string textAlignment, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTSecureField SecureField(string key, string placeholder, string value, bool isEnabled, bool revealed, string contentType, bool focused, string textAlignment, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(placeholder);
@@ -311,10 +315,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTLabeledContent LabeledContent(string key, string title, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTLabeledContent LabeledContent(string key, string title, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -340,6 +345,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -350,7 +356,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTVStack VStack(string key, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTVStack VStack(string key, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(accessibilityText);
@@ -374,6 +380,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -384,7 +391,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTHStack HStack(string key, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTHStack HStack(string key, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(accessibilityText);
@@ -408,6 +415,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -418,7 +426,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTSpacer Spacer(string key, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTSpacer Spacer(string key, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(accessibilityText);
@@ -442,10 +450,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTSymbol Symbol(string key, string name, string colorLight, string colorDark, double size, double weight, string renderingMode, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTSymbol Symbol(string key, string name, string colorLight, string colorDark, double size, double weight, string renderingMode, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(name);
@@ -479,10 +488,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTList List(string key, string backgroundLight, string backgroundDark, double sectionSpacing, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, double rowInsetTop, double rowInsetLeading, double rowInsetBottom, double rowInsetTrailing, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, string navigationSubtitle, bool searchEnabled, string searchText, string searchPrompt, NXTSearchToken[] searchTokens, NXTSearchToken[] searchSuggestedTokens, string titleDisplayMode, bool themedTitle, string searchPlacement, bool searchKeepsToolbar, bool dismissKeyboardOnTap, string scrollDismissesKeyboard, params NXTNode[] children)
+    public static NXTList List(string key, string backgroundLight, string backgroundDark, double sectionSpacing, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, double rowInsetTop, double rowInsetLeading, double rowInsetBottom, double rowInsetTrailing, bool tabBarHidden, bool tabBarHiddenOnlyInCompactWidth, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, string navigationSubtitle, bool searchEnabled, string searchText, string searchPrompt, NXTSearchToken[] searchTokens, NXTSearchToken[] searchSuggestedTokens, string titleDisplayMode, bool themedTitle, string searchPlacement, bool searchKeepsToolbar, bool dismissKeyboardOnTap, string scrollDismissesKeyboard, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(backgroundLight);
@@ -528,6 +538,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         node.RowBackgroundLight = rowBackgroundLight;
         node.RowBackgroundDark = rowBackgroundDark;
         node.RowSeparator = rowSeparator;
@@ -536,6 +547,7 @@ public static class NextUI
         node.RowInsetBottom = rowInsetBottom;
         node.RowInsetTrailing = rowInsetTrailing;
         node.TabBarHidden = tabBarHidden;
+        node.TabBarHiddenOnlyInCompactWidth = tabBarHiddenOnlyInCompactWidth;
         node.NavigationBarBackgroundLight = navigationBarBackgroundLight;
         node.NavigationBarBackgroundDark = navigationBarBackgroundDark;
         node.NavigationBarColorScheme = navigationBarColorScheme;
@@ -564,7 +576,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTButton Button(string key, string style, string role, string tintLight, string tintDark, bool isEnabled, double borderRadius, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, double maxWidth, bool flexibleHeight, string foregroundLight, string foregroundDark, string disabledFillLight, string disabledFillDark, string disabledBorderLight, string disabledBorderDark, string disabledForegroundLight, string disabledForegroundDark, double disabledOpacity, double pressedOpacity, double fontSize, double fontWeight, bool fontHeading, params NXTNode[] children)
+    public static NXTButton Button(string key, string style, string role, string tintLight, string tintDark, bool isEnabled, double borderRadius, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, double maxWidth, bool flexibleHeight, string foregroundLight, string foregroundDark, string disabledFillLight, string disabledFillDark, string disabledBorderLight, string disabledBorderDark, string disabledForegroundLight, string disabledForegroundDark, double disabledOpacity, double pressedOpacity, double fontSize, double fontWeight, bool fontHeading, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(style);
@@ -614,6 +626,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         node.FillLight = fillLight;
         node.FillDark = fillDark;
         node.BorderLight = borderLight;
@@ -659,7 +672,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTNavigation Navigation(string key, string title, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTNavigation Navigation(string key, string title, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -685,6 +698,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -695,7 +709,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTPage Page(string key, string title, string backgroundLight, string backgroundDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, double rowInsetTop, double rowInsetLeading, double rowInsetBottom, double rowInsetTrailing, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, string navigationSubtitle, bool searchEnabled, string searchText, string searchPrompt, NXTSearchToken[] searchTokens, NXTSearchToken[] searchSuggestedTokens, string titleDisplayMode, bool themedTitle, string searchPlacement, bool searchKeepsToolbar, bool dismissKeyboardOnTap, string scrollDismissesKeyboard, params NXTNode[] children)
+    public static NXTPage Page(string key, string title, string backgroundLight, string backgroundDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, double rowInsetTop, double rowInsetLeading, double rowInsetBottom, double rowInsetTrailing, bool tabBarHidden, bool tabBarHiddenOnlyInCompactWidth, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, string navigationSubtitle, bool searchEnabled, string searchText, string searchPrompt, NXTSearchToken[] searchTokens, NXTSearchToken[] searchSuggestedTokens, string titleDisplayMode, bool themedTitle, string searchPlacement, bool searchKeepsToolbar, bool dismissKeyboardOnTap, string scrollDismissesKeyboard, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -742,6 +756,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         node.RowBackgroundLight = rowBackgroundLight;
         node.RowBackgroundDark = rowBackgroundDark;
         node.RowSeparator = rowSeparator;
@@ -750,6 +765,7 @@ public static class NextUI
         node.RowInsetBottom = rowInsetBottom;
         node.RowInsetTrailing = rowInsetTrailing;
         node.TabBarHidden = tabBarHidden;
+        node.TabBarHiddenOnlyInCompactWidth = tabBarHiddenOnlyInCompactWidth;
         node.NavigationBarBackgroundLight = navigationBarBackgroundLight;
         node.NavigationBarBackgroundDark = navigationBarBackgroundDark;
         node.NavigationBarColorScheme = navigationBarColorScheme;
@@ -778,7 +794,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTForm Form(string key, string title, string backgroundLight, string backgroundDark, string listStyle, double sectionSpacing, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, double rowInsetTop, double rowInsetLeading, double rowInsetBottom, double rowInsetTrailing, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, string navigationSubtitle, bool searchEnabled, string searchText, string searchPrompt, NXTSearchToken[] searchTokens, NXTSearchToken[] searchSuggestedTokens, string titleDisplayMode, bool themedTitle, string searchPlacement, bool searchKeepsToolbar, bool dismissKeyboardOnTap, string scrollDismissesKeyboard, params NXTNode[] children)
+    public static NXTForm Form(string key, string title, string backgroundLight, string backgroundDark, string listStyle, double sectionSpacing, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, double rowInsetTop, double rowInsetLeading, double rowInsetBottom, double rowInsetTrailing, bool tabBarHidden, bool tabBarHiddenOnlyInCompactWidth, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, string navigationSubtitle, bool searchEnabled, string searchText, string searchPrompt, NXTSearchToken[] searchTokens, NXTSearchToken[] searchSuggestedTokens, string titleDisplayMode, bool themedTitle, string searchPlacement, bool searchKeepsToolbar, bool dismissKeyboardOnTap, string scrollDismissesKeyboard, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -828,6 +844,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         node.RowBackgroundLight = rowBackgroundLight;
         node.RowBackgroundDark = rowBackgroundDark;
         node.RowSeparator = rowSeparator;
@@ -836,6 +853,7 @@ public static class NextUI
         node.RowInsetBottom = rowInsetBottom;
         node.RowInsetTrailing = rowInsetTrailing;
         node.TabBarHidden = tabBarHidden;
+        node.TabBarHiddenOnlyInCompactWidth = tabBarHiddenOnlyInCompactWidth;
         node.NavigationBarBackgroundLight = navigationBarBackgroundLight;
         node.NavigationBarBackgroundDark = navigationBarBackgroundDark;
         node.NavigationBarColorScheme = navigationBarColorScheme;
@@ -864,7 +882,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTSection Section(string key, string title, double headerSize, double headerWeight, bool headerHeading, string headerColorLight, string headerColorDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, double rowInsetTop, double rowInsetLeading, double rowInsetBottom, double rowInsetTrailing, params NXTNode[] children)
+    public static NXTSection Section(string key, string title, double headerSize, double headerWeight, bool headerHeading, string headerColorLight, string headerColorDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, string rowBackgroundLight, string rowBackgroundDark, string rowSeparator, double rowInsetTop, double rowInsetLeading, double rowInsetBottom, double rowInsetTrailing, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -900,6 +918,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         node.RowBackgroundLight = rowBackgroundLight;
         node.RowBackgroundDark = rowBackgroundDark;
         node.RowSeparator = rowSeparator;
@@ -917,7 +936,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTToggle Toggle(string key, string title, bool isOn, bool isEnabled, bool labelsHidden, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTToggle Toggle(string key, string title, bool isOn, bool isEnabled, bool labelsHidden, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -946,10 +965,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTSlider Slider(string key, string title, double value, double minimum, double maximum, double step, bool isEnabled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTSlider Slider(string key, string title, double value, double minimum, double maximum, double step, bool isEnabled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -980,10 +1000,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTPicker Picker(string key, string title, NXTPickerOption[] options, string selection, string style, bool isEnabled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTPicker Picker(string key, string title, NXTPickerOption[] options, string selection, string style, bool isEnabled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -1016,10 +1037,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTProgress Progress(string key, string title, double value, double total, string tintLight, string tintDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTProgress Progress(string key, string title, double value, double total, string tintLight, string tintDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -1051,10 +1073,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTActionButton ActionButton(string key, string title, string symbol, bool isEnabled, string style, string role, string tintLight, string tintDark, string controlSize, bool fullWidth, double borderRadius, double iconSpacing, double lineLimit, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, double maxWidth, bool flexibleHeight, string foregroundLight, string foregroundDark, string disabledFillLight, string disabledFillDark, string disabledBorderLight, string disabledBorderDark, string disabledForegroundLight, string disabledForegroundDark, double disabledOpacity, double pressedOpacity, double fontSize, double fontWeight, bool fontHeading)
+    public static NXTActionButton ActionButton(string key, string title, string symbol, bool isEnabled, string style, string role, string tintLight, string tintDark, string controlSize, bool fullWidth, double borderRadius, double iconSpacing, double lineLimit, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, double maxWidth, bool flexibleHeight, string foregroundLight, string foregroundDark, string disabledFillLight, string disabledFillDark, string disabledBorderLight, string disabledBorderDark, string disabledForegroundLight, string disabledForegroundDark, double disabledOpacity, double pressedOpacity, double fontSize, double fontWeight, bool fontHeading)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -1113,6 +1136,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         node.FillLight = fillLight;
         node.FillDark = fillDark;
         node.BorderLight = borderLight;
@@ -1151,7 +1175,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTNavigationStack NavigationStack(string key, bool canGoBack, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTNavigationStack NavigationStack(string key, bool canGoBack, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(accessibilityText);
@@ -1176,6 +1200,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -1186,7 +1211,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTTabs Tabs(string key, string selection, string style, string minimizeBehavior, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTTabs Tabs(string key, string selection, string style, string minimizeBehavior, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(selection);
@@ -1216,6 +1241,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -1226,7 +1252,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTTab Tab(string key, string title, string symbol, string role, bool hidden, double badgeCount, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTTab Tab(string key, string title, string symbol, string role, bool hidden, double badgeCount, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -1258,6 +1284,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -1268,7 +1295,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTSplitView SplitView(string key, string columnVisibility, string preferredCompactColumn, string style, bool sidebarToggleHidden, double sidebarMinWidth, double sidebarIdealWidth, double sidebarMaxWidth, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTSplitView SplitView(string key, string columnVisibility, string preferredCompactColumn, string style, bool sidebarToggleHidden, double sidebarMinWidth, double sidebarIdealWidth, double sidebarMaxWidth, double contentMinWidth, double contentIdealWidth, double contentMaxWidth, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(columnVisibility);
@@ -1287,6 +1314,9 @@ public static class NextUI
         node.SidebarMinWidth = sidebarMinWidth;
         node.SidebarIdealWidth = sidebarIdealWidth;
         node.SidebarMaxWidth = sidebarMaxWidth;
+        node.ContentMinWidth = contentMinWidth;
+        node.ContentIdealWidth = contentIdealWidth;
+        node.ContentMaxWidth = contentMaxWidth;
         node.AccessibilityText = accessibilityText;
         node.AccessibilitySelected = accessibilitySelected;
         node.AccessibilityHidden = accessibilityHidden;
@@ -1302,6 +1332,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -1312,7 +1343,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTTheme Theme(string key, string tintLight, string tintDark, string foregroundLight, string foregroundDark, string backgroundLight, string backgroundDark, string colorScheme, string locale, string dynamicTypeSize, string palette, string fontName, string boldFontName, string headingFontName, string headingBoldFontName, double fontScale, double bodySize, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTTheme Theme(string key, string tintLight, string tintDark, string foregroundLight, string foregroundDark, string backgroundLight, string backgroundDark, string colorScheme, string locale, string dynamicTypeSize, string palette, string fontName, string boldFontName, string headingFontName, string headingBoldFontName, double fontScale, double bodySize, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(tintLight);
@@ -1366,6 +1397,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -1376,7 +1408,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTStyledText StyledText(string key, string value, double size, double weight, double lineHeight, string fontName, string colorLight, string colorDark, bool heading, bool scaled, bool strikethrough, bool underline, double lineLimit, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTStyledText StyledText(string key, string value, double size, double weight, double lineHeight, string fontName, string colorLight, string colorDark, bool heading, bool scaled, bool strikethrough, bool underline, double lineLimit, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(value);
@@ -1416,10 +1448,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTGauge Gauge(string key, double value, double minimum, double maximum, string title, string valueLabel, string style, double size, double lineWidth, string tintLight, string tintDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTGauge Gauge(string key, double value, double minimum, double maximum, string title, string valueLabel, string style, double size, double lineWidth, string tintLight, string tintDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -1458,10 +1491,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTByteImage ByteImage(string key, NSData data, string contentMode, double width, double height, double cornerRadius, string placeholderSymbol, bool zoomable, string label, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTByteImage ByteImage(string key, NSData data, string contentMode, double width, double height, double cornerRadius, string placeholderSymbol, bool zoomable, string label, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(data);
@@ -1497,10 +1531,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTSheet Sheet(string key, string detents, string dragIndicator, bool dismissDisabled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, double maxWidth, bool flexibleHeight, params NXTNode[] children)
+    public static NXTSheet Sheet(string key, string detents, string dragIndicator, bool dismissDisabled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, double maxWidth, bool flexibleHeight, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(detents);
@@ -1537,6 +1572,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         node.FillLight = fillLight;
         node.FillDark = fillDark;
         node.BorderLight = borderLight;
@@ -1569,7 +1605,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTCover Cover(string key, bool dismissDisabled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, double maxWidth, bool flexibleHeight, params NXTNode[] children)
+    public static NXTCover Cover(string key, bool dismissDisabled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, double maxWidth, bool flexibleHeight, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(accessibilityText);
@@ -1602,6 +1638,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         node.FillLight = fillLight;
         node.FillDark = fillDark;
         node.BorderLight = borderLight;
@@ -1634,7 +1671,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTToolbarItem ToolbarItem(string key, string placement, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTToolbarItem ToolbarItem(string key, string placement, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(placement);
@@ -1660,6 +1697,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -1670,7 +1708,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTToolbar Toolbar(string key, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTToolbar Toolbar(string key, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(accessibilityText);
@@ -1694,6 +1732,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -1704,7 +1743,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTSurface Surface(string key, string axis, double spacing, string alignment, string title, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, double maxWidth, bool flexibleHeight, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, string navigationSubtitle, bool searchEnabled, string searchText, string searchPrompt, NXTSearchToken[] searchTokens, NXTSearchToken[] searchSuggestedTokens, string titleDisplayMode, bool themedTitle, string searchPlacement, bool searchKeepsToolbar, bool dismissKeyboardOnTap, string scrollDismissesKeyboard, params NXTNode[] children)
+    public static NXTSurface Surface(string key, string axis, double spacing, string alignment, string title, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, double maxWidth, bool flexibleHeight, bool tabBarHidden, bool tabBarHiddenOnlyInCompactWidth, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, string navigationSubtitle, bool searchEnabled, string searchText, string searchPrompt, NXTSearchToken[] searchTokens, NXTSearchToken[] searchSuggestedTokens, string titleDisplayMode, bool themedTitle, string searchPlacement, bool searchKeepsToolbar, bool dismissKeyboardOnTap, string scrollDismissesKeyboard, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(axis);
@@ -1757,6 +1796,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         node.FillLight = fillLight;
         node.FillDark = fillDark;
         node.BorderLight = borderLight;
@@ -1780,6 +1820,7 @@ public static class NextUI
         node.MaxWidth = maxWidth;
         node.FlexibleHeight = flexibleHeight;
         node.TabBarHidden = tabBarHidden;
+        node.TabBarHiddenOnlyInCompactWidth = tabBarHiddenOnlyInCompactWidth;
         node.NavigationBarBackgroundLight = navigationBarBackgroundLight;
         node.NavigationBarBackgroundDark = navigationBarBackgroundDark;
         node.NavigationBarColorScheme = navigationBarColorScheme;
@@ -1808,7 +1849,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTCircle Circle(string key, double diameter, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTCircle Circle(string key, double diameter, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(fillLight);
@@ -1842,6 +1883,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -1852,7 +1894,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTVGrid VGrid(string key, double columns, double minimumWidth, double spacing, double rowSpacing, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTVGrid VGrid(string key, double columns, double minimumWidth, double spacing, double rowSpacing, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(accessibilityText);
@@ -1880,6 +1922,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -1890,7 +1933,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTScroll Scroll(string key, string title, double spacing, double padding, string backgroundLight, string backgroundDark, string scrollTarget, string scrollAnchor, double scrollRequest, bool scrollAnimated, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, string navigationSubtitle, bool searchEnabled, string searchText, string searchPrompt, NXTSearchToken[] searchTokens, NXTSearchToken[] searchSuggestedTokens, string titleDisplayMode, bool themedTitle, string searchPlacement, bool searchKeepsToolbar, bool dismissKeyboardOnTap, string scrollDismissesKeyboard, params NXTNode[] children)
+    public static NXTScroll Scroll(string key, string title, double spacing, double padding, string backgroundLight, string backgroundDark, string scrollTarget, string scrollAnchor, double scrollRequest, bool scrollAnimated, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, bool tabBarHidden, bool tabBarHiddenOnlyInCompactWidth, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, string navigationSubtitle, bool searchEnabled, string searchText, string searchPrompt, NXTSearchToken[] searchTokens, NXTSearchToken[] searchSuggestedTokens, string titleDisplayMode, bool themedTitle, string searchPlacement, bool searchKeepsToolbar, bool dismissKeyboardOnTap, string scrollDismissesKeyboard, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -1942,7 +1985,9 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         node.TabBarHidden = tabBarHidden;
+        node.TabBarHiddenOnlyInCompactWidth = tabBarHiddenOnlyInCompactWidth;
         node.NavigationBarBackgroundLight = navigationBarBackgroundLight;
         node.NavigationBarBackgroundDark = navigationBarBackgroundDark;
         node.NavigationBarColorScheme = navigationBarColorScheme;
@@ -1971,7 +2016,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTConfirmationDialog ConfirmationDialog(string key, string title, string message, bool isPresented, NXTDialogAction[] actions, bool titleVisible, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTConfirmationDialog ConfirmationDialog(string key, string title, string message, bool isPresented, NXTDialogAction[] actions, bool titleVisible, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -2003,6 +2048,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -2013,7 +2059,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTAlert Alert(string key, string title, string message, bool isPresented, NXTDialogAction[] actions, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTAlert Alert(string key, string title, string message, bool isPresented, NXTDialogAction[] actions, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -2044,6 +2090,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -2054,7 +2101,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTMenu Menu(string key, string title, string symbol, bool iconOnly, bool isEnabled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTMenu Menu(string key, string title, string symbol, bool iconOnly, bool isEnabled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -2084,6 +2131,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -2094,7 +2142,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTPhotosPicker PhotosPicker(string key, string title, string symbol, bool isEnabled, string style, double borderRadius, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTPhotosPicker PhotosPicker(string key, string title, string symbol, bool isEnabled, string style, double borderRadius, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(title);
@@ -2126,10 +2174,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTFileImporter FileImporter(string key, bool isPresented, string contentTypes, bool allowsMultiple, double maxBytes, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTFileImporter FileImporter(string key, bool isPresented, string contentTypes, bool allowsMultiple, double maxBytes, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(contentTypes);
@@ -2158,6 +2207,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -2168,7 +2218,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTWebView WebView(string key, string url, string html, string baseUrl, string referer, string allowedHosts, bool inlineMedia, double height, string script, double scriptRequest, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTWebView WebView(string key, string url, string html, string baseUrl, string referer, string allowedHosts, bool inlineMedia, double height, string script, double scriptRequest, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(url);
@@ -2207,10 +2257,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTTextEditor TextEditor(string key, string placeholder, string value, bool isEnabled, string placeholderColorLight, string placeholderColorDark, double minHeight, bool focused, bool hidesBackground, bool scrollsIntoView, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTTextEditor TextEditor(string key, string placeholder, string value, bool isEnabled, string placeholderColorLight, string placeholderColorDark, double minHeight, bool focused, bool hidesBackground, bool scrollsIntoView, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(placeholder);
@@ -2247,10 +2298,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTHScroll HScroll(string key, double spacing, bool showsIndicators, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTHScroll HScroll(string key, double spacing, bool showsIndicators, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(accessibilityText);
@@ -2276,6 +2328,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -2286,7 +2339,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTFitStack FitStack(string key, double spacing, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTFitStack FitStack(string key, double spacing, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(accessibilityText);
@@ -2311,6 +2364,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -2321,7 +2375,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTToast Toast(string key, string message, string symbol, bool isPresented, double duration, string edge, string backgroundLight, string backgroundDark, string foregroundLight, string foregroundDark, string kindLabel, string closeLabel, string closeIdentifier, string identifier, double cornerRadius, string placement, double horizontalPadding, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTToast Toast(string key, string message, string symbol, bool isPresented, double duration, string edge, string backgroundLight, string backgroundDark, string foregroundLight, string foregroundDark, string kindLabel, string closeLabel, string closeIdentifier, string identifier, double cornerRadius, string placement, double horizontalPadding, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(message);
@@ -2373,6 +2427,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -2383,7 +2438,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTBlockingOverlay BlockingOverlay(string key, bool isPresented, string status, string cancelTitle, string cancelIdentifier, double scrimOpacity, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTBlockingOverlay BlockingOverlay(string key, bool isPresented, string status, string cancelTitle, string cancelIdentifier, double scrimOpacity, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(status);
@@ -2415,6 +2470,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -2425,7 +2481,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTBottomInset BottomInset(string key, double spacing, string backgroundLight, string backgroundDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTBottomInset BottomInset(string key, double spacing, string backgroundLight, string backgroundDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(backgroundLight);
@@ -2454,6 +2510,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -2464,7 +2521,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTWaveform Waveform(string key, NXTWaveformBar[] bars, double position, string playedLight, string playedDark, string unplayedLight, string unplayedDark, double height, double spacing, double barRadius, double minimumBar, double step, string label, string valueText, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTWaveform Waveform(string key, NXTWaveformBar[] bars, double position, string playedLight, string playedDark, string unplayedLight, string unplayedDark, double height, double spacing, double barRadius, double minimumBar, double step, string label, string valueText, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(bars);
@@ -2508,10 +2565,11 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 
-    public static NXTFlow Flow(string key, double spacing, double lineSpacing, string alignment, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, params NXTNode[] children)
+    public static NXTFlow Flow(string key, double spacing, double lineSpacing, string alignment, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(alignment);
@@ -2539,6 +2597,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         ArgumentNullException.ThrowIfNull(children);
         foreach (var child in children)
         {
@@ -2549,7 +2608,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTDivider Divider(string key, string colorLight, string colorDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName)
+    public static NXTDivider Divider(string key, string colorLight, string colorDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(colorLight);
@@ -2577,6 +2636,7 @@ public static class NextUI
         node.RowBackgroundHidden = rowBackgroundHidden;
         node.DoubleTapEnabled = doubleTapEnabled;
         node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 

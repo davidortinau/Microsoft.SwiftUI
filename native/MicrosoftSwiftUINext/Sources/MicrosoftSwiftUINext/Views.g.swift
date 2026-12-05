@@ -124,6 +124,7 @@ public final class NXTMap: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var pinTapped: ((String) -> Void)?
     @objc(setPinTapped:)
     public func setPinTapped(_ handler: @escaping (String) -> Void) {
@@ -263,6 +264,7 @@ public final class NXTText: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -305,6 +307,7 @@ public final class NXTCaption: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -357,6 +360,7 @@ public final class NXTTextField: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
@@ -435,6 +439,7 @@ public final class NXTSecureField: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
@@ -511,6 +516,7 @@ public final class NXTLabeledContent: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -596,6 +602,7 @@ public final class NXTVStack: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -677,6 +684,7 @@ public final class NXTHStack: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -758,6 +766,7 @@ public final class NXTSpacer: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -801,6 +810,7 @@ public final class NXTSymbol: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -855,6 +865,7 @@ public final class NXTList: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @objc public var rowBackgroundLight: String = ""
     @objc public var rowBackgroundDark: String = ""
     @objc public var rowSeparator: String = ""
@@ -863,6 +874,7 @@ public final class NXTList: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var rowInsetBottom: Double = -1.0
     @objc public var rowInsetTrailing: Double = -1.0
     @objc public var tabBarHidden: Bool = false
+    @objc public var tabBarHiddenOnlyInCompactWidth: Bool = false
     @objc public var navigationBarBackgroundLight: String = ""
     @objc public var navigationBarBackgroundDark: String = ""
     @objc public var navigationBarColorScheme: String = ""
@@ -993,6 +1005,7 @@ public final class NXTButton: NXTNode, NextCommonModel, NextBoxModel, NextButton
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @objc public var fillLight: String = ""
     @objc public var fillDark: String = ""
     @objc public var borderLight: String = ""
@@ -1126,6 +1139,7 @@ public final class NXTNavigation: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var dismissed: ((String) -> Void)?
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
@@ -1229,6 +1243,7 @@ public final class NXTPage: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @objc public var rowBackgroundLight: String = ""
     @objc public var rowBackgroundDark: String = ""
     @objc public var rowSeparator: String = ""
@@ -1237,6 +1252,7 @@ public final class NXTPage: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var rowInsetBottom: Double = -1.0
     @objc public var rowInsetTrailing: Double = -1.0
     @objc public var tabBarHidden: Bool = false
+    @objc public var tabBarHiddenOnlyInCompactWidth: Bool = false
     @objc public var navigationBarBackgroundLight: String = ""
     @objc public var navigationBarBackgroundDark: String = ""
     @objc public var navigationBarColorScheme: String = ""
@@ -1360,6 +1376,7 @@ public final class NXTForm: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @objc public var rowBackgroundLight: String = ""
     @objc public var rowBackgroundDark: String = ""
     @objc public var rowSeparator: String = ""
@@ -1368,6 +1385,7 @@ public final class NXTForm: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var rowInsetBottom: Double = -1.0
     @objc public var rowInsetTrailing: Double = -1.0
     @objc public var tabBarHidden: Bool = false
+    @objc public var tabBarHiddenOnlyInCompactWidth: Bool = false
     @objc public var navigationBarBackgroundLight: String = ""
     @objc public var navigationBarBackgroundDark: String = ""
     @objc public var navigationBarColorScheme: String = ""
@@ -1506,6 +1524,7 @@ public final class NXTSection: NXTNode, NextCommonModel, NextRowsModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @objc public var rowBackgroundLight: String = ""
     @objc public var rowBackgroundDark: String = ""
     @objc public var rowSeparator: String = ""
@@ -1617,6 +1636,7 @@ public final class NXTToggle: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var changed: ((Bool) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (Bool) -> Void) {
@@ -1673,6 +1693,7 @@ public final class NXTSlider: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var changed: ((Double) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (Double) -> Void) {
@@ -1733,6 +1754,7 @@ public final class NXTPicker: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
@@ -1802,6 +1824,7 @@ public final class NXTProgress: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -1866,6 +1889,7 @@ public final class NXTActionButton: NXTNode, NextCommonModel, NextBoxModel, Next
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @objc public var fillLight: String = ""
     @objc public var fillDark: String = ""
     @objc public var borderLight: String = ""
@@ -1970,6 +1994,7 @@ public final class NXTNavigationStack: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var pathChanged: ((Double) -> Void)?
     @objc(setPathChanged:)
     public func setPathChanged(_ handler: @escaping (Double) -> Void) {
@@ -2104,6 +2129,7 @@ public final class NXTTabs: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
@@ -2216,6 +2242,7 @@ public final class NXTTab: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -2290,6 +2317,9 @@ public final class NXTSplitView: NXTNode, NextCommonModel {
     @objc public var sidebarMinWidth: Double = 0.0
     @objc public var sidebarIdealWidth: Double = 0.0
     @objc public var sidebarMaxWidth: Double = 0.0
+    @objc public var contentMinWidth: Double = 0.0
+    @objc public var contentIdealWidth: Double = 0.0
+    @objc public var contentMaxWidth: Double = 0.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -2305,6 +2335,7 @@ public final class NXTSplitView: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var visibilityChanged: ((String) -> Void)?
     @objc(setVisibilityChanged:)
     public func setVisibilityChanged(_ handler: @escaping (String) -> Void) {
@@ -2314,6 +2345,11 @@ public final class NXTSplitView: NXTNode, NextCommonModel {
     @objc(setCompactColumnChanged:)
     public func setCompactColumnChanged(_ handler: @escaping (String) -> Void) {
         self.compactColumnChanged = handler
+    }
+    @ObservationIgnored var horizontalSizeClassChanged: ((String) -> Void)?
+    @objc(setHorizontalSizeClassChanged:)
+    public func setHorizontalSizeClassChanged(_ handler: @escaping (String) -> Void) {
+        self.horizontalSizeClassChanged = handler
     }
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
@@ -2395,9 +2431,37 @@ private struct NXTSplitViewView: View {
                     model.compactColumnChanged?(name)
                 })
     }
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    #endif
+    /// "compact" or "regular" (empty when the platform has no size class). The size class can
+    /// change at run time (Split View, Slide Over, rotation), so a change is reported again.
+    private var sizeClassName: String {
+        #if os(iOS)
+        switch horizontalSizeClass {
+        case .compact: "compact"
+        case .regular: "regular"
+        default: ""
+        }
+        #else
+        ""
+        #endif
+    }
     @ViewBuilder private func column(_ index: Int) -> some View {
         if index < model.children.count {
             nextRender(model.children[index])
+        }
+    }
+    /// The content column width (the platform can adjust it). No width set keeps the system width.
+    @ViewBuilder private var contentColumn: some View {
+        if model.contentMinWidth > 0 || model.contentIdealWidth > 0 || model.contentMaxWidth > 0 {
+            column(1).navigationSplitViewColumnWidth(
+                min: model.contentMinWidth > 0 ? model.contentMinWidth : nil,
+                ideal: model.contentIdealWidth > 0 ? model.contentIdealWidth
+                    : model.contentMaxWidth > 0 ? model.contentMaxWidth : model.contentMinWidth,
+                max: model.contentMaxWidth > 0 ? model.contentMaxWidth : nil)
+        } else {
+            column(1)
         }
     }
     private var sidebar: some View {
@@ -2413,7 +2477,7 @@ private struct NXTSplitViewView: View {
             NavigationSplitView(columnVisibility: visibility, preferredCompactColumn: compactColumn) {
                 sidebar
             } content: {
-                column(1)
+                contentColumn
             } detail: {
                 column(2)
             }
@@ -2432,6 +2496,9 @@ private struct NXTSplitViewView: View {
             case "prominentDetail": split.navigationSplitViewStyle(.prominentDetail)
             default: split.navigationSplitViewStyle(.automatic)
             }
+        }
+        .onChange(of: sizeClassName, initial: true) { _, name in
+            if !name.isEmpty { model.horizontalSizeClassChanged?(name) }
         }
     }
 }
@@ -2470,6 +2537,7 @@ public final class NXTTheme: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var dynamicTypeChanged: ((String) -> Void)?
     @objc(setDynamicTypeChanged:)
     public func setDynamicTypeChanged(_ handler: @escaping (String) -> Void) {
@@ -2606,6 +2674,7 @@ public final class NXTStyledText: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -2674,6 +2743,7 @@ public final class NXTGauge: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -2742,6 +2812,7 @@ public final class NXTByteImage: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -2821,6 +2892,7 @@ public final class NXTSheet: NXTNode, NextCommonModel, NextBoxModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @objc public var fillLight: String = ""
     @objc public var fillDark: String = ""
     @objc public var borderLight: String = ""
@@ -2966,6 +3038,7 @@ public final class NXTCover: NXTNode, NextCommonModel, NextBoxModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @objc public var fillLight: String = ""
     @objc public var fillDark: String = ""
     @objc public var borderLight: String = ""
@@ -3109,6 +3182,7 @@ public final class NXTToolbarItem: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -3193,6 +3267,7 @@ public final class NXTToolbar: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -3248,7 +3323,17 @@ public final class NXTToolbar: NXTNode, NextCommonModel {
 private struct NXTToolbarView: View {
     let model: NXTToolbar
     // The first child is the content; the other children are ToolbarItem nodes.
+    // An item with HiddenInCompactWidth is left out of the bar in a compact width, so the bar
+    // does not keep an empty button.
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    private var items: [NXTToolbarItem] {
+        model.children.dropFirst().compactMap { $0 as? NXTToolbarItem }
+            .filter { !($0.hiddenInCompactWidth && horizontalSizeClass == .compact) }
+    }
+    #else
     private var items: [NXTToolbarItem] { model.children.dropFirst().compactMap { $0 as? NXTToolbarItem } }
+    #endif
     var body: some View {
         Group {
             if let root = model.children.first {
@@ -3289,6 +3374,7 @@ public final class NXTSurface: NXTNode, NextCommonModel, NextBoxModel, NextPageM
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @objc public var fillLight: String = ""
     @objc public var fillDark: String = ""
     @objc public var borderLight: String = ""
@@ -3312,6 +3398,7 @@ public final class NXTSurface: NXTNode, NextCommonModel, NextBoxModel, NextPageM
     @objc public var maxWidth: Double = 0.0
     @objc public var flexibleHeight: Bool = false
     @objc public var tabBarHidden: Bool = false
+    @objc public var tabBarHiddenOnlyInCompactWidth: Bool = false
     @objc public var navigationBarBackgroundLight: String = ""
     @objc public var navigationBarBackgroundDark: String = ""
     @objc public var navigationBarColorScheme: String = ""
@@ -3447,6 +3534,7 @@ public final class NXTCircle: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -3537,6 +3625,7 @@ public final class NXTVGrid: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -3631,7 +3720,9 @@ public final class NXTScroll: NXTNode, NextCommonModel, NextPageModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @objc public var tabBarHidden: Bool = false
+    @objc public var tabBarHiddenOnlyInCompactWidth: Bool = false
     @objc public var navigationBarBackgroundLight: String = ""
     @objc public var navigationBarBackgroundDark: String = ""
     @objc public var navigationBarColorScheme: String = ""
@@ -3758,6 +3849,7 @@ public final class NXTConfirmationDialog: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var selected: ((String) -> Void)?
     @objc(setSelected:)
     public func setSelected(_ handler: @escaping (String) -> Void) {
@@ -3876,6 +3968,7 @@ public final class NXTAlert: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var selected: ((String) -> Void)?
     @objc(setSelected:)
     public func setSelected(_ handler: @escaping (String) -> Void) {
@@ -3994,6 +4087,7 @@ public final class NXTMenu: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -4090,6 +4184,7 @@ public final class NXTPhotosPicker: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var picked: ((NXTPhotoPick) -> Void)?
     @objc(setPicked:)
     public func setPicked(_ handler: @escaping (NXTPhotoPick) -> Void) {
@@ -4174,6 +4269,7 @@ public final class NXTFileImporter: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var imported: ((NXTImportedFile) -> Void)?
     @objc(setImported:)
     public func setImported(_ handler: @escaping (NXTImportedFile) -> Void) {
@@ -4297,6 +4393,7 @@ public final class NXTWebView: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var loaded: ((String) -> Void)?
     @objc(setLoaded:)
     public func setLoaded(_ handler: @escaping (String) -> Void) {
@@ -4366,6 +4463,7 @@ public final class NXTTextEditor: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
@@ -4438,6 +4536,7 @@ public final class NXTHScroll: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -4523,6 +4622,7 @@ public final class NXTFitStack: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -4625,6 +4725,7 @@ public final class NXTToast: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var dismissed: ((String) -> Void)?
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
@@ -4747,6 +4848,7 @@ public final class NXTBlockingOverlay: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var cancelled: ((String) -> Void)?
     @objc(setCancelled:)
     public func setCancelled(_ handler: @escaping (String) -> Void) {
@@ -4878,6 +4980,7 @@ public final class NXTBottomInset: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -4986,6 +5089,7 @@ public final class NXTWaveform: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var seeked: ((Double) -> Void)?
     @objc(setSeeked:)
     public func setSeeked(_ handler: @escaping (Double) -> Void) {
@@ -5065,6 +5169,7 @@ public final class NXTFlow: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -5148,6 +5253,7 @@ public final class NXTDivider: NXTNode, NextCommonModel {
     @objc public var rowBackgroundHidden: Bool = false
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {

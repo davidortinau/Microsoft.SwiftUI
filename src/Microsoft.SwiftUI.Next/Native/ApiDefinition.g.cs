@@ -269,6 +269,9 @@ interface NXTMap
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setPinTapped:")]
     void SetPinTapped(Action<string> handler);
 
@@ -338,6 +341,9 @@ interface NXTText
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -400,6 +406,9 @@ interface NXTCaption
 
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -488,6 +497,9 @@ interface NXTTextField
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
@@ -575,6 +587,9 @@ interface NXTSecureField
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
@@ -640,6 +655,9 @@ interface NXTLabeledContent
 
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -707,6 +725,9 @@ interface NXTVStack
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -773,6 +794,9 @@ interface NXTHStack
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -838,6 +862,9 @@ interface NXTSpacer
 
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -914,6 +941,9 @@ interface NXTSymbol
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -980,6 +1010,9 @@ interface NXTList
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("rowBackgroundLight")]
     string RowBackgroundLight { get; set; }
 
@@ -1003,6 +1036,9 @@ interface NXTList
 
     [Export("tabBarHidden")]
     bool TabBarHidden { get; set; }
+
+    [Export("tabBarHiddenOnlyInCompactWidth")]
+    bool TabBarHiddenOnlyInCompactWidth { get; set; }
 
     [Export("navigationBarBackgroundLight")]
     string NavigationBarBackgroundLight { get; set; }
@@ -1147,6 +1183,9 @@ interface NXTButton
 
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
 
     [Export("fillLight")]
     string FillLight { get; set; }
@@ -1325,6 +1364,9 @@ interface NXTNavigation
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
 
@@ -1406,6 +1448,9 @@ interface NXTPage
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("rowBackgroundLight")]
     string RowBackgroundLight { get; set; }
 
@@ -1429,6 +1474,9 @@ interface NXTPage
 
     [Export("tabBarHidden")]
     bool TabBarHidden { get; set; }
+
+    [Export("tabBarHiddenOnlyInCompactWidth")]
+    bool TabBarHiddenOnlyInCompactWidth { get; set; }
 
     [Export("navigationBarBackgroundLight")]
     string NavigationBarBackgroundLight { get; set; }
@@ -1571,6 +1619,9 @@ interface NXTForm
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("rowBackgroundLight")]
     string RowBackgroundLight { get; set; }
 
@@ -1594,6 +1645,9 @@ interface NXTForm
 
     [Export("tabBarHidden")]
     bool TabBarHidden { get; set; }
+
+    [Export("tabBarHiddenOnlyInCompactWidth")]
+    bool TabBarHiddenOnlyInCompactWidth { get; set; }
 
     [Export("navigationBarBackgroundLight")]
     string NavigationBarBackgroundLight { get; set; }
@@ -1739,6 +1793,9 @@ interface NXTSection
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("rowBackgroundLight")]
     string RowBackgroundLight { get; set; }
 
@@ -1838,6 +1895,9 @@ interface NXTToggle
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<bool> handler);
 
@@ -1916,6 +1976,9 @@ interface NXTSlider
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<double> handler);
 
@@ -1991,6 +2054,9 @@ interface NXTPicker
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
@@ -2065,6 +2131,9 @@ interface NXTProgress
 
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -2158,6 +2227,9 @@ interface NXTActionButton
 
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
 
     [Export("fillLight")]
     string FillLight { get; set; }
@@ -2327,6 +2399,9 @@ interface NXTNavigationStack
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setPathChanged:")]
     void SetPathChanged(Action<double> handler);
 
@@ -2407,6 +2482,9 @@ interface NXTTabs
 
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
 
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
@@ -2492,6 +2570,9 @@ interface NXTTab
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -2533,6 +2614,15 @@ interface NXTSplitView
 
     [Export("sidebarMaxWidth")]
     double SidebarMaxWidth { get; set; }
+
+    [Export("contentMinWidth")]
+    double ContentMinWidth { get; set; }
+
+    [Export("contentIdealWidth")]
+    double ContentIdealWidth { get; set; }
+
+    [Export("contentMaxWidth")]
+    double ContentMaxWidth { get; set; }
 
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
@@ -2579,11 +2669,17 @@ interface NXTSplitView
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setVisibilityChanged:")]
     void SetVisibilityChanged(Action<string> handler);
 
     [Export("setCompactColumnChanged:")]
     void SetCompactColumnChanged(Action<string> handler);
+
+    [Export("setHorizontalSizeClassChanged:")]
+    void SetHorizontalSizeClassChanged(Action<string> handler);
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -2699,6 +2795,9 @@ interface NXTTheme
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setDynamicTypeChanged:")]
     void SetDynamicTypeChanged(Action<string> handler);
 
@@ -2807,6 +2906,9 @@ interface NXTStyledText
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -2894,6 +2996,9 @@ interface NXTGauge
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -2975,6 +3080,9 @@ interface NXTByteImage
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -3040,6 +3148,9 @@ interface NXTSheet
 
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
 
     [Export("fillLight")]
     string FillLight { get; set; }
@@ -3182,6 +3293,9 @@ interface NXTCover
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("fillLight")]
     string FillLight { get; set; }
 
@@ -3323,6 +3437,9 @@ interface NXTToolbarItem
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -3388,6 +3505,9 @@ interface NXTToolbar
 
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -3467,6 +3587,9 @@ interface NXTSurface
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("fillLight")]
     string FillLight { get; set; }
 
@@ -3535,6 +3658,9 @@ interface NXTSurface
 
     [Export("tabBarHidden")]
     bool TabBarHidden { get; set; }
+
+    [Export("tabBarHiddenOnlyInCompactWidth")]
+    bool TabBarHiddenOnlyInCompactWidth { get; set; }
 
     [Export("navigationBarBackgroundLight")]
     string NavigationBarBackgroundLight { get; set; }
@@ -3680,6 +3806,9 @@ interface NXTCircle
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -3757,6 +3886,9 @@ interface NXTVGrid
 
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -3851,8 +3983,14 @@ interface NXTScroll
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("tabBarHidden")]
     bool TabBarHidden { get; set; }
+
+    [Export("tabBarHiddenOnlyInCompactWidth")]
+    bool TabBarHiddenOnlyInCompactWidth { get; set; }
 
     [Export("navigationBarBackgroundLight")]
     string NavigationBarBackgroundLight { get; set; }
@@ -3995,6 +4133,9 @@ interface NXTConfirmationDialog
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setSelected:")]
     void SetSelected(Action<string> handler);
 
@@ -4078,6 +4219,9 @@ interface NXTAlert
 
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
 
     [Export("setSelected:")]
     void SetSelected(Action<string> handler);
@@ -4163,6 +4307,9 @@ interface NXTMenu
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -4244,6 +4391,9 @@ interface NXTPhotosPicker
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setPicked:")]
     void SetPicked(Action<NXTPhotoPick> handler);
 
@@ -4321,6 +4471,9 @@ interface NXTFileImporter
 
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
 
     [Export("setImported:")]
     void SetImported(Action<NXTImportedFile> handler);
@@ -4427,6 +4580,9 @@ interface NXTWebView
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setLoaded:")]
     void SetLoaded(Action<string> handler);
 
@@ -4520,6 +4676,9 @@ interface NXTTextEditor
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
@@ -4589,6 +4748,9 @@ interface NXTHScroll
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
@@ -4657,6 +4819,9 @@ interface NXTFitStack
 
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -4772,6 +4937,9 @@ interface NXTToast
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
 
@@ -4856,6 +5024,9 @@ interface NXTBlockingOverlay
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setCancelled:")]
     void SetCancelled(Action<string> handler);
 
@@ -4933,6 +5104,9 @@ interface NXTBottomInset
 
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -5039,6 +5213,9 @@ interface NXTWaveform
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
 
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
     [Export("setSeeked:")]
     void SetSeeked(Action<double> handler);
 
@@ -5107,6 +5284,9 @@ interface NXTFlow
 
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -5179,6 +5359,9 @@ interface NXTDivider
 
     [Export("doubleTapActionName")]
     string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);

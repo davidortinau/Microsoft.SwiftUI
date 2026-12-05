@@ -817,6 +817,7 @@ protocol NextRowsModel: AnyObject {
 /// Properties of the "page" group: tab bar and navigation bar appearance of one page.
 protocol NextPageModel: AnyObject {
     var tabBarHidden: Bool { get }
+    var tabBarHiddenOnlyInCompactWidth: Bool { get }
     var navigationBarBackgroundLight: String { get }
     var navigationBarBackgroundDark: String { get }
     var navigationBarColorScheme: String { get }
@@ -967,6 +968,15 @@ struct NextPageModifier: ViewModifier {
     let page: NextPageModel
     @Environment(\.colorScheme) private var scheme
     @Environment(\.nextPalette) private var palette
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    /// TabBarHiddenOnlyInCompactWidth keeps the tab bar in a regular width (a page in a split
+    /// view column beside a list), as the 0.1.x bridge hidesTabBarOnlyInCompactWidth does.
+    private var hidesTabBar: Bool {
+        page.tabBarHidden && (!page.tabBarHiddenOnlyInCompactWidth || horizontalSizeClass == .compact)
+    }
+    #endif
 
     func body(content: Content) -> some View {
         #if os(iOS)
@@ -975,7 +985,7 @@ struct NextPageModifier: ViewModifier {
         // Apply only the values that are set, so a page without bar colors (or a card nested in a
         // page) keeps the system bar material and does not override the page's own settings.
         content
-            .nextIf(page.tabBarHidden) { $0.toolbarVisibility(.hidden, for: .tabBar) }
+            .nextIf(hidesTabBar) { $0.toolbarVisibility(.hidden, for: .tabBar) }
             .nextIf(navigation != nil) { $0.toolbarBackground(navigation ?? .clear, for: .navigationBar) }
             .nextIf(!page.navigationBarColorScheme.isEmpty) {
                 $0.toolbarColorScheme(nextScheme(page.navigationBarColorScheme), for: .navigationBar)
@@ -1383,6 +1393,7 @@ protocol NextCommonModel: AnyObject {
     var layoutPriority: Double { get }
     var fixedWidth: Bool { get }
     var rowBackgroundHidden: Bool { get }
+    var hiddenInCompactWidth: Bool { get }
 }
 
 private struct NextCommonModifier: ViewModifier {
@@ -1390,6 +1401,19 @@ private struct NextCommonModifier: ViewModifier {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.nextPalette) private var palette
     @Environment(\.nextScrollTargets) private var scrollTargets
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    #endif
+
+    /// HiddenInCompactWidth leaves the node out in a compact horizontal size class (iPhone, a
+    /// narrow iPad window), as the 0.1.x bridge does.
+    private var isLeftOut: Bool {
+        #if os(iOS)
+        model.hiddenInCompactWidth && horizontalSizeClass == .compact
+        #else
+        false
+        #endif
+    }
 
     /// The spoken label. A speech language without a label uses the text of a Text node.
     private var spoken: String {
@@ -1404,7 +1428,16 @@ private struct NextCommonModifier: ViewModifier {
         return Text(text)
     }
 
+    @ViewBuilder
     func body(content: Content) -> some View {
+        if isLeftOut {
+            EmptyView()
+        } else {
+            decorated(content)
+        }
+    }
+
+    private func decorated(_ content: Content) -> some View {
         doubleTapped(swiped(combined(content
             // systemFont: the node and its labels use the system font, not the Theme font.
             .transformEnvironment(\.font) { font in if model.systemFont { font = nil } }

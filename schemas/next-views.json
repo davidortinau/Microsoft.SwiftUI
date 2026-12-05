@@ -495,6 +495,11 @@
           "default": false
         },
         {
+          "name": "tabBarHiddenOnlyInCompactWidth",
+          "type": "bool",
+          "default": false
+        },
+        {
           "name": "navigationBarBackgroundLight",
           "type": "string",
           "default": ""
@@ -676,6 +681,11 @@
           "name": "doubleTapActionName",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "hiddenInCompactWidth",
+          "type": "bool",
+          "default": false
         }
       ],
       "events": [
@@ -1993,6 +2003,21 @@
           "name": "sidebarMaxWidth",
           "type": "double",
           "default": 0.0
+        },
+        {
+          "name": "contentMinWidth",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "contentIdealWidth",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "contentMaxWidth",
+          "type": "double",
+          "default": 0.0
         }
       ],
       "children": true,
@@ -2003,6 +2028,10 @@
         },
         {
           "name": "compactColumnChanged",
+          "type": "string"
+        },
+        {
+          "name": "horizontalSizeClassChanged",
           "type": "string"
         }
       ],
@@ -2033,9 +2062,37 @@
         "                model.compactColumnChanged?(name)",
         "            })",
         "}",
+        "#if os(iOS)",
+        "@Environment(\\.horizontalSizeClass) private var horizontalSizeClass",
+        "#endif",
+        "/// \"compact\" or \"regular\" (empty when the platform has no size class). The size class can",
+        "/// change at run time (Split View, Slide Over, rotation), so a change is reported again.",
+        "private var sizeClassName: String {",
+        "    #if os(iOS)",
+        "    switch horizontalSizeClass {",
+        "    case .compact: \"compact\"",
+        "    case .regular: \"regular\"",
+        "    default: \"\"",
+        "    }",
+        "    #else",
+        "    \"\"",
+        "    #endif",
+        "}",
         "@ViewBuilder private func column(_ index: Int) -> some View {",
         "    if index < model.children.count {",
         "        nextRender(model.children[index])",
+        "    }",
+        "}",
+        "/// The content column width (the platform can adjust it). No width set keeps the system width.",
+        "@ViewBuilder private var contentColumn: some View {",
+        "    if model.contentMinWidth > 0 || model.contentIdealWidth > 0 || model.contentMaxWidth > 0 {",
+        "        column(1).navigationSplitViewColumnWidth(",
+        "            min: model.contentMinWidth > 0 ? model.contentMinWidth : nil,",
+        "            ideal: model.contentIdealWidth > 0 ? model.contentIdealWidth",
+        "                : model.contentMaxWidth > 0 ? model.contentMaxWidth : model.contentMinWidth,",
+        "            max: model.contentMaxWidth > 0 ? model.contentMaxWidth : nil)",
+        "    } else {",
+        "        column(1)",
         "    }",
         "}",
         "private var sidebar: some View {",
@@ -2051,7 +2108,7 @@
         "        NavigationSplitView(columnVisibility: visibility, preferredCompactColumn: compactColumn) {",
         "            sidebar",
         "        } content: {",
-        "            column(1)",
+        "            contentColumn",
         "        } detail: {",
         "            column(2)",
         "        }",
@@ -2071,6 +2128,9 @@
         "    case \"prominentDetail\": split.navigationSplitViewStyle(.prominentDetail)",
         "    default: split.navigationSplitViewStyle(.automatic)",
         "    }",
+        "}",
+        ".onChange(of: sizeClassName, initial: true) { _, name in",
+        "    if !name.isEmpty { model.horizontalSizeClassChanged?(name) }",
         "}"
       ]
     },
@@ -2639,7 +2699,17 @@
       "children": true,
       "members": [
         "// The first child is the content; the other children are ToolbarItem nodes.",
-        "private var items: [NXTToolbarItem] { model.children.dropFirst().compactMap { $0 as? NXTToolbarItem } }"
+        "// An item with HiddenInCompactWidth is left out of the bar in a compact width, so the bar",
+        "// does not keep an empty button.",
+        "#if os(iOS)",
+        "@Environment(\\.horizontalSizeClass) private var horizontalSizeClass",
+        "private var items: [NXTToolbarItem] {",
+        "    model.children.dropFirst().compactMap { $0 as? NXTToolbarItem }",
+        "        .filter { !($0.hiddenInCompactWidth && horizontalSizeClass == .compact) }",
+        "}",
+        "#else",
+        "private var items: [NXTToolbarItem] { model.children.dropFirst().compactMap { $0 as? NXTToolbarItem } }",
+        "#endif"
       ],
       "body": [
         "Group {",

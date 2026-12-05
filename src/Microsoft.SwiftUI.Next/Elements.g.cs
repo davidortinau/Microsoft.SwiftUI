@@ -73,6 +73,7 @@ public static class NextDefaults
     public static bool MapRowBackgroundHidden => false;
     public static bool MapDoubleTapEnabled => false;
     public static string MapDoubleTapActionName => "";
+    public static bool MapHiddenInCompactWidth => false;
     public static string TextValue => "";
     public static double TextLineLimit => 0.0;
     public static string TextAccessibilityText => "";
@@ -90,6 +91,7 @@ public static class NextDefaults
     public static bool TextRowBackgroundHidden => false;
     public static bool TextDoubleTapEnabled => false;
     public static string TextDoubleTapActionName => "";
+    public static bool TextHiddenInCompactWidth => false;
     public static string CaptionValue => "";
     public static double CaptionLineLimit => 0.0;
     public static string CaptionAccessibilityText => "";
@@ -107,6 +109,7 @@ public static class NextDefaults
     public static bool CaptionRowBackgroundHidden => false;
     public static bool CaptionDoubleTapEnabled => false;
     public static string CaptionDoubleTapActionName => "";
+    public static bool CaptionHiddenInCompactWidth => false;
     public static string TextFieldPlaceholder => "";
     public static string TextFieldValue => "";
     public static bool TextFieldIsEnabled => true;
@@ -132,6 +135,7 @@ public static class NextDefaults
     public static bool TextFieldRowBackgroundHidden => false;
     public static bool TextFieldDoubleTapEnabled => false;
     public static string TextFieldDoubleTapActionName => "";
+    public static bool TextFieldHiddenInCompactWidth => false;
     public static string SecureFieldPlaceholder => "";
     public static string SecureFieldValue => "";
     public static bool SecureFieldIsEnabled => true;
@@ -154,6 +158,7 @@ public static class NextDefaults
     public static bool SecureFieldRowBackgroundHidden => false;
     public static bool SecureFieldDoubleTapEnabled => false;
     public static string SecureFieldDoubleTapActionName => "";
+    public static bool SecureFieldHiddenInCompactWidth => false;
     public static string LabeledContentTitle => "";
     public static string LabeledContentAccessibilityText => "";
     public static bool LabeledContentAccessibilitySelected => false;
@@ -170,6 +175,7 @@ public static class NextDefaults
     public static bool LabeledContentRowBackgroundHidden => false;
     public static bool LabeledContentDoubleTapEnabled => false;
     public static string LabeledContentDoubleTapActionName => "";
+    public static bool LabeledContentHiddenInCompactWidth => false;
     public static string VStackAccessibilityText => "";
     public static bool VStackAccessibilitySelected => false;
     public static bool VStackAccessibilityHidden => false;
@@ -185,6 +191,7 @@ public static class NextDefaults
     public static bool VStackRowBackgroundHidden => false;
     public static bool VStackDoubleTapEnabled => false;
     public static string VStackDoubleTapActionName => "";
+    public static bool VStackHiddenInCompactWidth => false;
     public static string HStackAccessibilityText => "";
     public static bool HStackAccessibilitySelected => false;
     public static bool HStackAccessibilityHidden => false;
@@ -200,6 +207,7 @@ public static class NextDefaults
     public static bool HStackRowBackgroundHidden => false;
     public static bool HStackDoubleTapEnabled => false;
     public static string HStackDoubleTapActionName => "";
+    public static bool HStackHiddenInCompactWidth => false;
     public static string SpacerAccessibilityText => "";
     public static bool SpacerAccessibilitySelected => false;
     public static bool SpacerAccessibilityHidden => false;
@@ -215,6 +223,7 @@ public static class NextDefaults
     public static bool SpacerRowBackgroundHidden => false;
     public static bool SpacerDoubleTapEnabled => false;
     public static string SpacerDoubleTapActionName => "";
+    public static bool SpacerHiddenInCompactWidth => false;
     public static string SymbolName => "";
     public static string SymbolColorLight => "";
     public static string SymbolColorDark => "";
@@ -236,6 +245,7 @@ public static class NextDefaults
     public static bool SymbolRowBackgroundHidden => false;
     public static bool SymbolDoubleTapEnabled => false;
     public static string SymbolDoubleTapActionName => "";
+    public static bool SymbolHiddenInCompactWidth => false;
     public static string ListBackgroundLight => "";
     public static string ListBackgroundDark => "";
     public static double ListSectionSpacing => -1.0;
@@ -254,6 +264,7 @@ public static class NextDefaults
     public static bool ListRowBackgroundHidden => false;
     public static bool ListDoubleTapEnabled => false;
     public static string ListDoubleTapActionName => "";
+    public static bool ListHiddenInCompactWidth => false;
     public static string ListRowBackgroundLight => "";
     public static string ListRowBackgroundDark => "";
     public static string ListRowSeparator => "";
@@ -262,6 +273,7 @@ public static class NextDefaults
     public static double ListRowInsetBottom => -1.0;
     public static double ListRowInsetTrailing => -1.0;
     public static bool ListTabBarHidden => false;
+    public static bool ListTabBarHiddenOnlyInCompactWidth => false;
     public static string ListNavigationBarBackgroundLight => "";
     public static string ListNavigationBarBackgroundDark => "";
     public static string ListNavigationBarColorScheme => "";
@@ -301,6 +313,7 @@ public static class NextDefaults
     public static bool ButtonRowBackgroundHidden => false;
     public static bool ButtonDoubleTapEnabled => false;
     public static string ButtonDoubleTapActionName => "";
+    public static bool ButtonHiddenInCompactWidth => false;
     public static string ButtonFillLight => "";
     public static string ButtonFillDark => "";
     public static string ButtonBorderLight => "";
@@ -352,6 +365,7 @@ public static class NextDefaults
     public static bool NavigationRowBackgroundHidden => false;
     public static bool NavigationDoubleTapEnabled => false;
     public static string NavigationDoubleTapActionName => "";
+    public static bool NavigationHiddenInCompactWidth => false;
     public static string PageTitle => "";
     public static string PageBackgroundLight => "";
     public static string PageBackgroundDark => "";
@@ -370,6 +384,7 @@ public static class NextDefaults
     public static bool PageRowBackgroundHidden => false;
     public static bool PageDoubleTapEnabled => false;
     public static string PageDoubleTapActionName => "";
+    public static bool PageHiddenInCompactWidth => false;
     public static string PageRowBackgroundLight => "";
     public static string PageRowBackgroundDark => "";
     public static string PageRowSeparator => "";
@@ -378,6 +393,7 @@ public static class NextDefaults
     public static double PageRowInsetBottom => -1.0;
     public static double PageRowInsetTrailing => -1.0;
     public static bool PageTabBarHidden => false;
+    public static bool PageTabBarHiddenOnlyInCompactWidth => false;
     public static string PageNavigationBarBackgroundLight => "";
     public static string PageNavigationBarBackgroundDark => "";
     public static string PageNavigationBarColorScheme => "";
@@ -416,6 +432,7 @@ public static class NextDefaults
     public static bool FormRowBackgroundHidden => false;
     public static bool FormDoubleTapEnabled => false;
     public static string FormDoubleTapActionName => "";
+    public static bool FormHiddenInCompactWidth => false;
     public static string FormRowBackgroundLight => "";
     public static string FormRowBackgroundDark => "";
     public static string FormRowSeparator => "";
@@ -424,6 +441,7 @@ public static class NextDefaults
     public static double FormRowInsetBottom => -1.0;
     public static double FormRowInsetTrailing => -1.0;
     public static bool FormTabBarHidden => false;
+    public static bool FormTabBarHiddenOnlyInCompactWidth => false;
     public static string FormNavigationBarBackgroundLight => "";
     public static string FormNavigationBarBackgroundDark => "";
     public static string FormNavigationBarColorScheme => "";
@@ -463,6 +481,7 @@ public static class NextDefaults
     public static bool SectionRowBackgroundHidden => false;
     public static bool SectionDoubleTapEnabled => false;
     public static string SectionDoubleTapActionName => "";
+    public static bool SectionHiddenInCompactWidth => false;
     public static string SectionRowBackgroundLight => "";
     public static string SectionRowBackgroundDark => "";
     public static string SectionRowSeparator => "";
@@ -489,6 +508,7 @@ public static class NextDefaults
     public static bool ToggleRowBackgroundHidden => false;
     public static bool ToggleDoubleTapEnabled => false;
     public static string ToggleDoubleTapActionName => "";
+    public static bool ToggleHiddenInCompactWidth => false;
     public static string SliderTitle => "";
     public static double SliderValue => 0.0;
     public static double SliderMinimum => 0.0;
@@ -510,6 +530,7 @@ public static class NextDefaults
     public static bool SliderRowBackgroundHidden => false;
     public static bool SliderDoubleTapEnabled => false;
     public static string SliderDoubleTapActionName => "";
+    public static bool SliderHiddenInCompactWidth => false;
     public static string PickerTitle => "";
     public static PickerOption[] PickerOptions => System.Array.Empty<PickerOption>();
     public static string PickerSelection => "";
@@ -530,6 +551,7 @@ public static class NextDefaults
     public static bool PickerRowBackgroundHidden => false;
     public static bool PickerDoubleTapEnabled => false;
     public static string PickerDoubleTapActionName => "";
+    public static bool PickerHiddenInCompactWidth => false;
     public static string ProgressTitle => "";
     public static double ProgressValue => -1.0;
     public static double ProgressTotal => 1.0;
@@ -550,6 +572,7 @@ public static class NextDefaults
     public static bool ProgressRowBackgroundHidden => false;
     public static bool ProgressDoubleTapEnabled => false;
     public static string ProgressDoubleTapActionName => "";
+    public static bool ProgressHiddenInCompactWidth => false;
     public static string ActionButtonTitle => "";
     public static string ActionButtonSymbol => "";
     public static bool ActionButtonIsEnabled => true;
@@ -577,6 +600,7 @@ public static class NextDefaults
     public static bool ActionButtonRowBackgroundHidden => false;
     public static bool ActionButtonDoubleTapEnabled => false;
     public static string ActionButtonDoubleTapActionName => "";
+    public static bool ActionButtonHiddenInCompactWidth => false;
     public static string ActionButtonFillLight => "";
     public static string ActionButtonFillDark => "";
     public static string ActionButtonBorderLight => "";
@@ -628,6 +652,7 @@ public static class NextDefaults
     public static bool NavigationStackRowBackgroundHidden => false;
     public static bool NavigationStackDoubleTapEnabled => false;
     public static string NavigationStackDoubleTapActionName => "";
+    public static bool NavigationStackHiddenInCompactWidth => false;
     public static string TabsSelection => "";
     public static string TabsStyle => "automatic";
     public static string TabsMinimizeBehavior => "";
@@ -646,6 +671,7 @@ public static class NextDefaults
     public static bool TabsRowBackgroundHidden => false;
     public static bool TabsDoubleTapEnabled => false;
     public static string TabsDoubleTapActionName => "";
+    public static bool TabsHiddenInCompactWidth => false;
     public static string TabTitle => "";
     public static string TabSymbol => "";
     public static string TabRole => "";
@@ -666,6 +692,7 @@ public static class NextDefaults
     public static bool TabRowBackgroundHidden => false;
     public static bool TabDoubleTapEnabled => false;
     public static string TabDoubleTapActionName => "";
+    public static bool TabHiddenInCompactWidth => false;
     public static string SplitViewColumnVisibility => "automatic";
     public static string SplitViewPreferredCompactColumn => "sidebar";
     public static string SplitViewStyle => "automatic";
@@ -673,6 +700,9 @@ public static class NextDefaults
     public static double SplitViewSidebarMinWidth => 0.0;
     public static double SplitViewSidebarIdealWidth => 0.0;
     public static double SplitViewSidebarMaxWidth => 0.0;
+    public static double SplitViewContentMinWidth => 0.0;
+    public static double SplitViewContentIdealWidth => 0.0;
+    public static double SplitViewContentMaxWidth => 0.0;
     public static string SplitViewAccessibilityText => "";
     public static bool SplitViewAccessibilitySelected => false;
     public static bool SplitViewAccessibilityHidden => false;
@@ -688,6 +718,7 @@ public static class NextDefaults
     public static bool SplitViewRowBackgroundHidden => false;
     public static bool SplitViewDoubleTapEnabled => false;
     public static string SplitViewDoubleTapActionName => "";
+    public static bool SplitViewHiddenInCompactWidth => false;
     public static string ThemeTintLight => "";
     public static string ThemeTintDark => "";
     public static string ThemeForegroundLight => "";
@@ -719,6 +750,7 @@ public static class NextDefaults
     public static bool ThemeRowBackgroundHidden => false;
     public static bool ThemeDoubleTapEnabled => false;
     public static string ThemeDoubleTapActionName => "";
+    public static bool ThemeHiddenInCompactWidth => false;
     public static string StyledTextValue => "";
     public static double StyledTextSize => 0.0;
     public static double StyledTextWeight => 400.0;
@@ -746,6 +778,7 @@ public static class NextDefaults
     public static bool StyledTextRowBackgroundHidden => false;
     public static bool StyledTextDoubleTapEnabled => false;
     public static string StyledTextDoubleTapActionName => "";
+    public static bool StyledTextHiddenInCompactWidth => false;
     public static double GaugeValue => 0.0;
     public static double GaugeMinimum => 0.0;
     public static double GaugeMaximum => 1.0;
@@ -771,6 +804,7 @@ public static class NextDefaults
     public static bool GaugeRowBackgroundHidden => false;
     public static bool GaugeDoubleTapEnabled => false;
     public static string GaugeDoubleTapActionName => "";
+    public static bool GaugeHiddenInCompactWidth => false;
     public static byte[] ByteImageData => System.Array.Empty<byte>();
     public static string ByteImageContentMode => "fit";
     public static double ByteImageWidth => 0.0;
@@ -794,6 +828,7 @@ public static class NextDefaults
     public static bool ByteImageRowBackgroundHidden => false;
     public static bool ByteImageDoubleTapEnabled => false;
     public static string ByteImageDoubleTapActionName => "";
+    public static bool ByteImageHiddenInCompactWidth => false;
     public static string SheetDetents => "large";
     public static string SheetDragIndicator => "automatic";
     public static bool SheetDismissDisabled => false;
@@ -812,6 +847,7 @@ public static class NextDefaults
     public static bool SheetRowBackgroundHidden => false;
     public static bool SheetDoubleTapEnabled => false;
     public static string SheetDoubleTapActionName => "";
+    public static bool SheetHiddenInCompactWidth => false;
     public static string SheetFillLight => "";
     public static string SheetFillDark => "";
     public static string SheetBorderLight => "";
@@ -850,6 +886,7 @@ public static class NextDefaults
     public static bool CoverRowBackgroundHidden => false;
     public static bool CoverDoubleTapEnabled => false;
     public static string CoverDoubleTapActionName => "";
+    public static bool CoverHiddenInCompactWidth => false;
     public static string CoverFillLight => "";
     public static string CoverFillDark => "";
     public static string CoverBorderLight => "";
@@ -888,6 +925,7 @@ public static class NextDefaults
     public static bool ToolbarItemRowBackgroundHidden => false;
     public static bool ToolbarItemDoubleTapEnabled => false;
     public static string ToolbarItemDoubleTapActionName => "";
+    public static bool ToolbarItemHiddenInCompactWidth => false;
     public static string ToolbarAccessibilityText => "";
     public static bool ToolbarAccessibilitySelected => false;
     public static bool ToolbarAccessibilityHidden => false;
@@ -903,6 +941,7 @@ public static class NextDefaults
     public static bool ToolbarRowBackgroundHidden => false;
     public static bool ToolbarDoubleTapEnabled => false;
     public static string ToolbarDoubleTapActionName => "";
+    public static bool ToolbarHiddenInCompactWidth => false;
     public static string SurfaceAxis => "vertical";
     public static double SurfaceSpacing => 0.0;
     public static string SurfaceAlignment => "leading";
@@ -922,6 +961,7 @@ public static class NextDefaults
     public static bool SurfaceRowBackgroundHidden => false;
     public static bool SurfaceDoubleTapEnabled => false;
     public static string SurfaceDoubleTapActionName => "";
+    public static bool SurfaceHiddenInCompactWidth => false;
     public static string SurfaceFillLight => "";
     public static string SurfaceFillDark => "";
     public static string SurfaceBorderLight => "";
@@ -945,6 +985,7 @@ public static class NextDefaults
     public static double SurfaceMaxWidth => 0.0;
     public static bool SurfaceFlexibleHeight => false;
     public static bool SurfaceTabBarHidden => false;
+    public static bool SurfaceTabBarHiddenOnlyInCompactWidth => false;
     public static string SurfaceNavigationBarBackgroundLight => "";
     public static string SurfaceNavigationBarBackgroundDark => "";
     public static string SurfaceNavigationBarColorScheme => "";
@@ -984,6 +1025,7 @@ public static class NextDefaults
     public static bool CircleRowBackgroundHidden => false;
     public static bool CircleDoubleTapEnabled => false;
     public static string CircleDoubleTapActionName => "";
+    public static bool CircleHiddenInCompactWidth => false;
     public static double VGridColumns => 2.0;
     public static double VGridMinimumWidth => 0.0;
     public static double VGridSpacing => 8.0;
@@ -1003,6 +1045,7 @@ public static class NextDefaults
     public static bool VGridRowBackgroundHidden => false;
     public static bool VGridDoubleTapEnabled => false;
     public static string VGridDoubleTapActionName => "";
+    public static bool VGridHiddenInCompactWidth => false;
     public static string ScrollTitle => "";
     public static double ScrollSpacing => 12.0;
     public static double ScrollPadding => 16.0;
@@ -1027,7 +1070,9 @@ public static class NextDefaults
     public static bool ScrollRowBackgroundHidden => false;
     public static bool ScrollDoubleTapEnabled => false;
     public static string ScrollDoubleTapActionName => "";
+    public static bool ScrollHiddenInCompactWidth => false;
     public static bool ScrollTabBarHidden => false;
+    public static bool ScrollTabBarHiddenOnlyInCompactWidth => false;
     public static string ScrollNavigationBarBackgroundLight => "";
     public static string ScrollNavigationBarBackgroundDark => "";
     public static string ScrollNavigationBarColorScheme => "";
@@ -1066,6 +1111,7 @@ public static class NextDefaults
     public static bool ConfirmationDialogRowBackgroundHidden => false;
     public static bool ConfirmationDialogDoubleTapEnabled => false;
     public static string ConfirmationDialogDoubleTapActionName => "";
+    public static bool ConfirmationDialogHiddenInCompactWidth => false;
     public static string AlertTitle => "";
     public static string AlertMessage => "";
     public static bool AlertIsPresented => false;
@@ -1085,6 +1131,7 @@ public static class NextDefaults
     public static bool AlertRowBackgroundHidden => false;
     public static bool AlertDoubleTapEnabled => false;
     public static string AlertDoubleTapActionName => "";
+    public static bool AlertHiddenInCompactWidth => false;
     public static string MenuTitle => "";
     public static string MenuSymbol => "";
     public static bool MenuIconOnly => false;
@@ -1104,6 +1151,7 @@ public static class NextDefaults
     public static bool MenuRowBackgroundHidden => false;
     public static bool MenuDoubleTapEnabled => false;
     public static string MenuDoubleTapActionName => "";
+    public static bool MenuHiddenInCompactWidth => false;
     public static string PhotosPickerTitle => "";
     public static string PhotosPickerSymbol => "photo";
     public static bool PhotosPickerIsEnabled => true;
@@ -1124,6 +1172,7 @@ public static class NextDefaults
     public static bool PhotosPickerRowBackgroundHidden => false;
     public static bool PhotosPickerDoubleTapEnabled => false;
     public static string PhotosPickerDoubleTapActionName => "";
+    public static bool PhotosPickerHiddenInCompactWidth => false;
     public static bool FileImporterIsPresented => false;
     public static string FileImporterContentTypes => "";
     public static bool FileImporterAllowsMultiple => false;
@@ -1143,6 +1192,7 @@ public static class NextDefaults
     public static bool FileImporterRowBackgroundHidden => false;
     public static bool FileImporterDoubleTapEnabled => false;
     public static string FileImporterDoubleTapActionName => "";
+    public static bool FileImporterHiddenInCompactWidth => false;
     public static string WebViewUrl => "";
     public static string WebViewHtml => "";
     public static string WebViewBaseUrl => "";
@@ -1167,6 +1217,7 @@ public static class NextDefaults
     public static bool WebViewRowBackgroundHidden => false;
     public static bool WebViewDoubleTapEnabled => false;
     public static string WebViewDoubleTapActionName => "";
+    public static bool WebViewHiddenInCompactWidth => false;
     public static string TextEditorPlaceholder => "";
     public static string TextEditorValue => "";
     public static bool TextEditorIsEnabled => true;
@@ -1191,6 +1242,7 @@ public static class NextDefaults
     public static bool TextEditorRowBackgroundHidden => false;
     public static bool TextEditorDoubleTapEnabled => false;
     public static string TextEditorDoubleTapActionName => "";
+    public static bool TextEditorHiddenInCompactWidth => false;
     public static double HScrollSpacing => 8.0;
     public static bool HScrollShowsIndicators => false;
     public static string HScrollAccessibilityText => "";
@@ -1208,6 +1260,7 @@ public static class NextDefaults
     public static bool HScrollRowBackgroundHidden => false;
     public static bool HScrollDoubleTapEnabled => false;
     public static string HScrollDoubleTapActionName => "";
+    public static bool HScrollHiddenInCompactWidth => false;
     public static double FitStackSpacing => 8.0;
     public static string FitStackAccessibilityText => "";
     public static bool FitStackAccessibilitySelected => false;
@@ -1224,6 +1277,7 @@ public static class NextDefaults
     public static bool FitStackRowBackgroundHidden => false;
     public static bool FitStackDoubleTapEnabled => false;
     public static string FitStackDoubleTapActionName => "";
+    public static bool FitStackHiddenInCompactWidth => false;
     public static string ToastMessage => "";
     public static string ToastSymbol => "";
     public static bool ToastIsPresented => false;
@@ -1255,6 +1309,7 @@ public static class NextDefaults
     public static bool ToastRowBackgroundHidden => false;
     public static bool ToastDoubleTapEnabled => false;
     public static string ToastDoubleTapActionName => "";
+    public static bool ToastHiddenInCompactWidth => false;
     public static bool BlockingOverlayIsPresented => false;
     public static string BlockingOverlayStatus => "";
     public static string BlockingOverlayCancelTitle => "";
@@ -1275,6 +1330,7 @@ public static class NextDefaults
     public static bool BlockingOverlayRowBackgroundHidden => false;
     public static bool BlockingOverlayDoubleTapEnabled => false;
     public static string BlockingOverlayDoubleTapActionName => "";
+    public static bool BlockingOverlayHiddenInCompactWidth => false;
     public static double BottomInsetSpacing => 0.0;
     public static string BottomInsetBackgroundLight => "";
     public static string BottomInsetBackgroundDark => "";
@@ -1293,6 +1349,7 @@ public static class NextDefaults
     public static bool BottomInsetRowBackgroundHidden => false;
     public static bool BottomInsetDoubleTapEnabled => false;
     public static string BottomInsetDoubleTapActionName => "";
+    public static bool BottomInsetHiddenInCompactWidth => false;
     public static WaveformBar[] WaveformBars => System.Array.Empty<WaveformBar>();
     public static double WaveformPosition => 0.0;
     public static string WaveformPlayedLight => "";
@@ -1321,6 +1378,7 @@ public static class NextDefaults
     public static bool WaveformRowBackgroundHidden => false;
     public static bool WaveformDoubleTapEnabled => false;
     public static string WaveformDoubleTapActionName => "";
+    public static bool WaveformHiddenInCompactWidth => false;
     public static double FlowSpacing => 8.0;
     public static double FlowLineSpacing => 8.0;
     public static string FlowAlignment => "leading";
@@ -1339,6 +1397,7 @@ public static class NextDefaults
     public static bool FlowRowBackgroundHidden => false;
     public static bool FlowDoubleTapEnabled => false;
     public static string FlowDoubleTapActionName => "";
+    public static bool FlowHiddenInCompactWidth => false;
     public static string DividerColorLight => "";
     public static string DividerColorDark => "";
     public static string DividerAccessibilityText => "";
@@ -1356,6 +1415,7 @@ public static class NextDefaults
     public static bool DividerRowBackgroundHidden => false;
     public static bool DividerDoubleTapEnabled => false;
     public static string DividerDoubleTapActionName => "";
+    public static bool DividerHiddenInCompactWidth => false;
 }
 
 public sealed record MapPin
@@ -1589,6 +1649,7 @@ public sealed class Map : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.MapRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.MapDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.MapDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.MapHiddenInCompactWidth;
     public System.Action<string>? PinTapped { get; init; }
     public System.Action<NXTMapCamera>? CameraChanged { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
@@ -1725,6 +1786,11 @@ public sealed class Map : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -1750,6 +1816,7 @@ public sealed class Text : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.TextRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.TextDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.TextDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.TextHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
@@ -1852,6 +1919,11 @@ public sealed class Text : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -1877,6 +1949,7 @@ public sealed class Caption : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.CaptionRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.CaptionDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.CaptionDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.CaptionHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
@@ -1979,6 +2052,11 @@ public sealed class Caption : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -2012,6 +2090,7 @@ public sealed class TextField : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.TextFieldRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.TextFieldDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.TextFieldDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.TextFieldHiddenInCompactWidth;
     public System.Action<string>? Changed { get; init; }
     public System.Action<bool>? FocusChanged { get; init; }
     public System.Action<string>? Submitted { get; init; }
@@ -2161,6 +2240,11 @@ public sealed class TextField : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -2191,6 +2275,7 @@ public sealed class SecureField : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.SecureFieldRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.SecureFieldDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.SecureFieldDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.SecureFieldHiddenInCompactWidth;
     public System.Action<string>? Changed { get; init; }
     public System.Action<bool>? FocusChanged { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
@@ -2323,6 +2408,11 @@ public sealed class SecureField : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -2347,6 +2437,7 @@ public sealed class LabeledContent : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.LabeledContentRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.LabeledContentDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.LabeledContentDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.LabeledContentHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
@@ -2446,6 +2537,11 @@ public sealed class LabeledContent : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -2472,6 +2568,7 @@ public sealed class VStack : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.VStackRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.VStackDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.VStackDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.VStackHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
@@ -2566,6 +2663,11 @@ public sealed class VStack : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -2592,6 +2694,7 @@ public sealed class HStack : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.HStackRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.HStackDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.HStackDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.HStackHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
@@ -2686,6 +2789,11 @@ public sealed class HStack : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -2712,6 +2820,7 @@ public sealed class Spacer : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.SpacerRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.SpacerDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.SpacerDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.SpacerHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
@@ -2804,6 +2913,11 @@ public sealed class Spacer : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -2833,6 +2947,7 @@ public sealed class Symbol : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.SymbolRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.SymbolDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.SymbolDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.SymbolHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
@@ -2955,6 +3070,11 @@ public sealed class Symbol : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -2981,6 +3101,7 @@ public sealed class List : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ListRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ListDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ListDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ListHiddenInCompactWidth;
     public string RowBackgroundLight { get; init; } = NextDefaults.ListRowBackgroundLight;
     public string RowBackgroundDark { get; init; } = NextDefaults.ListRowBackgroundDark;
     public string RowSeparator { get; init; } = NextDefaults.ListRowSeparator;
@@ -2989,6 +3110,7 @@ public sealed class List : Element
     public double RowInsetBottom { get; init; } = NextDefaults.ListRowInsetBottom;
     public double RowInsetTrailing { get; init; } = NextDefaults.ListRowInsetTrailing;
     public bool TabBarHidden { get; init; } = NextDefaults.ListTabBarHidden;
+    public bool TabBarHiddenOnlyInCompactWidth { get; init; } = NextDefaults.ListTabBarHiddenOnlyInCompactWidth;
     public string NavigationBarBackgroundLight { get; init; } = NextDefaults.ListNavigationBarBackgroundLight;
     public string NavigationBarBackgroundDark { get; init; } = NextDefaults.ListNavigationBarBackgroundDark;
     public string NavigationBarColorScheme { get; init; } = NextDefaults.ListNavigationBarColorScheme;
@@ -3120,6 +3242,11 @@ public sealed class List : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
         if (old is null || old.RowBackgroundLight != RowBackgroundLight)
         {
             native.RowBackgroundLight = RowBackgroundLight;
@@ -3159,6 +3286,11 @@ public sealed class List : Element
         {
             native.TabBarHidden = TabBarHidden;
             changed.Add("tabBarHidden");
+        }
+        if (old is null || old.TabBarHiddenOnlyInCompactWidth != TabBarHiddenOnlyInCompactWidth)
+        {
+            native.TabBarHiddenOnlyInCompactWidth = TabBarHiddenOnlyInCompactWidth;
+            changed.Add("tabBarHiddenOnlyInCompactWidth");
         }
         if (old is null || old.NavigationBarBackgroundLight != NavigationBarBackgroundLight)
         {
@@ -3283,6 +3415,7 @@ public sealed class Button : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ButtonRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ButtonDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ButtonDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ButtonHiddenInCompactWidth;
     public string FillLight { get; init; } = NextDefaults.ButtonFillLight;
     public string FillDark { get; init; } = NextDefaults.ButtonFillDark;
     public string BorderLight { get; init; } = NextDefaults.ButtonBorderLight;
@@ -3443,6 +3576,11 @@ public sealed class Button : Element
         {
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
+        }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
         }
         if (old is null || old.FillLight != FillLight)
         {
@@ -3646,6 +3784,7 @@ public sealed class Navigation : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.NavigationRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.NavigationDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.NavigationDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.NavigationHiddenInCompactWidth;
     public System.Action<string>? Dismissed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -3749,6 +3888,11 @@ public sealed class Navigation : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -3784,6 +3928,7 @@ public sealed class Page : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.PageRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.PageDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.PageDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.PageHiddenInCompactWidth;
     public string RowBackgroundLight { get; init; } = NextDefaults.PageRowBackgroundLight;
     public string RowBackgroundDark { get; init; } = NextDefaults.PageRowBackgroundDark;
     public string RowSeparator { get; init; } = NextDefaults.PageRowSeparator;
@@ -3792,6 +3937,7 @@ public sealed class Page : Element
     public double RowInsetBottom { get; init; } = NextDefaults.PageRowInsetBottom;
     public double RowInsetTrailing { get; init; } = NextDefaults.PageRowInsetTrailing;
     public bool TabBarHidden { get; init; } = NextDefaults.PageTabBarHidden;
+    public bool TabBarHiddenOnlyInCompactWidth { get; init; } = NextDefaults.PageTabBarHiddenOnlyInCompactWidth;
     public string NavigationBarBackgroundLight { get; init; } = NextDefaults.PageNavigationBarBackgroundLight;
     public string NavigationBarBackgroundDark { get; init; } = NextDefaults.PageNavigationBarBackgroundDark;
     public string NavigationBarColorScheme { get; init; } = NextDefaults.PageNavigationBarColorScheme;
@@ -3923,6 +4069,11 @@ public sealed class Page : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
         if (old is null || old.RowBackgroundLight != RowBackgroundLight)
         {
             native.RowBackgroundLight = RowBackgroundLight;
@@ -3962,6 +4113,11 @@ public sealed class Page : Element
         {
             native.TabBarHidden = TabBarHidden;
             changed.Add("tabBarHidden");
+        }
+        if (old is null || old.TabBarHiddenOnlyInCompactWidth != TabBarHiddenOnlyInCompactWidth)
+        {
+            native.TabBarHiddenOnlyInCompactWidth = TabBarHiddenOnlyInCompactWidth;
+            changed.Add("tabBarHiddenOnlyInCompactWidth");
         }
         if (old is null || old.NavigationBarBackgroundLight != NavigationBarBackgroundLight)
         {
@@ -4085,6 +4241,7 @@ public sealed class Form : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.FormRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.FormDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.FormDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.FormHiddenInCompactWidth;
     public string RowBackgroundLight { get; init; } = NextDefaults.FormRowBackgroundLight;
     public string RowBackgroundDark { get; init; } = NextDefaults.FormRowBackgroundDark;
     public string RowSeparator { get; init; } = NextDefaults.FormRowSeparator;
@@ -4093,6 +4250,7 @@ public sealed class Form : Element
     public double RowInsetBottom { get; init; } = NextDefaults.FormRowInsetBottom;
     public double RowInsetTrailing { get; init; } = NextDefaults.FormRowInsetTrailing;
     public bool TabBarHidden { get; init; } = NextDefaults.FormTabBarHidden;
+    public bool TabBarHiddenOnlyInCompactWidth { get; init; } = NextDefaults.FormTabBarHiddenOnlyInCompactWidth;
     public string NavigationBarBackgroundLight { get; init; } = NextDefaults.FormNavigationBarBackgroundLight;
     public string NavigationBarBackgroundDark { get; init; } = NextDefaults.FormNavigationBarBackgroundDark;
     public string NavigationBarColorScheme { get; init; } = NextDefaults.FormNavigationBarColorScheme;
@@ -4234,6 +4392,11 @@ public sealed class Form : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
         if (old is null || old.RowBackgroundLight != RowBackgroundLight)
         {
             native.RowBackgroundLight = RowBackgroundLight;
@@ -4273,6 +4436,11 @@ public sealed class Form : Element
         {
             native.TabBarHidden = TabBarHidden;
             changed.Add("tabBarHidden");
+        }
+        if (old is null || old.TabBarHiddenOnlyInCompactWidth != TabBarHiddenOnlyInCompactWidth)
+        {
+            native.TabBarHiddenOnlyInCompactWidth = TabBarHiddenOnlyInCompactWidth;
+            changed.Add("tabBarHiddenOnlyInCompactWidth");
         }
         if (old is null || old.NavigationBarBackgroundLight != NavigationBarBackgroundLight)
         {
@@ -4397,6 +4565,7 @@ public sealed class Section : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.SectionRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.SectionDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.SectionDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.SectionHiddenInCompactWidth;
     public string RowBackgroundLight { get; init; } = NextDefaults.SectionRowBackgroundLight;
     public string RowBackgroundDark { get; init; } = NextDefaults.SectionRowBackgroundDark;
     public string RowSeparator { get; init; } = NextDefaults.SectionRowSeparator;
@@ -4528,6 +4697,11 @@ public sealed class Section : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
         if (old is null || old.RowBackgroundLight != RowBackgroundLight)
         {
             native.RowBackgroundLight = RowBackgroundLight;
@@ -4593,6 +4767,7 @@ public sealed class Toggle : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ToggleRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ToggleDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ToggleDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ToggleHiddenInCompactWidth;
     public System.Action<bool>? Changed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -4708,6 +4883,11 @@ public sealed class Toggle : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -4737,6 +4917,7 @@ public sealed class Slider : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.SliderRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.SliderDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.SliderDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.SliderHiddenInCompactWidth;
     public System.Action<double>? Changed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -4862,6 +5043,11 @@ public sealed class Slider : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -4890,6 +5076,7 @@ public sealed class Picker : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.PickerRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.PickerDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.PickerDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.PickerHiddenInCompactWidth;
     public System.Action<string>? Changed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -5010,6 +5197,11 @@ public sealed class Picker : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -5038,6 +5230,7 @@ public sealed class Progress : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ProgressRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ProgressDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ProgressDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ProgressHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
@@ -5155,6 +5348,11 @@ public sealed class Progress : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -5190,6 +5388,7 @@ public sealed class ActionButton : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ActionButtonRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ActionButtonDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ActionButtonDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ActionButtonHiddenInCompactWidth;
     public string FillLight { get; init; } = NextDefaults.ActionButtonFillLight;
     public string FillDark { get; init; } = NextDefaults.ActionButtonFillDark;
     public string BorderLight { get; init; } = NextDefaults.ActionButtonBorderLight;
@@ -5378,6 +5577,11 @@ public sealed class ActionButton : Element
         {
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
+        }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
         }
         if (old is null || old.FillLight != FillLight)
         {
@@ -5578,6 +5782,7 @@ public sealed class NavigationStack : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.NavigationStackRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.NavigationStackDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.NavigationStackDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.NavigationStackHiddenInCompactWidth;
     public System.Action<double>? PathChanged { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -5681,6 +5886,11 @@ public sealed class NavigationStack : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -5713,6 +5923,7 @@ public sealed class Tabs : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.TabsRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.TabsDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.TabsDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.TabsHiddenInCompactWidth;
     public System.Action<string>? Changed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -5825,6 +6036,11 @@ public sealed class Tabs : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -5856,6 +6072,7 @@ public sealed class Tab : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.TabRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.TabDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.TabDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.TabHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
@@ -5975,6 +6192,11 @@ public sealed class Tab : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -5993,6 +6215,9 @@ public sealed class SplitView : Element
     public double SidebarMinWidth { get; init; } = NextDefaults.SplitViewSidebarMinWidth;
     public double SidebarIdealWidth { get; init; } = NextDefaults.SplitViewSidebarIdealWidth;
     public double SidebarMaxWidth { get; init; } = NextDefaults.SplitViewSidebarMaxWidth;
+    public double ContentMinWidth { get; init; } = NextDefaults.SplitViewContentMinWidth;
+    public double ContentIdealWidth { get; init; } = NextDefaults.SplitViewContentIdealWidth;
+    public double ContentMaxWidth { get; init; } = NextDefaults.SplitViewContentMaxWidth;
     public string AccessibilityText { get; init; } = NextDefaults.SplitViewAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.SplitViewAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.SplitViewAccessibilityHidden;
@@ -6008,8 +6233,10 @@ public sealed class SplitView : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.SplitViewRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.SplitViewDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.SplitViewDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.SplitViewHiddenInCompactWidth;
     public System.Action<string>? VisibilityChanged { get; init; }
     public System.Action<string>? CompactColumnChanged { get; init; }
+    public System.Action<string>? HorizontalSizeClassChanged { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
@@ -6023,6 +6250,7 @@ public sealed class SplitView : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetVisibilityChanged(value => Mounted.Invoke(target, current => ((SplitView)current.Element).VisibilityChanged?.Invoke(value)));
         native.SetCompactColumnChanged(value => Mounted.Invoke(target, current => ((SplitView)current.Element).CompactColumnChanged?.Invoke(value)));
+        native.SetHorizontalSizeClassChanged(value => Mounted.Invoke(target, current => ((SplitView)current.Element).HorizontalSizeClassChanged?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((SplitView)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((SplitView)current.Element).DoubleTapped?.Invoke(value)));
     }
@@ -6067,6 +6295,21 @@ public sealed class SplitView : Element
         {
             native.SidebarMaxWidth = SidebarMaxWidth;
             changed.Add("sidebarMaxWidth");
+        }
+        if (old is null || old.ContentMinWidth != ContentMinWidth)
+        {
+            native.ContentMinWidth = ContentMinWidth;
+            changed.Add("contentMinWidth");
+        }
+        if (old is null || old.ContentIdealWidth != ContentIdealWidth)
+        {
+            native.ContentIdealWidth = ContentIdealWidth;
+            changed.Add("contentIdealWidth");
+        }
+        if (old is null || old.ContentMaxWidth != ContentMaxWidth)
+        {
+            native.ContentMaxWidth = ContentMaxWidth;
+            changed.Add("contentMaxWidth");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -6143,6 +6386,11 @@ public sealed class SplitView : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -6185,6 +6433,7 @@ public sealed class Theme : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ThemeRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ThemeDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ThemeDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ThemeHiddenInCompactWidth;
     public System.Action<string>? DynamicTypeChanged { get; init; }
     public System.Action<double>? WidthChanged { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
@@ -6363,6 +6612,11 @@ public sealed class Theme : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -6401,6 +6655,7 @@ public sealed class StyledText : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.StyledTextRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.StyledTextDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.StyledTextDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.StyledTextHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
@@ -6553,6 +6808,11 @@ public sealed class StyledText : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -6586,6 +6846,7 @@ public sealed class Gauge : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.GaugeRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.GaugeDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.GaugeDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.GaugeHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
@@ -6728,6 +6989,11 @@ public sealed class Gauge : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -6759,6 +7025,7 @@ public sealed class ByteImage : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ByteImageRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ByteImageDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ByteImageDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ByteImageHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
@@ -6891,6 +7158,11 @@ public sealed class ByteImage : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -6917,6 +7189,7 @@ public sealed class Sheet : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.SheetRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.SheetDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.SheetDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.SheetHiddenInCompactWidth;
     public string FillLight { get; init; } = NextDefaults.SheetFillLight;
     public string FillDark { get; init; } = NextDefaults.SheetFillDark;
     public string BorderLight { get; init; } = NextDefaults.SheetBorderLight;
@@ -7051,6 +7324,11 @@ public sealed class Sheet : Element
         {
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
+        }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
         }
         if (old is null || old.FillLight != FillLight)
         {
@@ -7195,6 +7473,7 @@ public sealed class Cover : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.CoverRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.CoverDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.CoverDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.CoverHiddenInCompactWidth;
     public string FillLight { get; init; } = NextDefaults.CoverFillLight;
     public string FillDark { get; init; } = NextDefaults.CoverFillDark;
     public string BorderLight { get; init; } = NextDefaults.CoverBorderLight;
@@ -7319,6 +7598,11 @@ public sealed class Cover : Element
         {
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
+        }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
         }
         if (old is null || old.FillLight != FillLight)
         {
@@ -7463,6 +7747,7 @@ public sealed class ToolbarItem : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ToolbarItemRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ToolbarItemDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ToolbarItemDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ToolbarItemHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
@@ -7562,6 +7847,11 @@ public sealed class ToolbarItem : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -7588,6 +7878,7 @@ public sealed class Toolbar : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ToolbarRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ToolbarDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ToolbarDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ToolbarHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
@@ -7682,6 +7973,11 @@ public sealed class Toolbar : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -7712,6 +8008,7 @@ public sealed class Surface : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.SurfaceRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.SurfaceDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.SurfaceDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.SurfaceHiddenInCompactWidth;
     public string FillLight { get; init; } = NextDefaults.SurfaceFillLight;
     public string FillDark { get; init; } = NextDefaults.SurfaceFillDark;
     public string BorderLight { get; init; } = NextDefaults.SurfaceBorderLight;
@@ -7735,6 +8032,7 @@ public sealed class Surface : Element
     public double MaxWidth { get; init; } = NextDefaults.SurfaceMaxWidth;
     public bool FlexibleHeight { get; init; } = NextDefaults.SurfaceFlexibleHeight;
     public bool TabBarHidden { get; init; } = NextDefaults.SurfaceTabBarHidden;
+    public bool TabBarHiddenOnlyInCompactWidth { get; init; } = NextDefaults.SurfaceTabBarHiddenOnlyInCompactWidth;
     public string NavigationBarBackgroundLight { get; init; } = NextDefaults.SurfaceNavigationBarBackgroundLight;
     public string NavigationBarBackgroundDark { get; init; } = NextDefaults.SurfaceNavigationBarBackgroundDark;
     public string NavigationBarColorScheme { get; init; } = NextDefaults.SurfaceNavigationBarColorScheme;
@@ -7871,6 +8169,11 @@ public sealed class Surface : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
         if (old is null || old.FillLight != FillLight)
         {
             native.FillLight = FillLight;
@@ -7985,6 +8288,11 @@ public sealed class Surface : Element
         {
             native.TabBarHidden = TabBarHidden;
             changed.Add("tabBarHidden");
+        }
+        if (old is null || old.TabBarHiddenOnlyInCompactWidth != TabBarHiddenOnlyInCompactWidth)
+        {
+            native.TabBarHiddenOnlyInCompactWidth = TabBarHiddenOnlyInCompactWidth;
+            changed.Add("tabBarHiddenOnlyInCompactWidth");
         }
         if (old is null || old.NavigationBarBackgroundLight != NavigationBarBackgroundLight)
         {
@@ -8109,6 +8417,7 @@ public sealed class Circle : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.CircleRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.CircleDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.CircleDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.CircleHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
@@ -8233,6 +8542,11 @@ public sealed class Circle : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -8263,6 +8577,7 @@ public sealed class VGrid : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.VGridRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.VGridDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.VGridDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.VGridHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
@@ -8377,6 +8692,11 @@ public sealed class VGrid : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -8412,7 +8732,9 @@ public sealed class Scroll : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ScrollRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ScrollDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ScrollDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ScrollHiddenInCompactWidth;
     public bool TabBarHidden { get; init; } = NextDefaults.ScrollTabBarHidden;
+    public bool TabBarHiddenOnlyInCompactWidth { get; init; } = NextDefaults.ScrollTabBarHiddenOnlyInCompactWidth;
     public string NavigationBarBackgroundLight { get; init; } = NextDefaults.ScrollNavigationBarBackgroundLight;
     public string NavigationBarBackgroundDark { get; init; } = NextDefaults.ScrollNavigationBarBackgroundDark;
     public string NavigationBarColorScheme { get; init; } = NextDefaults.ScrollNavigationBarColorScheme;
@@ -8574,10 +8896,20 @@ public sealed class Scroll : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
         if (old is null || old.TabBarHidden != TabBarHidden)
         {
             native.TabBarHidden = TabBarHidden;
             changed.Add("tabBarHidden");
+        }
+        if (old is null || old.TabBarHiddenOnlyInCompactWidth != TabBarHiddenOnlyInCompactWidth)
+        {
+            native.TabBarHiddenOnlyInCompactWidth = TabBarHiddenOnlyInCompactWidth;
+            changed.Add("tabBarHiddenOnlyInCompactWidth");
         }
         if (old is null || old.NavigationBarBackgroundLight != NavigationBarBackgroundLight)
         {
@@ -8701,6 +9033,7 @@ public sealed class ConfirmationDialog : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ConfirmationDialogRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ConfirmationDialogDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ConfirmationDialogDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ConfirmationDialogHiddenInCompactWidth;
     public System.Action<string>? Selected { get; init; }
     public System.Action<string>? Dismissed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
@@ -8825,6 +9158,11 @@ public sealed class ConfirmationDialog : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -8855,6 +9193,7 @@ public sealed class Alert : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.AlertRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.AlertDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.AlertDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.AlertHiddenInCompactWidth;
     public System.Action<string>? Selected { get; init; }
     public System.Action<string>? Dismissed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
@@ -8974,6 +9313,11 @@ public sealed class Alert : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -9004,6 +9348,7 @@ public sealed class Menu : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.MenuRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.MenuDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.MenuDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.MenuHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
@@ -9118,6 +9463,11 @@ public sealed class Menu : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -9149,6 +9499,7 @@ public sealed class PhotosPicker : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.PhotosPickerRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.PhotosPickerDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.PhotosPickerDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.PhotosPickerHiddenInCompactWidth;
     public System.Action<PhotoPick>? Picked { get; init; }
     public System.Action<string>? Cancelled { get; init; }
     public System.Action<string>? Failed { get; init; }
@@ -9272,6 +9623,11 @@ public sealed class PhotosPicker : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -9299,6 +9655,7 @@ public sealed class FileImporter : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.FileImporterRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.FileImporterDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.FileImporterDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.FileImporterHiddenInCompactWidth;
     public System.Action<ImportedFile>? Imported { get; init; }
     public System.Action<string>? Cancelled { get; init; }
     public System.Action<string>? Failed { get; init; }
@@ -9422,6 +9779,11 @@ public sealed class FileImporter : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -9457,6 +9819,7 @@ public sealed class WebView : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.WebViewRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.WebViewDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.WebViewDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.WebViewHiddenInCompactWidth;
     public System.Action<string>? Loaded { get; init; }
     public System.Action<string>? Failed { get; init; }
     public System.Action<ScriptResult>? ScriptResult { get; init; }
@@ -9600,6 +9963,11 @@ public sealed class WebView : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -9632,6 +10000,7 @@ public sealed class TextEditor : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.TextEditorRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.TextEditorDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.TextEditorDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.TextEditorHiddenInCompactWidth;
     public System.Action<string>? Changed { get; init; }
     public System.Action<bool>? FocusChanged { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
@@ -9774,6 +10143,11 @@ public sealed class TextEditor : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -9799,6 +10173,7 @@ public sealed class HScroll : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.HScrollRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.HScrollDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.HScrollDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.HScrollHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
@@ -9903,6 +10278,11 @@ public sealed class HScroll : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -9930,6 +10310,7 @@ public sealed class FitStack : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.FitStackRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.FitStackDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.FitStackDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.FitStackHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
@@ -10029,6 +10410,11 @@ public sealed class FitStack : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -10071,6 +10457,7 @@ public sealed class Toast : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ToastRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ToastDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ToastDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ToastHiddenInCompactWidth;
     public System.Action<string>? Dismissed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -10248,6 +10635,11 @@ public sealed class Toast : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -10279,6 +10671,7 @@ public sealed class BlockingOverlay : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.BlockingOverlayRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.BlockingOverlayDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.BlockingOverlayDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.BlockingOverlayHiddenInCompactWidth;
     public System.Action<string>? Cancelled { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -10400,6 +10793,11 @@ public sealed class BlockingOverlay : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -10429,6 +10827,7 @@ public sealed class BottomInset : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.BottomInsetRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.BottomInsetDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.BottomInsetDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.BottomInsetHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
@@ -10538,6 +10937,11 @@ public sealed class BottomInset : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -10577,6 +10981,7 @@ public sealed class Waveform : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.WaveformRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.WaveformDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.WaveformDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.WaveformHiddenInCompactWidth;
     public System.Action<double>? Seeked { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -10737,6 +11142,11 @@ public sealed class Waveform : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
 }
@@ -10763,6 +11173,7 @@ public sealed class Flow : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.FlowRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.FlowDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.FlowDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.FlowHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
@@ -10872,6 +11283,11 @@ public sealed class Flow : Element
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
         }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -10900,6 +11316,7 @@ public sealed class Divider : Element
     public bool RowBackgroundHidden { get; init; } = NextDefaults.DividerRowBackgroundHidden;
     public bool DoubleTapEnabled { get; init; } = NextDefaults.DividerDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.DividerDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.DividerHiddenInCompactWidth;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
@@ -11001,6 +11418,11 @@ public sealed class Divider : Element
         {
             native.DoubleTapActionName = DoubleTapActionName;
             changed.Add("doubleTapActionName");
+        }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
         }
     }
 

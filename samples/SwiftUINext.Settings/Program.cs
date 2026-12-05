@@ -125,6 +125,15 @@ public static class Program
             GC.KeepAlive(p17);
             return;
         }
+        // -NextScreen p18split shows the iPad size-class needs (-NextTabBarAlways 1 for the .18 rule).
+        if (screen15 is "p18split")
+        {
+            var always = Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextTabBarAlways") == "1";
+            var p18 = new Parity18Screen(onlyCompact: !always);
+            NextApplication.Run(p18.Root);
+            GC.KeepAlive(p18);
+            return;
+        }
         if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "web")
         {
             var web = new WebScreen();
