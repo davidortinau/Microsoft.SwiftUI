@@ -124,9 +124,10 @@ final class Slice2Tests: XCTestCase {
         XCTAssertTrue(waitFor { self.status(app).hasSuffix(" dismissed=sheet:rejected:dismissed") })
         XCTAssertTrue(text.waitForExistence(timeout: 5), "A rejected dismiss must show the sheet again")
         shot("slice2-sheet-rejected-dismiss")
+        // Done closes the sheet from C# (Destination = null). Dismissed still runs, as SwiftUI onDismiss does.
         NextShell.tap(el(app, "native.slice2.sheet.done"))
         XCTAssertTrue(text.waitForNonExistence(timeout: 5))
-        XCTAssertTrue(waitFor { self.status(app).hasSuffix(" dismissed=sheet:done") })
+        XCTAssertTrue(waitFor { self.status(app).hasSuffix(" dismissed=sheet:programmatic") })
     }
 
     func test5ImageFromBytesOpensZoomableCover() {
@@ -151,6 +152,6 @@ final class Slice2Tests: XCTestCase {
         XCTAssertTrue(waitFor { cover.value as? String == "zoom 1.0" }, "\(String(describing: cover.value))")
         NextShell.tap(el(app, "native.slice2.cover.close"))
         XCTAssertTrue(cover.waitForNonExistence(timeout: 5))
-        XCTAssertTrue(waitFor { self.status(app).hasSuffix(" dismissed=cover:close") })
+        XCTAssertTrue(waitFor { self.status(app).hasSuffix(" dismissed=cover:programmatic") })
     }
 }

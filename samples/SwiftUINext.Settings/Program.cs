@@ -75,6 +75,14 @@ public static class Program
             GC.KeepAlive(p11);
             return;
         }
+        // -NextScreen p12 shows the .12 SentenceStudio item (Sheet.Dismissed after a C# close).
+        if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "p12")
+        {
+            var p12 = new Parity12Screen();
+            NextApplication.Run(p12.Root);
+            GC.KeepAlive(p12);
+            return;
+        }
         if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "web")
         {
             var web = new WebScreen();

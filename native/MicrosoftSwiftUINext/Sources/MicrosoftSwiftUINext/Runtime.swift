@@ -218,11 +218,12 @@ func nextKeyboardDismissMode(_ value: String) -> ScrollDismissesKeyboardMode {
 
 extension View {
     /// A full-screen cover on iOS. macOS has no full-screen cover, so it uses a sheet.
-    func nextCover<Content: View>(isPresented: Binding<Bool>, @ViewBuilder content: @escaping () -> Content) -> some View {
+    func nextCover<Content: View>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil,
+                                  @ViewBuilder content: @escaping () -> Content) -> some View {
         #if os(iOS)
-        fullScreenCover(isPresented: isPresented, content: content)
+        fullScreenCover(isPresented: isPresented, onDismiss: onDismiss, content: content)
         #else
-        sheet(isPresented: isPresented, content: content)
+        sheet(isPresented: isPresented, onDismiss: onDismiss, content: content)
         #endif
     }
 }

@@ -2879,11 +2879,27 @@ public final class NXTSheet: NXTNode, NextCommonModel, NextBoxModel {
 
 private struct NXTSheetView: View {
     let model: NXTSheet
+    /// Set when the user dismisses (swipe or system). SwiftUI onDismiss runs after the presentation is gone,
+    /// for a user dismiss and for a C# close (Destination = null), so Dismissed has the SwiftUI onDismiss order.
+    @State private var userDismissed = false
+    @State private var echoPossible = false
     private var presented: Binding<Bool> {
         Binding(
             get: { model.destination != nil },
-            set: { if !$0 && model.destination != nil { model.destination = nil; model.dismissed?("dismissed") } }
+            set: { if !$0 && model.destination != nil { userDismissed = true; model.destination = nil } }
         )
+    }
+    private func onDismiss() {
+        // When C# presents again from Dismissed (a rejected dismiss), SwiftUI sends one more onDismiss
+        // while the presentation is on screen. Drop only that call; a user dismiss always reaches C#.
+        let echo = echoPossible && !userDismissed && model.destination != nil
+        echoPossible = false
+        if echo { return }
+        let reason = userDismissed ? "dismissed" : "programmatic"
+        userDismissed = false
+        model.dismissed?(reason)
+        // C# renders synchronously, so a re-present from Dismissed is visible here.
+        echoPossible = model.destination != nil
     }
     var body: some View {
         Group {
@@ -2893,7 +2909,7 @@ private struct NXTSheetView: View {
                 Color.clear
             }
         }
-        .sheet(isPresented: presented) {
+        .sheet(isPresented: presented, onDismiss: onDismiss) {
             Group {
                 if let destination = model.destination {
                     nextRender(destination)
@@ -3006,11 +3022,27 @@ public final class NXTCover: NXTNode, NextCommonModel, NextBoxModel {
 
 private struct NXTCoverView: View {
     let model: NXTCover
+    /// Set when the user dismisses (swipe or system). SwiftUI onDismiss runs after the presentation is gone,
+    /// for a user dismiss and for a C# close (Destination = null), so Dismissed has the SwiftUI onDismiss order.
+    @State private var userDismissed = false
+    @State private var echoPossible = false
     private var presented: Binding<Bool> {
         Binding(
             get: { model.destination != nil },
-            set: { if !$0 && model.destination != nil { model.destination = nil; model.dismissed?("dismissed") } }
+            set: { if !$0 && model.destination != nil { userDismissed = true; model.destination = nil } }
         )
+    }
+    private func onDismiss() {
+        // When C# presents again from Dismissed (a rejected dismiss), SwiftUI sends one more onDismiss
+        // while the presentation is on screen. Drop only that call; a user dismiss always reaches C#.
+        let echo = echoPossible && !userDismissed && model.destination != nil
+        echoPossible = false
+        if echo { return }
+        let reason = userDismissed ? "dismissed" : "programmatic"
+        userDismissed = false
+        model.dismissed?(reason)
+        // C# renders synchronously, so a re-present from Dismissed is visible here.
+        echoPossible = model.destination != nil
     }
     var body: some View {
         Group {
@@ -3020,7 +3052,7 @@ private struct NXTCoverView: View {
                 Color.clear
             }
         }
-        .nextCover(isPresented: presented) {
+        .nextCover(isPresented: presented, onDismiss: onDismiss) {
             Group {
                 if let destination = model.destination {
                     nextRender(destination)

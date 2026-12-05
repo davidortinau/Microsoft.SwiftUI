@@ -223,7 +223,7 @@ internal sealed class Slice2Screen : Component
                     new Text("native.slice2.sheet.text") { Value = "Sheet content" },
                     // When on, C# rejects a swipe-dismiss by keeping the sheet state, and the sheet comes back.
                     new Toggle("native.slice2.sheet.keep") { Title = "Keep open", IsOn = _keepSheet, Changed = value => _keepSheet = value },
-                    new ActionButton("native.slice2.sheet.done") { Title = "Done", Style = "borderedProminent", Action = () => { _sheet = false; _keepSheet = false; _lastDismiss = "sheet:done"; } },
+                    new ActionButton("native.slice2.sheet.done") { Title = "Done", Style = "borderedProminent", Action = () => { _sheet = false; _keepSheet = false; } },
                 ],
             },
         ],
@@ -238,7 +238,7 @@ internal sealed class Slice2Screen : Component
                 Children =
                 [
                     new Spacer("native.slice2.cover.spacer"),
-                    new ActionButton("native.slice2.cover.close") { Title = "Close", Symbol = "xmark", Style = "bordered", Action = () => { _cover = false; _lastDismiss = "cover:close"; } },
+                    new ActionButton("native.slice2.cover.close") { Title = "Close", Symbol = "xmark", Style = "bordered", Action = () => _cover = false },
                 ],
             },
             new ByteImage("native.slice2.cover.image") { Data = _photo, Zoomable = true, Label = "Sample photo, zoomable" },
