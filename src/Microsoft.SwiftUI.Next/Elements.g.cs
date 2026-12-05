@@ -74,6 +74,7 @@ public static class NextDefaults
     public static bool MapDoubleTapEnabled => false;
     public static string MapDoubleTapActionName => "";
     public static string TextValue => "";
+    public static double TextLineLimit => 0.0;
     public static string TextAccessibilityText => "";
     public static bool TextAccessibilitySelected => false;
     public static bool TextAccessibilityHidden => false;
@@ -469,6 +470,7 @@ public static class NextDefaults
     public static string ToggleTitle => "";
     public static bool ToggleIsOn => false;
     public static bool ToggleIsEnabled => true;
+    public static bool ToggleLabelsHidden => false;
     public static string ToggleAccessibilityText => "";
     public static bool ToggleAccessibilitySelected => false;
     public static bool ToggleAccessibilityHidden => false;
@@ -720,6 +722,7 @@ public static class NextDefaults
     public static bool StyledTextScaled => false;
     public static bool StyledTextStrikethrough => false;
     public static bool StyledTextUnderline => false;
+    public static double StyledTextLineLimit => 0.0;
     public static string StyledTextAccessibilityText => "";
     public static bool StyledTextAccessibilitySelected => false;
     public static bool StyledTextAccessibilityHidden => false;
@@ -1696,6 +1699,7 @@ public sealed class Text : Element
     public Text(string key) : base(key) { }
 
     public string Value { get; init; } = NextDefaults.TextValue;
+    public double LineLimit { get; init; } = NextDefaults.TextLineLimit;
     public string AccessibilityText { get; init; } = NextDefaults.TextAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.TextAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.TextAccessibilityHidden;
@@ -1732,6 +1736,11 @@ public sealed class Text : Element
         {
             native.Value = Value;
             changed.Add("value");
+        }
+        if (old is null || old.LineLimit != LineLimit)
+        {
+            native.LineLimit = LineLimit;
+            changed.Add("lineLimit");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -4515,6 +4524,7 @@ public sealed class Toggle : Element
     public string Title { get; init; } = NextDefaults.ToggleTitle;
     public bool IsOn { get; init; } = NextDefaults.ToggleIsOn;
     public bool IsEnabled { get; init; } = NextDefaults.ToggleIsEnabled;
+    public bool LabelsHidden { get; init; } = NextDefaults.ToggleLabelsHidden;
     public string AccessibilityText { get; init; } = NextDefaults.ToggleAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.ToggleAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.ToggleAccessibilityHidden;
@@ -4564,6 +4574,11 @@ public sealed class Toggle : Element
         {
             native.IsEnabled = IsEnabled;
             changed.Add("isEnabled");
+        }
+        if (old is null || old.LabelsHidden != LabelsHidden)
+        {
+            native.LabelsHidden = LabelsHidden;
+            changed.Add("labelsHidden");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -6287,6 +6302,7 @@ public sealed class StyledText : Element
     public bool Scaled { get; init; } = NextDefaults.StyledTextScaled;
     public bool Strikethrough { get; init; } = NextDefaults.StyledTextStrikethrough;
     public bool Underline { get; init; } = NextDefaults.StyledTextUnderline;
+    public double LineLimit { get; init; } = NextDefaults.StyledTextLineLimit;
     public string AccessibilityText { get; init; } = NextDefaults.StyledTextAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.StyledTextAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.StyledTextAccessibilityHidden;
@@ -6373,6 +6389,11 @@ public sealed class StyledText : Element
         {
             native.Underline = Underline;
             changed.Add("underline");
+        }
+        if (old is null || old.LineLimit != LineLimit)
+        {
+            native.LineLimit = LineLimit;
+            changed.Add("lineLimit");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {

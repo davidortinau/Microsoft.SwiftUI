@@ -841,10 +841,17 @@
           "name": "value",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "lineLimit",
+          "type": "double",
+          "default": 0.0
         }
       ],
       "body": [
         "Text(verbatim: model.value)",
+        "    .lineLimit(nextLineLimit(model.lineLimit))",
+        "    .truncationMode(.tail)",
         "    .accessibilityIdentifier(model.key)"
       ]
     },
@@ -1488,6 +1495,11 @@
           "name": "isEnabled",
           "type": "bool",
           "default": true
+        },
+        {
+          "name": "labelsHidden",
+          "type": "bool",
+          "default": false
         }
       ],
       "events": [
@@ -1503,6 +1515,7 @@
         ")) {",
         "    Text(verbatim: model.title)",
         "}",
+        ".nextIf(model.labelsHidden) { $0.labelsHidden() }",
         ".disabled(!model.isEnabled)",
         ".accessibilityIdentifier(model.key)"
       ]
@@ -2220,6 +2233,11 @@
           "name": "underline",
           "type": "bool",
           "default": false
+        },
+        {
+          "name": "lineLimit",
+          "type": "double",
+          "default": 0.0
         }
       ],
       "members": [
@@ -2244,6 +2262,8 @@
         "    .underline(model.underline)",
         "    .lineSpacing(model.size > 0 && model.lineHeight > 1 ? points * (model.lineHeight - 1) : 0)",
         "    .nextForeground(palette.color(model.colorLight, model.colorDark, scheme))",
+        "    .lineLimit(nextLineLimit(model.lineLimit))",
+        "    .truncationMode(.tail)",
         "    .accessibilityIdentifier(model.key)"
       ]
     },

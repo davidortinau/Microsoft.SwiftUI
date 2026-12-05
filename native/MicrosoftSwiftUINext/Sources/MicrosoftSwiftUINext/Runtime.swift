@@ -960,6 +960,11 @@ extension View {
     }
 }
 
+/// A Text line limit from C#: 1 or more limits the lines; 0, a negative, or a very large value is no limit.
+func nextLineLimit(_ value: Double) -> Int? {
+    value >= 1 && value < 10_000 ? Int(value) : nil
+}
+
 // MARK: Focus and text input
 
 /// Connects a C# focus flag to SwiftUI focus. `requested` moves focus when C# changes it.

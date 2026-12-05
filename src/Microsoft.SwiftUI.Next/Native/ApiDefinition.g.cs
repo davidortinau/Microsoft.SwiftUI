@@ -290,6 +290,9 @@ interface NXTText
     [Export("value")]
     string Value { get; set; }
 
+    [Export("lineLimit")]
+    double LineLimit { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -1778,6 +1781,9 @@ interface NXTToggle
     [Export("isEnabled")]
     bool IsEnabled { get; set; }
 
+    [Export("labelsHidden")]
+    bool LabelsHidden { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -2728,6 +2734,9 @@ interface NXTStyledText
 
     [Export("underline")]
     bool Underline { get; set; }
+
+    [Export("lineLimit")]
+    double LineLimit { get; set; }
 
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }

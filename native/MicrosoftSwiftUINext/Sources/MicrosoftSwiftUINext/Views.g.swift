@@ -247,6 +247,7 @@ private struct NXTMapView: View {
 @Observable
 public final class NXTText: NXTNode, NextCommonModel {
     @objc public var value: String = ""
+    @objc public var lineLimit: Double = 0.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -278,6 +279,8 @@ private struct NXTTextView: View {
     let model: NXTText
     var body: some View {
         Text(verbatim: model.value)
+            .lineLimit(nextLineLimit(model.lineLimit))
+            .truncationMode(.tail)
             .accessibilityIdentifier(model.key)
     }
 }
@@ -1593,6 +1596,7 @@ public final class NXTToggle: NXTNode, NextCommonModel {
     @objc public var title: String = ""
     @objc public var isOn: Bool = false
     @objc public var isEnabled: Bool = true
+    @objc public var labelsHidden: Bool = false
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -1634,6 +1638,7 @@ private struct NXTToggleView: View {
         )) {
             Text(verbatim: model.title)
         }
+        .nextIf(model.labelsHidden) { $0.labelsHidden() }
         .disabled(!model.isEnabled)
         .accessibilityIdentifier(model.key)
     }
@@ -2571,6 +2576,7 @@ public final class NXTStyledText: NXTNode, NextCommonModel {
     @objc public var scaled: Bool = false
     @objc public var strikethrough: Bool = false
     @objc public var underline: Bool = false
+    @objc public var lineLimit: Double = 0.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -2620,6 +2626,8 @@ private struct NXTStyledTextView: View {
             .underline(model.underline)
             .lineSpacing(model.size > 0 && model.lineHeight > 1 ? points * (model.lineHeight - 1) : 0)
             .nextForeground(palette.color(model.colorLight, model.colorDark, scheme))
+            .lineLimit(nextLineLimit(model.lineLimit))
+            .truncationMode(.tail)
             .accessibilityIdentifier(model.key)
     }
 }

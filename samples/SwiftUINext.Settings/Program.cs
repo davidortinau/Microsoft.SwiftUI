@@ -83,6 +83,14 @@ public static class Program
             GC.KeepAlive(p12);
             return;
         }
+        // -NextScreen p13 shows the .13 SentenceStudio items (Text line limit, Toggle labels hidden).
+        if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "p13")
+        {
+            var p13 = new Parity13Screen();
+            NextApplication.Run(p13.Root);
+            GC.KeepAlive(p13);
+            return;
+        }
         if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "web")
         {
             var web = new WebScreen();
