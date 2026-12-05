@@ -116,4 +116,21 @@ final class Parity17Tests: XCTestCase {
         XCTAssertEqual(el(app, "native.p17.status").label, "taps=1", "a tap on tile1 hits tile1")
         shot("p17-a11y-after")
     }
+
+    /// HStack.Spacing (.22): 12 and 0 are the gaps between the children; unset keeps the SwiftUI default.
+    func test5HStackSpacing() {
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p17hstack"])
+        XCTAssertTrue(el(app, "native.p17.hstack.s12.a").waitForExistence(timeout: 15))
+        func gap(_ name: String) -> CGFloat {
+            let a = el(app, "native.p17.hstack.\(name).a").frame, b = el(app, "native.p17.hstack.\(name).b").frame
+            print("P17_HSTACK \(name) a=\(a) b=\(b) gap=\(b.minX - a.maxX)")
+            return b.minX - a.maxX
+        }
+        XCTAssertEqual(gap("s12"), 12, accuracy: 0.5)
+        XCTAssertEqual(gap("s0"), 0, accuracy: 0.5)
+        let standard = gap("default")
+        XCTAssertGreaterThan(standard, 0.5, "unset spacing keeps the SwiftUI default")
+        XCTAssertNotEqual(standard, 12, accuracy: 0.5)
+        shot("p17-hstack-spacing")
+    }
 }

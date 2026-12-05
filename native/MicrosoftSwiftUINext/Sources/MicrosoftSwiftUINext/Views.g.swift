@@ -669,6 +669,7 @@ private struct NXTVStackView: View {
 @objc(NXTHStack)
 @Observable
 public final class NXTHStack: NXTNode, NextCommonModel {
+    @objc public var spacing: Double = -1.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -740,7 +741,7 @@ public final class NXTHStack: NXTNode, NextCommonModel {
 private struct NXTHStackView: View {
     let model: NXTHStack
     var body: some View {
-        HStack {
+        HStack(spacing: model.spacing < 0 ? nil : model.spacing) {
             ForEach(model.children, id: \.key) { child in
                 nextRender(child)
             }

@@ -192,6 +192,7 @@ public static class NextDefaults
     public static bool VStackDoubleTapEnabled => false;
     public static string VStackDoubleTapActionName => "";
     public static bool VStackHiddenInCompactWidth => false;
+    public static double HStackSpacing => -1.0;
     public static string HStackAccessibilityText => "";
     public static bool HStackAccessibilitySelected => false;
     public static bool HStackAccessibilityHidden => false;
@@ -2680,6 +2681,11 @@ public sealed class HStack : Element
 {
     public HStack(string key) : base(key) { }
 
+    /// <summary>
+    /// Space between children in points. A negative value (the default) uses the SwiftUI default
+    /// spacing. The row is always centered vertically, as the 0.1.x Views.HStack is.
+    /// </summary>
+    public double Spacing { get; init; } = NextDefaults.HStackSpacing;
     public string AccessibilityText { get; init; } = NextDefaults.HStackAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.HStackAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.HStackAccessibilityHidden;
@@ -2715,6 +2721,11 @@ public sealed class HStack : Element
     {
         var native = (NXTHStack)node;
         var old = previous as HStack;
+        if (old is null || old.Spacing != Spacing)
+        {
+            native.Spacing = Spacing;
+            changed.Add("spacing");
+        }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
             native.AccessibilityText = AccessibilityText;
@@ -8030,6 +8041,11 @@ public sealed class Surface : Element
 
     public string Axis { get; init; } = NextDefaults.SurfaceAxis;
     public double Spacing { get; init; } = NextDefaults.SurfaceSpacing;
+    /// <summary>
+    /// Horizontal alignment of children in a vertical Surface: leading (default), center or trailing. A
+    /// horizontal Surface ignores this value and centers its children vertically, as the 0.1.x
+    /// Views.HStack does.
+    /// </summary>
     public string Alignment { get; init; } = NextDefaults.SurfaceAlignment;
     public string Title { get; init; } = NextDefaults.SurfaceTitle;
     public string AccessibilityText { get; init; } = NextDefaults.SurfaceAccessibilityText;

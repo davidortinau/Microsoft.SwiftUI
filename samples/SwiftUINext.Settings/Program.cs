@@ -117,8 +117,8 @@ public static class Program
             GC.KeepAlive(p16);
             return;
         }
-        // -NextScreen p17fill/p17round/p17split/p17a11y show the .17 SentenceStudio reports.
-        if (screen15 is "p17fill" or "p17round" or "p17split" or "p17a11y")
+        // -NextScreen p17fill/p17round/p17split/p17a11y/p17hstack show the .17 SentenceStudio reports.
+        if (screen15 is "p17fill" or "p17round" or "p17split" or "p17a11y" or "p17hstack")
         {
             var p17 = new Parity17Screen(screen15);
             NextApplication.Run(p17.Root);

@@ -10,6 +10,8 @@ namespace SwiftUINext.Settings;
 // -NextScreen p17split: the Library split with the placeholder in the content and detail columns.
 // -NextScreen p17a11y: a horizontal row with a flexible Button and a flexible empty Surface with
 // AccessibilityHidden (the Matching board before the app fix), then the hidden cell becomes a Button.
+// -NextScreen p17hstack: HStack.Spacing (.22): unset (SwiftUI default), 12 (source
+// ApplicationScene.Library.cs:239-240 row.Spacing = 12) and 0.
 // Do not rely on field initializers: Hot Reload does not run them.
 internal sealed class Parity17Screen : Component
 {
@@ -29,7 +31,28 @@ internal sealed class Parity17Screen : Component
     {
         "p17split" => Split(),
         "p17a11y" => new NavigationStack("native.p17.stack") { Children = [A11yRow()] },
+        "p17hstack" => new NavigationStack("native.p17.stack")
+        {
+            Children =
+            [
+                new Surface("native.p17.hstacks")
+                {
+                    Spacing = 16,
+                    Children = [SpacedRow("default", -1), SpacedRow("s12", 12), SpacedRow("s0", 0)],
+                },
+            ],
+        },
         _ => new NavigationStack("native.p17.stack") { Children = [Placeholder("native.p17.page", "Choose an item", _mode == "p17round" ? 16 : 0)] },
+    };
+
+    private static HStack SpacedRow(string name, double spacing) => new($"native.p17.hstack.{name}")
+    {
+        Spacing = spacing,
+        Children =
+        [
+            new Button($"native.p17.hstack.{name}.a") { Children = [new Caption($"native.p17.hstack.{name}.a.text") { Value = "A" }] },
+            new Button($"native.p17.hstack.{name}.b") { Children = [new Caption($"native.p17.hstack.{name}.b.text") { Value = "B" }] },
+        ],
     };
 
     private static Surface Placeholder(string id, string text, double radius = 0) => new(id)

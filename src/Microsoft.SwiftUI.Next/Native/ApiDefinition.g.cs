@@ -749,6 +749,9 @@ interface NXTVStack
 [DisableDefaultCtor]
 interface NXTHStack
 {
+    [Export("spacing")]
+    double Spacing { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 

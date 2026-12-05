@@ -1114,8 +1114,16 @@
     {
       "name": "HStack",
       "children": true,
+      "properties": [
+        {
+          "name": "spacing",
+          "type": "double",
+          "default": -1.0,
+          "doc": "Space between children in points. A negative value (the default) uses the SwiftUI default spacing. The row is always centered vertically, as the 0.1.x Views.HStack is."
+        }
+      ],
       "body": [
-        "HStack {",
+        "HStack(spacing: model.spacing < 0 ? nil : model.spacing) {",
         "    ForEach(model.children, id: \\.key) { child in",
         "        nextRender(child)",
         "    }",
@@ -2760,7 +2768,8 @@
         {
           "name": "alignment",
           "type": "string",
-          "default": "leading"
+          "default": "leading",
+          "doc": "Horizontal alignment of children in a vertical Surface: leading (default), center or trailing. A horizontal Surface ignores this value and centers its children vertically, as the 0.1.x Views.HStack does."
         },
         {
           "name": "title",
