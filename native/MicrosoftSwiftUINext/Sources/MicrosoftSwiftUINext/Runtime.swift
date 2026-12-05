@@ -594,6 +594,8 @@ struct NextBoxShape: InsettableShape {
         radii = values.count == 8 ? values.map { max(0, $0) } : Array(repeating: max(0, radius), count: 8)
     }
 
+    var isSquare: Bool { radii.allSatisfy { $0 == 0 } }
+
     func inset(by amount: CGFloat) -> NextBoxShape {
         var shape = self
         shape.inset += amount
@@ -648,11 +650,15 @@ struct NextBoxModifier: ViewModifier {
     let box: NextBoxModel
     var fill: Color? = nil
     var border: Color? = nil
+    /// A square fill is a background color (the 0.1.x bridge `background(fill)`): it goes under
+    /// the bars and the home indicator that the box touches. Rounded fills stay in the safe area.
+    var edgeFill = false
     @Environment(\.colorScheme) private var scheme
     @Environment(\.nextPalette) private var palette
 
     func body(content: Content) -> some View {
         let shape = NextBoxShape(radius: box.cornerRadius, corners: box.corners)
+        let fillEdges: Edge.Set = edgeFill && shape.isSquare ? .all : []
         let shadow = (palette.color(box.shadowColorLight, box.shadowColorDark, scheme) ?? .clear)
             .opacity(box.shadowOpacity)
         content
@@ -668,6 +674,7 @@ struct NextBoxModifier: ViewModifier {
             .background {
                 shape.fill(fill ?? palette.color(box.fillLight, box.fillDark, scheme) ?? .clear)
                     .shadow(color: shadow, radius: box.shadowRadius, x: box.shadowX, y: box.shadowY)
+                    .ignoresSafeArea(edges: fillEdges)
             }
             .overlay {
                 shape.strokeBorder(border ?? palette.color(box.borderLight, box.borderDark, scheme) ?? .clear,
@@ -745,8 +752,8 @@ struct NextWidthCapLayout: Layout {
 }
 
 extension View {
-    func nextBox(_ box: NextBoxModel) -> some View {
-        modifier(NextBoxModifier(box: box))
+    func nextBox(_ box: NextBoxModel, edgeFill: Bool = false) -> some View {
+        modifier(NextBoxModifier(box: box, edgeFill: edgeFill))
     }
 }
 

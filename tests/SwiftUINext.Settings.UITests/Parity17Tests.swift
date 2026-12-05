@@ -1,0 +1,119 @@
+import XCTest
+
+// The .17 SentenceStudio reports in the -NextScreen p17* samples.
+final class Parity17Tests: XCTestCase {
+    private func shot(_ name: String) {
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = name; a.lifetime = .keepAlways; add(a)
+    }
+
+    private func el(_ app: XCUIApplication, _ id: String) -> XCUIElement { NextShell.element(app, id) }
+
+    private func rgb(_ shot: XCUIScreenshot, _ point: CGPoint) -> (Int, Int, Int) {
+        let image = shot.image
+        guard let cg = image.cgImage else { return (-1, -1, -1) }
+        let scale = CGFloat(cg.width) / image.size.width
+        var pixel = [UInt8](repeating: 0, count: 4)
+        let context = CGContext(data: &pixel, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                                space: CGColorSpaceCreateDeviceRGB(),
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        context.draw(cg, in: CGRect(x: -point.x * scale, y: -(CGFloat(cg.height) - point.y * scale),
+                                    width: CGFloat(cg.width), height: CGFloat(cg.height)))
+        return (Int(pixel[0]), Int(pixel[1]), Int(pixel[2]))
+    }
+
+    private func isFill(_ c: (Int, Int, Int)) -> Bool {
+        abs(c.0 - 20) <= 10 && abs(c.1 - 33) <= 10 && abs(c.2 - 61) <= 10
+    }
+
+    private func edgePoints(_ app: XCUIApplication) -> [CGPoint] {
+        let w = app.windows.firstMatch.frame
+        return [CGPoint(x: 12, y: 4), CGPoint(x: w.midX, y: 30), CGPoint(x: 12, y: w.maxY - 6)]
+    }
+
+    /// An untitled square Surface fill goes under the safe area, as the old bridge
+    /// `background(Color)` does (the iPad Library column placeholder).
+    func test1SquareSurfaceFillUnderSafeArea() {
+        continueAfterFailure = true
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p17fill"])
+        XCTAssertTrue(el(app, "native.p17.page.text").waitForExistence(timeout: 15))
+        let screenshot = XCUIScreen.main.screenshot()
+        for p in edgePoints(app) {
+            let c = rgb(screenshot, p)
+            print("P17_FILL point=\(p) rgb=\(c)")
+            XCTAssertTrue(isFill(c), "\(p) \(c)")
+        }
+        shot("p17-fill-square")
+    }
+
+    /// A rounded Surface is a card: its fill keeps the shape in the safe area (no change).
+    func test2RoundedSurfaceFillStaysInSafeArea() {
+        continueAfterFailure = true
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p17round"])
+        XCTAssertTrue(el(app, "native.p17.page.text").waitForExistence(timeout: 15))
+        let screenshot = XCUIScreen.main.screenshot()
+        for p in edgePoints(app) {
+            let c = rgb(screenshot, p)
+            print("P17_ROUND point=\(p) rgb=\(c)")
+            XCTAssertFalse(isFill(c), "\(p) \(c)")
+        }
+        shot("p17-fill-rounded")
+    }
+
+    /// The split placeholders: on iPad the content and detail columns are filled to the top and
+    /// the bottom. On iPhone (compact) only the screenshot is kept.
+    func test3SplitPlaceholders() {
+        continueAfterFailure = true
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p17split"])
+        XCTAssertTrue(el(app, "native.p17.split").waitForExistence(timeout: 15) || el(app, "native.p17.row").waitForExistence(timeout: 5))
+        sleep(1)
+        let content = el(app, "native.p17.content.text")
+        let detail = el(app, "native.p17.detail.text")
+        if content.exists && detail.exists && detail.frame.minX > content.frame.maxX {
+            let w = app.windows.firstMatch.frame
+            let screenshot = XCUIScreen.main.screenshot()
+            for x in [content.frame.midX, detail.frame.midX] {
+                for p in [CGPoint(x: x, y: 40), CGPoint(x: x, y: w.maxY - 6)] {
+                    let c = rgb(screenshot, p)
+                    print("P17_SPLIT point=\(p) rgb=\(c)")
+                    XCTAssertTrue(isFill(c), "\(p) \(c)")
+                }
+            }
+        } else {
+            print("P17_SPLIT compact: columns not side by side")
+        }
+        shot("p17-split")
+    }
+
+    /// The Matching row: a Button and an empty Surface with AccessibilityHidden, both flexible.
+    /// Reproduced, not fixed: XCUI reports the whole row as the Button frame when its sibling has
+    /// AccessibilityHidden (rows tile0, b, c, d), and the frame stays after the cell becomes a Button.
+    /// The same row without AccessibilityHidden (row a) reports the Button half. VoiceOver is not verified.
+    func test4ButtonFrameBesideHiddenSurface() {
+        continueAfterFailure = true
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p17a11y"])
+        let tile = el(app, "native.p17.tile0")
+        XCTAssertTrue(tile.waitForExistence(timeout: 15))
+        let half = app.windows.firstMatch.frame.width * 0.6
+        let control = el(app, "native.p17.a.tile")
+        XCTAssertLessThan(control.frame.width, half, "row a (not hidden): \(control.frame)")
+        for id in ["native.p17.tile0", "native.p17.b.tile", "native.p17.c.tile", "native.p17.d.tile"] {
+            let frame = el(app, id).frame
+            print("P17_A11Y \(id)=\(frame)")
+            XCTExpectFailure("Button frame beside an AccessibilityHidden sibling is the row frame") {
+                XCTAssertLessThan(frame.width, half, "\(id): \(frame)")
+            }
+        }
+        shot("p17-a11y-before")
+        el(app, "native.p17.reveal").tap()
+        let tile1 = el(app, "native.p17.tile1")
+        XCTAssertTrue(tile1.waitForExistence(timeout: 5))
+        print("P17_A11Y after tile0=\(tile.frame) tile1=\(tile1.frame)")
+        XCTAssertLessThan(tile1.frame.width, half, "tile1: \(tile1.frame)")
+        XCTExpectFailure("The row frame stays after the hidden cell becomes a Button") {
+            XCTAssertLessThan(tile.frame.width, half, "after: \(tile.frame)")
+        }
+        tile1.tap()
+        XCTAssertEqual(el(app, "native.p17.status").label, "taps=1", "a tap on tile1 hits tile1")
+        shot("p17-a11y-after")
+    }
+}
