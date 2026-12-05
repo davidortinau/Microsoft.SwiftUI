@@ -115,7 +115,11 @@ dotnet watch run --non-interactive --device "$SIMULATOR_UDID"
 ### Physical iOS device
 
 `scripts/build-next-ios-simulator.sh` puts the simulator and device slices in
-the xcframework. Set `NEXT_SKIP_DEVICE=1` for a simulator-only build. Give
+the xcframework. Set `NEXT_SKIP_DEVICE=1` for a simulator-only build. A
+successful run removes its `.build/swiftui-next/build.*` scratch directory
+and keeps only the newest earlier framework as
+`MicrosoftSwiftUINext.previous.xcframework`; a failed run keeps its scratch
+directory. Give
 the signing values and a prototype bundle ID on the command line:
 
 ```sh

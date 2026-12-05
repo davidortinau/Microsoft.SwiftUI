@@ -6,6 +6,15 @@ package="$root/native/MicrosoftSwiftUINext"
 build="$root/.build/swiftui-next"
 mkdir -p "$build"
 run="$(mktemp -d "$build/build.XXXXXXXX")"
+# Remove the scratch run only after success; a failed run stays for diagnosis.
+cleanup() {
+    if [[ $? -eq 0 ]]; then
+        rm -rf -- "$run"
+    else
+        echo "Build failed; scratch preserved: $run" >&2
+    fi
+}
+trap cleanup EXIT
 
 python3 "$root/tools/swiftui-next/generate.py" --check
 archive() {
@@ -43,8 +52,12 @@ xcodebuild -create-xcframework "${frameworks[@]}" \
     -output "$run/MicrosoftSwiftUINext.xcframework"
 
 output="$build/MicrosoftSwiftUINext.xcframework"
+# Keep only the newest previous framework as the rollback.
+previous="$build/MicrosoftSwiftUINext.previous.xcframework"
 if [[ -e "$output" ]]; then
-    mv "$output" "$run/previous.xcframework"
+    rm -rf -- "$previous"
+    mv "$output" "$previous"
+    echo "Rollback: $previous"
 fi
 mv "$run/MicrosoftSwiftUINext.xcframework" "$output"
 echo "Framework: $output"
