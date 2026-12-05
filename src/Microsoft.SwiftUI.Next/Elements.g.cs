@@ -906,6 +906,7 @@ public static class NextDefaults
     public static string SurfaceAxis => "vertical";
     public static double SurfaceSpacing => 0.0;
     public static string SurfaceAlignment => "leading";
+    public static string SurfaceTitle => "";
     public static string SurfaceAccessibilityText => "";
     public static bool SurfaceAccessibilitySelected => false;
     public static bool SurfaceAccessibilityHidden => false;
@@ -7695,6 +7696,7 @@ public sealed class Surface : Element
     public string Axis { get; init; } = NextDefaults.SurfaceAxis;
     public double Spacing { get; init; } = NextDefaults.SurfaceSpacing;
     public string Alignment { get; init; } = NextDefaults.SurfaceAlignment;
+    public string Title { get; init; } = NextDefaults.SurfaceTitle;
     public string AccessibilityText { get; init; } = NextDefaults.SurfaceAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.SurfaceAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.SurfaceAccessibilityHidden;
@@ -7788,6 +7790,11 @@ public sealed class Surface : Element
         {
             native.Alignment = Alignment;
             changed.Add("alignment");
+        }
+        if (old is null || old.Title != Title)
+        {
+            native.Title = Title;
+            changed.Add("title");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {

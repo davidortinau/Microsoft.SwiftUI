@@ -1704,11 +1704,12 @@ public static class NextUI
         return node;
     }
 
-    public static NXTSurface Surface(string key, string axis, double spacing, string alignment, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, double maxWidth, bool flexibleHeight, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, string navigationSubtitle, bool searchEnabled, string searchText, string searchPrompt, NXTSearchToken[] searchTokens, NXTSearchToken[] searchSuggestedTokens, string titleDisplayMode, bool themedTitle, string searchPlacement, bool searchKeepsToolbar, bool dismissKeyboardOnTap, string scrollDismissesKeyboard, params NXTNode[] children)
+    public static NXTSurface Surface(string key, string axis, double spacing, string alignment, string title, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, double cornerRadius, string corners, string shadowColorLight, string shadowColorDark, double shadowRadius, double shadowOpacity, double shadowX, double shadowY, double paddingTop, double paddingLeading, double paddingBottom, double paddingTrailing, double minHeight, bool flexibleWidth, string frameAlignment, double maxWidth, bool flexibleHeight, bool tabBarHidden, string navigationBarBackgroundLight, string navigationBarBackgroundDark, string navigationBarColorScheme, string tabBarBackgroundLight, string tabBarBackgroundDark, string tabBarColorScheme, string navigationSubtitle, bool searchEnabled, string searchText, string searchPrompt, NXTSearchToken[] searchTokens, NXTSearchToken[] searchSuggestedTokens, string titleDisplayMode, bool themedTitle, string searchPlacement, bool searchKeepsToolbar, bool dismissKeyboardOnTap, string scrollDismissesKeyboard, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(axis);
         ArgumentNullException.ThrowIfNull(alignment);
+        ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(accessibilityText);
         ArgumentNullException.ThrowIfNull(speechLanguage);
         ArgumentNullException.ThrowIfNull(announcement);
@@ -1740,6 +1741,7 @@ public static class NextUI
         node.Axis = axis;
         node.Spacing = spacing;
         node.Alignment = alignment;
+        node.Title = title;
         node.AccessibilityText = accessibilityText;
         node.AccessibilitySelected = accessibilitySelected;
         node.AccessibilityHidden = accessibilityHidden;

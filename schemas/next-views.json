@@ -2680,6 +2680,11 @@
           "name": "alignment",
           "type": "string",
           "default": "leading"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
         }
       ],
       "members": [
@@ -2700,7 +2705,10 @@
         "    }",
         "}",
         ".nextBox(model)",
-        ".nextPage(model)",
+        "// A titled Surface is a page that does not scroll (VStack { ... }.navigationTitle), so",
+        "// FlexibleHeight children share the height below the navigation bar.",
+        ".nextIf(!model.title.isEmpty) { $0.navigationTitle(model.title) }",
+        ".nextPage(model, title: model.title)",
         ".accessibilityElement(children: .contain)",
         ".accessibilityIdentifier(model.key)"
       ]

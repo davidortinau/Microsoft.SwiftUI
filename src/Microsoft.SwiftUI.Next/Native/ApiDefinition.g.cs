@@ -3419,6 +3419,9 @@ interface NXTSurface
     [Export("alignment")]
     string Alignment { get; set; }
 
+    [Export("title")]
+    string Title { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 

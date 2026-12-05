@@ -109,6 +109,14 @@ public static class Program
             GC.KeepAlive(p15);
             return;
         }
+        // -NextScreen p16 shows the Matching board on a titled Surface; p16scroll shows it in a Scroll and a VGrid.
+        if (screen15 == "p16" || screen15 == "p16scroll")
+        {
+            var p16 = new Parity16Screen(screen15 == "p16scroll");
+            NextApplication.Run(p16.Root);
+            GC.KeepAlive(p16);
+            return;
+        }
         if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "web")
         {
             var web = new WebScreen();

@@ -3273,6 +3273,7 @@ public final class NXTSurface: NXTNode, NextCommonModel, NextBoxModel, NextPageM
     @objc public var axis: String = "vertical"
     @objc public var spacing: Double = 0.0
     @objc public var alignment: String = "leading"
+    @objc public var title: String = ""
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -3409,7 +3410,10 @@ private struct NXTSurfaceView: View {
             }
         }
         .nextBox(model)
-        .nextPage(model)
+        // A titled Surface is a page that does not scroll (VStack { ... }.navigationTitle), so
+        // FlexibleHeight children share the height below the navigation bar.
+        .nextIf(!model.title.isEmpty) { $0.navigationTitle(model.title) }
+        .nextPage(model, title: model.title)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(model.key)
     }
