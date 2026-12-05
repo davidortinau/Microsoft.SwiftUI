@@ -3243,7 +3243,9 @@ private struct NXTToolbarItemView: View {
     let model: NXTToolbarItem
     var body: some View {
         HStack {
-            ForEach(model.children, id: \.key) { child in
+            // Node identity, not the key: a bar button keeps its action closure, so a child that is
+            // removed and added again with the same key must get a new button for the new node.
+            ForEach(model.children, id: \.self) { child in
                 nextRender(child)
             }
         }
@@ -3347,7 +3349,10 @@ private struct NXTToolbarView: View {
             }
         }
         .toolbar {
-            ForEach(items, id: \.key) { item in
+            // Node identity (NSObject equality is object identity), not the key: SwiftUI keeps a bar
+            // button with its action closure, so an item that is removed and added again with the same
+            // key must get a new button for the new node. A patched item keeps the same node.
+            ForEach(items, id: \.self) { item in
                 ToolbarItem(placement: nextToolbarPlacement(item.placement)) {
                     nextRender(item)
                 }

@@ -125,6 +125,14 @@ public static class Program
             GC.KeepAlive(p17);
             return;
         }
+        // -NextScreen p23toolbar removes and adds again a ToolbarItem with the same key.
+        if (screen15 is "p23toolbar")
+        {
+            var p23 = new Parity23Screen();
+            NextApplication.Run(p23.Root);
+            GC.KeepAlive(p23);
+            return;
+        }
         // -NextScreen p18split shows the iPad size-class needs (-NextTabBarAlways 1 for the .18 rule;
         // -NextSplitKeepsTabBar 1 sets the rule on the SplitView instead of the page;
         // -NextPushedOnlyCompact 1 sets the page flag on the page pushed on the detail stack).
