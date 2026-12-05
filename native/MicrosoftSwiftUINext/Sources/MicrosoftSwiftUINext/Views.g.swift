@@ -1595,9 +1595,7 @@ private struct NXTSectionView: View {
     @Environment(\.nextRowSeparator) private var inheritedSeparator
     private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) ?? inheritedRow }
     private var separator: String { model.rowSeparator.isEmpty ? inheritedSeparator : model.rowSeparator }
-    private var headerColor: AnyShapeStyle {
-        palette.color(model.headerColorLight, model.headerColorDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary)
-    }
+    private var headerColor: Color? { palette.color(model.headerColorLight, model.headerColorDark, scheme) }
     @Environment(\.nextRowInsets) private var inheritedInsets
     private var rowInsets: EdgeInsets? { nextRowInsets(model) ?? inheritedInsets }
     var body: some View {
@@ -1607,9 +1605,10 @@ private struct NXTSectionView: View {
             }
         } header: {
             if !model.title.isEmpty {
-                Text(verbatim: model.title)
+                let header = Text(verbatim: model.title)
                     .font(model.headerSize > 0 ? typography.font(size: model.headerSize, weight: model.headerWeight, heading: model.headerHeading, dynamicType: dynamicType) : nil)
-                    .foregroundStyle(headerColor)
+                // No HeaderColor keeps the native header color, as the old bridge Text(node.text).
+                if let headerColor { header.foregroundStyle(headerColor) } else { header }
             }
         }
     }

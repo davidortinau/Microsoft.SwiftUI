@@ -12,6 +12,8 @@ namespace SwiftUINext.Settings;
 // AccessibilityHidden (the Matching board before the app fix), then the hidden cell becomes a Button.
 // -NextScreen p17hstack: HStack.Spacing (.22): unset (SwiftUI default), 12 (source
 // ApplicationScene.Library.cs:239-240 row.Spacing = 12) and 0.
+// -NextScreen p17header: a Section header with no color (the native header style, as the old bridge
+// Text(node.text) at SwiftUINode.swift:2591-2598) and one with HeaderColorLight/Dark.
 // Do not rely on field initializers: Hot Reload does not run them.
 internal sealed class Parity17Screen : Component
 {
@@ -39,6 +41,30 @@ internal sealed class Parity17Screen : Component
                 {
                     Spacing = 16,
                     Children = [SpacedRow("default", -1), SpacedRow("s12", 12), SpacedRow("s0", 0)],
+                },
+            ],
+        },
+        "p17header" => new NavigationStack("native.p17.stack")
+        {
+            Children =
+            [
+                new Form("native.p17.header.form")
+                {
+                    Children =
+                    [
+                        new Section("native.p17.header.default")
+                        {
+                            Title = "Default header",
+                            Children = [new Caption("native.p17.header.default.row") { Value = "Row" }],
+                        },
+                        new Section("native.p17.header.colored")
+                        {
+                            Title = "Colored header",
+                            HeaderColorLight = "#FF0000",
+                            HeaderColorDark = "#FF0000",
+                            Children = [new Caption("native.p17.header.colored.row") { Value = "Row" }],
+                        },
+                    ],
                 },
             ],
         },

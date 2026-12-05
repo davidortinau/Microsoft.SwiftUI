@@ -133,4 +133,42 @@ final class Parity17Tests: XCTestCase {
         XCTAssertNotEqual(standard, 12, accuracy: 0.5)
         shot("p17-hstack-spacing")
     }
+
+    /// A Section header with no HeaderColor keeps the native header color, as the old bridge
+    /// Text(node.text) does (SwiftUINode.swift:2591-2598); HeaderColorLight/Dark still sets the color.
+    func test6SectionHeaderColor() {
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p17header"])
+        let plain = app.staticTexts["Default header"], colored = app.staticTexts["Colored header"]
+        XCTAssertTrue(plain.waitForExistence(timeout: 15))
+        XCTAssertTrue(colored.exists)
+        let screen = XCUIScreen.main.screenshot()
+        let cg = screen.image.cgImage!
+        let scale = CGFloat(cg.width) / screen.image.size.width
+        var buffer = [UInt8](repeating: 0, count: cg.width * cg.height * 4)
+        CGContext(data: &buffer, width: cg.width, height: cg.height, bitsPerComponent: 8, bytesPerRow: cg.width * 4,
+                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            .draw(cg, in: CGRect(x: 0, y: 0, width: cg.width, height: cg.height))
+        func at(_ x: Int, _ y: Int) -> (Int, Int, Int) {
+            let i = (y * cg.width + x) * 4
+            return (Int(buffer[i]), Int(buffer[i + 1]), Int(buffer[i + 2]))
+        }
+        func pixels(_ frame: CGRect) -> [(Int, Int, Int)] {
+            (Int(frame.minX * scale)..<Int(frame.maxX * scale)).flatMap { x in
+                (Int(frame.minY * scale)..<Int(frame.maxY * scale)).map { y in at(x, y) }
+            }
+        }
+        let background = at(4, Int(plain.frame.midY * scale))
+        let dark = background.0 < 128
+        let plainPixels = pixels(plain.frame)
+        // The strongest text pixel: darkest on a light background, lightest on a dark one.
+        let strongest = dark ? plainPixels.map { max($0.0, $0.1, $0.2) }.max()! : plainPixels.map { min($0.0, $0.1, $0.2) }.min()!
+        print("P17_HEADER bg=\(background) dark=\(dark) frame=\(plain.frame) strongest=\(strongest)")
+        // Native header color: UIColor.secondaryLabel, rgba(60,60,67,0.6) light / rgba(235,235,245,0.6) dark,
+        // over the grouped background (242,242,247 light / 0,0,0 dark): darkest channel 133 light, lightest 147 dark.
+        // The forced .secondary before this fix drew a lighter header (187 in light mode).
+        XCTAssertEqual(Double(strongest), dark ? 147 : 133, accuracy: 10, "the default header keeps the native color")
+        let red = pixels(colored.frame).contains { $0.0 > 200 && $0.1 < 80 && $0.2 < 80 }
+        XCTAssertTrue(red, "HeaderColorLight/Dark sets the header color")
+        shot("p17-section-header")
+    }
 }

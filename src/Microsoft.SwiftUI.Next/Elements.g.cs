@@ -4584,7 +4584,15 @@ public sealed class Section : Element
     public double HeaderSize { get; init; } = NextDefaults.SectionHeaderSize;
     public double HeaderWeight { get; init; } = NextDefaults.SectionHeaderWeight;
     public bool HeaderHeading { get; init; } = NextDefaults.SectionHeaderHeading;
+    /// <summary>
+    /// Header text color in light mode (a palette role or hex). Empty keeps the native Section header
+    /// color.
+    /// </summary>
     public string HeaderColorLight { get; init; } = NextDefaults.SectionHeaderColorLight;
+    /// <summary>
+    /// Header text color in dark mode (a palette role or hex). Empty keeps the native Section header
+    /// color.
+    /// </summary>
     public string HeaderColorDark { get; init; } = NextDefaults.SectionHeaderColorDark;
     public string AccessibilityText { get; init; } = NextDefaults.SectionAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.SectionAccessibilitySelected;
