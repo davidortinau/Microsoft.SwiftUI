@@ -59,6 +59,14 @@ public static class Program
             GC.KeepAlive(vocab);
             return;
         }
+        // -NextScreen p10 shows the .10 SentenceStudio parity items.
+        if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "p10")
+        {
+            var p10 = new Parity10Screen();
+            NextApplication.Run(p10.Root);
+            GC.KeepAlive(p10);
+            return;
+        }
         if (Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen") == "web")
         {
             var web = new WebScreen();

@@ -40,6 +40,8 @@ public static class NextDefaults
     public static string SwipeActionTintLight => "";
     public static string SwipeActionTintDark => "";
     public static string SwipeActionEdge => "trailing";
+    public static string SwipeActionAccessibilityText => "";
+    public static string SwipeActionAutomationId => "";
     public static string SearchTokenIdentifier => "";
     public static string SearchTokenTitle => "";
     public static string SearchTokenSymbol => "";
@@ -65,6 +67,8 @@ public static class NextDefaults
     public static double MapLayoutPriority => 0.0;
     public static bool MapFixedWidth => false;
     public static bool MapRowBackgroundHidden => false;
+    public static bool MapDoubleTapEnabled => false;
+    public static string MapDoubleTapActionName => "";
     public static string TextValue => "";
     public static string TextAccessibilityText => "";
     public static bool TextAccessibilitySelected => false;
@@ -79,6 +83,8 @@ public static class NextDefaults
     public static double TextLayoutPriority => 0.0;
     public static bool TextFixedWidth => false;
     public static bool TextRowBackgroundHidden => false;
+    public static bool TextDoubleTapEnabled => false;
+    public static string TextDoubleTapActionName => "";
     public static string CaptionValue => "";
     public static string CaptionAccessibilityText => "";
     public static bool CaptionAccessibilitySelected => false;
@@ -93,6 +99,8 @@ public static class NextDefaults
     public static double CaptionLayoutPriority => 0.0;
     public static bool CaptionFixedWidth => false;
     public static bool CaptionRowBackgroundHidden => false;
+    public static bool CaptionDoubleTapEnabled => false;
+    public static string CaptionDoubleTapActionName => "";
     public static string TextFieldPlaceholder => "";
     public static string TextFieldValue => "";
     public static bool TextFieldIsEnabled => true;
@@ -101,6 +109,8 @@ public static class NextDefaults
     public static bool TextFieldMultiline => false;
     public static double TextFieldMinHeight => 0.0;
     public static bool TextFieldFocused => false;
+    public static string TextFieldSubmitBehavior => "";
+    public static string TextFieldTextAlignment => "leading";
     public static string TextFieldAccessibilityText => "";
     public static bool TextFieldAccessibilitySelected => false;
     public static bool TextFieldAccessibilityHidden => false;
@@ -114,12 +124,15 @@ public static class NextDefaults
     public static double TextFieldLayoutPriority => 0.0;
     public static bool TextFieldFixedWidth => false;
     public static bool TextFieldRowBackgroundHidden => false;
+    public static bool TextFieldDoubleTapEnabled => false;
+    public static string TextFieldDoubleTapActionName => "";
     public static string SecureFieldPlaceholder => "";
     public static string SecureFieldValue => "";
     public static bool SecureFieldIsEnabled => true;
     public static bool SecureFieldRevealed => false;
     public static string SecureFieldContentType => "";
     public static bool SecureFieldFocused => false;
+    public static string SecureFieldTextAlignment => "leading";
     public static string SecureFieldAccessibilityText => "";
     public static bool SecureFieldAccessibilitySelected => false;
     public static bool SecureFieldAccessibilityHidden => false;
@@ -133,6 +146,8 @@ public static class NextDefaults
     public static double SecureFieldLayoutPriority => 0.0;
     public static bool SecureFieldFixedWidth => false;
     public static bool SecureFieldRowBackgroundHidden => false;
+    public static bool SecureFieldDoubleTapEnabled => false;
+    public static string SecureFieldDoubleTapActionName => "";
     public static string LabeledContentTitle => "";
     public static string LabeledContentAccessibilityText => "";
     public static bool LabeledContentAccessibilitySelected => false;
@@ -147,6 +162,8 @@ public static class NextDefaults
     public static double LabeledContentLayoutPriority => 0.0;
     public static bool LabeledContentFixedWidth => false;
     public static bool LabeledContentRowBackgroundHidden => false;
+    public static bool LabeledContentDoubleTapEnabled => false;
+    public static string LabeledContentDoubleTapActionName => "";
     public static string VStackAccessibilityText => "";
     public static bool VStackAccessibilitySelected => false;
     public static bool VStackAccessibilityHidden => false;
@@ -160,6 +177,8 @@ public static class NextDefaults
     public static double VStackLayoutPriority => 0.0;
     public static bool VStackFixedWidth => false;
     public static bool VStackRowBackgroundHidden => false;
+    public static bool VStackDoubleTapEnabled => false;
+    public static string VStackDoubleTapActionName => "";
     public static string HStackAccessibilityText => "";
     public static bool HStackAccessibilitySelected => false;
     public static bool HStackAccessibilityHidden => false;
@@ -173,6 +192,8 @@ public static class NextDefaults
     public static double HStackLayoutPriority => 0.0;
     public static bool HStackFixedWidth => false;
     public static bool HStackRowBackgroundHidden => false;
+    public static bool HStackDoubleTapEnabled => false;
+    public static string HStackDoubleTapActionName => "";
     public static string SpacerAccessibilityText => "";
     public static bool SpacerAccessibilitySelected => false;
     public static bool SpacerAccessibilityHidden => false;
@@ -186,6 +207,8 @@ public static class NextDefaults
     public static double SpacerLayoutPriority => 0.0;
     public static bool SpacerFixedWidth => false;
     public static bool SpacerRowBackgroundHidden => false;
+    public static bool SpacerDoubleTapEnabled => false;
+    public static string SpacerDoubleTapActionName => "";
     public static string SymbolName => "";
     public static string SymbolColorLight => "";
     public static string SymbolColorDark => "";
@@ -205,8 +228,11 @@ public static class NextDefaults
     public static double SymbolLayoutPriority => 0.0;
     public static bool SymbolFixedWidth => false;
     public static bool SymbolRowBackgroundHidden => false;
+    public static bool SymbolDoubleTapEnabled => false;
+    public static string SymbolDoubleTapActionName => "";
     public static string ListBackgroundLight => "";
     public static string ListBackgroundDark => "";
+    public static double ListSectionSpacing => -1.0;
     public static string ListAccessibilityText => "";
     public static bool ListAccessibilitySelected => false;
     public static bool ListAccessibilityHidden => false;
@@ -220,9 +246,15 @@ public static class NextDefaults
     public static double ListLayoutPriority => 0.0;
     public static bool ListFixedWidth => false;
     public static bool ListRowBackgroundHidden => false;
+    public static bool ListDoubleTapEnabled => false;
+    public static string ListDoubleTapActionName => "";
     public static string ListRowBackgroundLight => "";
     public static string ListRowBackgroundDark => "";
     public static string ListRowSeparator => "";
+    public static double ListRowInsetTop => -1.0;
+    public static double ListRowInsetLeading => -1.0;
+    public static double ListRowInsetBottom => -1.0;
+    public static double ListRowInsetTrailing => -1.0;
     public static bool ListTabBarHidden => false;
     public static string ListNavigationBarBackgroundLight => "";
     public static string ListNavigationBarBackgroundDark => "";
@@ -238,11 +270,15 @@ public static class NextDefaults
     public static SearchToken[] ListSearchSuggestedTokens => System.Array.Empty<SearchToken>();
     public static string ListTitleDisplayMode => "";
     public static bool ListThemedTitle => false;
+    public static string ListSearchPlacement => "";
+    public static bool ListSearchKeepsToolbar => false;
+    public static bool ListDismissKeyboardOnTap => false;
     public static string ButtonStyle => "plain";
     public static string ButtonRole => "";
     public static string ButtonTintLight => "";
     public static string ButtonTintDark => "";
     public static bool ButtonIsEnabled => true;
+    public static double ButtonBorderRadius => -1.0;
     public static string ButtonAccessibilityText => "";
     public static bool ButtonAccessibilitySelected => false;
     public static bool ButtonAccessibilityHidden => false;
@@ -256,6 +292,8 @@ public static class NextDefaults
     public static double ButtonLayoutPriority => 0.0;
     public static bool ButtonFixedWidth => false;
     public static bool ButtonRowBackgroundHidden => false;
+    public static bool ButtonDoubleTapEnabled => false;
+    public static string ButtonDoubleTapActionName => "";
     public static string ButtonFillLight => "";
     public static string ButtonFillDark => "";
     public static string ButtonBorderLight => "";
@@ -303,6 +341,8 @@ public static class NextDefaults
     public static double NavigationLayoutPriority => 0.0;
     public static bool NavigationFixedWidth => false;
     public static bool NavigationRowBackgroundHidden => false;
+    public static bool NavigationDoubleTapEnabled => false;
+    public static string NavigationDoubleTapActionName => "";
     public static string PageTitle => "";
     public static string PageBackgroundLight => "";
     public static string PageBackgroundDark => "";
@@ -319,9 +359,15 @@ public static class NextDefaults
     public static double PageLayoutPriority => 0.0;
     public static bool PageFixedWidth => false;
     public static bool PageRowBackgroundHidden => false;
+    public static bool PageDoubleTapEnabled => false;
+    public static string PageDoubleTapActionName => "";
     public static string PageRowBackgroundLight => "";
     public static string PageRowBackgroundDark => "";
     public static string PageRowSeparator => "";
+    public static double PageRowInsetTop => -1.0;
+    public static double PageRowInsetLeading => -1.0;
+    public static double PageRowInsetBottom => -1.0;
+    public static double PageRowInsetTrailing => -1.0;
     public static bool PageTabBarHidden => false;
     public static string PageNavigationBarBackgroundLight => "";
     public static string PageNavigationBarBackgroundDark => "";
@@ -337,9 +383,14 @@ public static class NextDefaults
     public static SearchToken[] PageSearchSuggestedTokens => System.Array.Empty<SearchToken>();
     public static string PageTitleDisplayMode => "";
     public static bool PageThemedTitle => false;
+    public static string PageSearchPlacement => "";
+    public static bool PageSearchKeepsToolbar => false;
+    public static bool PageDismissKeyboardOnTap => false;
     public static string FormTitle => "";
     public static string FormBackgroundLight => "";
     public static string FormBackgroundDark => "";
+    public static string FormListStyle => "";
+    public static double FormSectionSpacing => -1.0;
     public static string FormAccessibilityText => "";
     public static bool FormAccessibilitySelected => false;
     public static bool FormAccessibilityHidden => false;
@@ -353,9 +404,15 @@ public static class NextDefaults
     public static double FormLayoutPriority => 0.0;
     public static bool FormFixedWidth => false;
     public static bool FormRowBackgroundHidden => false;
+    public static bool FormDoubleTapEnabled => false;
+    public static string FormDoubleTapActionName => "";
     public static string FormRowBackgroundLight => "";
     public static string FormRowBackgroundDark => "";
     public static string FormRowSeparator => "";
+    public static double FormRowInsetTop => -1.0;
+    public static double FormRowInsetLeading => -1.0;
+    public static double FormRowInsetBottom => -1.0;
+    public static double FormRowInsetTrailing => -1.0;
     public static bool FormTabBarHidden => false;
     public static string FormNavigationBarBackgroundLight => "";
     public static string FormNavigationBarBackgroundDark => "";
@@ -371,6 +428,9 @@ public static class NextDefaults
     public static SearchToken[] FormSearchSuggestedTokens => System.Array.Empty<SearchToken>();
     public static string FormTitleDisplayMode => "";
     public static bool FormThemedTitle => false;
+    public static string FormSearchPlacement => "";
+    public static bool FormSearchKeepsToolbar => false;
+    public static bool FormDismissKeyboardOnTap => false;
     public static string SectionTitle => "";
     public static double SectionHeaderSize => 0.0;
     public static double SectionHeaderWeight => 400.0;
@@ -390,9 +450,15 @@ public static class NextDefaults
     public static double SectionLayoutPriority => 0.0;
     public static bool SectionFixedWidth => false;
     public static bool SectionRowBackgroundHidden => false;
+    public static bool SectionDoubleTapEnabled => false;
+    public static string SectionDoubleTapActionName => "";
     public static string SectionRowBackgroundLight => "";
     public static string SectionRowBackgroundDark => "";
     public static string SectionRowSeparator => "";
+    public static double SectionRowInsetTop => -1.0;
+    public static double SectionRowInsetLeading => -1.0;
+    public static double SectionRowInsetBottom => -1.0;
+    public static double SectionRowInsetTrailing => -1.0;
     public static string ToggleTitle => "";
     public static bool ToggleIsOn => false;
     public static bool ToggleIsEnabled => true;
@@ -409,6 +475,8 @@ public static class NextDefaults
     public static double ToggleLayoutPriority => 0.0;
     public static bool ToggleFixedWidth => false;
     public static bool ToggleRowBackgroundHidden => false;
+    public static bool ToggleDoubleTapEnabled => false;
+    public static string ToggleDoubleTapActionName => "";
     public static string SliderTitle => "";
     public static double SliderValue => 0.0;
     public static double SliderMinimum => 0.0;
@@ -428,6 +496,8 @@ public static class NextDefaults
     public static double SliderLayoutPriority => 0.0;
     public static bool SliderFixedWidth => false;
     public static bool SliderRowBackgroundHidden => false;
+    public static bool SliderDoubleTapEnabled => false;
+    public static string SliderDoubleTapActionName => "";
     public static string PickerTitle => "";
     public static PickerOption[] PickerOptions => System.Array.Empty<PickerOption>();
     public static string PickerSelection => "";
@@ -446,6 +516,8 @@ public static class NextDefaults
     public static double PickerLayoutPriority => 0.0;
     public static bool PickerFixedWidth => false;
     public static bool PickerRowBackgroundHidden => false;
+    public static bool PickerDoubleTapEnabled => false;
+    public static string PickerDoubleTapActionName => "";
     public static string ProgressTitle => "";
     public static double ProgressValue => -1.0;
     public static double ProgressTotal => 1.0;
@@ -464,6 +536,8 @@ public static class NextDefaults
     public static double ProgressLayoutPriority => 0.0;
     public static bool ProgressFixedWidth => false;
     public static bool ProgressRowBackgroundHidden => false;
+    public static bool ProgressDoubleTapEnabled => false;
+    public static string ProgressDoubleTapActionName => "";
     public static string ActionButtonTitle => "";
     public static string ActionButtonSymbol => "";
     public static bool ActionButtonIsEnabled => true;
@@ -473,6 +547,7 @@ public static class NextDefaults
     public static string ActionButtonTintDark => "";
     public static string ActionButtonControlSize => "regular";
     public static bool ActionButtonFullWidth => false;
+    public static double ActionButtonBorderRadius => -1.0;
     public static string ActionButtonAccessibilityText => "";
     public static bool ActionButtonAccessibilitySelected => false;
     public static bool ActionButtonAccessibilityHidden => false;
@@ -486,6 +561,8 @@ public static class NextDefaults
     public static double ActionButtonLayoutPriority => 0.0;
     public static bool ActionButtonFixedWidth => false;
     public static bool ActionButtonRowBackgroundHidden => false;
+    public static bool ActionButtonDoubleTapEnabled => false;
+    public static string ActionButtonDoubleTapActionName => "";
     public static string ActionButtonFillLight => "";
     public static string ActionButtonFillDark => "";
     public static string ActionButtonBorderLight => "";
@@ -533,6 +610,8 @@ public static class NextDefaults
     public static double NavigationStackLayoutPriority => 0.0;
     public static bool NavigationStackFixedWidth => false;
     public static bool NavigationStackRowBackgroundHidden => false;
+    public static bool NavigationStackDoubleTapEnabled => false;
+    public static string NavigationStackDoubleTapActionName => "";
     public static string TabsSelection => "";
     public static string TabsStyle => "automatic";
     public static string TabsMinimizeBehavior => "";
@@ -549,6 +628,8 @@ public static class NextDefaults
     public static double TabsLayoutPriority => 0.0;
     public static bool TabsFixedWidth => false;
     public static bool TabsRowBackgroundHidden => false;
+    public static bool TabsDoubleTapEnabled => false;
+    public static string TabsDoubleTapActionName => "";
     public static string TabTitle => "";
     public static string TabSymbol => "";
     public static string TabRole => "";
@@ -566,6 +647,8 @@ public static class NextDefaults
     public static double TabLayoutPriority => 0.0;
     public static bool TabFixedWidth => false;
     public static bool TabRowBackgroundHidden => false;
+    public static bool TabDoubleTapEnabled => false;
+    public static string TabDoubleTapActionName => "";
     public static string SplitViewColumnVisibility => "automatic";
     public static string SplitViewPreferredCompactColumn => "sidebar";
     public static string SplitViewStyle => "automatic";
@@ -586,6 +669,8 @@ public static class NextDefaults
     public static double SplitViewLayoutPriority => 0.0;
     public static bool SplitViewFixedWidth => false;
     public static bool SplitViewRowBackgroundHidden => false;
+    public static bool SplitViewDoubleTapEnabled => false;
+    public static string SplitViewDoubleTapActionName => "";
     public static string ThemeTintLight => "";
     public static string ThemeTintDark => "";
     public static string ThemeForegroundLight => "";
@@ -615,6 +700,8 @@ public static class NextDefaults
     public static double ThemeLayoutPriority => 0.0;
     public static bool ThemeFixedWidth => false;
     public static bool ThemeRowBackgroundHidden => false;
+    public static bool ThemeDoubleTapEnabled => false;
+    public static string ThemeDoubleTapActionName => "";
     public static string StyledTextValue => "";
     public static double StyledTextSize => 0.0;
     public static double StyledTextWeight => 400.0;
@@ -625,6 +712,7 @@ public static class NextDefaults
     public static bool StyledTextHeading => false;
     public static bool StyledTextScaled => false;
     public static bool StyledTextStrikethrough => false;
+    public static bool StyledTextUnderline => false;
     public static string StyledTextAccessibilityText => "";
     public static bool StyledTextAccessibilitySelected => false;
     public static bool StyledTextAccessibilityHidden => false;
@@ -638,6 +726,8 @@ public static class NextDefaults
     public static double StyledTextLayoutPriority => 0.0;
     public static bool StyledTextFixedWidth => false;
     public static bool StyledTextRowBackgroundHidden => false;
+    public static bool StyledTextDoubleTapEnabled => false;
+    public static string StyledTextDoubleTapActionName => "";
     public static double GaugeValue => 0.0;
     public static double GaugeMinimum => 0.0;
     public static double GaugeMaximum => 1.0;
@@ -661,6 +751,8 @@ public static class NextDefaults
     public static double GaugeLayoutPriority => 0.0;
     public static bool GaugeFixedWidth => false;
     public static bool GaugeRowBackgroundHidden => false;
+    public static bool GaugeDoubleTapEnabled => false;
+    public static string GaugeDoubleTapActionName => "";
     public static byte[] ByteImageData => System.Array.Empty<byte>();
     public static string ByteImageContentMode => "fit";
     public static double ByteImageWidth => 0.0;
@@ -682,6 +774,8 @@ public static class NextDefaults
     public static double ByteImageLayoutPriority => 0.0;
     public static bool ByteImageFixedWidth => false;
     public static bool ByteImageRowBackgroundHidden => false;
+    public static bool ByteImageDoubleTapEnabled => false;
+    public static string ByteImageDoubleTapActionName => "";
     public static string SheetDetents => "large";
     public static string SheetDragIndicator => "automatic";
     public static bool SheetDismissDisabled => false;
@@ -698,6 +792,8 @@ public static class NextDefaults
     public static double SheetLayoutPriority => 0.0;
     public static bool SheetFixedWidth => false;
     public static bool SheetRowBackgroundHidden => false;
+    public static bool SheetDoubleTapEnabled => false;
+    public static string SheetDoubleTapActionName => "";
     public static string SheetFillLight => "";
     public static string SheetFillDark => "";
     public static string SheetBorderLight => "";
@@ -732,6 +828,8 @@ public static class NextDefaults
     public static double CoverLayoutPriority => 0.0;
     public static bool CoverFixedWidth => false;
     public static bool CoverRowBackgroundHidden => false;
+    public static bool CoverDoubleTapEnabled => false;
+    public static string CoverDoubleTapActionName => "";
     public static string CoverFillLight => "";
     public static string CoverFillDark => "";
     public static string CoverBorderLight => "";
@@ -766,6 +864,8 @@ public static class NextDefaults
     public static double ToolbarItemLayoutPriority => 0.0;
     public static bool ToolbarItemFixedWidth => false;
     public static bool ToolbarItemRowBackgroundHidden => false;
+    public static bool ToolbarItemDoubleTapEnabled => false;
+    public static string ToolbarItemDoubleTapActionName => "";
     public static string ToolbarAccessibilityText => "";
     public static bool ToolbarAccessibilitySelected => false;
     public static bool ToolbarAccessibilityHidden => false;
@@ -779,6 +879,8 @@ public static class NextDefaults
     public static double ToolbarLayoutPriority => 0.0;
     public static bool ToolbarFixedWidth => false;
     public static bool ToolbarRowBackgroundHidden => false;
+    public static bool ToolbarDoubleTapEnabled => false;
+    public static string ToolbarDoubleTapActionName => "";
     public static string SurfaceAxis => "vertical";
     public static double SurfaceSpacing => 0.0;
     public static string SurfaceAlignment => "leading";
@@ -795,6 +897,8 @@ public static class NextDefaults
     public static double SurfaceLayoutPriority => 0.0;
     public static bool SurfaceFixedWidth => false;
     public static bool SurfaceRowBackgroundHidden => false;
+    public static bool SurfaceDoubleTapEnabled => false;
+    public static string SurfaceDoubleTapActionName => "";
     public static string SurfaceFillLight => "";
     public static string SurfaceFillDark => "";
     public static string SurfaceBorderLight => "";
@@ -830,6 +934,9 @@ public static class NextDefaults
     public static SearchToken[] SurfaceSearchSuggestedTokens => System.Array.Empty<SearchToken>();
     public static string SurfaceTitleDisplayMode => "";
     public static bool SurfaceThemedTitle => false;
+    public static string SurfaceSearchPlacement => "";
+    public static bool SurfaceSearchKeepsToolbar => false;
+    public static bool SurfaceDismissKeyboardOnTap => false;
     public static double CircleDiameter => 24.0;
     public static string CircleFillLight => "";
     public static string CircleFillDark => "";
@@ -849,6 +956,8 @@ public static class NextDefaults
     public static double CircleLayoutPriority => 0.0;
     public static bool CircleFixedWidth => false;
     public static bool CircleRowBackgroundHidden => false;
+    public static bool CircleDoubleTapEnabled => false;
+    public static string CircleDoubleTapActionName => "";
     public static double VGridColumns => 2.0;
     public static double VGridMinimumWidth => 0.0;
     public static double VGridSpacing => 8.0;
@@ -866,11 +975,17 @@ public static class NextDefaults
     public static double VGridLayoutPriority => 0.0;
     public static bool VGridFixedWidth => false;
     public static bool VGridRowBackgroundHidden => false;
+    public static bool VGridDoubleTapEnabled => false;
+    public static string VGridDoubleTapActionName => "";
     public static string ScrollTitle => "";
     public static double ScrollSpacing => 12.0;
     public static double ScrollPadding => 16.0;
     public static string ScrollBackgroundLight => "";
     public static string ScrollBackgroundDark => "";
+    public static string ScrollScrollTarget => "";
+    public static string ScrollScrollAnchor => "center";
+    public static double ScrollScrollRequest => 0.0;
+    public static bool ScrollScrollAnimated => true;
     public static string ScrollAccessibilityText => "";
     public static bool ScrollAccessibilitySelected => false;
     public static bool ScrollAccessibilityHidden => false;
@@ -884,6 +999,8 @@ public static class NextDefaults
     public static double ScrollLayoutPriority => 0.0;
     public static bool ScrollFixedWidth => false;
     public static bool ScrollRowBackgroundHidden => false;
+    public static bool ScrollDoubleTapEnabled => false;
+    public static string ScrollDoubleTapActionName => "";
     public static bool ScrollTabBarHidden => false;
     public static string ScrollNavigationBarBackgroundLight => "";
     public static string ScrollNavigationBarBackgroundDark => "";
@@ -899,6 +1016,9 @@ public static class NextDefaults
     public static SearchToken[] ScrollSearchSuggestedTokens => System.Array.Empty<SearchToken>();
     public static string ScrollTitleDisplayMode => "";
     public static bool ScrollThemedTitle => false;
+    public static string ScrollSearchPlacement => "";
+    public static bool ScrollSearchKeepsToolbar => false;
+    public static bool ScrollDismissKeyboardOnTap => false;
     public static string ConfirmationDialogTitle => "";
     public static string ConfirmationDialogMessage => "";
     public static bool ConfirmationDialogIsPresented => false;
@@ -917,6 +1037,8 @@ public static class NextDefaults
     public static double ConfirmationDialogLayoutPriority => 0.0;
     public static bool ConfirmationDialogFixedWidth => false;
     public static bool ConfirmationDialogRowBackgroundHidden => false;
+    public static bool ConfirmationDialogDoubleTapEnabled => false;
+    public static string ConfirmationDialogDoubleTapActionName => "";
     public static string AlertTitle => "";
     public static string AlertMessage => "";
     public static bool AlertIsPresented => false;
@@ -934,6 +1056,8 @@ public static class NextDefaults
     public static double AlertLayoutPriority => 0.0;
     public static bool AlertFixedWidth => false;
     public static bool AlertRowBackgroundHidden => false;
+    public static bool AlertDoubleTapEnabled => false;
+    public static string AlertDoubleTapActionName => "";
     public static string MenuTitle => "";
     public static string MenuSymbol => "";
     public static bool MenuIconOnly => false;
@@ -951,10 +1075,13 @@ public static class NextDefaults
     public static double MenuLayoutPriority => 0.0;
     public static bool MenuFixedWidth => false;
     public static bool MenuRowBackgroundHidden => false;
+    public static bool MenuDoubleTapEnabled => false;
+    public static string MenuDoubleTapActionName => "";
     public static string PhotosPickerTitle => "";
     public static string PhotosPickerSymbol => "photo";
     public static bool PhotosPickerIsEnabled => true;
     public static string PhotosPickerStyle => "bordered";
+    public static double PhotosPickerBorderRadius => -1.0;
     public static string PhotosPickerAccessibilityText => "";
     public static bool PhotosPickerAccessibilitySelected => false;
     public static bool PhotosPickerAccessibilityHidden => false;
@@ -968,6 +1095,8 @@ public static class NextDefaults
     public static double PhotosPickerLayoutPriority => 0.0;
     public static bool PhotosPickerFixedWidth => false;
     public static bool PhotosPickerRowBackgroundHidden => false;
+    public static bool PhotosPickerDoubleTapEnabled => false;
+    public static string PhotosPickerDoubleTapActionName => "";
     public static string WebViewUrl => "";
     public static string WebViewHtml => "";
     public static string WebViewBaseUrl => "";
@@ -990,6 +1119,8 @@ public static class NextDefaults
     public static double WebViewLayoutPriority => 0.0;
     public static bool WebViewFixedWidth => false;
     public static bool WebViewRowBackgroundHidden => false;
+    public static bool WebViewDoubleTapEnabled => false;
+    public static string WebViewDoubleTapActionName => "";
     public static string TextEditorPlaceholder => "";
     public static string TextEditorValue => "";
     public static bool TextEditorIsEnabled => true;
@@ -997,6 +1128,8 @@ public static class NextDefaults
     public static string TextEditorPlaceholderColorDark => "";
     public static double TextEditorMinHeight => 120.0;
     public static bool TextEditorFocused => false;
+    public static bool TextEditorHidesBackground => false;
+    public static bool TextEditorScrollsIntoView => true;
     public static string TextEditorAccessibilityText => "";
     public static bool TextEditorAccessibilitySelected => false;
     public static bool TextEditorAccessibilityHidden => false;
@@ -1010,6 +1143,8 @@ public static class NextDefaults
     public static double TextEditorLayoutPriority => 0.0;
     public static bool TextEditorFixedWidth => false;
     public static bool TextEditorRowBackgroundHidden => false;
+    public static bool TextEditorDoubleTapEnabled => false;
+    public static string TextEditorDoubleTapActionName => "";
     public static double HScrollSpacing => 8.0;
     public static bool HScrollShowsIndicators => false;
     public static string HScrollAccessibilityText => "";
@@ -1025,6 +1160,8 @@ public static class NextDefaults
     public static double HScrollLayoutPriority => 0.0;
     public static bool HScrollFixedWidth => false;
     public static bool HScrollRowBackgroundHidden => false;
+    public static bool HScrollDoubleTapEnabled => false;
+    public static string HScrollDoubleTapActionName => "";
     public static double FitStackSpacing => 8.0;
     public static string FitStackAccessibilityText => "";
     public static bool FitStackAccessibilitySelected => false;
@@ -1039,6 +1176,8 @@ public static class NextDefaults
     public static double FitStackLayoutPriority => 0.0;
     public static bool FitStackFixedWidth => false;
     public static bool FitStackRowBackgroundHidden => false;
+    public static bool FitStackDoubleTapEnabled => false;
+    public static string FitStackDoubleTapActionName => "";
     public static string ToastMessage => "";
     public static string ToastSymbol => "";
     public static bool ToastIsPresented => false;
@@ -1048,6 +1187,13 @@ public static class NextDefaults
     public static string ToastBackgroundDark => "#E6E6E6";
     public static string ToastForegroundLight => "#FFFFFF";
     public static string ToastForegroundDark => "#000000";
+    public static string ToastKindLabel => "";
+    public static string ToastCloseLabel => "";
+    public static string ToastCloseIdentifier => "";
+    public static string ToastIdentifier => "";
+    public static double ToastCornerRadius => -1.0;
+    public static string ToastPlacement => "overlay";
+    public static double ToastHorizontalPadding => 16.0;
     public static string ToastAccessibilityText => "";
     public static bool ToastAccessibilitySelected => false;
     public static bool ToastAccessibilityHidden => false;
@@ -1061,6 +1207,8 @@ public static class NextDefaults
     public static double ToastLayoutPriority => 0.0;
     public static bool ToastFixedWidth => false;
     public static bool ToastRowBackgroundHidden => false;
+    public static bool ToastDoubleTapEnabled => false;
+    public static string ToastDoubleTapActionName => "";
     public static double BottomInsetSpacing => 0.0;
     public static string BottomInsetBackgroundLight => "";
     public static string BottomInsetBackgroundDark => "";
@@ -1077,6 +1225,8 @@ public static class NextDefaults
     public static double BottomInsetLayoutPriority => 0.0;
     public static bool BottomInsetFixedWidth => false;
     public static bool BottomInsetRowBackgroundHidden => false;
+    public static bool BottomInsetDoubleTapEnabled => false;
+    public static string BottomInsetDoubleTapActionName => "";
     public static WaveformBar[] WaveformBars => System.Array.Empty<WaveformBar>();
     public static double WaveformPosition => 0.0;
     public static string WaveformPlayedLight => "";
@@ -1103,6 +1253,8 @@ public static class NextDefaults
     public static double WaveformLayoutPriority => 0.0;
     public static bool WaveformFixedWidth => false;
     public static bool WaveformRowBackgroundHidden => false;
+    public static bool WaveformDoubleTapEnabled => false;
+    public static string WaveformDoubleTapActionName => "";
     public static double FlowSpacing => 8.0;
     public static double FlowLineSpacing => 8.0;
     public static string FlowAlignment => "leading";
@@ -1119,6 +1271,25 @@ public static class NextDefaults
     public static double FlowLayoutPriority => 0.0;
     public static bool FlowFixedWidth => false;
     public static bool FlowRowBackgroundHidden => false;
+    public static bool FlowDoubleTapEnabled => false;
+    public static string FlowDoubleTapActionName => "";
+    public static string DividerColorLight => "";
+    public static string DividerColorDark => "";
+    public static string DividerAccessibilityText => "";
+    public static bool DividerAccessibilitySelected => false;
+    public static bool DividerAccessibilityHidden => false;
+    public static string DividerSpeechLanguage => "";
+    public static string DividerAnnouncement => "";
+    public static double DividerAnnouncementRequest => 0.0;
+    public static SwipeAction[] DividerSwipeActions => System.Array.Empty<SwipeAction>();
+    public static bool DividerSwipeAllowsFullSwipe => false;
+    public static double DividerOpacity => 1.0;
+    public static bool DividerSystemFont => false;
+    public static double DividerLayoutPriority => 0.0;
+    public static bool DividerFixedWidth => false;
+    public static bool DividerRowBackgroundHidden => false;
+    public static bool DividerDoubleTapEnabled => false;
+    public static string DividerDoubleTapActionName => "";
 }
 
 public sealed record MapPin
@@ -1252,6 +1423,8 @@ public sealed record SwipeAction
     public string TintLight { get; init; } = NextDefaults.SwipeActionTintLight;
     public string TintDark { get; init; } = NextDefaults.SwipeActionTintDark;
     public string Edge { get; init; } = NextDefaults.SwipeActionEdge;
+    public string AccessibilityText { get; init; } = NextDefaults.SwipeActionAccessibilityText;
+    public string AutomationId { get; init; } = NextDefaults.SwipeActionAutomationId;
 
     internal NXTSwipeAction ToNative()
     {
@@ -1263,6 +1436,8 @@ public sealed record SwipeAction
         native.TintLight = TintLight;
         native.TintDark = TintDark;
         native.Edge = Edge;
+        native.AccessibilityText = AccessibilityText;
+        native.AutomationId = AutomationId;
         return native;
     }
 }
@@ -1320,9 +1495,12 @@ public sealed class Map : Element
     public double LayoutPriority { get; init; } = NextDefaults.MapLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.MapFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.MapRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.MapDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.MapDoubleTapActionName;
     public System.Action<string>? PinTapped { get; init; }
     public System.Action<NXTMapCamera>? CameraChanged { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Map(Key);
 
@@ -1333,6 +1511,7 @@ public sealed class Map : Element
         native.SetPinTapped(value => Mounted.Invoke(target, current => ((Map)current.Element).PinTapped?.Invoke(value)));
         native.SetCameraChanged(value => Mounted.Invoke(target, current => ((Map)current.Element).CameraChanged?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Map)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Map)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -1444,6 +1623,16 @@ public sealed class Map : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -1466,7 +1655,10 @@ public sealed class Text : Element
     public double LayoutPriority { get; init; } = NextDefaults.TextLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.TextFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.TextRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.TextDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.TextDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Text(Key);
 
@@ -1475,6 +1667,7 @@ public sealed class Text : Element
         var native = (NXTText)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Text)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Text)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -1551,6 +1744,16 @@ public sealed class Text : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -1573,7 +1776,10 @@ public sealed class Caption : Element
     public double LayoutPriority { get; init; } = NextDefaults.CaptionLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.CaptionFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.CaptionRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.CaptionDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.CaptionDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Caption(Key);
 
@@ -1582,6 +1788,7 @@ public sealed class Caption : Element
         var native = (NXTCaption)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Caption)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Caption)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -1658,6 +1865,16 @@ public sealed class Caption : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -1674,6 +1891,8 @@ public sealed class TextField : Element
     public bool Multiline { get; init; } = NextDefaults.TextFieldMultiline;
     public double MinHeight { get; init; } = NextDefaults.TextFieldMinHeight;
     public bool Focused { get; init; } = NextDefaults.TextFieldFocused;
+    public string SubmitBehavior { get; init; } = NextDefaults.TextFieldSubmitBehavior;
+    public string TextAlignment { get; init; } = NextDefaults.TextFieldTextAlignment;
     public string AccessibilityText { get; init; } = NextDefaults.TextFieldAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.TextFieldAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.TextFieldAccessibilityHidden;
@@ -1687,9 +1906,13 @@ public sealed class TextField : Element
     public double LayoutPriority { get; init; } = NextDefaults.TextFieldLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.TextFieldFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.TextFieldRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.TextFieldDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.TextFieldDoubleTapActionName;
     public System.Action<string>? Changed { get; init; }
     public System.Action<bool>? FocusChanged { get; init; }
+    public System.Action<string>? Submitted { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.TextField(Key);
 
@@ -1699,7 +1922,9 @@ public sealed class TextField : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((TextField)current.Element).Changed?.Invoke(value)));
         native.SetFocusChanged(value => Mounted.Invoke(target, current => ((TextField)current.Element).FocusChanged?.Invoke(value)));
+        native.SetSubmitted(value => Mounted.Invoke(target, current => ((TextField)current.Element).Submitted?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((TextField)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((TextField)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -1747,6 +1972,16 @@ public sealed class TextField : Element
             native.Focused = Focused;
             changed.Add("focused");
         }
+        if (old is null || old.SubmitBehavior != SubmitBehavior)
+        {
+            native.SubmitBehavior = SubmitBehavior;
+            changed.Add("submitBehavior");
+        }
+        if (old is null || old.TextAlignment != TextAlignment)
+        {
+            native.TextAlignment = TextAlignment;
+            changed.Add("textAlignment");
+        }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
             native.AccessibilityText = AccessibilityText;
@@ -1812,6 +2047,16 @@ public sealed class TextField : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -1826,6 +2071,7 @@ public sealed class SecureField : Element
     public bool Revealed { get; init; } = NextDefaults.SecureFieldRevealed;
     public string ContentType { get; init; } = NextDefaults.SecureFieldContentType;
     public bool Focused { get; init; } = NextDefaults.SecureFieldFocused;
+    public string TextAlignment { get; init; } = NextDefaults.SecureFieldTextAlignment;
     public string AccessibilityText { get; init; } = NextDefaults.SecureFieldAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.SecureFieldAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.SecureFieldAccessibilityHidden;
@@ -1839,9 +2085,12 @@ public sealed class SecureField : Element
     public double LayoutPriority { get; init; } = NextDefaults.SecureFieldLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SecureFieldFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.SecureFieldRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.SecureFieldDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.SecureFieldDoubleTapActionName;
     public System.Action<string>? Changed { get; init; }
     public System.Action<bool>? FocusChanged { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.SecureField(Key);
 
@@ -1852,6 +2101,7 @@ public sealed class SecureField : Element
         native.SetChanged(value => Mounted.Invoke(target, current => ((SecureField)current.Element).Changed?.Invoke(value)));
         native.SetFocusChanged(value => Mounted.Invoke(target, current => ((SecureField)current.Element).FocusChanged?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((SecureField)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((SecureField)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -1889,6 +2139,11 @@ public sealed class SecureField : Element
             native.Focused = Focused;
             changed.Add("focused");
         }
+        if (old is null || old.TextAlignment != TextAlignment)
+        {
+            native.TextAlignment = TextAlignment;
+            changed.Add("textAlignment");
+        }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
             native.AccessibilityText = AccessibilityText;
@@ -1954,6 +2209,16 @@ public sealed class SecureField : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -1976,7 +2241,10 @@ public sealed class LabeledContent : Element
     public double LayoutPriority { get; init; } = NextDefaults.LabeledContentLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.LabeledContentFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.LabeledContentRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.LabeledContentDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.LabeledContentDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -1987,6 +2255,7 @@ public sealed class LabeledContent : Element
         var native = (NXTLabeledContent)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((LabeledContent)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((LabeledContent)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -2063,6 +2332,16 @@ public sealed class LabeledContent : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -2087,7 +2366,10 @@ public sealed class VStack : Element
     public double LayoutPriority { get; init; } = NextDefaults.VStackLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.VStackFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.VStackRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.VStackDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.VStackDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -2098,6 +2380,7 @@ public sealed class VStack : Element
         var native = (NXTVStack)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((VStack)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((VStack)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -2169,6 +2452,16 @@ public sealed class VStack : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -2193,7 +2486,10 @@ public sealed class HStack : Element
     public double LayoutPriority { get; init; } = NextDefaults.HStackLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.HStackFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.HStackRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.HStackDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.HStackDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -2204,6 +2500,7 @@ public sealed class HStack : Element
         var native = (NXTHStack)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((HStack)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((HStack)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -2275,6 +2572,16 @@ public sealed class HStack : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -2299,7 +2606,10 @@ public sealed class Spacer : Element
     public double LayoutPriority { get; init; } = NextDefaults.SpacerLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SpacerFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.SpacerRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.SpacerDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.SpacerDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Spacer(Key);
 
@@ -2308,6 +2618,7 @@ public sealed class Spacer : Element
         var native = (NXTSpacer)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Spacer)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Spacer)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -2379,6 +2690,16 @@ public sealed class Spacer : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -2406,7 +2727,10 @@ public sealed class Symbol : Element
     public double LayoutPriority { get; init; } = NextDefaults.SymbolLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SymbolFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.SymbolRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.SymbolDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.SymbolDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Symbol(Key);
 
@@ -2415,6 +2739,7 @@ public sealed class Symbol : Element
         var native = (NXTSymbol)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Symbol)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Symbol)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -2516,6 +2841,16 @@ public sealed class Symbol : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -2526,6 +2861,7 @@ public sealed class List : Element
 
     public string BackgroundLight { get; init; } = NextDefaults.ListBackgroundLight;
     public string BackgroundDark { get; init; } = NextDefaults.ListBackgroundDark;
+    public double SectionSpacing { get; init; } = NextDefaults.ListSectionSpacing;
     public string AccessibilityText { get; init; } = NextDefaults.ListAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.ListAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.ListAccessibilityHidden;
@@ -2539,9 +2875,15 @@ public sealed class List : Element
     public double LayoutPriority { get; init; } = NextDefaults.ListLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ListFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ListRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ListDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ListDoubleTapActionName;
     public string RowBackgroundLight { get; init; } = NextDefaults.ListRowBackgroundLight;
     public string RowBackgroundDark { get; init; } = NextDefaults.ListRowBackgroundDark;
     public string RowSeparator { get; init; } = NextDefaults.ListRowSeparator;
+    public double RowInsetTop { get; init; } = NextDefaults.ListRowInsetTop;
+    public double RowInsetLeading { get; init; } = NextDefaults.ListRowInsetLeading;
+    public double RowInsetBottom { get; init; } = NextDefaults.ListRowInsetBottom;
+    public double RowInsetTrailing { get; init; } = NextDefaults.ListRowInsetTrailing;
     public bool TabBarHidden { get; init; } = NextDefaults.ListTabBarHidden;
     public string NavigationBarBackgroundLight { get; init; } = NextDefaults.ListNavigationBarBackgroundLight;
     public string NavigationBarBackgroundDark { get; init; } = NextDefaults.ListNavigationBarBackgroundDark;
@@ -2557,7 +2899,11 @@ public sealed class List : Element
     public SearchToken[] SearchSuggestedTokens { get; init; } = NextDefaults.ListSearchSuggestedTokens;
     public string TitleDisplayMode { get; init; } = NextDefaults.ListTitleDisplayMode;
     public bool ThemedTitle { get; init; } = NextDefaults.ListThemedTitle;
+    public string SearchPlacement { get; init; } = NextDefaults.ListSearchPlacement;
+    public bool SearchKeepsToolbar { get; init; } = NextDefaults.ListSearchKeepsToolbar;
+    public bool DismissKeyboardOnTap { get; init; } = NextDefaults.ListDismissKeyboardOnTap;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public System.Action<string>? SearchChanged { get; init; }
     public System.Action<string>? SearchTokensChanged { get; init; }
     public Element[] Children { get; init; } = [];
@@ -2570,6 +2916,7 @@ public sealed class List : Element
         var native = (NXTList)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((List)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((List)current.Element).DoubleTapped?.Invoke(value)));
         native.SetSearchChanged(value => Mounted.Invoke(target, current => ((List)current.Element).SearchChanged?.Invoke(value)));
         native.SetSearchTokensChanged(value => Mounted.Invoke(target, current => ((List)current.Element).SearchTokensChanged?.Invoke(value)));
     }
@@ -2587,6 +2934,11 @@ public sealed class List : Element
         {
             native.BackgroundDark = BackgroundDark;
             changed.Add("backgroundDark");
+        }
+        if (old is null || old.SectionSpacing != SectionSpacing)
+        {
+            native.SectionSpacing = SectionSpacing;
+            changed.Add("sectionSpacing");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -2653,6 +3005,16 @@ public sealed class List : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
         if (old is null || old.RowBackgroundLight != RowBackgroundLight)
         {
             native.RowBackgroundLight = RowBackgroundLight;
@@ -2667,6 +3029,26 @@ public sealed class List : Element
         {
             native.RowSeparator = RowSeparator;
             changed.Add("rowSeparator");
+        }
+        if (old is null || old.RowInsetTop != RowInsetTop)
+        {
+            native.RowInsetTop = RowInsetTop;
+            changed.Add("rowInsetTop");
+        }
+        if (old is null || old.RowInsetLeading != RowInsetLeading)
+        {
+            native.RowInsetLeading = RowInsetLeading;
+            changed.Add("rowInsetLeading");
+        }
+        if (old is null || old.RowInsetBottom != RowInsetBottom)
+        {
+            native.RowInsetBottom = RowInsetBottom;
+            changed.Add("rowInsetBottom");
+        }
+        if (old is null || old.RowInsetTrailing != RowInsetTrailing)
+        {
+            native.RowInsetTrailing = RowInsetTrailing;
+            changed.Add("rowInsetTrailing");
         }
         if (old is null || old.TabBarHidden != TabBarHidden)
         {
@@ -2744,6 +3126,21 @@ public sealed class List : Element
             native.ThemedTitle = ThemedTitle;
             changed.Add("themedTitle");
         }
+        if (old is null || old.SearchPlacement != SearchPlacement)
+        {
+            native.SearchPlacement = SearchPlacement;
+            changed.Add("searchPlacement");
+        }
+        if (old is null || old.SearchKeepsToolbar != SearchKeepsToolbar)
+        {
+            native.SearchKeepsToolbar = SearchKeepsToolbar;
+            changed.Add("searchKeepsToolbar");
+        }
+        if (old is null || old.DismissKeyboardOnTap != DismissKeyboardOnTap)
+        {
+            native.DismissKeyboardOnTap = DismissKeyboardOnTap;
+            changed.Add("dismissKeyboardOnTap");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -2760,6 +3157,7 @@ public sealed class Button : Element
     public string TintLight { get; init; } = NextDefaults.ButtonTintLight;
     public string TintDark { get; init; } = NextDefaults.ButtonTintDark;
     public bool IsEnabled { get; init; } = NextDefaults.ButtonIsEnabled;
+    public double BorderRadius { get; init; } = NextDefaults.ButtonBorderRadius;
     public string AccessibilityText { get; init; } = NextDefaults.ButtonAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.ButtonAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.ButtonAccessibilityHidden;
@@ -2773,6 +3171,8 @@ public sealed class Button : Element
     public double LayoutPriority { get; init; } = NextDefaults.ButtonLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ButtonFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ButtonRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ButtonDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ButtonDoubleTapActionName;
     public string FillLight { get; init; } = NextDefaults.ButtonFillLight;
     public string FillDark { get; init; } = NextDefaults.ButtonFillDark;
     public string BorderLight { get; init; } = NextDefaults.ButtonBorderLight;
@@ -2807,6 +3207,7 @@ public sealed class Button : Element
     public double FontWeight { get; init; } = NextDefaults.ButtonFontWeight;
     public bool FontHeading { get; init; } = NextDefaults.ButtonFontHeading;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public System.Action? Action { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -2818,6 +3219,7 @@ public sealed class Button : Element
         var native = (NXTButton)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Button)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Button)current.Element).DoubleTapped?.Invoke(value)));
         native.SetAction(() => Mounted.Invoke(target, current => ((Button)current.Element).Action?.Invoke()));
     }
 
@@ -2849,6 +3251,11 @@ public sealed class Button : Element
         {
             native.IsEnabled = IsEnabled;
             changed.Add("isEnabled");
+        }
+        if (old is null || old.BorderRadius != BorderRadius)
+        {
+            native.BorderRadius = BorderRadius;
+            changed.Add("borderRadius");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -2914,6 +3321,16 @@ public sealed class Button : Element
         {
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
         }
         if (old is null || old.FillLight != FillLight)
         {
@@ -3105,8 +3522,11 @@ public sealed class Navigation : Element
     public double LayoutPriority { get; init; } = NextDefaults.NavigationLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.NavigationFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.NavigationRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.NavigationDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.NavigationDoubleTapActionName;
     public System.Action<string>? Dismissed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
     public Element? Destination { get; init; }
@@ -3120,6 +3540,7 @@ public sealed class Navigation : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetDismissed(value => Mounted.Invoke(target, current => ((Navigation)current.Element).Dismissed?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Navigation)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Navigation)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -3196,6 +3617,16 @@ public sealed class Navigation : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -3229,9 +3660,15 @@ public sealed class Page : Element
     public double LayoutPriority { get; init; } = NextDefaults.PageLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.PageFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.PageRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.PageDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.PageDoubleTapActionName;
     public string RowBackgroundLight { get; init; } = NextDefaults.PageRowBackgroundLight;
     public string RowBackgroundDark { get; init; } = NextDefaults.PageRowBackgroundDark;
     public string RowSeparator { get; init; } = NextDefaults.PageRowSeparator;
+    public double RowInsetTop { get; init; } = NextDefaults.PageRowInsetTop;
+    public double RowInsetLeading { get; init; } = NextDefaults.PageRowInsetLeading;
+    public double RowInsetBottom { get; init; } = NextDefaults.PageRowInsetBottom;
+    public double RowInsetTrailing { get; init; } = NextDefaults.PageRowInsetTrailing;
     public bool TabBarHidden { get; init; } = NextDefaults.PageTabBarHidden;
     public string NavigationBarBackgroundLight { get; init; } = NextDefaults.PageNavigationBarBackgroundLight;
     public string NavigationBarBackgroundDark { get; init; } = NextDefaults.PageNavigationBarBackgroundDark;
@@ -3247,7 +3684,11 @@ public sealed class Page : Element
     public SearchToken[] SearchSuggestedTokens { get; init; } = NextDefaults.PageSearchSuggestedTokens;
     public string TitleDisplayMode { get; init; } = NextDefaults.PageTitleDisplayMode;
     public bool ThemedTitle { get; init; } = NextDefaults.PageThemedTitle;
+    public string SearchPlacement { get; init; } = NextDefaults.PageSearchPlacement;
+    public bool SearchKeepsToolbar { get; init; } = NextDefaults.PageSearchKeepsToolbar;
+    public bool DismissKeyboardOnTap { get; init; } = NextDefaults.PageDismissKeyboardOnTap;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public System.Action<string>? SearchChanged { get; init; }
     public System.Action<string>? SearchTokensChanged { get; init; }
     public Element[] Children { get; init; } = [];
@@ -3260,6 +3701,7 @@ public sealed class Page : Element
         var native = (NXTPage)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Page)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Page)current.Element).DoubleTapped?.Invoke(value)));
         native.SetSearchChanged(value => Mounted.Invoke(target, current => ((Page)current.Element).SearchChanged?.Invoke(value)));
         native.SetSearchTokensChanged(value => Mounted.Invoke(target, current => ((Page)current.Element).SearchTokensChanged?.Invoke(value)));
     }
@@ -3348,6 +3790,16 @@ public sealed class Page : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
         if (old is null || old.RowBackgroundLight != RowBackgroundLight)
         {
             native.RowBackgroundLight = RowBackgroundLight;
@@ -3362,6 +3814,26 @@ public sealed class Page : Element
         {
             native.RowSeparator = RowSeparator;
             changed.Add("rowSeparator");
+        }
+        if (old is null || old.RowInsetTop != RowInsetTop)
+        {
+            native.RowInsetTop = RowInsetTop;
+            changed.Add("rowInsetTop");
+        }
+        if (old is null || old.RowInsetLeading != RowInsetLeading)
+        {
+            native.RowInsetLeading = RowInsetLeading;
+            changed.Add("rowInsetLeading");
+        }
+        if (old is null || old.RowInsetBottom != RowInsetBottom)
+        {
+            native.RowInsetBottom = RowInsetBottom;
+            changed.Add("rowInsetBottom");
+        }
+        if (old is null || old.RowInsetTrailing != RowInsetTrailing)
+        {
+            native.RowInsetTrailing = RowInsetTrailing;
+            changed.Add("rowInsetTrailing");
         }
         if (old is null || old.TabBarHidden != TabBarHidden)
         {
@@ -3439,6 +3911,21 @@ public sealed class Page : Element
             native.ThemedTitle = ThemedTitle;
             changed.Add("themedTitle");
         }
+        if (old is null || old.SearchPlacement != SearchPlacement)
+        {
+            native.SearchPlacement = SearchPlacement;
+            changed.Add("searchPlacement");
+        }
+        if (old is null || old.SearchKeepsToolbar != SearchKeepsToolbar)
+        {
+            native.SearchKeepsToolbar = SearchKeepsToolbar;
+            changed.Add("searchKeepsToolbar");
+        }
+        if (old is null || old.DismissKeyboardOnTap != DismissKeyboardOnTap)
+        {
+            native.DismissKeyboardOnTap = DismissKeyboardOnTap;
+            changed.Add("dismissKeyboardOnTap");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -3453,6 +3940,8 @@ public sealed class Form : Element
     public string Title { get; init; } = NextDefaults.FormTitle;
     public string BackgroundLight { get; init; } = NextDefaults.FormBackgroundLight;
     public string BackgroundDark { get; init; } = NextDefaults.FormBackgroundDark;
+    public string ListStyle { get; init; } = NextDefaults.FormListStyle;
+    public double SectionSpacing { get; init; } = NextDefaults.FormSectionSpacing;
     public string AccessibilityText { get; init; } = NextDefaults.FormAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.FormAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.FormAccessibilityHidden;
@@ -3466,9 +3955,15 @@ public sealed class Form : Element
     public double LayoutPriority { get; init; } = NextDefaults.FormLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.FormFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.FormRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.FormDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.FormDoubleTapActionName;
     public string RowBackgroundLight { get; init; } = NextDefaults.FormRowBackgroundLight;
     public string RowBackgroundDark { get; init; } = NextDefaults.FormRowBackgroundDark;
     public string RowSeparator { get; init; } = NextDefaults.FormRowSeparator;
+    public double RowInsetTop { get; init; } = NextDefaults.FormRowInsetTop;
+    public double RowInsetLeading { get; init; } = NextDefaults.FormRowInsetLeading;
+    public double RowInsetBottom { get; init; } = NextDefaults.FormRowInsetBottom;
+    public double RowInsetTrailing { get; init; } = NextDefaults.FormRowInsetTrailing;
     public bool TabBarHidden { get; init; } = NextDefaults.FormTabBarHidden;
     public string NavigationBarBackgroundLight { get; init; } = NextDefaults.FormNavigationBarBackgroundLight;
     public string NavigationBarBackgroundDark { get; init; } = NextDefaults.FormNavigationBarBackgroundDark;
@@ -3484,7 +3979,11 @@ public sealed class Form : Element
     public SearchToken[] SearchSuggestedTokens { get; init; } = NextDefaults.FormSearchSuggestedTokens;
     public string TitleDisplayMode { get; init; } = NextDefaults.FormTitleDisplayMode;
     public bool ThemedTitle { get; init; } = NextDefaults.FormThemedTitle;
+    public string SearchPlacement { get; init; } = NextDefaults.FormSearchPlacement;
+    public bool SearchKeepsToolbar { get; init; } = NextDefaults.FormSearchKeepsToolbar;
+    public bool DismissKeyboardOnTap { get; init; } = NextDefaults.FormDismissKeyboardOnTap;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public System.Action<string>? SearchChanged { get; init; }
     public System.Action<string>? SearchTokensChanged { get; init; }
     public Element[] Children { get; init; } = [];
@@ -3497,6 +3996,7 @@ public sealed class Form : Element
         var native = (NXTForm)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Form)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Form)current.Element).DoubleTapped?.Invoke(value)));
         native.SetSearchChanged(value => Mounted.Invoke(target, current => ((Form)current.Element).SearchChanged?.Invoke(value)));
         native.SetSearchTokensChanged(value => Mounted.Invoke(target, current => ((Form)current.Element).SearchTokensChanged?.Invoke(value)));
     }
@@ -3519,6 +4019,16 @@ public sealed class Form : Element
         {
             native.BackgroundDark = BackgroundDark;
             changed.Add("backgroundDark");
+        }
+        if (old is null || old.ListStyle != ListStyle)
+        {
+            native.ListStyle = ListStyle;
+            changed.Add("listStyle");
+        }
+        if (old is null || old.SectionSpacing != SectionSpacing)
+        {
+            native.SectionSpacing = SectionSpacing;
+            changed.Add("sectionSpacing");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -3585,6 +4095,16 @@ public sealed class Form : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
         if (old is null || old.RowBackgroundLight != RowBackgroundLight)
         {
             native.RowBackgroundLight = RowBackgroundLight;
@@ -3599,6 +4119,26 @@ public sealed class Form : Element
         {
             native.RowSeparator = RowSeparator;
             changed.Add("rowSeparator");
+        }
+        if (old is null || old.RowInsetTop != RowInsetTop)
+        {
+            native.RowInsetTop = RowInsetTop;
+            changed.Add("rowInsetTop");
+        }
+        if (old is null || old.RowInsetLeading != RowInsetLeading)
+        {
+            native.RowInsetLeading = RowInsetLeading;
+            changed.Add("rowInsetLeading");
+        }
+        if (old is null || old.RowInsetBottom != RowInsetBottom)
+        {
+            native.RowInsetBottom = RowInsetBottom;
+            changed.Add("rowInsetBottom");
+        }
+        if (old is null || old.RowInsetTrailing != RowInsetTrailing)
+        {
+            native.RowInsetTrailing = RowInsetTrailing;
+            changed.Add("rowInsetTrailing");
         }
         if (old is null || old.TabBarHidden != TabBarHidden)
         {
@@ -3676,6 +4216,21 @@ public sealed class Form : Element
             native.ThemedTitle = ThemedTitle;
             changed.Add("themedTitle");
         }
+        if (old is null || old.SearchPlacement != SearchPlacement)
+        {
+            native.SearchPlacement = SearchPlacement;
+            changed.Add("searchPlacement");
+        }
+        if (old is null || old.SearchKeepsToolbar != SearchKeepsToolbar)
+        {
+            native.SearchKeepsToolbar = SearchKeepsToolbar;
+            changed.Add("searchKeepsToolbar");
+        }
+        if (old is null || old.DismissKeyboardOnTap != DismissKeyboardOnTap)
+        {
+            native.DismissKeyboardOnTap = DismissKeyboardOnTap;
+            changed.Add("dismissKeyboardOnTap");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -3706,10 +4261,17 @@ public sealed class Section : Element
     public double LayoutPriority { get; init; } = NextDefaults.SectionLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SectionFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.SectionRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.SectionDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.SectionDoubleTapActionName;
     public string RowBackgroundLight { get; init; } = NextDefaults.SectionRowBackgroundLight;
     public string RowBackgroundDark { get; init; } = NextDefaults.SectionRowBackgroundDark;
     public string RowSeparator { get; init; } = NextDefaults.SectionRowSeparator;
+    public double RowInsetTop { get; init; } = NextDefaults.SectionRowInsetTop;
+    public double RowInsetLeading { get; init; } = NextDefaults.SectionRowInsetLeading;
+    public double RowInsetBottom { get; init; } = NextDefaults.SectionRowInsetBottom;
+    public double RowInsetTrailing { get; init; } = NextDefaults.SectionRowInsetTrailing;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -3720,6 +4282,7 @@ public sealed class Section : Element
         var native = (NXTSection)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Section)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Section)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -3821,6 +4384,16 @@ public sealed class Section : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
         if (old is null || old.RowBackgroundLight != RowBackgroundLight)
         {
             native.RowBackgroundLight = RowBackgroundLight;
@@ -3835,6 +4408,26 @@ public sealed class Section : Element
         {
             native.RowSeparator = RowSeparator;
             changed.Add("rowSeparator");
+        }
+        if (old is null || old.RowInsetTop != RowInsetTop)
+        {
+            native.RowInsetTop = RowInsetTop;
+            changed.Add("rowInsetTop");
+        }
+        if (old is null || old.RowInsetLeading != RowInsetLeading)
+        {
+            native.RowInsetLeading = RowInsetLeading;
+            changed.Add("rowInsetLeading");
+        }
+        if (old is null || old.RowInsetBottom != RowInsetBottom)
+        {
+            native.RowInsetBottom = RowInsetBottom;
+            changed.Add("rowInsetBottom");
+        }
+        if (old is null || old.RowInsetTrailing != RowInsetTrailing)
+        {
+            native.RowInsetTrailing = RowInsetTrailing;
+            changed.Add("rowInsetTrailing");
         }
     }
 
@@ -3863,8 +4456,11 @@ public sealed class Toggle : Element
     public double LayoutPriority { get; init; } = NextDefaults.ToggleLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ToggleFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ToggleRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ToggleDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ToggleDoubleTapActionName;
     public System.Action<bool>? Changed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Toggle(Key);
 
@@ -3874,6 +4470,7 @@ public sealed class Toggle : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((Toggle)current.Element).Changed?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Toggle)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Toggle)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -3961,6 +4558,16 @@ public sealed class Toggle : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -3988,8 +4595,11 @@ public sealed class Slider : Element
     public double LayoutPriority { get; init; } = NextDefaults.SliderLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SliderFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.SliderRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.SliderDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.SliderDoubleTapActionName;
     public System.Action<double>? Changed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Slider(Key);
 
@@ -3999,6 +4609,7 @@ public sealed class Slider : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((Slider)current.Element).Changed?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Slider)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Slider)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -4101,6 +4712,16 @@ public sealed class Slider : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -4127,8 +4748,11 @@ public sealed class Picker : Element
     public double LayoutPriority { get; init; } = NextDefaults.PickerLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.PickerFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.PickerRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.PickerDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.PickerDoubleTapActionName;
     public System.Action<string>? Changed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Picker(Key);
 
@@ -4138,6 +4762,7 @@ public sealed class Picker : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((Picker)current.Element).Changed?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Picker)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Picker)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -4235,6 +4860,16 @@ public sealed class Picker : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -4261,7 +4896,10 @@ public sealed class Progress : Element
     public double LayoutPriority { get; init; } = NextDefaults.ProgressLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ProgressFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ProgressRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ProgressDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ProgressDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Progress(Key);
 
@@ -4270,6 +4908,7 @@ public sealed class Progress : Element
         var native = (NXTProgress)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Progress)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Progress)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -4366,6 +5005,16 @@ public sealed class Progress : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -4383,6 +5032,7 @@ public sealed class ActionButton : Element
     public string TintDark { get; init; } = NextDefaults.ActionButtonTintDark;
     public string ControlSize { get; init; } = NextDefaults.ActionButtonControlSize;
     public bool FullWidth { get; init; } = NextDefaults.ActionButtonFullWidth;
+    public double BorderRadius { get; init; } = NextDefaults.ActionButtonBorderRadius;
     public string AccessibilityText { get; init; } = NextDefaults.ActionButtonAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.ActionButtonAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.ActionButtonAccessibilityHidden;
@@ -4396,6 +5046,8 @@ public sealed class ActionButton : Element
     public double LayoutPriority { get; init; } = NextDefaults.ActionButtonLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ActionButtonFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ActionButtonRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ActionButtonDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ActionButtonDoubleTapActionName;
     public string FillLight { get; init; } = NextDefaults.ActionButtonFillLight;
     public string FillDark { get; init; } = NextDefaults.ActionButtonFillDark;
     public string BorderLight { get; init; } = NextDefaults.ActionButtonBorderLight;
@@ -4430,6 +5082,7 @@ public sealed class ActionButton : Element
     public double FontWeight { get; init; } = NextDefaults.ActionButtonFontWeight;
     public bool FontHeading { get; init; } = NextDefaults.ActionButtonFontHeading;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public System.Action? Action { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.ActionButton(Key);
@@ -4439,6 +5092,7 @@ public sealed class ActionButton : Element
         var native = (NXTActionButton)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((ActionButton)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((ActionButton)current.Element).DoubleTapped?.Invoke(value)));
         native.SetAction(() => Mounted.Invoke(target, current => ((ActionButton)current.Element).Action?.Invoke()));
     }
 
@@ -4490,6 +5144,11 @@ public sealed class ActionButton : Element
         {
             native.FullWidth = FullWidth;
             changed.Add("fullWidth");
+        }
+        if (old is null || old.BorderRadius != BorderRadius)
+        {
+            native.BorderRadius = BorderRadius;
+            changed.Add("borderRadius");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -4555,6 +5214,16 @@ public sealed class ActionButton : Element
         {
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
         }
         if (old is null || old.FillLight != FillLight)
         {
@@ -4743,8 +5412,11 @@ public sealed class NavigationStack : Element
     public double LayoutPriority { get; init; } = NextDefaults.NavigationStackLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.NavigationStackFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.NavigationStackRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.NavigationStackDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.NavigationStackDoubleTapActionName;
     public System.Action<double>? PathChanged { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
     public Element[] Path { get; init; } = [];
@@ -4758,6 +5430,7 @@ public sealed class NavigationStack : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetPathChanged(value => Mounted.Invoke(target, current => ((NavigationStack)current.Element).PathChanged?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((NavigationStack)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((NavigationStack)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -4834,6 +5507,16 @@ public sealed class NavigationStack : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -4864,8 +5547,11 @@ public sealed class Tabs : Element
     public double LayoutPriority { get; init; } = NextDefaults.TabsLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.TabsFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.TabsRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.TabsDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.TabsDoubleTapActionName;
     public System.Action<string>? Changed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -4877,6 +5563,7 @@ public sealed class Tabs : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((Tabs)current.Element).Changed?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Tabs)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Tabs)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -4964,6 +5651,16 @@ public sealed class Tabs : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -4992,7 +5689,10 @@ public sealed class Tab : Element
     public double LayoutPriority { get; init; } = NextDefaults.TabLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.TabFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.TabRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.TabDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.TabDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -5003,6 +5703,7 @@ public sealed class Tab : Element
         var native = (NXTTab)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Tab)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Tab)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -5094,6 +5795,16 @@ public sealed class Tab : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -5125,9 +5836,12 @@ public sealed class SplitView : Element
     public double LayoutPriority { get; init; } = NextDefaults.SplitViewLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SplitViewFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.SplitViewRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.SplitViewDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.SplitViewDoubleTapActionName;
     public System.Action<string>? VisibilityChanged { get; init; }
     public System.Action<string>? CompactColumnChanged { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -5140,6 +5854,7 @@ public sealed class SplitView : Element
         native.SetVisibilityChanged(value => Mounted.Invoke(target, current => ((SplitView)current.Element).VisibilityChanged?.Invoke(value)));
         native.SetCompactColumnChanged(value => Mounted.Invoke(target, current => ((SplitView)current.Element).CompactColumnChanged?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((SplitView)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((SplitView)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -5248,6 +5963,16 @@ public sealed class SplitView : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -5288,9 +6013,12 @@ public sealed class Theme : Element
     public double LayoutPriority { get; init; } = NextDefaults.ThemeLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ThemeFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ThemeRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ThemeDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ThemeDoubleTapActionName;
     public System.Action<string>? DynamicTypeChanged { get; init; }
     public System.Action<double>? WidthChanged { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -5303,6 +6031,7 @@ public sealed class Theme : Element
         native.SetDynamicTypeChanged(value => Mounted.Invoke(target, current => ((Theme)current.Element).DynamicTypeChanged?.Invoke(value)));
         native.SetWidthChanged(value => Mounted.Invoke(target, current => ((Theme)current.Element).WidthChanged?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Theme)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Theme)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -5454,6 +6183,16 @@ public sealed class Theme : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -5475,6 +6214,7 @@ public sealed class StyledText : Element
     public bool Heading { get; init; } = NextDefaults.StyledTextHeading;
     public bool Scaled { get; init; } = NextDefaults.StyledTextScaled;
     public bool Strikethrough { get; init; } = NextDefaults.StyledTextStrikethrough;
+    public bool Underline { get; init; } = NextDefaults.StyledTextUnderline;
     public string AccessibilityText { get; init; } = NextDefaults.StyledTextAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.StyledTextAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.StyledTextAccessibilityHidden;
@@ -5488,7 +6228,10 @@ public sealed class StyledText : Element
     public double LayoutPriority { get; init; } = NextDefaults.StyledTextLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.StyledTextFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.StyledTextRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.StyledTextDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.StyledTextDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.StyledText(Key);
 
@@ -5497,6 +6240,7 @@ public sealed class StyledText : Element
         var native = (NXTStyledText)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((StyledText)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((StyledText)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -5552,6 +6296,11 @@ public sealed class StyledText : Element
         {
             native.Strikethrough = Strikethrough;
             changed.Add("strikethrough");
+        }
+        if (old is null || old.Underline != Underline)
+        {
+            native.Underline = Underline;
+            changed.Add("underline");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -5618,6 +6367,16 @@ public sealed class StyledText : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -5649,7 +6408,10 @@ public sealed class Gauge : Element
     public double LayoutPriority { get; init; } = NextDefaults.GaugeLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.GaugeFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.GaugeRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.GaugeDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.GaugeDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Gauge(Key);
 
@@ -5658,6 +6420,7 @@ public sealed class Gauge : Element
         var native = (NXTGauge)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Gauge)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Gauge)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -5779,6 +6542,16 @@ public sealed class Gauge : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -5808,7 +6581,10 @@ public sealed class ByteImage : Element
     public double LayoutPriority { get; init; } = NextDefaults.ByteImageLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ByteImageFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ByteImageRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ByteImageDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ByteImageDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.ByteImage(Key);
 
@@ -5817,6 +6593,7 @@ public sealed class ByteImage : Element
         var native = (NXTByteImage)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((ByteImage)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((ByteImage)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -5928,6 +6705,16 @@ public sealed class ByteImage : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -5952,6 +6739,8 @@ public sealed class Sheet : Element
     public double LayoutPriority { get; init; } = NextDefaults.SheetLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SheetFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.SheetRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.SheetDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.SheetDoubleTapActionName;
     public string FillLight { get; init; } = NextDefaults.SheetFillLight;
     public string FillDark { get; init; } = NextDefaults.SheetFillDark;
     public string BorderLight { get; init; } = NextDefaults.SheetBorderLight;
@@ -5974,6 +6763,7 @@ public sealed class Sheet : Element
     public string FrameAlignment { get; init; } = NextDefaults.SheetFrameAlignment;
     public System.Action<string>? Dismissed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
     public Element? Destination { get; init; }
@@ -5987,6 +6777,7 @@ public sealed class Sheet : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetDismissed(value => Mounted.Invoke(target, current => ((Sheet)current.Element).Dismissed?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Sheet)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Sheet)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -6072,6 +6863,16 @@ public sealed class Sheet : Element
         {
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
         }
         if (old is null || old.FillLight != FillLight)
         {
@@ -6204,6 +7005,8 @@ public sealed class Cover : Element
     public double LayoutPriority { get; init; } = NextDefaults.CoverLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.CoverFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.CoverRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.CoverDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.CoverDoubleTapActionName;
     public string FillLight { get; init; } = NextDefaults.CoverFillLight;
     public string FillDark { get; init; } = NextDefaults.CoverFillDark;
     public string BorderLight { get; init; } = NextDefaults.CoverBorderLight;
@@ -6226,6 +7029,7 @@ public sealed class Cover : Element
     public string FrameAlignment { get; init; } = NextDefaults.CoverFrameAlignment;
     public System.Action<string>? Dismissed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
     public Element? Destination { get; init; }
@@ -6239,6 +7043,7 @@ public sealed class Cover : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetDismissed(value => Mounted.Invoke(target, current => ((Cover)current.Element).Dismissed?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Cover)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Cover)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -6314,6 +7119,16 @@ public sealed class Cover : Element
         {
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
         }
         if (old is null || old.FillLight != FillLight)
         {
@@ -6446,7 +7261,10 @@ public sealed class ToolbarItem : Element
     public double LayoutPriority { get; init; } = NextDefaults.ToolbarItemLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ToolbarItemFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ToolbarItemRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ToolbarItemDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ToolbarItemDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -6457,6 +7275,7 @@ public sealed class ToolbarItem : Element
         var native = (NXTToolbarItem)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((ToolbarItem)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((ToolbarItem)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -6533,6 +7352,16 @@ public sealed class ToolbarItem : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -6557,7 +7386,10 @@ public sealed class Toolbar : Element
     public double LayoutPriority { get; init; } = NextDefaults.ToolbarLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ToolbarFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ToolbarRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ToolbarDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ToolbarDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -6568,6 +7400,7 @@ public sealed class Toolbar : Element
         var native = (NXTToolbar)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Toolbar)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Toolbar)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -6639,6 +7472,16 @@ public sealed class Toolbar : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -6666,6 +7509,8 @@ public sealed class Surface : Element
     public double LayoutPriority { get; init; } = NextDefaults.SurfaceLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SurfaceFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.SurfaceRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.SurfaceDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.SurfaceDoubleTapActionName;
     public string FillLight { get; init; } = NextDefaults.SurfaceFillLight;
     public string FillDark { get; init; } = NextDefaults.SurfaceFillDark;
     public string BorderLight { get; init; } = NextDefaults.SurfaceBorderLight;
@@ -6701,7 +7546,11 @@ public sealed class Surface : Element
     public SearchToken[] SearchSuggestedTokens { get; init; } = NextDefaults.SurfaceSearchSuggestedTokens;
     public string TitleDisplayMode { get; init; } = NextDefaults.SurfaceTitleDisplayMode;
     public bool ThemedTitle { get; init; } = NextDefaults.SurfaceThemedTitle;
+    public string SearchPlacement { get; init; } = NextDefaults.SurfaceSearchPlacement;
+    public bool SearchKeepsToolbar { get; init; } = NextDefaults.SurfaceSearchKeepsToolbar;
+    public bool DismissKeyboardOnTap { get; init; } = NextDefaults.SurfaceDismissKeyboardOnTap;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public System.Action<string>? SearchChanged { get; init; }
     public System.Action<string>? SearchTokensChanged { get; init; }
     public Element[] Children { get; init; } = [];
@@ -6714,6 +7563,7 @@ public sealed class Surface : Element
         var native = (NXTSurface)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Surface)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Surface)current.Element).DoubleTapped?.Invoke(value)));
         native.SetSearchChanged(value => Mounted.Invoke(target, current => ((Surface)current.Element).SearchChanged?.Invoke(value)));
         native.SetSearchTokensChanged(value => Mounted.Invoke(target, current => ((Surface)current.Element).SearchTokensChanged?.Invoke(value)));
     }
@@ -6801,6 +7651,16 @@ public sealed class Surface : Element
         {
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
         }
         if (old is null || old.FillLight != FillLight)
         {
@@ -6978,6 +7838,21 @@ public sealed class Surface : Element
             native.ThemedTitle = ThemedTitle;
             changed.Add("themedTitle");
         }
+        if (old is null || old.SearchPlacement != SearchPlacement)
+        {
+            native.SearchPlacement = SearchPlacement;
+            changed.Add("searchPlacement");
+        }
+        if (old is null || old.SearchKeepsToolbar != SearchKeepsToolbar)
+        {
+            native.SearchKeepsToolbar = SearchKeepsToolbar;
+            changed.Add("searchKeepsToolbar");
+        }
+        if (old is null || old.DismissKeyboardOnTap != DismissKeyboardOnTap)
+        {
+            native.DismissKeyboardOnTap = DismissKeyboardOnTap;
+            changed.Add("dismissKeyboardOnTap");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -7008,7 +7883,10 @@ public sealed class Circle : Element
     public double LayoutPriority { get; init; } = NextDefaults.CircleLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.CircleFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.CircleRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.CircleDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.CircleDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -7019,6 +7897,7 @@ public sealed class Circle : Element
         var native = (NXTCircle)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Circle)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Circle)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -7120,6 +7999,16 @@ public sealed class Circle : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -7148,7 +8037,10 @@ public sealed class VGrid : Element
     public double LayoutPriority { get; init; } = NextDefaults.VGridLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.VGridFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.VGridRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.VGridDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.VGridDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -7159,6 +8051,7 @@ public sealed class VGrid : Element
         var native = (NXTVGrid)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((VGrid)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((VGrid)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -7250,6 +8143,16 @@ public sealed class VGrid : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -7266,6 +8169,10 @@ public sealed class Scroll : Element
     public double Padding { get; init; } = NextDefaults.ScrollPadding;
     public string BackgroundLight { get; init; } = NextDefaults.ScrollBackgroundLight;
     public string BackgroundDark { get; init; } = NextDefaults.ScrollBackgroundDark;
+    public string ScrollTarget { get; init; } = NextDefaults.ScrollScrollTarget;
+    public string ScrollAnchor { get; init; } = NextDefaults.ScrollScrollAnchor;
+    public double ScrollRequest { get; init; } = NextDefaults.ScrollScrollRequest;
+    public bool ScrollAnimated { get; init; } = NextDefaults.ScrollScrollAnimated;
     public string AccessibilityText { get; init; } = NextDefaults.ScrollAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.ScrollAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.ScrollAccessibilityHidden;
@@ -7279,6 +8186,8 @@ public sealed class Scroll : Element
     public double LayoutPriority { get; init; } = NextDefaults.ScrollLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ScrollFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ScrollRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ScrollDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ScrollDoubleTapActionName;
     public bool TabBarHidden { get; init; } = NextDefaults.ScrollTabBarHidden;
     public string NavigationBarBackgroundLight { get; init; } = NextDefaults.ScrollNavigationBarBackgroundLight;
     public string NavigationBarBackgroundDark { get; init; } = NextDefaults.ScrollNavigationBarBackgroundDark;
@@ -7294,7 +8203,11 @@ public sealed class Scroll : Element
     public SearchToken[] SearchSuggestedTokens { get; init; } = NextDefaults.ScrollSearchSuggestedTokens;
     public string TitleDisplayMode { get; init; } = NextDefaults.ScrollTitleDisplayMode;
     public bool ThemedTitle { get; init; } = NextDefaults.ScrollThemedTitle;
+    public string SearchPlacement { get; init; } = NextDefaults.ScrollSearchPlacement;
+    public bool SearchKeepsToolbar { get; init; } = NextDefaults.ScrollSearchKeepsToolbar;
+    public bool DismissKeyboardOnTap { get; init; } = NextDefaults.ScrollDismissKeyboardOnTap;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public System.Action<string>? SearchChanged { get; init; }
     public System.Action<string>? SearchTokensChanged { get; init; }
     public Element[] Children { get; init; } = [];
@@ -7307,6 +8220,7 @@ public sealed class Scroll : Element
         var native = (NXTScroll)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Scroll)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Scroll)current.Element).DoubleTapped?.Invoke(value)));
         native.SetSearchChanged(value => Mounted.Invoke(target, current => ((Scroll)current.Element).SearchChanged?.Invoke(value)));
         native.SetSearchTokensChanged(value => Mounted.Invoke(target, current => ((Scroll)current.Element).SearchTokensChanged?.Invoke(value)));
     }
@@ -7339,6 +8253,26 @@ public sealed class Scroll : Element
         {
             native.BackgroundDark = BackgroundDark;
             changed.Add("backgroundDark");
+        }
+        if (old is null || old.ScrollTarget != ScrollTarget)
+        {
+            native.ScrollTarget = ScrollTarget;
+            changed.Add("scrollTarget");
+        }
+        if (old is null || old.ScrollAnchor != ScrollAnchor)
+        {
+            native.ScrollAnchor = ScrollAnchor;
+            changed.Add("scrollAnchor");
+        }
+        if (old is null || old.ScrollRequest != ScrollRequest)
+        {
+            native.ScrollRequest = ScrollRequest;
+            changed.Add("scrollRequest");
+        }
+        if (old is null || old.ScrollAnimated != ScrollAnimated)
+        {
+            native.ScrollAnimated = ScrollAnimated;
+            changed.Add("scrollAnimated");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -7404,6 +8338,16 @@ public sealed class Scroll : Element
         {
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
         }
         if (old is null || old.TabBarHidden != TabBarHidden)
         {
@@ -7481,6 +8425,21 @@ public sealed class Scroll : Element
             native.ThemedTitle = ThemedTitle;
             changed.Add("themedTitle");
         }
+        if (old is null || old.SearchPlacement != SearchPlacement)
+        {
+            native.SearchPlacement = SearchPlacement;
+            changed.Add("searchPlacement");
+        }
+        if (old is null || old.SearchKeepsToolbar != SearchKeepsToolbar)
+        {
+            native.SearchKeepsToolbar = SearchKeepsToolbar;
+            changed.Add("searchKeepsToolbar");
+        }
+        if (old is null || old.DismissKeyboardOnTap != DismissKeyboardOnTap)
+        {
+            native.DismissKeyboardOnTap = DismissKeyboardOnTap;
+            changed.Add("dismissKeyboardOnTap");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -7510,9 +8469,12 @@ public sealed class ConfirmationDialog : Element
     public double LayoutPriority { get; init; } = NextDefaults.ConfirmationDialogLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ConfirmationDialogFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ConfirmationDialogRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ConfirmationDialogDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ConfirmationDialogDoubleTapActionName;
     public System.Action<string>? Selected { get; init; }
     public System.Action<string>? Dismissed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -7525,6 +8487,7 @@ public sealed class ConfirmationDialog : Element
         native.SetSelected(value => Mounted.Invoke(target, current => ((ConfirmationDialog)current.Element).Selected?.Invoke(value)));
         native.SetDismissed(value => Mounted.Invoke(target, current => ((ConfirmationDialog)current.Element).Dismissed?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((ConfirmationDialog)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((ConfirmationDialog)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -7622,6 +8585,16 @@ public sealed class ConfirmationDialog : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -7650,9 +8623,12 @@ public sealed class Alert : Element
     public double LayoutPriority { get; init; } = NextDefaults.AlertLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.AlertFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.AlertRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.AlertDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.AlertDoubleTapActionName;
     public System.Action<string>? Selected { get; init; }
     public System.Action<string>? Dismissed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -7665,6 +8641,7 @@ public sealed class Alert : Element
         native.SetSelected(value => Mounted.Invoke(target, current => ((Alert)current.Element).Selected?.Invoke(value)));
         native.SetDismissed(value => Mounted.Invoke(target, current => ((Alert)current.Element).Dismissed?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Alert)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Alert)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -7757,6 +8734,16 @@ public sealed class Alert : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -7785,7 +8772,10 @@ public sealed class Menu : Element
     public double LayoutPriority { get; init; } = NextDefaults.MenuLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.MenuFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.MenuRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.MenuDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.MenuDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -7796,6 +8786,7 @@ public sealed class Menu : Element
         var native = (NXTMenu)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Menu)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Menu)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -7887,6 +8878,16 @@ public sealed class Menu : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -7902,6 +8903,7 @@ public sealed class PhotosPicker : Element
     public string Symbol { get; init; } = NextDefaults.PhotosPickerSymbol;
     public bool IsEnabled { get; init; } = NextDefaults.PhotosPickerIsEnabled;
     public string Style { get; init; } = NextDefaults.PhotosPickerStyle;
+    public double BorderRadius { get; init; } = NextDefaults.PhotosPickerBorderRadius;
     public string AccessibilityText { get; init; } = NextDefaults.PhotosPickerAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.PhotosPickerAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.PhotosPickerAccessibilityHidden;
@@ -7915,10 +8917,13 @@ public sealed class PhotosPicker : Element
     public double LayoutPriority { get; init; } = NextDefaults.PhotosPickerLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.PhotosPickerFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.PhotosPickerRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.PhotosPickerDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.PhotosPickerDoubleTapActionName;
     public System.Action<PhotoPick>? Picked { get; init; }
     public System.Action<string>? Cancelled { get; init; }
     public System.Action<string>? Failed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.PhotosPicker(Key);
 
@@ -7930,6 +8935,7 @@ public sealed class PhotosPicker : Element
         native.SetCancelled(value => Mounted.Invoke(target, current => ((PhotosPicker)current.Element).Cancelled?.Invoke(value)));
         native.SetFailed(value => Mounted.Invoke(target, current => ((PhotosPicker)current.Element).Failed?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((PhotosPicker)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((PhotosPicker)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -7955,6 +8961,11 @@ public sealed class PhotosPicker : Element
         {
             native.Style = Style;
             changed.Add("style");
+        }
+        if (old is null || old.BorderRadius != BorderRadius)
+        {
+            native.BorderRadius = BorderRadius;
+            changed.Add("borderRadius");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -8021,6 +9032,16 @@ public sealed class PhotosPicker : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -8051,10 +9072,13 @@ public sealed class WebView : Element
     public double LayoutPriority { get; init; } = NextDefaults.WebViewLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.WebViewFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.WebViewRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.WebViewDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.WebViewDoubleTapActionName;
     public System.Action<string>? Loaded { get; init; }
     public System.Action<string>? Failed { get; init; }
     public System.Action<ScriptResult>? ScriptResult { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.WebView(Key);
 
@@ -8066,6 +9090,7 @@ public sealed class WebView : Element
         native.SetFailed(value => Mounted.Invoke(target, current => ((WebView)current.Element).Failed?.Invoke(value)));
         native.SetScriptResult(value => Mounted.Invoke(target, current => ((WebView)current.Element).ScriptResult?.Invoke(global::Microsoft.SwiftUI.Next.Elements.ScriptResult.FromNative(value))));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((WebView)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((WebView)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -8182,6 +9207,16 @@ public sealed class WebView : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -8197,6 +9232,8 @@ public sealed class TextEditor : Element
     public string PlaceholderColorDark { get; init; } = NextDefaults.TextEditorPlaceholderColorDark;
     public double MinHeight { get; init; } = NextDefaults.TextEditorMinHeight;
     public bool Focused { get; init; } = NextDefaults.TextEditorFocused;
+    public bool HidesBackground { get; init; } = NextDefaults.TextEditorHidesBackground;
+    public bool ScrollsIntoView { get; init; } = NextDefaults.TextEditorScrollsIntoView;
     public string AccessibilityText { get; init; } = NextDefaults.TextEditorAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.TextEditorAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.TextEditorAccessibilityHidden;
@@ -8210,9 +9247,12 @@ public sealed class TextEditor : Element
     public double LayoutPriority { get; init; } = NextDefaults.TextEditorLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.TextEditorFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.TextEditorRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.TextEditorDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.TextEditorDoubleTapActionName;
     public System.Action<string>? Changed { get; init; }
     public System.Action<bool>? FocusChanged { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.TextEditor(Key);
 
@@ -8223,6 +9263,7 @@ public sealed class TextEditor : Element
         native.SetChanged(value => Mounted.Invoke(target, current => ((TextEditor)current.Element).Changed?.Invoke(value)));
         native.SetFocusChanged(value => Mounted.Invoke(target, current => ((TextEditor)current.Element).FocusChanged?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((TextEditor)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((TextEditor)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -8264,6 +9305,16 @@ public sealed class TextEditor : Element
         {
             native.Focused = Focused;
             changed.Add("focused");
+        }
+        if (old is null || old.HidesBackground != HidesBackground)
+        {
+            native.HidesBackground = HidesBackground;
+            changed.Add("hidesBackground");
+        }
+        if (old is null || old.ScrollsIntoView != ScrollsIntoView)
+        {
+            native.ScrollsIntoView = ScrollsIntoView;
+            changed.Add("scrollsIntoView");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -8330,6 +9381,16 @@ public sealed class TextEditor : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -8353,7 +9414,10 @@ public sealed class HScroll : Element
     public double LayoutPriority { get; init; } = NextDefaults.HScrollLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.HScrollFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.HScrollRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.HScrollDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.HScrollDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -8364,6 +9428,7 @@ public sealed class HScroll : Element
         var native = (NXTHScroll)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((HScroll)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((HScroll)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -8445,6 +9510,16 @@ public sealed class HScroll : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -8470,7 +9545,10 @@ public sealed class FitStack : Element
     public double LayoutPriority { get; init; } = NextDefaults.FitStackLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.FitStackFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.FitStackRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.FitStackDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.FitStackDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -8481,6 +9559,7 @@ public sealed class FitStack : Element
         var native = (NXTFitStack)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((FitStack)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((FitStack)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -8557,6 +9636,16 @@ public sealed class FitStack : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -8577,6 +9666,13 @@ public sealed class Toast : Element
     public string BackgroundDark { get; init; } = NextDefaults.ToastBackgroundDark;
     public string ForegroundLight { get; init; } = NextDefaults.ToastForegroundLight;
     public string ForegroundDark { get; init; } = NextDefaults.ToastForegroundDark;
+    public string KindLabel { get; init; } = NextDefaults.ToastKindLabel;
+    public string CloseLabel { get; init; } = NextDefaults.ToastCloseLabel;
+    public string CloseIdentifier { get; init; } = NextDefaults.ToastCloseIdentifier;
+    public string Identifier { get; init; } = NextDefaults.ToastIdentifier;
+    public double CornerRadius { get; init; } = NextDefaults.ToastCornerRadius;
+    public string Placement { get; init; } = NextDefaults.ToastPlacement;
+    public double HorizontalPadding { get; init; } = NextDefaults.ToastHorizontalPadding;
     public string AccessibilityText { get; init; } = NextDefaults.ToastAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.ToastAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.ToastAccessibilityHidden;
@@ -8590,8 +9686,11 @@ public sealed class Toast : Element
     public double LayoutPriority { get; init; } = NextDefaults.ToastLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ToastFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.ToastRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ToastDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ToastDoubleTapActionName;
     public System.Action<string>? Dismissed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -8603,6 +9702,7 @@ public sealed class Toast : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetDismissed(value => Mounted.Invoke(target, current => ((Toast)current.Element).Dismissed?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Toast)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Toast)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -8654,6 +9754,41 @@ public sealed class Toast : Element
         {
             native.ForegroundDark = ForegroundDark;
             changed.Add("foregroundDark");
+        }
+        if (old is null || old.KindLabel != KindLabel)
+        {
+            native.KindLabel = KindLabel;
+            changed.Add("kindLabel");
+        }
+        if (old is null || old.CloseLabel != CloseLabel)
+        {
+            native.CloseLabel = CloseLabel;
+            changed.Add("closeLabel");
+        }
+        if (old is null || old.CloseIdentifier != CloseIdentifier)
+        {
+            native.CloseIdentifier = CloseIdentifier;
+            changed.Add("closeIdentifier");
+        }
+        if (old is null || old.Identifier != Identifier)
+        {
+            native.Identifier = Identifier;
+            changed.Add("identifier");
+        }
+        if (old is null || old.CornerRadius != CornerRadius)
+        {
+            native.CornerRadius = CornerRadius;
+            changed.Add("cornerRadius");
+        }
+        if (old is null || old.Placement != Placement)
+        {
+            native.Placement = Placement;
+            changed.Add("placement");
+        }
+        if (old is null || old.HorizontalPadding != HorizontalPadding)
+        {
+            native.HorizontalPadding = HorizontalPadding;
+            changed.Add("horizontalPadding");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -8720,6 +9855,16 @@ public sealed class Toast : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -8747,7 +9892,10 @@ public sealed class BottomInset : Element
     public double LayoutPriority { get; init; } = NextDefaults.BottomInsetLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.BottomInsetFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.BottomInsetRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.BottomInsetDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.BottomInsetDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -8758,6 +9906,7 @@ public sealed class BottomInset : Element
         var native = (NXTBottomInset)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((BottomInset)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((BottomInset)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -8844,6 +9993,16 @@ public sealed class BottomInset : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -8881,8 +10040,11 @@ public sealed class Waveform : Element
     public double LayoutPriority { get; init; } = NextDefaults.WaveformLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.WaveformFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.WaveformRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.WaveformDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.WaveformDoubleTapActionName;
     public System.Action<double>? Seeked { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Waveform(Key);
 
@@ -8892,6 +10054,7 @@ public sealed class Waveform : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetSeeked(value => Mounted.Invoke(target, current => ((Waveform)current.Element).Seeked?.Invoke(value)));
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Waveform)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Waveform)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -9029,6 +10192,16 @@ public sealed class Waveform : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
 }
@@ -9053,7 +10226,10 @@ public sealed class Flow : Element
     public double LayoutPriority { get; init; } = NextDefaults.FlowLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.FlowFixedWidth;
     public bool RowBackgroundHidden { get; init; } = NextDefaults.FlowRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.FlowDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.FlowDoubleTapActionName;
     public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
 
@@ -9064,6 +10240,7 @@ public sealed class Flow : Element
         var native = (NXTFlow)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Flow)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Flow)current.Element).DoubleTapped?.Invoke(value)));
     }
 
     internal override void Apply(NXTNode node, Element? previous, List<string> changed)
@@ -9150,9 +10327,146 @@ public sealed class Flow : Element
             native.RowBackgroundHidden = RowBackgroundHidden;
             changed.Add("rowBackgroundHidden");
         }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTFlow)node).SetChildren(children);
+
+}
+
+public sealed class Divider : Element
+{
+    public Divider(string key) : base(key) { }
+
+    public string ColorLight { get; init; } = NextDefaults.DividerColorLight;
+    public string ColorDark { get; init; } = NextDefaults.DividerColorDark;
+    public string AccessibilityText { get; init; } = NextDefaults.DividerAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.DividerAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.DividerAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.DividerSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.DividerAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.DividerAnnouncementRequest;
+    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.DividerSwipeActions;
+    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.DividerSwipeAllowsFullSwipe;
+    public double Opacity { get; init; } = NextDefaults.DividerOpacity;
+    public bool SystemFont { get; init; } = NextDefaults.DividerSystemFont;
+    public double LayoutPriority { get; init; } = NextDefaults.DividerLayoutPriority;
+    public bool FixedWidth { get; init; } = NextDefaults.DividerFixedWidth;
+    public bool RowBackgroundHidden { get; init; } = NextDefaults.DividerRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.DividerDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.DividerDoubleTapActionName;
+    public System.Action<string>? SwipeSelected { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
+
+    internal override NXTNode CreateNode() => NXTFactory.Divider(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTDivider)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Divider)current.Element).SwipeSelected?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Divider)current.Element).DoubleTapped?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTDivider)node;
+        var old = previous as Divider;
+        if (old is null || old.ColorLight != ColorLight)
+        {
+            native.ColorLight = ColorLight;
+            changed.Add("colorLight");
+        }
+        if (old is null || old.ColorDark != ColorDark)
+        {
+            native.ColorDark = ColorDark;
+            changed.Add("colorDark");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
+        {
+            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
+            changed.Add("swipeActions");
+        }
+        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
+        {
+            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
+            changed.Add("swipeAllowsFullSwipe");
+        }
+        if (old is null || old.Opacity != Opacity)
+        {
+            native.Opacity = Opacity;
+            changed.Add("opacity");
+        }
+        if (old is null || old.SystemFont != SystemFont)
+        {
+            native.SystemFont = SystemFont;
+            changed.Add("systemFont");
+        }
+        if (old is null || old.LayoutPriority != LayoutPriority)
+        {
+            native.LayoutPriority = LayoutPriority;
+            changed.Add("layoutPriority");
+        }
+        if (old is null || old.FixedWidth != FixedWidth)
+        {
+            native.FixedWidth = FixedWidth;
+            changed.Add("fixedWidth");
+        }
+        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
+        {
+            native.RowBackgroundHidden = RowBackgroundHidden;
+            changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
+    }
 
 }

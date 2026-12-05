@@ -190,6 +190,16 @@
           "name": "edge",
           "type": "string",
           "default": "trailing"
+        },
+        {
+          "name": "accessibilityText",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "automationId",
+          "type": "string",
+          "default": ""
         }
       ]
     },
@@ -417,6 +427,26 @@
           "name": "rowSeparator",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "rowInsetTop",
+          "type": "double",
+          "default": -1.0
+        },
+        {
+          "name": "rowInsetLeading",
+          "type": "double",
+          "default": -1.0
+        },
+        {
+          "name": "rowInsetBottom",
+          "type": "double",
+          "default": -1.0
+        },
+        {
+          "name": "rowInsetTrailing",
+          "type": "double",
+          "default": -1.0
         }
       ]
     },
@@ -496,6 +526,21 @@
         },
         {
           "name": "themedTitle",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "searchPlacement",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "searchKeepsToolbar",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "dismissKeyboardOnTap",
           "type": "bool",
           "default": false
         }
@@ -580,11 +625,25 @@
           "name": "rowBackgroundHidden",
           "type": "bool",
           "default": false
+        },
+        {
+          "name": "doubleTapEnabled",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "doubleTapActionName",
+          "type": "string",
+          "default": ""
         }
       ],
       "events": [
         {
           "name": "swipeSelected",
+          "type": "string"
+        },
+        {
+          "name": "doubleTapped",
           "type": "string"
         }
       ]
@@ -817,6 +876,16 @@
           "name": "focused",
           "type": "bool",
           "default": false
+        },
+        {
+          "name": "submitBehavior",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "textAlignment",
+          "type": "string",
+          "default": "leading"
         }
       ],
       "events": [
@@ -827,6 +896,10 @@
         {
           "name": "focusChanged",
           "type": "bool"
+        },
+        {
+          "name": "submitted",
+          "type": "string"
         }
       ],
       "body": [
@@ -837,8 +910,13 @@
         "    Text(verbatim: model.placeholder)",
         "}",
         ".frame(minHeight: model.minHeight > 0 ? model.minHeight : nil, alignment: .topLeading)",
+        ".multilineTextAlignment(nextTextAlignment(model.textAlignment))",
         ".disabled(!model.isEnabled)",
         ".nextFocus(model.focused) { model.focused = $0; model.focusChanged?($0) }",
+        ".onSubmit {",
+        "    model.submitted?(model.value)",
+        "    if model.submitBehavior == \"dismiss\" { model.focused = false; nextDismissKeyboard() }",
+        "}",
         ".accessibilityIdentifier(model.key)"
       ],
       "members": [
@@ -882,6 +960,11 @@
           "name": "focused",
           "type": "bool",
           "default": false
+        },
+        {
+          "name": "textAlignment",
+          "type": "string",
+          "default": "leading"
         }
       ],
       "events": [
@@ -912,6 +995,7 @@
         "            .nextFocus(model.focused, report: report)",
         "    }",
         "}",
+        ".multilineTextAlignment(nextTextAlignment(model.textAlignment))",
         ".disabled(!model.isEnabled)"
       ],
       "members": [
@@ -1035,16 +1119,21 @@
       "name": "List",
       "children": true,
       "body": [
-        "List {",
-        "    ForEach(model.children, id: \\.key) { child in",
-        "        nextRender(child).nextRow(rowColor, separator: model.rowSeparator, child: child)",
+        "ScrollViewReader { proxy in",
+        "    List {",
+        "        ForEach(model.children, id: \\.key) { child in",
+        "            nextRender(child).nextRow(rowColor, separator: model.rowSeparator, insets: rowInsets, child: child)",
+        "        }",
         "    }",
+        "    .listStyle(.plain)",
+        "    .environment(\\.nextScrollTo, NextScrollAction { id in proxy.scrollTo(id, anchor: .bottom) })",
         "}",
-        ".listStyle(.plain)",
         ".accessibilityIdentifier(model.key)",
         ".nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))",
         ".environment(\\.nextRowBackground, rowColor)",
         ".environment(\\.nextRowSeparator, model.rowSeparator)",
+        ".environment(\\.nextRowInsets, rowInsets)",
+        ".nextSectionSpacing(model.sectionSpacing)",
         ".nextPage(model)"
       ],
       "groups": [
@@ -1061,12 +1150,18 @@
           "name": "backgroundDark",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "sectionSpacing",
+          "type": "double",
+          "default": -1.0
         }
       ],
       "members": [
         "@Environment(\\.colorScheme) private var scheme",
         "@Environment(\\.nextPalette) private var palette",
-        "private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) }"
+        "private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) }",
+        "private var rowInsets: EdgeInsets? { nextRowInsets(model) }"
       ]
     },
     {
@@ -1083,6 +1178,7 @@
         "    }",
         "}",
         ".nextButtonStyle(model.style, box: model)",
+        ".nextBorderRadius(model.borderRadius)",
         ".nextTint(palette.color(model.tintLight, model.tintDark, scheme))",
         ".disabled(!model.isEnabled)",
         ".accessibilityIdentifier(model.key)"
@@ -1112,6 +1208,11 @@
           "name": "isEnabled",
           "type": "bool",
           "default": true
+        },
+        {
+          "name": "borderRadius",
+          "type": "double",
+          "default": -1.0
         }
       ],
       "members": [
@@ -1221,21 +1322,38 @@
           "name": "backgroundDark",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "listStyle",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "sectionSpacing",
+          "type": "double",
+          "default": -1.0
         }
       ],
       "children": true,
       "body": [
-        "Form {",
-        "    ForEach(model.children, id: \\.key) { child in",
-        "        nextRender(child).nextRow(rowColor, separator: model.rowSeparator, child: child)",
+        "ScrollViewReader { proxy in",
+        "    Group {",
+        "        // \"plain\" is the source plain list (no inset cards; circle swipe buttons with captions).",
+        "        if model.listStyle == \"plain\" {",
+        "            List { rows }.listStyle(.plain)",
+        "        } else {",
+        "            Form { rows }.formStyle(.grouped)",
+        "        }",
         "    }",
+        "    .environment(\\.nextScrollTo, NextScrollAction { id in proxy.scrollTo(id, anchor: .bottom) })",
         "}",
-        ".formStyle(.grouped)",
         ".navigationTitle(model.title)",
         ".accessibilityIdentifier(model.key)",
         ".nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))",
         ".environment(\\.nextRowBackground, rowColor)",
         ".environment(\\.nextRowSeparator, model.rowSeparator)",
+        ".environment(\\.nextRowInsets, rowInsets)",
+        ".nextSectionSpacing(model.sectionSpacing)",
         ".nextPage(model, title: model.title)"
       ],
       "groups": [
@@ -1245,7 +1363,13 @@
       "members": [
         "@Environment(\\.colorScheme) private var scheme",
         "@Environment(\\.nextPalette) private var palette",
-        "private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) }"
+        "private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) }",
+        "@ViewBuilder private var rows: some View {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child).nextRow(rowColor, separator: model.rowSeparator, insets: rowInsets, child: child)",
+        "    }",
+        "}",
+        "private var rowInsets: EdgeInsets? { nextRowInsets(model) }"
       ]
     },
     {
@@ -1286,7 +1410,7 @@
       "body": [
         "Section {",
         "    ForEach(model.children, id: \\.key) { child in",
-        "        nextRender(child).nextRow(rowColor, separator: separator, child: child)",
+        "        nextRender(child).nextRow(rowColor, separator: separator, insets: rowInsets, child: child)",
         "    }",
         "} header: {",
         "    if !model.title.isEmpty {",
@@ -1310,7 +1434,9 @@
         "private var separator: String { model.rowSeparator.isEmpty ? inheritedSeparator : model.rowSeparator }",
         "private var headerColor: AnyShapeStyle {",
         "    palette.color(model.headerColorLight, model.headerColorDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary)",
-        "}"
+        "}",
+        "@Environment(\\.nextRowInsets) private var inheritedInsets",
+        "private var rowInsets: EdgeInsets? { nextRowInsets(model) ?? inheritedInsets }"
       ]
     },
     {
@@ -1511,7 +1637,8 @@
         "            if !model.title.isEmpty { Text(model.title) }",
         "        }",
         "    } else {",
-        "        ProgressView(model.title)",
+        "        // No title: no empty label line, so the spinner stays centered in its row.",
+        "        if model.title.isEmpty { ProgressView() } else { ProgressView(model.title) }",
         "    }",
         "}",
         ".nextTint(palette.color(model.tintLight, model.tintDark, scheme))",
@@ -1570,6 +1697,11 @@
           "name": "fullWidth",
           "type": "bool",
           "default": false
+        },
+        {
+          "name": "borderRadius",
+          "type": "double",
+          "default": -1.0
         }
       ],
       "action": true,
@@ -1591,6 +1723,7 @@
         "    .nextButtonLabel(style: model.style, role: model.role, enabled: model.isEnabled)",
         "}",
         ".nextButtonStyle(model.style, box: model)",
+        ".nextBorderRadius(model.borderRadius)",
         ".nextControlSize(model.controlSize)",
         ".nextTint(palette.color(model.tintLight, model.tintDark, scheme))",
         ".disabled(!model.isEnabled)",
@@ -2051,6 +2184,11 @@
           "name": "strikethrough",
           "type": "bool",
           "default": false
+        },
+        {
+          "name": "underline",
+          "type": "bool",
+          "default": false
         }
       ],
       "members": [
@@ -2058,10 +2196,12 @@
         "@Environment(\\.dynamicTypeSize) private var dynamicType",
         "@Environment(\\.nextPalette) private var palette",
         "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.font) private var inheritedFont",
         "// C# computes the size from its own type scale (SourceUiStyle); the system does not scale it again.",
         "private var points: Double { model.scaled ? typography.size(model.size, dynamicType) : model.size }",
         "private var font: Font? {",
-        "    if model.size <= 0 { return nil }",
+        "    // Size 0 keeps the inherited (Theme) font; .font(nil) would reset it to the system font.",
+        "    if model.size <= 0 { return inheritedFont }",
         "    if !model.fontName.isEmpty { return .custom(model.fontName, fixedSize: points) }",
         "    return typography.font(points: points, weight: model.weight, heading: model.heading)",
         "}"
@@ -2070,6 +2210,7 @@
         "Text(verbatim: model.value)",
         "    .font(font)",
         "    .strikethrough(model.strikethrough)",
+        "    .underline(model.underline)",
         "    .lineSpacing(model.size > 0 && model.lineHeight > 1 ? points * (model.lineHeight - 1) : 0)",
         "    .nextForeground(palette.color(model.colorLight, model.colorDark, scheme))",
         "    .accessibilityIdentifier(model.key)"
@@ -2565,6 +2706,26 @@
           "name": "backgroundDark",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "scrollTarget",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "scrollAnchor",
+          "type": "string",
+          "default": "center"
+        },
+        {
+          "name": "scrollRequest",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "scrollAnimated",
+          "type": "bool",
+          "default": true
         }
       ],
       "members": [
@@ -2572,11 +2733,16 @@
         "@Environment(\\.colorScheme) private var scheme"
       ],
       "body": [
-        "ScrollView {",
-        "    LazyVStack(alignment: .leading, spacing: model.spacing) {",
-        "        ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "// Nodes inside a Scroll take their key as a scroll id, so scrollTarget can name a nested node.",
+        "ScrollViewReader { proxy in",
+        "    ScrollView {",
+        "        LazyVStack(alignment: .leading, spacing: model.spacing) {",
+        "            ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "        }",
+        "        .padding(model.padding)",
         "    }",
-        "    .padding(model.padding)",
+        "    .environment(\\.nextScrollTargets, true)",
+        "    .nextScrollTarget(model.scrollTarget, request: model.scrollRequest, anchor: model.scrollAnchor, animated: model.scrollAnimated, proxy: proxy)",
         "}",
         ".background(palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .clear)",
         ".navigationTitle(model.title)",
@@ -2795,6 +2961,11 @@
           "name": "style",
           "type": "string",
           "default": "bordered"
+        },
+        {
+          "name": "borderRadius",
+          "type": "double",
+          "default": -1.0
         }
       ],
       "events": [
@@ -2827,6 +2998,7 @@
         "    }",
         "}",
         ".nextButtonStyle(model.style)",
+        ".nextBorderRadius(model.borderRadius)",
         ".photosPicker(isPresented: $presented, selection: $item, matching: .images, photoLibrary: .shared())",
         ".onChange(of: presented) { _, shown in",
         "    // A pick sets the selection; a close without one is a cancel. The selection can arrive",
@@ -2960,6 +3132,16 @@
           "name": "focused",
           "type": "bool",
           "default": false
+        },
+        {
+          "name": "hidesBackground",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "scrollsIntoView",
+          "type": "bool",
+          "default": true
         }
       ],
       "events": [
@@ -2974,7 +3156,8 @@
       ],
       "members": [
         "@Environment(\\.colorScheme) private var scheme",
-        "@Environment(\\.nextPalette) private var palette"
+        "@Environment(\\.nextPalette) private var palette",
+        "@Environment(\\.nextScrollTo) private var scrollTo"
       ],
       "body": [
         "TextEditor(text: Binding(",
@@ -2991,10 +3174,13 @@
         "            .accessibilityHidden(true)",
         "    }",
         "}",
+        ".nextIf(model.hidesBackground) { $0.scrollContentBackground(.hidden) }",
         ".disabled(!model.isEnabled)",
         ".nextFocus(model.focused) { model.focused = $0; model.focusChanged?($0) }",
-        ".accessibilityLabel(Text(verbatim: model.placeholder))",
-        ".accessibilityIdentifier(model.key)"
+        ".accessibilityLabel(Text(verbatim: model.accessibilityText.isEmpty ? model.placeholder : model.accessibilityText))",
+        ".accessibilityIdentifier(model.key)",
+        ".id(model.key)",
+        ".nextScrollIntoView(model.focused && model.scrollsIntoView, id: model.key, action: scrollTo)"
       ]
     },
     {
@@ -3095,6 +3281,41 @@
           "name": "foregroundDark",
           "type": "string",
           "default": "#000000"
+        },
+        {
+          "name": "kindLabel",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "closeIdentifier",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "identifier",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "cornerRadius",
+          "type": "double",
+          "default": -1.0
+        },
+        {
+          "name": "placement",
+          "type": "string",
+          "default": "overlay"
+        },
+        {
+          "name": "horizontalPadding",
+          "type": "double",
+          "default": 16.0
         }
       ],
       "events": [
@@ -3105,26 +3326,24 @@
       ],
       "members": [
         "@Environment(\\.colorScheme) private var scheme",
-        "@Environment(\\.nextPalette) private var palette"
-      ],
-      "body": [
-        "ZStack {",
-        "    ForEach(model.children, id: \\.key) { child in nextRender(child) }",
-        "}",
-        ".frame(maxWidth: .infinity, maxHeight: .infinity)",
-        ".accessibilityIdentifier(model.key)",
-        ".overlay(alignment: model.edge == \"top\" ? .top : .bottom) {",
+        "@Environment(\\.nextPalette) private var palette",
+        "private var edge: VerticalEdge { model.edge == \"top\" ? .top : .bottom }",
+        "@ViewBuilder private var banner: some View {",
         "    if model.isPresented {",
-        "        NextToastBanner(message: model.message, symbol: model.symbol,",
+        "        NextToastBanner(message: model.message, symbol: model.symbol, kindLabel: model.kindLabel,",
+        "                        closeLabel: model.closeLabel,",
+        "                        closeIdentifier: model.closeIdentifier.isEmpty ? model.key + \".dismiss\" : model.closeIdentifier,",
+        "                        cornerRadius: model.cornerRadius, horizontalPadding: model.horizontalPadding,",
         "                        background: palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .black,",
         "                        foreground: palette.color(model.foregroundLight, model.foregroundDark, scheme) ?? .white) {",
         "            model.isPresented = false",
         "            model.dismissed?(\"tap\")",
         "        }",
-        "        .accessibilityIdentifier(model.key + \".toast\")",
+        "        .accessibilityIdentifier(model.identifier.isEmpty ? model.key + \".toast\" : model.identifier)",
         "        .transition(.move(edge: model.edge == \"top\" ? .top : .bottom).combined(with: .opacity))",
         "        .task(id: model.message) {",
-        "            AccessibilityNotification.Announcement(model.message).post()",
+        "            let spoken = model.kindLabel.isEmpty ? model.message : model.kindLabel + \": \" + model.message",
+        "            AccessibilityNotification.Announcement(spoken).post()",
         "            guard model.duration > 0 else { return }",
         "            try? await Task.sleep(for: .seconds(model.duration))",
         "            guard !Task.isCancelled, model.isPresented else { return }",
@@ -3132,7 +3351,17 @@
         "            model.dismissed?(\"timeout\")",
         "        }",
         "    }",
+        "}"
+      ],
+      "body": [
+        "ZStack {",
+        "    ForEach(model.children, id: \\.key) { child in nextRender(child) }",
         "}",
+        ".frame(maxWidth: .infinity, maxHeight: .infinity)",
+        ".accessibilityIdentifier(model.key)",
+        "// \"inset\" places the toast in the safe area, so it moves the content and does not cover it.",
+        ".nextIf(model.placement == \"inset\") { $0.safeAreaInset(edge: edge, spacing: 0) { banner } }",
+        ".nextIf(model.placement != \"inset\") { $0.overlay(alignment: model.edge == \"top\" ? .top : .bottom) { banner } }",
         ".animation(.easeInOut(duration: 0.25), value: model.isPresented)"
       ]
     },
@@ -3322,6 +3551,30 @@
         "}",
         ".accessibilityElement(children: .contain)",
         ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Divider",
+      "properties": [
+        {
+          "name": "colorLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "colorDark",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.nextPalette) private var palette"
+      ],
+      "body": [
+        "Divider()",
+        "    .nextIf(palette.color(model.colorLight, model.colorDark, scheme) != nil) { $0.overlay(palette.color(model.colorLight, model.colorDark, scheme)) }",
+        "    .accessibilityIdentifier(model.key)"
       ]
     }
   ]

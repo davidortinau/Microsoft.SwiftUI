@@ -97,4 +97,22 @@ final class StylingTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(title.frame.minX - content.frame.minX, 22)
         XCTAssertGreaterThanOrEqual(title.frame.minY - content.frame.minY, 22)
     }
+
+    // The tab bar minimizes on scroll down. iOS then shows only the selected tab (collapsed) and the search
+    // tab, so the first tap expands the bar and the second tap selects. The released app behaves the same.
+    func test7TabTapWhenMinimized() {
+        let app = launch("seoul-pop")
+        NextShell.tap(tab(app, "Cards"))
+        XCTAssertTrue(el(app, "native.styling.button.primary").waitForExistence(timeout: 5))
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+        start.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)))
+        let collapsed = tab(app, "Cards")
+        XCTAssertTrue(waitFor { (collapsed.value as? String ?? "").contains("Collapsed") }, "the bar minimizes on scroll down")
+        XCTAssertFalse(tab(app, "Form").exists, "other tabs are hidden while minimized")
+        XCTAssertTrue(tab(app, "Sam").exists, "the search tab stays")
+        shot("styling-tabs-minimized")
+        NextShell.selectTab(app, "Form")
+        XCTAssertTrue(el(app, "native.styling.form.notes").waitForExistence(timeout: 5), "Form is selected")
+        shot("styling-tabs-after-select")
+    }
 }

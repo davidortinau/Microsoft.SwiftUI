@@ -259,6 +259,10 @@ internal sealed class StylingScreen : Component
                                 BorderWidth = i == _preset ? 3 : 0,
                             }).ToArray(),
                         }),
+                    // Enough content to scroll, so the tab bar minimizes on scroll down.
+                    Card("native.styling.card.recent",
+                        [new StyledText("native.styling.card.recent.title") { Value = "Recent activity", Size = 17, Weight = 700, Heading = true, Scaled = true, ColorLight = "@text", ColorDark = "@text" },
+                         .. Enumerable.Range(1, 12).Select(i => (Element)new StyledText($"native.styling.card.recent.{i}") { Value = $"Session {i}: 10 words reviewed", Size = 15, Scaled = true, ColorLight = "@secondary", ColorDark = "@secondary" })]),
                 ],
             };
 

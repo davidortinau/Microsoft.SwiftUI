@@ -57,6 +57,18 @@ enum NextShell {
         element.tap()
     }
 
+    /// Selects a tab. On iOS 26 a minimized tab bar shows only the selected tab (value "Collapsed") and the
+    /// search tab; the other tabs are not on screen until a tap on the collapsed button expands the bar.
+    static func selectTab(_ app: XCUIApplication, _ title: String) {
+        let button = app.tabBars.buttons[title].firstMatch
+        if !button.exists {
+            let collapsed = app.tabBars.buttons.matching(NSPredicate(format: "value CONTAINS 'Collapsed'")).firstMatch
+            XCTAssertTrue(collapsed.exists, "a collapsed tab button when \(title) is not shown")
+            collapsed.tap()
+        }
+        tap(button)
+    }
+
     static func openSettings(_ app: XCUIApplication, title: String = "Settings") {
         signIn(app)
         app.tabBars.buttons[title].tap()

@@ -151,6 +151,12 @@ extension View {
         }
     }
 
+    /// A rounded rectangle border with this corner radius on bordered styles. Below 0 keeps the
+    /// style's own shape (a capsule on iOS 26).
+    @ViewBuilder func nextBorderRadius(_ radius: Double) -> some View {
+        if radius >= 0 { buttonBorderShape(.roundedRectangle(radius: radius)) } else { self }
+    }
+
     @ViewBuilder func nextControlSize(_ name: String) -> some View {
         switch name {
         case "mini": controlSize(.mini)
@@ -372,11 +378,130 @@ func nextFontWeight(_ value: Double) -> Font.Weight {
     }
 }
 
+/// Scrolls the enclosing Form or List to a row id (set by the container's ScrollViewReader).
+struct NextScrollAction {
+    let scroll: (String) -> Void
+    init(_ scroll: @escaping (String) -> Void) { self.scroll = scroll }
+    func callAsFunction(_ id: String) { scroll(id) }
+}
+
+/// Keeps a focused editor above the keyboard: after the keyboard is shown, the container
+/// scrolls so the editor's bottom edge is visible (the source page scroll for its editor).
+private struct NextScrollIntoView: ViewModifier {
+    let active: Bool
+    let id: String
+    let action: NextScrollAction?
+
+    func body(content: Content) -> some View {
+        content.task(id: active) {
+            guard active, let action else { return }
+            try? await Task.sleep(for: .milliseconds(450))
+            guard !Task.isCancelled else { return }
+            withAnimation { action(id) }
+        }
+    }
+}
+
+extension View {
+    func nextScrollIntoView(_ active: Bool, id: String, action: NextScrollAction?) -> some View {
+        modifier(NextScrollIntoView(active: active, id: id, action: action))
+    }
+}
+
+/// Ends text editing in the window: a Return that dismisses the keyboard and does not move
+/// focus to another field. It runs after the current event, so a system focus move is undone.
+@MainActor func nextDismissKeyboard() {
+    #if os(iOS)
+    DispatchQueue.main.async {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+    }
+    #endif
+}
+
+#if os(iOS)
+/// A tap outside a text input ends editing while a page with `dismissKeyboardOnTap` is on screen.
+/// SwiftUI has no tap-outside hook that also sees taps on List rows and buttons, so one window
+/// tap recognizer that does not cancel touches watches all taps. Pages count their appearances.
+@MainActor final class NextKeyboardTap: NSObject, UIGestureRecognizerDelegate {
+    static let shared = NextKeyboardTap()
+    private var users = 0
+    private var recognizer: UITapGestureRecognizer?
+
+    /// Returns true when the call took a count. Call `release()` only after a true result.
+    func retain() -> Bool {
+        if recognizer == nil {
+            let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            let window = scenes.first { $0.activationState == .foregroundActive }?.keyWindow
+                ?? scenes.compactMap(\.keyWindow).first
+            guard let window else { return false }
+            let tap = UITapGestureRecognizer(target: self, action: #selector(tapped))
+            tap.cancelsTouchesInView = false
+            tap.delegate = self
+            window.addGestureRecognizer(tap)
+            recognizer = tap
+        }
+        users += 1
+        return true
+    }
+
+    func release() {
+        users -= 1
+        guard users <= 0, let recognizer else { return }
+        users = 0
+        recognizer.view?.removeGestureRecognizer(recognizer)
+        self.recognizer = nil
+    }
+
+    @objc private func tapped() { nextDismissKeyboard() }
+
+    nonisolated func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+        MainActor.assumeIsolated {
+            var view = touch.view
+            while let current = view {
+                if current is UITextField || current is UITextView { return false }
+                view = current.superview
+            }
+            return true
+        }
+    }
+
+    nonisolated func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
+                                       shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool { true }
+}
+
+/// One recognizer serves the active scene's key window. A second window does not get its own.
+struct NextKeyboardTapModifier: ViewModifier {
+    @State private var counted = false
+    @State private var visible = false
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear {
+                visible = true
+                counted = NextKeyboardTap.shared.retain()
+                // At launch the window can become key after onAppear. Try again on the next turn.
+                if !counted {
+                    DispatchQueue.main.async {
+                        if visible && !counted { counted = NextKeyboardTap.shared.retain() }
+                    }
+                }
+            }
+            .onDisappear {
+                visible = false
+                if counted { NextKeyboardTap.shared.release(); counted = false }
+            }
+    }
+}
+#endif
+
 extension EnvironmentValues {
     @Entry var nextPalette = NextPalette()
     @Entry var nextTypography = NextTypography()
     @Entry var nextRowBackground: Color? = nil
     @Entry var nextRowSeparator = ""
+    @Entry var nextRowInsets: EdgeInsets? = nil
+    @Entry var nextScrollTargets = false
+    @Entry var nextScrollTo: NextScrollAction? = nil
 }
 
 // MARK: Box styling (Surface, buttons, circles)
@@ -569,6 +694,10 @@ protocol NextRowsModel: AnyObject {
     var rowBackgroundLight: String { get }
     var rowBackgroundDark: String { get }
     var rowSeparator: String { get }
+    var rowInsetTop: Double { get }
+    var rowInsetLeading: Double { get }
+    var rowInsetBottom: Double { get }
+    var rowInsetTrailing: Double { get }
 }
 
 /// Properties of the "page" group: tab bar and navigation bar appearance of one page.
@@ -582,6 +711,7 @@ protocol NextPageModel: AnyObject {
     var tabBarColorScheme: String { get }
     var navigationSubtitle: String { get }
     var searchEnabled: Bool { get }
+    var dismissKeyboardOnTap: Bool { get }
     var searchText: String { get set }
     var searchPrompt: String { get }
     var searchTokens: [NXTSearchToken] { get set }
@@ -590,6 +720,8 @@ protocol NextPageModel: AnyObject {
     var searchTokensChanged: ((String) -> Void)? { get }
     var titleDisplayMode: String { get }
     var themedTitle: Bool { get }
+    var searchPlacement: String { get }
+    var searchKeepsToolbar: Bool { get }
 }
 
 /// A search token for `.searchable`. The id is the C# token identifier.
@@ -603,6 +735,11 @@ private struct NextSearchModifier: ViewModifier {
     let page: NextPageModel
 
     func body(content: Content) -> some View {
+        searchable(content)
+            .modifier(NextSearchPlacement(bottomBar: page.searchPlacement == "bottomBar", keepsToolbar: page.searchKeepsToolbar))
+    }
+
+    private func searchable(_ content: Content) -> some View {
         content.searchable(text: Binding(
             get: { page.searchText },
             set: { typed in
@@ -629,6 +766,33 @@ private struct NextSearchModifier: ViewModifier {
     static func item(_ token: NXTSearchToken) -> NextSearchTokenItem {
         NextSearchTokenItem(id: token.identifier, title: token.title, symbol: token.symbol)
     }
+}
+
+/// The search field in the bottom toolbar beside the tab bar (iOS 26
+/// `DefaultToolbarItem(kind: .search, placement: .bottomBar)`), and a search that keeps the
+/// navigation bar (`searchPresentationToolbarBehavior(.avoidHidingContent)`).
+private struct NextSearchPlacement: ViewModifier {
+    let bottomBar: Bool
+    let keepsToolbar: Bool
+
+    func body(content: Content) -> some View {
+        #if os(iOS)
+        placed(content)
+            .nextIf(keepsToolbar) { $0.searchPresentationToolbarBehavior(.avoidHidingContent) }
+        #else
+        content.nextIf(keepsToolbar) { $0.searchPresentationToolbarBehavior(.avoidHidingContent) }
+        #endif
+    }
+
+    #if os(iOS)
+    @ViewBuilder private func placed(_ content: Content) -> some View {
+        if bottomBar, #available(iOS 26.0, *) {
+            content.toolbar { DefaultToolbarItem(kind: .search, placement: .bottomBar) }
+        } else {
+            content
+        }
+    }
+    #endif
 }
 
 private func nextScheme(_ name: String) -> ColorScheme? {
@@ -707,6 +871,7 @@ struct NextPageModifier: ViewModifier {
             .nextIf(!page.tabBarColorScheme.isEmpty) { $0.toolbarColorScheme(nextScheme(page.tabBarColorScheme), for: .tabBar) }
             .nextIf(page.searchEnabled) { $0.modifier(NextSearchModifier(page: page)) }
             .nextNavigationSubtitle(page.navigationSubtitle)
+            .nextIf(page.dismissKeyboardOnTap) { $0.modifier(NextKeyboardTapModifier()) }
         #else
         content
             .nextIf(page.searchEnabled) { $0.modifier(NextSearchModifier(page: page)) }
@@ -729,10 +894,27 @@ extension View {
 
     /// The row background from the row model, or from the nearest Form or List above it.
     /// A child with `rowBackgroundHidden` (for example a centered button row) draws no row fill.
-    func nextRow(_ color: Color?, separator: String, child: NXTNode? = nil) -> some View {
+    func nextRow(_ color: Color?, separator: String, insets: EdgeInsets? = nil, child: NXTNode? = nil) -> some View {
         let hidden = (child as? NextCommonModel)?.rowBackgroundHidden ?? false
         return listRowBackground(hidden ? Color.clear : color)
             .listRowSeparator(nextVisibility(separator))
+            .listRowInsets(insets)
+    }
+
+    /// Space between the sections of a Form or List. Below 0 keeps the system spacing.
+    @ViewBuilder func nextSectionSpacing(_ spacing: Double) -> some View {
+        #if os(iOS)
+        if spacing >= 0 { listSectionSpacing(.custom(spacing)) } else { self }
+        #else
+        self
+        #endif
+    }
+
+    /// Scrolls to the node with the `target` key when the target or the request number changes.
+    /// A target that is set when the view first appears scrolls one time only, so a return from
+    /// a pushed page, a tab, or a sheet keeps the user's scroll position.
+    func nextScrollTarget(_ target: String, request: Double, anchor: String, animated: Bool, proxy: ScrollViewProxy) -> some View {
+        modifier(NextScrollTargetModifier(target: target, request: request, anchor: anchor, animated: animated, proxy: proxy))
     }
 }
 
@@ -999,6 +1181,9 @@ protocol NextCommonModel: AnyObject {
     var swipeActions: [NXTSwipeAction] { get }
     var swipeAllowsFullSwipe: Bool { get }
     var swipeSelected: ((String) -> Void)? { get }
+    var doubleTapEnabled: Bool { get }
+    var doubleTapActionName: String { get }
+    var doubleTapped: ((String) -> Void)? { get }
     var opacity: Double { get }
     var systemFont: Bool { get }
     var layoutPriority: Double { get }
@@ -1010,6 +1195,7 @@ private struct NextCommonModifier: ViewModifier {
     let model: NextCommonModel
     @Environment(\.colorScheme) private var scheme
     @Environment(\.nextPalette) private var palette
+    @Environment(\.nextScrollTargets) private var scrollTargets
 
     /// The spoken label. A speech language without a label uses the text of a Text node.
     private var spoken: String {
@@ -1025,13 +1211,14 @@ private struct NextCommonModifier: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        swiped(combined(content
+        doubleTapped(swiped(combined(content
             // systemFont: the node and its labels use the system font, not the Theme font.
             .transformEnvironment(\.font) { font in if model.systemFont { font = nil } }
-            .fixedSize(horizontal: model.fixedWidth, vertical: false)))
+            .fixedSize(horizontal: model.fixedWidth, vertical: false))))
+            .nextIf(scrollTargets) { $0.id(model.key) }
             .opacity(model.opacity)
             .layoutPriority(model.layoutPriority)
-            .accessibilityLabel(label, isEnabled: !spoken.isEmpty)
+            .accessibilityLabel(label, isEnabled: !spoken.isEmpty && !(model is NXTTextEditor))
             .accessibilityAddTraits(model.accessibilitySelected ? .isSelected : [])
             .accessibilityHidden(model.accessibilityHidden)
             .transformEnvironment(\.locale) { locale in
@@ -1045,9 +1232,10 @@ private struct NextCommonModifier: ViewModifier {
 
     /// An explicit label makes the node one accessibility element (a row reads as one item), with
     /// the node key as its identifier. Changing the label between empty and set changes view identity.
+    /// A TextEditor sets its own label: a combined element hides its editable text view.
     @ViewBuilder
     private func combined(_ content: some View) -> some View {
-        if model.accessibilityText.isEmpty {
+        if model.accessibilityText.isEmpty || model is NXTTextEditor {
             content
         } else {
             // A combined element has no child controls, so removing a selected trait that a child
@@ -1056,6 +1244,22 @@ private struct NextCommonModifier: ViewModifier {
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier(model.key)
                 .accessibilityRemoveTraits(model.accessibilitySelected ? [] : .isSelected)
+        }
+    }
+
+    /// A double tap (the source OnDoubleTap). It has priority over a single tap, so a Button
+    /// waits for the double tap to fail before its action. The action name adds the same
+    /// action for VoiceOver users.
+    @ViewBuilder
+    private func doubleTapped(_ content: some View) -> some View {
+        if model.doubleTapEnabled {
+            content
+                .highPriorityGesture(TapGesture(count: 2).onEnded { model.doubleTapped?(model.key) })
+                .nextIf(!model.doubleTapActionName.isEmpty) {
+                    $0.accessibilityAction(named: Text(verbatim: model.doubleTapActionName)) { model.doubleTapped?(model.key) }
+                }
+        } else {
+            content
         }
     }
 
@@ -1089,7 +1293,62 @@ private struct NextCommonModifier: ViewModifier {
             }
         }
         .tint(palette.color(action.tintLight, action.tintDark, scheme))
-        .accessibilityIdentifier(model.key + ".swipe." + action.identifier)
+        .nextIf(!action.accessibilityText.isEmpty) { $0.accessibilityLabel(Text(verbatim: action.accessibilityText)) }
+        .accessibilityIdentifier(action.automationId.isEmpty ? model.key + ".swipe." + action.identifier : action.automationId)
+    }
+}
+
+struct NextScrollTargetModifier: ViewModifier {
+    let target: String
+    let request: Double
+    let anchor: String
+    let animated: Bool
+    let proxy: ScrollViewProxy
+    @State private var didInitialScroll = false
+
+    private var point: UnitPoint {
+        switch anchor {
+        case "top": .top
+        case "bottom": .bottom
+        case "leading": .leading
+        case "trailing": .trailing
+        default: .center
+        }
+    }
+
+    private func scroll() {
+        guard !target.isEmpty else { return }
+        if animated { withAnimation { proxy.scrollTo(target, anchor: point) } } else { proxy.scrollTo(target, anchor: point) }
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear {
+                guard !didInitialScroll else { return }
+                didInitialScroll = true
+                DispatchQueue.main.async(execute: scroll)
+            }
+            .onChange(of: "\(target)|\(request)") { _, _ in scroll() }
+    }
+}
+
+/// Row insets from the rows model. Below 0 on every edge keeps the system insets; an edge
+/// below 0 next to a set edge takes 0 (vertical) or 20 (horizontal).
+@MainActor func nextRowInsets(_ model: NextRowsModel) -> EdgeInsets? {
+    let edges = [model.rowInsetTop, model.rowInsetLeading, model.rowInsetBottom, model.rowInsetTrailing]
+    guard edges.contains(where: { $0 >= 0 }) else { return nil }
+    return EdgeInsets(top: max(model.rowInsetTop, 0),
+                      leading: model.rowInsetLeading >= 0 ? model.rowInsetLeading : 20,
+                      bottom: max(model.rowInsetBottom, 0),
+                      trailing: model.rowInsetTrailing >= 0 ? model.rowInsetTrailing : 20)
+}
+
+/// "leading", "center", or "trailing" text alignment for a text input.
+func nextTextAlignment(_ name: String) -> TextAlignment {
+    switch name {
+    case "center": .center
+    case "trailing": .trailing
+    default: .leading
     }
 }
 
@@ -1104,27 +1363,67 @@ extension View {
 struct NextToastBanner: View {
     let message: String
     let symbol: String
+    let kindLabel: String
+    let closeLabel: String
+    let closeIdentifier: String
+    /// Below 0 draws a capsule; otherwise a rounded rectangle (the source alert surface).
+    let cornerRadius: Double
+    let horizontalPadding: Double
     let background: Color
     let foreground: Color
     let dismiss: () -> Void
 
     var body: some View {
         HStack(spacing: 8) {
-            if !symbol.isEmpty {
-                Image(systemName: symbol)
+            HStack(spacing: 8) {
+                if !symbol.isEmpty {
+                    Image(systemName: symbol)
+                        .accessibilityLabel(Text(verbatim: kindLabel))
+                        .accessibilityHidden(kindLabel.isEmpty)
+                }
+                Text(verbatim: message)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: closeLabel.isEmpty ? nil : .infinity, alignment: .leading)
             }
-            Text(verbatim: message)
-                .multilineTextAlignment(.leading)
+            .accessibilityElement(children: .combine)
+            .nextIf(closeLabel.isEmpty) { $0.onTapGesture(perform: dismiss).accessibilityAddTraits(.isButton) }
+            if !closeLabel.isEmpty {
+                Button(action: dismiss) {
+                    Image(systemName: "xmark")
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(verbatim: closeLabel))
+                .accessibilityIdentifier(closeIdentifier)
+            }
         }
         .foregroundStyle(foreground)
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
-        .background(background, in: Capsule())
-        .shadow(color: .black.opacity(0.2), radius: 8, y: 4)
-        .padding(16)
-        .onTapGesture(perform: dismiss)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
+        .background(background, in: shape)
+        .shadow(color: .black.opacity(0.18), radius: 12, y: 4)
+        .padding(.horizontal, horizontalPadding)
+        .padding(.vertical, 8)
+        .modifier(NextToastAccessibility(closable: !closeLabel.isEmpty,
+                                         label: kindLabel.isEmpty ? message : kindLabel + ": " + message))
+    }
+
+    private var shape: AnyShape {
+        cornerRadius < 0 ? AnyShape(Capsule()) : AnyShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+    }
+}
+
+/// Without a close button the toast is one element (a button that dismisses it), as before.
+/// With a close button it contains the close button and keeps the message as its label.
+private struct NextToastAccessibility: ViewModifier {
+    let closable: Bool
+    let label: String
+
+    func body(content: Content) -> some View {
+        if closable {
+            content.accessibilityElement(children: .contain).accessibilityLabel(Text(verbatim: label))
+        } else {
+            content.accessibilityElement(children: .combine)
+        }
     }
 }
 

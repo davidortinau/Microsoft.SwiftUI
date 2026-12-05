@@ -146,6 +146,12 @@ interface NXTSwipeAction
     [Export("edge")]
     string Edge { get; set; }
 
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("automationId")]
+    string AutomationId { get; set; }
+
 }
 
 [BaseType(typeof(NSObject))]
@@ -239,6 +245,12 @@ interface NXTMap
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setPinTapped:")]
     void SetPinTapped(Action<string> handler);
 
@@ -247,6 +259,9 @@ interface NXTMap
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -296,8 +311,17 @@ interface NXTText
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -347,8 +371,17 @@ interface NXTCaption
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -380,6 +413,12 @@ interface NXTTextField
     [Export("focused")]
     bool Focused { get; set; }
 
+    [Export("submitBehavior")]
+    string SubmitBehavior { get; set; }
+
+    [Export("textAlignment")]
+    string TextAlignment { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -419,14 +458,26 @@ interface NXTTextField
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
     [Export("setFocusChanged:")]
     void SetFocusChanged(Action<bool> handler);
 
+    [Export("setSubmitted:")]
+    void SetSubmitted(Action<string> handler);
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -452,6 +503,9 @@ interface NXTSecureField
     [Export("focused")]
     bool Focused { get; set; }
 
+    [Export("textAlignment")]
+    string TextAlignment { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -491,6 +545,12 @@ interface NXTSecureField
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
@@ -499,6 +559,9 @@ interface NXTSecureField
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -548,8 +611,17 @@ interface NXTLabeledContent
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -605,8 +677,17 @@ interface NXTVStack
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -662,8 +743,17 @@ interface NXTHStack
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -719,8 +809,17 @@ interface NXTSpacer
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -785,8 +884,17 @@ interface NXTSymbol
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -799,6 +907,9 @@ interface NXTList
 
     [Export("backgroundDark")]
     string BackgroundDark { get; set; }
+
+    [Export("sectionSpacing")]
+    double SectionSpacing { get; set; }
 
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
@@ -839,6 +950,12 @@ interface NXTList
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("rowBackgroundLight")]
     string RowBackgroundLight { get; set; }
 
@@ -847,6 +964,18 @@ interface NXTList
 
     [Export("rowSeparator")]
     string RowSeparator { get; set; }
+
+    [Export("rowInsetTop")]
+    double RowInsetTop { get; set; }
+
+    [Export("rowInsetLeading")]
+    double RowInsetLeading { get; set; }
+
+    [Export("rowInsetBottom")]
+    double RowInsetBottom { get; set; }
+
+    [Export("rowInsetTrailing")]
+    double RowInsetTrailing { get; set; }
 
     [Export("tabBarHidden")]
     bool TabBarHidden { get; set; }
@@ -893,8 +1022,20 @@ interface NXTList
     [Export("themedTitle")]
     bool ThemedTitle { get; set; }
 
+    [Export("searchPlacement")]
+    string SearchPlacement { get; set; }
+
+    [Export("searchKeepsToolbar")]
+    bool SearchKeepsToolbar { get; set; }
+
+    [Export("dismissKeyboardOnTap")]
+    bool DismissKeyboardOnTap { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("setSearchChanged:")]
     void SetSearchChanged(Action<string> handler);
@@ -931,6 +1072,9 @@ interface NXTButton
 
     [Export("isEnabled")]
     bool IsEnabled { get; set; }
+
+    [Export("borderRadius")]
+    double BorderRadius { get; set; }
 
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
@@ -970,6 +1114,12 @@ interface NXTButton
 
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
+
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
 
     [Export("fillLight")]
     string FillLight { get; set; }
@@ -1073,6 +1223,9 @@ interface NXTButton
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
+
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
@@ -1133,11 +1286,20 @@ interface NXTNavigation
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -1205,6 +1367,12 @@ interface NXTPage
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("rowBackgroundLight")]
     string RowBackgroundLight { get; set; }
 
@@ -1213,6 +1381,18 @@ interface NXTPage
 
     [Export("rowSeparator")]
     string RowSeparator { get; set; }
+
+    [Export("rowInsetTop")]
+    double RowInsetTop { get; set; }
+
+    [Export("rowInsetLeading")]
+    double RowInsetLeading { get; set; }
+
+    [Export("rowInsetBottom")]
+    double RowInsetBottom { get; set; }
+
+    [Export("rowInsetTrailing")]
+    double RowInsetTrailing { get; set; }
 
     [Export("tabBarHidden")]
     bool TabBarHidden { get; set; }
@@ -1259,8 +1439,20 @@ interface NXTPage
     [Export("themedTitle")]
     bool ThemedTitle { get; set; }
 
+    [Export("searchPlacement")]
+    string SearchPlacement { get; set; }
+
+    [Export("searchKeepsToolbar")]
+    bool SearchKeepsToolbar { get; set; }
+
+    [Export("dismissKeyboardOnTap")]
+    bool DismissKeyboardOnTap { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("setSearchChanged:")]
     void SetSearchChanged(Action<string> handler);
@@ -1291,6 +1483,12 @@ interface NXTForm
 
     [Export("backgroundDark")]
     string BackgroundDark { get; set; }
+
+    [Export("listStyle")]
+    string ListStyle { get; set; }
+
+    [Export("sectionSpacing")]
+    double SectionSpacing { get; set; }
 
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
@@ -1331,6 +1529,12 @@ interface NXTForm
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("rowBackgroundLight")]
     string RowBackgroundLight { get; set; }
 
@@ -1339,6 +1543,18 @@ interface NXTForm
 
     [Export("rowSeparator")]
     string RowSeparator { get; set; }
+
+    [Export("rowInsetTop")]
+    double RowInsetTop { get; set; }
+
+    [Export("rowInsetLeading")]
+    double RowInsetLeading { get; set; }
+
+    [Export("rowInsetBottom")]
+    double RowInsetBottom { get; set; }
+
+    [Export("rowInsetTrailing")]
+    double RowInsetTrailing { get; set; }
 
     [Export("tabBarHidden")]
     bool TabBarHidden { get; set; }
@@ -1385,8 +1601,20 @@ interface NXTForm
     [Export("themedTitle")]
     bool ThemedTitle { get; set; }
 
+    [Export("searchPlacement")]
+    string SearchPlacement { get; set; }
+
+    [Export("searchKeepsToolbar")]
+    bool SearchKeepsToolbar { get; set; }
+
+    [Export("dismissKeyboardOnTap")]
+    bool DismissKeyboardOnTap { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("setSearchChanged:")]
     void SetSearchChanged(Action<string> handler);
@@ -1466,6 +1694,12 @@ interface NXTSection
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("rowBackgroundLight")]
     string RowBackgroundLight { get; set; }
 
@@ -1475,8 +1709,23 @@ interface NXTSection
     [Export("rowSeparator")]
     string RowSeparator { get; set; }
 
+    [Export("rowInsetTop")]
+    double RowInsetTop { get; set; }
+
+    [Export("rowInsetLeading")]
+    double RowInsetLeading { get; set; }
+
+    [Export("rowInsetBottom")]
+    double RowInsetBottom { get; set; }
+
+    [Export("rowInsetTrailing")]
+    double RowInsetTrailing { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -1541,11 +1790,20 @@ interface NXTToggle
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<bool> handler);
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -1610,11 +1868,20 @@ interface NXTSlider
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<double> handler);
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -1676,11 +1943,20 @@ interface NXTPicker
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -1742,8 +2018,17 @@ interface NXTProgress
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -1777,6 +2062,9 @@ interface NXTActionButton
 
     [Export("fullWidth")]
     bool FullWidth { get; set; }
+
+    [Export("borderRadius")]
+    double BorderRadius { get; set; }
 
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
@@ -1816,6 +2104,12 @@ interface NXTActionButton
 
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
+
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
 
     [Export("fillLight")]
     string FillLight { get; set; }
@@ -1919,6 +2213,9 @@ interface NXTActionButton
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
+
     [Export("setAction:")]
     void SetAction(Action action);
 
@@ -1970,11 +2267,20 @@ interface NXTNavigationStack
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setPathChanged:")]
     void SetPathChanged(Action<double> handler);
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -2042,11 +2348,20 @@ interface NXTTabs
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -2114,8 +2429,17 @@ interface NXTTab
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -2192,6 +2516,12 @@ interface NXTSplitView
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setVisibilityChanged:")]
     void SetVisibilityChanged(Action<string> handler);
 
@@ -2200,6 +2530,9 @@ interface NXTSplitView
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -2303,6 +2636,12 @@ interface NXTTheme
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setDynamicTypeChanged:")]
     void SetDynamicTypeChanged(Action<string> handler);
 
@@ -2311,6 +2650,9 @@ interface NXTTheme
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -2357,6 +2699,9 @@ interface NXTStyledText
     [Export("strikethrough")]
     bool Strikethrough { get; set; }
 
+    [Export("underline")]
+    bool Underline { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -2396,8 +2741,17 @@ interface NXTStyledText
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -2474,8 +2828,17 @@ interface NXTGauge
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -2546,8 +2909,17 @@ interface NXTByteImage
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -2602,6 +2974,12 @@ interface NXTSheet
 
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
+
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
 
     [Export("fillLight")]
     string FillLight { get; set; }
@@ -2668,6 +3046,9 @@ interface NXTSheet
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -2729,6 +3110,12 @@ interface NXTCover
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("fillLight")]
     string FillLight { get; set; }
 
@@ -2795,6 +3182,9 @@ interface NXTCover
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
 
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
+
     [Export("addChild:")]
     bool AddChild(NXTNode child);
 
@@ -2855,8 +3245,17 @@ interface NXTToolbarItem
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -2912,8 +3311,17 @@ interface NXTToolbar
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -2977,6 +3385,12 @@ interface NXTSurface
 
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
+
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
 
     [Export("fillLight")]
     string FillLight { get; set; }
@@ -3083,8 +3497,20 @@ interface NXTSurface
     [Export("themedTitle")]
     bool ThemedTitle { get; set; }
 
+    [Export("searchPlacement")]
+    string SearchPlacement { get; set; }
+
+    [Export("searchKeepsToolbar")]
+    bool SearchKeepsToolbar { get; set; }
+
+    [Export("dismissKeyboardOnTap")]
+    bool DismissKeyboardOnTap { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("setSearchChanged:")]
     void SetSearchChanged(Action<string> handler);
@@ -3164,8 +3590,17 @@ interface NXTCircle
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -3233,8 +3668,17 @@ interface NXTVGrid
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -3265,6 +3709,18 @@ interface NXTScroll
 
     [Export("backgroundDark")]
     string BackgroundDark { get; set; }
+
+    [Export("scrollTarget")]
+    string ScrollTarget { get; set; }
+
+    [Export("scrollAnchor")]
+    string ScrollAnchor { get; set; }
+
+    [Export("scrollRequest")]
+    double ScrollRequest { get; set; }
+
+    [Export("scrollAnimated")]
+    bool ScrollAnimated { get; set; }
 
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
@@ -3304,6 +3760,12 @@ interface NXTScroll
 
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
+
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
 
     [Export("tabBarHidden")]
     bool TabBarHidden { get; set; }
@@ -3350,8 +3812,20 @@ interface NXTScroll
     [Export("themedTitle")]
     bool ThemedTitle { get; set; }
 
+    [Export("searchPlacement")]
+    string SearchPlacement { get; set; }
+
+    [Export("searchKeepsToolbar")]
+    bool SearchKeepsToolbar { get; set; }
+
+    [Export("dismissKeyboardOnTap")]
+    bool DismissKeyboardOnTap { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("setSearchChanged:")]
     void SetSearchChanged(Action<string> handler);
@@ -3428,6 +3902,12 @@ interface NXTConfirmationDialog
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSelected:")]
     void SetSelected(Action<string> handler);
 
@@ -3436,6 +3916,9 @@ interface NXTConfirmationDialog
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -3503,6 +3986,12 @@ interface NXTAlert
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSelected:")]
     void SetSelected(Action<string> handler);
 
@@ -3511,6 +4000,9 @@ interface NXTAlert
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -3578,8 +4070,17 @@ interface NXTMenu
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -3607,6 +4108,9 @@ interface NXTPhotosPicker
 
     [Export("style")]
     string Style { get; set; }
+
+    [Export("borderRadius")]
+    double BorderRadius { get; set; }
 
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
@@ -3647,6 +4151,12 @@ interface NXTPhotosPicker
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setPicked:")]
     void SetPicked(Action<NXTPhotoPick> handler);
 
@@ -3658,6 +4168,9 @@ interface NXTPhotosPicker
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -3731,6 +4244,12 @@ interface NXTWebView
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setLoaded:")]
     void SetLoaded(Action<string> handler);
 
@@ -3742,6 +4261,9 @@ interface NXTWebView
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -3769,6 +4291,12 @@ interface NXTTextEditor
 
     [Export("focused")]
     bool Focused { get; set; }
+
+    [Export("hidesBackground")]
+    bool HidesBackground { get; set; }
+
+    [Export("scrollsIntoView")]
+    bool ScrollsIntoView { get; set; }
 
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
@@ -3809,6 +4337,12 @@ interface NXTTextEditor
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
 
@@ -3817,6 +4351,9 @@ interface NXTTextEditor
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -3869,8 +4406,17 @@ interface NXTHScroll
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -3929,8 +4475,17 @@ interface NXTFitStack
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -3974,6 +4529,27 @@ interface NXTToast
     [Export("foregroundDark")]
     string ForegroundDark { get; set; }
 
+    [Export("kindLabel")]
+    string KindLabel { get; set; }
+
+    [Export("closeLabel")]
+    string CloseLabel { get; set; }
+
+    [Export("closeIdentifier")]
+    string CloseIdentifier { get; set; }
+
+    [Export("identifier")]
+    string Identifier { get; set; }
+
+    [Export("cornerRadius")]
+    double CornerRadius { get; set; }
+
+    [Export("placement")]
+    string Placement { get; set; }
+
+    [Export("horizontalPadding")]
+    double HorizontalPadding { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -4013,11 +4589,20 @@ interface NXTToast
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -4082,8 +4667,17 @@ interface NXTBottomInset
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -4178,11 +4772,20 @@ interface NXTWaveform
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSeeked:")]
     void SetSeeked(Action<double> handler);
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -4238,8 +4841,17 @@ interface NXTFlow
     [Export("rowBackgroundHidden")]
     bool RowBackgroundHidden { get; set; }
 
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -4249,6 +4861,69 @@ interface NXTFlow
 
     [Export("clearChildren")]
     bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTDivider
+{
+    [Export("colorLight")]
+    string ColorLight { get; set; }
+
+    [Export("colorDark")]
+    string ColorDark { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("swipeActions")]
+    NXTSwipeAction[] SwipeActions { get; set; }
+
+    [Export("swipeAllowsFullSwipe")]
+    bool SwipeAllowsFullSwipe { get; set; }
+
+    [Export("opacity")]
+    double Opacity { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
+    [Export("setSwipeSelected:")]
+    void SetSwipeSelected(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -4428,6 +5103,9 @@ interface NXTFactory
 
     [Static, Export("flowWithKey:")]
     NXTFlow Flow(string key);
+
+    [Static, Export("dividerWithKey:")]
+    NXTDivider Divider(string key);
 
 }
 

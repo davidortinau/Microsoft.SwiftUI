@@ -71,6 +71,8 @@ public final class NXTSwipeAction: NSObject {
     @objc public var tintLight: String = ""
     @objc public var tintDark: String = ""
     @objc public var edge: String = "trailing"
+    @objc public var accessibilityText: String = ""
+    @objc public var automationId: String = ""
 }
 
 @objc(NXTSearchToken)
@@ -111,6 +113,8 @@ public final class NXTMap: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var pinTapped: ((String) -> Void)?
     @objc(setPinTapped:)
     public func setPinTapped(_ handler: @escaping (String) -> Void) {
@@ -125,6 +129,11 @@ public final class NXTMap: NXTNode, NextCommonModel {
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
 }
 
@@ -242,10 +251,17 @@ public final class NXTText: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
 }
 
@@ -274,10 +290,17 @@ public final class NXTCaption: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
 }
 
@@ -302,6 +325,8 @@ public final class NXTTextField: NXTNode, NextCommonModel {
     @objc public var multiline: Bool = false
     @objc public var minHeight: Double = 0.0
     @objc public var focused: Bool = false
+    @objc public var submitBehavior: String = ""
+    @objc public var textAlignment: String = "leading"
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -315,6 +340,8 @@ public final class NXTTextField: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
@@ -325,10 +352,20 @@ public final class NXTTextField: NXTNode, NextCommonModel {
     public func setFocusChanged(_ handler: @escaping (Bool) -> Void) {
         self.focusChanged = handler
     }
+    @ObservationIgnored var submitted: ((String) -> Void)?
+    @objc(setSubmitted:)
+    public func setSubmitted(_ handler: @escaping (String) -> Void) {
+        self.submitted = handler
+    }
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
 }
 
@@ -347,8 +384,13 @@ private struct NXTTextFieldView: View {
             Text(verbatim: model.placeholder)
         }
         .frame(minHeight: model.minHeight > 0 ? model.minHeight : nil, alignment: .topLeading)
+        .multilineTextAlignment(nextTextAlignment(model.textAlignment))
         .disabled(!model.isEnabled)
         .nextFocus(model.focused) { model.focused = $0; model.focusChanged?($0) }
+        .onSubmit {
+            model.submitted?(model.value)
+            if model.submitBehavior == "dismiss" { model.focused = false; nextDismissKeyboard() }
+        }
         .accessibilityIdentifier(model.key)
     }
 }
@@ -362,6 +404,7 @@ public final class NXTSecureField: NXTNode, NextCommonModel {
     @objc public var revealed: Bool = false
     @objc public var contentType: String = ""
     @objc public var focused: Bool = false
+    @objc public var textAlignment: String = "leading"
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -375,6 +418,8 @@ public final class NXTSecureField: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
@@ -389,6 +434,11 @@ public final class NXTSecureField: NXTNode, NextCommonModel {
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
 }
 
@@ -422,6 +472,7 @@ private struct NXTSecureFieldView: View {
                     .nextFocus(model.focused, report: report)
             }
         }
+        .multilineTextAlignment(nextTextAlignment(model.textAlignment))
         .disabled(!model.isEnabled)
     }
 }
@@ -443,10 +494,17 @@ public final class NXTLabeledContent: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -521,10 +579,17 @@ public final class NXTVStack: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -595,10 +660,17 @@ public final class NXTHStack: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -669,10 +741,17 @@ public final class NXTSpacer: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
 }
 
@@ -705,10 +784,17 @@ public final class NXTSymbol: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
 }
 
@@ -738,6 +824,7 @@ private struct NXTSymbolView: View {
 public final class NXTList: NXTNode, NextCommonModel, NextRowsModel, NextPageModel {
     @objc public var backgroundLight: String = ""
     @objc public var backgroundDark: String = ""
+    @objc public var sectionSpacing: Double = -1.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -751,9 +838,15 @@ public final class NXTList: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @objc public var rowBackgroundLight: String = ""
     @objc public var rowBackgroundDark: String = ""
     @objc public var rowSeparator: String = ""
+    @objc public var rowInsetTop: Double = -1.0
+    @objc public var rowInsetLeading: Double = -1.0
+    @objc public var rowInsetBottom: Double = -1.0
+    @objc public var rowInsetTrailing: Double = -1.0
     @objc public var tabBarHidden: Bool = false
     @objc public var navigationBarBackgroundLight: String = ""
     @objc public var navigationBarBackgroundDark: String = ""
@@ -769,10 +862,18 @@ public final class NXTList: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var searchSuggestedTokens: [NXTSearchToken] = []
     @objc public var titleDisplayMode: String = ""
     @objc public var themedTitle: Bool = false
+    @objc public var searchPlacement: String = ""
+    @objc public var searchKeepsToolbar: Bool = false
+    @objc public var dismissKeyboardOnTap: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     @ObservationIgnored var searchChanged: ((String) -> Void)?
     @objc(setSearchChanged:)
@@ -831,17 +932,23 @@ private struct NXTListView: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.nextPalette) private var palette
     private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) }
+    private var rowInsets: EdgeInsets? { nextRowInsets(model) }
     var body: some View {
-        List {
-            ForEach(model.children, id: \.key) { child in
-                nextRender(child).nextRow(rowColor, separator: model.rowSeparator, child: child)
+        ScrollViewReader { proxy in
+            List {
+                ForEach(model.children, id: \.key) { child in
+                    nextRender(child).nextRow(rowColor, separator: model.rowSeparator, insets: rowInsets, child: child)
+                }
             }
+            .listStyle(.plain)
+            .environment(\.nextScrollTo, NextScrollAction { id in proxy.scrollTo(id, anchor: .bottom) })
         }
-        .listStyle(.plain)
         .accessibilityIdentifier(model.key)
         .nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))
         .environment(\.nextRowBackground, rowColor)
         .environment(\.nextRowSeparator, model.rowSeparator)
+        .environment(\.nextRowInsets, rowInsets)
+        .nextSectionSpacing(model.sectionSpacing)
         .nextPage(model)
     }
 }
@@ -854,6 +961,7 @@ public final class NXTButton: NXTNode, NextCommonModel, NextBoxModel, NextButton
     @objc public var tintLight: String = ""
     @objc public var tintDark: String = ""
     @objc public var isEnabled: Bool = true
+    @objc public var borderRadius: Double = -1.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -867,6 +975,8 @@ public final class NXTButton: NXTNode, NextCommonModel, NextBoxModel, NextButton
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @objc public var fillLight: String = ""
     @objc public var fillDark: String = ""
     @objc public var borderLight: String = ""
@@ -904,6 +1014,11 @@ public final class NXTButton: NXTNode, NextCommonModel, NextBoxModel, NextButton
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -967,6 +1082,7 @@ private struct NXTButtonView: View {
             }
         }
         .nextButtonStyle(model.style, box: model)
+        .nextBorderRadius(model.borderRadius)
         .nextTint(palette.color(model.tintLight, model.tintDark, scheme))
         .disabled(!model.isEnabled)
         .accessibilityIdentifier(model.key)
@@ -990,6 +1106,8 @@ public final class NXTNavigation: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var dismissed: ((String) -> Void)?
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
@@ -999,6 +1117,11 @@ public final class NXTNavigation: NXTNode, NextCommonModel {
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -1086,9 +1209,15 @@ public final class NXTPage: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @objc public var rowBackgroundLight: String = ""
     @objc public var rowBackgroundDark: String = ""
     @objc public var rowSeparator: String = ""
+    @objc public var rowInsetTop: Double = -1.0
+    @objc public var rowInsetLeading: Double = -1.0
+    @objc public var rowInsetBottom: Double = -1.0
+    @objc public var rowInsetTrailing: Double = -1.0
     @objc public var tabBarHidden: Bool = false
     @objc public var navigationBarBackgroundLight: String = ""
     @objc public var navigationBarBackgroundDark: String = ""
@@ -1104,10 +1233,18 @@ public final class NXTPage: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var searchSuggestedTokens: [NXTSearchToken] = []
     @objc public var titleDisplayMode: String = ""
     @objc public var themedTitle: Bool = false
+    @objc public var searchPlacement: String = ""
+    @objc public var searchKeepsToolbar: Bool = false
+    @objc public var dismissKeyboardOnTap: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     @ObservationIgnored var searchChanged: ((String) -> Void)?
     @objc(setSearchChanged:)
@@ -1187,6 +1324,8 @@ public final class NXTForm: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var title: String = ""
     @objc public var backgroundLight: String = ""
     @objc public var backgroundDark: String = ""
+    @objc public var listStyle: String = ""
+    @objc public var sectionSpacing: Double = -1.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -1200,9 +1339,15 @@ public final class NXTForm: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @objc public var rowBackgroundLight: String = ""
     @objc public var rowBackgroundDark: String = ""
     @objc public var rowSeparator: String = ""
+    @objc public var rowInsetTop: Double = -1.0
+    @objc public var rowInsetLeading: Double = -1.0
+    @objc public var rowInsetBottom: Double = -1.0
+    @objc public var rowInsetTrailing: Double = -1.0
     @objc public var tabBarHidden: Bool = false
     @objc public var navigationBarBackgroundLight: String = ""
     @objc public var navigationBarBackgroundDark: String = ""
@@ -1218,10 +1363,18 @@ public final class NXTForm: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var searchSuggestedTokens: [NXTSearchToken] = []
     @objc public var titleDisplayMode: String = ""
     @objc public var themedTitle: Bool = false
+    @objc public var searchPlacement: String = ""
+    @objc public var searchKeepsToolbar: Bool = false
+    @objc public var dismissKeyboardOnTap: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     @ObservationIgnored var searchChanged: ((String) -> Void)?
     @objc(setSearchChanged:)
@@ -1280,18 +1433,31 @@ private struct NXTFormView: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.nextPalette) private var palette
     private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) }
-    var body: some View {
-        Form {
-            ForEach(model.children, id: \.key) { child in
-                nextRender(child).nextRow(rowColor, separator: model.rowSeparator, child: child)
-            }
+    @ViewBuilder private var rows: some View {
+        ForEach(model.children, id: \.key) { child in
+            nextRender(child).nextRow(rowColor, separator: model.rowSeparator, insets: rowInsets, child: child)
         }
-        .formStyle(.grouped)
+    }
+    private var rowInsets: EdgeInsets? { nextRowInsets(model) }
+    var body: some View {
+        ScrollViewReader { proxy in
+            Group {
+                // "plain" is the source plain list (no inset cards; circle swipe buttons with captions).
+                if model.listStyle == "plain" {
+                    List { rows }.listStyle(.plain)
+                } else {
+                    Form { rows }.formStyle(.grouped)
+                }
+            }
+            .environment(\.nextScrollTo, NextScrollAction { id in proxy.scrollTo(id, anchor: .bottom) })
+        }
         .navigationTitle(model.title)
         .accessibilityIdentifier(model.key)
         .nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))
         .environment(\.nextRowBackground, rowColor)
         .environment(\.nextRowSeparator, model.rowSeparator)
+        .environment(\.nextRowInsets, rowInsets)
+        .nextSectionSpacing(model.sectionSpacing)
         .nextPage(model, title: model.title)
     }
 }
@@ -1318,13 +1484,24 @@ public final class NXTSection: NXTNode, NextCommonModel, NextRowsModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @objc public var rowBackgroundLight: String = ""
     @objc public var rowBackgroundDark: String = ""
     @objc public var rowSeparator: String = ""
+    @objc public var rowInsetTop: Double = -1.0
+    @objc public var rowInsetLeading: Double = -1.0
+    @objc public var rowInsetBottom: Double = -1.0
+    @objc public var rowInsetTrailing: Double = -1.0
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -1381,10 +1558,12 @@ private struct NXTSectionView: View {
     private var headerColor: AnyShapeStyle {
         palette.color(model.headerColorLight, model.headerColorDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary)
     }
+    @Environment(\.nextRowInsets) private var inheritedInsets
+    private var rowInsets: EdgeInsets? { nextRowInsets(model) ?? inheritedInsets }
     var body: some View {
         Section {
             ForEach(model.children, id: \.key) { child in
-                nextRender(child).nextRow(rowColor, separator: separator, child: child)
+                nextRender(child).nextRow(rowColor, separator: separator, insets: rowInsets, child: child)
             }
         } header: {
             if !model.title.isEmpty {
@@ -1415,6 +1594,8 @@ public final class NXTToggle: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var changed: ((Bool) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (Bool) -> Void) {
@@ -1424,6 +1605,11 @@ public final class NXTToggle: NXTNode, NextCommonModel {
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
 }
 
@@ -1463,6 +1649,8 @@ public final class NXTSlider: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var changed: ((Double) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (Double) -> Void) {
@@ -1472,6 +1660,11 @@ public final class NXTSlider: NXTNode, NextCommonModel {
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
 }
 
@@ -1516,6 +1709,8 @@ public final class NXTPicker: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
@@ -1525,6 +1720,11 @@ public final class NXTPicker: NXTNode, NextCommonModel {
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
 }
 
@@ -1578,10 +1778,17 @@ public final class NXTProgress: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
 }
 
@@ -1598,7 +1805,8 @@ private struct NXTProgressView: View {
                     if !model.title.isEmpty { Text(model.title) }
                 }
             } else {
-                ProgressView(model.title)
+                // No title: no empty label line, so the spinner stays centered in its row.
+                if model.title.isEmpty { ProgressView() } else { ProgressView(model.title) }
             }
         }
         .nextTint(palette.color(model.tintLight, model.tintDark, scheme))
@@ -1618,6 +1826,7 @@ public final class NXTActionButton: NXTNode, NextCommonModel, NextBoxModel, Next
     @objc public var tintDark: String = ""
     @objc public var controlSize: String = "regular"
     @objc public var fullWidth: Bool = false
+    @objc public var borderRadius: Double = -1.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -1631,6 +1840,8 @@ public final class NXTActionButton: NXTNode, NextCommonModel, NextBoxModel, Next
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @objc public var fillLight: String = ""
     @objc public var fillDark: String = ""
     @objc public var borderLight: String = ""
@@ -1669,6 +1880,11 @@ public final class NXTActionButton: NXTNode, NextCommonModel, NextBoxModel, Next
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
     }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
     @ObservationIgnored var action: (() -> Void)?
 
     @objc(setAction:)
@@ -1699,6 +1915,7 @@ private struct NXTActionButtonView: View {
             .nextButtonLabel(style: model.style, role: model.role, enabled: model.isEnabled)
         }
         .nextButtonStyle(model.style, box: model)
+        .nextBorderRadius(model.borderRadius)
         .nextControlSize(model.controlSize)
         .nextTint(palette.color(model.tintLight, model.tintDark, scheme))
         .disabled(!model.isEnabled)
@@ -1723,6 +1940,8 @@ public final class NXTNavigationStack: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var pathChanged: ((Double) -> Void)?
     @objc(setPathChanged:)
     public func setPathChanged(_ handler: @escaping (Double) -> Void) {
@@ -1732,6 +1951,11 @@ public final class NXTNavigationStack: NXTNode, NextCommonModel {
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -1850,6 +2074,8 @@ public final class NXTTabs: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
@@ -1859,6 +2085,11 @@ public final class NXTTabs: NXTNode, NextCommonModel {
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -1952,10 +2183,17 @@ public final class NXTTab: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -2034,6 +2272,8 @@ public final class NXTSplitView: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var visibilityChanged: ((String) -> Void)?
     @objc(setVisibilityChanged:)
     public func setVisibilityChanged(_ handler: @escaping (String) -> Void) {
@@ -2048,6 +2288,11 @@ public final class NXTSplitView: NXTNode, NextCommonModel {
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -2192,6 +2437,8 @@ public final class NXTTheme: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var dynamicTypeChanged: ((String) -> Void)?
     @objc(setDynamicTypeChanged:)
     public func setDynamicTypeChanged(_ handler: @escaping (String) -> Void) {
@@ -2206,6 +2453,11 @@ public final class NXTTheme: NXTNode, NextCommonModel {
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -2306,6 +2558,7 @@ public final class NXTStyledText: NXTNode, NextCommonModel {
     @objc public var heading: Bool = false
     @objc public var scaled: Bool = false
     @objc public var strikethrough: Bool = false
+    @objc public var underline: Bool = false
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -2319,10 +2572,17 @@ public final class NXTStyledText: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
 }
 
@@ -2332,10 +2592,12 @@ private struct NXTStyledTextView: View {
     @Environment(\.dynamicTypeSize) private var dynamicType
     @Environment(\.nextPalette) private var palette
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.font) private var inheritedFont
     // C# computes the size from its own type scale (SourceUiStyle); the system does not scale it again.
     private var points: Double { model.scaled ? typography.size(model.size, dynamicType) : model.size }
     private var font: Font? {
-        if model.size <= 0 { return nil }
+        // Size 0 keeps the inherited (Theme) font; .font(nil) would reset it to the system font.
+        if model.size <= 0 { return inheritedFont }
         if !model.fontName.isEmpty { return .custom(model.fontName, fixedSize: points) }
         return typography.font(points: points, weight: model.weight, heading: model.heading)
     }
@@ -2343,6 +2605,7 @@ private struct NXTStyledTextView: View {
         Text(verbatim: model.value)
             .font(font)
             .strikethrough(model.strikethrough)
+            .underline(model.underline)
             .lineSpacing(model.size > 0 && model.lineHeight > 1 ? points * (model.lineHeight - 1) : 0)
             .nextForeground(palette.color(model.colorLight, model.colorDark, scheme))
             .accessibilityIdentifier(model.key)
@@ -2375,10 +2638,17 @@ public final class NXTGauge: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
 }
 
@@ -2436,10 +2706,17 @@ public final class NXTByteImage: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
 }
 
@@ -2508,6 +2785,8 @@ public final class NXTSheet: NXTNode, NextCommonModel, NextBoxModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @objc public var fillLight: String = ""
     @objc public var fillDark: String = ""
     @objc public var borderLight: String = ""
@@ -2537,6 +2816,11 @@ public final class NXTSheet: NXTNode, NextCommonModel, NextBoxModel {
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -2628,6 +2912,8 @@ public final class NXTCover: NXTNode, NextCommonModel, NextBoxModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @objc public var fillLight: String = ""
     @objc public var fillDark: String = ""
     @objc public var borderLight: String = ""
@@ -2657,6 +2943,11 @@ public final class NXTCover: NXTNode, NextCommonModel, NextBoxModel {
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -2746,10 +3037,17 @@ public final class NXTToolbarItem: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -2823,10 +3121,17 @@ public final class NXTToolbar: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -2911,6 +3216,8 @@ public final class NXTSurface: NXTNode, NextCommonModel, NextBoxModel, NextPageM
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @objc public var fillLight: String = ""
     @objc public var fillDark: String = ""
     @objc public var borderLight: String = ""
@@ -2946,10 +3253,18 @@ public final class NXTSurface: NXTNode, NextCommonModel, NextBoxModel, NextPageM
     @objc public var searchSuggestedTokens: [NXTSearchToken] = []
     @objc public var titleDisplayMode: String = ""
     @objc public var themedTitle: Bool = false
+    @objc public var searchPlacement: String = ""
+    @objc public var searchKeepsToolbar: Bool = false
+    @objc public var dismissKeyboardOnTap: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     @ObservationIgnored var searchChanged: ((String) -> Void)?
     @objc(setSearchChanged:)
@@ -3049,10 +3364,17 @@ public final class NXTCircle: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -3132,10 +3454,17 @@ public final class NXTVGrid: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -3202,6 +3531,10 @@ public final class NXTScroll: NXTNode, NextCommonModel, NextPageModel {
     @objc public var padding: Double = 16.0
     @objc public var backgroundLight: String = ""
     @objc public var backgroundDark: String = ""
+    @objc public var scrollTarget: String = ""
+    @objc public var scrollAnchor: String = "center"
+    @objc public var scrollRequest: Double = 0.0
+    @objc public var scrollAnimated: Bool = true
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -3215,6 +3548,8 @@ public final class NXTScroll: NXTNode, NextCommonModel, NextPageModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @objc public var tabBarHidden: Bool = false
     @objc public var navigationBarBackgroundLight: String = ""
     @objc public var navigationBarBackgroundDark: String = ""
@@ -3230,10 +3565,18 @@ public final class NXTScroll: NXTNode, NextCommonModel, NextPageModel {
     @objc public var searchSuggestedTokens: [NXTSearchToken] = []
     @objc public var titleDisplayMode: String = ""
     @objc public var themedTitle: Bool = false
+    @objc public var searchPlacement: String = ""
+    @objc public var searchKeepsToolbar: Bool = false
+    @objc public var dismissKeyboardOnTap: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     @ObservationIgnored var searchChanged: ((String) -> Void)?
     @objc(setSearchChanged:)
@@ -3292,11 +3635,16 @@ private struct NXTScrollView: View {
     @Environment(\.nextPalette) private var palette
     @Environment(\.colorScheme) private var scheme
     var body: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: model.spacing) {
-                ForEach(model.children, id: \.key) { child in nextRender(child) }
+        // Nodes inside a Scroll take their key as a scroll id, so scrollTarget can name a nested node.
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: model.spacing) {
+                    ForEach(model.children, id: \.key) { child in nextRender(child) }
+                }
+                .padding(model.padding)
             }
-            .padding(model.padding)
+            .environment(\.nextScrollTargets, true)
+            .nextScrollTarget(model.scrollTarget, request: model.scrollRequest, anchor: model.scrollAnchor, animated: model.scrollAnimated, proxy: proxy)
         }
         .background(palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .clear)
         .navigationTitle(model.title)
@@ -3326,6 +3674,8 @@ public final class NXTConfirmationDialog: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var selected: ((String) -> Void)?
     @objc(setSelected:)
     public func setSelected(_ handler: @escaping (String) -> Void) {
@@ -3340,6 +3690,11 @@ public final class NXTConfirmationDialog: NXTNode, NextCommonModel {
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -3437,6 +3792,8 @@ public final class NXTAlert: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var selected: ((String) -> Void)?
     @objc(setSelected:)
     public func setSelected(_ handler: @escaping (String) -> Void) {
@@ -3451,6 +3808,11 @@ public final class NXTAlert: NXTNode, NextCommonModel {
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -3548,10 +3910,17 @@ public final class NXTMenu: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -3623,6 +3992,7 @@ public final class NXTPhotosPicker: NXTNode, NextCommonModel {
     @objc public var symbol: String = "photo"
     @objc public var isEnabled: Bool = true
     @objc public var style: String = "bordered"
+    @objc public var borderRadius: Double = -1.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -3636,6 +4006,8 @@ public final class NXTPhotosPicker: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var picked: ((NXTPhotoPick) -> Void)?
     @objc(setPicked:)
     public func setPicked(_ handler: @escaping (NXTPhotoPick) -> Void) {
@@ -3656,6 +4028,11 @@ public final class NXTPhotosPicker: NXTNode, NextCommonModel {
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
     }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
 }
 
 private struct NXTPhotosPickerView: View {
@@ -3674,6 +4051,7 @@ private struct NXTPhotosPickerView: View {
             }
         }
         .nextButtonStyle(model.style)
+        .nextBorderRadius(model.borderRadius)
         .photosPicker(isPresented: $presented, selection: $item, matching: .images, photoLibrary: .shared())
         .onChange(of: presented) { _, shown in
             // A pick sets the selection; a close without one is a cancel. The selection can arrive
@@ -3717,6 +4095,8 @@ public final class NXTWebView: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var loaded: ((String) -> Void)?
     @objc(setLoaded:)
     public func setLoaded(_ handler: @escaping (String) -> Void) {
@@ -3736,6 +4116,11 @@ public final class NXTWebView: NXTNode, NextCommonModel {
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
 }
 
@@ -3764,6 +4149,8 @@ public final class NXTTextEditor: NXTNode, NextCommonModel {
     @objc public var placeholderColorDark: String = ""
     @objc public var minHeight: Double = 120.0
     @objc public var focused: Bool = false
+    @objc public var hidesBackground: Bool = false
+    @objc public var scrollsIntoView: Bool = true
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -3777,6 +4164,8 @@ public final class NXTTextEditor: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
@@ -3792,12 +4181,18 @@ public final class NXTTextEditor: NXTNode, NextCommonModel {
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
     }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
 }
 
 private struct NXTTextEditorView: View {
     let model: NXTTextEditor
     @Environment(\.colorScheme) private var scheme
     @Environment(\.nextPalette) private var palette
+    @Environment(\.nextScrollTo) private var scrollTo
     var body: some View {
         TextEditor(text: Binding(
             get: { model.value },
@@ -3813,10 +4208,13 @@ private struct NXTTextEditorView: View {
                     .accessibilityHidden(true)
             }
         }
+        .nextIf(model.hidesBackground) { $0.scrollContentBackground(.hidden) }
         .disabled(!model.isEnabled)
         .nextFocus(model.focused) { model.focused = $0; model.focusChanged?($0) }
-        .accessibilityLabel(Text(verbatim: model.placeholder))
+        .accessibilityLabel(Text(verbatim: model.accessibilityText.isEmpty ? model.placeholder : model.accessibilityText))
         .accessibilityIdentifier(model.key)
+        .id(model.key)
+        .nextScrollIntoView(model.focused && model.scrollsIntoView, id: model.key, action: scrollTo)
     }
 }
 
@@ -3838,10 +4236,17 @@ public final class NXTHScroll: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -3916,10 +4321,17 @@ public final class NXTFitStack: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -3991,6 +4403,13 @@ public final class NXTToast: NXTNode, NextCommonModel {
     @objc public var backgroundDark: String = "#E6E6E6"
     @objc public var foregroundLight: String = "#FFFFFF"
     @objc public var foregroundDark: String = "#000000"
+    @objc public var kindLabel: String = ""
+    @objc public var closeLabel: String = ""
+    @objc public var closeIdentifier: String = ""
+    @objc public var identifier: String = ""
+    @objc public var cornerRadius: Double = -1.0
+    @objc public var placement: String = "overlay"
+    @objc public var horizontalPadding: Double = 16.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -4004,6 +4423,8 @@ public final class NXTToast: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var dismissed: ((String) -> Void)?
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
@@ -4013,6 +4434,11 @@ public final class NXTToast: NXTNode, NextCommonModel {
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -4060,32 +4486,40 @@ private struct NXTToastView: View {
     let model: NXTToast
     @Environment(\.colorScheme) private var scheme
     @Environment(\.nextPalette) private var palette
+    private var edge: VerticalEdge { model.edge == "top" ? .top : .bottom }
+    @ViewBuilder private var banner: some View {
+        if model.isPresented {
+            NextToastBanner(message: model.message, symbol: model.symbol, kindLabel: model.kindLabel,
+                            closeLabel: model.closeLabel,
+                            closeIdentifier: model.closeIdentifier.isEmpty ? model.key + ".dismiss" : model.closeIdentifier,
+                            cornerRadius: model.cornerRadius, horizontalPadding: model.horizontalPadding,
+                            background: palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .black,
+                            foreground: palette.color(model.foregroundLight, model.foregroundDark, scheme) ?? .white) {
+                model.isPresented = false
+                model.dismissed?("tap")
+            }
+            .accessibilityIdentifier(model.identifier.isEmpty ? model.key + ".toast" : model.identifier)
+            .transition(.move(edge: model.edge == "top" ? .top : .bottom).combined(with: .opacity))
+            .task(id: model.message) {
+                let spoken = model.kindLabel.isEmpty ? model.message : model.kindLabel + ": " + model.message
+                AccessibilityNotification.Announcement(spoken).post()
+                guard model.duration > 0 else { return }
+                try? await Task.sleep(for: .seconds(model.duration))
+                guard !Task.isCancelled, model.isPresented else { return }
+                model.isPresented = false
+                model.dismissed?("timeout")
+            }
+        }
+    }
     var body: some View {
         ZStack {
             ForEach(model.children, id: \.key) { child in nextRender(child) }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .accessibilityIdentifier(model.key)
-        .overlay(alignment: model.edge == "top" ? .top : .bottom) {
-            if model.isPresented {
-                NextToastBanner(message: model.message, symbol: model.symbol,
-                                background: palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .black,
-                                foreground: palette.color(model.foregroundLight, model.foregroundDark, scheme) ?? .white) {
-                    model.isPresented = false
-                    model.dismissed?("tap")
-                }
-                .accessibilityIdentifier(model.key + ".toast")
-                .transition(.move(edge: model.edge == "top" ? .top : .bottom).combined(with: .opacity))
-                .task(id: model.message) {
-                    AccessibilityNotification.Announcement(model.message).post()
-                    guard model.duration > 0 else { return }
-                    try? await Task.sleep(for: .seconds(model.duration))
-                    guard !Task.isCancelled, model.isPresented else { return }
-                    model.isPresented = false
-                    model.dismissed?("timeout")
-                }
-            }
-        }
+        // "inset" places the toast in the safe area, so it moves the content and does not cover it.
+        .nextIf(model.placement == "inset") { $0.safeAreaInset(edge: edge, spacing: 0) { banner } }
+        .nextIf(model.placement != "inset") { $0.overlay(alignment: model.edge == "top" ? .top : .bottom) { banner } }
         .animation(.easeInOut(duration: 0.25), value: model.isPresented)
     }
 }
@@ -4109,10 +4543,17 @@ public final class NXTBottomInset: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -4210,6 +4651,8 @@ public final class NXTWaveform: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var seeked: ((Double) -> Void)?
     @objc(setSeeked:)
     public func setSeeked(_ handler: @escaping (Double) -> Void) {
@@ -4219,6 +4662,11 @@ public final class NXTWaveform: NXTNode, NextCommonModel {
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
 }
 
@@ -4282,10 +4730,17 @@ public final class NXTFlow: NXTNode, NextCommonModel {
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
     @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
         self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
     }
     public private(set) var children: [NXTNode] = []
 
@@ -4337,6 +4792,49 @@ private struct NXTFlowView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(model.key)
+    }
+}
+
+@objc(NXTDivider)
+@Observable
+public final class NXTDivider: NXTNode, NextCommonModel {
+    @objc public var colorLight: String = ""
+    @objc public var colorDark: String = ""
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var swipeActions: [NXTSwipeAction] = []
+    @objc public var swipeAllowsFullSwipe: Bool = false
+    @objc public var opacity: Double = 1.0
+    @objc public var systemFont: Bool = false
+    @objc public var layoutPriority: Double = 0.0
+    @objc public var fixedWidth: Bool = false
+    @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
+    @ObservationIgnored var swipeSelected: ((String) -> Void)?
+    @objc(setSwipeSelected:)
+    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
+        self.swipeSelected = handler
+    }
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
+}
+
+private struct NXTDividerView: View {
+    let model: NXTDivider
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.nextPalette) private var palette
+    var body: some View {
+        Divider()
+            .nextIf(palette.color(model.colorLight, model.colorDark, scheme) != nil) { $0.overlay(palette.color(model.colorLight, model.colorDark, scheme)) }
+            .accessibilityIdentifier(model.key)
     }
 }
 
@@ -4556,6 +5054,10 @@ public final class NXTFactory: NSObject {
     public static func flow(key: String) -> NXTFlow {
         NXTFlow(key: key)
     }
+    @objc(dividerWithKey:)
+    public static func divider(key: String) -> NXTDivider {
+        NXTDivider(key: key)
+    }
 }
 
 @MainActor
@@ -4610,6 +5112,7 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTBottomInset: return AnyView(NXTBottomInsetView(model: model).nextCommon(model))
     case let model as NXTWaveform: return AnyView(NXTWaveformView(model: model).nextCommon(model))
     case let model as NXTFlow: return AnyView(NXTFlowView(model: model).nextCommon(model))
+    case let model as NXTDivider: return AnyView(NXTDividerView(model: model).nextCommon(model))
     default:
         NSLog("SwiftUI Next: unsupported node type %@", String(describing: type(of: node)))
         return AnyView(Text("Unsupported SwiftUI Next node").foregroundStyle(.red))
