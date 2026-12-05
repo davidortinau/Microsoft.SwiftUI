@@ -535,6 +535,8 @@ extension EnvironmentValues {
     @Entry var nextRowInsets: EdgeInsets? = nil
     @Entry var nextScrollTargets = false
     @Entry var nextScrollTo: NextScrollAction? = nil
+    /// True inside the columns of a SplitView with TabBarHiddenOnlyInCompactWidth.
+    @Entry var nextSplitColumnKeepsTabBar = false
 }
 
 // MARK: Box styling (Surface, buttons, circles)
@@ -970,11 +972,14 @@ struct NextPageModifier: ViewModifier {
     @Environment(\.nextPalette) private var palette
     #if os(iOS)
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.nextSplitColumnKeepsTabBar) private var inSplitColumn
 
-    /// TabBarHiddenOnlyInCompactWidth keeps the tab bar in a regular width (a page in a split
-    /// view column beside a list), as the 0.1.x bridge hidesTabBarOnlyInCompactWidth does.
+    /// TabBarHiddenOnlyInCompactWidth (on the page, or on the SplitView that holds it) keeps the
+    /// tab bar in a regular width, as the 0.1.x bridge rule
+    /// hidesTabBar && (!(onlyInCompact || inSplitColumn) || compact) does.
     private var hidesTabBar: Bool {
-        page.tabBarHidden && (!page.tabBarHiddenOnlyInCompactWidth || horizontalSizeClass == .compact)
+        page.tabBarHidden
+            && (!(page.tabBarHiddenOnlyInCompactWidth || inSplitColumn) || horizontalSizeClass == .compact)
     }
     #endif
 

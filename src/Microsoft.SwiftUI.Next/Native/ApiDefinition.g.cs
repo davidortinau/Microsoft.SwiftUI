@@ -2624,6 +2624,9 @@ interface NXTSplitView
     [Export("contentMaxWidth")]
     double ContentMaxWidth { get; set; }
 
+    [Export("tabBarHiddenOnlyInCompactWidth")]
+    bool TabBarHiddenOnlyInCompactWidth { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 

@@ -14,7 +14,6 @@ final class Parity18Tests: XCTestCase {
         let others = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Other'"))
         let count = others.count
         let hits = (0..<count).map { others.element(boundBy: $0).isHittable }
-        print("P18_TABS count=\(count) hits=\(hits)")
         return hits.contains(true)
     }
 
@@ -28,9 +27,15 @@ final class Parity18Tests: XCTestCase {
 
     /// The split view reports the size class once; a compact width hides the tab bar and leaves out
     /// the HiddenInCompactWidth toolbar item and row; a regular width keeps all three.
-    func test1SizeClassRules() {
+    func test1SizeClassRules() { sizeClassRules([]) }
+
+    /// The same rules with TabBarHiddenOnlyInCompactWidth on the SplitView and only TabBarHidden on
+    /// the page (the released bridge's split-column rule).
+    func test3SplitViewKeepsTabBarInRegularWidth() { sizeClassRules(["-NextSplitKeepsTabBar", "1"]) }
+
+    private func sizeClassRules(_ extra: [String]) {
         continueAfterFailure = true
-        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p18split"])
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p18split"] + extra)
         let text = status(app)
         let compact = text.contains("sizeClass=compact")
         XCTAssertTrue(compact || text.contains("sizeClass=regular"), text)
@@ -50,7 +55,7 @@ final class Parity18Tests: XCTestCase {
             let content = el(app, "native.p18.item")
             print("P18_CONTENT frame=\(content.frame)")
         }
-        shot(compact ? "p18-compact" : "p18-regular")
+        shot((compact ? "p18-compact" : "p18-regular") + (extra.isEmpty ? "" : "-split"))
     }
 
     /// Without TabBarHiddenOnlyInCompactWidth, TabBarHidden hides the tab bar in every width (no change).

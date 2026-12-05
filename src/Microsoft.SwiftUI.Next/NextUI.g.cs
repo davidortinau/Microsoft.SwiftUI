@@ -1295,7 +1295,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTSplitView SplitView(string key, string columnVisibility, string preferredCompactColumn, string style, bool sidebarToggleHidden, double sidebarMinWidth, double sidebarIdealWidth, double sidebarMaxWidth, double contentMinWidth, double contentIdealWidth, double contentMaxWidth, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
+    public static NXTSplitView SplitView(string key, string columnVisibility, string preferredCompactColumn, string style, bool sidebarToggleHidden, double sidebarMinWidth, double sidebarIdealWidth, double sidebarMaxWidth, double contentMinWidth, double contentIdealWidth, double contentMaxWidth, bool tabBarHiddenOnlyInCompactWidth, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(columnVisibility);
@@ -1317,6 +1317,7 @@ public static class NextUI
         node.ContentMinWidth = contentMinWidth;
         node.ContentIdealWidth = contentIdealWidth;
         node.ContentMaxWidth = contentMaxWidth;
+        node.TabBarHiddenOnlyInCompactWidth = tabBarHiddenOnlyInCompactWidth;
         node.AccessibilityText = accessibilityText;
         node.AccessibilitySelected = accessibilitySelected;
         node.AccessibilityHidden = accessibilityHidden;

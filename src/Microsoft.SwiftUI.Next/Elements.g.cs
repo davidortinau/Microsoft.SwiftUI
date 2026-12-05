@@ -703,6 +703,7 @@ public static class NextDefaults
     public static double SplitViewContentMinWidth => 0.0;
     public static double SplitViewContentIdealWidth => 0.0;
     public static double SplitViewContentMaxWidth => 0.0;
+    public static bool SplitViewTabBarHiddenOnlyInCompactWidth => false;
     public static string SplitViewAccessibilityText => "";
     public static bool SplitViewAccessibilitySelected => false;
     public static bool SplitViewAccessibilityHidden => false;
@@ -6218,6 +6219,7 @@ public sealed class SplitView : Element
     public double ContentMinWidth { get; init; } = NextDefaults.SplitViewContentMinWidth;
     public double ContentIdealWidth { get; init; } = NextDefaults.SplitViewContentIdealWidth;
     public double ContentMaxWidth { get; init; } = NextDefaults.SplitViewContentMaxWidth;
+    public bool TabBarHiddenOnlyInCompactWidth { get; init; } = NextDefaults.SplitViewTabBarHiddenOnlyInCompactWidth;
     public string AccessibilityText { get; init; } = NextDefaults.SplitViewAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.SplitViewAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.SplitViewAccessibilityHidden;
@@ -6310,6 +6312,11 @@ public sealed class SplitView : Element
         {
             native.ContentMaxWidth = ContentMaxWidth;
             changed.Add("contentMaxWidth");
+        }
+        if (old is null || old.TabBarHiddenOnlyInCompactWidth != TabBarHiddenOnlyInCompactWidth)
+        {
+            native.TabBarHiddenOnlyInCompactWidth = TabBarHiddenOnlyInCompactWidth;
+            changed.Add("tabBarHiddenOnlyInCompactWidth");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {

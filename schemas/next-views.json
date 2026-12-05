@@ -2018,6 +2018,11 @@
           "name": "contentMaxWidth",
           "type": "double",
           "default": 0.0
+        },
+        {
+          "name": "tabBarHiddenOnlyInCompactWidth",
+          "type": "bool",
+          "default": false
         }
       ],
       "children": true,
@@ -2080,7 +2085,9 @@
         "}",
         "@ViewBuilder private func column(_ index: Int) -> some View {",
         "    if index < model.children.count {",
+        "        // TabBarHiddenOnlyInCompactWidth: pages in a column keep the tab bar in a regular width.",
         "        nextRender(model.children[index])",
+        "            .environment(\\.nextSplitColumnKeepsTabBar, model.tabBarHiddenOnlyInCompactWidth)",
         "    }",
         "}",
         "/// The content column width (the platform can adjust it). No width set keeps the system width.",

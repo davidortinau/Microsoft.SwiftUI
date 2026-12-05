@@ -2320,6 +2320,7 @@ public final class NXTSplitView: NXTNode, NextCommonModel {
     @objc public var contentMinWidth: Double = 0.0
     @objc public var contentIdealWidth: Double = 0.0
     @objc public var contentMaxWidth: Double = 0.0
+    @objc public var tabBarHiddenOnlyInCompactWidth: Bool = false
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -2449,7 +2450,9 @@ private struct NXTSplitViewView: View {
     }
     @ViewBuilder private func column(_ index: Int) -> some View {
         if index < model.children.count {
+            // TabBarHiddenOnlyInCompactWidth: pages in a column keep the tab bar in a regular width.
             nextRender(model.children[index])
+                .environment(\.nextSplitColumnKeepsTabBar, model.tabBarHiddenOnlyInCompactWidth)
         }
     }
     /// The content column width (the platform can adjust it). No width set keeps the system width.
