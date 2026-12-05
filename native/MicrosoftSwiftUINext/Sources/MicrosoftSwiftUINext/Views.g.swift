@@ -1804,14 +1804,12 @@ private struct NXTPickerView: View {
             Text(verbatim: model.title)
         }
     }
-    // An untinted segmented Picker keeps the SwiftUI control.
+    // An iOS segmented Picker is a UISegmentedControl (the SwiftUI segmented style is one too):
+    // it keeps the key and the label on the control and one element per segment, which the
+    // SwiftUI style drops, and it shows a selection tint, which SwiftUI `.tint` does not.
     @ViewBuilder private var segmented: some View {
         #if os(iOS)
-        if let tint = palette.color(model.tintLight, model.tintDark, scheme) {
-            NextTintedSegmentedControl(identifier: model.key, title: model.accessibilityText.isEmpty ? model.title : model.accessibilityText, titles: model.options.map(\.title), values: model.options.map(\.value), selection: selection, tint: UIColor(tint), isEnabled: model.isEnabled)
-        } else {
-            picker.pickerStyle(.segmented).labelsHidden()
-        }
+        NextSegmentedControl(identifier: model.key, title: model.accessibilityText.isEmpty ? model.title : model.accessibilityText, titles: model.options.map(\.title), values: model.options.map(\.value), selection: selection, tint: palette.color(model.tintLight, model.tintDark, scheme).map { UIColor($0) }, isEnabled: model.isEnabled)
         #else
         picker.pickerStyle(.segmented).labelsHidden()
         #endif

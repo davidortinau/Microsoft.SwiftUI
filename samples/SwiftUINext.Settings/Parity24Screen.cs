@@ -14,6 +14,7 @@ internal sealed class Parity24Screen : Component
     private string _password;
     private bool _on;
     private string _speed;
+    private string _mode;
     private double _duration;
 
     public Parity24Screen()
@@ -22,6 +23,7 @@ internal sealed class Parity24Screen : Component
         _password = "";
         _on = true;
         _speed = "slow";
+        _mode = "system";
         _duration = 3;
     }
 
@@ -52,12 +54,13 @@ internal sealed class Parity24Screen : Component
                     },
                     new Caption("native.p24.status")
                     {
-                        Value = $"email={_email} password={_password.Length} speed={_speed}",
+                        Value = $"email={_email} password={_password.Length} speed={_speed} mode={_mode}",
                     },
                     new Toggle("native.p24.toggle")
                     {
                         Title = "Red toggle",
                         IsOn = _on,
+                        AccessibilityText = "Red switch",
                         TintLight = "#FF0000",
                         TintDark = "#FF0000",
                         Changed = value => SetState(() => _on = value),
@@ -65,6 +68,7 @@ internal sealed class Parity24Screen : Component
                     new Picker("native.p24.picker")
                     {
                         Title = "Speed",
+                        AccessibilityText = "Speed choice",
                         Style = "segmented",
                         TintLight = "#FF0000",
                         TintDark = "#FF0000",
@@ -79,6 +83,7 @@ internal sealed class Parity24Screen : Component
                     new Picker("native.p24.menu")
                     {
                         Title = "Menu speed",
+                        AccessibilityText = "Menu choice",
                         TintLight = "#FF0000",
                         TintDark = "#FF0000",
                         Selection = _speed,
@@ -88,6 +93,22 @@ internal sealed class Parity24Screen : Component
                             new PickerOption { Value = "fast", Title = "Fast" },
                         ],
                         Changed = value => SetState(() => _speed = value),
+                    },
+                    // R4-3: an untinted segmented Picker with AccessibilityText (SentenceStudio
+                    // native.settings.mode) keeps one element per segment.
+                    new Picker("native.p24.mode")
+                    {
+                        Title = "Mode",
+                        AccessibilityText = "Theme mode",
+                        Style = "segmented",
+                        Selection = _mode,
+                        Options =
+                        [
+                            new PickerOption { Value = "system", Title = "System" },
+                            new PickerOption { Value = "light", Title = "Light" },
+                            new PickerOption { Value = "dark", Title = "Dark" },
+                        ],
+                        Changed = value => SetState(() => _mode = value),
                     },
                     new Progress("native.p24.native")
                     {

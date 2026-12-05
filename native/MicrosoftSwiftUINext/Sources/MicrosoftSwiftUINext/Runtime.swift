@@ -1496,15 +1496,17 @@ private struct NextCommonModifier: ViewModifier {
         #endif
     }
 
-    /// A control that must stay its own accessibility element: a combined element hides an editable
-    /// field (it becomes a generic element that does not accept typing) and the adjustable trait.
+    /// A control that must stay its own accessibility element, as in the 0.1.x bridge (label only):
+    /// a combined element hides an editable field (it becomes a generic element that does not accept
+    /// typing), the adjustable trait, a switch value, and the separate segments of a segmented Picker.
     private var isControl: Bool {
         model is NXTTextEditor || model is NXTTextField || model is NXTSecureField || model is NXTSlider
+            || model is NXTPicker || model is NXTToggle
     }
 
     /// An explicit label makes the node one accessibility element (a row reads as one item), with
     /// the node key as its identifier. Changing the label between empty and set changes view identity.
-    /// A text field or a Slider keeps its own element and only gets the label.
+    /// A text field, a Slider, a Picker, or a Toggle keeps its own element and only gets the label.
     @ViewBuilder
     private func combined(_ content: some View) -> some View {
         if model.accessibilityText.isEmpty || isControl {
@@ -1767,18 +1769,20 @@ extension View {
 }
 
 #if os(iOS)
-/// A segmented Picker with a selection tint. SwiftUI `.tint` does not color the iOS segmented
-/// style, so a tinted segmented Picker is a UISegmentedControl with `selectedSegmentTintColor`.
-/// The selected title is white, as in a tinted UIKit segmented control. It fills the proposed
+/// An iOS segmented Picker. The SwiftUI segmented style is a UISegmentedControl that does not show
+/// the Picker key or label on the control, and SwiftUI `.tint` does not color it. This control sets
+/// the identifier and the label on the UISegmentedControl, so each segment stays its own element.
+/// With a tint, the selected segment uses `selectedSegmentTintColor` and a white title, as in a
+/// tinted UIKit segmented control; without one it keeps the system colors. It fills the proposed
 /// width, as the SwiftUI segmented style does.
-struct NextTintedSegmentedControl: UIViewRepresentable {
+struct NextSegmentedControl: UIViewRepresentable {
     let identifier: String
     /// The accessibility label: AccessibilityText, else the Title (hidden, as in the SwiftUI style).
     let title: String
     let titles: [String]
     let values: [String]
     @Binding var selection: String
-    let tint: UIColor
+    let tint: UIColor?
     let isEnabled: Bool
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
@@ -1800,7 +1804,7 @@ struct NextTintedSegmentedControl: UIViewRepresentable {
         }
         control.selectedSegmentIndex = values.firstIndex(of: selection) ?? UISegmentedControl.noSegment
         control.selectedSegmentTintColor = tint
-        control.setTitleTextAttributes([.foregroundColor: UIColor.white], for: .selected)
+        control.setTitleTextAttributes(tint == nil ? nil : [.foregroundColor: UIColor.white], for: .selected)
         control.isEnabled = isEnabled
         control.accessibilityIdentifier = identifier
         control.accessibilityLabel = title.isEmpty ? nil : title
@@ -1812,8 +1816,8 @@ struct NextTintedSegmentedControl: UIViewRepresentable {
     }
 
     final class Coordinator: NSObject {
-        var parent: NextTintedSegmentedControl
-        init(_ parent: NextTintedSegmentedControl) { self.parent = parent }
+        var parent: NextSegmentedControl
+        init(_ parent: NextSegmentedControl) { self.parent = parent }
 
         @objc func changed(_ control: UISegmentedControl) {
             let index = control.selectedSegmentIndex

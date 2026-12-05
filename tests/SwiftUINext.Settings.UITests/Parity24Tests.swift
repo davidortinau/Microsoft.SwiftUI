@@ -119,4 +119,30 @@ final class Parity24Tests: XCTestCase {
                        "the Title is read once")
         shot("p24-slider")
     }
+
+    /// R4-3: AccessibilityText on a Picker or a Toggle is only its label, as in the 0.1.x bridge.
+    /// A segmented Picker keeps one element per segment (a combined element hides the segments).
+    func test5ControlLabelsKeepElements() {
+        let app = launch()
+        let mode = app.segmentedControls["native.p24.mode"]
+        _ = app.segmentedControls.firstMatch.waitForExistence(timeout: 5)
+        shot("p24-labels")
+        XCTAssertTrue(mode.waitForExistence(timeout: 5), "the untinted segmented Picker is a segmented control")
+        XCTAssertEqual(mode.label, "Theme mode")
+        XCTAssertEqual(mode.buttons.count, 3, "each segment is its own element")
+        mode.buttons["Dark"].tap()
+        XCTAssertTrue(el(app, "native.p24.status").waitForLabel(containing: "mode=dark"), el(app, "native.p24.status").label)
+        let speed = app.segmentedControls["native.p24.picker"]
+        XCTAssertTrue(speed.waitForExistence(timeout: 5), "the tinted segmented Picker is a segmented control")
+        XCTAssertEqual(speed.label, "Speed choice")
+        XCTAssertEqual(speed.buttons.count, 2, "each tinted segment is its own element")
+        let toggle = app.switches["native.p24.toggle"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5), "the Toggle stays a switch")
+        XCTAssertEqual(toggle.label, "Red switch")
+        let menu = app.buttons["native.p24.menu"]
+        print("P24_LABELS mode=\(mode.label) speed=\(speed.label) toggle=\(toggle.label) menu=\(menu.exists ? menu.label : "missing")")
+        XCTAssertTrue(menu.exists, "the menu Picker stays a button")
+        // The SwiftUI menu Picker button reads the Picker Title before the label.
+        XCTAssertTrue(menu.label.contains("Menu choice"), menu.label)
+    }
 }
