@@ -170,12 +170,13 @@ extension View {
 
     /// A Theme sets a foreground style on the whole tree, and that style replaces the tint and the
     /// disabled color of a button label. The label gets its color again here: white on a prominent
-    /// fill, the tint (or red for a destructive role) on other styles, and tertiary when disabled.
-    @ViewBuilder func nextButtonLabel(style: String, role: String, enabled: Bool) -> some View {
+    /// fill (or the Foreground color, for example an OnPrimary role), the tint (or red for a
+    /// destructive role) on other styles, and tertiary when disabled.
+    @ViewBuilder func nextButtonLabel(style: String, role: String, enabled: Bool, foreground: Color?) -> some View {
         if style == "bootstrap" || style == "plain" && enabled {
             self
         } else if style == "borderedProminent" && enabled {
-            foregroundStyle(.white)
+            foregroundStyle(foreground ?? .white)
         } else {
             foregroundStyle(!enabled ? AnyShapeStyle(.tertiary)
                             : role == "destructive" ? AnyShapeStyle(.red) : AnyShapeStyle(.tint))
@@ -189,6 +190,16 @@ extension View {
         if spacing >= 0 || style == "bootstrap" {
             labelStyle(NextIconTitleLabelStyle(spacing: spacing >= 0 ? spacing : nil))
         } else { self }
+    }
+
+    /// The Symbol image scale. An empty or unknown name keeps the font size.
+    @ViewBuilder func nextImageScale(_ name: String) -> some View {
+        switch name {
+        case "small": imageScale(.small)
+        case "medium": imageScale(.medium)
+        case "large": imageScale(.large)
+        default: self
+        }
     }
 
     /// Applies the tint only when it is set, so an unset value keeps the tint from the Theme.

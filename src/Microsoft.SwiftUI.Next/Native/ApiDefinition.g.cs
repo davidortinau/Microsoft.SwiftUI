@@ -899,6 +899,9 @@ interface NXTSymbol
     [Export("renderingMode")]
     string RenderingMode { get; set; }
 
+    [Export("imageScale")]
+    string ImageScale { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 

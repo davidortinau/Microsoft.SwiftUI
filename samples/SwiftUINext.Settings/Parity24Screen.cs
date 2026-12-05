@@ -139,6 +139,33 @@ internal sealed class Parity24Screen : Component
                         Title = "Volume",
                         Value = 0.5,
                     },
+                    // Symbol ImageScale (the 0.1.x Views.Image used large) and an OnPrimary-style
+                    // label color on an enabled borderedProminent ActionButton.
+                    new HStack("native.p24.row")
+                    {
+                        Spacing = 12,
+                        Children =
+                        [
+                            new Symbol("native.p24.symbol") { Name = "star.fill", AccessibilityText = "Star" },
+                            new Symbol("native.p24.symbol.large") { Name = "star.fill", ImageScale = "large", AccessibilityText = "Large star" },
+                            new ActionButton("native.p24.prominent")
+                            {
+                                Title = "WWWW",
+                                Style = "borderedProminent",
+                                TintLight = "#00C800",
+                                TintDark = "#00C800",
+                                ForegroundLight = "#FF0000",
+                                ForegroundDark = "#FF0000",
+                            },
+                            new ActionButton("native.p24.prominent.white")
+                            {
+                                Title = "WWWW",
+                                Style = "borderedProminent",
+                                TintLight = "#00C800",
+                                TintDark = "#00C800",
+                            },
+                        ],
+                    },
                 ],
             },
         ],

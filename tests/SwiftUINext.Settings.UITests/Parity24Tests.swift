@@ -145,4 +145,26 @@ final class Parity24Tests: XCTestCase {
         // The SwiftUI menu Picker button reads the Picker Title before the label.
         XCTAssertTrue(menu.label.contains("Menu choice"), menu.label)
     }
+
+    /// Symbol ImageScale scales the glyph from the font (the 0.1.x Views.Image used large), and
+    /// Foreground colors an enabled borderedProminent ActionButton title (white when unset).
+    func test6SymbolScaleAndProminentForeground() {
+        let app = launch()
+        let normal = el(app, "native.p24.symbol")
+        let large = el(app, "native.p24.symbol.large")
+        XCTAssertTrue(large.waitForExistence(timeout: 5))
+        print("P24_SYMBOL normal=\(normal.frame) large=\(large.frame)")
+        XCTAssertGreaterThan(large.frame.height, normal.frame.height * 1.15, "the large scale is larger")
+        let colored = app.buttons["native.p24.prominent"]
+        let white = app.buttons["native.p24.prominent.white"]
+        XCTAssertTrue(colored.waitForExistence(timeout: 5))
+        let redColored = count(pixels(colored.frame), red: true)
+        let redWhite = count(pixels(white.frame), red: true)
+        let greenWhite = count(pixels(white.frame), red: false)
+        print("P24_PROMINENT red=\(redColored) whiteRed=\(redWhite) whiteGreen=\(greenWhite)")
+        XCTAssertGreaterThan(redColored, 100, "the title uses the Foreground color")
+        XCTAssertEqual(redWhite, 0, "without Foreground the title stays white")
+        XCTAssertGreaterThan(greenWhite, 1000, "the tint fills the button")
+        shot("p24-scale-foreground")
+    }
 }

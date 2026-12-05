@@ -796,6 +796,7 @@ public final class NXTSymbol: NXTNode, NextCommonModel {
     @objc public var size: Double = 0.0
     @objc public var weight: Double = 400.0
     @objc public var renderingMode: String = ""
+    @objc public var imageScale: String = ""
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -841,6 +842,7 @@ private struct NXTSymbolView: View {
         Image(systemName: model.name)
             .symbolRenderingMode(renderingMode)
             .font(model.size > 0 ? .system(size: model.size, weight: nextFontWeight(model.weight)) : nil)
+            .nextImageScale(model.imageScale)
             .foregroundStyle(palette.color(model.colorLight, model.colorDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary))
     }
 }
@@ -2007,7 +2009,7 @@ private struct NXTActionButtonView: View {
             .lineLimit(nextLineLimit(model.lineLimit))
             .truncationMode(.tail)
             .frame(maxWidth: model.fullWidth ? .infinity : nil)
-            .nextButtonLabel(style: model.style, role: model.role, enabled: model.isEnabled)
+            .nextButtonLabel(style: model.style, role: model.role, enabled: model.isEnabled, foreground: palette.color(model.foregroundLight, model.foregroundDark, scheme))
         }
         .nextButtonStyle(model.style, box: model)
         .nextBorderRadius(model.borderRadius)

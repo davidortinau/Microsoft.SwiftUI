@@ -455,13 +455,14 @@ public static class NextUI
         return node;
     }
 
-    public static NXTSymbol Symbol(string key, string name, string colorLight, string colorDark, double size, double weight, string renderingMode, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
+    public static NXTSymbol Symbol(string key, string name, string colorLight, string colorDark, double size, double weight, string renderingMode, string imageScale, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, NXTSwipeAction[] swipeActions, bool swipeAllowsFullSwipe, double opacity, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(name);
         ArgumentNullException.ThrowIfNull(colorLight);
         ArgumentNullException.ThrowIfNull(colorDark);
         ArgumentNullException.ThrowIfNull(renderingMode);
+        ArgumentNullException.ThrowIfNull(imageScale);
         ArgumentNullException.ThrowIfNull(accessibilityText);
         ArgumentNullException.ThrowIfNull(speechLanguage);
         ArgumentNullException.ThrowIfNull(announcement);
@@ -474,6 +475,7 @@ public static class NextUI
         node.Size = size;
         node.Weight = weight;
         node.RenderingMode = renderingMode;
+        node.ImageScale = imageScale;
         node.AccessibilityText = accessibilityText;
         node.AccessibilitySelected = accessibilitySelected;
         node.AccessibilityHidden = accessibilityHidden;

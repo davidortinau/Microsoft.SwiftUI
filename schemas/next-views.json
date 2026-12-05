@@ -382,12 +382,14 @@
         {
           "name": "foregroundLight",
           "type": "string",
-          "default": ""
+          "default": "",
+          "doc": "The label color of a bootstrap button, and of an enabled borderedProminent ActionButton title (white when empty). Other styles use the tint; Button children keep their own colors."
         },
         {
           "name": "foregroundDark",
           "type": "string",
-          "default": ""
+          "default": "",
+          "doc": "The dark-mode label color of a bootstrap button, and of an enabled borderedProminent ActionButton title (white when empty). Other styles use the tint; Button children keep their own colors."
         },
         {
           "name": "disabledFillLight",
@@ -1168,12 +1170,19 @@
           "name": "renderingMode",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "imageScale",
+          "type": "string",
+          "default": "",
+          "doc": "The SwiftUI image scale relative to the font: small, medium, or large. The 0.1.x Views.Image used large at the body font. Empty keeps the font size."
         }
       ],
       "body": [
         "Image(systemName: model.name)",
         "    .symbolRenderingMode(renderingMode)",
         "    .font(model.size > 0 ? .system(size: model.size, weight: nextFontWeight(model.weight)) : nil)",
+        "    .nextImageScale(model.imageScale)",
         "    .foregroundStyle(palette.color(model.colorLight, model.colorDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary))"
       ],
       "members": [
@@ -1894,7 +1903,7 @@
         "    .lineLimit(nextLineLimit(model.lineLimit))",
         "    .truncationMode(.tail)",
         "    .frame(maxWidth: model.fullWidth ? .infinity : nil)",
-        "    .nextButtonLabel(style: model.style, role: model.role, enabled: model.isEnabled)",
+        "    .nextButtonLabel(style: model.style, role: model.role, enabled: model.isEnabled, foreground: palette.color(model.foregroundLight, model.foregroundDark, scheme))",
         "}",
         ".nextButtonStyle(model.style, box: model)",
         ".nextBorderRadius(model.borderRadius)",

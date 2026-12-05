@@ -231,6 +231,7 @@ public static class NextDefaults
     public static double SymbolSize => 0.0;
     public static double SymbolWeight => 400.0;
     public static string SymbolRenderingMode => "";
+    public static string SymbolImageScale => "";
     public static string SymbolAccessibilityText => "";
     public static bool SymbolAccessibilitySelected => false;
     public static bool SymbolAccessibilityHidden => false;
@@ -2951,6 +2952,11 @@ public sealed class Symbol : Element
     public double Size { get; init; } = NextDefaults.SymbolSize;
     public double Weight { get; init; } = NextDefaults.SymbolWeight;
     public string RenderingMode { get; init; } = NextDefaults.SymbolRenderingMode;
+    /// <summary>
+    /// The SwiftUI image scale relative to the font: small, medium, or large. The 0.1.x Views.Image
+    /// used large at the body font. Empty keeps the font size.
+    /// </summary>
+    public string ImageScale { get; init; } = NextDefaults.SymbolImageScale;
     public string AccessibilityText { get; init; } = NextDefaults.SymbolAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.SymbolAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.SymbolAccessibilityHidden;
@@ -3013,6 +3019,11 @@ public sealed class Symbol : Element
         {
             native.RenderingMode = RenderingMode;
             changed.Add("renderingMode");
+        }
+        if (old is null || old.ImageScale != ImageScale)
+        {
+            native.ImageScale = ImageScale;
+            changed.Add("imageScale");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -3465,7 +3476,16 @@ public sealed class Button : Element
     public string FrameAlignment { get; init; } = NextDefaults.ButtonFrameAlignment;
     public double MaxWidth { get; init; } = NextDefaults.ButtonMaxWidth;
     public bool FlexibleHeight { get; init; } = NextDefaults.ButtonFlexibleHeight;
+    /// <summary>
+    /// The label color of a bootstrap button, and of an enabled borderedProminent ActionButton title
+    /// (white when empty). Other styles use the tint; Button children keep their own colors.
+    /// </summary>
     public string ForegroundLight { get; init; } = NextDefaults.ButtonForegroundLight;
+    /// <summary>
+    /// The dark-mode label color of a bootstrap button, and of an enabled borderedProminent
+    /// ActionButton title (white when empty). Other styles use the tint; Button children keep their own
+    /// colors.
+    /// </summary>
     public string ForegroundDark { get; init; } = NextDefaults.ButtonForegroundDark;
     public string DisabledFillLight { get; init; } = NextDefaults.ButtonDisabledFillLight;
     public string DisabledFillDark { get; init; } = NextDefaults.ButtonDisabledFillDark;
@@ -5532,7 +5552,16 @@ public sealed class ActionButton : Element
     public string FrameAlignment { get; init; } = NextDefaults.ActionButtonFrameAlignment;
     public double MaxWidth { get; init; } = NextDefaults.ActionButtonMaxWidth;
     public bool FlexibleHeight { get; init; } = NextDefaults.ActionButtonFlexibleHeight;
+    /// <summary>
+    /// The label color of a bootstrap button, and of an enabled borderedProminent ActionButton title
+    /// (white when empty). Other styles use the tint; Button children keep their own colors.
+    /// </summary>
     public string ForegroundLight { get; init; } = NextDefaults.ActionButtonForegroundLight;
+    /// <summary>
+    /// The dark-mode label color of a bootstrap button, and of an enabled borderedProminent
+    /// ActionButton title (white when empty). Other styles use the tint; Button children keep their own
+    /// colors.
+    /// </summary>
     public string ForegroundDark { get; init; } = NextDefaults.ActionButtonForegroundDark;
     public string DisabledFillLight { get; init; } = NextDefaults.ActionButtonDisabledFillLight;
     public string DisabledFillDark { get; init; } = NextDefaults.ActionButtonDisabledFillDark;
