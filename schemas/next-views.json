@@ -1338,7 +1338,7 @@
         "        }",
         "    }",
         "}",
-        ".nextExpandsTabBar(on: model.destination != nil)"
+        ".nextExpandsTabBar(on: model.destination != nil, isPush: { !$0 && $1 })"
       ]
     },
     {
@@ -1884,6 +1884,12 @@
           "type": "double",
           "default": 0.0,
           "doc": "The line height as a multiple of the font size (the source LineHeight), on iOS 26 and macOS 26 and later; earlier systems keep the font's line height. 0 keeps the font's line height."
+        },
+        {
+          "name": "imageScale",
+          "type": "string",
+          "default": "",
+          "doc": "The SwiftUI image scale of the symbol relative to the font: small, medium, or large, as Symbol.imageScale. Empty keeps the default scale."
         }
       ],
       "action": true,
@@ -1901,6 +1907,7 @@
         "            Label(model.title, systemImage: model.symbol).nextIconSpacing(model.iconSpacing, style: model.style)",
         "        }",
         "    }",
+        "    .nextImageScale(model.imageScale)",
         "    .nextControlLineHeight(model.lineHeight)",
         "    .lineLimit(nextLineLimit(model.lineLimit))",
         "    .truncationMode(.tail)",
@@ -1967,7 +1974,7 @@
         "        .navigationBarBackButtonHidden(!model.canGoBack)",
         "    }",
         "}",
-        ".nextExpandsTabBar(on: model.path.count)"
+        ".nextExpandsTabBar(on: model.path.count, isPush: { $1 > $0 })"
       ]
     },
     {
@@ -2244,7 +2251,7 @@
         ".onChange(of: sizeClassName, initial: true) { _, name in",
         "    if !name.isEmpty { model.horizontalSizeClassChanged?(name) }",
         "}",
-        ".nextExpandsTabBar(on: model.preferredCompactColumn)"
+        ".nextExpandsTabBar(on: model.preferredCompactColumn, isPush: nextCompactColumnIsPush)"
       ]
     },
     {
@@ -3753,7 +3760,8 @@
         "    ForEach(model.children, id: \\.key) { child in nextRender(child) }",
         "}",
         ".frame(maxWidth: .infinity, maxHeight: .infinity)",
-        ".accessibilityIdentifier(model.key)",
+        "// No identifier here: SwiftUI gives a container identifier to the wrapped page and replaces its own (R8-6).",
+        "// The banner has the identifier `<key>.toast`.",
         "// \"inset\" places the toast in the safe area, so it moves the content and does not cover it.",
         ".nextIf(model.placement == \"inset\") { $0.safeAreaInset(edge: edge, spacing: 0) { banner } }",
         ".nextIf(model.placement != \"inset\") { $0.overlay(alignment: model.edge == \"top\" ? .top : .bottom) { banner } }",
@@ -3866,6 +3874,12 @@
           "name": "backgroundDark",
           "type": "string",
           "default": ""
+        },
+        {
+          "name": "identifier",
+          "type": "string",
+          "default": "",
+          "doc": "The accessibility identifier of the whole view: the content and the pinned bar together, as one container. The key names the pinned bar only. Empty adds no container."
         }
       ],
       "members": [
@@ -3889,7 +3903,8 @@
         "    .background(palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .clear)",
         "    .accessibilityElement(children: .contain)",
         "    .accessibilityIdentifier(model.key)",
-        "}"
+        "}",
+        ".nextIf(!model.identifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.identifier) }"
       ]
     },
     {

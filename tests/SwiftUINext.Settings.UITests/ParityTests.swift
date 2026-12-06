@@ -87,6 +87,17 @@ final class ParityTests: XCTestCase {
         let play = el(app, "native.parity.inset.play")
         XCTAssertTrue(play.isHittable, "bottom inset stays visible")
         XCTAssertGreaterThan(play.frame.minY, app.frame.height * 0.8, "bottom inset is at the bottom")
+        // R8-6: the BottomInset identifier names the content and the pinned bar together; the key names the bar.
+        let screen = el(app, "native.parity.screen")
+        let bar = el(app, "native.parity.inset")
+        XCTAssertTrue(screen.exists && bar.exists, "screen \(screen.exists) bar \(bar.exists)")
+        XCTAssertTrue(screen.frame.contains(bar.frame), "screen \(screen.frame) bar \(bar.frame)")
+        XCTAssertTrue(screen.frame.contains(label.frame), "screen \(screen.frame) content \(label.frame)")
+        XCTAssertTrue(el(app, "native.parity.form").exists, "content keeps its identifier")
+        // R8-8: the large image scale makes the same symbol bigger.
+        let large = el(app, "native.parity.inset.playLarge")
+        XCTAssertGreaterThan(large.frame.height, play.frame.height + 1, "large \(large.frame) default \(play.frame)")
+        print("R88 default=\(play.frame.size) large=\(large.frame.size)")
         shot("parity-strike-crowded")
         XCTAssertTrue(lastLog(app).contains("last=done:True"))
     }

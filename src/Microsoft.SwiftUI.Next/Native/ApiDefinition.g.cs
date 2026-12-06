@@ -2219,6 +2219,9 @@ interface NXTActionButton
     [Export("lineHeight")]
     double LineHeight { get; set; }
 
+    [Export("imageScale")]
+    string ImageScale { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -5101,6 +5104,9 @@ interface NXTBottomInset
 
     [Export("backgroundDark")]
     string BackgroundDark { get; set; }
+
+    [Export("identifier")]
+    string Identifier { get; set; }
 
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }

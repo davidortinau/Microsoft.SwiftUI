@@ -1227,7 +1227,7 @@ private struct NXTNavigationView: View {
                 }
             }
         }
-        .nextExpandsTabBar(on: model.destination != nil)
+        .nextExpandsTabBar(on: model.destination != nil, isPush: { !$0 && $1 })
     }
 }
 
@@ -1926,6 +1926,7 @@ public final class NXTActionButton: NXTNode, NextCommonModel, NextBoxModel, Next
     @objc public var iconSpacing: Double = -1.0
     @objc public var lineLimit: Double = 0.0
     @objc public var lineHeight: Double = 0.0
+    @objc public var imageScale: String = ""
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -2013,6 +2014,7 @@ private struct NXTActionButtonView: View {
                     Label(model.title, systemImage: model.symbol).nextIconSpacing(model.iconSpacing, style: model.style)
                 }
             }
+            .nextImageScale(model.imageScale)
             .nextControlLineHeight(model.lineHeight)
             .lineLimit(nextLineLimit(model.lineLimit))
             .truncationMode(.tail)
@@ -2158,7 +2160,7 @@ private struct NXTNavigationStackView: View {
                 .navigationBarBackButtonHidden(!model.canGoBack)
             }
         }
-        .nextExpandsTabBar(on: model.path.count)
+        .nextExpandsTabBar(on: model.path.count, isPush: { $1 > $0 })
     }
 }
 
@@ -2558,7 +2560,7 @@ private struct NXTSplitViewView: View {
         .onChange(of: sizeClassName, initial: true) { _, name in
             if !name.isEmpty { model.horizontalSizeClassChanged?(name) }
         }
-        .nextExpandsTabBar(on: model.preferredCompactColumn)
+        .nextExpandsTabBar(on: model.preferredCompactColumn, isPush: nextCompactColumnIsPush)
     }
 }
 
@@ -4883,7 +4885,8 @@ private struct NXTToastView: View {
             ForEach(model.children, id: \.key) { child in nextRender(child) }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .accessibilityIdentifier(model.key)
+        // No identifier here: SwiftUI gives a container identifier to the wrapped page and replaces its own (R8-6).
+        // The banner has the identifier `<key>.toast`.
         // "inset" places the toast in the safe area, so it moves the content and does not cover it.
         .nextIf(model.placement == "inset") { $0.safeAreaInset(edge: edge, spacing: 0) { banner } }
         .nextIf(model.placement != "inset") { $0.overlay(alignment: model.edge == "top" ? .top : .bottom) { banner } }
@@ -5031,6 +5034,7 @@ public final class NXTBottomInset: NXTNode, NextCommonModel {
     @objc public var spacing: Double = 0.0
     @objc public var backgroundLight: String = ""
     @objc public var backgroundDark: String = ""
+    @objc public var identifier: String = ""
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -5121,6 +5125,7 @@ private struct NXTBottomInsetView: View {
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier(model.key)
         }
+        .nextIf(!model.identifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.identifier) }
     }
 }
 

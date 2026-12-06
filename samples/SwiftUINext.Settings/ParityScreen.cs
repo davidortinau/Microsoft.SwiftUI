@@ -50,6 +50,8 @@ internal sealed class ParityScreen : Component
 
     private Element Root() => new BottomInset("native.parity.inset")
     {
+        // R8-6: one identifier for the content and the pinned bar, as the source editor ID.
+        Identifier = "native.parity.screen",
         Spacing = 0,
         BackgroundLight = "#E7F5FF",
         Children =
@@ -94,6 +96,14 @@ internal sealed class ParityScreen : Component
                                 Symbol = "play.fill",
                                 AccessibilityText = "Play",
                                 Action = () => Log("play"),
+                            },
+                            // R8-8: the same symbol at the large image scale, as the SentenceStudio Diary buttons.
+                            new ActionButton("native.parity.inset.playLarge")
+                            {
+                                Symbol = "play.fill",
+                                ImageScale = "large",
+                                AccessibilityText = "Play large",
+                                Action = () => Log("play-large"),
                             },
                         ],
                     },

@@ -597,6 +597,7 @@ public static class NextDefaults
     public static double ActionButtonIconSpacing => -1.0;
     public static double ActionButtonLineLimit => 0.0;
     public static double ActionButtonLineHeight => 0.0;
+    public static string ActionButtonImageScale => "";
     public static string ActionButtonAccessibilityText => "";
     public static bool ActionButtonAccessibilitySelected => false;
     public static bool ActionButtonAccessibilityHidden => false;
@@ -1348,6 +1349,7 @@ public static class NextDefaults
     public static double BottomInsetSpacing => 0.0;
     public static string BottomInsetBackgroundLight => "";
     public static string BottomInsetBackgroundDark => "";
+    public static string BottomInsetIdentifier => "";
     public static string BottomInsetAccessibilityText => "";
     public static bool BottomInsetAccessibilitySelected => false;
     public static bool BottomInsetAccessibilityHidden => false;
@@ -5543,6 +5545,11 @@ public sealed class ActionButton : Element
     /// and later; earlier systems keep the font's line height. 0 keeps the font's line height.
     /// </summary>
     public double LineHeight { get; init; } = NextDefaults.ActionButtonLineHeight;
+    /// <summary>
+    /// The SwiftUI image scale of the symbol relative to the font: small, medium, or large, as
+    /// Symbol.imageScale. Empty keeps the default scale.
+    /// </summary>
+    public string ImageScale { get; init; } = NextDefaults.ActionButtonImageScale;
     public string AccessibilityText { get; init; } = NextDefaults.ActionButtonAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.ActionButtonAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.ActionButtonAccessibilityHidden;
@@ -5686,6 +5693,11 @@ public sealed class ActionButton : Element
         {
             native.LineHeight = LineHeight;
             changed.Add("lineHeight");
+        }
+        if (old is null || old.ImageScale != ImageScale)
+        {
+            native.ImageScale = ImageScale;
+            changed.Add("imageScale");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -11046,6 +11058,11 @@ public sealed class BottomInset : Element
     public double Spacing { get; init; } = NextDefaults.BottomInsetSpacing;
     public string BackgroundLight { get; init; } = NextDefaults.BottomInsetBackgroundLight;
     public string BackgroundDark { get; init; } = NextDefaults.BottomInsetBackgroundDark;
+    /// <summary>
+    /// The accessibility identifier of the whole view: the content and the pinned bar together, as one
+    /// container. The key names the pinned bar only. Empty adds no container.
+    /// </summary>
+    public string Identifier { get; init; } = NextDefaults.BottomInsetIdentifier;
     public string AccessibilityText { get; init; } = NextDefaults.BottomInsetAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.BottomInsetAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.BottomInsetAccessibilityHidden;
@@ -11095,6 +11112,11 @@ public sealed class BottomInset : Element
         {
             native.BackgroundDark = BackgroundDark;
             changed.Add("backgroundDark");
+        }
+        if (old is null || old.Identifier != Identifier)
+        {
+            native.Identifier = Identifier;
+            changed.Add("identifier");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {

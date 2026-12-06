@@ -6,7 +6,8 @@ namespace SwiftUINext.Settings;
 // -NextScreen p25tabs: R3-2. The SentenceStudio phone shell (NextAppComponent.Shell): tab bar only,
 // a controlled selection and minimize on scroll down. Settings is a SplitView (collapsed on iPhone)
 // with a long sidebar list; a row opens its page through PreferredCompactColumn. Study is a
-// NavigationStack with a long page and a pushed page that keeps the tab bar.
+// NavigationStack with a long page and a pushed page that keeps the tab bar. The detail and pushed
+// pages are long too: R8-2, a bar minimized on those pages stays minimized after Back.
 // Do not rely on field initializers: Hot Reload does not run them.
 internal sealed class Parity25Screen : Component
 {
@@ -94,7 +95,11 @@ internal sealed class Parity25Screen : Component
                 [
                     new Section("native.p25.detail.body")
                     {
-                        Children = [new Caption("native.p25.detail.status") { Value = $"page={_page}" }],
+                        Children =
+                        [
+                            new Caption("native.p25.detail.status") { Value = $"page={_page}" },
+                            .. Enumerable.Range(1, 30).Select(i => (Element)new Text("native.p25.detail.p" + i) { Value = $"Detail line {i}" }),
+                        ],
                     },
                 ],
             },
@@ -127,6 +132,10 @@ internal sealed class Parity25Screen : Component
     {
         Title = "Pushed",
         TitleDisplayMode = "inline",
-        Children = [new Caption("native.p25.pushed.status") { Value = "pushed" }],
+        Children =
+        [
+            new Caption("native.p25.pushed.status") { Value = "pushed" },
+            .. Enumerable.Range(1, 40).Select(i => (Element)new Text("native.p25.pushed.p" + i) { Value = $"Pushed paragraph {i}. 오늘은 날씨가 좋아서 공원에 갔어요." }),
+        ],
     };
 }

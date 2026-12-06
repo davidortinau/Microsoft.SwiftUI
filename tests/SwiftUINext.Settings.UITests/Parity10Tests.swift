@@ -31,6 +31,9 @@ final class Parity10Tests: XCTestCase {
         XCTAssertTrue(picker.waitForExistence(timeout: 5))
         let row = el(app, "native.p10.pair.p2")
         XCTAssertTrue(row.waitForExistence(timeout: 5))
+        // R8-6: the Toast key does not replace the identifier of the page that it wraps.
+        XCTAssertTrue(el(app, "native.p10.form").exists, "wrapped page keeps its identifier")
+        XCTAssertFalse(el(app, "native.p10.toast").exists, "no element has the toast container key")
         // A plain list: the row starts at the screen edge, not in an inset card.
         XCTAssertLessThan(row.frame.minX, 4, "plain row frame \(row.frame)")
         shot("p10-plain-list")

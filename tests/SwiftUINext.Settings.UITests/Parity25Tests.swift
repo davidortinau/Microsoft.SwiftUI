@@ -77,4 +77,39 @@ final class Parity25Tests: XCTestCase {
         shot("p25-study-pushed")
         XCTAssertTrue(expanded, "the pushed page shows the expanded tab bar")
     }
+
+    // R8-2: a pop does not expand the bar. The released build keeps a bar that was minimized on the
+    // pushed page minimized after Back.
+    func test3BackAfterMinimizeKeepsMinimizedBar() {
+        let app = launch()
+        tab(app, "Study").tap()
+        XCTAssertTrue(el(app, "native.p25.study.p1").waitForExistence(timeout: 5))
+        let open = el(app, "native.p25.study.open")
+        for _ in 0..<8 where !(open.exists && open.isHittable) { app.swipeUp() }
+        open.tap()
+        XCTAssertTrue(el(app, "native.p25.pushed.status").waitForExistence(timeout: 5))
+        XCTAssertTrue(waitFor(3) { !collapsed(app, "Study") }, "the push shows the expanded bar")
+        XCTAssertTrue(minimize(app, "Study"), "the bar minimizes on the pushed page")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(waitFor(5) { !el(app, "native.p25.pushed.status").exists && el(app, "native.p25.study.p1").exists })
+        RunLoop.current.run(until: Date().addingTimeInterval(1.0))
+        print("P25_TABS study back: study.value=\(tab(app, "Study").value as? String ?? "")")
+        shot("p25-study-back")
+        XCTAssertTrue(collapsed(app, "Study"), "Back keeps the minimized bar")
+    }
+
+    func test4SplitBackAfterMinimizeKeepsMinimizedBar() {
+        let app = launch()
+        el(app, "native.p25.row.2").tap()
+        XCTAssertTrue(el(app, "native.p25.detail.status").waitForExistence(timeout: 5))
+        XCTAssertTrue(waitFor(3) { !collapsed(app, "Settings") }, "the page shows the expanded bar")
+        XCTAssertTrue(minimize(app, "Settings"), "the bar minimizes on the detail page")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(el(app, "native.p25.row.2").waitForExistence(timeout: 5))
+        XCTAssertTrue(waitFor(5) { !el(app, "native.p25.detail.status").exists })
+        RunLoop.current.run(until: Date().addingTimeInterval(1.0))
+        print("P25_TABS split back: settings.value=\(tab(app, "Settings").value as? String ?? "")")
+        shot("p25-settings-back-minimized")
+        XCTAssertTrue(collapsed(app, "Settings"), "Back to the list keeps the minimized bar")
+    }
 }

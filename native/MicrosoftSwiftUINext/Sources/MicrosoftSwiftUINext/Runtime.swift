@@ -1112,7 +1112,7 @@ extension View {
     }
 }
 
-/// Expands a minimized tab bar when a page changes inside a tab (R3-2). SwiftUI keeps the
+/// Expands a minimized tab bar when a page is pushed inside a tab (R3-2). SwiftUI keeps the
 /// minimized state of the previous page after a push or a compact split column change; the
 /// released 0.1.x app shows the next page with the expanded bar. The host sets the minimize
 /// behavior to `.never` for a moment, which expands the bar, and then puts it back.
@@ -1173,10 +1173,19 @@ private struct NextTabBarMinimizeHost: ViewModifier {
 
 private struct NextExpandsTabBar<Value: Equatable>: ViewModifier {
     let value: Value
+    let isPush: (Value, Value) -> Bool
     @Environment(\.nextTabBarExpand) private var expand
     func body(content: Content) -> some View {
-        content.onChange(of: value) { expand?.expand() }
+        content.onChange(of: value) { old, new in
+            if isPush(old, new) { expand?.expand() }
+        }
     }
+}
+
+/// Compact split columns from the root: a change to a later column is a push, back to an earlier one is a pop.
+func nextCompactColumnIsPush(_ old: String, _ new: String) -> Bool {
+    let order = ["sidebar", "content", "detail"]
+    return (order.firstIndex(of: new) ?? 0) > (order.firstIndex(of: old) ?? 0)
 }
 
 extension View {
@@ -1185,9 +1194,10 @@ extension View {
         modifier(NextTabBarMinimizeHost(name: name))
     }
 
-    /// Expands a minimized tab bar when `value` (a page count or a compact column) changes.
-    func nextExpandsTabBar<Value: Equatable>(on value: Value) -> some View {
-        modifier(NextExpandsTabBar(value: value))
+    /// Expands a minimized tab bar when `value` (a page count or a compact column) changes and
+    /// `isPush(old, new)` is true. A pop or Back keeps the minimized bar, as the released 0.1.x app does (R8-2).
+    func nextExpandsTabBar<Value: Equatable>(on value: Value, isPush: @escaping (Value, Value) -> Bool) -> some View {
+        modifier(NextExpandsTabBar(value: value, isPush: isPush))
     }
 }
 
