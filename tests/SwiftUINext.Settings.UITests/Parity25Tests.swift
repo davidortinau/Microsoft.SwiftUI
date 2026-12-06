@@ -152,4 +152,44 @@ final class Parity25Tests: XCTestCase {
         XCTAssertTrue(ask.isHittable, "the overlay toolbar item still takes taps")
         XCTAssertEqual(ask.value as? String, "3 items", "ActionButton.BadgeCount shows a count badge")
     }
+
+    /// R8-2, the app path as SentenceStudio has it on the phone: Library (a collapsed three-column
+    /// SplitView) > Vocabulary (content column) > swipe up twice (the bar minimizes) > a word (the
+    /// detail column, a Form that hides the tab bar) > Back. The released build keeps the bar
+    /// minimized (2 tab-bar buttons, Settings not hittable); .31 expanded it.
+    func test7LibraryVocabularyWordBackKeepsMinimizedBar() {
+        let app = launch()
+        tab(app, "Library").tap()
+        let vocabulary = el(app, "native.p25.library.vocabulary")
+        XCTAssertTrue(vocabulary.waitForExistence(timeout: 5))
+        vocabulary.tap()
+        XCTAssertTrue(el(app, "native.p25.vocab.word.1").waitForExistence(timeout: 5))
+        XCTAssertTrue(waitFor(3) { !collapsed(app, "Library") }, "the Vocabulary push shows the expanded bar")
+        let bar = app.tabBars.firstMatch
+        print("P25_LIB v1 buttons=\(bar.buttons.count) settingsHittable=\(tab(app, "Settings").isHittable)")
+        XCTAssertTrue(minimize(app, "Library"), "the bar minimizes on the Vocabulary list")
+        app.swipeUp()
+        RunLoop.current.run(until: Date().addingTimeInterval(1.5))
+        XCTAssertTrue(collapsed(app, "Library"))
+        print("P25_LIB v2 buttons=\(bar.buttons.count) settingsHittable=\(tab(app, "Settings").isHittable)")
+        shot("p25-lib-2-scrolled")
+        let word = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'native.p25.vocab.word.'")).allElementsBoundByIndex.first { $0.isHittable && $0.frame.minY > 250 }
+        XCTAssertNotNil(word, "a word row is on screen")
+        word?.tap()
+        let opened = el(app, "native.p25.word.status").waitForExistence(timeout: 5)
+        print("P25_LIB after word tap trail=\(el(app, opened ? "native.p25.word.trail" : "native.p25.trail").label)")
+        XCTAssertTrue(opened, "the word page opens")
+        XCTAssertTrue(waitFor(3) { !bar.exists || !bar.isHittable }, "the word page hides the bar")
+        RunLoop.current.run(until: Date().addingTimeInterval(0.8))
+        print("P25_LIB v3 exists=\(bar.exists)")
+        shot("p25-lib-3-word")
+        app.navigationBars["Edit Vocabulary Word"].buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(waitFor(5) { !el(app, "native.p25.word.status").exists })
+        RunLoop.current.run(until: Date().addingTimeInterval(1.5))
+        let buttons = bar.buttons.count, settingsHittable = tab(app, "Settings").isHittable
+        print("P25_LIB v4 buttons=\(buttons) settingsHittable=\(settingsHittable) library.value=\(tab(app, "Library").value as? String ?? "")")
+        shot("p25-lib-4-back")
+        XCTAssertTrue(collapsed(app, "Library"), "Back from the word keeps the minimized bar")
+        XCTAssertFalse(settingsHittable, "the minimized bar does not show the other tabs")
+    }
 }

@@ -16,7 +16,10 @@ internal sealed class Parity25Screen : Component
     private string _page;
     private bool _pushed;
     private bool _hiddenPushed;
+    private int _libraryLevels;
+    private string? _libraryReported;
     private string _last;
+    private string _trail;
 
     public Parity25Screen()
     {
@@ -25,12 +28,16 @@ internal sealed class Parity25Screen : Component
         _page = "";
         _pushed = false;
         _hiddenPushed = false;
+        _libraryLevels = 0;
+        _libraryReported = null;
         _last = "none";
+        _trail = "";
     }
 
     private void Log(string value)
     {
         _last = value;
+        _trail = (_trail + " " + value).Trim();
         Console.WriteLine($"NEXT_P25 {value}");
     }
 
@@ -46,6 +53,11 @@ internal sealed class Parity25Screen : Component
             {
                 Title = "Settings", Symbol = "gearshape",
                 Children = [SettingsSplit()],
+            },
+            new Tab("library")
+            {
+                Title = "Library", Symbol = "books.vertical",
+                Children = [LibrarySplit()],
             },
             new Tab("study")
             {
@@ -105,6 +117,105 @@ internal sealed class Parity25Screen : Component
                     },
                 ],
             },
+        ],
+    };
+
+    // R8-2 (the SentenceStudio phone path, NextAppComponent Library split): Library > Vocabulary >
+    // word > Back. A three-column SplitView collapsed on iPhone, with TabBarHiddenOnlyInCompactWidth.
+    // The content column is Sheet(Toolbar(Form)) with a long word list; the word page in the detail
+    // column is a Form with TabBarHidden in the page Toolbar and the outer Sam Toolbar. Back comes
+    // as CompactColumnChanged: the app holds the reported column for one update
+    // (NextSplitLayout.LevelsKeptForCompactColumn and CompactColumn).
+    private SplitView LibrarySplit() => new("native.p25.library.split")
+    {
+        ColumnVisibility = _libraryLevels == 0 ? "all" : "doubleColumn",
+        PreferredCompactColumn = _libraryReported
+            ?? (_libraryLevels == 0 ? "sidebar" : _libraryLevels == 1 ? "content" : "detail"),
+        SidebarToggleHidden = _libraryLevels == 0,
+        TabBarHiddenOnlyInCompactWidth = true,
+        CompactColumnChanged = column =>
+        {
+            var keep = column == "sidebar" ? 0 : column == "content" ? Math.Min(_libraryLevels, 1) : _libraryLevels;
+            SetState(() => { _libraryLevels = keep; _libraryReported = column; Log("library:" + column); });
+            CoreFoundation.DispatchQueue.MainQueue.DispatchAsync(() => SetState(() => _libraryReported = null));
+        },
+        Children =
+        [
+            new Form("native.p25.library.list")
+            {
+                Title = "Library",
+                TitleDisplayMode = "inline",
+                Children =
+                [
+                    new Section("native.p25.library.rows")
+                    {
+                        Children =
+                        [
+                            new Button("native.p25.library.vocabulary")
+                            {
+                                Action = () => SetState(() => { _libraryLevels = 1; Log("open:vocabulary"); }),
+                                Children = [new Text("native.p25.library.vocabulary.title") { Value = "Vocabulary" }],
+                            },
+                        ],
+                    },
+                ],
+            },
+            _libraryLevels >= 1 ? VocabularyList() : new Text("native.p25.library.choose") { Value = "Choose a section" },
+            _libraryLevels >= 2 ? WordPage() : new Text("native.p25.library.chooseItem") { Value = "Choose an item" },
+        ],
+    };
+
+    private Element VocabularyList() => new Sheet("native.p25.vocab.sheet")
+    {
+        Children =
+        [
+            new Toolbar("native.p25.vocab.toolbar")
+            {
+                Children =
+                [
+                    new Form("native.p25.vocab.screen")
+                    {
+                        Title = "Vocabulary",
+                        TitleDisplayMode = "inline",
+                        Children =
+                        [
+                            new Section("native.p25.vocab.head") { Children = [new Caption("native.p25.trail") { Value = _trail }] },
+                            new Section("native.p25.vocab.words")
+                            {
+                                Children = Enumerable.Range(1, 40).Select(i => (Element)new Button("native.p25.vocab.word." + i)
+                                {
+                                    Action = () => SetState(() => { _libraryLevels = 2; Log("open:word" + i); }),
+                                    Children = [new Text("native.p25.vocab.word." + i + ".title") { Value = $"단어 {i}" }],
+                                }).ToArray(),
+                            },
+                        ],
+                    },
+                    BarItem("native.p25.vocab.add", "plus", "Add"),
+                ],
+            },
+        ],
+    };
+
+    private Element WordPage() => new Toolbar("native.p25.word.sam")
+    {
+        ItemsFollowContent = true,
+        Children =
+        [
+            new Toolbar("native.p25.word.toolbar")
+            {
+                Children =
+                [
+                    new Form("native.p25.word")
+                    {
+                        Title = "Edit Vocabulary Word",
+                        TitleDisplayMode = "inline",
+                        TabBarHidden = true,
+                        Children = [new Section("native.p25.word.body") { Children = [new Caption("native.p25.word.status") { Value = "word" }, new Caption("native.p25.word.trail") { Value = _trail }] }],
+                    },
+                    BarItem("native.p25.word.delete", "trash", "Delete"),
+                ],
+            },
+            BarItem("native.p25.word.ask", "bubble.left.and.bubble.right", "Ask"),
         ],
     };
 
