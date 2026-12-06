@@ -133,6 +133,22 @@ public static class Program
             GC.KeepAlive(p24);
             return;
         }
+        // -NextScreen p26lineheight shows LineHeight on buttons and text inputs.
+        if (screen15 is "p26lineheight")
+        {
+            var p26 = new Parity26Screen();
+            NextApplication.Run(p26.Root);
+            GC.KeepAlive(p26);
+            return;
+        }
+        // -NextScreen p25tabs shows a page opened after the tab bar minimized (R3-2).
+        if (screen15 is "p25tabs")
+        {
+            var p25 = new Parity25Screen();
+            NextApplication.Run(p25.Root);
+            GC.KeepAlive(p25);
+            return;
+        }
         // -NextScreen p23toolbar removes and adds again a ToolbarItem with the same key.
         if (screen15 is "p23toolbar")
         {

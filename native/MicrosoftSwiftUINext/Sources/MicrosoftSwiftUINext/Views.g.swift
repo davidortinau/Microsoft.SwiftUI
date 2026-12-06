@@ -345,6 +345,7 @@ public final class NXTTextField: NXTNode, NextCommonModel {
     @objc public var focused: Bool = false
     @objc public var submitBehavior: String = ""
     @objc public var textAlignment: String = "leading"
+    @objc public var lineHeight: Double = 0.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -402,6 +403,7 @@ private struct NXTTextFieldView: View {
         ), prompt: prompt, axis: model.multiline ? .vertical : .horizontal) {
             Text(verbatim: model.placeholder)
         }
+        .nextControlLineHeight(model.lineHeight)
         .frame(minHeight: model.minHeight > 0 ? model.minHeight : nil, alignment: .topLeading)
         .multilineTextAlignment(nextTextAlignment(model.textAlignment))
         .disabled(!model.isEnabled)
@@ -424,6 +426,7 @@ public final class NXTSecureField: NXTNode, NextCommonModel {
     @objc public var contentType: String = ""
     @objc public var focused: Bool = false
     @objc public var textAlignment: String = "leading"
+    @objc public var lineHeight: Double = 0.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -464,6 +467,7 @@ public final class NXTSecureField: NXTNode, NextCommonModel {
 
 private struct NXTSecureFieldView: View {
     let model: NXTSecureField
+    @State private var wasRevealed = false
     private var text: Binding<String> {
         Binding(
             get: { model.value },
@@ -475,23 +479,24 @@ private struct NXTSecureFieldView: View {
         model.focusChanged?(focused)
     }
     var body: some View {
-        // The SecureField stays in the tree while the text is shown. iOS offers "Save Password?" when a
-        // secure field with text leaves the tree, and that prompt takes the next tap.
+        // One field is in the tree: a TextField while the text is shown, otherwise a SecureField.
         ZStack {
-            SecureField(model.placeholder, text: text)
-                .nextContentType(model.contentType)
-                .opacity(model.revealed ? 0 : 1)
-                .allowsHitTesting(!model.revealed)
-                .accessibilityHidden(model.revealed)
-                .accessibilityIdentifier(model.revealed ? model.key + ".secure" : model.key)
-                .nextFocus(model.focused && !model.revealed, active: !model.revealed, report: report)
             if model.revealed {
                 TextField(model.placeholder, text: text)
                     .nextPlainInput()
                     .accessibilityIdentifier(model.key)
                     .nextFocus(model.focused, report: report)
+            } else {
+                SecureField(model.placeholder, text: text)
+                    .nextContentType(model.contentType)
+                    .accessibilityIdentifier(model.key)
+                    .nextFocus(model.focused, focusOnAppear: !wasRevealed, report: report)
             }
         }
+        .onChange(of: model.revealed, initial: true) { _, revealed in
+            if revealed { wasRevealed = true }
+        }
+        .nextControlLineHeight(model.lineHeight)
         .multilineTextAlignment(nextTextAlignment(model.textAlignment))
         .disabled(!model.isEnabled)
     }
@@ -1222,6 +1227,7 @@ private struct NXTNavigationView: View {
                 }
             }
         }
+        .nextExpandsTabBar(on: model.destination != nil)
     }
 }
 
@@ -1919,6 +1925,7 @@ public final class NXTActionButton: NXTNode, NextCommonModel, NextBoxModel, Next
     @objc public var borderRadius: Double = -1.0
     @objc public var iconSpacing: Double = -1.0
     @objc public var lineLimit: Double = 0.0
+    @objc public var lineHeight: Double = 0.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -2006,6 +2013,7 @@ private struct NXTActionButtonView: View {
                     Label(model.title, systemImage: model.symbol).nextIconSpacing(model.iconSpacing, style: model.style)
                 }
             }
+            .nextControlLineHeight(model.lineHeight)
             .lineLimit(nextLineLimit(model.lineLimit))
             .truncationMode(.tail)
             .frame(maxWidth: model.fullWidth ? .infinity : nil)
@@ -2150,6 +2158,7 @@ private struct NXTNavigationStackView: View {
                 .navigationBarBackButtonHidden(!model.canGoBack)
             }
         }
+        .nextExpandsTabBar(on: model.path.count)
     }
 }
 
@@ -2260,7 +2269,7 @@ private struct NXTTabsView: View {
             default: tabs.tabViewStyle(.automatic)
             }
         }
-        .nextTabBarMinimize(model.minimizeBehavior)
+        .nextTabBarMinimizeHost(model.minimizeBehavior)
     }
 }
 
@@ -2549,6 +2558,7 @@ private struct NXTSplitViewView: View {
         .onChange(of: sizeClassName, initial: true) { _, name in
             if !name.isEmpty { model.horizontalSizeClassChanged?(name) }
         }
+        .nextExpandsTabBar(on: model.preferredCompactColumn)
     }
 }
 
@@ -4502,6 +4512,7 @@ public final class NXTTextEditor: NXTNode, NextCommonModel {
     @objc public var focused: Bool = false
     @objc public var hidesBackground: Bool = false
     @objc public var scrollsIntoView: Bool = true
+    @objc public var lineHeight: Double = 0.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -4550,6 +4561,7 @@ private struct NXTTextEditorView: View {
             get: { model.value },
             set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }
         ))
+        .nextControlLineHeight(model.lineHeight)
         .frame(minHeight: model.minHeight > 0 ? model.minHeight : nil)
         .overlay(alignment: .topLeading) {
             if model.value.isEmpty && !model.placeholder.isEmpty {

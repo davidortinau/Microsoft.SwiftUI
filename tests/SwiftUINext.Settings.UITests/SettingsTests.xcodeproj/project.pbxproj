@@ -18,6 +18,7 @@
 		8720E152DB3AE6EEC242743F /* Parity13Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74A0E8CEEDCA2D429E5D90C4 /* Parity13Tests.swift */; };
 		885BA41CFAFA0590E1E99E16 /* NextShellSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8330188BEE2CC90247C35BCF /* NextShellSupport.swift */; };
 		89B4075E56BADBB20158ED2A /* Parity23Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D78F46C31A4372359B7510F6 /* Parity23Tests.swift */; };
+		8BEEFD9891FCD83A69BD4785 /* Parity26Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CC270EBCB8D290BD55A14AF /* Parity26Tests.swift */; };
 		8E35BB649EE1045E2FA20AEB /* QuizSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A42470D7E47C3FFCEB83A4E2 /* QuizSettingsTests.swift */; };
 		8FDEE73C09FB90829C9DA101 /* Parity17Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A116EC94275AFD99856BC6A1 /* Parity17Tests.swift */; };
 		934FBD53FD7DA684870DD946 /* Parity16Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 869ACA4506E59EAD806E7CEA /* Parity16Tests.swift */; };
@@ -25,6 +26,7 @@
 		9CF29123E7459DD2EAF7FA58 /* Parity12Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66774B90EADCE903BB286B89 /* Parity12Tests.swift */; };
 		AFF45AAA2E4209DB96C0A78B /* Parity15Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C57947A5042868ADEED022F4 /* Parity15Tests.swift */; };
 		DC0F3C5135B966B468BFB3C8 /* ParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFF5E8D6DCA9236010BD8C1F /* ParityTests.swift */; };
+		DDCF57278534DC1D9B8B50B5 /* Parity25Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3191E0ECF6AD9B83CE9E4615 /* Parity25Tests.swift */; };
 		E529CB16A7CDF5F07EFB6D4F /* Parity11Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4147AAE9B712062F7C72E7D /* Parity11Tests.swift */; };
 		E669CE00E76C25BBB6D80FEC /* StylingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEBE1875C9BFE9CC986CAAEF /* StylingTests.swift */; };
 		ED0076E61E0B4ABE936AC3E6 /* WebTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9E76AC35707D3179988DD7E /* WebTests.swift */; };
@@ -33,6 +35,7 @@
 /* Begin PBXFileReference section */
 		1C721F8B9A9C96B8AA45183B /* Parity10Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity10Tests.swift; sourceTree = "<group>"; };
 		27447BCEBC78D74891A72AA2 /* VocabTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VocabTests.swift; sourceTree = "<group>"; };
+		3191E0ECF6AD9B83CE9E4615 /* Parity25Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity25Tests.swift; sourceTree = "<group>"; };
 		38794F156E33B93190F0E79A /* Parity24Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity24Tests.swift; sourceTree = "<group>"; };
 		40123EC094EF3434BF3C2D1D /* SettingsTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SettingsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		57F85B0D7432455F52223408 /* Slice2Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Slice2Tests.swift; sourceTree = "<group>"; };
@@ -42,6 +45,7 @@
 		8330188BEE2CC90247C35BCF /* NextShellSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextShellSupport.swift; sourceTree = "<group>"; };
 		869ACA4506E59EAD806E7CEA /* Parity16Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity16Tests.swift; sourceTree = "<group>"; };
 		976C8379E97AFC8206D24161 /* Parity18Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity18Tests.swift; sourceTree = "<group>"; };
+		9CC270EBCB8D290BD55A14AF /* Parity26Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity26Tests.swift; sourceTree = "<group>"; };
 		A116EC94275AFD99856BC6A1 /* Parity17Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity17Tests.swift; sourceTree = "<group>"; };
 		A163537E809FF2DE0C112A8A /* Slice1Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Slice1Tests.swift; sourceTree = "<group>"; };
 		A42470D7E47C3FFCEB83A4E2 /* QuizSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizSettingsTests.swift; sourceTree = "<group>"; };
@@ -82,6 +86,8 @@
 				976C8379E97AFC8206D24161 /* Parity18Tests.swift */,
 				D78F46C31A4372359B7510F6 /* Parity23Tests.swift */,
 				38794F156E33B93190F0E79A /* Parity24Tests.swift */,
+				3191E0ECF6AD9B83CE9E4615 /* Parity25Tests.swift */,
+				9CC270EBCB8D290BD55A14AF /* Parity26Tests.swift */,
 				DFF5E8D6DCA9236010BD8C1F /* ParityTests.swift */,
 				65FA7FA5E8EF9722791FFD8C /* QuizSettingsMacTests.swift */,
 				A42470D7E47C3FFCEB83A4E2 /* QuizSettingsTests.swift */,
@@ -191,6 +197,8 @@
 				81B7886D8255A2812C9AD74D /* Parity18Tests.swift in Sources */,
 				89B4075E56BADBB20158ED2A /* Parity23Tests.swift in Sources */,
 				1B830C6BCEF162D248DC256A /* Parity24Tests.swift in Sources */,
+				DDCF57278534DC1D9B8B50B5 /* Parity25Tests.swift in Sources */,
+				8BEEFD9891FCD83A69BD4785 /* Parity26Tests.swift in Sources */,
 				DC0F3C5135B966B468BFB3C8 /* ParityTests.swift in Sources */,
 				8E35BB649EE1045E2FA20AEB /* QuizSettingsTests.swift in Sources */,
 				6E1BBF1E3C3051484C8D05BA /* Slice1Tests.swift in Sources */,

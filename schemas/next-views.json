@@ -955,6 +955,12 @@
           "name": "textAlignment",
           "type": "string",
           "default": "leading"
+        },
+        {
+          "name": "lineHeight",
+          "type": "double",
+          "default": 0.0,
+          "doc": "The line height as a multiple of the font size (the source LineHeight), on iOS 26 and macOS 26 and later; earlier systems keep the font's line height. 0 keeps the font's line height."
         }
       ],
       "events": [
@@ -978,6 +984,7 @@
         "), prompt: prompt, axis: model.multiline ? .vertical : .horizontal) {",
         "    Text(verbatim: model.placeholder)",
         "}",
+        ".nextControlLineHeight(model.lineHeight)",
         ".frame(minHeight: model.minHeight > 0 ? model.minHeight : nil, alignment: .topLeading)",
         ".multilineTextAlignment(nextTextAlignment(model.textAlignment))",
         ".disabled(!model.isEnabled)",
@@ -1034,6 +1041,12 @@
           "name": "textAlignment",
           "type": "string",
           "default": "leading"
+        },
+        {
+          "name": "lineHeight",
+          "type": "double",
+          "default": 0.0,
+          "doc": "The line height as a multiple of the font size (the source LineHeight), on iOS 26 and macOS 26 and later; earlier systems keep the font's line height. 0 keeps the font's line height."
         }
       ],
       "events": [
@@ -1046,28 +1059,9 @@
           "type": "bool"
         }
       ],
-      "body": [
-        "// The SecureField stays in the tree while the text is shown. iOS offers \"Save Password?\" when a",
-        "// secure field with text leaves the tree, and that prompt takes the next tap.",
-        "ZStack {",
-        "    SecureField(model.placeholder, text: text)",
-        "        .nextContentType(model.contentType)",
-        "        .opacity(model.revealed ? 0 : 1)",
-        "        .allowsHitTesting(!model.revealed)",
-        "        .accessibilityHidden(model.revealed)",
-        "        .accessibilityIdentifier(model.revealed ? model.key + \".secure\" : model.key)",
-        "        .nextFocus(model.focused && !model.revealed, active: !model.revealed, report: report)",
-        "    if model.revealed {",
-        "        TextField(model.placeholder, text: text)",
-        "            .nextPlainInput()",
-        "            .accessibilityIdentifier(model.key)",
-        "            .nextFocus(model.focused, report: report)",
-        "    }",
-        "}",
-        ".multilineTextAlignment(nextTextAlignment(model.textAlignment))",
-        ".disabled(!model.isEnabled)"
-      ],
+      "body": "// One field is in the tree: a TextField while the text is shown, otherwise a SecureField.\nZStack {\n    if model.revealed {\n        TextField(model.placeholder, text: text)\n            .nextPlainInput()\n            .accessibilityIdentifier(model.key)\n            .nextFocus(model.focused, report: report)\n    } else {\n        SecureField(model.placeholder, text: text)\n            .nextContentType(model.contentType)\n            .accessibilityIdentifier(model.key)\n            .nextFocus(model.focused, focusOnAppear: !wasRevealed, report: report)\n    }\n}\n.onChange(of: model.revealed, initial: true) { _, revealed in\n    if revealed { wasRevealed = true }\n}\n.nextControlLineHeight(model.lineHeight)\n.multilineTextAlignment(nextTextAlignment(model.textAlignment))\n.disabled(!model.isEnabled)",
       "members": [
+        "@State private var wasRevealed = false",
         "private var text: Binding<String> {",
         "    Binding(",
         "        get: { model.value },",
@@ -1343,7 +1337,8 @@
         "            nextRender(destination)",
         "        }",
         "    }",
-        "}"
+        "}",
+        ".nextExpandsTabBar(on: model.destination != nil)"
       ]
     },
     {
@@ -1883,6 +1878,12 @@
           "name": "lineLimit",
           "type": "double",
           "default": 0.0
+        },
+        {
+          "name": "lineHeight",
+          "type": "double",
+          "default": 0.0,
+          "doc": "The line height as a multiple of the font size (the source LineHeight), on iOS 26 and macOS 26 and later; earlier systems keep the font's line height. 0 keeps the font's line height."
         }
       ],
       "action": true,
@@ -1900,6 +1901,7 @@
         "            Label(model.title, systemImage: model.symbol).nextIconSpacing(model.iconSpacing, style: model.style)",
         "        }",
         "    }",
+        "    .nextControlLineHeight(model.lineHeight)",
         "    .lineLimit(nextLineLimit(model.lineLimit))",
         "    .truncationMode(.tail)",
         "    .frame(maxWidth: model.fullWidth ? .infinity : nil)",
@@ -1964,7 +1966,8 @@
         "        }",
         "        .navigationBarBackButtonHidden(!model.canGoBack)",
         "    }",
-        "}"
+        "}",
+        ".nextExpandsTabBar(on: model.path.count)"
       ]
     },
     {
@@ -2022,7 +2025,7 @@
         "    default: tabs.tabViewStyle(.automatic)",
         "    }",
         "}",
-        ".nextTabBarMinimize(model.minimizeBehavior)"
+        ".nextTabBarMinimizeHost(model.minimizeBehavior)"
       ]
     },
     {
@@ -2240,7 +2243,8 @@
         "}",
         ".onChange(of: sizeClassName, initial: true) { _, name in",
         "    if !name.isEmpty { model.horizontalSizeClassChanged?(name) }",
-        "}"
+        "}",
+        ".nextExpandsTabBar(on: model.preferredCompactColumn)"
       ]
     },
     {
@@ -3526,6 +3530,12 @@
           "name": "scrollsIntoView",
           "type": "bool",
           "default": true
+        },
+        {
+          "name": "lineHeight",
+          "type": "double",
+          "default": 0.0,
+          "doc": "The line height as a multiple of the font size (the source LineHeight), on iOS 26 and macOS 26 and later; earlier systems keep the font's line height. 0 keeps the font's line height."
         }
       ],
       "events": [
@@ -3548,6 +3558,7 @@
         "    get: { model.value },",
         "    set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }",
         "))",
+        ".nextControlLineHeight(model.lineHeight)",
         ".frame(minHeight: model.minHeight > 0 ? model.minHeight : nil)",
         ".overlay(alignment: .topLeading) {",
         "    if model.value.isEmpty && !model.placeholder.isEmpty {",

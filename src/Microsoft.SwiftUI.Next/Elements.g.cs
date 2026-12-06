@@ -120,6 +120,7 @@ public static class NextDefaults
     public static bool TextFieldFocused => false;
     public static string TextFieldSubmitBehavior => "";
     public static string TextFieldTextAlignment => "leading";
+    public static double TextFieldLineHeight => 0.0;
     public static string TextFieldAccessibilityText => "";
     public static bool TextFieldAccessibilitySelected => false;
     public static bool TextFieldAccessibilityHidden => false;
@@ -143,6 +144,7 @@ public static class NextDefaults
     public static string SecureFieldContentType => "";
     public static bool SecureFieldFocused => false;
     public static string SecureFieldTextAlignment => "leading";
+    public static double SecureFieldLineHeight => 0.0;
     public static string SecureFieldAccessibilityText => "";
     public static bool SecureFieldAccessibilitySelected => false;
     public static bool SecureFieldAccessibilityHidden => false;
@@ -594,6 +596,7 @@ public static class NextDefaults
     public static double ActionButtonBorderRadius => -1.0;
     public static double ActionButtonIconSpacing => -1.0;
     public static double ActionButtonLineLimit => 0.0;
+    public static double ActionButtonLineHeight => 0.0;
     public static string ActionButtonAccessibilityText => "";
     public static bool ActionButtonAccessibilitySelected => false;
     public static bool ActionButtonAccessibilityHidden => false;
@@ -1237,6 +1240,7 @@ public static class NextDefaults
     public static bool TextEditorFocused => false;
     public static bool TextEditorHidesBackground => false;
     public static bool TextEditorScrollsIntoView => true;
+    public static double TextEditorLineHeight => 0.0;
     public static string TextEditorAccessibilityText => "";
     public static bool TextEditorAccessibilitySelected => false;
     public static bool TextEditorAccessibilityHidden => false;
@@ -2085,6 +2089,11 @@ public sealed class TextField : Element
     public bool Focused { get; init; } = NextDefaults.TextFieldFocused;
     public string SubmitBehavior { get; init; } = NextDefaults.TextFieldSubmitBehavior;
     public string TextAlignment { get; init; } = NextDefaults.TextFieldTextAlignment;
+    /// <summary>
+    /// The line height as a multiple of the font size (the source LineHeight), on iOS 26 and macOS 26
+    /// and later; earlier systems keep the font's line height. 0 keeps the font's line height.
+    /// </summary>
+    public double LineHeight { get; init; } = NextDefaults.TextFieldLineHeight;
     public string AccessibilityText { get; init; } = NextDefaults.TextFieldAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.TextFieldAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.TextFieldAccessibilityHidden;
@@ -2174,6 +2183,11 @@ public sealed class TextField : Element
         {
             native.TextAlignment = TextAlignment;
             changed.Add("textAlignment");
+        }
+        if (old is null || old.LineHeight != LineHeight)
+        {
+            native.LineHeight = LineHeight;
+            changed.Add("lineHeight");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -2270,6 +2284,11 @@ public sealed class SecureField : Element
     public string ContentType { get; init; } = NextDefaults.SecureFieldContentType;
     public bool Focused { get; init; } = NextDefaults.SecureFieldFocused;
     public string TextAlignment { get; init; } = NextDefaults.SecureFieldTextAlignment;
+    /// <summary>
+    /// The line height as a multiple of the font size (the source LineHeight), on iOS 26 and macOS 26
+    /// and later; earlier systems keep the font's line height. 0 keeps the font's line height.
+    /// </summary>
+    public double LineHeight { get; init; } = NextDefaults.SecureFieldLineHeight;
     public string AccessibilityText { get; init; } = NextDefaults.SecureFieldAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.SecureFieldAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.SecureFieldAccessibilityHidden;
@@ -2342,6 +2361,11 @@ public sealed class SecureField : Element
         {
             native.TextAlignment = TextAlignment;
             changed.Add("textAlignment");
+        }
+        if (old is null || old.LineHeight != LineHeight)
+        {
+            native.LineHeight = LineHeight;
+            changed.Add("lineHeight");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -5514,6 +5538,11 @@ public sealed class ActionButton : Element
     public double BorderRadius { get; init; } = NextDefaults.ActionButtonBorderRadius;
     public double IconSpacing { get; init; } = NextDefaults.ActionButtonIconSpacing;
     public double LineLimit { get; init; } = NextDefaults.ActionButtonLineLimit;
+    /// <summary>
+    /// The line height as a multiple of the font size (the source LineHeight), on iOS 26 and macOS 26
+    /// and later; earlier systems keep the font's line height. 0 keeps the font's line height.
+    /// </summary>
+    public double LineHeight { get; init; } = NextDefaults.ActionButtonLineHeight;
     public string AccessibilityText { get; init; } = NextDefaults.ActionButtonAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.ActionButtonAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.ActionButtonAccessibilityHidden;
@@ -5652,6 +5681,11 @@ public sealed class ActionButton : Element
         {
             native.LineLimit = LineLimit;
             changed.Add("lineLimit");
+        }
+        if (old is null || old.LineHeight != LineHeight)
+        {
+            native.LineHeight = LineHeight;
+            changed.Add("lineHeight");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -10175,6 +10209,11 @@ public sealed class TextEditor : Element
     public bool Focused { get; init; } = NextDefaults.TextEditorFocused;
     public bool HidesBackground { get; init; } = NextDefaults.TextEditorHidesBackground;
     public bool ScrollsIntoView { get; init; } = NextDefaults.TextEditorScrollsIntoView;
+    /// <summary>
+    /// The line height as a multiple of the font size (the source LineHeight), on iOS 26 and macOS 26
+    /// and later; earlier systems keep the font's line height. 0 keeps the font's line height.
+    /// </summary>
+    public double LineHeight { get; init; } = NextDefaults.TextEditorLineHeight;
     public string AccessibilityText { get; init; } = NextDefaults.TextEditorAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.TextEditorAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.TextEditorAccessibilityHidden;
@@ -10257,6 +10296,11 @@ public sealed class TextEditor : Element
         {
             native.ScrollsIntoView = ScrollsIntoView;
             changed.Add("scrollsIntoView");
+        }
+        if (old is null || old.LineHeight != LineHeight)
+        {
+            native.LineHeight = LineHeight;
+            changed.Add("lineHeight");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {

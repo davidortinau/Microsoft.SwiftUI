@@ -452,6 +452,9 @@ interface NXTTextField
     [Export("textAlignment")]
     string TextAlignment { get; set; }
 
+    [Export("lineHeight")]
+    double LineHeight { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -541,6 +544,9 @@ interface NXTSecureField
 
     [Export("textAlignment")]
     string TextAlignment { get; set; }
+
+    [Export("lineHeight")]
+    double LineHeight { get; set; }
 
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
@@ -2209,6 +2215,9 @@ interface NXTActionButton
 
     [Export("lineLimit")]
     double LineLimit { get; set; }
+
+    [Export("lineHeight")]
+    double LineHeight { get; set; }
 
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
@@ -4660,6 +4669,9 @@ interface NXTTextEditor
 
     [Export("scrollsIntoView")]
     bool ScrollsIntoView { get; set; }
+
+    [Export("lineHeight")]
+    double LineHeight { get; set; }
 
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }

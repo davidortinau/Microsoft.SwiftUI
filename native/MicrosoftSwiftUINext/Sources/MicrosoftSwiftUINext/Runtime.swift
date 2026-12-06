@@ -220,6 +220,20 @@ extension View {
             self
         }
     }
+
+    /// A control's line height as a multiple of its (inherited) font size. Controls have no font
+    /// size of their own for the `lineSpacing` fallback, so earlier systems keep the font's height.
+    @ViewBuilder func nextControlLineHeight(_ multiple: Double) -> some View {
+        if multiple > 0 {
+            if #available(iOS 26.0, macOS 26.0, *) {
+                lineHeight(.multiple(factor: multiple))
+            } else {
+                self
+            }
+        } else {
+            self
+        }
+    }
 }
 
 /// The symbol and the title side by side, without the icon column of a list row.
@@ -1098,25 +1112,85 @@ extension View {
     }
 }
 
-extension View {
-    /// "onScrollDown", "onScrollUp", or "never". The tab bar minimizes only on iOS.
-    @ViewBuilder func nextTabBarMinimize(_ name: String) -> some View {
-        #if os(iOS)
-        if #available(iOS 26.0, *) {
-            switch name {
-            case "onScrollDown": tabBarMinimizeBehavior(.onScrollDown)
-            case "onScrollUp": tabBarMinimizeBehavior(.onScrollUp)
-            case "never": tabBarMinimizeBehavior(.never)
-            default: tabBarMinimizeBehavior(.automatic)
-            }
-        } else {
-            self
+/// Expands a minimized tab bar when a page changes inside a tab (R3-2). SwiftUI keeps the
+/// minimized state of the previous page after a push or a compact split column change; the
+/// released 0.1.x app shows the next page with the expanded bar. The host sets the minimize
+/// behavior to `.never` for a moment, which expands the bar, and then puts it back.
+@MainActor @Observable final class NextTabBarExpandState {
+    private(set) var expanding = false
+    private var generation = 0
+    func expand() {
+        generation += 1
+        let current = generation
+        expanding = true
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(350))
+            if current == self.generation { self.expanding = false }
         }
-        #else
-        self
-        #endif
     }
 }
+
+private struct NextTabBarExpandKey: EnvironmentKey {
+    static let defaultValue: NextTabBarExpandState? = nil
+}
+
+extension EnvironmentValues {
+    var nextTabBarExpand: NextTabBarExpandState? {
+        get { self[NextTabBarExpandKey.self] }
+        set { self[NextTabBarExpandKey.self] = newValue }
+    }
+}
+
+private struct NextTabBarMinimizeHost: ViewModifier {
+    let name: String
+    @State private var expand = NextTabBarExpandState()
+    func body(content: Content) -> some View {
+        #if os(iOS)
+        if #available(iOS 26.0, *) {
+            // One modifier with a computed value: a branch per value would replace the TabView.
+            content
+                .tabBarMinimizeBehavior(expand.expanding ? .never : Self.behavior(name))
+                .environment(\.nextTabBarExpand, name == "onScrollDown" || name == "onScrollUp" ? expand : nil)
+        } else {
+            content
+        }
+        #else
+        content
+        #endif
+    }
+    #if os(iOS)
+    @available(iOS 26.0, *)
+    static func behavior(_ name: String) -> TabBarMinimizeBehavior {
+        switch name {
+        case "onScrollDown": return .onScrollDown
+        case "onScrollUp": return .onScrollUp
+        case "never": return .never
+        default: return .automatic
+        }
+    }
+    #endif
+}
+
+private struct NextExpandsTabBar<Value: Equatable>: ViewModifier {
+    let value: Value
+    @Environment(\.nextTabBarExpand) private var expand
+    func body(content: Content) -> some View {
+        content.onChange(of: value) { expand?.expand() }
+    }
+}
+
+extension View {
+    /// The tab view's minimize behavior, with the expand request that pages inside its tabs send.
+    func nextTabBarMinimizeHost(_ name: String) -> some View {
+        modifier(NextTabBarMinimizeHost(name: name))
+    }
+
+    /// Expands a minimized tab bar when `value` (a page count or a compact column) changes.
+    func nextExpandsTabBar<Value: Equatable>(on value: Value) -> some View {
+        modifier(NextExpandsTabBar(value: value))
+    }
+}
+
 
 extension View {
     @ViewBuilder
@@ -1135,14 +1209,9 @@ func nextLineLimit(_ value: Double) -> Int? {
 /// Connects a C# focus flag to SwiftUI focus. `requested` moves focus when C# changes it.
 /// A change that the user makes is reported only while `active`, so a field that is being
 /// swapped out (the hidden SecureField while the text shows) does not report a focus loss.
-private struct NextFocusRequest: Equatable {
-    let requested: Bool
-    let active: Bool
-}
-
 private struct NextFocusModifier: ViewModifier {
     let requested: Bool
-    let active: Bool
+    let focusOnAppear: Bool
     let report: (Bool) -> Void
     @FocusState private var focus: Bool
 
@@ -1150,28 +1219,27 @@ private struct NextFocusModifier: ViewModifier {
         content
             .focused($focus)
             .onAppear {
-                if requested && active {
+                guard requested else { return }
+                // A SecureField that comes back after its text was shown does not take focus: a new
+                // secure editing session clears the text on the next keystroke.
+                if focusOnAppear {
                     DispatchQueue.main.async { focus = true }
+                } else {
+                    report(false)
                 }
             }
-            .onChange(of: NextFocusRequest(requested: requested, active: active)) { old, new in
-                // A field that becomes active again (a SecureField after its text is hidden) does not
-                // take focus back: a new secure editing session clears the text on the next keystroke.
-                if new.active && !old.active {
-                    if new.requested { report(false) }
-                    return
-                }
-                if focus != new.requested { focus = new.requested }
+            .onChange(of: requested) { _, new in
+                if focus != new { focus = new }
             }
             .onChange(of: focus) { _, value in
-                if active && value != requested { report(value) }
+                if value != requested { report(value) }
             }
     }
 }
 
 extension View {
-    func nextFocus(_ requested: Bool, active: Bool = true, report: @escaping (Bool) -> Void) -> some View {
-        modifier(NextFocusModifier(requested: requested, active: active, report: report))
+    func nextFocus(_ requested: Bool, focusOnAppear: Bool = true, report: @escaping (Bool) -> Void) -> some View {
+        modifier(NextFocusModifier(requested: requested, focusOnAppear: focusOnAppear, report: report))
     }
 
     /// "password", "newPassword", "oneTimeCode", "username", or "none". Empty leaves the default.

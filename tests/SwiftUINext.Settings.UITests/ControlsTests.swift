@@ -135,6 +135,11 @@ final class ControlsTests: XCTestCase {
         reveal.tap()
         XCTAssertTrue(waitFor { self.label(app, "native.controls.text.state").contains("revealed=True") })
         XCTAssertEqual(el(app, "native.controls.password").value as? String, "secret1")
+        // R4-2: the shown password is one text field; no hidden password field stays in the tree.
+        XCTAssertTrue(waitFor { app.secureTextFields.count == 0 }, "secure fields while revealed: \(app.secureTextFields.count)")
+        // Removing the SecureField must not start "Save Password?".
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        XCTAssertFalse(springboard.buttons["Not Now"].waitForExistence(timeout: 3) || app.buttons["Not Now"].exists, "save password prompt after reveal")
         shot("controls-password-revealed")
         reveal.tap()
         reveal.tap()
@@ -143,7 +148,6 @@ final class ControlsTests: XCTestCase {
         // Hiding must not refocus the SecureField: a new secure editing session clears the text on the next key.
         XCTAssertTrue(waitFor { (field.value(forKey: "hasKeyboardFocus") as? Bool) != true }, "secure field refocused")
         // The next tap must reach the app, not a "Save Password?" prompt.
-        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         el(app, "native.controls.focus.clear").tap()
         XCTAssertFalse(springboard.buttons["Not Now"].exists)
         XCTAssertFalse(app.buttons["Not Now"].exists)
