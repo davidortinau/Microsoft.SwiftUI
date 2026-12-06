@@ -112,4 +112,44 @@ final class Parity25Tests: XCTestCase {
         shot("p25-settings-back-minimized")
         XCTAssertTrue(collapsed(app, "Settings"), "Back to the list keeps the minimized bar")
     }
+
+    /// R8-2 (app path): Library > Vocabulary > word > Back. The pushed editor hides the tab bar.
+    func test5BackFromTabBarHiddenPageKeepsMinimizedBar() {
+        let app = launch()
+        tab(app, "Study").tap()
+        XCTAssertTrue(el(app, "native.p25.study.p1").waitForExistence(timeout: 5))
+        let open = el(app, "native.p25.study.openHidden")
+        for _ in 0..<8 where !(open.exists && open.isHittable) { app.swipeUp() }
+        XCTAssertTrue(minimize(app, "Study") || collapsed(app, "Study"), "the bar minimizes on the list")
+        XCTAssertTrue(open.isHittable)
+        open.tap()
+        XCTAssertTrue(el(app, "native.p25.hidden.status").waitForExistence(timeout: 5))
+        XCTAssertTrue(waitFor(3) { !app.tabBars.firstMatch.exists || !app.tabBars.firstMatch.isHittable }, "the editor hides the bar")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(waitFor(5) { !el(app, "native.p25.hidden.status").exists && el(app, "native.p25.study.p1").exists })
+        RunLoop.current.run(until: Date().addingTimeInterval(1.0))
+        print("P25_TABS hidden back: study.value=\(tab(app, "Study").value as? String ?? "") buttons=\(app.tabBars.firstMatch.buttons.count)")
+        shot("p25-hidden-back")
+        XCTAssertTrue(collapsed(app, "Study"), "Back from a page that hides the bar keeps the minimized bar")
+    }
+
+    /// R8-11: an outer Toolbar item (the app's Sam entry) follows the items of the page it wraps.
+    func test6OuterToolbarItemFollowsPageItems() {
+        let app = launch()
+        tab(app, "Study").tap()
+        let open = el(app, "native.p25.study.openHidden")
+        for _ in 0..<8 where !(open.exists && open.isHittable) { app.swipeUp() }
+        open.tap()
+        XCTAssertTrue(el(app, "native.p25.hidden.status").waitForExistence(timeout: 5))
+        let ask = el(app, "native.p25.hidden.ask"), delete = el(app, "native.p25.hidden.delete"), save = el(app, "native.p25.hidden.save")
+        XCTAssertTrue(ask.waitForExistence(timeout: 3) && delete.exists && save.exists)
+        RunLoop.current.run(until: Date().addingTimeInterval(0.5))
+        print("R811 ask label=\(ask.label) value=\(ask.value as? String ?? "-")")
+        print("R811 x: delete=\(delete.frame.minX) save=\(save.frame.minX) ask=\(ask.frame.minX)")
+        shot("p25-r811-toolbar-order")
+        XCTAssertLessThan(delete.frame.minX, save.frame.minX, "the page items keep their order")
+        XCTAssertLessThan(save.frame.minX, ask.frame.minX, "the outer item follows the page items")
+        XCTAssertTrue(ask.isHittable, "the overlay toolbar item still takes taps")
+        XCTAssertEqual(ask.value as? String, "3 items", "ActionButton.BadgeCount shows a count badge")
+    }
 }

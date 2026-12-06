@@ -1053,6 +1053,7 @@ struct NextPageModifier: ViewModifier {
         // page) keeps the system bar material and does not override the page's own settings.
         content
             .nextIf(hidesTabBar) { $0.toolbarVisibility(.hidden, for: .tabBar) }
+            .modifier(NextReportsHiddenTabBar(hides: hidesTabBar))
             .nextIf(navigation != nil) { $0.toolbarBackground(navigation ?? .clear, for: .navigationBar) }
             .nextIf(!page.navigationBarColorScheme.isEmpty) {
                 $0.toolbarColorScheme(nextScheme(page.navigationBarColorScheme), for: .navigationBar)
@@ -1116,17 +1117,50 @@ extension View {
 /// minimized state of the previous page after a push or a compact split column change; the
 /// released 0.1.x app shows the next page with the expanded bar. The host sets the minimize
 /// behavior to `.never` for a moment, which expands the bar, and then puts it back.
+///
+/// A pushed page that hides the tab bar (R8-2, the app's word editor) does not expand it: the bar
+/// is not visible on that page, and an expand would show the expanded bar after Back, where the
+/// released app keeps the minimized bar. The expand waits a moment, so that the pushed page can
+/// report that it hides the bar first.
 @MainActor @Observable final class NextTabBarExpandState {
     private(set) var expanding = false
     private var generation = 0
+    @ObservationIgnored private var hidingPages = 0
+    /// True only for the scroll minimize behaviors. The state object stays in the environment for
+    /// every behavior, so the hidden-page count stays balanced when the behavior changes.
+    @ObservationIgnored var enabled = false
     func expand() {
+        guard enabled else { return }
         generation += 1
         let current = generation
-        expanding = true
         Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(80))
+            guard current == self.generation, self.hidingPages == 0 else { return }
+            self.expanding = true
             try? await Task.sleep(for: .milliseconds(350))
             if current == self.generation { self.expanding = false }
         }
+    }
+    func pageHidesBar(_ hides: Bool) {
+        hidingPages = max(0, hidingPages + (hides ? 1 : -1))
+    }
+}
+
+/// Tells the tab view's expand state while a page that hides the tab bar is on screen.
+private struct NextReportsHiddenTabBar: ViewModifier {
+    let hides: Bool
+    @Environment(\.nextTabBarExpand) private var expand
+    @State private var reported = false
+    func body(content: Content) -> some View {
+        content
+            .onAppear { set(hides) }
+            .onDisappear { set(false) }
+            .onChange(of: hides) { _, new in set(new) }
+    }
+    private func set(_ value: Bool) {
+        guard value != reported else { return }
+        reported = value
+        expand?.pageHidesBar(value)
     }
 }
 
@@ -1148,9 +1182,10 @@ private struct NextTabBarMinimizeHost: ViewModifier {
         #if os(iOS)
         if #available(iOS 26.0, *) {
             // One modifier with a computed value: a branch per value would replace the TabView.
+            let _ = expand.enabled = name == "onScrollDown" || name == "onScrollUp"
             content
                 .tabBarMinimizeBehavior(expand.expanding ? .never : Self.behavior(name))
-                .environment(\.nextTabBarExpand, name == "onScrollDown" || name == "onScrollUp" ? expand : nil)
+                .environment(\.nextTabBarExpand, expand)
         } else {
             content
         }

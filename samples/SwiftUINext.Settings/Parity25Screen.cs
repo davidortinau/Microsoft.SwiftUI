@@ -15,6 +15,7 @@ internal sealed class Parity25Screen : Component
     private string _column;
     private string _page;
     private bool _pushed;
+    private bool _hiddenPushed;
     private string _last;
 
     public Parity25Screen()
@@ -23,6 +24,7 @@ internal sealed class Parity25Screen : Component
         _column = "sidebar";
         _page = "";
         _pushed = false;
+        _hiddenPushed = false;
         _last = "none";
     }
 
@@ -53,8 +55,8 @@ internal sealed class Parity25Screen : Component
                     new NavigationStack("native.p25.study.stack")
                     {
                         Children = [StudyPage()],
-                        Path = _pushed ? [PushedPage()] : [],
-                        PathChanged = count => SetState(() => { if (count == 0) _pushed = false; Log("path:" + count); }),
+                        Path = _pushed ? [PushedPage()] : _hiddenPushed ? [HiddenPage()] : [],
+                        PathChanged = count => SetState(() => { if (count == 0) { _pushed = false; _hiddenPushed = false; } Log("path:" + count); }),
                     },
                 ],
             },
@@ -125,7 +127,45 @@ internal sealed class Parity25Screen : Component
                 Action = () => SetState(() => { _pushed = true; Log("open:pushed"); }),
                 Children = [new Text("native.p25.study.open.title") { Value = "Open" }],
             },
+            new Button("native.p25.study.openHidden")
+            {
+                Style = "bordered",
+                Action = () => SetState(() => { _hiddenPushed = true; Log("open:hidden"); }),
+                Children = [new Text("native.p25.study.openHidden.title") { Value = "Open editor" }],
+            },
         ],
+    };
+
+    // R8-2 (app path): the Vocabulary word editor hides the tab bar, and an outer Toolbar wraps it.
+    // R8-11: the outer Toolbar (the app's Sam entry) wraps a page with its own toolbar items;
+    // the outer item follows the page items, as the released 0.1.x app shows it.
+    private Element HiddenPage() => new Toolbar("native.p25.hidden.toolbar")
+    {
+        ItemsFollowContent = true,
+        Children =
+        [
+            new Toolbar("native.p25.hidden.pageToolbar")
+            {
+                Children =
+                [
+                    new Form("native.p25.hidden")
+                    {
+                        Title = "Editor",
+                        TitleDisplayMode = "inline",
+                        TabBarHidden = true,
+                        Children = [new Section("native.p25.hidden.body") { Children = [new Caption("native.p25.hidden.status") { Value = "hidden" }] }],
+                    },
+                    BarItem("native.p25.hidden.delete", "trash", "Delete"),
+                    BarItem("native.p25.hidden.save", "checkmark", "Save"),
+                ],
+            },
+            BarItem("native.p25.hidden.ask", "bubble.left.and.bubble.right", "Ask", badge: 3),
+        ],
+    };
+
+    private ToolbarItem BarItem(string key, string symbol, string text, double badge = 0) => new(key + ".item")
+    {
+        Children = [new ActionButton(key) { Symbol = symbol, AccessibilityText = text, BadgeCount = badge, Action = () => Log("bar:" + text) }],
     };
 
     private Element PushedPage() => new Scroll("native.p25.pushed")

@@ -598,6 +598,7 @@ public static class NextDefaults
     public static double ActionButtonLineLimit => 0.0;
     public static double ActionButtonLineHeight => 0.0;
     public static string ActionButtonImageScale => "";
+    public static double ActionButtonBadgeCount => 0.0;
     public static string ActionButtonAccessibilityText => "";
     public static bool ActionButtonAccessibilitySelected => false;
     public static bool ActionButtonAccessibilityHidden => false;
@@ -940,6 +941,7 @@ public static class NextDefaults
     public static bool ToolbarItemDoubleTapEnabled => false;
     public static string ToolbarItemDoubleTapActionName => "";
     public static bool ToolbarItemHiddenInCompactWidth => false;
+    public static bool ToolbarItemsFollowContent => false;
     public static string ToolbarAccessibilityText => "";
     public static bool ToolbarAccessibilitySelected => false;
     public static bool ToolbarAccessibilityHidden => false;
@@ -5550,6 +5552,11 @@ public sealed class ActionButton : Element
     /// Symbol.imageScale. Empty keeps the default scale.
     /// </summary>
     public string ImageScale { get; init; } = NextDefaults.ActionButtonImageScale;
+    /// <summary>
+    /// A count badge on the button (for example a toolbar entry with unread notices), as the 0.1.x
+    /// button .badge(count) does. 0 shows no badge.
+    /// </summary>
+    public double BadgeCount { get; init; } = NextDefaults.ActionButtonBadgeCount;
     public string AccessibilityText { get; init; } = NextDefaults.ActionButtonAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.ActionButtonAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.ActionButtonAccessibilityHidden;
@@ -5698,6 +5705,11 @@ public sealed class ActionButton : Element
         {
             native.ImageScale = ImageScale;
             changed.Add("imageScale");
+        }
+        if (old is null || old.BadgeCount != BadgeCount)
+        {
+            native.BadgeCount = BadgeCount;
+            changed.Add("badgeCount");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -8078,6 +8090,13 @@ public sealed class Toolbar : Element
 {
     public Toolbar(string key) : base(key) { }
 
+    /// <summary>
+    /// Puts this toolbar's items after the toolbar items of its content. SwiftUI puts the items of an
+    /// outer toolbar modifier before the items of the content it wraps; with this value the items are
+    /// attached to an overlay of the content, as the 0.1.x Views.Overlay(page, Views.Toolbar(...))
+    /// composition does, so they come after the content's items.
+    /// </summary>
+    public bool ItemsFollowContent { get; init; } = NextDefaults.ToolbarItemsFollowContent;
     public string AccessibilityText { get; init; } = NextDefaults.ToolbarAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.ToolbarAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.ToolbarAccessibilityHidden;
@@ -8113,6 +8132,11 @@ public sealed class Toolbar : Element
     {
         var native = (NXTToolbar)node;
         var old = previous as Toolbar;
+        if (old is null || old.ItemsFollowContent != ItemsFollowContent)
+        {
+            native.ItemsFollowContent = ItemsFollowContent;
+            changed.Add("itemsFollowContent");
+        }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
             native.AccessibilityText = AccessibilityText;

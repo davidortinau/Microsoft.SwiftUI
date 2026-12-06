@@ -1927,6 +1927,7 @@ public final class NXTActionButton: NXTNode, NextCommonModel, NextBoxModel, Next
     @objc public var lineLimit: Double = 0.0
     @objc public var lineHeight: Double = 0.0
     @objc public var imageScale: String = ""
+    @objc public var badgeCount: Double = 0.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -2026,6 +2027,8 @@ private struct NXTActionButtonView: View {
         .nextControlSize(model.controlSize)
         .nextTint(palette.color(model.tintLight, model.tintDark, scheme))
         .disabled(!model.isEnabled)
+        // Always applied, so a count that crosses 0 changes the badge and not the button's identity.
+        .badge(model.badgeCount > 0 ? Int(min(model.badgeCount, 99_999)) : 0)
         .accessibilityIdentifier(model.key)
     }
 }
@@ -3315,6 +3318,7 @@ private struct NXTToolbarItemView: View {
 @objc(NXTToolbar)
 @Observable
 public final class NXTToolbar: NXTNode, NextCommonModel {
+    @objc public var itemsFollowContent: Bool = false
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -3397,6 +3401,16 @@ private struct NXTToolbarView: View {
     #else
     private var items: [NXTToolbarItem] { model.children.dropFirst().compactMap { $0 as? NXTToolbarItem } }
     #endif
+    @ToolbarContentBuilder private var bar: some ToolbarContent {
+        // Node identity (NSObject equality is object identity), not the key: SwiftUI keeps a bar
+        // button with its action closure, so an item that is removed and added again with the same
+        // key must get a new button for the new node. A patched item keeps the same node.
+        ForEach(items, id: \.self) { item in
+            ToolbarItem(placement: nextToolbarPlacement(item.placement)) {
+                nextRender(item)
+            }
+        }
+    }
     var body: some View {
         Group {
             if let root = model.children.first {
@@ -3405,16 +3419,9 @@ private struct NXTToolbarView: View {
                 Color.clear
             }
         }
-        .toolbar {
-            // Node identity (NSObject equality is object identity), not the key: SwiftUI keeps a bar
-            // button with its action closure, so an item that is removed and added again with the same
-            // key must get a new button for the new node. A patched item keeps the same node.
-            ForEach(items, id: \.self) { item in
-                ToolbarItem(placement: nextToolbarPlacement(item.placement)) {
-                    nextRender(item)
-                }
-            }
-        }
+        // R8-11: an overlay is a descendant of the content, so its toolbar items follow the content's items.
+        .nextIf(!model.itemsFollowContent) { $0.toolbar { bar } }
+        .nextIf(model.itemsFollowContent) { $0.overlay { Color.clear.allowsHitTesting(false).toolbar { bar } } }
     }
 }
 

@@ -2222,6 +2222,9 @@ interface NXTActionButton
     [Export("imageScale")]
     string ImageScale { get; set; }
 
+    [Export("badgeCount")]
+    double BadgeCount { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -3503,6 +3506,9 @@ interface NXTToolbarItem
 [DisableDefaultCtor]
 interface NXTToolbar
 {
+    [Export("itemsFollowContent")]
+    bool ItemsFollowContent { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
