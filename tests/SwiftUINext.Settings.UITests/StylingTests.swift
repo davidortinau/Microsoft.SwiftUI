@@ -1,0 +1,118 @@
+import XCTest
+
+// The SentenceStudio theme system in the -NextScreen styling sample: grouped form colors, theme fonts,
+// surface cards, Bootstrap buttons, circles in a grid, symbol colors, placeholders, and a live theme switch.
+final class StylingTests: XCTestCase {
+    private func shot(_ name: String) {
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = name; a.lifetime = .keepAlways; add(a)
+    }
+
+    private func launch(_ theme: String) -> XCUIApplication {
+        continueAfterFailure = false
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "styling", "-NextTheme", theme])
+        XCTAssertTrue(NextShell.element(app, "native.styling.form.notes").waitForExistence(timeout: 15))
+        return app
+    }
+
+    private func el(_ app: XCUIApplication, _ id: String) -> XCUIElement { NextShell.element(app, id) }
+
+    private func waitFor(_ timeout: TimeInterval = 5, _ condition: () -> Bool) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if condition() { return true }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        }
+        return condition()
+    }
+
+    private func tab(_ app: XCUIApplication, _ title: String) -> XCUIElement {
+        app.tabBars.buttons[title].firstMatch
+    }
+
+    private func themeShots(_ theme: String) {
+        let app = launch(theme)
+        shot("styling-\(theme)-form")
+        NextShell.tap(tab(app, "Cards"))
+        XCTAssertTrue(el(app, "native.styling.button.primary").waitForExistence(timeout: 5))
+        shot("styling-\(theme)-cards")
+        XCTAssertFalse(el(app, "native.styling.button.disabled").isEnabled)
+        NextShell.tap(el(app, "native.styling.button.primary"))
+        XCTAssertTrue(waitFor { self.el(app, "native.styling.button.taps").label == "Taps: 1" })
+        app.swipeUp(velocity: .slow)
+        XCTAssertTrue(el(app, "native.styling.swatch.vapor").waitForExistence(timeout: 5))
+        shot("styling-\(theme)-cards-swatches")
+    }
+
+    func test1SeoulPopDark() { themeShots("seoul-pop") }
+    func test2SketchyLight() { themeShots("sketchy") }
+    func test3Vapor() { themeShots("vapor") }
+
+    func test4TabItemsAreAccessible() {
+        let app = launch("seoul-pop")
+        for title in ["Form", "Cards", "Sam"] {
+            XCTAssertTrue(tab(app, title).exists, "tab \(title)")
+        }
+    }
+
+    // The theme changes while the screen runs. The typed text stays, so the field node is not created again.
+    func test5LiveThemeSwitchKeepsState() {
+        let app = launch("seoul-pop")
+        let notes = el(app, "native.styling.form.notes")
+        NextShell.tap(notes)
+        notes.typeText("Keep me")
+        XCTAssertTrue(waitFor { (notes.value as? String) == "Keep me" }, "\(String(describing: notes.value))")
+        shot("styling-switch-0-seoul-pop")
+        let picker = el(app, "native.styling.form.theme.picker")
+        NextShell.tap(picker.buttons["Sketchy"].firstMatch)
+        XCTAssertTrue(waitFor { picker.buttons["Sketchy"].firstMatch.isSelected })
+        shot("styling-switch-1-sketchy")
+        XCTAssertEqual(notes.value as? String, "Keep me")
+        NextShell.tap(picker.buttons["Vapor"].firstMatch)
+        XCTAssertTrue(waitFor { picker.buttons["Vapor"].firstMatch.isSelected })
+        shot("styling-switch-2-vapor")
+        // The keyboard is still up: the focused field survived two theme changes.
+        XCTAssertEqual(notes.value as? String, "Keep me")
+        XCTAssertTrue(app.keyboards.firstMatch.exists)
+    }
+
+    // A changed root key logs NEXT_RENDER_ERROR and keeps the tree; the app stays alive and renders again.
+    // The sheet content gets the box padding from the Sheet node.
+    func test6RootKeyProbeAndSheetPadding() {
+        let app = launch("seoul-pop")
+        NextShell.tap(tab(app, "Cards"))
+        let probe = el(app, "native.styling.root.probe")
+        XCTAssertTrue(probe.waitForExistence(timeout: 5))
+        if !probe.isHittable { app.swipeUp() }
+        NextShell.tap(probe)
+        XCTAssertTrue(waitFor { self.el(app, "native.styling.root.probes").label == "Probes: 1" })
+        XCTAssertEqual(app.state, .runningForeground)
+        NextShell.tap(el(app, "native.styling.sheet.open"))
+        let title = el(app, "native.styling.sheet.title")
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        let content = el(app, "native.styling.sheet.content")
+        print("STYLING_SHEET content=\(content.frame) title=\(title.frame) window=\(app.windows.firstMatch.frame)")
+        shot("styling-sheet-padding")
+        // The container frame includes the padding; the text inside it must start 24 points in.
+        // XCUITest reports the medium sheet at 0.96 scale, so 24 points read as about 23.
+        XCTAssertGreaterThanOrEqual(title.frame.minX - content.frame.minX, 22)
+        XCTAssertGreaterThanOrEqual(title.frame.minY - content.frame.minY, 22)
+    }
+
+    // The tab bar minimizes on scroll down. iOS then shows only the selected tab (collapsed) and the search
+    // tab, so the first tap expands the bar and the second tap selects. The released app behaves the same.
+    func test7TabTapWhenMinimized() {
+        let app = launch("seoul-pop")
+        NextShell.tap(tab(app, "Cards"))
+        XCTAssertTrue(el(app, "native.styling.button.primary").waitForExistence(timeout: 5))
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+        start.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)))
+        let collapsed = tab(app, "Cards")
+        XCTAssertTrue(waitFor { (collapsed.value as? String ?? "").contains("Collapsed") }, "the bar minimizes on scroll down")
+        XCTAssertFalse(tab(app, "Form").exists, "other tabs are hidden while minimized")
+        XCTAssertTrue(tab(app, "Sam").exists, "the search tab stays")
+        shot("styling-tabs-minimized")
+        NextShell.selectTab(app, "Form")
+        XCTAssertTrue(el(app, "native.styling.form.notes").waitForExistence(timeout: 5), "Form is selected")
+        shot("styling-tabs-after-select")
+    }
+}
