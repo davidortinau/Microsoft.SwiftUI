@@ -166,6 +166,16 @@ internal sealed class Parity24Screen : Component
                             },
                         ],
                     },
+                    // F-27: LineHeight sets the height of one line too (0.1.x lineHeight(.multiple)).
+                    new HStack("native.p24.lines")
+                    {
+                        Spacing = 12,
+                        Children =
+                        [
+                            new StyledText("native.p24.line.normal") { Value = "Line", Size = 17 },
+                            new StyledText("native.p24.line.tall") { Value = "Tall", Size = 17, LineHeight = 2 },
+                        ],
+                    },
                 ],
             },
         ],

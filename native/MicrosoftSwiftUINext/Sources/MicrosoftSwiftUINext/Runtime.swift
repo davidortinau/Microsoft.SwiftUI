@@ -206,6 +206,20 @@ extension View {
     @ViewBuilder func nextTint(_ color: Color?) -> some View {
         if let color { tint(color) } else { self }
     }
+
+    /// A line height as a multiple of the font size, as the 0.1.x shim does (`msuLineHeight`).
+    /// iOS 26 sets the height of every line; earlier systems add the extra space between lines.
+    @ViewBuilder func nextLineHeight(_ multiple: Double, points: Double) -> some View {
+        if multiple > 0 {
+            if #available(iOS 26.0, macOS 26.0, *) {
+                lineHeight(.multiple(factor: multiple))
+            } else {
+                lineSpacing(max(0, (multiple - 1) * points))
+            }
+        } else {
+            self
+        }
+    }
 }
 
 /// The symbol and the title side by side, without the icon column of a list row.

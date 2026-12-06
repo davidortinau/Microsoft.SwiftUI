@@ -2756,7 +2756,7 @@ private struct NXTStyledTextView: View {
             .font(font)
             .strikethrough(model.strikethrough)
             .underline(model.underline)
-            .lineSpacing(model.size > 0 && model.lineHeight > 1 ? points * (model.lineHeight - 1) : 0)
+            .nextLineHeight(model.size > 0 ? model.lineHeight : 0, points: points)
             .nextForeground(palette.color(model.colorLight, model.colorDark, scheme))
             .lineLimit(nextLineLimit(model.lineLimit))
             .truncationMode(.tail)

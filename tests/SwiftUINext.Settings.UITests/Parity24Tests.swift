@@ -167,4 +167,14 @@ final class Parity24Tests: XCTestCase {
         XCTAssertGreaterThan(greenWhite, 1000, "the tint fills the button")
         shot("p24-scale-foreground")
     }
+
+    func test7LineHeightSetsOneLine() {
+        let app = launch()
+        let normal = el(app, "native.p24.line.normal")
+        let tall = el(app, "native.p24.line.tall")
+        XCTAssertTrue(tall.waitForExistence(timeout: 5))
+        print("P24_LINES normal=\(normal.frame) tall=\(tall.frame)")
+        XCTAssertGreaterThan(tall.frame.height, normal.frame.height * 1.5, "LineHeight 2 makes one line taller")
+        shot("p24-line-height")
+    }
 }

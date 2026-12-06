@@ -6795,6 +6795,11 @@ public sealed class StyledText : Element
     public string Value { get; init; } = NextDefaults.StyledTextValue;
     public double Size { get; init; } = NextDefaults.StyledTextSize;
     public double Weight { get; init; } = NextDefaults.StyledTextWeight;
+    /// <summary>
+    /// The line height as a multiple of the font size (the source LineHeight). It sets the height of
+    /// every line, the first line too. 0 keeps the font's line height. It applies only when Size is
+    /// set.
+    /// </summary>
     public double LineHeight { get; init; } = NextDefaults.StyledTextLineHeight;
     public string FontName { get; init; } = NextDefaults.StyledTextFontName;
     public string ColorLight { get; init; } = NextDefaults.StyledTextColorLight;

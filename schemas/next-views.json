@@ -2402,7 +2402,8 @@
         {
           "name": "lineHeight",
           "type": "double",
-          "default": 0.0
+          "default": 0.0,
+          "doc": "The line height as a multiple of the font size (the source LineHeight). It sets the height of every line, the first line too. 0 keeps the font's line height. It applies only when Size is set."
         },
         {
           "name": "fontName",
@@ -2465,7 +2466,7 @@
         "    .font(font)",
         "    .strikethrough(model.strikethrough)",
         "    .underline(model.underline)",
-        "    .lineSpacing(model.size > 0 && model.lineHeight > 1 ? points * (model.lineHeight - 1) : 0)",
+        "    .nextLineHeight(model.size > 0 ? model.lineHeight : 0, points: points)",
         "    .nextForeground(palette.color(model.colorLight, model.colorDark, scheme))",
         "    .lineLimit(nextLineLimit(model.lineLimit))",
         "    .truncationMode(.tail)",
