@@ -141,6 +141,14 @@ public static class Program
             GC.KeepAlive(p26);
             return;
         }
+        // -NextScreen p27rowtap shows a main button in its own Form row (R8-18).
+        if (screen15 is "p27rowtap")
+        {
+            var p27 = new Parity27Screen();
+            NextApplication.Run(p27.Root);
+            GC.KeepAlive(p27);
+            return;
+        }
         // -NextScreen p25tabs shows a page opened after the tab bar minimized (R3-2).
         if (screen15 is "p25tabs")
         {

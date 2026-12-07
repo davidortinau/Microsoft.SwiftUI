@@ -717,6 +717,11 @@ struct NextBoxModifier: ViewModifier {
     /// A square fill is a background color (the 0.1.x bridge `background(fill)`): it goes under
     /// the bars and the home indicator that the box touches. Rounded fills stay in the safe area.
     var edgeFill = false
+    /// The box takes taps in its whole shape. A layout Surface does not (R8-18): a full-width hit
+    /// shape around a button in a Form row takes the tap at the button's activation point (the row
+    /// center, used by VoiceOver and XCUIElement.tap()), so the button does not run. The 0.1.x
+    /// bridge HStack has no hit shape. Button labels (cards, chips) set their own hit shape.
+    var hitShape = true
     @Environment(\.colorScheme) private var scheme
     @Environment(\.nextPalette) private var palette
 
@@ -744,7 +749,7 @@ struct NextBoxModifier: ViewModifier {
                 shape.strokeBorder(border ?? palette.color(box.borderLight, box.borderDark, scheme) ?? .clear,
                                    lineWidth: max(0, box.borderWidth))
             }
-            .contentShape(shape)
+            .nextIf(hitShape) { $0.contentShape(shape) }
             // MaxWidth with FlexibleWidth: the box is as wide as offered up to MaxWidth, and that
             // box is placed at the alignment in the full width (a centered column).
             .frame(maxWidth: box.maxWidth > 0 && box.flexibleWidth ? .infinity : nil,
@@ -816,8 +821,8 @@ struct NextWidthCapLayout: Layout {
 }
 
 extension View {
-    func nextBox(_ box: NextBoxModel, edgeFill: Bool = false) -> some View {
-        modifier(NextBoxModifier(box: box, edgeFill: edgeFill))
+    func nextBox(_ box: NextBoxModel, edgeFill: Bool = false, hitShape: Bool = true) -> some View {
+        modifier(NextBoxModifier(box: box, edgeFill: edgeFill, hitShape: hitShape))
     }
 }
 

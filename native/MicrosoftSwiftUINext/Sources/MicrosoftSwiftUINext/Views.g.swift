@@ -3571,7 +3571,8 @@ private struct NXTSurfaceView: View {
         }
         // An untitled square Surface fill is a background color: it goes under the bars and the home
         // indicator it touches. A titled Surface uses the page fill below, so the fill is drawn once.
-        .nextBox(model, edgeFill: model.title.isEmpty)
+        // Only a double-tap Surface takes taps in its whole box; other Surfaces do not take the tap at a button's activation point (R8-18).
+        .nextBox(model, edgeFill: model.title.isEmpty, hitShape: model.doubleTapEnabled)
         // A titled Surface is a page: its fill goes under the navigation bar and the home indicator.
         .modifier(NextPageFillModifier(box: model, active: !model.title.isEmpty))
         // A titled Surface is a page that does not scroll (VStack { ... }.navigationTitle), so

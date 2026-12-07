@@ -85,9 +85,10 @@ final class Parity17Tests: XCTestCase {
     }
 
     /// The Matching row: a Button and an empty Surface with AccessibilityHidden, both flexible.
-    /// Reproduced, not fixed: XCUI reports the whole row as the Button frame when its sibling has
-    /// AccessibilityHidden (rows tile0, b, c, d), and the frame stays after the cell becomes a Button.
-    /// The same row without AccessibilityHidden (row a) reports the Button half. VoiceOver is not verified.
+    /// Up to .32, XCUI reported the whole row as the Button frame when its sibling had
+    /// AccessibilityHidden (rows tile0, b, c, d), and the frame stayed after the cell became a Button.
+    /// Fixed in .33 by R8-18: a Surface without a double tap has no full-box hit shape. Each Button
+    /// now reports its own half, as row a does. VoiceOver is not verified.
     func test4ButtonFrameBesideHiddenSurface() {
         continueAfterFailure = true
         let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p17a11y"])
@@ -99,9 +100,7 @@ final class Parity17Tests: XCTestCase {
         for id in ["native.p17.tile0", "native.p17.b.tile", "native.p17.c.tile", "native.p17.d.tile"] {
             let frame = el(app, id).frame
             print("P17_A11Y \(id)=\(frame)")
-            XCTExpectFailure("Button frame beside an AccessibilityHidden sibling is the row frame") {
-                XCTAssertLessThan(frame.width, half, "\(id): \(frame)")
-            }
+            XCTAssertLessThan(frame.width, half, "\(id): \(frame)")
         }
         shot("p17-a11y-before")
         el(app, "native.p17.reveal").tap()
@@ -109,9 +108,7 @@ final class Parity17Tests: XCTestCase {
         XCTAssertTrue(tile1.waitForExistence(timeout: 5))
         print("P17_A11Y after tile0=\(tile.frame) tile1=\(tile1.frame)")
         XCTAssertLessThan(tile1.frame.width, half, "tile1: \(tile1.frame)")
-        XCTExpectFailure("The row frame stays after the hidden cell becomes a Button") {
-            XCTAssertLessThan(tile.frame.width, half, "after: \(tile.frame)")
-        }
+        XCTAssertLessThan(tile.frame.width, half, "after: \(tile.frame)")
         tile1.tap()
         XCTAssertEqual(el(app, "native.p17.status").label, "taps=1", "a tap on tile1 hits tile1")
         shot("p17-a11y-after")
