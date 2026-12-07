@@ -245,9 +245,9 @@ internal sealed partial class SettingsScreen : Component
             {
                 Children =
                 [
+                    // The SwiftUI default style: a .plain button takes taps only on its drawn label.
                     new Button("native.settings.quiz.open")
                     {
-                        Style = "plain",
                         Action = Open,
                         Children = [new HStack("native.settings.quiz.open.row") { Children = [new Text("native.settings.quiz.open.title") { Value = "Voice & Quiz" }, new Spacer("native.settings.quiz.open.spacer"), new Symbol("native.settings.quiz.open.chevron") { Name = "chevron.right" }] }],
                     },

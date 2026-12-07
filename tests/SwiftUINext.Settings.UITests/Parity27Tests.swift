@@ -60,7 +60,7 @@ final class Parity27Tests: XCTestCase {
     func test2TapOnThePillTriggersTheButton() {
         let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p27rowtap"])
         _ = row(app)
-        // The pill starts at the leading edge of the row Surface (x 32-106 in the app).
+        // The pill starts at the leading edge of the row Surface (measured: x 32, width 76).
         let surface = el(app, "native.p27.submit.row").frame
         app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: surface.minX + 24, dy: surface.midY)).tap()
         XCTAssertTrue(taps(app, 1), "a tap on the pill triggers the button")
@@ -86,8 +86,8 @@ final class Parity27Tests: XCTestCase {
         XCTAssertTrue(taps(app, 1), "positive control: the button works after the empty-area taps")
     }
 
-    /// Scope control: a row with two buttons has no single row action, so a tap on the empty area
-    /// beside the buttons presses neither. Each button still works on its own.
+    /// A row with two buttons: a tap on the empty area beside the buttons presses neither, as in a
+    /// plain SwiftUI Form. Each button still works on its own.
     func test4RowWithTwoButtonsKeepsEmptyAreaInert() {
         let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p27rowtap"])
         let pair = el(app, "native.p27.pair.row")

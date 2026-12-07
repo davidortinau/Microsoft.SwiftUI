@@ -97,7 +97,8 @@ internal sealed class BeansScreen : Component
         var id = bean.Id;
         return new Button($"beans.item.{id}")
         {
-            Style = "plain",
+            // The SwiftUI default (automatic) style: the whole List row takes the tap. A .plain button
+            // takes taps only on its drawn label, not over the Spacer (plain SwiftUI probe: 0).
             Action = () => OpenBean(id),
             Children =
             [

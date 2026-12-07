@@ -87,8 +87,8 @@ final class Parity17Tests: XCTestCase {
     /// The Matching row: a Button and an empty Surface with AccessibilityHidden, both flexible.
     /// Up to .32, XCUI reported the whole row as the Button frame when its sibling had
     /// AccessibilityHidden (rows tile0, b, c, d), and the frame stayed after the cell became a Button.
-    /// Fixed in .33 by R8-18: a Surface without a double tap has no full-box hit shape. Each Button
-    /// now reports its own half, as row a does. VoiceOver is not verified.
+    /// Since .33 a Surface without a double tap has no full-box hit shape, and .35 removed the last
+    /// added hit shapes. Each Button reports its own half, as row a does. VoiceOver is not verified.
     func test4ButtonFrameBesideHiddenSurface() {
         continueAfterFailure = true
         let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p17a11y"])

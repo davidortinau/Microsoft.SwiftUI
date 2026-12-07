@@ -1,0 +1,37 @@
+name: PlainProbe
+options:
+  bundleIdPrefix: com.microsoft.plainprobe
+  deploymentTarget:
+    iOS: "18.0"
+targets:
+  PlainProbe:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
+        PRODUCT_BUNDLE_IDENTIFIER: com.microsoft.plainprobe
+  PlainProbeTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: PlainProbe
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
+        TEST_TARGET_NAME: PlainProbe
+schemes:
+  PlainProbe:
+    build:
+      targets:
+        PlainProbe: all
+        PlainProbeTests: [test]
+    test:
+      targets: [PlainProbeTests]

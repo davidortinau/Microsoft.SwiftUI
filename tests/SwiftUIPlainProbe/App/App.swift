@@ -1,0 +1,305 @@
+import SwiftUI
+
+// Plain SwiftUI controls for the Next runtime probes (no bridge, no extra modifiers).
+// -Probe rowtap | ids | idsplain | split | toolbar | hit | seg | spell | tile | listrow | order
+@main
+struct PlainProbeApp: App {
+    var body: some Scene {
+        WindowGroup { Root(mode: UserDefaults.standard.string(forKey: "Probe") ?? "rowtap") }
+    }
+}
+
+struct Root: View {
+    let mode: String
+    @State private var taps = 0
+    @State private var last = "none"
+    @State private var answer = ""
+    @State private var today = true
+    @State private var emailA = ""
+    @State private var emailB = ""
+    @FocusState private var focus: Int?
+
+    var body: some View {
+        switch mode {
+        case "ids": ids(tagged: true)
+        case "idsplain": ids(tagged: false)
+        case "split": split
+        case "toolbar": toolbar
+        case "hit": hit
+        case "seg": seg
+        case "spell": spell
+        case "tile": tile
+        case "order": order
+        case "listrow": listRow
+        default: rowTap
+        }
+    }
+
+    // The Parity27 Form rows: a centred flexible-width borderedProminent button with no row
+    // background, a row with two buttons, and a label beside a bordered button.
+    var rowTap: some View {
+        NavigationStack {
+            Form {
+                Section { Text("Taps: \(taps)").accessibilityIdentifier("p.taps") }
+                Section {
+                    HStack {
+                        Button("Submit") { taps += 1 }
+                            .buttonStyle(.borderedProminent)
+                            .accessibilityIdentifier("p.submit")
+                    }
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .listRowBackground(Color.clear)
+                }
+                Section {
+                    HStack(spacing: 12) {
+                        Text("Account").accessibilityIdentifier("p.labeled.label")
+                        Button("Thousand") { taps += 1000 }
+                            .buttonStyle(.bordered)
+                            .accessibilityIdentifier("p.labeled")
+                    }
+                }
+            }
+            .navigationTitle("Sign In")
+        }
+    }
+
+    // Container identifiers as Next .35 sets them: accessibilityElement(children: .contain) and
+    // accessibilityIdentifier. idsplain is the same tree without these modifiers.
+    @ViewBuilder func tag(_ view: some View, _ id: String, _ on: Bool) -> some View {
+        if on { view.accessibilityElement(children: .contain).accessibilityIdentifier(id) } else { view }
+    }
+
+    func ids(tagged: Bool) -> some View {
+        tag(VStack {
+            Text("Taps: \(taps)").accessibilityIdentifier("p.taps")
+            tag(HStack {
+                Text("Left").accessibilityIdentifier("p.row.a")
+                Button("Row button") { taps += 1 }.accessibilityIdentifier("p.row.button")
+            }, "p.row", tagged)
+            ScrollView {
+                tag(VStack {
+                    Text("First item").accessibilityIdentifier("p.item0")
+                    Button("Content button") { taps += 10 }.accessibilityIdentifier("p.content.button")
+                }, "p.scroll.content", tagged)
+            }
+            .accessibilityIdentifier("p.scroll")
+        }, "p.root", tagged)
+    }
+
+    var split: some View {
+        tag(NavigationSplitView {
+            Form {
+                Section {
+                    Button { taps += 1 } label: {
+                        VStack(alignment: .leading) { Text("Learner"); Text("English to Korean") }
+                    }
+                    .accessibilityIdentifier("p.profile")
+                }
+                Section { Text("Taps: \(taps)").accessibilityIdentifier("p.taps") }
+            }
+            .navigationTitle("Settings")
+        } detail: {
+            Text("Choose a page")
+        }, "p.split", true)
+    }
+
+    // R8-14: plain text toolbar button under a red tint in dark mode.
+    var toolbar: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Button("In page") { last = "inpage" }.accessibilityIdentifier("p.inpage")
+                    Text("last=\(last)").accessibilityIdentifier("p.last")
+                }
+            }
+            .navigationTitle("Add Resource")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem { Button("Save") { last = "save" }.accessibilityIdentifier("p.save") }
+                ToolbarItem { Button("Go") { last = "tinted" }.tint(Color(red: 0, green: 1, blue: 0)).accessibilityIdentifier("p.tinted") }
+                ToolbarItem {
+                    Button { last = "add" } label: { Image(systemName: "plus") }
+                        .accessibilityLabel("Add").accessibilityIdentifier("p.add")
+                }
+            }
+        }
+        .tint(.red)
+        .preferredColorScheme(.dark)
+    }
+
+    // .35 purity probes: the same compositions as Next Parity29 (Surface, Button label) and the
+    // Map pin label, with no added contentShape.
+    // fill nil: no background at all (what a Swift user writes for a box with no fill).
+    @ViewBuilder func surface(_ fill: Color?, _ title: String, _ value: Int) -> some View {
+        let box = VStack { Text(title).accessibilityIdentifier("p.surf.\(title.lowercased()).text") }
+            .padding(24)
+            .frame(maxWidth: .infinity)
+        if let fill {
+            box.background { RoundedRectangle(cornerRadius: 12).fill(fill) }
+                .highPriorityGesture(TapGesture(count: 2).onEnded { taps += value })
+        } else {
+            box.highPriorityGesture(TapGesture(count: 2).onEnded { taps += value })
+        }
+    }
+    func gap(_ id: String, _ value: Int) -> some View {
+        Button { taps += value } label: { HStack(spacing: 80) { Text("AAAA"); Text("BBBB") } }
+            .accessibilityIdentifier(id)
+    }
+    var hit: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 16) {
+                    Text("Taps: \(taps)").accessibilityIdentifier("p.taps")
+                    surface(Color(red: 0.8, green: 0.88, blue: 1), "Filled", 1)
+                    surface(nil, "Clear", 10)
+                    surface(Color.clear, "ClearFill", 1_000_000)
+                    gap("p.gap", 100)
+                    gap("p.gapplain", 1000).buttonStyle(.plain)
+                    ZStack {
+                        Color.gray.frame(height: 120).onTapGesture { taps += 10000 }
+                        Button { taps += 100000 } label: {
+                            Text("Pin").font(.caption.bold()).lineLimit(2)
+                                .frame(width: 96, height: 44)
+                                .foregroundStyle(.white)
+                                .background(Color.brown, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("p.pin")
+                    }
+                    TextField("Answer", text: $answer).accessibilityIdentifier("p.field")
+                    Text("Line two").accessibilityIdentifier("p.line")
+                }
+                .padding()
+            }
+            .navigationTitle("Hit test")
+        }
+    }
+
+    // Slice 1 #11: two full-width buttons with a box style in an HStack with spacing 0 (the same
+    // composition as Next Parity29 -NextScreen p29seg).
+    func mode(_ id: String, _ title: String, _ selected: Bool, _ value: Bool) -> some View {
+        Button { today = value } label: { Text(title).lineLimit(nil).truncationMode(.tail) }
+            .buttonStyle(BoxStyle(selected: selected))
+            .accessibilityIdentifier(id)
+    }
+    var seg: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 16) {
+                    HStack(spacing: 0) {
+                        mode("p.mode.today", "Today's Plan", today, true)
+                        mode("p.mode.chooseown", "Choose My Own", !today, false)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("p.mode")
+                }
+                .padding()
+            }
+            .navigationTitle("Segments")
+        }
+    }
+
+    // Slice 1 #5: an email field in a LabeledContent row, trailing. A: TextField(_:text:).
+    // B: TextField(text:prompt:axis: .horizontal), the initializer that Next uses.
+    var spell: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    LabeledContent("Email") {
+                        TextField("you@example.com", text: $emailA)
+                            .multilineTextAlignment(.trailing)
+                            .focused($focus, equals: 1)
+                            .accessibilityIdentifier("p.spell.a")
+                    }
+                    LabeledContent("Axis") {
+                        TextField(text: $emailB, prompt: Text("you@example.com"), axis: .horizontal) { Text("you@example.com") }
+                            .multilineTextAlignment(.trailing)
+                            .focused($focus, equals: 2)
+                            .accessibilityIdentifier("p.spell.b")
+                    }
+                }
+                Section { Button("Sign In") { focus = nil }.accessibilityIdentifier("p.spell.submit") }
+            }
+            .navigationTitle("Spell")
+        }
+    }
+    // .35 review B finding 1: a List row Button whose label is Text, Spacer, chevron.
+    var listRow: some View {
+        NavigationStack {
+            List {
+                Text("Taps: \(taps)").accessibilityIdentifier("p.taps")
+                Button { taps += 1 } label: {
+                    HStack { Text("Plain row"); Spacer(); Image(systemName: "chevron.right") }
+                }
+                .buttonStyle(.plain).accessibilityIdentifier("p.row.plain")
+                Button { taps += 10 } label: {
+                    HStack { Text("Automatic row"); Spacer(); Image(systemName: "chevron.right") }
+                }
+                .accessibilityIdentifier("p.row.auto")
+            }
+            .navigationTitle("Rows")
+        }
+    }
+    // .36 modifier-order probes O1-O6. Each text carries an inner identifier so its own frame is
+    // known; the coloured pixels show where the modifier drew. Pure red and pure blue.
+    var order: some View {
+        let red = Color(red: 1, green: 0, blue: 0), blue = Color(red: 0, green: 0, blue: 1)
+        return VStack(alignment: .leading, spacing: 24) {
+            Text("Order1").accessibilityIdentifier("o1.text").padding(20).background(red)
+            Text("Order2").accessibilityIdentifier("o2.text").background(red).padding(20)
+            Text("Order3").accessibilityIdentifier("o3.text").frame(width: 200, height: 60).border(blue, width: 2)
+            Text("Order4").accessibilityIdentifier("o4.text").border(blue, width: 2).frame(width: 200, height: 60)
+            Text("Order5").accessibilityIdentifier("o5.text").padding(12).background(red, in: Capsule()).padding(8)
+            Text("Inner").accessibilityIdentifier("o6.inner").padding(20)
+            Text("Outer").padding(20).accessibilityIdentifier("o6.outer")
+            Spacer()
+        }
+        .padding(.top, 60)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    // Parity17 tile: the Next bootstrap composition (custom ButtonStyle, leading label in a
+    // flexible frame, clear RoundedRectangle fill with a clear shadow, border overlay).
+    struct TileStyle: ButtonStyle {
+        let shadow: Bool
+        func makeBody(configuration: Configuration) -> some View {
+            configuration.label
+                .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity, alignment: .leading)
+                .background {
+                    if shadow {
+                        RoundedRectangle(cornerRadius: 6).fill(Color.clear).shadow(color: Color.clear.opacity(0), radius: 0, x: 0, y: 0)
+                    } else {
+                        RoundedRectangle(cornerRadius: 6).fill(Color.clear)
+                    }
+                }
+                .overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(Color.gray, lineWidth: 2) }
+        }
+    }
+    var tile: some View {
+        VStack {
+            Text("Taps: \(taps)").accessibilityIdentifier("p.taps")
+            HStack(spacing: 4) {
+                Button { taps += 1 } label: { Text("tileA") }.buttonStyle(TileStyle(shadow: true)).accessibilityIdentifier("p.tile.shadow")
+                Button { taps += 10 } label: { Text("tileB") }.buttonStyle(TileStyle(shadow: false)).accessibilityIdentifier("p.tile.plain")
+            }
+            .frame(height: 130)
+            Spacer()
+        }
+        .padding(12)
+    }
+
+}
+
+struct BoxStyle: ButtonStyle {
+    let selected: Bool
+    func makeBody(configuration: Configuration) -> some View {
+        let v: CGFloat = selected ? 10 : 6
+        configuration.label
+            .font(.system(size: 16))
+            .foregroundStyle(selected ? Color.white : Color.primary)
+            .padding(EdgeInsets(top: v, leading: 16, bottom: v, trailing: 16))
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .center)
+            .background { RoundedRectangle(cornerRadius: 6).fill(selected ? Color(red: 0.43, green: 0.56, blue: 0.98) : Color.clear) }
+            .overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(selected ? Color(red: 0.43, green: 0.56, blue: 0.98) : Color.gray, lineWidth: 1) }
+    }
+}

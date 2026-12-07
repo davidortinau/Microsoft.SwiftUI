@@ -1,0 +1,261 @@
+import XCTest
+
+final class PlainProbeTests: XCTestCase {
+    private func launch(_ mode: String) -> XCUIApplication {
+        let app = XCUIApplication(); app.launchArguments = ["-Probe", mode]; app.launch(); return app
+    }
+    private func shot(_ name: String) {
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = name; a.lifetime = .keepAlways; add(a)
+    }
+    private func taps(_ app: XCUIApplication) -> String {
+        RunLoop.current.run(until: Date().addingTimeInterval(0.8))
+        return app.staticTexts["p.taps"].label
+    }
+    private func at(_ app: XCUIApplication, _ x: CGFloat, _ y: CGFloat) {
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y)).tap()
+    }
+
+    // R8-18: the exact spots of the app probe and Parity27.
+    func test1FormRowTaps() {
+        let app = launch("rowtap")
+        let submit = app.buttons["p.submit"]
+        XCTAssertTrue(submit.waitForExistence(timeout: 15))
+        let cell = app.cells.containing(.button, identifier: "p.submit").firstMatch
+        print("PLAIN_ROW cell=\(cell.frame) button=\(submit.frame)")
+        shot("plain-row")
+        at(app, cell.frame.maxX - 8, cell.frame.midY)
+        print("PLAIN_ROW after maxX-8: \(taps(app))")
+        at(app, cell.frame.minX + cell.frame.width * 0.85, cell.frame.midY)
+        print("PLAIN_ROW after x0.85: \(taps(app))")
+        at(app, cell.frame.maxX - 4, cell.frame.minY + 4)
+        print("PLAIN_ROW after margin: \(taps(app))")
+        submit.tap()
+        print("PLAIN_ROW after element tap: \(taps(app))")
+        let lcell = app.cells.containing(.button, identifier: "p.labeled").firstMatch
+        let label = app.staticTexts["p.labeled.label"], lb = app.buttons["p.labeled"]
+        print("PLAIN_LABELED cell=\(lcell.frame) label=\(label.frame) button=\(lb.frame)")
+        at(app, lcell.frame.minX + lcell.frame.width * 0.9, lcell.frame.midY)
+        print("PLAIN_LABELED after x0.9: \(taps(app))")
+        at(app, label.frame.midX, label.frame.midY)
+        print("PLAIN_LABELED after label: \(taps(app))")
+        at(app, lb.frame.midX, lb.frame.midY)
+        print("PLAIN_LABELED after button: \(taps(app))")
+    }
+
+    // Container IDs: the tree and the hit testing of buttons inside, with and without the modifiers.
+    func test2ContainerIds() {
+        for mode in ["ids", "idsplain"] {
+            let app = launch(mode)
+            XCTAssertTrue(app.buttons["p.row.button"].waitForExistence(timeout: 15))
+            shot("plain-\(mode)")
+            print("PLAIN_IDS \(mode) root=\(app.otherElements["p.root"].exists) row=\(app.otherElements["p.row"].exists) content=\(app.otherElements["p.scroll.content"].exists) rowA=\(app.otherElements["p.row"].staticTexts["p.row.a"].exists) rowButton=\(app.buttons["p.row.button"].frame) contentButton=\(app.buttons["p.content.button"].frame)")
+            app.buttons["p.row.button"].tap()
+            app.buttons["p.content.button"].tap()
+            print("PLAIN_IDS \(mode) after taps: \(taps(app))")
+        }
+        let app = launch("split")
+        XCTAssertTrue(app.buttons["p.profile"].waitForExistence(timeout: 15))
+        let split = app.otherElements["p.split"]
+        print("PLAIN_SPLIT split=\(split.exists) frame=\(split.frame) profileInside=\(split.descendants(matching: .any)["p.profile"].exists) profile=\(app.buttons["p.profile"].frame)")
+        app.buttons["p.profile"].tap()
+        print("PLAIN_SPLIT after tap: \(taps(app))")
+        shot("plain-split")
+    }
+
+    private func pixels(_ frame: CGRect) -> [(Int, Int, Int)] {
+        let screen = XCUIScreen.main.screenshot()
+        let cg = screen.image.cgImage!
+        let scale = CGFloat(cg.width) / screen.image.size.width
+        var buffer = [UInt8](repeating: 0, count: cg.width * cg.height * 4)
+        CGContext(data: &buffer, width: cg.width, height: cg.height, bitsPerComponent: 8, bytesPerRow: cg.width * 4,
+                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            .draw(cg, in: CGRect(x: 0, y: 0, width: cg.width, height: cg.height))
+        let xs = max(0, Int(frame.minX * scale))..<min(cg.width, Int(frame.maxX * scale))
+        let ys = max(0, Int(frame.minY * scale))..<min(cg.height, Int(frame.maxY * scale))
+        return xs.flatMap { x in ys.map { y in
+            let i = (y * cg.width + x) * 4
+            return (Int(buffer[i]), Int(buffer[i + 1]), Int(buffer[i + 2]))
+        } }
+    }
+
+    // R8-14: the same pixel counts as Parity28 test3.
+    func test3ToolbarTextColor() {
+        let app = launch("toolbar")
+        let save = app.buttons["p.save"], add = app.buttons["p.add"], inPage = app.buttons["p.inpage"], tinted = app.buttons["p.tinted"]
+        XCTAssertTrue(save.waitForExistence(timeout: 15))
+        sleep(1)
+        shot("plain-toolbar")
+        func red(_ p: [(Int, Int, Int)]) -> Int { p.filter { $0.0 > 190 && $0.1 < 90 && $0.2 < 90 }.count }
+        func green(_ p: [(Int, Int, Int)]) -> Int { p.filter { $0.0 < 90 && $0.1 > 190 && $0.2 < 90 }.count }
+        func white(_ p: [(Int, Int, Int)]) -> Int { p.filter { $0.0 > 200 && $0.1 > 200 && $0.2 > 200 }.count }
+        let s = pixels(save.frame), a = pixels(add.frame), b = pixels(inPage.frame), t = pixels(tinted.frame)
+        print("PLAIN_BAR save=\(save.frame) red=\(red(s)) white=\(white(s)) add red=\(red(a)) white=\(white(a)) inPage red=\(red(b)) tinted green=\(green(t)) white=\(white(t))")
+    }
+
+    // .35: the spots of Parity29 and MapTests.testPinCornerGoesToMap.
+    func test4HitShapes() {
+        let app = launch("hit")
+        let fill = app.staticTexts["p.surf.filled.text"], clear = app.staticTexts["p.surf.clear.text"]
+        XCTAssertTrue(fill.waitForExistence(timeout: 15))
+        shot("plain-hit")
+        func dbl(_ x: CGFloat, _ y: CGFloat) { app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y)).doubleTap() }
+        dbl(fill.frame.midX, fill.frame.minY - 12)
+        print("PLAIN_HIT surf.fill padding dbl: \(taps(app))")
+        dbl(clear.frame.midX, clear.frame.minY - 12)
+        print("PLAIN_HIT surf.clear padding dbl: \(taps(app))")
+        dbl(clear.frame.midX, clear.frame.midY)
+        print("PLAIN_HIT surf.clear text dbl: \(taps(app))")
+        let clearFill = app.staticTexts["p.surf.clearfill.text"]
+        dbl(clearFill.frame.midX, clearFill.frame.minY - 12)
+        print("PLAIN_HIT surf.clearfill padding dbl: \(taps(app))")
+        let g = app.buttons["p.gap"], gp = app.buttons["p.gapplain"]
+        print("PLAIN_HIT gap=\(g.frame) gapplain=\(gp.frame)")
+        at(app, g.frame.midX, g.frame.midY)
+        print("PLAIN_HIT gap auto mid: \(taps(app))")
+        at(app, gp.frame.midX, gp.frame.midY)
+        print("PLAIN_HIT gap plain mid: \(taps(app))")
+        let pin = app.buttons["p.pin"]
+        print("PLAIN_HIT pin=\(pin.frame)")
+        at(app, pin.frame.minX + 3, pin.frame.minY + 3)
+        print("PLAIN_HIT pin corner: \(taps(app))")
+        at(app, pin.frame.midX + 45, pin.frame.midY)
+        print("PLAIN_HIT pin x+45: \(taps(app))")
+        let field = app.textFields["p.field"]
+        field.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        app.staticTexts["p.line"].tap()
+        RunLoop.current.run(until: Date().addingTimeInterval(1))
+        print("PLAIN_KB after text tap keyboard=\(app.keyboards.firstMatch.exists)")
+        shot("plain-kb")
+    }
+
+    // Slice 1 #11: the split of two full-width box buttons in an HStack with spacing 0.
+    func test5SegmentSplit() {
+        let app = launch("seg")
+        let today = app.buttons["p.mode.today"], own = app.buttons["p.mode.chooseown"]
+        XCTAssertTrue(today.waitForExistence(timeout: 15))
+        shot("plain-seg-today")
+        print("PLAIN_SEG today-selected today=\(today.frame) own=\(own.frame)")
+        own.tap()
+        RunLoop.current.run(until: Date().addingTimeInterval(0.8))
+        shot("plain-seg-own")
+        print("PLAIN_SEG own-selected today=\(today.frame) own=\(own.frame)")
+    }
+
+    // Slice 1 #5: red spell-check pixels in the field frame while typing, after Return, and after
+    // a Sign In tap that removes the focus.
+    func test6SpellUnderline() {
+        let app = launch("spell")
+        for id in ["p.spell.a", "p.spell.b"] {
+            let field = app.textFields[id].exists ? app.textFields[id] : app.descendants(matching: .any)[id].firstMatch
+            XCTAssertTrue(field.waitForExistence(timeout: 15))
+            field.tap()
+            field.typeText("teh wrng speling ")
+            RunLoop.current.run(until: Date().addingTimeInterval(1.5))
+            let typed = SpellPixels.red(in: field.frame)
+            shot("plain-spell-\(id)-typed")
+            app.buttons["p.spell.submit"].tap()
+            RunLoop.current.run(until: Date().addingTimeInterval(1.5))
+            let unfocused = SpellPixels.red(in: field.frame)
+            shot("plain-spell-\(id)-unfocused")
+            print("PLAIN_SPELL \(id) type=\(field.elementType.rawValue) frame=\(field.frame) typed=\(typed) afterSignIn=\(unfocused) value=\(String(describing: field.value))")
+        }
+    }
+    func test7TileCenterTap() {
+        let app = launch("tile")
+        let a = app.buttons["p.tile.shadow"], b = app.buttons["p.tile.plain"]
+        XCTAssertTrue(a.waitForExistence(timeout: 10))
+        print("PLAIN_TILE a=\(a.frame) b=\(b.frame)")
+        a.tap(); print("PLAIN_TILE after shadow center: \(app.staticTexts["p.taps"].label)")
+        b.tap(); print("PLAIN_TILE after plain center: \(app.staticTexts["p.taps"].label)")
+    }
+
+    func test9ListRowSpacer() {
+        let app = launch("listrow")
+        let plain = app.buttons["p.row.plain"], auto = app.buttons["p.row.auto"]
+        XCTAssertTrue(plain.waitForExistence(timeout: 10))
+        print("PLAIN_LISTROW plain=\(plain.frame) auto=\(auto.frame)")
+        plain.tap(); print("PLAIN_LISTROW plain element tap: \(taps(app))")
+        at(app, plain.frame.midX, plain.frame.midY); print("PLAIN_LISTROW plain spacer mid: \(taps(app))")
+        at(app, plain.frame.minX + 20, plain.frame.midY); print("PLAIN_LISTROW plain label: \(taps(app))")
+        auto.tap(); print("PLAIN_LISTROW auto element tap: \(taps(app))")
+        at(app, auto.frame.midX, auto.frame.midY); print("PLAIN_LISTROW auto spacer mid: \(taps(app))")
+        shot("plain-listrow")
+    }
+    func test8ModifierOrder() {
+        let app = launch("order")
+        XCTAssertTrue(app.staticTexts["o1.text"].waitForExistence(timeout: 10))
+        RunLoop.current.run(until: Date().addingTimeInterval(1))
+        shot("plain-order")
+        for line in OrderProbe.measure(app) { print(line) }
+    }
+
+}
+
+enum OrderProbe {
+    /// Bounding box in points of the pixels that match `match`, inside `area`.
+    static func box(_ area: CGRect, _ match: (UInt8, UInt8, UInt8) -> Bool) -> CGRect {
+        let image = XCUIScreen.main.screenshot().image
+        guard let cg = image.cgImage else { return .null }
+        let scale = CGFloat(cg.width) / image.size.width
+        let w = cg.width, h = cg.height
+        var data = [UInt8](repeating: 0, count: w * h * 4)
+        CGContext(data: &data, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            .draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+        var minX = Int.max, minY = Int.max, maxX = -1, maxY = -1
+        for y in max(0, Int(area.minY * scale))..<min(h, Int(area.maxY * scale)) {
+            for x in max(0, Int(area.minX * scale))..<min(w, Int(area.maxX * scale)) {
+                let i = (y * w + x) * 4
+                if match(data[i], data[i + 1], data[i + 2]) {
+                    minX = min(minX, x); minY = min(minY, y); maxX = max(maxX, x); maxY = max(maxY, y)
+                }
+            }
+        }
+        if maxX < 0 { return .null }
+        return CGRect(x: CGFloat(minX) / scale, y: CGFloat(minY) / scale,
+                      width: CGFloat(maxX - minX + 1) / scale, height: CGFloat(maxY - minY + 1) / scale)
+    }
+    static func f(_ v: CGFloat) -> String { String(format: "%.1f", v) }
+    /// Insets of the coloured box from the text frame (leading, top, trailing, bottom), and size.
+    static func insets(_ t: CGRect, _ b: CGRect) -> String {
+        if b.isNull { return "none" }
+        return "inset=(\(f(t.minX - b.minX)),\(f(t.minY - b.minY)),\(f(b.maxX - t.maxX)),\(f(b.maxY - t.maxY))) size=\(f(b.width))x\(f(b.height))"
+    }
+    static func measure(_ app: XCUIApplication) -> [String] {
+        let red: (UInt8, UInt8, UInt8) -> Bool = { $0 > 200 && $1 < 60 && $2 < 60 }
+        let blue: (UInt8, UInt8, UInt8) -> Bool = { $0 < 60 && $1 < 60 && $2 > 200 }
+        var out: [String] = []
+        for (id, m) in [("o1", red), ("o2", red), ("o3", blue), ("o4", blue), ("o5", red)] {
+            let t = app.staticTexts["\(id).text"].frame
+            let area = t.insetBy(dx: -110, dy: -40)
+            out.append("ORDER \(id) text=\(f(t.width))x\(f(t.height)) \(insets(t, box(area, m)))")
+        }
+        let inner = app.staticTexts["o6.inner"].frame, outer = app.staticTexts["o6.outer"].frame
+        out.append("ORDER o6 inner=\(f(inner.width))x\(f(inner.height)) outer=\(f(outer.width))x\(f(outer.height))")
+        return out
+    }
+}
+
+enum SpellPixels {
+    /// Pixels that are strong red (the spell-check underline) inside a frame in points.
+    static func red(in frame: CGRect) -> Int {
+        let image = XCUIScreen.main.screenshot().image
+        guard let cg = image.cgImage else { return -1 }
+        let scale = CGFloat(cg.width) / image.size.width
+        let w = cg.width, h = cg.height
+        var data = [UInt8](repeating: 0, count: w * h * 4)
+        let ctx = CGContext(data: &data, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+                            space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        ctx.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+        let r = frame.insetBy(dx: -2, dy: -4)
+        var count = 0
+        for y in max(0, Int(r.minY * scale))..<min(h, Int(r.maxY * scale)) {
+            for x in max(0, Int(r.minX * scale))..<min(w, Int(r.maxX * scale)) {
+                let i = (y * w + x) * 4
+                if data[i] > 180 && data[i + 1] < 110 && data[i + 2] < 110 { count += 1 }
+            }
+        }
+        return count
+    }
+}

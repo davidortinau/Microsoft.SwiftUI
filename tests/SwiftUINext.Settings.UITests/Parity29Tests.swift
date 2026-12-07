@@ -4,7 +4,7 @@ import XCTest
 // are the measured results of the plain SwiftUI probe (PlainProbe -Probe hit, at the same spots).
 // The plain "Clear" box is a padded VStack with no background (what a Swift user writes for a box
 // with no fill), not a copy of the Next box: PLAIN_HIT fill +1, clear +10, clear text +10,
-// gap automatic +100, gap plain 0. The probe app is in the session files, not in this repository.
+// gap automatic +100, gap plain 0. The probe app is tests/SwiftUIPlainProbe.
 final class Parity29Tests: XCTestCase {
     private func el(_ app: XCUIApplication, _ id: String) -> XCUIElement { NextShell.element(app, id) }
 
