@@ -34,6 +34,7 @@ internal sealed class Parity38Screen : Component
         "labelframe" => LabelFrame(),
         "lpstate" => PriorityState(),
         "symfont" => SymbolFont(),
+        _ when _mode.StartsWith("formtap-", StringComparison.Ordinal) => FormTap(_mode[8..]),
         _ => Hang(),
     };
 
@@ -272,6 +273,55 @@ internal sealed class Parity38Screen : Component
             },
         ],
     }.Padding(20);
+
+    // A tap gesture on a Sign In shaped Form (plain: PlainProbeTests.test30FormTap, FormTapProbe).
+    // variant: none | tap (ContentShape + OnTapGesture) | noshape (OnTapGesture only) | tapbl (tap, and a
+    // Borderless row button).
+    private string _email = "";
+    private bool _emailFocused;
+    private int _count;
+    private string _formLast = "none";
+
+    private Element FormTap(string variant)
+    {
+        var create = new Button("f.create") { Title = "Create one", Action = () => SetState(() => { _count++; _formLast = "create"; }) };
+        Element form = new Form("native.p38.formtap")
+        {
+            Children =
+            [
+                new Section("f.s0") { Children = [new Text("f.last") { Value = $"{_formLast} {_count}" }] },
+                new Section("f.s1")
+                {
+                    Children =
+                    [
+                        new TextField("f.email")
+                        {
+                            Placeholder = "Email",
+                            Value = _email,
+                            Focused = _emailFocused,
+                            Changed = v => _email = v,
+                            FocusChanged = f => SetState(() => _emailFocused = f),
+                        },
+                    ],
+                },
+                new Section("f.s2")
+                {
+                    Children =
+                    [
+                        new Button("f.signin") { Title = "Sign In", Action = () => SetState(() => { _count++; _formLast = "signin"; }) }
+                            .ButtonStyle(PrimitiveButtonStyle.BorderedProminent).Frame(maxWidth: double.PositiveInfinity).ListRowBackground(Color.Clear),
+                    ],
+                },
+                new Section("f.s3") { Children = [variant == "tapbl" ? create.ButtonStyle(PrimitiveButtonStyle.Borderless) : create] },
+            ],
+        };
+        return variant switch
+        {
+            "tap" or "tapbl" => form.ContentShape(Shape.Rectangle).OnTapGesture(() => SetState(() => _emailFocused = false)),
+            "noshape" => form.OnTapGesture(() => SetState(() => _emailFocused = false)),
+            _ => form,
+        };
+    }
 
     private Element LabelFrame()
     {

@@ -54,6 +54,7 @@ struct Root: View {
         case "lpstate": PriorityStateProbe()
         case "symfont": SymbolFontProbe()
         case "tabpush": if #available(iOS 26.0, *) { TabPushProbe() }
+        case let m where m.hasPrefix("formtap-"): FormTapProbe(variant: String(m.dropFirst(8)))
         default: rowTap
         }
     }
@@ -1024,5 +1025,46 @@ struct PriorityStateProbe: View {
             .layoutPriority(nested ? 1 : 0)
         }
         .padding(20)
+    }
+}
+
+/// A Sign In shaped Form (a field, a filled button row, a plain row button) with a tap gesture on the
+/// Form that clears the field focus. variant: none | tap (contentShape + onTapGesture) |
+/// noshape (onTapGesture only) | sim (simultaneousGesture(TapGesture())) | tapbl (tap, and a .borderless
+/// row button) | bg (the tap only on a background behind a Form with a hidden scroll background).
+struct FormTapProbe: View {
+    let variant: String
+    @State private var email = ""
+    @State private var last = "none"
+    @State private var count = 0
+    @FocusState private var focused: Bool
+    var form: some View {
+        Form {
+            Section { Text("\(last) \(count)").accessibilityIdentifier("f.last") }
+            Section { TextField("Email", text: $email).focused($focused).accessibilityIdentifier("f.email") }
+            Section {
+                Button("Sign In") { count += 1; last = "signin" }
+                    .buttonStyle(.borderedProminent).frame(maxWidth: .infinity)
+                    .listRowBackground(Color.clear).accessibilityIdentifier("f.signin")
+            }
+            Section {
+                if variant == "tapbl" {
+                    Button("Create one") { count += 1; last = "create" }.buttonStyle(.borderless).accessibilityIdentifier("f.create")
+                } else {
+                    Button("Create one") { count += 1; last = "create" }.accessibilityIdentifier("f.create")
+                }
+            }
+        }
+    }
+    var body: some View {
+        switch variant {
+        case "tap": form.contentShape(Rectangle()).onTapGesture { focused = false }
+        case "noshape": form.onTapGesture { focused = false }
+        case "sim": form.simultaneousGesture(TapGesture().onEnded { focused = false })
+        case "tapbl": form.contentShape(Rectangle()).onTapGesture { focused = false }
+        case "bg": form.scrollContentBackground(.hidden)
+            .background { Color(.systemGroupedBackground).ignoresSafeArea().onTapGesture { focused = false } }
+        default: form
+        }
     }
 }

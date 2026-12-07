@@ -159,6 +159,14 @@ public static class Program
             return;
         }
         // -NextScreen p38hang shows the choose-own dashboard tree (H1); p38grid the VGrid alignment (G1).
+        // -NextScreen p38formtap-<variant>: a tap gesture on a Sign In shaped Form (plain: PlainProbeTests.test30FormTap).
+        if (screen15 is not null && screen15.StartsWith("p38formtap-", StringComparison.Ordinal))
+        {
+            var p38f = new Parity38Screen(screen15[3..]);
+            NextApplication.Run(p38f.Root);
+            GC.KeepAlive(p38f);
+            return;
+        }
         if (screen15 is "p38hang" or "p38grid" or "p38tab" or "p38bright" or "p38hstack" or "p38symbol" or "p38labelframe" or "p38lpstate" or "p38symfont")
         {
             var p38 = new Parity38Screen(screen15[3..]);

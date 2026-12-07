@@ -961,4 +961,39 @@ enum SymbolProbe {
         }
         return out
     }
+
+}
+
+extension PlainProbeTests {
+    // A tap gesture on a Sign In Form: does a row button still take the tap, and does a tap outside the
+    // field (below the last section) close the keyboard? One line per variant.
+    func test30FormTap() {
+        var lines: [String] = []
+        for v in ["none", "tap", "noshape", "sim", "tapbl", "bg"] {
+            let app = launch("formtap-" + v)
+            let field = app.textFields["f.email"]
+            XCTAssertTrue(field.waitForExistence(timeout: 15))
+            func settle() { RunLoop.current.run(until: Date().addingTimeInterval(0.8)) }
+            func kb() -> Int { app.keyboards.count }
+            field.tap(); settle()
+            let k0 = kb()
+            app.buttons["f.create"].tap(); settle()
+            let create = app.staticTexts["f.last"].label
+            let k1 = kb()
+            field.tap(); settle()
+            app.buttons["f.signin"].tap(); settle()
+            let signin = app.staticTexts["f.last"].label
+            field.tap(); settle()
+            let cell = app.cells.containing(.button, identifier: "f.create").firstMatch.frame
+            at(app, cell.midX, cell.maxY + 60); settle()
+            let k2 = kb()
+            field.tap(); settle()
+            at(app, cell.midX, app.cells.containing(.textField, identifier: "f.email").firstMatch.frame.maxY + 18); settle()
+            let k3 = kb()
+            shot("plain-formtap-" + v)
+            lines.append("\(v): kb=\(k0) create=[\(create)] kbAfterCreate=\(k1) signin=[\(signin)] kbAfterBelow=\(k2) kbAfterGap=\(k3)")
+            app.terminate()
+        }
+        for l in lines { print("PLAIN_FORMTAP \(l)") }
+    }
 }

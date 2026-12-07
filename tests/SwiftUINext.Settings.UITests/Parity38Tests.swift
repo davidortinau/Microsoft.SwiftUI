@@ -194,3 +194,42 @@ enum PixelProbe {
         }.joined(separator: " ")
     }
 }
+
+extension Parity38Tests {
+    // A tap gesture on a Sign In shaped Form (plain: PlainProbeTests.test30FormTap). Plain measured: every
+    // tap gesture on the Form blocks a default-style row Button; a Borderless row Button still takes the tap.
+    func test10FormTap() {
+        var lines: [String] = []
+        for v in ["none", "tap", "noshape", "tapbl"] {
+            let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p38formtap-" + v])
+            let field = app.textFields["f.email"]
+            XCTAssertTrue(field.waitForExistence(timeout: 15))
+            func settle() { RunLoop.current.run(until: Date().addingTimeInterval(0.8)) }
+            func at(_ x: CGFloat, _ y: CGFloat) { app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y)).tap() }
+            field.tap(); settle()
+            let k0 = app.keyboards.count
+            app.buttons["f.create"].tap(); settle()
+            let create = app.staticTexts["f.last"].label
+            let k1 = app.keyboards.count
+            field.tap(); settle()
+            app.buttons["f.signin"].tap(); settle()
+            let signin = app.staticTexts["f.last"].label
+            field.tap(); settle()
+            let cell = app.cells.containing(.button, identifier: "f.create").firstMatch.frame
+            at(cell.midX, cell.maxY + 60); settle()
+            let k2 = app.keyboards.count
+            field.tap(); settle()
+            at(cell.midX, app.cells.containing(.textField, identifier: "f.email").firstMatch.frame.maxY + 18); settle()
+            let k3 = app.keyboards.count
+            lines.append("\(v): kb=\(k0) create=[\(create)] kbAfterCreate=\(k1) signin=[\(signin)] kbAfterBelow=\(k2) kbAfterGap=\(k3)")
+            app.terminate()
+        }
+        for l in lines { print("NEXT_FORMTAP \(l)") }
+        XCTAssertEqual(lines, [
+            "none: kb=1 create=[create 1] kbAfterCreate=1 signin=[signin 2] kbAfterBelow=1 kbAfterGap=1",
+            "tap: kb=1 create=[none 0] kbAfterCreate=0 signin=[signin 1] kbAfterBelow=0 kbAfterGap=0",
+            "noshape: kb=1 create=[none 0] kbAfterCreate=0 signin=[signin 1] kbAfterBelow=0 kbAfterGap=0",
+            "tapbl: kb=1 create=[create 1] kbAfterCreate=1 signin=[signin 2] kbAfterBelow=0 kbAfterGap=0",
+        ])
+    }
+}
