@@ -797,8 +797,12 @@ def load_modifiers(schema, views, records):
         slots = [a for a in arguments if a["type"] == "content"]
         if slots and (len(slots) > 1 or arguments[-1] is not slots[0] or "default" in slots[0]):
             raise ValueError(f"Modifier {name}: one content argument, last, with no default")
+        # An internal modifier has no public C# method: a hand-written generic adapter (for example
+        # the Environment adapter) creates it. Its actions report to C# without a render.
+        if not isinstance(modifier.get("internal", False), bool):
+            raise ValueError(f"Modifier {name}: internal must be true or false")
         method = pascal(name)
-        hidden = sorted(set(members.get(method, [])))
+        hidden = [] if modifier.get("internal") else sorted(set(members.get(method, [])))
         if len(hidden) == len(views) and views:
             raise ValueError(f"Modifier {name}: every view has a member named {method}, so the method cannot be called")
         modifier["hiddenOn"] = hidden
@@ -965,11 +969,12 @@ def modifiers_source(enum_map, modifiers):
             return f"{arg} is {{ }} {arg.lower()}Value ? (nint){arg.lower()}Value : nint.MinValue" if nullable else f"(nint){arg}"
         if kind == "content":
             return "target.Slot()"
+        method = "Callback" if modifier.get("internal") else "Action"
         if kind == "action":
-            return f"target.Action<{modifier_class(modifier)}Modifier>(modifier => modifier.{arg})"
+            return f"target.{method}<{modifier_class(modifier)}Modifier>(modifier => modifier.{arg})"
         if action_payload(kind):
             value = ACTION_PAYLOADS[action_payload(kind)][1]
-            return f"target.Action<{modifier_class(modifier)}Modifier, {value}>(modifier => modifier.{arg})"
+            return f"target.{method}<{modifier_class(modifier)}Modifier, {value}>(modifier => modifier.{arg})"
         if kind == "EdgeSet":
             return f"(nint)(int){arg}"
         if kind in SPEC_TYPES:
@@ -1011,6 +1016,8 @@ def modifiers_source(enum_map, modifiers):
         "{",
     ]
     for modifier in modifiers:
+        if modifier.get("internal"):
+            continue
         cls = modifier_class(modifier)
         arguments = modifier["arguments"]
         params = []

@@ -4330,6 +4330,21 @@ interface NXTFactory
     [Static, Export("modDynamicTypeSizeWithSize:")]
     NXTModifier ModDynamicTypeSize(string size);
 
+    [Static, Export("modEnvironmentColorSchemeWithValue:")]
+    NXTModifier ModEnvironmentColorScheme(string value);
+
+    [Static, Export("modEnvironmentDynamicTypeSizeWithValue:")]
+    NXTModifier ModEnvironmentDynamicTypeSize(string value);
+
+    [Static, Export("modEnvironmentLayoutDirectionWithValue:")]
+    NXTModifier ModEnvironmentLayoutDirection(string value);
+
+    [Static, Export("modEnvironmentLocaleWithValue:")]
+    NXTModifier ModEnvironmentLocale(string value);
+
+    [Static, Export("modEnvironmentReaderWithAction:")]
+    NXTModifier ModEnvironmentReader(Action<string> action);
+
 }
 
 [BaseType(typeof(NSObject))]

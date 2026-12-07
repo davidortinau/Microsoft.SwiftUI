@@ -356,6 +356,40 @@ class GeneratorTests(unittest.TestCase):
                                     capture_output=True, text=True)
             self.assertEqual(parsed.returncode, 0, parsed.stderr)
 
+    def test_internal_modifiers_have_no_public_method_and_use_callbacks(self):
+        modifiers = [{"name": "reader", "swift": "(adapter)", "doc": "Reads.", "internal": True,
+                      "arguments": [{"name": "action", "type": "action(string)"}],
+                      "body": "content.onChange(of: 0) { action(\"x\") }"}]
+        result = self.run_generator(self.modifier_schema(modifiers))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        csharp = (self.root / "src/Microsoft.SwiftUI.Next/Modifiers.g.cs").read_text(encoding="utf-8")
+        self.assertIn("internal sealed record ReaderModifier(System.Action<string> Action) : Modifier", csharp)
+        self.assertIn("target.Callback<ReaderModifier, string>(modifier => modifier.Action)", csharp)
+        self.assertNotIn("public static T Reader<T>(", csharp)
+        bad = dict(modifiers[0], internal="yes")
+        self.assertNotEqual(self.run_generator(self.modifier_schema([bad])).returncode, 0)
+
+    def test_content_arguments_are_last_and_get_a_content_only_overload(self):
+        enums = [{"name": "HorizontalEdge", "swiftType": "HorizontalEdge", "doc": "Edge.",
+                  "cases": [{"name": "leading", "swift": ".leading"}, {"name": "trailing", "swift": ".trailing"}]}]
+        good = {"name": "swipeActions", "swift": "swipeActions(edge:allowsFullSwipe:content:)", "doc": "Swipes.",
+                "arguments": [{"name": "edge", "type": "HorizontalEdge", "default": "trailing"},
+                              {"name": "allowsFullSwipe", "type": "bool", "default": True},
+                              {"name": "actions", "type": "content", "label": "content"}],
+                "body": "content.swipeActions(edge: edge, allowsFullSwipe: allowsFullSwipe) { ForEach(actions, id: \\.key) { nextRender($0) } }"}
+        result = self.run_generator(self.modifier_schema([good], enums))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        csharp = (self.root / "src/Microsoft.SwiftUI.Next/Modifiers.g.cs").read_text(encoding="utf-8")
+        self.assertIn("target.Slot()", csharp)
+        self.assertIn("public static T SwipeActions<T>(this T element, params global::Microsoft.SwiftUI.Next.Elements.Element[] content)", csharp)
+        self.assertIn("new SwipeActionsModifier(global::Microsoft.SwiftUI.Next.Elements.HorizontalEdge.Trailing, true, content)", csharp)
+        arguments = good["arguments"]
+        for bad in (arguments[2:] + arguments[:2],
+                    arguments[:2] + [dict(arguments[2], default=None)],
+                    arguments + [dict(arguments[2], name="more")]):
+            result = self.run_generator(self.modifier_schema([dict(good, arguments=bad)], enums))
+            self.assertNotEqual(result.returncode, 0, bad)
+
     def test_enum_and_nullable_view_properties_map_to_swiftui_values(self):
         enums = [{"name": "HorizontalAlignment", "swiftType": "HorizontalAlignment", "doc": "Alignment.",
                   "cases": [{"name": "center", "swift": ".center"}, {"name": "leading", "swift": ".leading"}]}]

@@ -359,6 +359,17 @@ public enum HorizontalEdge
     Leading,
 }
 
+/// <summary>
+/// SwiftUI LayoutDirection.
+/// </summary>
+public enum LayoutDirection
+{
+    /// <summary>SwiftUI <c>.leftToRight</c>.</summary>
+    LeftToRight,
+    /// <summary>SwiftUI <c>.rightToLeft</c>.</summary>
+    RightToLeft,
+}
+
 internal static class NextEnumSpecs
 {
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.Alignment value) => value switch
@@ -566,6 +577,13 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.HorizontalEdge.Trailing => "trailing",
         global::Microsoft.SwiftUI.Next.Elements.HorizontalEdge.Leading => "leading",
         _ => "trailing",
+    };
+
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.LayoutDirection value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.LayoutDirection.LeftToRight => "leftToRight",
+        global::Microsoft.SwiftUI.Next.Elements.LayoutDirection.RightToLeft => "rightToLeft",
+        _ => "leftToRight",
     };
 
 }
@@ -884,6 +902,35 @@ internal sealed record HiddenModifier() : Modifier
 internal sealed record DynamicTypeSizeModifier(global::Microsoft.SwiftUI.Next.Elements.DynamicTypeSize Size) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModDynamicTypeSize(Size.Spec());
+}
+
+internal sealed record EnvironmentColorSchemeModifier(global::Microsoft.SwiftUI.Next.Elements.ColorScheme Value) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModEnvironmentColorScheme(Value.Spec());
+}
+
+internal sealed record EnvironmentDynamicTypeSizeModifier(global::Microsoft.SwiftUI.Next.Elements.DynamicTypeSize Value) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModEnvironmentDynamicTypeSize(Value.Spec());
+}
+
+internal sealed record EnvironmentLayoutDirectionModifier(global::Microsoft.SwiftUI.Next.Elements.LayoutDirection Value) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModEnvironmentLayoutDirection(Value.Spec());
+}
+
+internal sealed record EnvironmentLocaleModifier(string Value) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModEnvironmentLocale(Value);
+}
+
+internal sealed record EnvironmentReaderModifier(System.Action<string> Action) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModEnvironmentReader(target.Callback<EnvironmentReaderModifier, string>(modifier => modifier.Action));
+
+    public bool Equals(EnvironmentReaderModifier? other) => other is not null;
+
+    public override int GetHashCode() => 0;
 }
 
 /// <summary>

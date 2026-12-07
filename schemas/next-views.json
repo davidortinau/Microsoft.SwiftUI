@@ -4045,6 +4045,21 @@
           "swift": ".leading"
         }
       ]
+    },
+    {
+      "name": "LayoutDirection",
+      "doc": "SwiftUI LayoutDirection.",
+      "swiftType": "LayoutDirection",
+      "cases": [
+        {
+          "name": "leftToRight",
+          "swift": ".leftToRight"
+        },
+        {
+          "name": "rightToLeft",
+          "swift": ".rightToLeft"
+        }
+      ]
     }
   ],
   "modifiers": [
@@ -4925,6 +4940,75 @@
         }
       ],
       "body": "content.dynamicTypeSize(size)"
+    },
+    {
+      "name": "environment",
+      "variant": "ColorScheme",
+      "internal": true,
+      "swift": "environment(\\.colorScheme, _ value: ColorScheme)",
+      "doc": "Sets the color scheme in the environment of the view and its children. Created by the Environment adapter for EnvironmentValues.ColorScheme.",
+      "arguments": [
+        {
+          "name": "value",
+          "type": "ColorScheme"
+        }
+      ],
+      "body": "content.environment(\\.colorScheme, value)"
+    },
+    {
+      "name": "environment",
+      "variant": "DynamicTypeSize",
+      "internal": true,
+      "swift": "environment(\\.dynamicTypeSize, _ value: DynamicTypeSize)",
+      "doc": "Sets the Dynamic Type size in the environment of the view and its children. Created by the Environment adapter for EnvironmentValues.DynamicTypeSize.",
+      "arguments": [
+        {
+          "name": "value",
+          "type": "DynamicTypeSize"
+        }
+      ],
+      "body": "content.environment(\\.dynamicTypeSize, value)"
+    },
+    {
+      "name": "environment",
+      "variant": "LayoutDirection",
+      "internal": true,
+      "swift": "environment(\\.layoutDirection, _ value: LayoutDirection)",
+      "doc": "Sets the layout direction in the environment of the view and its children. Created by the Environment adapter for EnvironmentValues.LayoutDirection.",
+      "arguments": [
+        {
+          "name": "value",
+          "type": "LayoutDirection"
+        }
+      ],
+      "body": "content.environment(\\.layoutDirection, value)"
+    },
+    {
+      "name": "environment",
+      "variant": "Locale",
+      "internal": true,
+      "swift": "environment(\\.locale, Locale(identifier: String))",
+      "doc": "Sets the locale (a Locale identifier, for example fr_FR) in the environment of the view and its children. Created by the Environment adapter for EnvironmentValues.Locale.",
+      "arguments": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "body": "content.environment(\\.locale, Locale(identifier: value))"
+    },
+    {
+      "name": "environmentReader",
+      "internal": true,
+      "swift": "@Environment(\\.colorScheme), @Environment(\\.dynamicTypeSize), @Environment(\\.layoutDirection), @Environment(\\.locale) with onChange(of:initial: true)",
+      "doc": "Reads the built-in environment values at the root of a component that reads them, and reports them to C# when they appear and when they change. Added by the reconciler; it changes nothing on screen.",
+      "arguments": [
+        {
+          "name": "action",
+          "type": "action(string)"
+        }
+      ],
+      "body": "content.modifier(NextEnvironmentReader(action: action))"
     }
   ]
 }

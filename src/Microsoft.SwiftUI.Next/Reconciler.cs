@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Diagnostics;
 using System.Reflection.Metadata;
 using CoreFoundation;
@@ -101,6 +102,12 @@ public abstract class Component
     private static readonly List<WeakReference<Component>> s_live = [];
     private Mounted? _root;
     private int _renders;
+    // Environment adapter: the values that the parents set at the ComponentHost, the last native report
+    // of the built-in values, and the values that the last Body read.
+    private ImmutableDictionary<EnvironmentKey, object?> _inherited = EnvironmentChain.Empty;
+    private Dictionary<string, string>? _nativeEnvironment;
+    private readonly Dictionary<EnvironmentKey, object?> _reads = [];
+    private bool _readsNative;
 
     /// <summary>
     /// Builds the UI. The root element must have the same type and key on every render. If the root
@@ -119,6 +126,52 @@ public abstract class Component
         }
     }
 
+    /// <summary>
+    /// Reads an environment value at the place of this component (SwiftUI <c>@Environment(\.key)</c>).
+    /// Call it in <see cref="Body"/>. When the value changes (a parent sets a different value, or the
+    /// system changes a built-in value such as the color scheme), the component renders again, as a
+    /// SwiftUI view that reads <c>@Environment</c> is redrawn. A value that this Body sets on its own
+    /// root is not seen; set it on a child view or a parent instead, as in SwiftUI.
+    /// </summary>
+    /// <remarks>
+    /// A built-in key (<see cref="EnvironmentValues"/>) reads the native SwiftUI value. On the first
+    /// render it uses the nearest C# parent value or the system setting; the native value follows when the
+    /// view appears, and a different value renders again. The root element of a component that reads a
+    /// built-in key must be a view, not a <see cref="ComponentHost"/>.
+    /// </remarks>
+    protected T EnvironmentValue<T>(EnvironmentKey<T> key)
+    {
+        ArgumentNullException.ThrowIfNull(key);
+        var value = Resolve(key);
+        _reads[key] = value;
+        _readsNative |= key.BuiltIn;
+        return (T)value!;
+    }
+
+    private object? Resolve(EnvironmentKey key) =>
+        _inherited.TryGetValue(key, out var value) ? value
+        : key.BuiltIn && _nativeEnvironment is not null && _nativeEnvironment.TryGetValue(key.Name, out var text)
+            ? key.ParseNative(text)
+            : key.DefaultObject;
+
+    private bool ReadValuesChanged() => _reads.Any(read => !Equals(Resolve(read.Key), read.Value));
+
+    internal void SetInherited(ImmutableDictionary<EnvironmentKey, object?> environment)
+    {
+        if (ReferenceEquals(environment, _inherited))
+            return;
+        _inherited = environment;
+        if (_root is not null && ReadValuesChanged())
+            Render("environment");
+    }
+
+    private void OnEnvironmentReport(string report)
+    {
+        _nativeEnvironment = EnvironmentChain.ParseReport(report);
+        if (ReadValuesChanged())
+            Render("environment");
+    }
+
     /// <summary>Changes state outside a native event (for example, after an async load) and renders.</summary>
     protected void SetState(Action change)
     {
@@ -132,10 +185,15 @@ public abstract class Component
             throw new InvalidOperationException("Render must run on the main thread.");
         var watch = Stopwatch.StartNew();
         var log = new RenderLog();
+        _reads.Clear();
         var element = Body();
+        // Once the component reads a built-in value, its root always has the reader, so the chain
+        // (and the SwiftUI identity below it) does not change between renders.
+        if (_readsNative)
+            element = element.WithModifier(new EnvironmentReaderModifier(OnEnvironmentReport));
         if (_root is null)
         {
-            _root = Mount(element, log);
+            _root = Mount(element, log, _inherited);
             lock (s_live)
                 s_live.Add(new WeakReference<Component>(this));
         }
@@ -151,7 +209,7 @@ public abstract class Component
         }
         else
         {
-            Patch(_root, element, log);
+            Patch(_root, element, log, _inherited);
         }
         Console.WriteLine(
             $"NEXT_RENDER component={GetType().Name} reason={reason} n={++_renders} ms={watch.Elapsed.TotalMilliseconds:F2} " +
@@ -183,25 +241,28 @@ public abstract class Component
         }
     }
 
-    private Mounted Mount(Element element, RenderLog log)
+    private Mounted Mount(Element element, RenderLog log, ImmutableDictionary<EnvironmentKey, object?> environment)
     {
+        var inner = EnvironmentChain.Below(environment, element.Modifiers);
+        if (element is ComponentHost host)
+            host.Component.SetInherited(inner);
         var node = element.CreateNode();
         var mounted = new Mounted(this, element, node);
         element.Attach(node, mounted);
         element.Apply(node, null, []);
-        ApplyModifiers(element, mounted, null, null, log);
+        ApplyModifiers(element, mounted, null, null, log, environment);
         log.Created.Add(element.Key);
-        mounted.Children = element.ChildElements.Select(child => Mount(child, log)).ToList();
+        mounted.Children = element.ChildElements.Select(child => Mount(child, log, inner)).ToList();
         if (mounted.Children.Count > 0 && !element.SetChildren(node, mounted.Children.Select(child => child.Node).ToArray()))
             throw new InvalidOperationException($"Could not set the children of {element.Key}.");
         if (element.DestinationElement is { } destination)
         {
-            mounted.Destination = Mount(destination, log);
+            mounted.Destination = Mount(destination, log, inner);
             element.SetDestination(node, mounted.Destination.Node);
         }
         if (element.PathElements is { } path)
         {
-            mounted.Path = path.Select(page => Mount(page, log)).ToList();
+            mounted.Path = path.Select(page => Mount(page, log, inner)).ToList();
             if (!element.SetPath(node, mounted.Path.Select(page => page.Node).ToArray()))
                 throw new InvalidOperationException($"Could not set the path of {element.Key}.");
         }
@@ -212,14 +273,18 @@ public abstract class Component
     /// Sends the modifier chain when it differs from the previous element. Modifiers are value records,
     /// so equal arguments in the same order send nothing.
     /// </summary>
-    private void ApplyModifiers(Element element, Mounted mounted, Element? previous, List<string>? changed, RenderLog log)
+    private void ApplyModifiers(Element element, Mounted mounted, Element? previous, List<string>? changed, RenderLog log,
+        ImmutableDictionary<EnvironmentKey, object?> environment)
     {
         var modifiers = element.Modifiers;
-        var slotsChanged = PatchSlots(element, mounted, previous, log);
-        if (!slotsChanged && (previous is null ? modifiers.Count == 0 : modifiers.SequenceEqual(previous.Modifiers)))
+        var slotsChanged = PatchSlots(element, mounted, previous, log, environment);
+        // C#-only modifiers (app environment values) are not sent; the chain index stays the C# index.
+        if (!slotsChanged && (previous is null ? !modifiers.Any(modifier => modifier.IsNative)
+                : modifiers.Where(modifier => modifier.IsNative).SequenceEqual(previous.Modifiers.Where(modifier => modifier.IsNative))))
             return;
-        var native = modifiers.Select((modifier, index) => modifier.ToNative(new ModifierTarget(mounted, index,
-            mounted.Slots.TryGetValue(index, out var slot) ? slot.Select(child => child.Node).ToArray() : []))).ToArray();
+        var native = modifiers.Select((modifier, index) => (modifier, index)).Where(pair => pair.modifier.IsNative)
+            .Select(pair => pair.modifier.ToNative(new ModifierTarget(mounted, pair.index,
+                mounted.Slots.TryGetValue(pair.index, out var slot) ? slot.Select(child => child.Node).ToArray() : []))).ToArray();
         if (!element.SetModifiers(mounted.Node, native))
         {
             Console.WriteLine($"NEXT_MODIFIER_ERROR key={element.Key} error=Unsupported " +
@@ -234,7 +299,8 @@ public abstract class Component
     /// SwipeActions). Content at the same chain index, with the same modifier type, keeps its nodes by
     /// key, as children do. Returns true when a slot has different native nodes, so the chain is sent again.
     /// </summary>
-    private bool PatchSlots(Element element, Mounted mounted, Element? previous, RenderLog log)
+    private bool PatchSlots(Element element, Mounted mounted, Element? previous, RenderLog log,
+        ImmutableDictionary<EnvironmentKey, object?> environment)
     {
         var modifiers = element.Modifiers;
         var changed = false;
@@ -246,7 +312,8 @@ public abstract class Component
             var current = previous is not null && index < previous.Modifiers.Count
                 && previous.Modifiers[index].GetType() == modifiers[index].GetType()
                 && mounted.Slots.TryGetValue(index, out var kept) ? kept : [];
-            var next = ReuseKeyed(element, current, content, log);
+            // The content is inside the modifiers after it in the chain, so only their values apply.
+            var next = ReuseKeyed(element, current, content, log, EnvironmentChain.Below(environment, modifiers, index));
             changed |= !next.Select(child => child.Node).SequenceEqual(current.Select(child => child.Node));
             slots[index] = next;
         }
@@ -255,15 +322,18 @@ public abstract class Component
         return changed;
     }
 
-    private void Patch(Mounted mounted, Element element, RenderLog log)
+    private void Patch(Mounted mounted, Element element, RenderLog log, ImmutableDictionary<EnvironmentKey, object?> environment)
     {
+        var inner = EnvironmentChain.Below(environment, element.Modifiers);
+        if (element is ComponentHost host)
+            host.Component.SetInherited(inner);
         var changed = new List<string>();
         element.Apply(mounted.Node, mounted.Element, changed);
-        ApplyModifiers(element, mounted, mounted.Element, changed, log);
+        ApplyModifiers(element, mounted, mounted.Element, changed, log, environment);
         log.Updated.AddRange(changed.Select(name => $"{element.Key}.{name}"));
         mounted.Element = element;
 
-        var next = ReuseKeyed(element, mounted.Children, element.ChildElements, log);
+        var next = ReuseKeyed(element, mounted.Children, element.ChildElements, log, inner);
         if (!next.Select(child => child.Node).SequenceEqual(mounted.Children.Select(child => child.Node)))
         {
             // One native assignment applies all inserts, deletes, and moves. Kept children are the same
@@ -275,7 +345,7 @@ public abstract class Component
         }
         mounted.Children = next;
 
-        var destination = element.DestinationElement is { } target ? Reuse(mounted.Destination, target, log) : null;
+        var destination = element.DestinationElement is { } target ? Reuse(mounted.Destination, target, log, inner) : null;
         // A swipe-dismiss clears the native destination before C# decides. If C# still presents the
         // same node (no handler, or a rejected dismiss), put it back, as SetPath does for Back.
         if (!ReferenceEquals(destination?.Node, mounted.Destination?.Node)
@@ -288,7 +358,7 @@ public abstract class Component
 
         if (element.PathElements is { } path)
         {
-            var pages = ReuseKeyed(element, mounted.Path, path, log);
+            var pages = ReuseKeyed(element, mounted.Path, path, log, inner);
             // Sent on every render: the native stack pops before C# decides, so a rejected Back
             // (the same path) must put the page back. The native side skips an unchanged path.
             if (!element.SetPath(mounted.Node, pages.Select(page => page.Node).ToArray()))
@@ -302,7 +372,8 @@ public abstract class Component
         }
     }
 
-    private List<Mounted> ReuseKeyed(Element parent, List<Mounted> current, Element[] elements, RenderLog log)
+    private List<Mounted> ReuseKeyed(Element parent, List<Mounted> current, Element[] elements, RenderLog log,
+        ImmutableDictionary<EnvironmentKey, object?> environment)
     {
         var previous = current.ToDictionary(child => child.Element.Key);
         var next = new List<Mounted>();
@@ -311,18 +382,18 @@ public abstract class Component
         {
             if (!keys.Add(child.Key))
                 throw new InvalidOperationException($"Duplicate key {child.Key} in {parent.Key}.");
-            next.Add(Reuse(previous.GetValueOrDefault(child.Key), child, log));
+            next.Add(Reuse(previous.GetValueOrDefault(child.Key), child, log, environment));
         }
         return next;
     }
 
     // Identity is key plus element type. A different type or key is a new native node.
-    private Mounted Reuse(Mounted? existing, Element element, RenderLog log)
+    private Mounted Reuse(Mounted? existing, Element element, RenderLog log, ImmutableDictionary<EnvironmentKey, object?> environment)
     {
         if (existing is null || existing.Element.GetType() != element.GetType()
             || existing.Element.Key != element.Key || !element.CanPatch(existing.Element))
-            return Mount(element, log);
-        Patch(existing, element, log);
+            return Mount(element, log, environment);
+        Patch(existing, element, log, environment);
         return existing;
     }
 

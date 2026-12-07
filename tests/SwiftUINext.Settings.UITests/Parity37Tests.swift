@@ -16,6 +16,24 @@ final class Parity37Tests: XCTestCase {
         GeoProbe.check(out)
         shot("p37-geo")
     }
+
+    // Environment E1-E7 (-NextScreen p37env; plain: PlainProbeTests.test14Environment). Next also shows
+    // the render count of each reader: one render at start (no second render for the native report),
+    // and one more render only for the readers whose value changes.
+    func test2Environment() {
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p37env"])
+        XCTAssertTrue(app.staticTexts["e1.value"].waitForExistence(timeout: 15))
+        let start = EnvProbe.ids.map { "\($0)=\(app.staticTexts[$0 + ".renders"].label)" }
+        let out = EnvProbe.run(app)
+        for line in out { print("NEXT_ENV \(line)") }
+        let end = EnvProbe.ids.map { "\($0)=\(app.staticTexts[$0 + ".renders"].label)" }
+        print("NEXT_ENV renders start \(start.joined(separator: " "))")
+        print("NEXT_ENV renders end \(end.joined(separator: " "))")
+        EnvProbe.check(out)
+        XCTAssertEqual(start, EnvProbe.ids.map { "\($0)=1" })
+        XCTAssertEqual(end, ["e1=2", "e2=1", "e3=1", "e4=2", "e5=2", "e6=1", "e7=1"])
+        shot("p37-env")
+    }
 }
 
 /// The G1-G3 geometry checks. The same code is in PlainProbeTests and Parity37Tests.
@@ -48,5 +66,34 @@ enum GeoProbe {
         XCTAssertNotEqual(value("G1 size"), value("G3 size"), "G3 reports again after the change")
         let frame = value("G2 frame").split(separator: ",").map { Double($0)! }, ax = value("G2 ax").split(separator: ",").map { Double($0)! }
         for i in 0..<4 { XCTAssertEqual(frame[i], ax[i], accuracy: 1, "G2 \(i)") }
+    }
+}
+
+/// The E1-E7 environment checks. The same code is in PlainProbeTests and Parity37Tests.
+enum EnvProbe {
+    static let ids = ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+
+    static func run(_ app: XCUIApplication) -> [String] {
+        func settle() { RunLoop.current.run(until: Date().addingTimeInterval(0.8)) }
+        settle()
+        var out = ids.map { "before \($0) = \(app.staticTexts[$0 + ".value"].label)" }
+        let a = app.staticTexts["e3.a"].frame, b = app.staticTexts["e3.b"].frame
+        out.append("before e3.order = \(a.minX > b.minX ? "A right of B" : "A left of B")")
+        out.append("before e2.text = \(String(format: "%.1fx%.1f", app.staticTexts["e2.text"].frame.width, app.staticTexts["e2.text"].frame.height))")
+        app.buttons["e.toggle"].tap(); settle()
+        out += ids.map { "after \($0) = \(app.staticTexts[$0 + ".value"].label)" }
+        return out
+    }
+
+    /// The expected values are the SwiftUI semantics, measured in the plain app.
+    static func check(_ out: [String]) {
+        let expected = [
+            "before e1 = scheme=dark", "before e2 = size=xxxLarge", "before e3 = direction=rightToLeft locale=fr_FR",
+            "before e4 = accent=green", "before e5 = accent=green", "before e6 = accent=inner", "before e7 = scheme=light",
+            "before e3.order = A right of B",
+            "after e1 = scheme=light", "after e4 = accent=purple", "after e5 = accent=purple", "after e6 = accent=inner",
+            "after e7 = scheme=light",
+        ]
+        for line in expected { XCTAssertTrue(out.contains(line), "missing: \(line)") }
     }
 }

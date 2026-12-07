@@ -18,6 +18,9 @@ public abstract record Modifier
     /// <summary>The view content of a modifier that takes a SwiftUI view builder, or null.</summary>
     internal virtual Element[]? SlotElements => null;
 
+    /// <summary>False for a C#-only modifier (an app environment value), which is not sent to SwiftUI.</summary>
+    internal virtual bool IsNative => true;
+
     /// <summary>
     /// View content is the same when it has the same keys and element types in the same order. Its
     /// values do not matter here: the reconciler patches them into the mounted slot nodes.
@@ -59,6 +62,24 @@ internal readonly struct ModifierTarget
             if (index < modifiers.Count && modifiers[index] is T modifier)
                 select(modifier)();
         });
+    }
+
+    /// <summary>
+    /// A closure for an internal modifier (for example the environment reader). It runs the C# callback
+    /// and does not render: the callback decides whether a render is necessary.
+    /// </summary>
+    internal Action<TValue> Callback<T, TValue>(Func<T, Action<TValue>> select) where T : Modifier
+    {
+        var mounted = _mounted;
+        var index = _index;
+        return value =>
+        {
+            if (!mounted.TryGetTarget(out var current))
+                return;
+            var modifiers = current.Element.Modifiers;
+            if (index < modifiers.Count && modifiers[index] is T modifier)
+                select(modifier)(value);
+        };
     }
 
     /// <summary>The same as <see cref="Action{T}"/> for a SwiftUI closure that gives a value.</summary>

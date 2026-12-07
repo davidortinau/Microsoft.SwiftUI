@@ -4725,6 +4725,16 @@ public final class NXTFactory: NSObject {
     public static func modHidden() -> NXTModifier { NXTModHidden() }
     @objc(modDynamicTypeSizeWithSize:)
     public static func modDynamicTypeSize(size: String) -> NXTModifier { NXTModDynamicTypeSize(size: size) }
+    @objc(modEnvironmentColorSchemeWithValue:)
+    public static func modEnvironmentColorScheme(value: String) -> NXTModifier { NXTModEnvironmentColorScheme(value: value) }
+    @objc(modEnvironmentDynamicTypeSizeWithValue:)
+    public static func modEnvironmentDynamicTypeSize(value: String) -> NXTModifier { NXTModEnvironmentDynamicTypeSize(value: value) }
+    @objc(modEnvironmentLayoutDirectionWithValue:)
+    public static func modEnvironmentLayoutDirection(value: String) -> NXTModifier { NXTModEnvironmentLayoutDirection(value: value) }
+    @objc(modEnvironmentLocaleWithValue:)
+    public static func modEnvironmentLocale(value: String) -> NXTModifier { NXTModEnvironmentLocale(value: value) }
+    @objc(modEnvironmentReaderWithAction:)
+    public static func modEnvironmentReader(action: @escaping (String) -> Void) -> NXTModifier { NXTModEnvironmentReader(action: action) }
 }
 
 @MainActor
@@ -4963,6 +4973,14 @@ func nextEnumHorizontalEdge(_ value: String) -> HorizontalEdge {
     case "trailing": return .trailing
     case "leading": return .leading
     default: return .trailing
+    }
+}
+
+func nextEnumLayoutDirection(_ value: String) -> LayoutDirection {
+    switch value {
+    case "leftToRight": return .leftToRight
+    case "rightToLeft": return .rightToLeft
+    default: return .leftToRight
     }
 }
 
@@ -5841,5 +5859,70 @@ final class NXTModDynamicTypeSize: NXTModifier {
     override func apply(_ content: AnyView) -> AnyView {
         let size = nextEnumDynamicTypeSize(self.size)
         return AnyView(content.dynamicTypeSize(size))
+    }
+}
+
+final class NXTModEnvironmentColorScheme: NXTModifier {
+    let value: String
+    init(value: String) {
+        self.value = value
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let value = nextEnumColorScheme(self.value)
+        return AnyView(content.environment(\.colorScheme, value))
+    }
+}
+
+final class NXTModEnvironmentDynamicTypeSize: NXTModifier {
+    let value: String
+    init(value: String) {
+        self.value = value
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let value = nextEnumDynamicTypeSize(self.value)
+        return AnyView(content.environment(\.dynamicTypeSize, value))
+    }
+}
+
+final class NXTModEnvironmentLayoutDirection: NXTModifier {
+    let value: String
+    init(value: String) {
+        self.value = value
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let value = nextEnumLayoutDirection(self.value)
+        return AnyView(content.environment(\.layoutDirection, value))
+    }
+}
+
+final class NXTModEnvironmentLocale: NXTModifier {
+    let value: String
+    init(value: String) {
+        self.value = value
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let value = self.value
+        return AnyView(content.environment(\.locale, Locale(identifier: value)))
+    }
+}
+
+final class NXTModEnvironmentReader: NXTModifier {
+    let action: (String) -> Void
+    init(action: @escaping (String) -> Void) {
+        self.action = action
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let action = self.action
+        return AnyView(content.modifier(NextEnvironmentReader(action: action)))
     }
 }

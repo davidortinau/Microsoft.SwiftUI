@@ -1520,3 +1520,41 @@ struct NextSegmentedControl: UIViewRepresentable {
     }
 }
 #endif
+
+// MARK: Environment adapter (reader)
+
+/// Reports the built-in environment values that a C# component reads (EnvironmentValue in C#), as a
+/// SwiftUI view that declares @Environment gets them. It is at the end of the root chain of that
+/// component, so a value that the root itself sets is not seen, as in SwiftUI. It draws nothing.
+struct NextEnvironmentReader: ViewModifier {
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.locale) private var locale
+    let action: (String) -> Void
+
+    private var spec: String {
+        let size: String
+        switch dynamicTypeSize {
+        case .xSmall: size = "xSmall"
+        case .small: size = "small"
+        case .medium: size = "medium"
+        case .large: size = "large"
+        case .xLarge: size = "xLarge"
+        case .xxLarge: size = "xxLarge"
+        case .xxxLarge: size = "xxxLarge"
+        case .accessibility1: size = "accessibility1"
+        case .accessibility2: size = "accessibility2"
+        case .accessibility3: size = "accessibility3"
+        case .accessibility4: size = "accessibility4"
+        case .accessibility5: size = "accessibility5"
+        @unknown default: size = "large"
+        }
+        return "colorScheme=\(colorScheme == .dark ? "dark" : "light");dynamicTypeSize=\(size);"
+            + "layoutDirection=\(layoutDirection == .rightToLeft ? "rightToLeft" : "leftToRight");locale=\(locale.identifier)"
+    }
+
+    func body(content: Content) -> some View {
+        content.onChange(of: spec, initial: true) { _, value in action(value) }
+    }
+}

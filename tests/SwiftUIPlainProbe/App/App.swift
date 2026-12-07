@@ -1,7 +1,7 @@
 import SwiftUI
 
 // Plain SwiftUI controls for the Next runtime probes (no bridge, no extra modifiers).
-// -Probe rowtap | ids | idsplain | split | toolbar | toolbarfg | toolbarprimary | hit | seg | spell | tile | listrow | order | tap | geo
+// -Probe rowtap | ids | idsplain | split | toolbar | toolbarfg | toolbarprimary | hit | seg | spell | tile | listrow | order | tap | geo | env
 @main
 struct PlainProbeApp: App {
     var body: some Scene {
@@ -38,6 +38,7 @@ struct Root: View {
         case "swipe": swipe
         case "listbtn": listButtons
         case "geo": GeoProbe()
+        case "env": EnvProbe()
         default: rowTap
         }
     }
@@ -400,6 +401,93 @@ struct GeoProbe: View {
                     frame = "\(f($0.minX)),\(f($0.minY)),\(f($0.width)),\(f($0.height))"
                 })
             Button("Grow") { long.toggle() }.accessibilityIdentifier("g.grow")
+            Spacer()
+        }
+        .padding(.top, 60)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+// .37 Environment E1-E7: the same views as Parity37Screen (-NextScreen p37env).
+private struct AccentKey: EnvironmentKey { static let defaultValue = "blue" }
+extension EnvironmentValues {
+    var accent: String {
+        get { self[AccentKey.self] }
+        set { self[AccentKey.self] = newValue }
+    }
+}
+
+private func caseName(_ size: DynamicTypeSize) -> String {
+    switch size {
+    case .xSmall: "xSmall"
+    case .small: "small"
+    case .medium: "medium"
+    case .large: "large"
+    case .xLarge: "xLarge"
+    case .xxLarge: "xxLarge"
+    case .xxxLarge: "xxxLarge"
+    case .accessibility1: "accessibility1"
+    case .accessibility2: "accessibility2"
+    case .accessibility3: "accessibility3"
+    case .accessibility4: "accessibility4"
+    case .accessibility5: "accessibility5"
+    @unknown default: "unknown"
+    }
+}
+
+struct SchemeReader: View {
+    let id: String
+    @Environment(\.colorScheme) private var scheme
+    var body: some View {
+        VStack(alignment: .leading) { Text("scheme=\(scheme == .dark ? "dark" : "light")").accessibilityIdentifier(id + ".value") }
+    }
+}
+
+struct SizeReader: View {
+    @Environment(\.dynamicTypeSize) private var size
+    var body: some View { VStack(alignment: .leading) { Text("size=\(caseName(size))").accessibilityIdentifier("e2.value") } }
+}
+
+struct DirectionReader: View {
+    @Environment(\.layoutDirection) private var direction
+    @Environment(\.locale) private var locale
+    var body: some View {
+        VStack(alignment: .leading) {
+            Text("direction=\(direction == .rightToLeft ? "rightToLeft" : "leftToRight") locale=\(locale.identifier)")
+                .accessibilityIdentifier("e3.value")
+        }
+    }
+}
+
+struct AccentReader: View {
+    let id: String
+    let own: String?
+    @Environment(\.accent) private var accent
+    var body: some View {
+        let root = VStack(alignment: .leading) { Text("accent=\(accent)").accessibilityIdentifier(id + ".value") }
+        if let own { root.environment(\.accent, own) } else { root }
+    }
+}
+
+struct EnvProbe: View {
+    @State private var toggled = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Button("Toggle") { toggled.toggle() }.accessibilityIdentifier("e.toggle")
+            VStack { SchemeReader(id: "e1") }.environment(\.colorScheme, toggled ? .light : .dark)
+            VStack(alignment: .leading) { SizeReader(); Text("Aa").accessibilityIdentifier("e2.text") }.dynamicTypeSize(.xxxLarge)
+            VStack {
+                DirectionReader()
+                HStack { Text("A").accessibilityIdentifier("e3.a"); Text("B").accessibilityIdentifier("e3.b") }
+            }
+            .environment(\.layoutDirection, .rightToLeft).environment(\.locale, Locale(identifier: "fr_FR"))
+            VStack(alignment: .leading) {
+                AccentReader(id: "e4", own: nil)
+                AccentReader(id: "e5", own: "red")
+                VStack { AccentReader(id: "e6", own: nil) }.environment(\.accent, "inner").environment(\.accent, "outer")
+            }
+            .environment(\.accent, toggled ? "purple" : "green")
+            SchemeReader(id: "e7")
             Spacer()
         }
         .padding(.top, 60)
