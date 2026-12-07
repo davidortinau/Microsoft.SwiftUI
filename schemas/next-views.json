@@ -3835,7 +3835,8 @@
         {
           "name": "scrimOpacity",
           "type": "double",
-          "default": 0.6
+          "default": 0.6,
+          "doc": "Opacity of the black scrim, 0 to 1. The scrim adds no tap layer: a visible scrim blocks taps, but with 0 a tap goes through to views outside the overlay, as for any clear SwiftUI view."
         }
       ],
       "events": [
@@ -3846,7 +3847,7 @@
       ],
       "members": [
         "// The content stays in place but takes no touches and is hidden from VoiceOver while the",
-        "// overlay shows (allowsHitTesting). A tap on the scrim does nothing: only C# (or the Cancel button) ends the wait. The scrim adds no tap layer (.35), so with ScrimOpacity 0 a tap goes through to views outside this overlay, as for any clear SwiftUI view.",
+        "// overlay shows (allowsHitTesting). A tap on a visible scrim does nothing: only C# (or the Cancel button) ends the wait. The scrim adds no tap layer (.35), so with ScrimOpacity 0 a tap goes through to views outside this overlay, as for any clear SwiftUI view.",
         "@ViewBuilder private var card: some View {",
         "    if model.isPresented {",
         "        ZStack {",

@@ -4984,7 +4984,7 @@ public final class NXTBlockingOverlay: NXTNode, NextCommonModel {
 private struct NXTBlockingOverlayView: View {
     let model: NXTBlockingOverlay
     // The content stays in place but takes no touches and is hidden from VoiceOver while the
-    // overlay shows (allowsHitTesting). A tap on the scrim does nothing: only C# (or the Cancel button) ends the wait. The scrim adds no tap layer (.35), so with ScrimOpacity 0 a tap goes through to views outside this overlay, as for any clear SwiftUI view.
+    // overlay shows (allowsHitTesting). A tap on a visible scrim does nothing: only C# (or the Cancel button) ends the wait. The scrim adds no tap layer (.35), so with ScrimOpacity 0 a tap goes through to views outside this overlay, as for any clear SwiftUI view.
     @ViewBuilder private var card: some View {
         if model.isPresented {
             ZStack {

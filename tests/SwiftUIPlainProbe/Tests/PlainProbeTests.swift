@@ -175,11 +175,13 @@ final class PlainProbeTests: XCTestCase {
         let plain = app.buttons["p.row.plain"], auto = app.buttons["p.row.auto"]
         XCTAssertTrue(plain.waitForExistence(timeout: 10))
         print("PLAIN_LISTROW plain=\(plain.frame) auto=\(auto.frame)")
-        plain.tap(); print("PLAIN_LISTROW plain element tap: \(taps(app))")
-        at(app, plain.frame.midX, plain.frame.midY); print("PLAIN_LISTROW plain spacer mid: \(taps(app))")
-        at(app, plain.frame.minX + 20, plain.frame.midY); print("PLAIN_LISTROW plain label: \(taps(app))")
-        auto.tap(); print("PLAIN_LISTROW auto element tap: \(taps(app))")
-        at(app, auto.frame.midX, auto.frame.midY); print("PLAIN_LISTROW auto spacer mid: \(taps(app))")
+        // Counts are cumulative: plain adds 1, automatic adds 10.
+        plain.tap(); let a = taps(app); print("PLAIN_LISTROW plain element tap: \(a)")
+        at(app, plain.frame.midX, plain.frame.midY); let b = taps(app); print("PLAIN_LISTROW plain spacer mid: \(b)")
+        at(app, plain.frame.minX + 20, plain.frame.midY); let c = taps(app); print("PLAIN_LISTROW plain label: \(c)")
+        auto.tap(); let d = taps(app); print("PLAIN_LISTROW auto element tap: \(d)")
+        at(app, auto.frame.midX, auto.frame.midY); let e = taps(app); print("PLAIN_LISTROW auto spacer mid: \(e)")
+        XCTAssertEqual([a, b, c, d, e], ["Taps: 0", "Taps: 0", "Taps: 1", "Taps: 11", "Taps: 21"])
         shot("plain-listrow")
     }
     func test8ModifierOrder() {
@@ -188,6 +190,15 @@ final class PlainProbeTests: XCTestCase {
         RunLoop.current.run(until: Date().addingTimeInterval(1))
         shot("plain-order")
         for line in OrderProbe.measure(app) { print(line) }
+        // The measured plain results that the Next order probes are compared with.
+        let o1 = OrderProbe.insetValues(app, "o1", OrderProbe.red)
+        let o2 = OrderProbe.insetValues(app, "o2", OrderProbe.red)
+        let o3 = OrderProbe.box(app.staticTexts["o3.text"].frame.insetBy(dx: -110, dy: -40), OrderProbe.blue)
+        let o5 = OrderProbe.insetValues(app, "o5", OrderProbe.red)
+        for v in o1 { XCTAssertEqual(v, 20, accuracy: 1) }
+        for v in o2 { XCTAssertEqual(v, 0, accuracy: 1) }
+        XCTAssertEqual(o3.width, 200, accuracy: 1); XCTAssertEqual(o3.height, 60, accuracy: 1)
+        for v in o5 { XCTAssertEqual(v, 12, accuracy: 1) }
     }
 
 }
@@ -222,9 +233,16 @@ enum OrderProbe {
         if b.isNull { return "none" }
         return "inset=(\(f(t.minX - b.minX)),\(f(t.minY - b.minY)),\(f(b.maxX - t.maxX)),\(f(b.maxY - t.maxY))) size=\(f(b.width))x\(f(b.height))"
     }
+    static let red: (UInt8, UInt8, UInt8) -> Bool = { $0 > 200 && $1 < 60 && $2 < 60 }
+    static let blue: (UInt8, UInt8, UInt8) -> Bool = { $0 < 60 && $1 < 60 && $2 > 200 }
+    /// Leading, top, trailing and bottom distance from the text frame to the coloured box.
+    static func insetValues(_ app: XCUIApplication, _ id: String, _ match: (UInt8, UInt8, UInt8) -> Bool) -> [CGFloat] {
+        let t = app.staticTexts["\(id).text"].frame
+        let b = box(t.insetBy(dx: -110, dy: -40), match)
+        if b.isNull { return [.infinity] }
+        return [t.minX - b.minX, t.minY - b.minY, b.maxX - t.maxX, b.maxY - t.maxY]
+    }
     static func measure(_ app: XCUIApplication) -> [String] {
-        let red: (UInt8, UInt8, UInt8) -> Bool = { $0 > 200 && $1 < 60 && $2 < 60 }
-        let blue: (UInt8, UInt8, UInt8) -> Bool = { $0 < 60 && $1 < 60 && $2 > 200 }
         var out: [String] = []
         for (id, m) in [("o1", red), ("o2", red), ("o3", blue), ("o4", blue), ("o5", red)] {
             let t = app.staticTexts["\(id).text"].frame

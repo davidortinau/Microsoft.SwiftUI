@@ -10938,6 +10938,10 @@ public sealed class BlockingOverlay : Element
     public string Status { get; init; } = NextDefaults.BlockingOverlayStatus;
     public string CancelTitle { get; init; } = NextDefaults.BlockingOverlayCancelTitle;
     public string CancelIdentifier { get; init; } = NextDefaults.BlockingOverlayCancelIdentifier;
+    /// <summary>
+    /// Opacity of the black scrim, 0 to 1. The scrim adds no tap layer: a visible scrim blocks taps,
+    /// but with 0 a tap goes through to views outside the overlay, as for any clear SwiftUI view.
+    /// </summary>
     public double ScrimOpacity { get; init; } = NextDefaults.BlockingOverlayScrimOpacity;
     public string AccessibilityText { get; init; } = NextDefaults.BlockingOverlayAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.BlockingOverlayAccessibilitySelected;
