@@ -77,7 +77,10 @@ final class StylingTests: XCTestCase {
 
     // A changed root key logs NEXT_RENDER_ERROR and keeps the tree; the app stays alive and renders again.
     // The sheet content gets the box padding from the Sheet node.
-    func test6RootKeyProbeAndSheetPadding() {
+    func test6RootKeyProbeAndSheetPadding() throws {
+        // The edge math below is for the iPhone medium sheet; on iPad the medium detent is a centered
+        // form sheet with other edges.
+        try XCTSkipIf(UIDevice.current.userInterfaceIdiom == .pad, "iPhone sheet geometry")
         let app = launch("seoul-pop")
         NextShell.tap(tab(app, "Cards"))
         let probe = el(app, "native.styling.root.probe")
@@ -89,17 +92,23 @@ final class StylingTests: XCTestCase {
         NextShell.tap(el(app, "native.styling.sheet.open"))
         let title = el(app, "native.styling.sheet.title")
         XCTAssertTrue(title.waitForExistence(timeout: 5))
-        let content = el(app, "native.styling.sheet.content")
-        print("STYLING_SHEET content=\(content.frame) title=\(title.frame) window=\(app.windows.firstMatch.frame)")
+        let grabber = app.buttons["Sheet Grabber"]
+        RunLoop.current.run(until: Date().addingTimeInterval(0.8))
+        let window = app.windows.firstMatch.frame
+        print("STYLING_SHEET title=\(title.frame) grabber=\(grabber.exists) \(grabber.frame) window=\(window)")
         shot("styling-sheet-padding")
         // .35: the content box has no added hit shape, so its container frame is its children's
-        // frame and starts at the title. Measure the padding from the sheet edge instead. XCUITest
+        // frame and starts at the title. Measure the padding from the sheet edges instead. XCUITest
         // reports the medium sheet at 0.96 scale, centered in the window, so 24 points read as
-        // about 23 and the sheet edge is at (1 - 0.96) / 2 of the window width.
-        let window = app.windows.firstMatch.frame
+        // about 23 and the leading sheet edge is at (1 - 0.96) / 2 of the window width.
         let sheetEdge = window.minX + window.width * 0.02
         XCTAssertGreaterThanOrEqual(title.frame.minX - sheetEdge, 22)
         XCTAssertLessThanOrEqual(title.frame.minX - sheetEdge, 26)
+        // Vertical: the title is 178 points below the drag indicator (measured), not 24, so the
+        // sheet places short content lower than its top edge (inferred: vertical centering in the
+        // detent) and the top padding cannot be read from the sheet edge. Check only that the visible drag indicator is above the content.
+        XCTAssertTrue(grabber.exists)
+        XCTAssertGreaterThan(title.frame.minY, grabber.frame.maxY)
     }
 
     // The tab bar minimizes on scroll down. iOS then shows only the selected tab (collapsed) and the search

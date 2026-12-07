@@ -1,7 +1,7 @@
 # SwiftUI Next beans slice
 
 This experimental iOS simulator app uses the generated SwiftUI Next bindings.
-It does not change the existing 0.1.x bridge. The list and edit screen use
+It does not use the 0.1.x bridge (removed from this branch in .35). The list and edit screen use
 BaristaNotes core services from a separate, read-only source checkout.
 
 The app creates `swiftui-next-beans.db` in its own sandbox. It uses

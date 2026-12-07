@@ -7,7 +7,8 @@ namespace SwiftUINext.Settings;
 // have. The plain SwiftUI probe app (PlainProbe, -Probe hit) has the same composition, and the test
 // taps the same spots in both.
 // A Surface with a fill and a double tap: a double tap on the padded fill counts (the fill is drawn).
-// A Surface with no fill and a double tap: a double tap on the empty padding does not count.
+// A Surface with no fill and a double tap: a double tap on the empty padding counts (+10), as in
+// plain SwiftUI (PLAIN_HIT surf.clear: a padded VStack with no background and the same gesture).
 // A Button with two texts 80 points apart, the default (automatic, as in SwiftUI) and plain style:
 // a tap in the gap.
 // Do not rely on field initializers: Hot Reload does not run them.
