@@ -686,6 +686,9 @@ interface NXTLabeledContent
 [DisableDefaultCtor]
 interface NXTVStack
 {
+    [Export("identifier")]
+    string Identifier { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -757,6 +760,9 @@ interface NXTHStack
 {
     [Export("spacing")]
     double Spacing { get; set; }
+
+    [Export("identifier")]
+    string Identifier { get; set; }
 
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
@@ -2669,6 +2675,9 @@ interface NXTSplitView
     [Export("tabBarHiddenOnlyInCompactWidth")]
     bool TabBarHiddenOnlyInCompactWidth { get; set; }
 
+    [Export("identifier")]
+    string Identifier { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -3985,6 +3994,9 @@ interface NXTScroll
 
     [Export("scrollAnimated")]
     bool ScrollAnimated { get; set; }
+
+    [Export("contentIdentifier")]
+    string ContentIdentifier { get; set; }
 
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }

@@ -141,6 +141,15 @@ public static class Program
             GC.KeepAlive(p26);
             return;
         }
+        // -NextScreen p28ids / p28split / p28toolbar show container identifiers and the text toolbar
+        // button color (.35).
+        if (screen15 is "p28ids" or "p28split" or "p28toolbar")
+        {
+            var p28 = new Parity28Screen(screen15["p28".Length..]);
+            NextApplication.Run(p28.Root);
+            GC.KeepAlive(p28);
+            return;
+        }
         // -NextScreen p27rowtap shows a main button in its own Form row (R8-18); p27list is the List control.
         if (screen15 is "p27rowtap" or "p27list")
         {

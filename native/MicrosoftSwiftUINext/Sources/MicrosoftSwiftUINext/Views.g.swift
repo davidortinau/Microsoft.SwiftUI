@@ -592,6 +592,7 @@ private struct NXTLabeledContentView: View {
 @objc(NXTVStack)
 @Observable
 public final class NXTVStack: NXTNode, NextCommonModel {
+    @objc public var identifier: String = ""
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -668,6 +669,7 @@ private struct NXTVStackView: View {
                 nextRender(child)
             }
         }
+        .nextIf(!model.identifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.identifier) }
     }
 }
 
@@ -675,6 +677,7 @@ private struct NXTVStackView: View {
 @Observable
 public final class NXTHStack: NXTNode, NextCommonModel {
     @objc public var spacing: Double = -1.0
+    @objc public var identifier: String = ""
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -751,6 +754,7 @@ private struct NXTHStackView: View {
                 nextRender(child)
             }
         }
+        .nextIf(!model.identifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.identifier) }
     }
 }
 
@@ -986,7 +990,6 @@ private struct NXTListView: View {
         .environment(\.nextRowInsets, rowInsets)
         .nextSectionSpacing(model.sectionSpacing)
         .nextPage(model)
-        .environment(\.nextFormRows, false)
     }
 }
 
@@ -1360,7 +1363,6 @@ private struct NXTPageView: View {
         .environment(\.nextRowBackground, rowColor)
         .environment(\.nextRowSeparator, model.rowSeparator)
         .nextPage(model, title: model.title)
-        .environment(\.nextFormRows, false)
     }
 }
 
@@ -1508,8 +1510,6 @@ private struct NXTFormView: View {
         .environment(\.nextRowInsets, rowInsets)
         .nextSectionSpacing(model.sectionSpacing)
         .nextPage(model, title: model.title)
-        // R8-18: only a Form row presses its only button on a tap anywhere in the row.
-        .environment(\.nextFormRows, true)
     }
 }
 
@@ -2384,6 +2384,7 @@ public final class NXTSplitView: NXTNode, NextCommonModel {
     @objc public var contentIdealWidth: Double = 0.0
     @objc public var contentMaxWidth: Double = 0.0
     @objc public var tabBarHiddenOnlyInCompactWidth: Bool = false
+    @objc public var identifier: String = ""
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -2568,6 +2569,7 @@ private struct NXTSplitViewView: View {
             if !name.isEmpty { model.horizontalSizeClassChanged?(name) }
         }
         .nextExpandsTabBar(on: model.preferredCompactColumn, isPush: nextCompactColumnIsPush)
+        .nextIf(!model.identifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.identifier) }
     }
 }
 
@@ -3783,6 +3785,7 @@ public final class NXTScroll: NXTNode, NextCommonModel, NextPageModel {
     @objc public var scrollAnchor: String = "center"
     @objc public var scrollRequest: Double = 0.0
     @objc public var scrollAnimated: Bool = true
+    @objc public var contentIdentifier: String = ""
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -3893,6 +3896,7 @@ private struct NXTScrollView: View {
                     ForEach(model.children, id: \.key) { child in nextRender(child) }
                 }
                 .padding(model.padding)
+                .nextIf(!model.contentIdentifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.contentIdentifier) }
             }
             .environment(\.nextScrollTargets, true)
             .nextScrollTarget(model.scrollTarget, request: model.scrollRequest, anchor: model.scrollAnchor, animated: model.scrollAnimated, proxy: proxy)

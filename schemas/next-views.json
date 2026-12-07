@@ -1104,7 +1104,16 @@
         "    ForEach(model.children, id: \\.key) { child in",
         "        nextRender(child)",
         "    }",
-        "}"
+        "}",
+        ".nextIf(!model.identifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.identifier) }"
+      ],
+      "properties": [
+        {
+          "name": "identifier",
+          "type": "string",
+          "default": "",
+          "doc": "The accessibility identifier of the stack as one container; the children keep their own identifiers. Empty (the default) adds no container, so the tree does not change. The key is not used, as in the 0.1.x bridge, where a stack has an identifier only when one is set."
+        }
       ]
     },
     {
@@ -1116,6 +1125,12 @@
           "type": "double",
           "default": -1.0,
           "doc": "Space between children in points. A negative value (the default) uses the SwiftUI default spacing. The row is always centered vertically, as the 0.1.x Views.HStack is."
+        },
+        {
+          "name": "identifier",
+          "type": "string",
+          "default": "",
+          "doc": "The accessibility identifier of the row as one container; the children keep their own identifiers. Empty (the default) adds no container, so the tree does not change. The key is not used, as in the 0.1.x bridge, where a stack has an identifier only when one is set."
         }
       ],
       "body": [
@@ -1123,7 +1138,8 @@
         "    ForEach(model.children, id: \\.key) { child in",
         "        nextRender(child)",
         "    }",
-        "}"
+        "}",
+        ".nextIf(!model.identifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.identifier) }"
       ]
     },
     {
@@ -1212,8 +1228,7 @@
         ".environment(\\.nextRowSeparator, model.rowSeparator)",
         ".environment(\\.nextRowInsets, rowInsets)",
         ".nextSectionSpacing(model.sectionSpacing)",
-        ".nextPage(model)",
-        ".environment(\\.nextFormRows, false)"
+        ".nextPage(model)"
       ],
       "groups": [
         "rows",
@@ -1373,8 +1388,7 @@
         ".nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))",
         ".environment(\\.nextRowBackground, rowColor)",
         ".environment(\\.nextRowSeparator, model.rowSeparator)",
-        ".nextPage(model, title: model.title)",
-        ".environment(\\.nextFormRows, false)"
+        ".nextPage(model, title: model.title)"
       ],
       "groups": [
         "rows",
@@ -1435,9 +1449,7 @@
         ".environment(\\.nextRowSeparator, model.rowSeparator)",
         ".environment(\\.nextRowInsets, rowInsets)",
         ".nextSectionSpacing(model.sectionSpacing)",
-        ".nextPage(model, title: model.title)",
-        "// R8-18: only a Form row presses its only button on a tap anywhere in the row.",
-        ".environment(\\.nextFormRows, true)"
+        ".nextPage(model, title: model.title)"
       ],
       "groups": [
         "rows",
@@ -2146,6 +2158,12 @@
           "type": "bool",
           "default": false,
           "doc": "When true, a page with TabBarHidden that is the root of a column (sidebar, content or detail, including the root of a NavigationStack in a column) hides the tab bar only in a compact width, as the 0.1.x bridge does for every split column. A page pushed on a column's NavigationStack is not a column root: it hides the tab bar in every width unless it sets TabBarHiddenOnlyInCompactWidth itself. A nested SplitView sets the value for its own columns. Default false (no change). iOS only."
+        },
+        {
+          "name": "identifier",
+          "type": "string",
+          "default": "",
+          "doc": "The accessibility identifier of the split view as one container; the children keep their own identifiers. Empty (the default) adds no container, so the tree does not change. The key is not used, as in the 0.1.x bridge, where a stack has an identifier only when one is set."
         }
       ],
       "children": true,
@@ -2263,7 +2281,8 @@
         ".onChange(of: sizeClassName, initial: true) { _, name in",
         "    if !name.isEmpty { model.horizontalSizeClassChanged?(name) }",
         "}",
-        ".nextExpandsTabBar(on: model.preferredCompactColumn, isPush: nextCompactColumnIsPush)"
+        ".nextExpandsTabBar(on: model.preferredCompactColumn, isPush: nextCompactColumnIsPush)",
+        ".nextIf(!model.identifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.identifier) }"
       ]
     },
     {
@@ -3078,6 +3097,12 @@
           "name": "scrollAnimated",
           "type": "bool",
           "default": true
+        },
+        {
+          "name": "contentIdentifier",
+          "type": "string",
+          "default": "",
+          "doc": "The accessibility identifier of the scrolled content (the stack of children) as one container; the children keep their own identifiers. The key names the scroll view. Empty (the default) adds no container."
         }
       ],
       "members": [
@@ -3092,6 +3117,7 @@
         "            ForEach(model.children, id: \\.key) { child in nextRender(child) }",
         "        }",
         "        .padding(model.padding)",
+        "        .nextIf(!model.contentIdentifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.contentIdentifier) }",
         "    }",
         "    .environment(\\.nextScrollTargets, true)",
         "    .nextScrollTarget(model.scrollTarget, request: model.scrollRequest, anchor: model.scrollAnchor, animated: model.scrollAnimated, proxy: proxy)",

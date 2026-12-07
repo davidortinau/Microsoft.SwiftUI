@@ -6,11 +6,10 @@ namespace SwiftUINext.Settings;
 // -NextScreen p27rowtap: a page's main button in its own Form row (R8-18). The row copies the
 // SentenceStudio sign-in submit row (SignInComponent.cs, NextStyle.CenteredRow and Prominent): a
 // flexible-width centred Surface with no row background around a borderedProminent button. As in
-// the 0.1.x bridge, a tap anywhere in the row presses the button (R8-18 user decision). A second
-// row with two buttons is the scope control: its empty area presses neither button. A third row
-// is narrow (not flexible width) and has a second child that is hidden in compact width. A fourth
-// row has a text label beside its only button. -NextScreen p27list puts the label-and-button row in
-// a plain List: the scope control, because a List row does not press its button (only Form rows do).
+// plain SwiftUI and the released 0.1.x app (.35), only a tap on the button presses it; a tap on the
+// empty row area does nothing. A second row has two buttons. A third row is narrow (not flexible
+// width) and has a second child that is hidden in compact width. A fourth row has a text label
+// beside its only button. -NextScreen p27list puts the label-and-button row in a plain List.
 // Do not rely on field initializers: Hot Reload does not run them.
 internal sealed class Parity27Screen : Component
 {

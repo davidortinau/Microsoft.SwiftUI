@@ -178,6 +178,7 @@ public static class NextDefaults
     public static bool LabeledContentDoubleTapEnabled => false;
     public static string LabeledContentDoubleTapActionName => "";
     public static bool LabeledContentHiddenInCompactWidth => false;
+    public static string VStackIdentifier => "";
     public static string VStackAccessibilityText => "";
     public static bool VStackAccessibilitySelected => false;
     public static bool VStackAccessibilityHidden => false;
@@ -195,6 +196,7 @@ public static class NextDefaults
     public static string VStackDoubleTapActionName => "";
     public static bool VStackHiddenInCompactWidth => false;
     public static double HStackSpacing => -1.0;
+    public static string HStackIdentifier => "";
     public static string HStackAccessibilityText => "";
     public static bool HStackAccessibilitySelected => false;
     public static bool HStackAccessibilityHidden => false;
@@ -718,6 +720,7 @@ public static class NextDefaults
     public static double SplitViewContentIdealWidth => 0.0;
     public static double SplitViewContentMaxWidth => 0.0;
     public static bool SplitViewTabBarHiddenOnlyInCompactWidth => false;
+    public static string SplitViewIdentifier => "";
     public static string SplitViewAccessibilityText => "";
     public static bool SplitViewAccessibilitySelected => false;
     public static bool SplitViewAccessibilityHidden => false;
@@ -1071,6 +1074,7 @@ public static class NextDefaults
     public static string ScrollScrollAnchor => "center";
     public static double ScrollScrollRequest => 0.0;
     public static bool ScrollScrollAnimated => true;
+    public static string ScrollContentIdentifier => "";
     public static string ScrollAccessibilityText => "";
     public static bool ScrollAccessibilitySelected => false;
     public static bool ScrollAccessibilityHidden => false;
@@ -2591,6 +2595,12 @@ public sealed class VStack : Element
 {
     public VStack(string key) : base(key) { }
 
+    /// <summary>
+    /// The accessibility identifier of the stack as one container; the children keep their own
+    /// identifiers. Empty (the default) adds no container, so the tree does not change. The key is not
+    /// used, as in the 0.1.x bridge, where a stack has an identifier only when one is set.
+    /// </summary>
+    public string Identifier { get; init; } = NextDefaults.VStackIdentifier;
     public string AccessibilityText { get; init; } = NextDefaults.VStackAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.VStackAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.VStackAccessibilityHidden;
@@ -2626,6 +2636,11 @@ public sealed class VStack : Element
     {
         var native = (NXTVStack)node;
         var old = previous as VStack;
+        if (old is null || old.Identifier != Identifier)
+        {
+            native.Identifier = Identifier;
+            changed.Add("identifier");
+        }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
             native.AccessibilityText = AccessibilityText;
@@ -2722,6 +2737,12 @@ public sealed class HStack : Element
     /// spacing. The row is always centered vertically, as the 0.1.x Views.HStack is.
     /// </summary>
     public double Spacing { get; init; } = NextDefaults.HStackSpacing;
+    /// <summary>
+    /// The accessibility identifier of the row as one container; the children keep their own
+    /// identifiers. Empty (the default) adds no container, so the tree does not change. The key is not
+    /// used, as in the 0.1.x bridge, where a stack has an identifier only when one is set.
+    /// </summary>
+    public string Identifier { get; init; } = NextDefaults.HStackIdentifier;
     public string AccessibilityText { get; init; } = NextDefaults.HStackAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.HStackAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.HStackAccessibilityHidden;
@@ -2761,6 +2782,11 @@ public sealed class HStack : Element
         {
             native.Spacing = Spacing;
             changed.Add("spacing");
+        }
+        if (old is null || old.Identifier != Identifier)
+        {
+            native.Identifier = Identifier;
+            changed.Add("identifier");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -6435,6 +6461,12 @@ public sealed class SplitView : Element
     /// Default false (no change). iOS only.
     /// </summary>
     public bool TabBarHiddenOnlyInCompactWidth { get; init; } = NextDefaults.SplitViewTabBarHiddenOnlyInCompactWidth;
+    /// <summary>
+    /// The accessibility identifier of the split view as one container; the children keep their own
+    /// identifiers. Empty (the default) adds no container, so the tree does not change. The key is not
+    /// used, as in the 0.1.x bridge, where a stack has an identifier only when one is set.
+    /// </summary>
+    public string Identifier { get; init; } = NextDefaults.SplitViewIdentifier;
     public string AccessibilityText { get; init; } = NextDefaults.SplitViewAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.SplitViewAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.SplitViewAccessibilityHidden;
@@ -6532,6 +6564,11 @@ public sealed class SplitView : Element
         {
             native.TabBarHiddenOnlyInCompactWidth = TabBarHiddenOnlyInCompactWidth;
             changed.Add("tabBarHiddenOnlyInCompactWidth");
+        }
+        if (old is null || old.Identifier != Identifier)
+        {
+            native.Identifier = Identifier;
+            changed.Add("identifier");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -8969,6 +9006,12 @@ public sealed class Scroll : Element
     public string ScrollAnchor { get; init; } = NextDefaults.ScrollScrollAnchor;
     public double ScrollRequest { get; init; } = NextDefaults.ScrollScrollRequest;
     public bool ScrollAnimated { get; init; } = NextDefaults.ScrollScrollAnimated;
+    /// <summary>
+    /// The accessibility identifier of the scrolled content (the stack of children) as one container;
+    /// the children keep their own identifiers. The key names the scroll view. Empty (the default) adds
+    /// no container.
+    /// </summary>
+    public string ContentIdentifier { get; init; } = NextDefaults.ScrollContentIdentifier;
     public string AccessibilityText { get; init; } = NextDefaults.ScrollAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.ScrollAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.ScrollAccessibilityHidden;
@@ -9080,6 +9123,11 @@ public sealed class Scroll : Element
         {
             native.ScrollAnimated = ScrollAnimated;
             changed.Add("scrollAnimated");
+        }
+        if (old is null || old.ContentIdentifier != ContentIdentifier)
+        {
+            native.ContentIdentifier = ContentIdentifier;
+            changed.Add("contentIdentifier");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {

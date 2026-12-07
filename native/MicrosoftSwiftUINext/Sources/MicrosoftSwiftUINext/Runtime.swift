@@ -594,10 +594,6 @@ extension EnvironmentValues {
     @Entry var nextRowBackground: Color? = nil
     @Entry var nextRowSeparator = ""
     @Entry var nextRowInsets: EdgeInsets? = nil
-    /// Set in a Form row that presses its only button (R8-18): the row's inert leaves pass taps on.
-    @Entry var nextRowTapThrough = false
-    /// Set by a Form (true) and by a List or Page (false): only Form rows get the R8-18 row action.
-    @Entry var nextFormRows = false
     @Entry var nextScrollTargets = false
     @Entry var nextScrollTo: NextScrollAction? = nil
     /// True on the column roots of a SplitView with TabBarHiddenOnlyInCompactWidth. Pages pushed on
@@ -1100,8 +1096,7 @@ extension View {
     /// A child with `rowBackgroundHidden` (for example a centered button row) draws no row fill.
     func nextRow(_ color: Color?, separator: String, insets: EdgeInsets? = nil, child: NXTNode? = nil) -> some View {
         let hidden = (child as? NextCommonModel)?.rowBackgroundHidden ?? false
-        return modifier(NextRowButtonModifier(child: child))
-            .listRowBackground(hidden ? Color.clear : color)
+        return listRowBackground(hidden ? Color.clear : color)
             .listRowSeparator(nextVisibility(separator))
             .listRowInsets(insets)
     }
@@ -1120,95 +1115,6 @@ extension View {
     /// a pushed page, a tab, or a sheet keeps the user's scroll position.
     func nextScrollTarget(_ target: String, request: Double, anchor: String, animated: Bool, proxy: ScrollViewProxy) -> some View {
         modifier(NextScrollTargetModifier(target: target, request: request, anchor: anchor, animated: animated, proxy: proxy))
-    }
-}
-
-/// R8-18: the only button of a Form row (not a List or Page row, see `nextFormRows`), when the row
-/// does not forward its taps itself. A Form row
-/// forwards a tap to a default-style button only (an automatic Button is the row's own action), and
-/// `nextButtonStyle` draws every unknown style name as automatic, so only the named non-automatic
-/// styles qualify. The 0.1.x bridge, and the user decision for Next, make a tap anywhere in the row
-/// press the button for these styles. The search looks through Surfaces and stacks and counts
-/// buttons, so a label beside the button is allowed; a second button gives no row action. Any
-/// other control or container (a field, a toggle, a link, a list, a double-tap Surface) takes its
-/// own taps, so it also gives no row action. A node that is hidden in compact width (`compact`) is
-/// not shown and is skipped.
-@MainActor func nextRowButton(_ node: NXTNode?, compact: Bool) -> NXTActionButton? {
-    var found: [NXTActionButton] = []
-    guard let node, nextRowButtonScan(node, compact: compact, found: &found), found.count == 1,
-          nextRowButtonStyles.contains(found[0].style) else { return nil }
-    return found[0]
-}
-
-/// Adds the buttons under `node` to `found`. Returns false when the row cannot have a row action.
-@MainActor private func nextRowButtonScan(_ node: NXTNode, compact: Bool, found: inout [NXTActionButton]) -> Bool {
-    if let common = node as? NextCommonModel {
-        if compact && common.hiddenInCompactWidth { return true }
-        if common.doubleTapEnabled { return false }
-        if nextRowInert(common) { return true }
-    }
-    let children: [NXTNode]
-    switch node {
-    case let button as NXTActionButton:
-        found.append(button)
-        return found.count == 1
-    case let surface as NXTSurface:
-        children = surface.children
-    case let stack as NXTHStack:
-        children = stack.children
-    case let stack as NXTVStack:
-        children = stack.children
-    default:
-        return false
-    }
-    for child in children where !nextRowButtonScan(child, compact: compact, found: &found) { return false }
-    return true
-}
-
-/// A leaf with no tap action of its own (a label, a symbol, a spacer). In a row that presses its
-/// only button, these leaves pass a tap on to the row (`nextRowTapThrough`), so a tap on a label
-/// beside the button also presses it. StyledText can hold links, so it is not in this list.
-@MainActor func nextRowInert(_ model: NextCommonModel) -> Bool {
-    model is NXTText || model is NXTCaption || model is NXTSymbol || model is NXTSpacer || model is NXTDivider
-        || model is NXTCircle || model is NXTProgress || model is NXTGauge || model is NXTByteImage
-}
-
-private let nextRowButtonStyles: Set<String> = ["bordered", "borderedProminent", "borderless", "plain", "bootstrap"]
-
-/// Makes the whole row press its only button (R8-18). The hit shape grows far past the row content,
-/// so a tap anywhere in the cell (a narrow row's empty side, large row insets, the cell margin)
-/// presses the button. UIKit hit-tests each List cell inside its own bounds, so the shape does not
-/// take taps from other cells or headers. The layer is behind
-/// the content, so a tap on the button itself goes to the button. The layer is hidden from
-/// accessibility: the button element already covers the cell.
-struct NextRowButtonModifier: ViewModifier {
-    let child: NXTNode?
-    @Environment(\.nextFormRows) private var formRows
-    #if os(iOS)
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    private var compact: Bool { horizontalSizeClass == .compact }
-    #else
-    private var compact: Bool { false }
-    #endif
-
-    func body(content: Content) -> some View {
-        // A plain List or Page row keeps the List behavior: only the button takes its taps.
-        let button = formRows ? nextRowButton(child, compact: compact) : nil
-        // A background layer, not a gesture on the content: a parent tap gesture in a Form
-        // cell takes the tap before the button's own gesture, and the pill then does nothing.
-        // Only the background changes when the row gains or loses its single button; the row
-        // content keeps its identity and state. A row without a single button gets no layer: an
-        // extra layer in the cell changes the cell's accessibility frames.
-        content
-            .environment(\.nextRowTapThrough, button != nil)
-            .background {
-                if let button {
-                    Color.clear
-                        .contentShape(Rectangle().inset(by: -2000))
-                        .onTapGesture { if button.isEnabled { button.action?() } }
-                        .accessibilityHidden(true)
-                }
-            }
     }
 }
 
@@ -1666,7 +1572,6 @@ private struct NextCommonModifier: ViewModifier {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.nextPalette) private var palette
     @Environment(\.nextScrollTargets) private var scrollTargets
-    @Environment(\.nextRowTapThrough) private var rowTapThrough
     #if os(iOS)
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     #endif
@@ -1711,7 +1616,6 @@ private struct NextCommonModifier: ViewModifier {
             .nextIf(scrollTargets) { $0.id(model.key) }
             .opacity(model.opacity)
             .layoutPriority(model.layoutPriority)
-            .allowsHitTesting(!(rowTapThrough && nextRowInert(model)))
             .accessibilityLabel(label, isEnabled: !spoken.isEmpty && !ownsLabel)
             .accessibilityAddTraits(model.accessibilitySelected ? .isSelected : [])
             .accessibilityHidden(model.accessibilityHidden)

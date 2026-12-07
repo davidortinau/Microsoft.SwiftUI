@@ -43,7 +43,13 @@ final class Parity27Tests: XCTestCase {
     /// test failed (0 taps). The 0.1.x bridge triggers the button.
     func test1ElementTapTriggersTheButton() {
         let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p27rowtap"])
-        _ = row(app)
+        let cell = row(app)
+        // R8-18 (.35): the button's accessibility frame is the row cell, as in .33 and the released
+        // app (native.auth.submit 16,419 370x64). On .34 it was only the button (32,434 338x44).
+        let frame = el(app, "native.p27.submit").frame
+        XCTAssertEqual(frame.minX, cell.frame.minX, accuracy: 1)
+        XCTAssertEqual(frame.width, cell.frame.width, accuracy: 1)
+        XCTAssertEqual(frame.height, cell.frame.height, accuracy: 1)
         shot("p27-0-row")
         el(app, "native.p27.submit").tap()
         XCTAssertTrue(taps(app, 1), "an element tap on the button triggers it")
@@ -60,23 +66,24 @@ final class Parity27Tests: XCTestCase {
         XCTAssertTrue(taps(app, 1), "a tap on the pill triggers the button")
     }
 
-    /// R8-18 (user decision): a finger tap anywhere in a Form row that holds only one button presses
-    /// that button, as in the 0.1.x bridge. The taps are on the empty part of the cell: the centre
-    /// (the button's own frame on a wide row is only the pill, so x 0.5 can miss it), the trailing
-    /// side, and the cell margin outside the row Surface. On .33 (742e70d) these taps gave 0 taps.
-    func test3TapOnEmptyRowAreaTriggersTheButton() {
+    /// R8-18 (.35): a finger tap on the empty part of a Form row does not press the row's button.
+    /// The app probe testRSubmitEmptyRow measured this on the released 0.1.x app (refiso stays on
+    /// Sign In after a tap at x=378, outside the buttons). Negative control: .34 (eae6e64) had a
+    /// row-level tap layer and these taps pressed the button (taps 1, 2 and 3).
+    func test3EmptyRowAreaDoesNotPressTheButton() {
         let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p27rowtap"])
         let cell = row(app)
-        let surface = el(app, "native.p27.submit.row").frame
-        XCTAssertEqual(cell.buttons.count, 1, "the row tap layer adds no accessibility element")
-        tapRow(app, cell, x: 0.85)
-        XCTAssertTrue(taps(app, 1), "a tap on the trailing empty area presses the button")
-        tapRow(app, cell, x: 0.5)
-        XCTAssertTrue(taps(app, 2), "a tap at the row centre presses the button")
+        let button = el(app, "native.p27.submit")
+        XCTAssertEqual(cell.buttons.count, 1)
         let origin = app.coordinate(withNormalizedOffset: .zero)
+        // The app's x=378 tap: right of the button, on the button's mid line, inside the cell.
+        origin.withOffset(CGVector(dx: cell.frame.maxX - 8, dy: cell.frame.midY)).tap()
+        tapRow(app, cell, x: 0.85)
         origin.withOffset(CGVector(dx: cell.frame.maxX - 4, dy: cell.frame.minY + 4)).tap()
-        XCTAssertTrue(taps(app, 3), "a tap in the cell margin, outside the row Surface \(surface), presses the button")
-        shot("p27-3-empty-area-tapped")
+        XCTAssertTrue(taps(app, 0), "taps on the empty row area do not press the button")
+        shot("p27-3-empty-area-inert")
+        button.tap()
+        XCTAssertTrue(taps(app, 1), "positive control: the button works after the empty-area taps")
     }
 
     /// Scope control: a row with two buttons has no single row action, so a tap on the empty area
@@ -93,8 +100,8 @@ final class Parity27Tests: XCTestCase {
         XCTAssertTrue(taps(app, 10), "the second button works on its own")
     }
 
-    /// A narrow single-button row (not flexible width): a tap on the far empty side of the cell
-    /// presses the button. Its second child is hidden in compact width, so on a phone the row has one
+    /// A narrow single-button row (not flexible width): a tap on the far empty side of the cell does
+    /// not press the button (R8-18 .35; .34 pressed it). Its second child is hidden in compact width, so on a phone the row has one
     /// button. Leak control first: taps in the cells around the button rows press nothing.
     func test5NarrowRowAndNoLeakIntoOtherCells() {
         let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p27rowtap"])
@@ -110,12 +117,14 @@ final class Parity27Tests: XCTestCase {
         XCTAssertTrue(cell.exists)
         print("P27_NARROW cell=\(cell.frame) button=\(narrow.frame)")
         tapRow(app, cell, x: 0.9)
-        XCTAssertTrue(taps(app, 100), "a tap on the far empty side of a narrow row presses its button")
-        shot("p27-5-narrow-row-tapped")
+        XCTAssertTrue(taps(app, 0), "a tap on the far empty side of a narrow row does not press its button")
+        narrow.tap()
+        XCTAssertTrue(taps(app, 100), "positive control: a tap on the narrow button presses it")
+        shot("p27-5-narrow-row")
     }
 
-    /// A row with a text label beside its only button: a tap on the empty area and a tap on the label
-    /// press the button, as a default iOS Form row with one button does.
+    /// A row with a text label beside its only button: a tap on the empty area or on the label does
+    /// not press the button (R8-18 .35; .34 pressed it). A tap on the button presses it.
     func test6LabelAndOneButtonRow() {
         let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p27rowtap"])
         let button = el(app, "native.p27.labeled")
@@ -125,10 +134,11 @@ final class Parity27Tests: XCTestCase {
         let label = el(app, "native.p27.labeled.label")
         print("P27_LABELED cell=\(cell.frame) label=\(label.frame) button=\(button.frame)")
         tapRow(app, cell, x: 0.9)
-        XCTAssertTrue(taps(app, 1000), "a tap on the empty area of a label-and-button row presses the button")
         app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: label.frame.midX, dy: label.frame.midY)).tap()
-        XCTAssertTrue(taps(app, 2000), "a tap on the label presses the button")
-        shot("p27-6-labeled-row-tapped")
+        XCTAssertTrue(taps(app, 0), "a tap on the empty area or the label does not press the button")
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: button.frame.midX, dy: button.frame.midY)).tap()
+        XCTAssertTrue(taps(app, 1000), "positive control: a tap on the button presses it")
+        shot("p27-6-labeled-row")
     }
 
     /// Scope control: the same label-and-button row in a plain List. A List row does not press its
