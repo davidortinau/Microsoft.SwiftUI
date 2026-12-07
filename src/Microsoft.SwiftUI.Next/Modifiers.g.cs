@@ -933,6 +933,16 @@ internal sealed record EnvironmentReaderModifier(System.Action<string> Action) :
     public override int GetHashCode() => 0;
 }
 
+internal sealed record ButtonStyleBodiesModifier(global::Microsoft.SwiftUI.Next.Elements.Element[] Bodies) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModButtonStyleBodies(target.Slot());
+    internal override global::Microsoft.SwiftUI.Next.Elements.Element[] SlotElements => Bodies;
+
+    public bool Equals(ButtonStyleBodiesModifier? other) => other is not null && SameSlot(other.Bodies, Bodies);
+
+    public override int GetHashCode() => 0;
+}
+
 /// <summary>
 /// SwiftUI view modifiers for every element. Each method adds one modifier to a copy of the
 /// element, and the native view applies the modifiers in call order, as SwiftUI does: for example,

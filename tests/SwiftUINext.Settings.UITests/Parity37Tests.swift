@@ -46,6 +46,24 @@ final class Parity37Tests: XCTestCase {
                              "before m5 = 40.00", "after m5 = 112.67"])
         shot("p37-scaled")
     }
+
+    // ButtonStyle B1-B5 (-NextScreen p37btnstyle). The expected values are measured in plain SwiftUI
+    // (PlainProbeTests.test16ButtonStyle, the same ProbeStyle in Swift).
+    func test4ButtonStyle() {
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p37btnstyle"])
+        XCTAssertTrue(app.buttons["b1"].waitForExistence(timeout: 15))
+        let out = BtnProbe.run(app)
+        for line in out { print("NEXT_BTN \(line)") }
+        XCTAssertEqual(out, [
+            "b1 label = Tap, enabled, none", "b1 enabled = true", "b1 frame = 0.0,178.7,166.7,44.3",
+            "b2 label = Off, disabled, none", "b2 enabled = false", "b2 frame = 0.0,231.0,167.0,44.3",
+            "b3 label = Delete, enabled, destructive", "b3 enabled = true", "b3 frame = 0.0,283.3,236.0,44.3",
+            "b4 label = Inner, enabled, none", "b4 enabled = true", "b4 frame = 0.0,335.7,177.7,44.3",
+            "start taps=0 presses=0", "B1 tap taps=1 presses=1", "B1 press taps=2 presses=2",
+            "B2 tap taps=2 presses=2", "B4 tap taps=12", "b1 frame after = 0.0,178.7,166.7,44.3",
+        ])
+        shot("p37-btnstyle")
+    }
 }
 
 /// The G1-G3 geometry checks. The same code is in PlainProbeTests and Parity37Tests.
@@ -120,6 +138,35 @@ enum ScaledProbe {
         var out = ids.map { "before \($0) = \(app.staticTexts[$0 + ".value"].label)" }
         app.buttons["m.toggle"].tap(); settle()
         out.append("after m5 = \(app.staticTexts["m5.value"].label)")
+        return out
+    }
+}
+
+/// The B1-B5 ButtonStyle checks. The same code is in PlainProbeTests and Parity37Tests.
+enum BtnProbe {
+    static let ids = ["b1", "b2", "b3", "b4"]
+
+    static func run(_ app: XCUIApplication) -> [String] {
+        func settle() { RunLoop.current.run(until: Date().addingTimeInterval(0.8)) }
+        func rect(_ r: CGRect) -> String { String(format: "%.1f,%.1f,%.1f,%.1f", r.minX, r.minY, r.width, r.height) }
+        settle()
+        var out: [String] = []
+        for id in ids {
+            let b = app.buttons[id]
+            out.append("\(id) label = \(b.label)")
+            out.append("\(id) enabled = \(b.isEnabled)")
+            out.append("\(id) frame = \(rect(b.frame))")
+        }
+        out.append("start \(app.staticTexts["b.taps"].label) \(app.staticTexts["b.presses"].label)")
+        app.buttons["b1"].tap(); settle()
+        out.append("B1 tap \(app.staticTexts["b.taps"].label) \(app.staticTexts["b.presses"].label)")
+        app.buttons["b1"].press(forDuration: 1.2); settle()
+        out.append("B1 press \(app.staticTexts["b.taps"].label) \(app.staticTexts["b.presses"].label)")
+        app.buttons["b2"].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); settle()
+        out.append("B2 tap \(app.staticTexts["b.taps"].label) \(app.staticTexts["b.presses"].label)")
+        app.buttons["b4"].tap(); settle()
+        out.append("B4 tap \(app.staticTexts["b.taps"].label)")
+        out.append("b1 frame after = \(rect(app.buttons["b1"].frame))")
         return out
     }
 }

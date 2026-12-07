@@ -838,6 +838,25 @@
       ]
     },
     {
+      "name": "Group",
+      "children": true,
+      "doc": "SwiftUI Group: the children with no layout of their own. Modifiers on the group apply to each child, as in SwiftUI.",
+      "body": [
+        "Group {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "ButtonStyleLabel",
+      "doc": "SwiftUI ButtonStyle.Configuration.label: the label of the button that the style draws. Use it only in a ButtonStyle.MakeBody result; elsewhere it shows nothing.",
+      "body": [
+        "NextButtonStyleLabel()"
+      ]
+    },
+    {
       "name": "HStack",
       "children": true,
       "properties": [
@@ -5009,6 +5028,19 @@
         }
       ],
       "body": "content.modifier(NextEnvironmentReader(action: action))"
+    },
+    {
+      "name": "buttonStyleBodies",
+      "internal": true,
+      "swift": "buttonStyle(_ style: some ButtonStyle)",
+      "doc": "The native host of a C# ButtonStyle: the bodies for (pressed, enabled) in the order normal, pressed, disabled, disabled and pressed.",
+      "arguments": [
+        {
+          "name": "bodies",
+          "type": "content"
+        }
+      ],
+      "body": "content.buttonStyle(NextButtonStyle(bodies: bodies))"
     }
   ]
 }

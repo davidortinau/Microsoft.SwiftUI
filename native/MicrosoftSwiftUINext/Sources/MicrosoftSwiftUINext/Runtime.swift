@@ -1558,3 +1558,51 @@ struct NextEnvironmentReader: ViewModifier {
         content.onChange(of: spec, initial: true) { _, value in action(value) }
     }
 }
+
+// MARK: ButtonStyle adapter
+
+private struct NextButtonStyleLabelKey: EnvironmentKey {
+    static let defaultValue: AnyView? = nil
+}
+
+extension EnvironmentValues {
+    /// The configuration.label of the ButtonStyle that draws the current body.
+    var nextButtonStyleLabel: AnyView? {
+        get { self[NextButtonStyleLabelKey.self] }
+        set { self[NextButtonStyleLabelKey.self] = newValue }
+    }
+}
+
+/// ButtonStyleLabel: shows configuration.label of the enclosing C# ButtonStyle.
+struct NextButtonStyleLabel: View {
+    @Environment(\.nextButtonStyleLabel) private var label
+
+    var body: some View {
+        if let label { label }
+    }
+}
+
+/// The host of a C# ButtonStyle. C# builds the body for each state before the render, so no C# code runs
+/// in makeBody. SwiftUI calls makeBody, and the host shows the body for configuration.isPressed and
+/// isEnabled: [normal, pressed, disabled, disabled and pressed].
+struct NextButtonStyle: ButtonStyle {
+    let bodies: [NXTNode]
+
+    func makeBody(configuration: Configuration) -> some View {
+        NextButtonStyleBody(label: AnyView(configuration.label), isPressed: configuration.isPressed, bodies: bodies)
+    }
+}
+
+private struct NextButtonStyleBody: View {
+    let label: AnyView
+    let isPressed: Bool
+    let bodies: [NXTNode]
+    @Environment(\.isEnabled) private var isEnabled
+
+    var body: some View {
+        let index = (isEnabled ? 0 : 2) + (isPressed ? 1 : 0)
+        if bodies.indices.contains(index) {
+            nextRender(bodies[index]).environment(\.nextButtonStyleLabel, label)
+        }
+    }
+}

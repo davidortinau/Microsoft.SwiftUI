@@ -293,6 +293,13 @@ final class PlainProbeTests: XCTestCase {
         shot("plain-scaled")
     }
 
+    func test16ButtonStyle() {
+        let app = launch("btnstyle")
+        XCTAssertTrue(app.buttons["b1"].waitForExistence(timeout: 15))
+        for line in BtnProbe.run(app) { print("PLAIN_BTN \(line)") }
+        shot("plain-btnstyle")
+    }
+
 }
 
 enum OrderProbe {
@@ -469,6 +476,35 @@ enum ScaledProbe {
         var out = ids.map { "before \($0) = \(app.staticTexts[$0 + ".value"].label)" }
         app.buttons["m.toggle"].tap(); settle()
         out.append("after m5 = \(app.staticTexts["m5.value"].label)")
+        return out
+    }
+}
+
+/// The B1-B5 ButtonStyle checks. The same code is in PlainProbeTests and Parity37Tests.
+enum BtnProbe {
+    static let ids = ["b1", "b2", "b3", "b4"]
+
+    static func run(_ app: XCUIApplication) -> [String] {
+        func settle() { RunLoop.current.run(until: Date().addingTimeInterval(0.8)) }
+        func rect(_ r: CGRect) -> String { String(format: "%.1f,%.1f,%.1f,%.1f", r.minX, r.minY, r.width, r.height) }
+        settle()
+        var out: [String] = []
+        for id in ids {
+            let b = app.buttons[id]
+            out.append("\(id) label = \(b.label)")
+            out.append("\(id) enabled = \(b.isEnabled)")
+            out.append("\(id) frame = \(rect(b.frame))")
+        }
+        out.append("start \(app.staticTexts["b.taps"].label) \(app.staticTexts["b.presses"].label)")
+        app.buttons["b1"].tap(); settle()
+        out.append("B1 tap \(app.staticTexts["b.taps"].label) \(app.staticTexts["b.presses"].label)")
+        app.buttons["b1"].press(forDuration: 1.2); settle()
+        out.append("B1 press \(app.staticTexts["b.taps"].label) \(app.staticTexts["b.presses"].label)")
+        app.buttons["b2"].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); settle()
+        out.append("B2 tap \(app.staticTexts["b.taps"].label) \(app.staticTexts["b.presses"].label)")
+        app.buttons["b4"].tap(); settle()
+        out.append("B4 tap \(app.staticTexts["b.taps"].label)")
+        out.append("b1 frame after = \(rect(app.buttons["b1"].frame))")
         return out
     }
 }

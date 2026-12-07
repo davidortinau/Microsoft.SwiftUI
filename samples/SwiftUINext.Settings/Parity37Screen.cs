@@ -18,6 +18,8 @@ internal sealed class Parity37Screen : Component
     private string _frame;
     private bool _long;
     private bool _toggled;
+    private int _taps;
+    private int _presses;
     private readonly EnvReader[] _readers;
     private readonly ScaledReader[] _scaled;
 
@@ -57,8 +59,28 @@ internal sealed class Parity37Screen : Component
     {
         "env" => EnvironmentProbe(),
         "scaled" => ScaledProbe(),
+        "btnstyle" => ButtonStyleProbe(),
         _ => GeometryProbe(),
     };
+
+    // B1-B5: the same ProbeStyle as the plain app, applied to a button, a disabled button, a destructive
+    // button, and a container.
+    private Element ButtonStyleProbe() => new VStack("native.p37")
+    {
+        Alignment = HorizontalAlignment.Leading,
+        Spacing = 8,
+        Children =
+        [
+            new Text("b.taps") { Value = $"taps={_taps}" },
+            new Text("b.presses") { Value = $"presses={_presses}" },
+            new Button("b1") { Title = "Tap", Action = () => _taps += 1 }.ButtonStyle(new ProbeStyle(() => _presses += 1)),
+            new Button("b2") { Title = "Off", Action = () => _taps += 100 }.Disabled(true).ButtonStyle(new ProbeStyle(() => _presses += 100)),
+            new Button("b3") { Title = "Delete", Role = "destructive", Action = () => { } }.ButtonStyle(new ProbeStyle(() => { })),
+            new VStack("b4.stack") { Children = [new Button("b4") { Title = "Inner", Action = () => _taps += 10 }] }
+                .ButtonStyle(new ProbeStyle(() => { })),
+            new Spacer("native.p37.spacer"),
+        ],
+    }.Padding(EdgeSet.Top, 60).Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading);
 
     private Element GeometryProbe() => new VStack("native.p37")
     {
@@ -138,6 +160,28 @@ internal sealed class Parity37Screen : Component
 
 /// <summary>A child component with a ScaledMetric value (-NextScreen p37scaled), as a Swift view with
 /// <c>@ScaledMetric(relativeTo:)</c>.</summary>
+/// <summary>The ButtonStyle of the B1-B5 probes, as ProbeStyle in the plain app.</summary>
+internal sealed class ProbeStyle : ButtonStyle
+{
+    private readonly Action _onPress;
+
+    public ProbeStyle(Action onPress) => _onPress = onPress;
+
+    public override Element MakeBody(ButtonStyleConfiguration configuration) => new HStack("style")
+    {
+        Spacing = 8,
+        Children =
+        [
+            configuration.Label,
+            new Text("style.enabled") { Value = configuration.IsEnabled ? "enabled" : "disabled" },
+            new Text("style.role") { Value = configuration.Role is "" ? "none" : configuration.Role },
+            .. configuration.IsPressed
+                ? new Element[] { new Text("style.pressed") { Value = "pressed" }.OnGeometryChange((CGSize _) => _onPress()) }
+                : [],
+        ],
+    }.Padding(12).Background(Color.Blue.Opacity(configuration.IsPressed ? 0.5 : 1));
+}
+
 internal sealed class ScaledReader : Component
 {
     private readonly string _id;

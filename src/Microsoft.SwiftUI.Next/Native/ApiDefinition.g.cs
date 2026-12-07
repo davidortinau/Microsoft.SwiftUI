@@ -606,6 +606,117 @@ interface NXTVStack
 
 [BaseType(typeof(NXTNode))]
 [DisableDefaultCtor]
+interface NXTGroup
+{
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTButtonStyleLabel
+{
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
 interface NXTHStack
 {
     [Export("modifiers", ArgumentSemantic.Copy)]
@@ -4030,6 +4141,12 @@ interface NXTFactory
     [Static, Export("vStackWithKey:")]
     NXTVStack VStack(string key);
 
+    [Static, Export("groupWithKey:")]
+    NXTGroup Group(string key);
+
+    [Static, Export("buttonStyleLabelWithKey:")]
+    NXTButtonStyleLabel ButtonStyleLabel(string key);
+
     [Static, Export("hStackWithKey:")]
     NXTHStack HStack(string key);
 
@@ -4344,6 +4461,9 @@ interface NXTFactory
 
     [Static, Export("modEnvironmentReaderWithAction:")]
     NXTModifier ModEnvironmentReader(Action<string> action);
+
+    [Static, Export("modButtonStyleBodiesWithBodies:")]
+    NXTModifier ModButtonStyleBodies(NXTNode[] bodies);
 
 }
 

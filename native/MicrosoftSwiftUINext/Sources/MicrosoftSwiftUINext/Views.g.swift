@@ -569,6 +569,112 @@ private struct NXTVStackView: View {
     }
 }
 
+@objc(NXTGroup)
+@Observable
+public final class NXTGroup: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var systemFont: Bool = false
+    @objc public var layoutPriority: Double = 0.0
+    @objc public var fixedWidth: Bool = false
+    @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTGroupView: View {
+    let model: NXTGroup
+    var body: some View {
+        Group {
+            ForEach(model.children, id: \.key) { child in
+                nextRender(child)
+            }
+        }
+    }
+}
+
+@objc(NXTButtonStyleLabel)
+@Observable
+public final class NXTButtonStyleLabel: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var systemFont: Bool = false
+    @objc public var layoutPriority: Double = 0.0
+    @objc public var fixedWidth: Bool = false
+    @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
+}
+
+private struct NXTButtonStyleLabelView: View {
+    let model: NXTButtonStyleLabel
+    var body: some View {
+        NextButtonStyleLabel()
+    }
+}
+
 @objc(NXTHStack)
 @Observable
 public final class NXTHStack: NXTNode, NextCommonModel, NXTModifiable {
@@ -4443,6 +4549,14 @@ public final class NXTFactory: NSObject {
     public static func vStack(key: String) -> NXTVStack {
         NXTVStack(key: key)
     }
+    @objc(groupWithKey:)
+    public static func group(key: String) -> NXTGroup {
+        NXTGroup(key: key)
+    }
+    @objc(buttonStyleLabelWithKey:)
+    public static func buttonStyleLabel(key: String) -> NXTButtonStyleLabel {
+        NXTButtonStyleLabel(key: key)
+    }
     @objc(hStackWithKey:)
     public static func hStack(key: String) -> NXTHStack {
         NXTHStack(key: key)
@@ -4735,6 +4849,8 @@ public final class NXTFactory: NSObject {
     public static func modEnvironmentLocale(value: String) -> NXTModifier { NXTModEnvironmentLocale(value: value) }
     @objc(modEnvironmentReaderWithAction:)
     public static func modEnvironmentReader(action: @escaping (String) -> Void) -> NXTModifier { NXTModEnvironmentReader(action: action) }
+    @objc(modButtonStyleBodiesWithBodies:)
+    public static func modButtonStyleBodies(bodies: [NXTNode]) -> NXTModifier { NXTModButtonStyleBodies(bodies: bodies) }
 }
 
 @MainActor
@@ -4746,6 +4862,8 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTSecureField: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSecureFieldView(model: model).nextCommon(model))))
     case let model as NXTLabeledContent: return AnyView(NextModifierChain(model: model, content: AnyView(NXTLabeledContentView(model: model).nextCommon(model))))
     case let model as NXTVStack: return AnyView(NextModifierChain(model: model, content: AnyView(NXTVStackView(model: model).nextCommon(model))))
+    case let model as NXTGroup: return AnyView(NextModifierChain(model: model, content: AnyView(NXTGroupView(model: model).nextCommon(model))))
+    case let model as NXTButtonStyleLabel: return AnyView(NextModifierChain(model: model, content: AnyView(NXTButtonStyleLabelView(model: model).nextCommon(model))))
     case let model as NXTHStack: return AnyView(NextModifierChain(model: model, content: AnyView(NXTHStackView(model: model).nextCommon(model))))
     case let model as NXTSpacer: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSpacerView(model: model).nextCommon(model))))
     case let model as NXTSymbol: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSymbolView(model: model).nextCommon(model))))
@@ -5924,5 +6042,18 @@ final class NXTModEnvironmentReader: NXTModifier {
     override func apply(_ content: AnyView) -> AnyView {
         let action = self.action
         return AnyView(content.modifier(NextEnvironmentReader(action: action)))
+    }
+}
+
+final class NXTModButtonStyleBodies: NXTModifier {
+    let bodies: [NXTNode]
+    init(bodies: [NXTNode]) {
+        self.bodies = bodies
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let bodies = self.bodies
+        return AnyView(content.buttonStyle(NextButtonStyle(bodies: bodies)))
     }
 }

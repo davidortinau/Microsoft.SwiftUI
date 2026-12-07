@@ -151,6 +151,32 @@ public static class NextDefaults
     public static bool VStackDoubleTapEnabled => false;
     public static string VStackDoubleTapActionName => "";
     public static bool VStackHiddenInCompactWidth => false;
+    public static string GroupAccessibilityText => "";
+    public static bool GroupAccessibilitySelected => false;
+    public static bool GroupAccessibilityHidden => false;
+    public static string GroupSpeechLanguage => "";
+    public static string GroupAnnouncement => "";
+    public static double GroupAnnouncementRequest => 0.0;
+    public static bool GroupSystemFont => false;
+    public static double GroupLayoutPriority => 0.0;
+    public static bool GroupFixedWidth => false;
+    public static bool GroupRowBackgroundHidden => false;
+    public static bool GroupDoubleTapEnabled => false;
+    public static string GroupDoubleTapActionName => "";
+    public static bool GroupHiddenInCompactWidth => false;
+    public static string ButtonStyleLabelAccessibilityText => "";
+    public static bool ButtonStyleLabelAccessibilitySelected => false;
+    public static bool ButtonStyleLabelAccessibilityHidden => false;
+    public static string ButtonStyleLabelSpeechLanguage => "";
+    public static string ButtonStyleLabelAnnouncement => "";
+    public static double ButtonStyleLabelAnnouncementRequest => 0.0;
+    public static bool ButtonStyleLabelSystemFont => false;
+    public static double ButtonStyleLabelLayoutPriority => 0.0;
+    public static bool ButtonStyleLabelFixedWidth => false;
+    public static bool ButtonStyleLabelRowBackgroundHidden => false;
+    public static bool ButtonStyleLabelDoubleTapEnabled => false;
+    public static string ButtonStyleLabelDoubleTapActionName => "";
+    public static bool ButtonStyleLabelHiddenInCompactWidth => false;
     public static VerticalAlignment HStackAlignment => VerticalAlignment.Center;
     public static double? HStackSpacing => null;
     public static string HStackIdentifier => "";
@@ -2036,6 +2062,225 @@ public sealed class VStack : Element
     internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
     {
         ((NXTVStack)node).Modifiers = modifiers;
+        return true;
+    }
+
+}
+
+public sealed class Group : Element
+{
+    public Group(string key) : base(key) { }
+
+    public string AccessibilityText { get; init; } = NextDefaults.GroupAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.GroupAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.GroupAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.GroupSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.GroupAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.GroupAnnouncementRequest;
+    public bool SystemFont { get; init; } = NextDefaults.GroupSystemFont;
+    public double LayoutPriority { get; init; } = NextDefaults.GroupLayoutPriority;
+    public bool FixedWidth { get; init; } = NextDefaults.GroupFixedWidth;
+    public bool RowBackgroundHidden { get; init; } = NextDefaults.GroupRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.GroupDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.GroupDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.GroupHiddenInCompactWidth;
+    public System.Action<string>? DoubleTapped { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.Group(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTGroup)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Group)current.Element).DoubleTapped?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTGroup)node;
+        var old = previous as Group;
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || old.SystemFont != SystemFont)
+        {
+            native.SystemFont = SystemFont;
+            changed.Add("systemFont");
+        }
+        if (old is null || old.LayoutPriority != LayoutPriority)
+        {
+            native.LayoutPriority = LayoutPriority;
+            changed.Add("layoutPriority");
+        }
+        if (old is null || old.FixedWidth != FixedWidth)
+        {
+            native.FixedWidth = FixedWidth;
+            changed.Add("fixedWidth");
+        }
+        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
+        {
+            native.RowBackgroundHidden = RowBackgroundHidden;
+            changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTGroup)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTGroup)node).Modifiers = modifiers;
+        return true;
+    }
+
+}
+
+public sealed class ButtonStyleLabel : Element
+{
+    public ButtonStyleLabel(string key) : base(key) { }
+
+    public string AccessibilityText { get; init; } = NextDefaults.ButtonStyleLabelAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ButtonStyleLabelAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ButtonStyleLabelAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ButtonStyleLabelSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ButtonStyleLabelAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ButtonStyleLabelAnnouncementRequest;
+    public bool SystemFont { get; init; } = NextDefaults.ButtonStyleLabelSystemFont;
+    public double LayoutPriority { get; init; } = NextDefaults.ButtonStyleLabelLayoutPriority;
+    public bool FixedWidth { get; init; } = NextDefaults.ButtonStyleLabelFixedWidth;
+    public bool RowBackgroundHidden { get; init; } = NextDefaults.ButtonStyleLabelRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ButtonStyleLabelDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ButtonStyleLabelDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ButtonStyleLabelHiddenInCompactWidth;
+    public System.Action<string>? DoubleTapped { get; init; }
+
+    internal override NXTNode CreateNode() => NXTFactory.ButtonStyleLabel(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTButtonStyleLabel)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((ButtonStyleLabel)current.Element).DoubleTapped?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTButtonStyleLabel)node;
+        var old = previous as ButtonStyleLabel;
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || old.SystemFont != SystemFont)
+        {
+            native.SystemFont = SystemFont;
+            changed.Add("systemFont");
+        }
+        if (old is null || old.LayoutPriority != LayoutPriority)
+        {
+            native.LayoutPriority = LayoutPriority;
+            changed.Add("layoutPriority");
+        }
+        if (old is null || old.FixedWidth != FixedWidth)
+        {
+            native.FixedWidth = FixedWidth;
+            changed.Add("fixedWidth");
+        }
+        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
+        {
+            native.RowBackgroundHidden = RowBackgroundHidden;
+            changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
+    }
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTButtonStyleLabel)node).Modifiers = modifiers;
         return true;
     }
 

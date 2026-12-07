@@ -40,6 +40,7 @@ struct Root: View {
         case "geo": GeoProbe()
         case "env": EnvProbe()
         case "scaled": ScaledProbe()
+        case "btnstyle": BtnStyleProbe()
         default: rowTap
         }
     }
@@ -523,6 +524,62 @@ struct ScaledProbe: View {
             VStack { LargeTitleScaled() }.dynamicTypeSize(.xxxLarge)
             VStack { CaptionScaled() }.dynamicTypeSize(.accessibility3)
             VStack { BodyScaled(id: "m5") }.dynamicTypeSize(toggled ? .accessibility5 : .large)
+            Spacer()
+        }
+        .padding(.top, 60)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// The .37 ButtonStyle probes B1-B5 (Parity37Screen p37btnstyle has the same style in C#).
+struct ProbeStyle: ButtonStyle {
+    let onPress: () -> Void
+    func makeBody(configuration: Configuration) -> some View {
+        ProbeStyleBody(configuration: configuration, onPress: onPress)
+    }
+}
+
+struct ProbeStyleBody: View {
+    let configuration: ButtonStyleConfiguration
+    let onPress: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
+
+    private var role: String {
+        switch configuration.role {
+        case .some(.destructive): "destructive"
+        case .some(.cancel): "cancel"
+        default: "none"
+        }
+    }
+
+    var body: some View {
+        HStack(spacing: 8) {
+            configuration.label
+            Text(isEnabled ? "enabled" : "disabled")
+            Text(role)
+            if configuration.isPressed {
+                Text("pressed").onGeometryChange(for: CGSize.self) { $0.size } action: { _ in onPress() }
+            }
+        }
+        .padding(12)
+        .background(Color.blue.opacity(configuration.isPressed ? 0.5 : 1))
+    }
+}
+
+struct BtnStyleProbe: View {
+    @State private var taps = 0
+    @State private var presses = 0
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("taps=\(taps)").accessibilityIdentifier("b.taps")
+            Text("presses=\(presses)").accessibilityIdentifier("b.presses")
+            Button("Tap") { taps += 1 }.accessibilityIdentifier("b1").buttonStyle(ProbeStyle { presses += 1 })
+            Button("Off") { taps += 100 }.accessibilityIdentifier("b2").disabled(true).buttonStyle(ProbeStyle { presses += 100 })
+            Button("Delete", role: .destructive) { }.accessibilityIdentifier("b3").buttonStyle(ProbeStyle { })
+            VStack {
+                Button("Inner") { taps += 10 }.accessibilityIdentifier("b4")
+            }
+            .buttonStyle(ProbeStyle { })
             Spacer()
         }
         .padding(.top, 60)
