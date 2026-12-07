@@ -1097,7 +1097,7 @@ private struct NextCommonModifier: ViewModifier {
     }
 
     private var isSpacer: Bool { model is NXTSpacer }
-    /// A Group applies its fixedSize and layoutPriority to each child itself (nextGroupLayout), so a
+    /// A Group applies its fixedSize and layoutPriority to each child itself (NextGroupChild), so a
     /// Spacer child gets the Spacer rule below, as SwiftUI applies a Group modifier to each child.
     private var isGroup: Bool { model is NXTGroup }
 
