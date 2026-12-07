@@ -6,7 +6,7 @@ using Microsoft.SwiftUI.Next.Elements;
 namespace SwiftUINext.Settings;
 
 // -NextScreen p37geo: the .37 onGeometryChange probes G1-G3. -NextScreen p37env: the Environment
-// adapter probes E1-E7. The plain SwiftUI probe app (PlainProbe, -Probe geo / env) has the same views
+// adapter probes E1-E7. -NextScreen p37scaled: the ScaledMetric probes M1-M5. The plain SwiftUI probe app (PlainProbe, -Probe geo / env) has the same views
 // and modifiers in Swift.
 internal sealed class Parity37Screen : Component
 {
@@ -19,6 +19,7 @@ internal sealed class Parity37Screen : Component
     private bool _long;
     private bool _toggled;
     private readonly EnvReader[] _readers;
+    private readonly ScaledReader[] _scaled;
 
     public Parity37Screen(string mode)
     {
@@ -40,6 +41,14 @@ internal sealed class Parity37Screen : Component
             new EnvReader("e6", r => "accent=" + r.Read(Accent), null),
             new EnvReader("e7", r => "scheme=" + Name(r.Read(EnvironmentValues.ColorScheme)), null),
         ];
+        _scaled =
+        [
+            new ScaledReader("m1", 40, TextStyle.Body),
+            new ScaledReader("m2", 40, TextStyle.Body),
+            new ScaledReader("m3", 40, TextStyle.LargeTitle),
+            new ScaledReader("m4", 17, TextStyle.Caption),
+            new ScaledReader("m5", 40, TextStyle.Body),
+        ];
     }
 
     private static string F(double v) => v.ToString("0.0", CultureInfo.InvariantCulture);
@@ -47,6 +56,7 @@ internal sealed class Parity37Screen : Component
     protected override Element Body() => _mode switch
     {
         "env" => EnvironmentProbe(),
+        "scaled" => ScaledProbe(),
         _ => GeometryProbe(),
     };
 
@@ -105,6 +115,51 @@ internal sealed class Parity37Screen : Component
             new Spacer("native.p37.spacer"),
         ],
     }.Padding(EdgeSet.Top, 60).Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading);
+
+    // M1 the system size, M2 xSmall, M3 xxxLarge relative to largeTitle, M4 accessibility3 relative to
+    // caption, M5 large, then accessibility5 after the toggle (the reader renders again).
+    private Element ScaledProbe() => new VStack("native.p37")
+    {
+        Alignment = HorizontalAlignment.Leading,
+        Spacing = 4,
+        Children =
+        [
+            new Button("m.toggle") { Title = "Toggle", Action = () => _toggled = !_toggled },
+            new ComponentHost("m1.host", _scaled[0]),
+            new VStack("m2.box") { Children = [new ComponentHost("m2.host", _scaled[1])] }.DynamicTypeSize(DynamicTypeSize.XSmall),
+            new VStack("m3.box") { Children = [new ComponentHost("m3.host", _scaled[2])] }.DynamicTypeSize(DynamicTypeSize.XxxLarge),
+            new VStack("m4.box") { Children = [new ComponentHost("m4.host", _scaled[3])] }.DynamicTypeSize(DynamicTypeSize.Accessibility3),
+            new VStack("m5.box") { Children = [new ComponentHost("m5.host", _scaled[4])] }
+                .DynamicTypeSize(_toggled ? DynamicTypeSize.Accessibility5 : DynamicTypeSize.Large),
+            new Spacer("native.p37.spacer"),
+        ],
+    }.Padding(EdgeSet.Top, 60).Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading);
+}
+
+/// <summary>A child component with a ScaledMetric value (-NextScreen p37scaled), as a Swift view with
+/// <c>@ScaledMetric(relativeTo:)</c>.</summary>
+internal sealed class ScaledReader : Component
+{
+    private readonly string _id;
+    private readonly double _value;
+    private readonly TextStyle _style;
+
+    public ScaledReader(string id, double value, TextStyle style)
+    {
+        _id = id;
+        _value = value;
+        _style = style;
+    }
+
+    protected override Element Body()
+    {
+        var metric = ScaledMetric(_value, _style);
+        return new VStack(_id)
+        {
+            Alignment = HorizontalAlignment.Leading,
+            Children = [new Text(_id + ".value") { Value = metric.ToString("0.00", CultureInfo.InvariantCulture) }],
+        };
+    }
 }
 
 /// <summary>A child component that shows environment values and its render count (-NextScreen p37env).</summary>

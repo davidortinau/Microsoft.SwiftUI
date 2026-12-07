@@ -1,7 +1,7 @@
 import SwiftUI
 
 // Plain SwiftUI controls for the Next runtime probes (no bridge, no extra modifiers).
-// -Probe rowtap | ids | idsplain | split | toolbar | toolbarfg | toolbarprimary | hit | seg | spell | tile | listrow | order | tap | geo | env
+// -Probe rowtap | ids | idsplain | split | toolbar | toolbarfg | toolbarprimary | hit | seg | spell | tile | listrow | order | tap | geo | env | scaled
 @main
 struct PlainProbeApp: App {
     var body: some Scene {
@@ -39,6 +39,7 @@ struct Root: View {
         case "listbtn": listButtons
         case "geo": GeoProbe()
         case "env": EnvProbe()
+        case "scaled": ScaledProbe()
         default: rowTap
         }
     }
@@ -488,6 +489,40 @@ struct EnvProbe: View {
             }
             .environment(\.accent, toggled ? "purple" : "green")
             SchemeReader(id: "e7")
+            Spacer()
+        }
+        .padding(.top, 60)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+// .37 ScaledMetric M1-M5: the same views as Parity37Screen (-NextScreen p37scaled).
+struct BodyScaled: View {
+    let id: String
+    @ScaledMetric(relativeTo: .body) private var value = 40.0
+    var body: some View { VStack(alignment: .leading) { Text(String(format: "%.2f", value)).accessibilityIdentifier(id + ".value") } }
+}
+
+struct LargeTitleScaled: View {
+    @ScaledMetric(relativeTo: .largeTitle) private var value = 40.0
+    var body: some View { VStack(alignment: .leading) { Text(String(format: "%.2f", value)).accessibilityIdentifier("m3.value") } }
+}
+
+struct CaptionScaled: View {
+    @ScaledMetric(relativeTo: .caption) private var value = 17.0
+    var body: some View { VStack(alignment: .leading) { Text(String(format: "%.2f", value)).accessibilityIdentifier("m4.value") } }
+}
+
+struct ScaledProbe: View {
+    @State private var toggled = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Button("Toggle") { toggled.toggle() }.accessibilityIdentifier("m.toggle")
+            BodyScaled(id: "m1")
+            VStack { BodyScaled(id: "m2") }.dynamicTypeSize(.xSmall)
+            VStack { LargeTitleScaled() }.dynamicTypeSize(.xxxLarge)
+            VStack { CaptionScaled() }.dynamicTypeSize(.accessibility3)
+            VStack { BodyScaled(id: "m5") }.dynamicTypeSize(toggled ? .accessibility5 : .large)
             Spacer()
         }
         .padding(.top, 60)

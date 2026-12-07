@@ -201,8 +201,8 @@ internal static class NativeDefaults
     internal static DynamicTypeSize DynamicTypeSize()
     {
 #if __IOS__
-        var category = UIKit.UIApplication.SharedApplication.PreferredContentSizeCategory?.ToString() ?? "";
-        return category switch
+        // The trait collection gives the UIContentSizeCategory string constant.
+        return (UIKit.UIScreen.MainScreen.TraitCollection.PreferredContentSizeCategory ?? "") switch
         {
             "UICTContentSizeCategoryXS" => Elements.DynamicTypeSize.XSmall,
             "UICTContentSizeCategoryS" => Elements.DynamicTypeSize.Small,
@@ -237,4 +237,45 @@ internal static class NativeDefaults
     }
 
     internal static string Locale() => NSLocale.CurrentLocale.Identifier ?? "";
+
+    /// <summary>The value of SwiftUI <c>@ScaledMetric(relativeTo:)</c>: the font metrics of the text style at the size.</summary>
+    internal static double Scale(double value, TextStyle style, DynamicTypeSize size)
+    {
+#if __IOS__
+        var category = size switch
+        {
+            Elements.DynamicTypeSize.XSmall => UIKit.UIContentSizeCategory.ExtraSmall,
+            Elements.DynamicTypeSize.Small => UIKit.UIContentSizeCategory.Small,
+            Elements.DynamicTypeSize.Medium => UIKit.UIContentSizeCategory.Medium,
+            Elements.DynamicTypeSize.XLarge => UIKit.UIContentSizeCategory.ExtraLarge,
+            Elements.DynamicTypeSize.XxLarge => UIKit.UIContentSizeCategory.ExtraExtraLarge,
+            Elements.DynamicTypeSize.XxxLarge => UIKit.UIContentSizeCategory.ExtraExtraExtraLarge,
+            Elements.DynamicTypeSize.Accessibility1 => UIKit.UIContentSizeCategory.AccessibilityMedium,
+            Elements.DynamicTypeSize.Accessibility2 => UIKit.UIContentSizeCategory.AccessibilityLarge,
+            Elements.DynamicTypeSize.Accessibility3 => UIKit.UIContentSizeCategory.AccessibilityExtraLarge,
+            Elements.DynamicTypeSize.Accessibility4 => UIKit.UIContentSizeCategory.AccessibilityExtraExtraLarge,
+            Elements.DynamicTypeSize.Accessibility5 => UIKit.UIContentSizeCategory.AccessibilityExtraExtraExtraLarge,
+            _ => UIKit.UIContentSizeCategory.Large,
+        };
+        var textStyle = style switch
+        {
+            TextStyle.LargeTitle => UIKit.UIFontTextStyle.LargeTitle,
+            TextStyle.Title => UIKit.UIFontTextStyle.Title1,
+            TextStyle.Title2 => UIKit.UIFontTextStyle.Title2,
+            TextStyle.Title3 => UIKit.UIFontTextStyle.Title3,
+            TextStyle.Headline => UIKit.UIFontTextStyle.Headline,
+            TextStyle.Subheadline => UIKit.UIFontTextStyle.Subheadline,
+            TextStyle.Callout => UIKit.UIFontTextStyle.Callout,
+            TextStyle.Footnote => UIKit.UIFontTextStyle.Footnote,
+            TextStyle.Caption => UIKit.UIFontTextStyle.Caption1,
+            TextStyle.Caption2 => UIKit.UIFontTextStyle.Caption2,
+            _ => UIKit.UIFontTextStyle.Body,
+        };
+        using var traits = UIKit.UITraitCollection.Create(category);
+        return new UIKit.UIFontMetrics(textStyle.GetConstant()!).GetScaledValue((nfloat)value, traits);
+#else
+        // macOS has no Dynamic Type: SwiftUI returns the value as written.
+        return value;
+#endif
+    }
 }

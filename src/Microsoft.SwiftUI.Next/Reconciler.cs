@@ -148,6 +148,15 @@ public abstract class Component
         return (T)value!;
     }
 
+    /// <summary>
+    /// The value of SwiftUI <c>@ScaledMetric(relativeTo:)</c>: <paramref name="value"/> scaled for the
+    /// Dynamic Type size of this component, as the text style's font scales. Call it in <c>Body</c>, as
+    /// Swift reads the property in <c>body</c>; the component renders again when the size changes.
+    /// </summary>
+    /// <example><c>var icon = ScaledMetric(24, TextStyle.Body);</c> is Swift <c>@ScaledMetric(relativeTo: .body) var icon = 24.0</c>.</example>
+    protected double ScaledMetric(double value, TextStyle relativeTo = TextStyle.Body) =>
+        NativeDefaults.Scale(value, relativeTo, EnvironmentValue(EnvironmentValues.DynamicTypeSize));
+
     private object? Resolve(EnvironmentKey key) =>
         _inherited.TryGetValue(key, out var value) ? value
         : key.BuiltIn && _nativeEnvironment is not null && _nativeEnvironment.TryGetValue(key.Name, out var text)

@@ -285,6 +285,14 @@ final class PlainProbeTests: XCTestCase {
         shot("plain-env")
     }
 
+    // .37 ScaledMetric M1-M5: the values that Parity37Tests compares.
+    func test15ScaledMetric() {
+        let app = launch("scaled")
+        XCTAssertTrue(app.staticTexts["m1.value"].waitForExistence(timeout: 15))
+        for line in ScaledProbe.run(app) { print("PLAIN_SCALED \(line)") }
+        shot("plain-scaled")
+    }
+
 }
 
 enum OrderProbe {
@@ -448,5 +456,19 @@ enum EnvProbe {
             "after e7 = scheme=light",
         ]
         for line in expected { XCTAssertTrue(out.contains(line), "missing: \(line)") }
+    }
+}
+
+/// The M1-M5 ScaledMetric checks. The same code is in PlainProbeTests and Parity37Tests.
+enum ScaledProbe {
+    static let ids = ["m1", "m2", "m3", "m4", "m5"]
+
+    static func run(_ app: XCUIApplication) -> [String] {
+        func settle() { RunLoop.current.run(until: Date().addingTimeInterval(0.8)) }
+        settle()
+        var out = ids.map { "before \($0) = \(app.staticTexts[$0 + ".value"].label)" }
+        app.buttons["m.toggle"].tap(); settle()
+        out.append("after m5 = \(app.staticTexts["m5.value"].label)")
+        return out
     }
 }

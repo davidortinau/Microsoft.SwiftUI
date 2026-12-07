@@ -34,6 +34,18 @@ final class Parity37Tests: XCTestCase {
         XCTAssertEqual(end, ["e1=2", "e2=1", "e3=1", "e4=2", "e5=2", "e6=1", "e7=1"])
         shot("p37-env")
     }
+
+    // ScaledMetric M1-M5 (-NextScreen p37scaled). The expected values are measured in plain SwiftUI
+    // (PlainProbeTests.test15ScaledMetric, @ScaledMetric(relativeTo:)).
+    func test3ScaledMetric() {
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p37scaled"])
+        XCTAssertTrue(app.staticTexts["m1.value"].waitForExistence(timeout: 15))
+        let out = ScaledProbe.run(app)
+        for line in out { print("NEXT_SCALED \(line)") }
+        XCTAssertEqual(out, ["before m1 = 40.00", "before m2 = 34.67", "before m3 = 46.67", "before m4 = 41.33",
+                             "before m5 = 40.00", "after m5 = 112.67"])
+        shot("p37-scaled")
+    }
 }
 
 /// The G1-G3 geometry checks. The same code is in PlainProbeTests and Parity37Tests.
@@ -95,5 +107,19 @@ enum EnvProbe {
             "after e7 = scheme=light",
         ]
         for line in expected { XCTAssertTrue(out.contains(line), "missing: \(line)") }
+    }
+}
+
+/// The M1-M5 ScaledMetric checks. The same code is in PlainProbeTests and Parity37Tests.
+enum ScaledProbe {
+    static let ids = ["m1", "m2", "m3", "m4", "m5"]
+
+    static func run(_ app: XCUIApplication) -> [String] {
+        func settle() { RunLoop.current.run(until: Date().addingTimeInterval(0.8)) }
+        settle()
+        var out = ids.map { "before \($0) = \(app.staticTexts[$0 + ".value"].label)" }
+        app.buttons["m.toggle"].tap(); settle()
+        out.append("after m5 = \(app.staticTexts["m5.value"].label)")
+        return out
     }
 }
