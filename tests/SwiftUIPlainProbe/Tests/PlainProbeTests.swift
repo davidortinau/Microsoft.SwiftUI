@@ -418,12 +418,14 @@ final class PlainProbeTests: XCTestCase {
     func test25HStackSpacer() {
         let app = launch("hstack")
         XCTAssertTrue(app.staticTexts["hs.t0"].waitForExistence(timeout: 15))
-        let out = (0..<4).map { i -> String in
+        let out = (0..<5).map { i -> String in
             let f = app.staticTexts["hs.t\(i)"].frame
             return "t\(i)=\(Int(f.width.rounded()))x\(Int(f.height.rounded()))"
         }.joined(separator: " ")
-        print("PLAIN_HSTACK \(out)")
-        XCTAssertEqual(out, "t0=219x24 t1=157x49 t2=157x49 t3=219x24")
+        let t5a = app.staticTexts["hs.t5a"].frame, t5 = app.staticTexts["hs.t5"].frame
+        let out5 = "t5a=\(Int(t5a.width.rounded()))x\(Int(t5a.height.rounded())) t5=\(Int(t5.width.rounded()))x\(Int(t5.height.rounded()))"
+        print("PLAIN_HSTACK \(out) \(out5)")
+        XCTAssertEqual(out, "t0=219x24 t1=157x49 t2=157x49 t3=219x24 t4=219x24")
         shot("plain-hstack")
     }
 
@@ -489,13 +491,13 @@ final class PlainProbeTests: XCTestCase {
         app.scrollViews["lp.scroll"].swipeUp(); settle()
         let scrolled = row.frame.minY
         var parts = ["moved=\(scrolled < start)"]
-        for _ in 0..<2 {
-            app.buttons["lp.toggle"].tap(); settle()
+        for id in ["lp.toggle", "lp.toggle", "lp.fixed", "lp.fixed"] {
+            app.buttons[id].tap(); settle()
             parts.append("\(app.staticTexts["lp.value"].label) kept=\(row.frame.minY == scrolled)")
         }
         let out = parts.joined(separator: " ")
         print("PLAIN_LPSTATE \(out)")
-        XCTAssertEqual(out, "moved=true p=1 kept=true p=0 kept=true")
+        XCTAssertEqual(out, "moved=true p=1 f=0 kept=true p=0 f=0 kept=true p=0 f=1 kept=true p=0 f=0 kept=true")
     }
 }
 

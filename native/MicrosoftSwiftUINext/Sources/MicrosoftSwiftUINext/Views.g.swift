@@ -638,7 +638,7 @@ private struct NXTGroupView: View {
     var body: some View {
         Group {
             ForEach(model.children, id: \.key) { child in
-                nextRender(child)
+                nextRender(child).nextGroupLayout(model, child: child)
             }
         }
     }

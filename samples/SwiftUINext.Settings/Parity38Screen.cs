@@ -235,6 +235,7 @@ internal sealed class Parity38Screen : Component
     // A LayoutPriority change on a scrolled Scroll (-NextScreen p38lpstate; plain:
     // PlainProbeTests.test28PriorityState): the view must stay, so the scroll offset stays.
     private bool _high;
+    private bool _fixed;
 
     private Element PriorityState() => new VStack("native.p38.lpstate")
     {
@@ -242,11 +243,15 @@ internal sealed class Parity38Screen : Component
         Spacing = 16,
         Children =
         [
-            new Text("lp.value") { Value = _high ? "p=1" : "p=0" },
+            new Text("lp.value") { Value = (_high ? "p=1" : "p=0") + (_fixed ? " f=1" : " f=0") },
             new Button("lp.toggle") { Title = "Toggle", Action = () => SetState(() => _high = !_high) },
+            new Button("lp.fixed") { Title = "Fixed", Action = () => SetState(() => _fixed = !_fixed) },
             new Scroll("lp.scroll")
             {
+                Spacing = 0,
+                Padding = 0,
                 LayoutPriority = _high ? 1 : 0,
+                FixedWidth = _fixed,
                 Children = [.. Enumerable.Range(0, 40).Select(i => (Element)new Text($"lp.row.{i}") { Value = $"Row {i}" }.Frame(height: 44))],
             },
         ],
@@ -346,6 +351,32 @@ internal sealed class Parity38Screen : Component
                     new Text("hs.t0") { Value = "to be sick or hurt, or tired" }.Font(Font.Title3),
                     new Spacer("hs.gap"),
                     new Circle("hs.mark") { Diameter = 24, FillLight = "#000000", FillDark = "#FFFFFF" },
+                ],
+            }.Frame(width: 360),
+            new HStack("hs.row4")
+            {
+                Spacing = 8,
+                Children =
+                [
+                    new Text("hs.t4") { Value = "to be sick or hurt, or tired" }.Font(Font.Title3),
+                    new Group("hs.group") { Children = [new Spacer("hs.gap4")] },
+                    new Circle("hs.mark4") { Diameter = 24, FillLight = "#000000", FillDark = "#FFFFFF" },
+                ],
+            }.Frame(width: 360),
+            new HStack("hs.row5")
+            {
+                Spacing = 8,
+                Children =
+                [
+                    new Text("hs.t5a") { Value = "to be sick or hurt, or tired" }.Font(Font.Title3),
+                    new Group("hs.group5")
+                    {
+                        Children =
+                        [
+                            new Text("hs.t5") { Value = "to be sick or hurt, or tired", LayoutPriority = 1 }.Font(Font.Title3),
+                            new Spacer("hs.gap5"),
+                        ],
+                    },
                 ],
             }.Frame(width: 360),
             new Spacer("hs.end"),

@@ -75,6 +75,15 @@ final class Parity38Tests: XCTestCase {
         let t = app.staticTexts["hs.t0"]
         XCTAssertTrue(t.waitForExistence(timeout: 15))
         print("NEXT_HSTACK t0=\(Int(t.frame.width.rounded()))x\(Int(t.frame.height.rounded()))")
+        // t4: the Spacer inside a Group (a Group modifier applies to each child in SwiftUI).
+        let t4 = app.staticTexts["hs.t4"].frame
+        print("NEXT_HSTACK t4=\(Int(t4.width.rounded()))x\(Int(t4.height.rounded()))")
+        XCTAssertEqual("\(Int(t4.width.rounded()))x\(Int(t4.height.rounded()))", "219x24", "plain row t4")
+        // t5: a child of a Group keeps its own layoutPriority.
+        let t5a = app.staticTexts["hs.t5a"].frame, t5 = app.staticTexts["hs.t5"].frame
+        let out5 = "t5a=\(Int(t5a.width.rounded()))x\(Int(t5a.height.rounded())) t5=\(Int(t5.width.rounded()))x\(Int(t5.height.rounded()))"
+        print("NEXT_HSTACK \(out5)")
+        XCTAssertEqual(out5, "t5a=112x49 t5=219x24", "plain row t5")
         XCTAssertEqual("\(Int(t.frame.width.rounded()))x\(Int(t.frame.height.rounded()))", "219x24",
                        "plain SwiftUI gives the Text its ideal width; 157x49 was the wrapped-Spacer split")
         shot("p38-hstack")
@@ -132,13 +141,13 @@ final class Parity38Tests: XCTestCase {
         app.scrollViews["lp.scroll"].swipeUp(); settle()
         let scrolled = row.frame.minY
         var parts = ["moved=\(scrolled < start)"]
-        for _ in 0..<2 {
-            app.buttons["lp.toggle"].tap(); settle()
+        for id in ["lp.toggle", "lp.toggle", "lp.fixed", "lp.fixed"] {
+            app.buttons[id].tap(); settle()
             parts.append("\(app.staticTexts["lp.value"].label) kept=\(row.frame.minY == scrolled)")
         }
         let out = parts.joined(separator: " ")
         print("NEXT_LPSTATE \(out)")
-        XCTAssertEqual(out, "moved=true p=1 kept=true p=0 kept=true")
+        XCTAssertEqual(out, "moved=true p=1 f=0 kept=true p=0 f=0 kept=true p=0 f=1 kept=true p=0 f=0 kept=true")
     }
 
     // S2: the font of a Symbol with no Size (-NextScreen p38symfont; plain: PlainProbeTests.test29SymbolFont).

@@ -1055,6 +1055,28 @@ protocol NextCommonModel: AnyObject {
     var hiddenInCompactWidth: Bool { get }
 }
 
+/// A layout modifier is conditional only on a view with no state of its own (a Spacer, or a Group that
+/// passes it to its children): there a branch change is harmless. Every other view always gets it, so a
+/// value change does not change its identity.
+@inline(__always)
+func nextAppliesLayout(_ conditional: Bool, _ isSet: Bool) -> Bool { !conditional || isSet }
+
+extension View {
+    /// The Group's fixedSize and layoutPriority on one child, as SwiftUI applies a Group modifier to each
+    /// child (plain PlainProbeTests.test25HStackSpacer rows t4 and t5: Group { Spacer() } stays a Spacer,
+    /// and a child keeps its own priority). When the Group value is not set, another child gets its own
+    /// priority again (the same value, so no change) and a neutral fixedSize, with no branch change.
+    func nextGroupLayout(_ group: NXTGroup, child: NXTNode) -> some View {
+        let conditional = child is NXTSpacer || child is NXTGroup
+        let own = (child as? NextCommonModel)?.layoutPriority ?? 0
+        return self
+            .nextIf(nextAppliesLayout(conditional, group.fixedWidth)) { $0.fixedSize(horizontal: group.fixedWidth, vertical: false) }
+            .nextIf(nextAppliesLayout(conditional, group.layoutPriority != 0)) {
+                $0.layoutPriority(group.layoutPriority != 0 ? group.layoutPriority : own)
+            }
+    }
+}
+
 private struct NextCommonModifier: ViewModifier {
     let model: NextCommonModel
     @Environment(\.colorScheme) private var scheme
@@ -1075,6 +1097,9 @@ private struct NextCommonModifier: ViewModifier {
     }
 
     private var isSpacer: Bool { model is NXTSpacer }
+    /// A Group applies its fixedSize and layoutPriority to each child itself (nextGroupLayout), so a
+    /// Spacer child gets the Spacer rule below, as SwiftUI applies a Group modifier to each child.
+    private var isGroup: Bool { model is NXTGroup }
 
     /// The spoken label. A speech language without a label uses the text of a Text node.
     private var spoken: String {
@@ -1107,9 +1132,9 @@ private struct NextCommonModifier: ViewModifier {
             // Spacer gets these modifiers only when they are set. Other views always get them: a branch
             // change would reset their state when the value changes, which plain SwiftUI does not do.
             // A Spacer has no state, so its branch change is harmless.
-            .nextIf(!isSpacer || model.fixedWidth) { $0.fixedSize(horizontal: model.fixedWidth, vertical: false) }))
+            .nextIf(!isGroup && nextAppliesLayout(isSpacer, model.fixedWidth)) { $0.fixedSize(horizontal: model.fixedWidth, vertical: false) }))
             .nextIf(scrollTargets) { $0.id(model.key) }
-            .nextIf(!isSpacer || model.layoutPriority != 0) { $0.layoutPriority(model.layoutPriority) }
+            .nextIf(!isGroup && nextAppliesLayout(isSpacer, model.layoutPriority != 0)) { $0.layoutPriority(model.layoutPriority) }
             .accessibilityLabel(label, isEnabled: !spoken.isEmpty && !ownsLabel)
             .accessibilityAddTraits(model.accessibilitySelected ? .isSelected : [])
             .accessibilityHidden(model.accessibilityHidden)

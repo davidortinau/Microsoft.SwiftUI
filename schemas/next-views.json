@@ -844,7 +844,7 @@
       "body": [
         "Group {",
         "    ForEach(model.children, id: \\.key) { child in",
-        "        nextRender(child)",
+        "        nextRender(child).nextGroupLayout(model, child: child)",
         "    }",
         "}"
       ]

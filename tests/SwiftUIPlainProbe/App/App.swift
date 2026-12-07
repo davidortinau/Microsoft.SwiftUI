@@ -897,6 +897,15 @@ struct HStackSpacerProbe: View {
             row("hs.t1", Spacer().fixedSize(horizontal: false, vertical: false))
             row("hs.t2", Spacer().layoutPriority(0))
             row("hs.t3", Spacer().accessibilityHidden(false))
+            row("hs.t4", Group { Spacer() })
+            HStack(spacing: 8) {
+                Text("to be sick or hurt, or tired").font(.title3).accessibilityIdentifier("hs.t5a")
+                Group {
+                    Text("to be sick or hurt, or tired").font(.title3).layoutPriority(1).accessibilityIdentifier("hs.t5")
+                    Spacer()
+                }
+            }
+            .frame(width: 360)
             Spacer()
         }
         .padding(.top, 20)
@@ -978,15 +987,18 @@ struct LabelFrameProbe: View {
 /// A layoutPriority change on a scrolled ScrollView. Plain SwiftUI keeps the view, so the scroll offset stays.
 struct PriorityStateProbe: View {
     @State private var high = false
+    @State private var fixed = false
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text(high ? "p=1" : "p=0").accessibilityIdentifier("lp.value")
+            Text((high ? "p=1" : "p=0") + (fixed ? " f=1" : " f=0")).accessibilityIdentifier("lp.value")
             Button("Toggle") { high.toggle() }.accessibilityIdentifier("lp.toggle")
+            Button("Fixed") { fixed.toggle() }.accessibilityIdentifier("lp.fixed")
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(0..<40) { i in Text("Row \(i)").frame(height: 44).accessibilityIdentifier("lp.row.\(i)") }
                 }
             }
+            .fixedSize(horizontal: fixed, vertical: false)
             .layoutPriority(high ? 1 : 0)
             .accessibilityIdentifier("lp.scroll")
         }
