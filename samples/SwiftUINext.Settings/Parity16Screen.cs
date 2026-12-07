@@ -5,7 +5,7 @@ namespace SwiftUINext.Settings;
 
 // The SentenceStudio Matching board (Features/Activities/VocabularyMatchingScreen.cs:111-119,186-196):
 // a titled page that does not scroll, a status row, and tile rows that share the height below it.
-// -NextScreen p16 uses a titled Surface (Surface.Title) with rows of horizontal Surfaces.
+// -NextScreen p16 uses a titled VStack page (navigationTitle, page background) with rows of HStacks.
 // -NextScreen p16scroll uses the shape of the current port (Next/VocabularyMatchingComponent.cs:111,236):
 // a Scroll and a VGrid, where the tiles keep their own height.
 // Do not rely on field initializers: Hot Reload does not run them.
@@ -35,10 +35,10 @@ internal sealed class Parity16Screen : Component
                         Placement = "primaryAction",
                         Children =
                         [
-                            new ActionButton("native.p16.newGame")
+                            new Button("native.p16.newGame")
                             {
                                 Title = "New Game",
-                                Symbol = "arrow.clockwise",
+                                SystemImage = "arrow.clockwise",
                                 Action = () => SetState(() => _taps = 0),
                             },
                         ],
@@ -50,32 +50,32 @@ internal sealed class Parity16Screen : Component
 
     private const string PageFill = "#14213D";
 
-    private Element Board() => new Surface("native.p16.page")
+    private Element Board() => new VStack("native.p16.page")
     {
-        Title = "Matching",
-        TitleDisplayMode = "inline",
-        // The page fill goes under the navigation bar and the home indicator (.17).
-        FillLight = PageFill,
-        FillDark = PageFill,
+        Alignment = HorizontalAlignment.Leading,
         Spacing = 12,
-        FlexibleWidth = true,
-        FlexibleHeight = true,
-        PaddingTop = 16,
-        PaddingBottom = 16,
-        PaddingLeading = 16,
-        PaddingTrailing = 16,
         Children =
         [
             Status(),
-            new Surface("native.p16.grid")
+            new VStack("native.p16.grid")
             {
+                Alignment = HorizontalAlignment.Leading,
                 Spacing = 4,
-                FlexibleWidth = true,
-                FlexibleHeight = true,
                 Children = [.. Enumerable.Range(0, Rows).Select(Row)],
-            },
+            }
+            .Frame(maxWidth: double.PositiveInfinity, maxHeight: double.PositiveInfinity, alignment: Alignment.Leading)
+            .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+            .AccessibilityIdentifier("native.p16.grid"),
         ],
-    };
+    }
+    .Padding(16)
+    .Frame(maxWidth: double.PositiveInfinity, maxHeight: double.PositiveInfinity, alignment: Alignment.Leading)
+    // The page fill goes under the navigation bar and the home indicator: Background(Color) ignores the safe area.
+    .Background(Color.FromHex(PageFill))
+    .NavigationTitle("Matching")
+    .ToolbarTitleDisplayMode(ToolbarTitleDisplayMode.Inline)
+    .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+    .AccessibilityIdentifier("native.p16.page");
 
     private Element ScrollBoard() => new Scroll("native.p16.page")
     {
@@ -97,36 +97,32 @@ internal sealed class Parity16Screen : Component
         ],
     };
 
-    private Element Status() => new Caption("native.p16.status") { Value = $"taps={_taps}" };
+    private Element Status() => new Text("native.p16.status") { Value = $"taps={_taps}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary);
 
-    private Element Row(int row) => new Surface($"native.p16.row{row}")
+    private Element Row(int row) => new HStack($"native.p16.row{row}")
     {
-        Axis = "horizontal",
         Spacing = 4,
-        FlexibleWidth = true,
-        FlexibleHeight = true,
         Children = [Tile(row, 0), Tile(row, 1)],
-    };
+    }
+    .Frame(maxWidth: double.PositiveInfinity, maxHeight: double.PositiveInfinity, alignment: Alignment.Leading)
+    .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+    .AccessibilityIdentifier($"native.p16.row{row}");
 
-    // The port's tile: a bootstrap Button with a 44-point minimum height, a 2-point border, and 6 padding.
+    // The port's tile as Swift code writes it: a plain-style Button whose label has 6 padding, a
+    // flexible frame with a 44-point minimum height, a fill, and a 2-point border.
     private Element Tile(int row, int column) => new Button($"native.p16.tile{row}{column}")
     {
-        Style = "bootstrap",
-        FlexibleWidth = true,
-        FlexibleHeight = true,
-        FrameAlignment = "center",
-        MinHeight = 44,
-        PaddingTop = 6,
-        PaddingBottom = 6,
-        PaddingLeading = 6,
-        PaddingTrailing = 6,
-        CornerRadius = 6,
-        FillLight = "#FFFFFF",
-        FillDark = "#212529",
-        BorderLight = "#DEE2E6",
-        BorderDark = "#495057",
-        BorderWidth = 2,
         Action = () => SetState(() => _taps++),
-        Children = [new Caption($"native.p16.word{row}{column}") { Value = $"word {row * 2 + column + 1}" }],
-    };
+        Children =
+        [
+            new Text($"native.p16.word{row}{column}") { Value = $"word {row * 2 + column + 1}" }
+                .Font(Font.Caption)
+                .ForegroundStyle(ShapeStyle.Secondary)
+                .Padding(6)
+                .Frame(maxWidth: double.PositiveInfinity, minHeight: 44, maxHeight: double.PositiveInfinity, alignment: Alignment.Center)
+                .Background(Shape.RoundedRectangle(6).Fill(Color.Dynamic(Color.FromHex("#FFFFFF"), Color.FromHex("#212529"))))
+                .Overlay(Shape.RoundedRectangle(6).StrokeBorder(Color.Dynamic(Color.FromHex("#DEE2E6"), Color.FromHex("#495057")), lineWidth: 2)),
+        ],
+    }
+    .ButtonStyle(PrimitiveButtonStyle.Plain);
 }

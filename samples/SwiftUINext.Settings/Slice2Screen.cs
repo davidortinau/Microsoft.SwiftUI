@@ -59,7 +59,7 @@ internal sealed class Slice2Screen : Component
                                 Placement = "principal",
                                 Children =
                                 [
-                                    new Caption("native.slice2.status") { Value = $"last={_lastAction} dismissed={_lastDismiss}" },
+                                    new Text("native.slice2.status") { Value = $"last={_lastAction} dismissed={_lastDismiss}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                                 ],
                             },
                             new ToolbarItem("native.slice2.toolbar.sheet")
@@ -67,10 +67,10 @@ internal sealed class Slice2Screen : Component
                                 Placement = "primaryAction",
                                 Children =
                                 [
-                                    new ActionButton("native.slice2.sheet.open")
+                                    new Button("native.slice2.sheet.open")
                                     {
                                         Title = "Options",
-                                        Symbol = "slider.horizontal.3",
+                                        SystemImage = "slider.horizontal.3",
                                         Action = () => _sheet = true,
                                     },
                                 ],
@@ -111,14 +111,12 @@ internal sealed class Slice2Screen : Component
                 Children =
                 [
                     new Progress("native.slice2.progress") { Title = $"Question {_step} of 4", Value = _step, Total = 4 },
-                    new ActionButton("native.slice2.progress.next")
+                    new Button("native.slice2.progress.next")
                     {
                         Title = "Next question",
-                        Style = "bordered",
-                        IsEnabled = _step < 4,
                         Action = () => _step++,
-                    },
-                    new ActionButton("native.slice2.progress.reset") { Title = "Reset", Style = "borderless", Action = () => _step = 0 },
+                    }.ButtonStyle(PrimitiveButtonStyle.Bordered).Disabled(!(_step < 4)),
+                    new Button("native.slice2.progress.reset") { Title = "Reset", Action = () => _step = 0 }.ButtonStyle(PrimitiveButtonStyle.Borderless),
                 ],
             },
             new Section("native.slice2.timer.section")
@@ -140,16 +138,14 @@ internal sealed class Slice2Screen : Component
                                 TintDark = _remaining <= 2 ? "#FF8787" : "",
                             },
                             new Spacer("native.slice2.timer.spacer"),
-                            new ActionButton("native.slice2.timer.start")
+                            new Button("native.slice2.timer.start")
                             {
                                 Title = _running ? "Running" : "Start",
-                                Style = "borderedProminent",
-                                IsEnabled = !_running,
                                 Action = StartCountdown,
-                            },
+                            }.ButtonStyle(PrimitiveButtonStyle.BorderedProminent).Disabled(!(!_running)),
                         ],
                     },
-                    new Caption("native.slice2.timer.state") { Value = _running ? "running" : _remaining == 0 ? "expired" : "idle" },
+                    new Text("native.slice2.timer.state") { Value = _running ? "running" : _remaining == 0 ? "expired" : "idle" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                 ],
             },
             new Section("native.slice2.buttons.section")
@@ -164,17 +160,16 @@ internal sealed class Slice2Screen : Component
                     StyleButton("borderless", ""),
                     StyleButton("plain", ""),
                     StyleButton("bordered", "destructive"),
-                    new ActionButton("native.slice2.button.wide")
+                    // A full-width button: the label fills the width, as Button { Text(..).frame(maxWidth: .infinity) } in Swift.
+                    new Button("native.slice2.button.wide")
                     {
-                        Title = "Check answer",
-                        Style = "borderedProminent",
-                        ControlSize = "large",
-                        FullWidth = true,
-                        TintLight = "#2B8A3E",
-                        TintDark = "#69DB7C",
-                        IsEnabled = _enabled,
                         Action = () => _lastAction = "wide",
-                    },
+                        Children = [new Text("native.slice2.button.wide.title") { Value = "Check answer" }.Frame(maxWidth: double.PositiveInfinity)],
+                    }
+                    .ButtonStyle(PrimitiveButtonStyle.BorderedProminent)
+                    .ControlSize(ControlSize.Large)
+                    .Tint(Color.Dynamic(Color.FromHex("#2B8A3E"), Color.FromHex("#69DB7C")))
+                    .Disabled(!_enabled),
                 ],
             },
             new Section("native.slice2.image.section")
@@ -190,7 +185,7 @@ internal sealed class Slice2Screen : Component
                         CornerRadius = 12,
                         Label = "Sample photo",
                     },
-                    new ActionButton("native.slice2.image.open") { Title = "View photo", Symbol = "arrow.up.left.and.arrow.down.right", Action = () => _cover = true },
+                    new Button("native.slice2.image.open") { Title = "View photo", SystemImage = "arrow.up.left.and.arrow.down.right", Action = () => _cover = true },
                     new ByteImage("native.slice2.image.empty") { Height = 44, Label = "No photo" },
                 ],
             },
@@ -200,15 +195,22 @@ internal sealed class Slice2Screen : Component
     private Element StyleButton(string style, string role)
     {
         var name = role.Length > 0 ? $"{style}.{role}" : style;
-        return new ActionButton($"native.slice2.button.{name}")
+        return new Button($"native.slice2.button.{name}")
         {
             Title = role.Length > 0 ? "Delete" : style,
-            Symbol = role.Length > 0 ? "trash" : "",
-            Style = style,
+            SystemImage = role.Length > 0 ? "trash" : "",
             Role = role,
-            IsEnabled = _enabled,
             Action = () => _lastAction = name,
-        };
+        }
+        .ButtonStyle(style switch
+        {
+            "bordered" => PrimitiveButtonStyle.Bordered,
+            "borderedProminent" => PrimitiveButtonStyle.BorderedProminent,
+            "borderless" => PrimitiveButtonStyle.Borderless,
+            "plain" => PrimitiveButtonStyle.Plain,
+            _ => PrimitiveButtonStyle.Automatic,
+        })
+        .Disabled(!_enabled);
     }
 
     private Element SheetContent() => new NavigationStack("native.slice2.sheet.stack")
@@ -223,7 +225,7 @@ internal sealed class Slice2Screen : Component
                     new Text("native.slice2.sheet.text") { Value = "Sheet content" },
                     // When on, C# rejects a swipe-dismiss by keeping the sheet state, and the sheet comes back.
                     new Toggle("native.slice2.sheet.keep") { Title = "Keep open", IsOn = _keepSheet, Changed = value => _keepSheet = value },
-                    new ActionButton("native.slice2.sheet.done") { Title = "Done", Style = "borderedProminent", Action = () => { _sheet = false; _keepSheet = false; } },
+                    new Button("native.slice2.sheet.done") { Title = "Done", Action = () => { _sheet = false; _keepSheet = false; } }.ButtonStyle(PrimitiveButtonStyle.BorderedProminent),
                 ],
             },
         ],
@@ -231,6 +233,8 @@ internal sealed class Slice2Screen : Component
 
     private Element CoverContent() => new VStack("native.slice2.cover.root")
     {
+        Alignment = HorizontalAlignment.Leading,
+        Spacing = 4,
         Children =
         [
             new HStack("native.slice2.cover.bar")
@@ -238,7 +242,7 @@ internal sealed class Slice2Screen : Component
                 Children =
                 [
                     new Spacer("native.slice2.cover.spacer"),
-                    new ActionButton("native.slice2.cover.close") { Title = "Close", Symbol = "xmark", Style = "bordered", Action = () => _cover = false },
+                    new Button("native.slice2.cover.close") { Title = "Close", SystemImage = "xmark", Action = () => _cover = false }.ButtonStyle(PrimitiveButtonStyle.Bordered),
                 ],
             },
             new ByteImage("native.slice2.cover.image") { Data = _photo, Zoomable = true, Label = "Sample photo, zoomable" },

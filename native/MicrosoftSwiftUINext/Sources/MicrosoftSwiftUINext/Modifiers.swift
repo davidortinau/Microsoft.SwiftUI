@@ -30,7 +30,12 @@ struct NextModifierChain<Model: NXTModifiable>: View {
     let content: AnyView
 
     var body: some View {
-        model.modifiers.reduce(content) { view, modifier in modifier.apply(view) }
+        let chained = model.modifiers.reduce(content) { view, modifier in modifier.apply(view) }
+        if let common = model as? NextCommonModel, !common.swipeActions.isEmpty {
+            chained.modifier(NextSwipeActionsModifier(model: common))
+        } else {
+            chained
+        }
     }
 }
 
@@ -243,6 +248,13 @@ func nextModShapeView(_ spec: String) -> AnyView {
     return nextShapeView(nextShape(parts[2]), head[0], CGFloat(Double(parts[0]) ?? 1), nextModShapeStyle(parts[1]))
 }
 
+/// An EdgeInsets spec: "<top>,<leading>,<bottom>,<trailing>".
+func nextModEdgeInsets(_ spec: String) -> EdgeInsets {
+    let values = spec.split(separator: ",").map { CGFloat(Double($0) ?? 0) }
+    let value = { (index: Int) in values.count > index ? values[index] : 0 }
+    return EdgeInsets(top: value(0), leading: value(1), bottom: value(2), trailing: value(3))
+}
+
 /// The C# EdgeSet flags: top 1, leading 2, bottom 4, trailing 8.
 func nextModEdges(_ value: Int) -> Edge.Set {
     var edges: Edge.Set = []
@@ -251,4 +263,31 @@ func nextModEdges(_ value: Int) -> Edge.Set {
     if value & 4 != 0 { edges.insert(.bottom) }
     if value & 8 != 0 { edges.insert(.trailing) }
     return edges
+}
+
+extension View {
+    /// `.lineHeight(_:)` exists on iOS 26 and macOS 26 or later. Earlier systems keep the view unchanged,
+    /// as Swift code with `if #available` does.
+    @ViewBuilder func nextModLineHeight(_ spec: String?) -> some View {
+        if #available(iOS 26.0, macOS 26.0, *) {
+            lineHeight(spec.map(nextModLineHeightValue))
+        } else {
+            self
+        }
+    }
+}
+
+@available(iOS 26.0, macOS 26.0, *)
+func nextModLineHeightValue(_ spec: String) -> AttributedString.LineHeight {
+    let fields = spec.split(separator: ":")
+    let value = CGFloat(Double(fields.count > 1 ? String(fields[1]) : "") ?? 1)
+    switch fields.first {
+    case "variable": return .variable
+    case "tight": return .tight
+    case "loose": return .loose
+    case "multiple": return .multiple(factor: value)
+    case "leading": return .leading(increase: value)
+    case "exact": return .exact(points: value)
+    default: return .normal
+    }
 }

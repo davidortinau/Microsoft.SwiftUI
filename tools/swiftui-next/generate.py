@@ -103,8 +103,14 @@ def load_schema(path):
             property_names.add(prop_name)
             kind = prop.get("type")
             default = prop.get("default")
+            # "enum" (a string case name, checked in load_modifiers) and "nullable" (double, null = SwiftUI nil)
+            # are for views only: records copy their values to native without a conversion.
+            if ("enum" in prop or "nullable" in prop) and view in records:
+                raise ValueError(f"{name}.{prop_name}: enum and nullable properties are for views only")
+            if "nullable" in prop and not (prop["nullable"] is True and kind == "double" and default is None):
+                raise ValueError(f"{name}.{prop_name}: a nullable property is a double with the default null")
             valid = (kind == "string" and isinstance(default, str)
-                     or kind == "double" and type(default) in (float, int)
+                     or kind == "double" and (type(default) in (float, int) or prop.get("nullable"))
                      or kind == "bool" and isinstance(default, bool)
                      or kind == "data" and default is None and (view not in records or view.get("managed"))
                      or isinstance(kind, str) and kind.endswith("[]")
@@ -212,7 +218,8 @@ def swift_source(views, records, enum_map=None, modifiers=None):
             lines.append("    @objc public var modifiers: [NXTModifier] = []")
         for prop in view.get("properties", []):
             default = (swift_string(prop["default"]) if prop["type"] == "string"
-                       else "Data()" if prop["type"] == "data" else json.dumps(prop["default"]))
+                       else "Data()" if prop["type"] == "data" else ".nan" if prop.get("nullable")
+                       else json.dumps(prop["default"]))
             lines.append(f'    @objc public var {prop["name"]}: {type_name(prop["type"], "swift")} = {default}')
         for event in view.get("events", []):
             event_name = event["name"]
@@ -485,6 +492,10 @@ def pascal(name):
 
 
 def csharp_default(prop):
+    if "enum" in prop:
+        return f'{prop["enum"]}.{pascal(prop["default"])}'
+    if prop.get("nullable"):
+        return "null"
     if prop["type"] == "string":
         return json.dumps(prop["default"])
     if prop["type"] == "double":
@@ -497,6 +508,11 @@ def csharp_default(prop):
 
 
 def element_type(kind):
+    if isinstance(kind, dict):
+        prop = kind
+        if "enum" in prop:
+            return prop["enum"]
+        return "double?" if prop.get("nullable") else element_type(prop["type"])
     if kind == "data":
         return "byte[]"
     if kind in PRIMITIVES:
@@ -521,7 +537,7 @@ def elements_source(views, records):
     ]
     for view in records + views:
         for prop in view.get("properties", []):
-            lines.append(f'    public static {element_type(prop["type"])} {view["name"]}{pascal(prop["name"])} => {csharp_default(prop)};')
+            lines.append(f'    public static {element_type(prop)} {view["name"]}{pascal(prop["name"])} => {csharp_default(prop)};')
     lines += ["}", ""]
     managed = {record["name"] for record in records if record.get("managed")}
     for record in records:
@@ -547,7 +563,7 @@ def elements_source(views, records):
         lines += [f"public sealed class {name} : Element", "{", f"    public {name}(string key) : base(key) {{ }}", ""]
         for prop in props:
             lines += doc_comment(prop)
-            lines.append(f'    public {element_type(prop["type"])} {pascal(prop["name"])} {{ get; init; }} = NextDefaults.{name}{pascal(prop["name"])};')
+            lines.append(f'    public {element_type(prop)} {pascal(prop["name"])} {{ get; init; }} = NextDefaults.{name}{pascal(prop["name"])};')
         for event in view.get("events", []):
             kind = event["type"] if event["type"] in managed else type_name(event["type"], "csharp")
             lines.append(f'    public System.Action<{kind}>? {pascal(event["name"])} {{ get; init; }}')
@@ -596,8 +612,10 @@ def elements_source(views, records):
                           f"            native.{member} = {member};",
                           f"        if (old is null || old.{member} != {member})", "        {"]
             else:
+                value = (f"{member}.Spec()" if "enum" in prop else f"{member} ?? double.NaN" if prop.get("nullable")
+                         else member)
                 lines += [f"        if (old is null || old.{member} != {member})", "        {",
-                          f"            native.{member} = {member};"]
+                          f"            native.{member} = {value};"]
             lines += [f'            changed.Add("{prop["name"]}");', "        }"]
         lines += ["    }", ""]
         if view.get("children"):
@@ -631,9 +649,15 @@ SPEC_TYPES = {
     "Font": ("Font", "nextModFont"),
     "Shape": ("AnyShape", "nextModShape"),
     "ShapeView": ("AnyView", "nextModShapeView"),
+    # AttributedString.LineHeight is iOS 26+; the modifier body parses the spec behind #available.
+    "LineHeight": ("String", "String"),
+    "EdgeInsets": ("EdgeInsets", "nextModEdgeInsets"),
 }
-SCALAR_TYPES = {"double", "bool", "string", "EdgeSet"}
-NULLABLE_SCALARS = {"double"}
+# "action" is a C# System.Action. The native closure calls the action of the current element, so a new
+# lambda on each render is the same modifier (see ModifierTarget in ModifierValues.cs).
+SCALAR_TYPES = {"double", "int", "bool", "string", "EdgeSet", "action"}
+# A null int crosses the transport as nint.MinValue (Int.min in Swift), a null double as NaN.
+NULLABLE_SCALARS = {"double", "int"}
 CSHARP_KEYWORDS = {"in", "out", "ref", "base", "this", "params", "event", "object", "string", "default", "fixed",
                    "checked", "lock", "operator", "explicit", "implicit", "internal", "is", "as", "new", "null"}
 
@@ -669,8 +693,20 @@ def load_modifiers(schema, views, records):
                     or not IDENTIFIER.fullmatch(case["name"]) or not case["name"][0].islower()
                     or case["name"] in seen or not isinstance(case.get("swift"), str) or not case["swift"].strip()):
                 raise ValueError(f"Invalid or duplicate case in enum {name}")
+            # A case that exists only on iOS (for example ToolbarTitleDisplayMode.large) is compiled
+            # only for iOS. On other systems the value uses the first case, which must be portable.
+            if case.get("platform", "iOS") != "iOS" or ("platform" in case and case is cases[0]):
+                raise ValueError(f"Enum {name}.{case['name']}: platform must be \"iOS\" and not on the first case")
             seen.add(case["name"])
         enum_map[name] = enum
+    for view in views:
+        for prop in view.get("properties", []):
+            if "enum" not in prop:
+                continue
+            enum = enum_map.get(prop["enum"])
+            if (prop["type"] != "string" or enum is None or not enum.get("swiftType")
+                    or prop["default"] not in {case["name"] for case in enum["cases"]}):
+                raise ValueError(f"{view['name']}.{prop['name']}: an enum property is a string with a case of a SwiftUI enum")
     members = {}
     for view in views:
         for member in [p["name"] for p in view.get("properties", [])] + [e["name"] for e in view.get("events", [])]:
@@ -721,6 +757,7 @@ def load_modifiers(schema, views, records):
                 default = argument["default"]
                 valid = (default is None and nullable
                          or kind == "double" and type(default) in (int, float) and not nullable
+                         or kind == "int" and type(default) is int
                          or kind == "bool" and isinstance(default, bool)
                          or kind == "string" and isinstance(default, str)
                          or kind == "EdgeSet" and default in ("All", "Horizontal", "Vertical", "Top", "Leading", "Bottom", "Trailing")
@@ -739,15 +776,22 @@ def load_modifiers(schema, views, records):
     return enum_map, modifiers
 
 
+def escaping(argument):
+    return "@escaping " if argument["type"] == "action" else ""
+
+
 def swift_modifier_source(enum_map, modifiers):
     lines = ["// MARK: SwiftUI enumerations and modifiers (schema \"enums\" and \"modifiers\")", ""]
     for name, enum in enum_map.items():
         if not enum.get("swiftType"):
             continue
         lines += [f"func nextEnum{name}(_ value: String) -> {enum['swiftType']} {{", "    switch value {"]
-        lines += [f'    case {swift_string(case["name"])}: return {case["swift"]}' for case in enum["cases"]]
+        for case in enum["cases"]:
+            entry = f'    case {swift_string(case["name"])}: return {case["swift"]}'
+            lines += ["    #if os(iOS)", entry, "    #endif"] if case.get("platform") else [entry]
         lines += [f'    default: return {enum["cases"][0]["swift"]}', "    }", "}", ""]
-    stored = {"double": "Double", "bool": "Bool", "string": "String", "EdgeSet": "Int"}
+    stored = {"double": "Double", "int": "Int", "bool": "Bool", "string": "String", "EdgeSet": "Int",
+              "action": "() -> Void"}
     for modifier in modifiers:
         cls = "NXTMod" + modifier_class(modifier)
         arguments = modifier["arguments"]
@@ -755,7 +799,7 @@ def swift_modifier_source(enum_map, modifiers):
         for argument in arguments:
             kind, _ = argument_parts(argument)
             lines.append(f'    let {argument["name"]}: {stored.get(kind, "String")}')
-        params = ", ".join(f'{a["name"]}: {stored.get(argument_parts(a)[0], "String")}' for a in arguments)
+        params = ", ".join(f'{a["name"]}: {escaping(a)}{stored.get(argument_parts(a)[0], "String")}' for a in arguments)
         lines.append(f"    {'override ' if not arguments else ''}init({params}) {{")
         lines += [f'        self.{a["name"]} = {a["name"]}' for a in arguments]
         lines += ["        super.init()", "    }", "", "    override func apply(_ content: AnyView) -> AnyView {"]
@@ -768,7 +812,9 @@ def swift_modifier_source(enum_map, modifiers):
             if kind == "double":
                 value = f"self.{arg}.isNaN ? nil : CGFloat(self.{arg})" if nullable else f"self.{arg}"
                 declared = ": CGFloat?" if nullable else ""
-            elif kind in ("bool", "string"):
+            elif kind == "int" and nullable:
+                value, declared = f"self.{arg} == Int.min ? nil : self.{arg}", ": Int?"
+            elif kind in ("int", "bool", "string", "action"):
                 value, declared = f"self.{arg}", ""
             elif kind == "EdgeSet":
                 value, declared = f"nextModEdges(self.{arg})", ""
@@ -787,7 +833,9 @@ def swift_modifier_source(enum_map, modifiers):
             arg, enum = dispatch
             lines.append(f"        switch self.{arg} {{")
             for case in enum["cases"][1:]:
-                lines.append(f'        case {swift_string(case["name"])}: return AnyView({body.replace("$" + arg, case["swift"])})')
+                entry = f'        case {swift_string(case["name"])}: return AnyView({body.replace("$" + arg, case["swift"])})'
+                # An iOS-only style (for example ListStyle.insetGrouped) uses the first case on macOS.
+                lines += ["        #if os(iOS)", entry, "        #endif"] if case.get("platform") else [entry]
             lines.append(f'        default: return AnyView({body.replace("$" + arg, enum["cases"][0]["swift"])})')
             lines.append("        }")
         else:
@@ -797,14 +845,15 @@ def swift_modifier_source(enum_map, modifiers):
 
 
 def swift_modifier_factories(modifiers):
-    stored = {"double": "Double", "bool": "Bool", "string": "String", "EdgeSet": "Int"}
+    stored = {"double": "Double", "int": "Int", "bool": "Bool", "string": "String", "EdgeSet": "Int",
+              "action": "() -> Void"}
     lines = []
     for modifier in modifiers:
         cls = modifier_class(modifier)
         arguments = modifier["arguments"]
         selector = "mod" + cls + "".join(
             ("With" + pascal(a["name"]) if i == 0 else a["name"]) + ":" for i, a in enumerate(arguments))
-        params = ", ".join(f'{a["name"]}: {stored.get(argument_parts(a)[0], "String")}' for a in arguments)
+        params = ", ".join(f'{a["name"]}: {escaping(a)}{stored.get(argument_parts(a)[0], "String")}' for a in arguments)
         values = ", ".join(f'{a["name"]}: {a["name"]}' for a in arguments)
         lines += [f"    @objc({selector})",
                   f"    public static func mod{cls}({params}) -> NXTModifier {{ NXTMod{cls}({values}) }}"]
@@ -812,7 +861,8 @@ def swift_modifier_factories(modifiers):
 
 
 def binding_modifier_factories(modifiers):
-    native = {"double": "double", "bool": "bool", "string": "string", "EdgeSet": "nint"}
+    native = {"double": "double", "int": "nint", "bool": "bool", "string": "string", "EdgeSet": "nint",
+              "action": "Action"}
     lines = []
     for modifier in modifiers:
         cls = modifier_class(modifier)
@@ -866,15 +916,20 @@ def modifiers_source(enum_map, modifiers):
 
     def csharp_type(argument):
         kind, nullable = argument_parts(argument)
-        base = kind if kind in ("double", "bool", "string") else ns + kind
+        base = ("System.Action" if kind == "action"
+                else kind if kind in ("double", "int", "bool", "string") else ns + kind)
         return base + ("?" if nullable else "")
 
-    def to_native(argument):
+    def to_native(argument, modifier):
         arg, (kind, nullable) = pascal(argument["name"]), argument_parts(argument)
         if kind == "double":
             return f"{arg} ?? double.NaN" if nullable else arg
         if kind in ("bool", "string"):
             return arg
+        if kind == "int":
+            return f"{arg} is {{ }} {arg.lower()}Value ? (nint){arg.lower()}Value : nint.MinValue" if nullable else f"(nint){arg}"
+        if kind == "action":
+            return f"target.Action<{modifier_class(modifier)}Modifier>(modifier => modifier.{arg})"
         if kind == "EdgeSet":
             return f"(nint)(int){arg}"
         if kind in SPEC_TYPES:
@@ -885,11 +940,19 @@ def modifiers_source(enum_map, modifiers):
         cls = modifier_class(modifier)
         arguments = modifier["arguments"]
         fields = ", ".join(f"{csharp_type(a)} {pascal(a['name'])}" for a in arguments)
-        values = ", ".join(to_native(a) for a in arguments)
+        values = ", ".join(to_native(a, modifier) for a in arguments)
         lines += [f"internal sealed record {cls}Modifier({fields}) : Modifier",
                   "{",
-                  f"    internal override NXTModifier ToNative() => NXTFactory.Mod{cls}({values});",
-                  "}", ""]
+                  f"    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.Mod{cls}({values});"]
+        if any(a["type"] == "action" for a in arguments):
+            # The actions are not compared: a new lambda on each render does not resend the chain, and
+            # the native closure finds the action of the current element when it runs.
+            values = [pascal(a["name"]) for a in arguments if a["type"] != "action"]
+            same = " && ".join(["other is not null"] + [f"other.{v} == {v}" for v in values])
+            lines += ["", f"    public bool Equals({cls}Modifier? other) => {same};", "",
+                      "    public override int GetHashCode() => "
+                      + (f"System.HashCode.Combine({', '.join(values)});" if values else "0;")]
+        lines += ["}", ""]
 
     lines += [
         "/// <summary>",
@@ -915,7 +978,7 @@ def modifiers_source(enum_map, modifiers):
                 default = a["default"]
                 if default is None:
                     text += " = null"
-                elif kind == "double":
+                elif kind in ("double", "int"):
                     text += f" = {repr(float(default))}" if isinstance(default, float) else f" = {default}"
                 elif kind == "bool":
                     text += " = true" if default else " = false"
@@ -933,7 +996,7 @@ def modifiers_source(enum_map, modifiers):
                         + "; set that property there.")
         lines += ["    /// <remarks>"] + wrap_doc(remarks) + ["    /// </remarks>"]
         checks = [f"        ArgumentNullException.ThrowIfNull({a.get('label', a['name'])});"
-                  for a in arguments if a["type"] == "string"]
+                  for a in arguments if a["type"] in ("string", "action")]
         signature = ", ".join(["this T element"] + params)
         lines.append(f"    public static T {pascal(modifier['name'])}<T>({signature}) where T : {ns}Element")
         lines.append("    {")

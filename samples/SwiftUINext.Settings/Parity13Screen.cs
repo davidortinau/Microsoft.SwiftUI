@@ -33,7 +33,7 @@ internal sealed class Parity13Screen : Component
         Console.WriteLine($"NEXT_P13 {value}");
     }
 
-    private double Lines => _limit ? 1 : 0;
+    private int? Lines => _limit ? 1 : null;
 
     protected override Element Body() => new NavigationStack("native.p13.stack")
     {
@@ -50,10 +50,10 @@ internal sealed class Parity13Screen : Component
             {
                 Children =
                 [
-                    new Caption("native.p13.status")
+                    new Text("native.p13.status")
                     {
                         Value = $"limit={(_limit ? 1 : 0)} hidden={(_hidden ? 1 : 0)} active={(_active ? 1 : 0)} selected={(_selected ? 1 : 0)} last={_last}",
-                    },
+                    }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                     // Channel row: icon, a one-line title with a caption, and a bare monitoring switch.
                     new HStack("native.p13.channel")
                     {
@@ -62,10 +62,12 @@ internal sealed class Parity13Screen : Component
                             new Symbol("native.p13.channel.icon") { Name = "play.rectangle.fill", ColorLight = "#FF0000", ColorDark = "#FF0000", Size = 24 },
                             new VStack("native.p13.channel.column")
                             {
+                                Alignment = HorizontalAlignment.Leading,
+                                Spacing = 4,
                                 Children =
                                 [
-                                    new StyledText("native.p13.channel.title") { Value = ChannelTitle, Size = 17, Weight = 600, LineLimit = Lines },
-                                    new Caption("native.p13.channel.details") { Value = "ko • Last checked 12/4/2026 9:41 PM" },
+                                    new Text("native.p13.channel.title") { Value = ChannelTitle }.LineLimit(Lines).Font(Font.System(17).Weight(FontWeight.Semibold)),
+                                    new Text("native.p13.channel.details") { Value = "ko • Last checked 12/4/2026 9:41 PM" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                                 ],
                             },
                             new Toggle("native.p13.channel.active")
@@ -89,10 +91,10 @@ internal sealed class Parity13Screen : Component
                                 LabelsHidden = _hidden,
                                 Changed = v => SetState(() => { _selected = v; Log("selected:" + v); }),
                             },
-                            new StyledText("native.p13.video.title") { Value = VideoTitle, Size = 15, LineLimit = Lines },
+                            new Text("native.p13.video.title") { Value = VideoTitle }.LineLimit(Lines).Font(Font.System(15)),
                         ],
                     },
-                    new Text("native.p13.plain") { Value = VideoTitle, LineLimit = Lines },
+                    new Text("native.p13.plain") { Value = VideoTitle }.LineLimit(Lines),
                 ],
             },
             new Section("native.p13.controls")

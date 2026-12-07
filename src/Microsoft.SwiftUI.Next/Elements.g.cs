@@ -66,7 +66,6 @@ public static class NextDefaults
     public static double MapAnnouncementRequest => 0.0;
     public static SwipeAction[] MapSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool MapSwipeAllowsFullSwipe => false;
-    public static double MapOpacity => 1.0;
     public static bool MapSystemFont => false;
     public static double MapLayoutPriority => 0.0;
     public static bool MapFixedWidth => false;
@@ -75,7 +74,6 @@ public static class NextDefaults
     public static string MapDoubleTapActionName => "";
     public static bool MapHiddenInCompactWidth => false;
     public static string TextValue => "";
-    public static double TextLineLimit => 0.0;
     public static string TextAccessibilityText => "";
     public static bool TextAccessibilitySelected => false;
     public static bool TextAccessibilityHidden => false;
@@ -84,7 +82,6 @@ public static class NextDefaults
     public static double TextAnnouncementRequest => 0.0;
     public static SwipeAction[] TextSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool TextSwipeAllowsFullSwipe => false;
-    public static double TextOpacity => 1.0;
     public static bool TextSystemFont => false;
     public static double TextLayoutPriority => 0.0;
     public static bool TextFixedWidth => false;
@@ -92,24 +89,6 @@ public static class NextDefaults
     public static bool TextDoubleTapEnabled => false;
     public static string TextDoubleTapActionName => "";
     public static bool TextHiddenInCompactWidth => false;
-    public static string CaptionValue => "";
-    public static double CaptionLineLimit => 0.0;
-    public static string CaptionAccessibilityText => "";
-    public static bool CaptionAccessibilitySelected => false;
-    public static bool CaptionAccessibilityHidden => false;
-    public static string CaptionSpeechLanguage => "";
-    public static string CaptionAnnouncement => "";
-    public static double CaptionAnnouncementRequest => 0.0;
-    public static SwipeAction[] CaptionSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool CaptionSwipeAllowsFullSwipe => false;
-    public static double CaptionOpacity => 1.0;
-    public static bool CaptionSystemFont => false;
-    public static double CaptionLayoutPriority => 0.0;
-    public static bool CaptionFixedWidth => false;
-    public static bool CaptionRowBackgroundHidden => false;
-    public static bool CaptionDoubleTapEnabled => false;
-    public static string CaptionDoubleTapActionName => "";
-    public static bool CaptionHiddenInCompactWidth => false;
     public static string TextFieldPlaceholder => "";
     public static string TextFieldValue => "";
     public static bool TextFieldIsEnabled => true;
@@ -129,7 +108,6 @@ public static class NextDefaults
     public static double TextFieldAnnouncementRequest => 0.0;
     public static SwipeAction[] TextFieldSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool TextFieldSwipeAllowsFullSwipe => false;
-    public static double TextFieldOpacity => 1.0;
     public static bool TextFieldSystemFont => false;
     public static double TextFieldLayoutPriority => 0.0;
     public static bool TextFieldFixedWidth => false;
@@ -153,7 +131,6 @@ public static class NextDefaults
     public static double SecureFieldAnnouncementRequest => 0.0;
     public static SwipeAction[] SecureFieldSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool SecureFieldSwipeAllowsFullSwipe => false;
-    public static double SecureFieldOpacity => 1.0;
     public static bool SecureFieldSystemFont => false;
     public static double SecureFieldLayoutPriority => 0.0;
     public static bool SecureFieldFixedWidth => false;
@@ -170,7 +147,6 @@ public static class NextDefaults
     public static double LabeledContentAnnouncementRequest => 0.0;
     public static SwipeAction[] LabeledContentSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool LabeledContentSwipeAllowsFullSwipe => false;
-    public static double LabeledContentOpacity => 1.0;
     public static bool LabeledContentSystemFont => false;
     public static double LabeledContentLayoutPriority => 0.0;
     public static bool LabeledContentFixedWidth => false;
@@ -178,6 +154,8 @@ public static class NextDefaults
     public static bool LabeledContentDoubleTapEnabled => false;
     public static string LabeledContentDoubleTapActionName => "";
     public static bool LabeledContentHiddenInCompactWidth => false;
+    public static HorizontalAlignment VStackAlignment => HorizontalAlignment.Center;
+    public static double? VStackSpacing => null;
     public static string VStackIdentifier => "";
     public static string VStackAccessibilityText => "";
     public static bool VStackAccessibilitySelected => false;
@@ -187,7 +165,6 @@ public static class NextDefaults
     public static double VStackAnnouncementRequest => 0.0;
     public static SwipeAction[] VStackSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool VStackSwipeAllowsFullSwipe => false;
-    public static double VStackOpacity => 1.0;
     public static bool VStackSystemFont => false;
     public static double VStackLayoutPriority => 0.0;
     public static bool VStackFixedWidth => false;
@@ -195,7 +172,8 @@ public static class NextDefaults
     public static bool VStackDoubleTapEnabled => false;
     public static string VStackDoubleTapActionName => "";
     public static bool VStackHiddenInCompactWidth => false;
-    public static double HStackSpacing => -1.0;
+    public static VerticalAlignment HStackAlignment => VerticalAlignment.Center;
+    public static double? HStackSpacing => null;
     public static string HStackIdentifier => "";
     public static string HStackAccessibilityText => "";
     public static bool HStackAccessibilitySelected => false;
@@ -205,7 +183,6 @@ public static class NextDefaults
     public static double HStackAnnouncementRequest => 0.0;
     public static SwipeAction[] HStackSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool HStackSwipeAllowsFullSwipe => false;
-    public static double HStackOpacity => 1.0;
     public static bool HStackSystemFont => false;
     public static double HStackLayoutPriority => 0.0;
     public static bool HStackFixedWidth => false;
@@ -221,7 +198,6 @@ public static class NextDefaults
     public static double SpacerAnnouncementRequest => 0.0;
     public static SwipeAction[] SpacerSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool SpacerSwipeAllowsFullSwipe => false;
-    public static double SpacerOpacity => 1.0;
     public static bool SpacerSystemFont => false;
     public static double SpacerLayoutPriority => 0.0;
     public static bool SpacerFixedWidth => false;
@@ -235,7 +211,6 @@ public static class NextDefaults
     public static double SymbolSize => 0.0;
     public static double SymbolWeight => 400.0;
     public static string SymbolRenderingMode => "";
-    public static string SymbolImageScale => "";
     public static string SymbolAccessibilityText => "";
     public static bool SymbolAccessibilitySelected => false;
     public static bool SymbolAccessibilityHidden => false;
@@ -244,7 +219,6 @@ public static class NextDefaults
     public static double SymbolAnnouncementRequest => 0.0;
     public static SwipeAction[] SymbolSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool SymbolSwipeAllowsFullSwipe => false;
-    public static double SymbolOpacity => 1.0;
     public static bool SymbolSystemFont => false;
     public static double SymbolLayoutPriority => 0.0;
     public static bool SymbolFixedWidth => false;
@@ -263,7 +237,6 @@ public static class NextDefaults
     public static double ListAnnouncementRequest => 0.0;
     public static SwipeAction[] ListSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool ListSwipeAllowsFullSwipe => false;
-    public static double ListOpacity => 1.0;
     public static bool ListSystemFont => false;
     public static double ListLayoutPriority => 0.0;
     public static bool ListFixedWidth => false;
@@ -297,12 +270,9 @@ public static class NextDefaults
     public static string ListSearchPlacement => "";
     public static bool ListSearchKeepsToolbar => false;
     public static string ListScrollDismissesKeyboard => "";
-    public static string ButtonStyle => "automatic";
+    public static string ButtonTitle => "";
+    public static string ButtonSystemImage => "";
     public static string ButtonRole => "";
-    public static string ButtonTintLight => "";
-    public static string ButtonTintDark => "";
-    public static bool ButtonIsEnabled => true;
-    public static double ButtonBorderRadius => -1.0;
     public static string ButtonAccessibilityText => "";
     public static bool ButtonAccessibilitySelected => false;
     public static bool ButtonAccessibilityHidden => false;
@@ -311,7 +281,6 @@ public static class NextDefaults
     public static double ButtonAnnouncementRequest => 0.0;
     public static SwipeAction[] ButtonSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool ButtonSwipeAllowsFullSwipe => false;
-    public static double ButtonOpacity => 1.0;
     public static bool ButtonSystemFont => false;
     public static double ButtonLayoutPriority => 0.0;
     public static bool ButtonFixedWidth => false;
@@ -319,41 +288,6 @@ public static class NextDefaults
     public static bool ButtonDoubleTapEnabled => false;
     public static string ButtonDoubleTapActionName => "";
     public static bool ButtonHiddenInCompactWidth => false;
-    public static string ButtonFillLight => "";
-    public static string ButtonFillDark => "";
-    public static string ButtonBorderLight => "";
-    public static string ButtonBorderDark => "";
-    public static double ButtonBorderWidth => 0.0;
-    public static double ButtonCornerRadius => 0.0;
-    public static string ButtonCorners => "";
-    public static string ButtonShadowColorLight => "";
-    public static string ButtonShadowColorDark => "";
-    public static double ButtonShadowRadius => 0.0;
-    public static double ButtonShadowOpacity => 1.0;
-    public static double ButtonShadowX => 0.0;
-    public static double ButtonShadowY => 0.0;
-    public static double ButtonPaddingTop => 0.0;
-    public static double ButtonPaddingLeading => 0.0;
-    public static double ButtonPaddingBottom => 0.0;
-    public static double ButtonPaddingTrailing => 0.0;
-    public static double ButtonMinHeight => 0.0;
-    public static bool ButtonFlexibleWidth => false;
-    public static string ButtonFrameAlignment => "leading";
-    public static double ButtonMaxWidth => 0.0;
-    public static bool ButtonFlexibleHeight => false;
-    public static string ButtonForegroundLight => "";
-    public static string ButtonForegroundDark => "";
-    public static string ButtonDisabledFillLight => "";
-    public static string ButtonDisabledFillDark => "";
-    public static string ButtonDisabledBorderLight => "";
-    public static string ButtonDisabledBorderDark => "";
-    public static string ButtonDisabledForegroundLight => "";
-    public static string ButtonDisabledForegroundDark => "";
-    public static double ButtonDisabledOpacity => 1.0;
-    public static double ButtonPressedOpacity => 0.85;
-    public static double ButtonFontSize => 0.0;
-    public static double ButtonFontWeight => 0.0;
-    public static bool ButtonFontHeading => false;
     public static string NavigationTitle => "";
     public static string NavigationAccessibilityText => "";
     public static bool NavigationAccessibilitySelected => false;
@@ -363,7 +297,6 @@ public static class NextDefaults
     public static double NavigationAnnouncementRequest => 0.0;
     public static SwipeAction[] NavigationSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool NavigationSwipeAllowsFullSwipe => false;
-    public static double NavigationOpacity => 1.0;
     public static bool NavigationSystemFont => false;
     public static double NavigationLayoutPriority => 0.0;
     public static bool NavigationFixedWidth => false;
@@ -371,51 +304,6 @@ public static class NextDefaults
     public static bool NavigationDoubleTapEnabled => false;
     public static string NavigationDoubleTapActionName => "";
     public static bool NavigationHiddenInCompactWidth => false;
-    public static string PageTitle => "";
-    public static string PageBackgroundLight => "";
-    public static string PageBackgroundDark => "";
-    public static string PageAccessibilityText => "";
-    public static bool PageAccessibilitySelected => false;
-    public static bool PageAccessibilityHidden => false;
-    public static string PageSpeechLanguage => "";
-    public static string PageAnnouncement => "";
-    public static double PageAnnouncementRequest => 0.0;
-    public static SwipeAction[] PageSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool PageSwipeAllowsFullSwipe => false;
-    public static double PageOpacity => 1.0;
-    public static bool PageSystemFont => false;
-    public static double PageLayoutPriority => 0.0;
-    public static bool PageFixedWidth => false;
-    public static bool PageRowBackgroundHidden => false;
-    public static bool PageDoubleTapEnabled => false;
-    public static string PageDoubleTapActionName => "";
-    public static bool PageHiddenInCompactWidth => false;
-    public static string PageRowBackgroundLight => "";
-    public static string PageRowBackgroundDark => "";
-    public static string PageRowSeparator => "";
-    public static double PageRowInsetTop => -1.0;
-    public static double PageRowInsetLeading => -1.0;
-    public static double PageRowInsetBottom => -1.0;
-    public static double PageRowInsetTrailing => -1.0;
-    public static bool PageTabBarHidden => false;
-    public static bool PageTabBarHiddenOnlyInCompactWidth => false;
-    public static string PageNavigationBarBackgroundLight => "";
-    public static string PageNavigationBarBackgroundDark => "";
-    public static string PageNavigationBarColorScheme => "";
-    public static string PageTabBarBackgroundLight => "";
-    public static string PageTabBarBackgroundDark => "";
-    public static string PageTabBarColorScheme => "";
-    public static string PageNavigationSubtitle => "";
-    public static bool PageSearchEnabled => false;
-    public static string PageSearchText => "";
-    public static string PageSearchPrompt => "";
-    public static SearchToken[] PageSearchTokens => System.Array.Empty<SearchToken>();
-    public static SearchToken[] PageSearchSuggestedTokens => System.Array.Empty<SearchToken>();
-    public static string PageTitleDisplayMode => "";
-    public static bool PageThemedTitle => false;
-    public static string PageSearchPlacement => "";
-    public static bool PageSearchKeepsToolbar => false;
-    public static string PageScrollDismissesKeyboard => "";
     public static string FormTitle => "";
     public static string FormBackgroundLight => "";
     public static string FormBackgroundDark => "";
@@ -429,7 +317,6 @@ public static class NextDefaults
     public static double FormAnnouncementRequest => 0.0;
     public static SwipeAction[] FormSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool FormSwipeAllowsFullSwipe => false;
-    public static double FormOpacity => 1.0;
     public static bool FormSystemFont => false;
     public static double FormLayoutPriority => 0.0;
     public static bool FormFixedWidth => false;
@@ -477,7 +364,6 @@ public static class NextDefaults
     public static double SectionAnnouncementRequest => 0.0;
     public static SwipeAction[] SectionSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool SectionSwipeAllowsFullSwipe => false;
-    public static double SectionOpacity => 1.0;
     public static bool SectionSystemFont => false;
     public static double SectionLayoutPriority => 0.0;
     public static bool SectionFixedWidth => false;
@@ -506,7 +392,6 @@ public static class NextDefaults
     public static double ToggleAnnouncementRequest => 0.0;
     public static SwipeAction[] ToggleSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool ToggleSwipeAllowsFullSwipe => false;
-    public static double ToggleOpacity => 1.0;
     public static bool ToggleSystemFont => false;
     public static double ToggleLayoutPriority => 0.0;
     public static bool ToggleFixedWidth => false;
@@ -528,7 +413,6 @@ public static class NextDefaults
     public static double SliderAnnouncementRequest => 0.0;
     public static SwipeAction[] SliderSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool SliderSwipeAllowsFullSwipe => false;
-    public static double SliderOpacity => 1.0;
     public static bool SliderSystemFont => false;
     public static double SliderLayoutPriority => 0.0;
     public static bool SliderFixedWidth => false;
@@ -551,7 +435,6 @@ public static class NextDefaults
     public static double PickerAnnouncementRequest => 0.0;
     public static SwipeAction[] PickerSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool PickerSwipeAllowsFullSwipe => false;
-    public static double PickerOpacity => 1.0;
     public static bool PickerSystemFont => false;
     public static double PickerLayoutPriority => 0.0;
     public static bool PickerFixedWidth => false;
@@ -575,7 +458,6 @@ public static class NextDefaults
     public static double ProgressAnnouncementRequest => 0.0;
     public static SwipeAction[] ProgressSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool ProgressSwipeAllowsFullSwipe => false;
-    public static double ProgressOpacity => 1.0;
     public static bool ProgressSystemFont => false;
     public static double ProgressLayoutPriority => 0.0;
     public static bool ProgressFixedWidth => false;
@@ -583,72 +465,6 @@ public static class NextDefaults
     public static bool ProgressDoubleTapEnabled => false;
     public static string ProgressDoubleTapActionName => "";
     public static bool ProgressHiddenInCompactWidth => false;
-    public static string ActionButtonTitle => "";
-    public static string ActionButtonSymbol => "";
-    public static bool ActionButtonIsEnabled => true;
-    public static string ActionButtonStyle => "automatic";
-    public static string ActionButtonRole => "";
-    public static string ActionButtonTintLight => "";
-    public static string ActionButtonTintDark => "";
-    public static string ActionButtonControlSize => "regular";
-    public static bool ActionButtonFullWidth => false;
-    public static double ActionButtonBorderRadius => -1.0;
-    public static double ActionButtonIconSpacing => -1.0;
-    public static double ActionButtonLineLimit => 0.0;
-    public static double ActionButtonLineHeight => 0.0;
-    public static string ActionButtonImageScale => "";
-    public static double ActionButtonBadgeCount => 0.0;
-    public static string ActionButtonAccessibilityText => "";
-    public static bool ActionButtonAccessibilitySelected => false;
-    public static bool ActionButtonAccessibilityHidden => false;
-    public static string ActionButtonSpeechLanguage => "";
-    public static string ActionButtonAnnouncement => "";
-    public static double ActionButtonAnnouncementRequest => 0.0;
-    public static SwipeAction[] ActionButtonSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool ActionButtonSwipeAllowsFullSwipe => false;
-    public static double ActionButtonOpacity => 1.0;
-    public static bool ActionButtonSystemFont => false;
-    public static double ActionButtonLayoutPriority => 0.0;
-    public static bool ActionButtonFixedWidth => false;
-    public static bool ActionButtonRowBackgroundHidden => false;
-    public static bool ActionButtonDoubleTapEnabled => false;
-    public static string ActionButtonDoubleTapActionName => "";
-    public static bool ActionButtonHiddenInCompactWidth => false;
-    public static string ActionButtonFillLight => "";
-    public static string ActionButtonFillDark => "";
-    public static string ActionButtonBorderLight => "";
-    public static string ActionButtonBorderDark => "";
-    public static double ActionButtonBorderWidth => 0.0;
-    public static double ActionButtonCornerRadius => 0.0;
-    public static string ActionButtonCorners => "";
-    public static string ActionButtonShadowColorLight => "";
-    public static string ActionButtonShadowColorDark => "";
-    public static double ActionButtonShadowRadius => 0.0;
-    public static double ActionButtonShadowOpacity => 1.0;
-    public static double ActionButtonShadowX => 0.0;
-    public static double ActionButtonShadowY => 0.0;
-    public static double ActionButtonPaddingTop => 0.0;
-    public static double ActionButtonPaddingLeading => 0.0;
-    public static double ActionButtonPaddingBottom => 0.0;
-    public static double ActionButtonPaddingTrailing => 0.0;
-    public static double ActionButtonMinHeight => 0.0;
-    public static bool ActionButtonFlexibleWidth => false;
-    public static string ActionButtonFrameAlignment => "leading";
-    public static double ActionButtonMaxWidth => 0.0;
-    public static bool ActionButtonFlexibleHeight => false;
-    public static string ActionButtonForegroundLight => "";
-    public static string ActionButtonForegroundDark => "";
-    public static string ActionButtonDisabledFillLight => "";
-    public static string ActionButtonDisabledFillDark => "";
-    public static string ActionButtonDisabledBorderLight => "";
-    public static string ActionButtonDisabledBorderDark => "";
-    public static string ActionButtonDisabledForegroundLight => "";
-    public static string ActionButtonDisabledForegroundDark => "";
-    public static double ActionButtonDisabledOpacity => 1.0;
-    public static double ActionButtonPressedOpacity => 0.85;
-    public static double ActionButtonFontSize => 0.0;
-    public static double ActionButtonFontWeight => 0.0;
-    public static bool ActionButtonFontHeading => false;
     public static bool NavigationStackCanGoBack => true;
     public static string NavigationStackAccessibilityText => "";
     public static bool NavigationStackAccessibilitySelected => false;
@@ -658,7 +474,6 @@ public static class NextDefaults
     public static double NavigationStackAnnouncementRequest => 0.0;
     public static SwipeAction[] NavigationStackSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool NavigationStackSwipeAllowsFullSwipe => false;
-    public static double NavigationStackOpacity => 1.0;
     public static bool NavigationStackSystemFont => false;
     public static double NavigationStackLayoutPriority => 0.0;
     public static bool NavigationStackFixedWidth => false;
@@ -677,7 +492,6 @@ public static class NextDefaults
     public static double TabsAnnouncementRequest => 0.0;
     public static SwipeAction[] TabsSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool TabsSwipeAllowsFullSwipe => false;
-    public static double TabsOpacity => 1.0;
     public static bool TabsSystemFont => false;
     public static double TabsLayoutPriority => 0.0;
     public static bool TabsFixedWidth => false;
@@ -698,7 +512,6 @@ public static class NextDefaults
     public static double TabAnnouncementRequest => 0.0;
     public static SwipeAction[] TabSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool TabSwipeAllowsFullSwipe => false;
-    public static double TabOpacity => 1.0;
     public static bool TabSystemFont => false;
     public static double TabLayoutPriority => 0.0;
     public static bool TabFixedWidth => false;
@@ -726,7 +539,6 @@ public static class NextDefaults
     public static double SplitViewAnnouncementRequest => 0.0;
     public static SwipeAction[] SplitViewSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool SplitViewSwipeAllowsFullSwipe => false;
-    public static double SplitViewOpacity => 1.0;
     public static bool SplitViewSystemFont => false;
     public static double SplitViewLayoutPriority => 0.0;
     public static bool SplitViewFixedWidth => false;
@@ -758,7 +570,6 @@ public static class NextDefaults
     public static double ThemeAnnouncementRequest => 0.0;
     public static SwipeAction[] ThemeSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool ThemeSwipeAllowsFullSwipe => false;
-    public static double ThemeOpacity => 1.0;
     public static bool ThemeSystemFont => false;
     public static double ThemeLayoutPriority => 0.0;
     public static bool ThemeFixedWidth => false;
@@ -766,34 +577,6 @@ public static class NextDefaults
     public static bool ThemeDoubleTapEnabled => false;
     public static string ThemeDoubleTapActionName => "";
     public static bool ThemeHiddenInCompactWidth => false;
-    public static string StyledTextValue => "";
-    public static double StyledTextSize => 0.0;
-    public static double StyledTextWeight => 400.0;
-    public static double StyledTextLineHeight => 0.0;
-    public static string StyledTextFontName => "";
-    public static string StyledTextColorLight => "";
-    public static string StyledTextColorDark => "";
-    public static bool StyledTextHeading => false;
-    public static bool StyledTextScaled => false;
-    public static bool StyledTextStrikethrough => false;
-    public static bool StyledTextUnderline => false;
-    public static double StyledTextLineLimit => 0.0;
-    public static string StyledTextAccessibilityText => "";
-    public static bool StyledTextAccessibilitySelected => false;
-    public static bool StyledTextAccessibilityHidden => false;
-    public static string StyledTextSpeechLanguage => "";
-    public static string StyledTextAnnouncement => "";
-    public static double StyledTextAnnouncementRequest => 0.0;
-    public static SwipeAction[] StyledTextSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool StyledTextSwipeAllowsFullSwipe => false;
-    public static double StyledTextOpacity => 1.0;
-    public static bool StyledTextSystemFont => false;
-    public static double StyledTextLayoutPriority => 0.0;
-    public static bool StyledTextFixedWidth => false;
-    public static bool StyledTextRowBackgroundHidden => false;
-    public static bool StyledTextDoubleTapEnabled => false;
-    public static string StyledTextDoubleTapActionName => "";
-    public static bool StyledTextHiddenInCompactWidth => false;
     public static double GaugeValue => 0.0;
     public static double GaugeMinimum => 0.0;
     public static double GaugeMaximum => 1.0;
@@ -812,7 +595,6 @@ public static class NextDefaults
     public static double GaugeAnnouncementRequest => 0.0;
     public static SwipeAction[] GaugeSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool GaugeSwipeAllowsFullSwipe => false;
-    public static double GaugeOpacity => 1.0;
     public static bool GaugeSystemFont => false;
     public static double GaugeLayoutPriority => 0.0;
     public static bool GaugeFixedWidth => false;
@@ -836,7 +618,6 @@ public static class NextDefaults
     public static double ByteImageAnnouncementRequest => 0.0;
     public static SwipeAction[] ByteImageSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool ByteImageSwipeAllowsFullSwipe => false;
-    public static double ByteImageOpacity => 1.0;
     public static bool ByteImageSystemFont => false;
     public static double ByteImageLayoutPriority => 0.0;
     public static bool ByteImageFixedWidth => false;
@@ -855,7 +636,6 @@ public static class NextDefaults
     public static double SheetAnnouncementRequest => 0.0;
     public static SwipeAction[] SheetSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool SheetSwipeAllowsFullSwipe => false;
-    public static double SheetOpacity => 1.0;
     public static bool SheetSystemFont => false;
     public static double SheetLayoutPriority => 0.0;
     public static bool SheetFixedWidth => false;
@@ -863,28 +643,6 @@ public static class NextDefaults
     public static bool SheetDoubleTapEnabled => false;
     public static string SheetDoubleTapActionName => "";
     public static bool SheetHiddenInCompactWidth => false;
-    public static string SheetFillLight => "";
-    public static string SheetFillDark => "";
-    public static string SheetBorderLight => "";
-    public static string SheetBorderDark => "";
-    public static double SheetBorderWidth => 0.0;
-    public static double SheetCornerRadius => 0.0;
-    public static string SheetCorners => "";
-    public static string SheetShadowColorLight => "";
-    public static string SheetShadowColorDark => "";
-    public static double SheetShadowRadius => 0.0;
-    public static double SheetShadowOpacity => 1.0;
-    public static double SheetShadowX => 0.0;
-    public static double SheetShadowY => 0.0;
-    public static double SheetPaddingTop => 0.0;
-    public static double SheetPaddingLeading => 0.0;
-    public static double SheetPaddingBottom => 0.0;
-    public static double SheetPaddingTrailing => 0.0;
-    public static double SheetMinHeight => 0.0;
-    public static bool SheetFlexibleWidth => false;
-    public static string SheetFrameAlignment => "leading";
-    public static double SheetMaxWidth => 0.0;
-    public static bool SheetFlexibleHeight => false;
     public static bool CoverDismissDisabled => false;
     public static string CoverAccessibilityText => "";
     public static bool CoverAccessibilitySelected => false;
@@ -894,7 +652,6 @@ public static class NextDefaults
     public static double CoverAnnouncementRequest => 0.0;
     public static SwipeAction[] CoverSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool CoverSwipeAllowsFullSwipe => false;
-    public static double CoverOpacity => 1.0;
     public static bool CoverSystemFont => false;
     public static double CoverLayoutPriority => 0.0;
     public static bool CoverFixedWidth => false;
@@ -902,28 +659,6 @@ public static class NextDefaults
     public static bool CoverDoubleTapEnabled => false;
     public static string CoverDoubleTapActionName => "";
     public static bool CoverHiddenInCompactWidth => false;
-    public static string CoverFillLight => "";
-    public static string CoverFillDark => "";
-    public static string CoverBorderLight => "";
-    public static string CoverBorderDark => "";
-    public static double CoverBorderWidth => 0.0;
-    public static double CoverCornerRadius => 0.0;
-    public static string CoverCorners => "";
-    public static string CoverShadowColorLight => "";
-    public static string CoverShadowColorDark => "";
-    public static double CoverShadowRadius => 0.0;
-    public static double CoverShadowOpacity => 1.0;
-    public static double CoverShadowX => 0.0;
-    public static double CoverShadowY => 0.0;
-    public static double CoverPaddingTop => 0.0;
-    public static double CoverPaddingLeading => 0.0;
-    public static double CoverPaddingBottom => 0.0;
-    public static double CoverPaddingTrailing => 0.0;
-    public static double CoverMinHeight => 0.0;
-    public static bool CoverFlexibleWidth => false;
-    public static string CoverFrameAlignment => "leading";
-    public static double CoverMaxWidth => 0.0;
-    public static bool CoverFlexibleHeight => false;
     public static string ToolbarItemPlacement => "automatic";
     public static string ToolbarItemAccessibilityText => "";
     public static bool ToolbarItemAccessibilitySelected => false;
@@ -933,7 +668,6 @@ public static class NextDefaults
     public static double ToolbarItemAnnouncementRequest => 0.0;
     public static SwipeAction[] ToolbarItemSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool ToolbarItemSwipeAllowsFullSwipe => false;
-    public static double ToolbarItemOpacity => 1.0;
     public static bool ToolbarItemSystemFont => false;
     public static double ToolbarItemLayoutPriority => 0.0;
     public static bool ToolbarItemFixedWidth => false;
@@ -950,7 +684,6 @@ public static class NextDefaults
     public static double ToolbarAnnouncementRequest => 0.0;
     public static SwipeAction[] ToolbarSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool ToolbarSwipeAllowsFullSwipe => false;
-    public static double ToolbarOpacity => 1.0;
     public static bool ToolbarSystemFont => false;
     public static double ToolbarLayoutPriority => 0.0;
     public static bool ToolbarFixedWidth => false;
@@ -958,67 +691,6 @@ public static class NextDefaults
     public static bool ToolbarDoubleTapEnabled => false;
     public static string ToolbarDoubleTapActionName => "";
     public static bool ToolbarHiddenInCompactWidth => false;
-    public static string SurfaceAxis => "vertical";
-    public static double SurfaceSpacing => 0.0;
-    public static string SurfaceAlignment => "leading";
-    public static string SurfaceTitle => "";
-    public static string SurfaceAccessibilityText => "";
-    public static bool SurfaceAccessibilitySelected => false;
-    public static bool SurfaceAccessibilityHidden => false;
-    public static string SurfaceSpeechLanguage => "";
-    public static string SurfaceAnnouncement => "";
-    public static double SurfaceAnnouncementRequest => 0.0;
-    public static SwipeAction[] SurfaceSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool SurfaceSwipeAllowsFullSwipe => false;
-    public static double SurfaceOpacity => 1.0;
-    public static bool SurfaceSystemFont => false;
-    public static double SurfaceLayoutPriority => 0.0;
-    public static bool SurfaceFixedWidth => false;
-    public static bool SurfaceRowBackgroundHidden => false;
-    public static bool SurfaceDoubleTapEnabled => false;
-    public static string SurfaceDoubleTapActionName => "";
-    public static bool SurfaceHiddenInCompactWidth => false;
-    public static string SurfaceFillLight => "";
-    public static string SurfaceFillDark => "";
-    public static string SurfaceBorderLight => "";
-    public static string SurfaceBorderDark => "";
-    public static double SurfaceBorderWidth => 0.0;
-    public static double SurfaceCornerRadius => 0.0;
-    public static string SurfaceCorners => "";
-    public static string SurfaceShadowColorLight => "";
-    public static string SurfaceShadowColorDark => "";
-    public static double SurfaceShadowRadius => 0.0;
-    public static double SurfaceShadowOpacity => 1.0;
-    public static double SurfaceShadowX => 0.0;
-    public static double SurfaceShadowY => 0.0;
-    public static double SurfacePaddingTop => 0.0;
-    public static double SurfacePaddingLeading => 0.0;
-    public static double SurfacePaddingBottom => 0.0;
-    public static double SurfacePaddingTrailing => 0.0;
-    public static double SurfaceMinHeight => 0.0;
-    public static bool SurfaceFlexibleWidth => false;
-    public static string SurfaceFrameAlignment => "leading";
-    public static double SurfaceMaxWidth => 0.0;
-    public static bool SurfaceFlexibleHeight => false;
-    public static bool SurfaceTabBarHidden => false;
-    public static bool SurfaceTabBarHiddenOnlyInCompactWidth => false;
-    public static string SurfaceNavigationBarBackgroundLight => "";
-    public static string SurfaceNavigationBarBackgroundDark => "";
-    public static string SurfaceNavigationBarColorScheme => "";
-    public static string SurfaceTabBarBackgroundLight => "";
-    public static string SurfaceTabBarBackgroundDark => "";
-    public static string SurfaceTabBarColorScheme => "";
-    public static string SurfaceNavigationSubtitle => "";
-    public static bool SurfaceSearchEnabled => false;
-    public static string SurfaceSearchText => "";
-    public static string SurfaceSearchPrompt => "";
-    public static SearchToken[] SurfaceSearchTokens => System.Array.Empty<SearchToken>();
-    public static SearchToken[] SurfaceSearchSuggestedTokens => System.Array.Empty<SearchToken>();
-    public static string SurfaceTitleDisplayMode => "";
-    public static bool SurfaceThemedTitle => false;
-    public static string SurfaceSearchPlacement => "";
-    public static bool SurfaceSearchKeepsToolbar => false;
-    public static string SurfaceScrollDismissesKeyboard => "";
     public static double CircleDiameter => 24.0;
     public static string CircleFillLight => "";
     public static string CircleFillDark => "";
@@ -1033,7 +705,6 @@ public static class NextDefaults
     public static double CircleAnnouncementRequest => 0.0;
     public static SwipeAction[] CircleSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool CircleSwipeAllowsFullSwipe => false;
-    public static double CircleOpacity => 1.0;
     public static bool CircleSystemFont => false;
     public static double CircleLayoutPriority => 0.0;
     public static bool CircleFixedWidth => false;
@@ -1053,7 +724,6 @@ public static class NextDefaults
     public static double VGridAnnouncementRequest => 0.0;
     public static SwipeAction[] VGridSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool VGridSwipeAllowsFullSwipe => false;
-    public static double VGridOpacity => 1.0;
     public static bool VGridSystemFont => false;
     public static double VGridLayoutPriority => 0.0;
     public static bool VGridFixedWidth => false;
@@ -1079,7 +749,6 @@ public static class NextDefaults
     public static double ScrollAnnouncementRequest => 0.0;
     public static SwipeAction[] ScrollSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool ScrollSwipeAllowsFullSwipe => false;
-    public static double ScrollOpacity => 1.0;
     public static bool ScrollSystemFont => false;
     public static double ScrollLayoutPriority => 0.0;
     public static bool ScrollFixedWidth => false;
@@ -1119,7 +788,6 @@ public static class NextDefaults
     public static double ConfirmationDialogAnnouncementRequest => 0.0;
     public static SwipeAction[] ConfirmationDialogSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool ConfirmationDialogSwipeAllowsFullSwipe => false;
-    public static double ConfirmationDialogOpacity => 1.0;
     public static bool ConfirmationDialogSystemFont => false;
     public static double ConfirmationDialogLayoutPriority => 0.0;
     public static bool ConfirmationDialogFixedWidth => false;
@@ -1139,7 +807,6 @@ public static class NextDefaults
     public static double AlertAnnouncementRequest => 0.0;
     public static SwipeAction[] AlertSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool AlertSwipeAllowsFullSwipe => false;
-    public static double AlertOpacity => 1.0;
     public static bool AlertSystemFont => false;
     public static double AlertLayoutPriority => 0.0;
     public static bool AlertFixedWidth => false;
@@ -1159,7 +826,6 @@ public static class NextDefaults
     public static double MenuAnnouncementRequest => 0.0;
     public static SwipeAction[] MenuSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool MenuSwipeAllowsFullSwipe => false;
-    public static double MenuOpacity => 1.0;
     public static bool MenuSystemFont => false;
     public static double MenuLayoutPriority => 0.0;
     public static bool MenuFixedWidth => false;
@@ -1180,7 +846,6 @@ public static class NextDefaults
     public static double PhotosPickerAnnouncementRequest => 0.0;
     public static SwipeAction[] PhotosPickerSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool PhotosPickerSwipeAllowsFullSwipe => false;
-    public static double PhotosPickerOpacity => 1.0;
     public static bool PhotosPickerSystemFont => false;
     public static double PhotosPickerLayoutPriority => 0.0;
     public static bool PhotosPickerFixedWidth => false;
@@ -1200,7 +865,6 @@ public static class NextDefaults
     public static double FileImporterAnnouncementRequest => 0.0;
     public static SwipeAction[] FileImporterSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool FileImporterSwipeAllowsFullSwipe => false;
-    public static double FileImporterOpacity => 1.0;
     public static bool FileImporterSystemFont => false;
     public static double FileImporterLayoutPriority => 0.0;
     public static bool FileImporterFixedWidth => false;
@@ -1225,7 +889,6 @@ public static class NextDefaults
     public static double WebViewAnnouncementRequest => 0.0;
     public static SwipeAction[] WebViewSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool WebViewSwipeAllowsFullSwipe => false;
-    public static double WebViewOpacity => 1.0;
     public static bool WebViewSystemFont => false;
     public static double WebViewLayoutPriority => 0.0;
     public static bool WebViewFixedWidth => false;
@@ -1251,7 +914,6 @@ public static class NextDefaults
     public static double TextEditorAnnouncementRequest => 0.0;
     public static SwipeAction[] TextEditorSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool TextEditorSwipeAllowsFullSwipe => false;
-    public static double TextEditorOpacity => 1.0;
     public static bool TextEditorSystemFont => false;
     public static double TextEditorLayoutPriority => 0.0;
     public static bool TextEditorFixedWidth => false;
@@ -1269,7 +931,6 @@ public static class NextDefaults
     public static double HScrollAnnouncementRequest => 0.0;
     public static SwipeAction[] HScrollSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool HScrollSwipeAllowsFullSwipe => false;
-    public static double HScrollOpacity => 1.0;
     public static bool HScrollSystemFont => false;
     public static double HScrollLayoutPriority => 0.0;
     public static bool HScrollFixedWidth => false;
@@ -1286,7 +947,6 @@ public static class NextDefaults
     public static double FitStackAnnouncementRequest => 0.0;
     public static SwipeAction[] FitStackSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool FitStackSwipeAllowsFullSwipe => false;
-    public static double FitStackOpacity => 1.0;
     public static bool FitStackSystemFont => false;
     public static double FitStackLayoutPriority => 0.0;
     public static bool FitStackFixedWidth => false;
@@ -1318,7 +978,6 @@ public static class NextDefaults
     public static double ToastAnnouncementRequest => 0.0;
     public static SwipeAction[] ToastSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool ToastSwipeAllowsFullSwipe => false;
-    public static double ToastOpacity => 1.0;
     public static bool ToastSystemFont => false;
     public static double ToastLayoutPriority => 0.0;
     public static bool ToastFixedWidth => false;
@@ -1339,7 +998,6 @@ public static class NextDefaults
     public static double BlockingOverlayAnnouncementRequest => 0.0;
     public static SwipeAction[] BlockingOverlaySwipeActions => System.Array.Empty<SwipeAction>();
     public static bool BlockingOverlaySwipeAllowsFullSwipe => false;
-    public static double BlockingOverlayOpacity => 1.0;
     public static bool BlockingOverlaySystemFont => false;
     public static double BlockingOverlayLayoutPriority => 0.0;
     public static bool BlockingOverlayFixedWidth => false;
@@ -1359,7 +1017,6 @@ public static class NextDefaults
     public static double BottomInsetAnnouncementRequest => 0.0;
     public static SwipeAction[] BottomInsetSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool BottomInsetSwipeAllowsFullSwipe => false;
-    public static double BottomInsetOpacity => 1.0;
     public static bool BottomInsetSystemFont => false;
     public static double BottomInsetLayoutPriority => 0.0;
     public static bool BottomInsetFixedWidth => false;
@@ -1388,7 +1045,6 @@ public static class NextDefaults
     public static double WaveformAnnouncementRequest => 0.0;
     public static SwipeAction[] WaveformSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool WaveformSwipeAllowsFullSwipe => false;
-    public static double WaveformOpacity => 1.0;
     public static bool WaveformSystemFont => false;
     public static double WaveformLayoutPriority => 0.0;
     public static bool WaveformFixedWidth => false;
@@ -1407,7 +1063,6 @@ public static class NextDefaults
     public static double FlowAnnouncementRequest => 0.0;
     public static SwipeAction[] FlowSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool FlowSwipeAllowsFullSwipe => false;
-    public static double FlowOpacity => 1.0;
     public static bool FlowSystemFont => false;
     public static double FlowLayoutPriority => 0.0;
     public static bool FlowFixedWidth => false;
@@ -1425,7 +1080,6 @@ public static class NextDefaults
     public static double DividerAnnouncementRequest => 0.0;
     public static SwipeAction[] DividerSwipeActions => System.Array.Empty<SwipeAction>();
     public static bool DividerSwipeAllowsFullSwipe => false;
-    public static double DividerOpacity => 1.0;
     public static bool DividerSystemFont => false;
     public static double DividerLayoutPriority => 0.0;
     public static bool DividerFixedWidth => false;
@@ -1659,7 +1313,6 @@ public sealed class Map : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.MapAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.MapSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.MapSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.MapOpacity;
     public bool SystemFont { get; init; } = NextDefaults.MapSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.MapLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.MapFixedWidth;
@@ -1768,11 +1421,6 @@ public sealed class Map : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -1823,7 +1471,6 @@ public sealed class Text : Element
     public Text(string key) : base(key) { }
 
     public string Value { get; init; } = NextDefaults.TextValue;
-    public double LineLimit { get; init; } = NextDefaults.TextLineLimit;
     public string AccessibilityText { get; init; } = NextDefaults.TextAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.TextAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.TextAccessibilityHidden;
@@ -1832,7 +1479,6 @@ public sealed class Text : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.TextAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.TextSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.TextSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.TextOpacity;
     public bool SystemFont { get; init; } = NextDefaults.TextSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.TextLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.TextFixedWidth;
@@ -1861,11 +1507,6 @@ public sealed class Text : Element
         {
             native.Value = Value;
             changed.Add("value");
-        }
-        if (old is null || old.LineLimit != LineLimit)
-        {
-            native.LineLimit = LineLimit;
-            changed.Add("lineLimit");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -1906,11 +1547,6 @@ public sealed class Text : Element
         {
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
-        }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -1957,145 +1593,6 @@ public sealed class Text : Element
 
 }
 
-public sealed class Caption : Element
-{
-    public Caption(string key) : base(key) { }
-
-    public string Value { get; init; } = NextDefaults.CaptionValue;
-    public double LineLimit { get; init; } = NextDefaults.CaptionLineLimit;
-    public string AccessibilityText { get; init; } = NextDefaults.CaptionAccessibilityText;
-    public bool AccessibilitySelected { get; init; } = NextDefaults.CaptionAccessibilitySelected;
-    public bool AccessibilityHidden { get; init; } = NextDefaults.CaptionAccessibilityHidden;
-    public string SpeechLanguage { get; init; } = NextDefaults.CaptionSpeechLanguage;
-    public string Announcement { get; init; } = NextDefaults.CaptionAnnouncement;
-    public double AnnouncementRequest { get; init; } = NextDefaults.CaptionAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.CaptionSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.CaptionSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.CaptionOpacity;
-    public bool SystemFont { get; init; } = NextDefaults.CaptionSystemFont;
-    public double LayoutPriority { get; init; } = NextDefaults.CaptionLayoutPriority;
-    public bool FixedWidth { get; init; } = NextDefaults.CaptionFixedWidth;
-    public bool RowBackgroundHidden { get; init; } = NextDefaults.CaptionRowBackgroundHidden;
-    public bool DoubleTapEnabled { get; init; } = NextDefaults.CaptionDoubleTapEnabled;
-    public string DoubleTapActionName { get; init; } = NextDefaults.CaptionDoubleTapActionName;
-    public bool HiddenInCompactWidth { get; init; } = NextDefaults.CaptionHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
-    public System.Action<string>? DoubleTapped { get; init; }
-
-    internal override NXTNode CreateNode() => NXTFactory.Caption(Key);
-
-    internal override void Attach(NXTNode node, Mounted mounted)
-    {
-        var native = (NXTCaption)node;
-        var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Caption)current.Element).SwipeSelected?.Invoke(value)));
-        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Caption)current.Element).DoubleTapped?.Invoke(value)));
-    }
-
-    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
-    {
-        var native = (NXTCaption)node;
-        var old = previous as Caption;
-        if (old is null || old.Value != Value)
-        {
-            native.Value = Value;
-            changed.Add("value");
-        }
-        if (old is null || old.LineLimit != LineLimit)
-        {
-            native.LineLimit = LineLimit;
-            changed.Add("lineLimit");
-        }
-        if (old is null || old.AccessibilityText != AccessibilityText)
-        {
-            native.AccessibilityText = AccessibilityText;
-            changed.Add("accessibilityText");
-        }
-        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
-        {
-            native.AccessibilitySelected = AccessibilitySelected;
-            changed.Add("accessibilitySelected");
-        }
-        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
-        {
-            native.AccessibilityHidden = AccessibilityHidden;
-            changed.Add("accessibilityHidden");
-        }
-        if (old is null || old.SpeechLanguage != SpeechLanguage)
-        {
-            native.SpeechLanguage = SpeechLanguage;
-            changed.Add("speechLanguage");
-        }
-        if (old is null || old.Announcement != Announcement)
-        {
-            native.Announcement = Announcement;
-            changed.Add("announcement");
-        }
-        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
-        {
-            native.AnnouncementRequest = AnnouncementRequest;
-            changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
-        if (old is null || old.SystemFont != SystemFont)
-        {
-            native.SystemFont = SystemFont;
-            changed.Add("systemFont");
-        }
-        if (old is null || old.LayoutPriority != LayoutPriority)
-        {
-            native.LayoutPriority = LayoutPriority;
-            changed.Add("layoutPriority");
-        }
-        if (old is null || old.FixedWidth != FixedWidth)
-        {
-            native.FixedWidth = FixedWidth;
-            changed.Add("fixedWidth");
-        }
-        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
-        {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            changed.Add("rowBackgroundHidden");
-        }
-        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
-        {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            changed.Add("doubleTapEnabled");
-        }
-        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
-        {
-            native.DoubleTapActionName = DoubleTapActionName;
-            changed.Add("doubleTapActionName");
-        }
-        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
-        {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            changed.Add("hiddenInCompactWidth");
-        }
-    }
-
-    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
-    {
-        ((NXTCaption)node).Modifiers = modifiers;
-        return true;
-    }
-
-}
-
 public sealed class TextField : Element
 {
     public TextField(string key) : base(key) { }
@@ -2123,7 +1620,6 @@ public sealed class TextField : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.TextFieldAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.TextFieldSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.TextFieldSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.TextFieldOpacity;
     public bool SystemFont { get; init; } = NextDefaults.TextFieldSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.TextFieldLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.TextFieldFixedWidth;
@@ -2250,11 +1746,6 @@ public sealed class TextField : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -2324,7 +1815,6 @@ public sealed class SecureField : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.SecureFieldAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SecureFieldSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SecureFieldSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.SecureFieldOpacity;
     public bool SystemFont { get; init; } = NextDefaults.SecureFieldSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.SecureFieldLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SecureFieldFixedWidth;
@@ -2434,11 +1924,6 @@ public sealed class SecureField : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -2497,7 +1982,6 @@ public sealed class LabeledContent : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.LabeledContentAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.LabeledContentSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.LabeledContentSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.LabeledContentOpacity;
     public bool SystemFont { get; init; } = NextDefaults.LabeledContentSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.LabeledContentLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.LabeledContentFixedWidth;
@@ -2569,11 +2053,6 @@ public sealed class LabeledContent : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -2627,9 +2106,17 @@ public sealed class VStack : Element
     public VStack(string key) : base(key) { }
 
     /// <summary>
+    /// SwiftUI VStack(alignment:). The default is .center, as in SwiftUI.
+    /// </summary>
+    public HorizontalAlignment Alignment { get; init; } = NextDefaults.VStackAlignment;
+    /// <summary>
+    /// SwiftUI VStack(spacing:) in points. Null (the default) is nil: the SwiftUI default spacing
+    /// between the children.
+    /// </summary>
+    public double? Spacing { get; init; } = NextDefaults.VStackSpacing;
+    /// <summary>
     /// The accessibility identifier of the stack as one container; the children keep their own
-    /// identifiers. Empty (the default) adds no container, so the tree does not change. The key is not
-    /// used, as in the 0.1.x bridge, where a stack has an identifier only when one is set.
+    /// identifiers. Empty (the default) adds no container, so the tree does not change.
     /// </summary>
     public string Identifier { get; init; } = NextDefaults.VStackIdentifier;
     public string AccessibilityText { get; init; } = NextDefaults.VStackAccessibilityText;
@@ -2640,7 +2127,6 @@ public sealed class VStack : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.VStackAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.VStackSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.VStackSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.VStackOpacity;
     public bool SystemFont { get; init; } = NextDefaults.VStackSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.VStackLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.VStackFixedWidth;
@@ -2667,6 +2153,16 @@ public sealed class VStack : Element
     {
         var native = (NXTVStack)node;
         var old = previous as VStack;
+        if (old is null || old.Alignment != Alignment)
+        {
+            native.Alignment = Alignment.Spec();
+            changed.Add("alignment");
+        }
+        if (old is null || old.Spacing != Spacing)
+        {
+            native.Spacing = Spacing ?? double.NaN;
+            changed.Add("spacing");
+        }
         if (old is null || old.Identifier != Identifier)
         {
             native.Identifier = Identifier;
@@ -2711,11 +2207,6 @@ public sealed class VStack : Element
         {
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
-        }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -2770,14 +2261,17 @@ public sealed class HStack : Element
     public HStack(string key) : base(key) { }
 
     /// <summary>
-    /// Space between children in points. A negative value (the default) uses the SwiftUI default
-    /// spacing. The row is always centered vertically, as the 0.1.x Views.HStack is.
+    /// SwiftUI HStack(alignment:). The default is .center, as in SwiftUI.
     /// </summary>
-    public double Spacing { get; init; } = NextDefaults.HStackSpacing;
+    public VerticalAlignment Alignment { get; init; } = NextDefaults.HStackAlignment;
     /// <summary>
-    /// The accessibility identifier of the row as one container; the children keep their own
-    /// identifiers. Empty (the default) adds no container, so the tree does not change. The key is not
-    /// used, as in the 0.1.x bridge, where a stack has an identifier only when one is set.
+    /// SwiftUI HStack(spacing:) in points. Null (the default) is nil: the SwiftUI default spacing
+    /// between the children. A negative value is a negative spacing, as in SwiftUI.
+    /// </summary>
+    public double? Spacing { get; init; } = NextDefaults.HStackSpacing;
+    /// <summary>
+    /// The accessibility identifier of the stack as one container; the children keep their own
+    /// identifiers. Empty (the default) adds no container, so the tree does not change.
     /// </summary>
     public string Identifier { get; init; } = NextDefaults.HStackIdentifier;
     public string AccessibilityText { get; init; } = NextDefaults.HStackAccessibilityText;
@@ -2788,7 +2282,6 @@ public sealed class HStack : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.HStackAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.HStackSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.HStackSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.HStackOpacity;
     public bool SystemFont { get; init; } = NextDefaults.HStackSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.HStackLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.HStackFixedWidth;
@@ -2815,9 +2308,14 @@ public sealed class HStack : Element
     {
         var native = (NXTHStack)node;
         var old = previous as HStack;
+        if (old is null || old.Alignment != Alignment)
+        {
+            native.Alignment = Alignment.Spec();
+            changed.Add("alignment");
+        }
         if (old is null || old.Spacing != Spacing)
         {
-            native.Spacing = Spacing;
+            native.Spacing = Spacing ?? double.NaN;
             changed.Add("spacing");
         }
         if (old is null || old.Identifier != Identifier)
@@ -2864,11 +2362,6 @@ public sealed class HStack : Element
         {
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
-        }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -2930,7 +2423,6 @@ public sealed class Spacer : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.SpacerAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SpacerSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SpacerSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.SpacerOpacity;
     public bool SystemFont { get; init; } = NextDefaults.SpacerSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.SpacerLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SpacerFixedWidth;
@@ -2995,11 +2487,6 @@ public sealed class Spacer : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -3055,11 +2542,6 @@ public sealed class Symbol : Element
     public double Size { get; init; } = NextDefaults.SymbolSize;
     public double Weight { get; init; } = NextDefaults.SymbolWeight;
     public string RenderingMode { get; init; } = NextDefaults.SymbolRenderingMode;
-    /// <summary>
-    /// The SwiftUI image scale relative to the font: small, medium, or large. The 0.1.x Views.Image
-    /// used large at the body font. Empty keeps the font size.
-    /// </summary>
-    public string ImageScale { get; init; } = NextDefaults.SymbolImageScale;
     public string AccessibilityText { get; init; } = NextDefaults.SymbolAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.SymbolAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.SymbolAccessibilityHidden;
@@ -3068,7 +2550,6 @@ public sealed class Symbol : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.SymbolAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SymbolSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SymbolSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.SymbolOpacity;
     public bool SystemFont { get; init; } = NextDefaults.SymbolSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.SymbolLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SymbolFixedWidth;
@@ -3123,11 +2604,6 @@ public sealed class Symbol : Element
             native.RenderingMode = RenderingMode;
             changed.Add("renderingMode");
         }
-        if (old is null || old.ImageScale != ImageScale)
-        {
-            native.ImageScale = ImageScale;
-            changed.Add("imageScale");
-        }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
             native.AccessibilityText = AccessibilityText;
@@ -3167,11 +2643,6 @@ public sealed class Symbol : Element
         {
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
-        }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -3233,7 +2704,6 @@ public sealed class List : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.ListAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ListSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ListSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.ListOpacity;
     public bool SystemFont { get; init; } = NextDefaults.ListSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ListLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ListFixedWidth;
@@ -3352,11 +2822,6 @@ public sealed class List : Element
         {
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
-        }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -3541,12 +3006,23 @@ public sealed class Button : Element
 {
     public Button(string key) : base(key) { }
 
-    public string Style { get; init; } = NextDefaults.ButtonStyle;
+    /// <summary>
+    /// The title of a button with no children: SwiftUI Button(_ title:, role:, action:), or Button(_
+    /// title:, systemImage:, role:, action:) when SystemImage is set. Children (a custom label) take
+    /// precedence.
+    /// </summary>
+    public string Title { get; init; } = NextDefaults.ButtonTitle;
+    /// <summary>
+    /// The SF Symbol name of a button with no children, as the SwiftUI Button(_ title:, systemImage:,
+    /// role:, action:) initializer. Use .LabelStyle(LabelStyle.IconOnly) for an icon-only button;
+    /// VoiceOver then reads the title.
+    /// </summary>
+    public string SystemImage { get; init; } = NextDefaults.ButtonSystemImage;
+    /// <summary>
+    /// The SwiftUI ButtonRole: "destructive", "cancel", or empty for none. Use the .ButtonStyle, .Tint,
+    /// .Disabled, and .ButtonBorderShape modifiers for appearance and state, as in SwiftUI.
+    /// </summary>
     public string Role { get; init; } = NextDefaults.ButtonRole;
-    public string TintLight { get; init; } = NextDefaults.ButtonTintLight;
-    public string TintDark { get; init; } = NextDefaults.ButtonTintDark;
-    public bool IsEnabled { get; init; } = NextDefaults.ButtonIsEnabled;
-    public double BorderRadius { get; init; } = NextDefaults.ButtonBorderRadius;
     public string AccessibilityText { get; init; } = NextDefaults.ButtonAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.ButtonAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.ButtonAccessibilityHidden;
@@ -3555,7 +3031,6 @@ public sealed class Button : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.ButtonAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ButtonSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ButtonSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.ButtonOpacity;
     public bool SystemFont { get; init; } = NextDefaults.ButtonSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ButtonLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ButtonFixedWidth;
@@ -3563,50 +3038,6 @@ public sealed class Button : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ButtonDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ButtonDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.ButtonHiddenInCompactWidth;
-    public string FillLight { get; init; } = NextDefaults.ButtonFillLight;
-    public string FillDark { get; init; } = NextDefaults.ButtonFillDark;
-    public string BorderLight { get; init; } = NextDefaults.ButtonBorderLight;
-    public string BorderDark { get; init; } = NextDefaults.ButtonBorderDark;
-    public double BorderWidth { get; init; } = NextDefaults.ButtonBorderWidth;
-    public double CornerRadius { get; init; } = NextDefaults.ButtonCornerRadius;
-    public string Corners { get; init; } = NextDefaults.ButtonCorners;
-    public string ShadowColorLight { get; init; } = NextDefaults.ButtonShadowColorLight;
-    public string ShadowColorDark { get; init; } = NextDefaults.ButtonShadowColorDark;
-    public double ShadowRadius { get; init; } = NextDefaults.ButtonShadowRadius;
-    public double ShadowOpacity { get; init; } = NextDefaults.ButtonShadowOpacity;
-    public double ShadowX { get; init; } = NextDefaults.ButtonShadowX;
-    public double ShadowY { get; init; } = NextDefaults.ButtonShadowY;
-    public double PaddingTop { get; init; } = NextDefaults.ButtonPaddingTop;
-    public double PaddingLeading { get; init; } = NextDefaults.ButtonPaddingLeading;
-    public double PaddingBottom { get; init; } = NextDefaults.ButtonPaddingBottom;
-    public double PaddingTrailing { get; init; } = NextDefaults.ButtonPaddingTrailing;
-    public double MinHeight { get; init; } = NextDefaults.ButtonMinHeight;
-    public bool FlexibleWidth { get; init; } = NextDefaults.ButtonFlexibleWidth;
-    public string FrameAlignment { get; init; } = NextDefaults.ButtonFrameAlignment;
-    public double MaxWidth { get; init; } = NextDefaults.ButtonMaxWidth;
-    public bool FlexibleHeight { get; init; } = NextDefaults.ButtonFlexibleHeight;
-    /// <summary>
-    /// The label color of a bootstrap button, and of an enabled borderedProminent ActionButton title
-    /// (white when empty). Other styles use the tint; Button children keep their own colors.
-    /// </summary>
-    public string ForegroundLight { get; init; } = NextDefaults.ButtonForegroundLight;
-    /// <summary>
-    /// The dark-mode label color of a bootstrap button, and of an enabled borderedProminent
-    /// ActionButton title (white when empty). Other styles use the tint; Button children keep their own
-    /// colors.
-    /// </summary>
-    public string ForegroundDark { get; init; } = NextDefaults.ButtonForegroundDark;
-    public string DisabledFillLight { get; init; } = NextDefaults.ButtonDisabledFillLight;
-    public string DisabledFillDark { get; init; } = NextDefaults.ButtonDisabledFillDark;
-    public string DisabledBorderLight { get; init; } = NextDefaults.ButtonDisabledBorderLight;
-    public string DisabledBorderDark { get; init; } = NextDefaults.ButtonDisabledBorderDark;
-    public string DisabledForegroundLight { get; init; } = NextDefaults.ButtonDisabledForegroundLight;
-    public string DisabledForegroundDark { get; init; } = NextDefaults.ButtonDisabledForegroundDark;
-    public double DisabledOpacity { get; init; } = NextDefaults.ButtonDisabledOpacity;
-    public double PressedOpacity { get; init; } = NextDefaults.ButtonPressedOpacity;
-    public double FontSize { get; init; } = NextDefaults.ButtonFontSize;
-    public double FontWeight { get; init; } = NextDefaults.ButtonFontWeight;
-    public bool FontHeading { get; init; } = NextDefaults.ButtonFontHeading;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public System.Action? Action { get; init; }
@@ -3628,35 +3059,20 @@ public sealed class Button : Element
     {
         var native = (NXTButton)node;
         var old = previous as Button;
-        if (old is null || old.Style != Style)
+        if (old is null || old.Title != Title)
         {
-            native.Style = Style;
-            changed.Add("style");
+            native.Title = Title;
+            changed.Add("title");
+        }
+        if (old is null || old.SystemImage != SystemImage)
+        {
+            native.SystemImage = SystemImage;
+            changed.Add("systemImage");
         }
         if (old is null || old.Role != Role)
         {
             native.Role = Role;
             changed.Add("role");
-        }
-        if (old is null || old.TintLight != TintLight)
-        {
-            native.TintLight = TintLight;
-            changed.Add("tintLight");
-        }
-        if (old is null || old.TintDark != TintDark)
-        {
-            native.TintDark = TintDark;
-            changed.Add("tintDark");
-        }
-        if (old is null || old.IsEnabled != IsEnabled)
-        {
-            native.IsEnabled = IsEnabled;
-            changed.Add("isEnabled");
-        }
-        if (old is null || old.BorderRadius != BorderRadius)
-        {
-            native.BorderRadius = BorderRadius;
-            changed.Add("borderRadius");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
@@ -3698,11 +3114,6 @@ public sealed class Button : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -3738,181 +3149,6 @@ public sealed class Button : Element
             native.HiddenInCompactWidth = HiddenInCompactWidth;
             changed.Add("hiddenInCompactWidth");
         }
-        if (old is null || old.FillLight != FillLight)
-        {
-            native.FillLight = FillLight;
-            changed.Add("fillLight");
-        }
-        if (old is null || old.FillDark != FillDark)
-        {
-            native.FillDark = FillDark;
-            changed.Add("fillDark");
-        }
-        if (old is null || old.BorderLight != BorderLight)
-        {
-            native.BorderLight = BorderLight;
-            changed.Add("borderLight");
-        }
-        if (old is null || old.BorderDark != BorderDark)
-        {
-            native.BorderDark = BorderDark;
-            changed.Add("borderDark");
-        }
-        if (old is null || old.BorderWidth != BorderWidth)
-        {
-            native.BorderWidth = BorderWidth;
-            changed.Add("borderWidth");
-        }
-        if (old is null || old.CornerRadius != CornerRadius)
-        {
-            native.CornerRadius = CornerRadius;
-            changed.Add("cornerRadius");
-        }
-        if (old is null || old.Corners != Corners)
-        {
-            native.Corners = Corners;
-            changed.Add("corners");
-        }
-        if (old is null || old.ShadowColorLight != ShadowColorLight)
-        {
-            native.ShadowColorLight = ShadowColorLight;
-            changed.Add("shadowColorLight");
-        }
-        if (old is null || old.ShadowColorDark != ShadowColorDark)
-        {
-            native.ShadowColorDark = ShadowColorDark;
-            changed.Add("shadowColorDark");
-        }
-        if (old is null || old.ShadowRadius != ShadowRadius)
-        {
-            native.ShadowRadius = ShadowRadius;
-            changed.Add("shadowRadius");
-        }
-        if (old is null || old.ShadowOpacity != ShadowOpacity)
-        {
-            native.ShadowOpacity = ShadowOpacity;
-            changed.Add("shadowOpacity");
-        }
-        if (old is null || old.ShadowX != ShadowX)
-        {
-            native.ShadowX = ShadowX;
-            changed.Add("shadowX");
-        }
-        if (old is null || old.ShadowY != ShadowY)
-        {
-            native.ShadowY = ShadowY;
-            changed.Add("shadowY");
-        }
-        if (old is null || old.PaddingTop != PaddingTop)
-        {
-            native.PaddingTop = PaddingTop;
-            changed.Add("paddingTop");
-        }
-        if (old is null || old.PaddingLeading != PaddingLeading)
-        {
-            native.PaddingLeading = PaddingLeading;
-            changed.Add("paddingLeading");
-        }
-        if (old is null || old.PaddingBottom != PaddingBottom)
-        {
-            native.PaddingBottom = PaddingBottom;
-            changed.Add("paddingBottom");
-        }
-        if (old is null || old.PaddingTrailing != PaddingTrailing)
-        {
-            native.PaddingTrailing = PaddingTrailing;
-            changed.Add("paddingTrailing");
-        }
-        if (old is null || old.MinHeight != MinHeight)
-        {
-            native.MinHeight = MinHeight;
-            changed.Add("minHeight");
-        }
-        if (old is null || old.FlexibleWidth != FlexibleWidth)
-        {
-            native.FlexibleWidth = FlexibleWidth;
-            changed.Add("flexibleWidth");
-        }
-        if (old is null || old.FrameAlignment != FrameAlignment)
-        {
-            native.FrameAlignment = FrameAlignment;
-            changed.Add("frameAlignment");
-        }
-        if (old is null || old.MaxWidth != MaxWidth)
-        {
-            native.MaxWidth = MaxWidth;
-            changed.Add("maxWidth");
-        }
-        if (old is null || old.FlexibleHeight != FlexibleHeight)
-        {
-            native.FlexibleHeight = FlexibleHeight;
-            changed.Add("flexibleHeight");
-        }
-        if (old is null || old.ForegroundLight != ForegroundLight)
-        {
-            native.ForegroundLight = ForegroundLight;
-            changed.Add("foregroundLight");
-        }
-        if (old is null || old.ForegroundDark != ForegroundDark)
-        {
-            native.ForegroundDark = ForegroundDark;
-            changed.Add("foregroundDark");
-        }
-        if (old is null || old.DisabledFillLight != DisabledFillLight)
-        {
-            native.DisabledFillLight = DisabledFillLight;
-            changed.Add("disabledFillLight");
-        }
-        if (old is null || old.DisabledFillDark != DisabledFillDark)
-        {
-            native.DisabledFillDark = DisabledFillDark;
-            changed.Add("disabledFillDark");
-        }
-        if (old is null || old.DisabledBorderLight != DisabledBorderLight)
-        {
-            native.DisabledBorderLight = DisabledBorderLight;
-            changed.Add("disabledBorderLight");
-        }
-        if (old is null || old.DisabledBorderDark != DisabledBorderDark)
-        {
-            native.DisabledBorderDark = DisabledBorderDark;
-            changed.Add("disabledBorderDark");
-        }
-        if (old is null || old.DisabledForegroundLight != DisabledForegroundLight)
-        {
-            native.DisabledForegroundLight = DisabledForegroundLight;
-            changed.Add("disabledForegroundLight");
-        }
-        if (old is null || old.DisabledForegroundDark != DisabledForegroundDark)
-        {
-            native.DisabledForegroundDark = DisabledForegroundDark;
-            changed.Add("disabledForegroundDark");
-        }
-        if (old is null || old.DisabledOpacity != DisabledOpacity)
-        {
-            native.DisabledOpacity = DisabledOpacity;
-            changed.Add("disabledOpacity");
-        }
-        if (old is null || old.PressedOpacity != PressedOpacity)
-        {
-            native.PressedOpacity = PressedOpacity;
-            changed.Add("pressedOpacity");
-        }
-        if (old is null || old.FontSize != FontSize)
-        {
-            native.FontSize = FontSize;
-            changed.Add("fontSize");
-        }
-        if (old is null || old.FontWeight != FontWeight)
-        {
-            native.FontWeight = FontWeight;
-            changed.Add("fontWeight");
-        }
-        if (old is null || old.FontHeading != FontHeading)
-        {
-            native.FontHeading = FontHeading;
-            changed.Add("fontHeading");
-        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -3939,7 +3175,6 @@ public sealed class Navigation : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.NavigationAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.NavigationSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.NavigationSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.NavigationOpacity;
     public bool SystemFont { get; init; } = NextDefaults.NavigationSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.NavigationLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.NavigationFixedWidth;
@@ -4015,11 +3250,6 @@ public sealed class Navigation : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -4074,325 +3304,6 @@ public sealed class Navigation : Element
 
 }
 
-public sealed class Page : Element
-{
-    public Page(string key) : base(key) { }
-
-    public string Title { get; init; } = NextDefaults.PageTitle;
-    public string BackgroundLight { get; init; } = NextDefaults.PageBackgroundLight;
-    public string BackgroundDark { get; init; } = NextDefaults.PageBackgroundDark;
-    public string AccessibilityText { get; init; } = NextDefaults.PageAccessibilityText;
-    public bool AccessibilitySelected { get; init; } = NextDefaults.PageAccessibilitySelected;
-    public bool AccessibilityHidden { get; init; } = NextDefaults.PageAccessibilityHidden;
-    public string SpeechLanguage { get; init; } = NextDefaults.PageSpeechLanguage;
-    public string Announcement { get; init; } = NextDefaults.PageAnnouncement;
-    public double AnnouncementRequest { get; init; } = NextDefaults.PageAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.PageSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.PageSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.PageOpacity;
-    public bool SystemFont { get; init; } = NextDefaults.PageSystemFont;
-    public double LayoutPriority { get; init; } = NextDefaults.PageLayoutPriority;
-    public bool FixedWidth { get; init; } = NextDefaults.PageFixedWidth;
-    public bool RowBackgroundHidden { get; init; } = NextDefaults.PageRowBackgroundHidden;
-    public bool DoubleTapEnabled { get; init; } = NextDefaults.PageDoubleTapEnabled;
-    public string DoubleTapActionName { get; init; } = NextDefaults.PageDoubleTapActionName;
-    public bool HiddenInCompactWidth { get; init; } = NextDefaults.PageHiddenInCompactWidth;
-    public string RowBackgroundLight { get; init; } = NextDefaults.PageRowBackgroundLight;
-    public string RowBackgroundDark { get; init; } = NextDefaults.PageRowBackgroundDark;
-    public string RowSeparator { get; init; } = NextDefaults.PageRowSeparator;
-    public double RowInsetTop { get; init; } = NextDefaults.PageRowInsetTop;
-    public double RowInsetLeading { get; init; } = NextDefaults.PageRowInsetLeading;
-    public double RowInsetBottom { get; init; } = NextDefaults.PageRowInsetBottom;
-    public double RowInsetTrailing { get; init; } = NextDefaults.PageRowInsetTrailing;
-    /// <summary>
-    /// Hides the tab bar while this page shows. By default it is hidden in every width. See
-    /// TabBarHiddenOnlyInCompactWidth.
-    /// </summary>
-    public bool TabBarHidden { get; init; } = NextDefaults.PageTabBarHidden;
-    /// <summary>
-    /// With TabBarHidden: hide the tab bar only in a compact horizontal size class (iPhone, narrow iPad
-    /// window). In a regular width the tab bar stays. iOS only; no effect without TabBarHidden.
-    /// </summary>
-    public bool TabBarHiddenOnlyInCompactWidth { get; init; } = NextDefaults.PageTabBarHiddenOnlyInCompactWidth;
-    public string NavigationBarBackgroundLight { get; init; } = NextDefaults.PageNavigationBarBackgroundLight;
-    public string NavigationBarBackgroundDark { get; init; } = NextDefaults.PageNavigationBarBackgroundDark;
-    public string NavigationBarColorScheme { get; init; } = NextDefaults.PageNavigationBarColorScheme;
-    public string TabBarBackgroundLight { get; init; } = NextDefaults.PageTabBarBackgroundLight;
-    public string TabBarBackgroundDark { get; init; } = NextDefaults.PageTabBarBackgroundDark;
-    public string TabBarColorScheme { get; init; } = NextDefaults.PageTabBarColorScheme;
-    public string NavigationSubtitle { get; init; } = NextDefaults.PageNavigationSubtitle;
-    public bool SearchEnabled { get; init; } = NextDefaults.PageSearchEnabled;
-    public string SearchText { get; init; } = NextDefaults.PageSearchText;
-    public string SearchPrompt { get; init; } = NextDefaults.PageSearchPrompt;
-    public SearchToken[] SearchTokens { get; init; } = NextDefaults.PageSearchTokens;
-    public SearchToken[] SearchSuggestedTokens { get; init; } = NextDefaults.PageSearchSuggestedTokens;
-    public string TitleDisplayMode { get; init; } = NextDefaults.PageTitleDisplayMode;
-    public bool ThemedTitle { get; init; } = NextDefaults.PageThemedTitle;
-    public string SearchPlacement { get; init; } = NextDefaults.PageSearchPlacement;
-    public bool SearchKeepsToolbar { get; init; } = NextDefaults.PageSearchKeepsToolbar;
-    public string ScrollDismissesKeyboard { get; init; } = NextDefaults.PageScrollDismissesKeyboard;
-    public System.Action<string>? SwipeSelected { get; init; }
-    public System.Action<string>? DoubleTapped { get; init; }
-    public System.Action<string>? SearchChanged { get; init; }
-    public System.Action<string>? SearchTokensChanged { get; init; }
-    public Element[] Children { get; init; } = [];
-    internal override Element[] ChildElements => Children;
-
-    internal override NXTNode CreateNode() => NXTFactory.Page(Key);
-
-    internal override void Attach(NXTNode node, Mounted mounted)
-    {
-        var native = (NXTPage)node;
-        var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Page)current.Element).SwipeSelected?.Invoke(value)));
-        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Page)current.Element).DoubleTapped?.Invoke(value)));
-        native.SetSearchChanged(value => Mounted.Invoke(target, current => ((Page)current.Element).SearchChanged?.Invoke(value)));
-        native.SetSearchTokensChanged(value => Mounted.Invoke(target, current => ((Page)current.Element).SearchTokensChanged?.Invoke(value)));
-    }
-
-    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
-    {
-        var native = (NXTPage)node;
-        var old = previous as Page;
-        if (old is null || old.Title != Title)
-        {
-            native.Title = Title;
-            changed.Add("title");
-        }
-        if (old is null || old.BackgroundLight != BackgroundLight)
-        {
-            native.BackgroundLight = BackgroundLight;
-            changed.Add("backgroundLight");
-        }
-        if (old is null || old.BackgroundDark != BackgroundDark)
-        {
-            native.BackgroundDark = BackgroundDark;
-            changed.Add("backgroundDark");
-        }
-        if (old is null || old.AccessibilityText != AccessibilityText)
-        {
-            native.AccessibilityText = AccessibilityText;
-            changed.Add("accessibilityText");
-        }
-        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
-        {
-            native.AccessibilitySelected = AccessibilitySelected;
-            changed.Add("accessibilitySelected");
-        }
-        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
-        {
-            native.AccessibilityHidden = AccessibilityHidden;
-            changed.Add("accessibilityHidden");
-        }
-        if (old is null || old.SpeechLanguage != SpeechLanguage)
-        {
-            native.SpeechLanguage = SpeechLanguage;
-            changed.Add("speechLanguage");
-        }
-        if (old is null || old.Announcement != Announcement)
-        {
-            native.Announcement = Announcement;
-            changed.Add("announcement");
-        }
-        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
-        {
-            native.AnnouncementRequest = AnnouncementRequest;
-            changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
-        if (old is null || old.SystemFont != SystemFont)
-        {
-            native.SystemFont = SystemFont;
-            changed.Add("systemFont");
-        }
-        if (old is null || old.LayoutPriority != LayoutPriority)
-        {
-            native.LayoutPriority = LayoutPriority;
-            changed.Add("layoutPriority");
-        }
-        if (old is null || old.FixedWidth != FixedWidth)
-        {
-            native.FixedWidth = FixedWidth;
-            changed.Add("fixedWidth");
-        }
-        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
-        {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            changed.Add("rowBackgroundHidden");
-        }
-        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
-        {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            changed.Add("doubleTapEnabled");
-        }
-        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
-        {
-            native.DoubleTapActionName = DoubleTapActionName;
-            changed.Add("doubleTapActionName");
-        }
-        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
-        {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            changed.Add("hiddenInCompactWidth");
-        }
-        if (old is null || old.RowBackgroundLight != RowBackgroundLight)
-        {
-            native.RowBackgroundLight = RowBackgroundLight;
-            changed.Add("rowBackgroundLight");
-        }
-        if (old is null || old.RowBackgroundDark != RowBackgroundDark)
-        {
-            native.RowBackgroundDark = RowBackgroundDark;
-            changed.Add("rowBackgroundDark");
-        }
-        if (old is null || old.RowSeparator != RowSeparator)
-        {
-            native.RowSeparator = RowSeparator;
-            changed.Add("rowSeparator");
-        }
-        if (old is null || old.RowInsetTop != RowInsetTop)
-        {
-            native.RowInsetTop = RowInsetTop;
-            changed.Add("rowInsetTop");
-        }
-        if (old is null || old.RowInsetLeading != RowInsetLeading)
-        {
-            native.RowInsetLeading = RowInsetLeading;
-            changed.Add("rowInsetLeading");
-        }
-        if (old is null || old.RowInsetBottom != RowInsetBottom)
-        {
-            native.RowInsetBottom = RowInsetBottom;
-            changed.Add("rowInsetBottom");
-        }
-        if (old is null || old.RowInsetTrailing != RowInsetTrailing)
-        {
-            native.RowInsetTrailing = RowInsetTrailing;
-            changed.Add("rowInsetTrailing");
-        }
-        if (old is null || old.TabBarHidden != TabBarHidden)
-        {
-            native.TabBarHidden = TabBarHidden;
-            changed.Add("tabBarHidden");
-        }
-        if (old is null || old.TabBarHiddenOnlyInCompactWidth != TabBarHiddenOnlyInCompactWidth)
-        {
-            native.TabBarHiddenOnlyInCompactWidth = TabBarHiddenOnlyInCompactWidth;
-            changed.Add("tabBarHiddenOnlyInCompactWidth");
-        }
-        if (old is null || old.NavigationBarBackgroundLight != NavigationBarBackgroundLight)
-        {
-            native.NavigationBarBackgroundLight = NavigationBarBackgroundLight;
-            changed.Add("navigationBarBackgroundLight");
-        }
-        if (old is null || old.NavigationBarBackgroundDark != NavigationBarBackgroundDark)
-        {
-            native.NavigationBarBackgroundDark = NavigationBarBackgroundDark;
-            changed.Add("navigationBarBackgroundDark");
-        }
-        if (old is null || old.NavigationBarColorScheme != NavigationBarColorScheme)
-        {
-            native.NavigationBarColorScheme = NavigationBarColorScheme;
-            changed.Add("navigationBarColorScheme");
-        }
-        if (old is null || old.TabBarBackgroundLight != TabBarBackgroundLight)
-        {
-            native.TabBarBackgroundLight = TabBarBackgroundLight;
-            changed.Add("tabBarBackgroundLight");
-        }
-        if (old is null || old.TabBarBackgroundDark != TabBarBackgroundDark)
-        {
-            native.TabBarBackgroundDark = TabBarBackgroundDark;
-            changed.Add("tabBarBackgroundDark");
-        }
-        if (old is null || old.TabBarColorScheme != TabBarColorScheme)
-        {
-            native.TabBarColorScheme = TabBarColorScheme;
-            changed.Add("tabBarColorScheme");
-        }
-        if (old is null || old.NavigationSubtitle != NavigationSubtitle)
-        {
-            native.NavigationSubtitle = NavigationSubtitle;
-            changed.Add("navigationSubtitle");
-        }
-        if (old is null || old.SearchEnabled != SearchEnabled)
-        {
-            native.SearchEnabled = SearchEnabled;
-            changed.Add("searchEnabled");
-        }
-        if (native.SearchText != SearchText)
-            native.SearchText = SearchText;
-        if (old is null || old.SearchText != SearchText)
-        {
-            changed.Add("searchText");
-        }
-        if (old is null || old.SearchPrompt != SearchPrompt)
-        {
-            native.SearchPrompt = SearchPrompt;
-            changed.Add("searchPrompt");
-        }
-        if (old is null || !old.SearchTokens.SequenceEqual(SearchTokens))
-        {
-            native.SearchTokens = System.Array.ConvertAll(SearchTokens, item => item.ToNative());
-            changed.Add("searchTokens");
-        }
-        if (old is null || !old.SearchSuggestedTokens.SequenceEqual(SearchSuggestedTokens))
-        {
-            native.SearchSuggestedTokens = System.Array.ConvertAll(SearchSuggestedTokens, item => item.ToNative());
-            changed.Add("searchSuggestedTokens");
-        }
-        if (old is null || old.TitleDisplayMode != TitleDisplayMode)
-        {
-            native.TitleDisplayMode = TitleDisplayMode;
-            changed.Add("titleDisplayMode");
-        }
-        if (old is null || old.ThemedTitle != ThemedTitle)
-        {
-            native.ThemedTitle = ThemedTitle;
-            changed.Add("themedTitle");
-        }
-        if (old is null || old.SearchPlacement != SearchPlacement)
-        {
-            native.SearchPlacement = SearchPlacement;
-            changed.Add("searchPlacement");
-        }
-        if (old is null || old.SearchKeepsToolbar != SearchKeepsToolbar)
-        {
-            native.SearchKeepsToolbar = SearchKeepsToolbar;
-            changed.Add("searchKeepsToolbar");
-        }
-        if (old is null || old.ScrollDismissesKeyboard != ScrollDismissesKeyboard)
-        {
-            native.ScrollDismissesKeyboard = ScrollDismissesKeyboard;
-            changed.Add("scrollDismissesKeyboard");
-        }
-    }
-
-    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
-        ((NXTPage)node).SetChildren(children);
-
-    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
-    {
-        ((NXTPage)node).Modifiers = modifiers;
-        return true;
-    }
-
-}
-
 public sealed class Form : Element
 {
     public Form(string key) : base(key) { }
@@ -4410,7 +3321,6 @@ public sealed class Form : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.FormAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.FormSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.FormSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.FormOpacity;
     public bool SystemFont { get; init; } = NextDefaults.FormSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.FormLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.FormFixedWidth;
@@ -4539,11 +3449,6 @@ public sealed class Form : Element
         {
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
-        }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -4750,7 +3655,6 @@ public sealed class Section : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.SectionAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SectionSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SectionSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.SectionOpacity;
     public bool SystemFont { get; init; } = NextDefaults.SectionSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.SectionLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SectionFixedWidth;
@@ -4853,11 +3757,6 @@ public sealed class Section : Element
         {
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
-        }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -4966,7 +3865,6 @@ public sealed class Toggle : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.ToggleAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ToggleSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ToggleSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.ToggleOpacity;
     public bool SystemFont { get; init; } = NextDefaults.ToggleSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ToggleLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ToggleFixedWidth;
@@ -5064,11 +3962,6 @@ public sealed class Toggle : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -5132,7 +4025,6 @@ public sealed class Slider : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.SliderAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SliderSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SliderSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.SliderOpacity;
     public bool SystemFont { get; init; } = NextDefaults.SliderSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.SliderLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SliderFixedWidth;
@@ -5230,11 +4122,6 @@ public sealed class Slider : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -5309,7 +4196,6 @@ public sealed class Picker : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.PickerAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.PickerSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.PickerSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.PickerOpacity;
     public bool SystemFont { get; init; } = NextDefaults.PickerSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.PickerLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.PickerFixedWidth;
@@ -5412,11 +4298,6 @@ public sealed class Picker : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -5494,7 +4375,6 @@ public sealed class Progress : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.ProgressAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ProgressSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ProgressSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.ProgressOpacity;
     public bool SystemFont { get; init; } = NextDefaults.ProgressSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ProgressLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ProgressFixedWidth;
@@ -5599,11 +4479,6 @@ public sealed class Progress : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -5649,456 +4524,6 @@ public sealed class Progress : Element
 
 }
 
-public sealed class ActionButton : Element
-{
-    public ActionButton(string key) : base(key) { }
-
-    public string Title { get; init; } = NextDefaults.ActionButtonTitle;
-    public string Symbol { get; init; } = NextDefaults.ActionButtonSymbol;
-    public bool IsEnabled { get; init; } = NextDefaults.ActionButtonIsEnabled;
-    public string Style { get; init; } = NextDefaults.ActionButtonStyle;
-    public string Role { get; init; } = NextDefaults.ActionButtonRole;
-    public string TintLight { get; init; } = NextDefaults.ActionButtonTintLight;
-    public string TintDark { get; init; } = NextDefaults.ActionButtonTintDark;
-    public string ControlSize { get; init; } = NextDefaults.ActionButtonControlSize;
-    public bool FullWidth { get; init; } = NextDefaults.ActionButtonFullWidth;
-    public double BorderRadius { get; init; } = NextDefaults.ActionButtonBorderRadius;
-    public double IconSpacing { get; init; } = NextDefaults.ActionButtonIconSpacing;
-    public double LineLimit { get; init; } = NextDefaults.ActionButtonLineLimit;
-    /// <summary>
-    /// The line height as a multiple of the font size (the source LineHeight), on iOS 26 and macOS 26
-    /// and later; earlier systems keep the font's line height. 0 keeps the font's line height.
-    /// </summary>
-    public double LineHeight { get; init; } = NextDefaults.ActionButtonLineHeight;
-    /// <summary>
-    /// The SwiftUI image scale of the symbol relative to the font: small, medium, or large, as
-    /// Symbol.imageScale. Empty keeps the default scale.
-    /// </summary>
-    public string ImageScale { get; init; } = NextDefaults.ActionButtonImageScale;
-    /// <summary>
-    /// A count badge on the button (for example a toolbar entry with unread notices), as the 0.1.x
-    /// button .badge(count) does. 0 shows no badge.
-    /// </summary>
-    public double BadgeCount { get; init; } = NextDefaults.ActionButtonBadgeCount;
-    public string AccessibilityText { get; init; } = NextDefaults.ActionButtonAccessibilityText;
-    public bool AccessibilitySelected { get; init; } = NextDefaults.ActionButtonAccessibilitySelected;
-    public bool AccessibilityHidden { get; init; } = NextDefaults.ActionButtonAccessibilityHidden;
-    public string SpeechLanguage { get; init; } = NextDefaults.ActionButtonSpeechLanguage;
-    public string Announcement { get; init; } = NextDefaults.ActionButtonAnnouncement;
-    public double AnnouncementRequest { get; init; } = NextDefaults.ActionButtonAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ActionButtonSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ActionButtonSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.ActionButtonOpacity;
-    public bool SystemFont { get; init; } = NextDefaults.ActionButtonSystemFont;
-    public double LayoutPriority { get; init; } = NextDefaults.ActionButtonLayoutPriority;
-    public bool FixedWidth { get; init; } = NextDefaults.ActionButtonFixedWidth;
-    public bool RowBackgroundHidden { get; init; } = NextDefaults.ActionButtonRowBackgroundHidden;
-    public bool DoubleTapEnabled { get; init; } = NextDefaults.ActionButtonDoubleTapEnabled;
-    public string DoubleTapActionName { get; init; } = NextDefaults.ActionButtonDoubleTapActionName;
-    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ActionButtonHiddenInCompactWidth;
-    public string FillLight { get; init; } = NextDefaults.ActionButtonFillLight;
-    public string FillDark { get; init; } = NextDefaults.ActionButtonFillDark;
-    public string BorderLight { get; init; } = NextDefaults.ActionButtonBorderLight;
-    public string BorderDark { get; init; } = NextDefaults.ActionButtonBorderDark;
-    public double BorderWidth { get; init; } = NextDefaults.ActionButtonBorderWidth;
-    public double CornerRadius { get; init; } = NextDefaults.ActionButtonCornerRadius;
-    public string Corners { get; init; } = NextDefaults.ActionButtonCorners;
-    public string ShadowColorLight { get; init; } = NextDefaults.ActionButtonShadowColorLight;
-    public string ShadowColorDark { get; init; } = NextDefaults.ActionButtonShadowColorDark;
-    public double ShadowRadius { get; init; } = NextDefaults.ActionButtonShadowRadius;
-    public double ShadowOpacity { get; init; } = NextDefaults.ActionButtonShadowOpacity;
-    public double ShadowX { get; init; } = NextDefaults.ActionButtonShadowX;
-    public double ShadowY { get; init; } = NextDefaults.ActionButtonShadowY;
-    public double PaddingTop { get; init; } = NextDefaults.ActionButtonPaddingTop;
-    public double PaddingLeading { get; init; } = NextDefaults.ActionButtonPaddingLeading;
-    public double PaddingBottom { get; init; } = NextDefaults.ActionButtonPaddingBottom;
-    public double PaddingTrailing { get; init; } = NextDefaults.ActionButtonPaddingTrailing;
-    public double MinHeight { get; init; } = NextDefaults.ActionButtonMinHeight;
-    public bool FlexibleWidth { get; init; } = NextDefaults.ActionButtonFlexibleWidth;
-    public string FrameAlignment { get; init; } = NextDefaults.ActionButtonFrameAlignment;
-    public double MaxWidth { get; init; } = NextDefaults.ActionButtonMaxWidth;
-    public bool FlexibleHeight { get; init; } = NextDefaults.ActionButtonFlexibleHeight;
-    /// <summary>
-    /// The label color of a bootstrap button, and of an enabled borderedProminent ActionButton title
-    /// (white when empty). Other styles use the tint; Button children keep their own colors.
-    /// </summary>
-    public string ForegroundLight { get; init; } = NextDefaults.ActionButtonForegroundLight;
-    /// <summary>
-    /// The dark-mode label color of a bootstrap button, and of an enabled borderedProminent
-    /// ActionButton title (white when empty). Other styles use the tint; Button children keep their own
-    /// colors.
-    /// </summary>
-    public string ForegroundDark { get; init; } = NextDefaults.ActionButtonForegroundDark;
-    public string DisabledFillLight { get; init; } = NextDefaults.ActionButtonDisabledFillLight;
-    public string DisabledFillDark { get; init; } = NextDefaults.ActionButtonDisabledFillDark;
-    public string DisabledBorderLight { get; init; } = NextDefaults.ActionButtonDisabledBorderLight;
-    public string DisabledBorderDark { get; init; } = NextDefaults.ActionButtonDisabledBorderDark;
-    public string DisabledForegroundLight { get; init; } = NextDefaults.ActionButtonDisabledForegroundLight;
-    public string DisabledForegroundDark { get; init; } = NextDefaults.ActionButtonDisabledForegroundDark;
-    public double DisabledOpacity { get; init; } = NextDefaults.ActionButtonDisabledOpacity;
-    public double PressedOpacity { get; init; } = NextDefaults.ActionButtonPressedOpacity;
-    public double FontSize { get; init; } = NextDefaults.ActionButtonFontSize;
-    public double FontWeight { get; init; } = NextDefaults.ActionButtonFontWeight;
-    public bool FontHeading { get; init; } = NextDefaults.ActionButtonFontHeading;
-    public System.Action<string>? SwipeSelected { get; init; }
-    public System.Action<string>? DoubleTapped { get; init; }
-    public System.Action? Action { get; init; }
-
-    internal override NXTNode CreateNode() => NXTFactory.ActionButton(Key);
-
-    internal override void Attach(NXTNode node, Mounted mounted)
-    {
-        var native = (NXTActionButton)node;
-        var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((ActionButton)current.Element).SwipeSelected?.Invoke(value)));
-        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((ActionButton)current.Element).DoubleTapped?.Invoke(value)));
-        native.SetAction(() => Mounted.Invoke(target, current => ((ActionButton)current.Element).Action?.Invoke()));
-    }
-
-    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
-    {
-        var native = (NXTActionButton)node;
-        var old = previous as ActionButton;
-        if (old is null || old.Title != Title)
-        {
-            native.Title = Title;
-            changed.Add("title");
-        }
-        if (old is null || old.Symbol != Symbol)
-        {
-            native.Symbol = Symbol;
-            changed.Add("symbol");
-        }
-        if (old is null || old.IsEnabled != IsEnabled)
-        {
-            native.IsEnabled = IsEnabled;
-            changed.Add("isEnabled");
-        }
-        if (old is null || old.Style != Style)
-        {
-            native.Style = Style;
-            changed.Add("style");
-        }
-        if (old is null || old.Role != Role)
-        {
-            native.Role = Role;
-            changed.Add("role");
-        }
-        if (old is null || old.TintLight != TintLight)
-        {
-            native.TintLight = TintLight;
-            changed.Add("tintLight");
-        }
-        if (old is null || old.TintDark != TintDark)
-        {
-            native.TintDark = TintDark;
-            changed.Add("tintDark");
-        }
-        if (old is null || old.ControlSize != ControlSize)
-        {
-            native.ControlSize = ControlSize;
-            changed.Add("controlSize");
-        }
-        if (old is null || old.FullWidth != FullWidth)
-        {
-            native.FullWidth = FullWidth;
-            changed.Add("fullWidth");
-        }
-        if (old is null || old.BorderRadius != BorderRadius)
-        {
-            native.BorderRadius = BorderRadius;
-            changed.Add("borderRadius");
-        }
-        if (old is null || old.IconSpacing != IconSpacing)
-        {
-            native.IconSpacing = IconSpacing;
-            changed.Add("iconSpacing");
-        }
-        if (old is null || old.LineLimit != LineLimit)
-        {
-            native.LineLimit = LineLimit;
-            changed.Add("lineLimit");
-        }
-        if (old is null || old.LineHeight != LineHeight)
-        {
-            native.LineHeight = LineHeight;
-            changed.Add("lineHeight");
-        }
-        if (old is null || old.ImageScale != ImageScale)
-        {
-            native.ImageScale = ImageScale;
-            changed.Add("imageScale");
-        }
-        if (old is null || old.BadgeCount != BadgeCount)
-        {
-            native.BadgeCount = BadgeCount;
-            changed.Add("badgeCount");
-        }
-        if (old is null || old.AccessibilityText != AccessibilityText)
-        {
-            native.AccessibilityText = AccessibilityText;
-            changed.Add("accessibilityText");
-        }
-        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
-        {
-            native.AccessibilitySelected = AccessibilitySelected;
-            changed.Add("accessibilitySelected");
-        }
-        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
-        {
-            native.AccessibilityHidden = AccessibilityHidden;
-            changed.Add("accessibilityHidden");
-        }
-        if (old is null || old.SpeechLanguage != SpeechLanguage)
-        {
-            native.SpeechLanguage = SpeechLanguage;
-            changed.Add("speechLanguage");
-        }
-        if (old is null || old.Announcement != Announcement)
-        {
-            native.Announcement = Announcement;
-            changed.Add("announcement");
-        }
-        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
-        {
-            native.AnnouncementRequest = AnnouncementRequest;
-            changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
-        if (old is null || old.SystemFont != SystemFont)
-        {
-            native.SystemFont = SystemFont;
-            changed.Add("systemFont");
-        }
-        if (old is null || old.LayoutPriority != LayoutPriority)
-        {
-            native.LayoutPriority = LayoutPriority;
-            changed.Add("layoutPriority");
-        }
-        if (old is null || old.FixedWidth != FixedWidth)
-        {
-            native.FixedWidth = FixedWidth;
-            changed.Add("fixedWidth");
-        }
-        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
-        {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            changed.Add("rowBackgroundHidden");
-        }
-        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
-        {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            changed.Add("doubleTapEnabled");
-        }
-        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
-        {
-            native.DoubleTapActionName = DoubleTapActionName;
-            changed.Add("doubleTapActionName");
-        }
-        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
-        {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            changed.Add("hiddenInCompactWidth");
-        }
-        if (old is null || old.FillLight != FillLight)
-        {
-            native.FillLight = FillLight;
-            changed.Add("fillLight");
-        }
-        if (old is null || old.FillDark != FillDark)
-        {
-            native.FillDark = FillDark;
-            changed.Add("fillDark");
-        }
-        if (old is null || old.BorderLight != BorderLight)
-        {
-            native.BorderLight = BorderLight;
-            changed.Add("borderLight");
-        }
-        if (old is null || old.BorderDark != BorderDark)
-        {
-            native.BorderDark = BorderDark;
-            changed.Add("borderDark");
-        }
-        if (old is null || old.BorderWidth != BorderWidth)
-        {
-            native.BorderWidth = BorderWidth;
-            changed.Add("borderWidth");
-        }
-        if (old is null || old.CornerRadius != CornerRadius)
-        {
-            native.CornerRadius = CornerRadius;
-            changed.Add("cornerRadius");
-        }
-        if (old is null || old.Corners != Corners)
-        {
-            native.Corners = Corners;
-            changed.Add("corners");
-        }
-        if (old is null || old.ShadowColorLight != ShadowColorLight)
-        {
-            native.ShadowColorLight = ShadowColorLight;
-            changed.Add("shadowColorLight");
-        }
-        if (old is null || old.ShadowColorDark != ShadowColorDark)
-        {
-            native.ShadowColorDark = ShadowColorDark;
-            changed.Add("shadowColorDark");
-        }
-        if (old is null || old.ShadowRadius != ShadowRadius)
-        {
-            native.ShadowRadius = ShadowRadius;
-            changed.Add("shadowRadius");
-        }
-        if (old is null || old.ShadowOpacity != ShadowOpacity)
-        {
-            native.ShadowOpacity = ShadowOpacity;
-            changed.Add("shadowOpacity");
-        }
-        if (old is null || old.ShadowX != ShadowX)
-        {
-            native.ShadowX = ShadowX;
-            changed.Add("shadowX");
-        }
-        if (old is null || old.ShadowY != ShadowY)
-        {
-            native.ShadowY = ShadowY;
-            changed.Add("shadowY");
-        }
-        if (old is null || old.PaddingTop != PaddingTop)
-        {
-            native.PaddingTop = PaddingTop;
-            changed.Add("paddingTop");
-        }
-        if (old is null || old.PaddingLeading != PaddingLeading)
-        {
-            native.PaddingLeading = PaddingLeading;
-            changed.Add("paddingLeading");
-        }
-        if (old is null || old.PaddingBottom != PaddingBottom)
-        {
-            native.PaddingBottom = PaddingBottom;
-            changed.Add("paddingBottom");
-        }
-        if (old is null || old.PaddingTrailing != PaddingTrailing)
-        {
-            native.PaddingTrailing = PaddingTrailing;
-            changed.Add("paddingTrailing");
-        }
-        if (old is null || old.MinHeight != MinHeight)
-        {
-            native.MinHeight = MinHeight;
-            changed.Add("minHeight");
-        }
-        if (old is null || old.FlexibleWidth != FlexibleWidth)
-        {
-            native.FlexibleWidth = FlexibleWidth;
-            changed.Add("flexibleWidth");
-        }
-        if (old is null || old.FrameAlignment != FrameAlignment)
-        {
-            native.FrameAlignment = FrameAlignment;
-            changed.Add("frameAlignment");
-        }
-        if (old is null || old.MaxWidth != MaxWidth)
-        {
-            native.MaxWidth = MaxWidth;
-            changed.Add("maxWidth");
-        }
-        if (old is null || old.FlexibleHeight != FlexibleHeight)
-        {
-            native.FlexibleHeight = FlexibleHeight;
-            changed.Add("flexibleHeight");
-        }
-        if (old is null || old.ForegroundLight != ForegroundLight)
-        {
-            native.ForegroundLight = ForegroundLight;
-            changed.Add("foregroundLight");
-        }
-        if (old is null || old.ForegroundDark != ForegroundDark)
-        {
-            native.ForegroundDark = ForegroundDark;
-            changed.Add("foregroundDark");
-        }
-        if (old is null || old.DisabledFillLight != DisabledFillLight)
-        {
-            native.DisabledFillLight = DisabledFillLight;
-            changed.Add("disabledFillLight");
-        }
-        if (old is null || old.DisabledFillDark != DisabledFillDark)
-        {
-            native.DisabledFillDark = DisabledFillDark;
-            changed.Add("disabledFillDark");
-        }
-        if (old is null || old.DisabledBorderLight != DisabledBorderLight)
-        {
-            native.DisabledBorderLight = DisabledBorderLight;
-            changed.Add("disabledBorderLight");
-        }
-        if (old is null || old.DisabledBorderDark != DisabledBorderDark)
-        {
-            native.DisabledBorderDark = DisabledBorderDark;
-            changed.Add("disabledBorderDark");
-        }
-        if (old is null || old.DisabledForegroundLight != DisabledForegroundLight)
-        {
-            native.DisabledForegroundLight = DisabledForegroundLight;
-            changed.Add("disabledForegroundLight");
-        }
-        if (old is null || old.DisabledForegroundDark != DisabledForegroundDark)
-        {
-            native.DisabledForegroundDark = DisabledForegroundDark;
-            changed.Add("disabledForegroundDark");
-        }
-        if (old is null || old.DisabledOpacity != DisabledOpacity)
-        {
-            native.DisabledOpacity = DisabledOpacity;
-            changed.Add("disabledOpacity");
-        }
-        if (old is null || old.PressedOpacity != PressedOpacity)
-        {
-            native.PressedOpacity = PressedOpacity;
-            changed.Add("pressedOpacity");
-        }
-        if (old is null || old.FontSize != FontSize)
-        {
-            native.FontSize = FontSize;
-            changed.Add("fontSize");
-        }
-        if (old is null || old.FontWeight != FontWeight)
-        {
-            native.FontWeight = FontWeight;
-            changed.Add("fontWeight");
-        }
-        if (old is null || old.FontHeading != FontHeading)
-        {
-            native.FontHeading = FontHeading;
-            changed.Add("fontHeading");
-        }
-    }
-
-    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
-    {
-        ((NXTActionButton)node).Modifiers = modifiers;
-        return true;
-    }
-
-}
-
 public sealed class NavigationStack : Element
 {
     public NavigationStack(string key) : base(key) { }
@@ -6112,7 +4537,6 @@ public sealed class NavigationStack : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.NavigationStackAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.NavigationStackSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.NavigationStackSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.NavigationStackOpacity;
     public bool SystemFont { get; init; } = NextDefaults.NavigationStackSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.NavigationStackLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.NavigationStackFixedWidth;
@@ -6188,11 +4612,6 @@ public sealed class NavigationStack : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -6259,7 +4678,6 @@ public sealed class Tabs : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.TabsAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.TabsSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.TabsSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.TabsOpacity;
     public bool SystemFont { get; init; } = NextDefaults.TabsSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.TabsLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.TabsFixedWidth;
@@ -6344,11 +4762,6 @@ public sealed class Tabs : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -6414,7 +4827,6 @@ public sealed class Tab : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.TabAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.TabSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.TabSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.TabOpacity;
     public bool SystemFont { get; init; } = NextDefaults.TabSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.TabLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.TabFixedWidth;
@@ -6506,11 +4918,6 @@ public sealed class Tab : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -6596,7 +5003,6 @@ public sealed class SplitView : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.SplitViewAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SplitViewSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SplitViewSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.SplitViewOpacity;
     public bool SystemFont { get; init; } = NextDefaults.SplitViewSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.SplitViewLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SplitViewFixedWidth;
@@ -6731,11 +5137,6 @@ public sealed class SplitView : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -6812,7 +5213,6 @@ public sealed class Theme : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.ThemeAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ThemeSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ThemeSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.ThemeOpacity;
     public bool SystemFont { get; init; } = NextDefaults.ThemeSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ThemeLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ThemeFixedWidth;
@@ -6963,11 +5363,6 @@ public sealed class Theme : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -7016,210 +5411,6 @@ public sealed class Theme : Element
 
 }
 
-public sealed class StyledText : Element
-{
-    public StyledText(string key) : base(key) { }
-
-    public string Value { get; init; } = NextDefaults.StyledTextValue;
-    public double Size { get; init; } = NextDefaults.StyledTextSize;
-    public double Weight { get; init; } = NextDefaults.StyledTextWeight;
-    /// <summary>
-    /// The line height as a multiple of the font size (the source LineHeight). It sets the height of
-    /// every line, the first line too. 0 keeps the font's line height. It applies only when Size is
-    /// set.
-    /// </summary>
-    public double LineHeight { get; init; } = NextDefaults.StyledTextLineHeight;
-    public string FontName { get; init; } = NextDefaults.StyledTextFontName;
-    public string ColorLight { get; init; } = NextDefaults.StyledTextColorLight;
-    public string ColorDark { get; init; } = NextDefaults.StyledTextColorDark;
-    public bool Heading { get; init; } = NextDefaults.StyledTextHeading;
-    public bool Scaled { get; init; } = NextDefaults.StyledTextScaled;
-    public bool Strikethrough { get; init; } = NextDefaults.StyledTextStrikethrough;
-    public bool Underline { get; init; } = NextDefaults.StyledTextUnderline;
-    public double LineLimit { get; init; } = NextDefaults.StyledTextLineLimit;
-    public string AccessibilityText { get; init; } = NextDefaults.StyledTextAccessibilityText;
-    public bool AccessibilitySelected { get; init; } = NextDefaults.StyledTextAccessibilitySelected;
-    public bool AccessibilityHidden { get; init; } = NextDefaults.StyledTextAccessibilityHidden;
-    public string SpeechLanguage { get; init; } = NextDefaults.StyledTextSpeechLanguage;
-    public string Announcement { get; init; } = NextDefaults.StyledTextAnnouncement;
-    public double AnnouncementRequest { get; init; } = NextDefaults.StyledTextAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.StyledTextSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.StyledTextSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.StyledTextOpacity;
-    public bool SystemFont { get; init; } = NextDefaults.StyledTextSystemFont;
-    public double LayoutPriority { get; init; } = NextDefaults.StyledTextLayoutPriority;
-    public bool FixedWidth { get; init; } = NextDefaults.StyledTextFixedWidth;
-    public bool RowBackgroundHidden { get; init; } = NextDefaults.StyledTextRowBackgroundHidden;
-    public bool DoubleTapEnabled { get; init; } = NextDefaults.StyledTextDoubleTapEnabled;
-    public string DoubleTapActionName { get; init; } = NextDefaults.StyledTextDoubleTapActionName;
-    public bool HiddenInCompactWidth { get; init; } = NextDefaults.StyledTextHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
-    public System.Action<string>? DoubleTapped { get; init; }
-
-    internal override NXTNode CreateNode() => NXTFactory.StyledText(Key);
-
-    internal override void Attach(NXTNode node, Mounted mounted)
-    {
-        var native = (NXTStyledText)node;
-        var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((StyledText)current.Element).SwipeSelected?.Invoke(value)));
-        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((StyledText)current.Element).DoubleTapped?.Invoke(value)));
-    }
-
-    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
-    {
-        var native = (NXTStyledText)node;
-        var old = previous as StyledText;
-        if (old is null || old.Value != Value)
-        {
-            native.Value = Value;
-            changed.Add("value");
-        }
-        if (old is null || old.Size != Size)
-        {
-            native.Size = Size;
-            changed.Add("size");
-        }
-        if (old is null || old.Weight != Weight)
-        {
-            native.Weight = Weight;
-            changed.Add("weight");
-        }
-        if (old is null || old.LineHeight != LineHeight)
-        {
-            native.LineHeight = LineHeight;
-            changed.Add("lineHeight");
-        }
-        if (old is null || old.FontName != FontName)
-        {
-            native.FontName = FontName;
-            changed.Add("fontName");
-        }
-        if (old is null || old.ColorLight != ColorLight)
-        {
-            native.ColorLight = ColorLight;
-            changed.Add("colorLight");
-        }
-        if (old is null || old.ColorDark != ColorDark)
-        {
-            native.ColorDark = ColorDark;
-            changed.Add("colorDark");
-        }
-        if (old is null || old.Heading != Heading)
-        {
-            native.Heading = Heading;
-            changed.Add("heading");
-        }
-        if (old is null || old.Scaled != Scaled)
-        {
-            native.Scaled = Scaled;
-            changed.Add("scaled");
-        }
-        if (old is null || old.Strikethrough != Strikethrough)
-        {
-            native.Strikethrough = Strikethrough;
-            changed.Add("strikethrough");
-        }
-        if (old is null || old.Underline != Underline)
-        {
-            native.Underline = Underline;
-            changed.Add("underline");
-        }
-        if (old is null || old.LineLimit != LineLimit)
-        {
-            native.LineLimit = LineLimit;
-            changed.Add("lineLimit");
-        }
-        if (old is null || old.AccessibilityText != AccessibilityText)
-        {
-            native.AccessibilityText = AccessibilityText;
-            changed.Add("accessibilityText");
-        }
-        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
-        {
-            native.AccessibilitySelected = AccessibilitySelected;
-            changed.Add("accessibilitySelected");
-        }
-        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
-        {
-            native.AccessibilityHidden = AccessibilityHidden;
-            changed.Add("accessibilityHidden");
-        }
-        if (old is null || old.SpeechLanguage != SpeechLanguage)
-        {
-            native.SpeechLanguage = SpeechLanguage;
-            changed.Add("speechLanguage");
-        }
-        if (old is null || old.Announcement != Announcement)
-        {
-            native.Announcement = Announcement;
-            changed.Add("announcement");
-        }
-        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
-        {
-            native.AnnouncementRequest = AnnouncementRequest;
-            changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
-        if (old is null || old.SystemFont != SystemFont)
-        {
-            native.SystemFont = SystemFont;
-            changed.Add("systemFont");
-        }
-        if (old is null || old.LayoutPriority != LayoutPriority)
-        {
-            native.LayoutPriority = LayoutPriority;
-            changed.Add("layoutPriority");
-        }
-        if (old is null || old.FixedWidth != FixedWidth)
-        {
-            native.FixedWidth = FixedWidth;
-            changed.Add("fixedWidth");
-        }
-        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
-        {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            changed.Add("rowBackgroundHidden");
-        }
-        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
-        {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            changed.Add("doubleTapEnabled");
-        }
-        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
-        {
-            native.DoubleTapActionName = DoubleTapActionName;
-            changed.Add("doubleTapActionName");
-        }
-        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
-        {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            changed.Add("hiddenInCompactWidth");
-        }
-    }
-
-    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
-    {
-        ((NXTStyledText)node).Modifiers = modifiers;
-        return true;
-    }
-
-}
-
 public sealed class Gauge : Element
 {
     public Gauge(string key) : base(key) { }
@@ -7242,7 +5433,6 @@ public sealed class Gauge : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.GaugeAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.GaugeSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.GaugeSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.GaugeOpacity;
     public bool SystemFont { get; init; } = NextDefaults.GaugeSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.GaugeLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.GaugeFixedWidth;
@@ -7357,11 +5547,6 @@ public sealed class Gauge : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -7427,7 +5612,6 @@ public sealed class ByteImage : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.ByteImageAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ByteImageSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ByteImageSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.ByteImageOpacity;
     public bool SystemFont { get; init; } = NextDefaults.ByteImageSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ByteImageLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ByteImageFixedWidth;
@@ -7532,11 +5716,6 @@ public sealed class ByteImage : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -7597,7 +5776,6 @@ public sealed class Sheet : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.SheetAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SheetSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SheetSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.SheetOpacity;
     public bool SystemFont { get; init; } = NextDefaults.SheetSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.SheetLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SheetFixedWidth;
@@ -7605,28 +5783,6 @@ public sealed class Sheet : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.SheetDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.SheetDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.SheetHiddenInCompactWidth;
-    public string FillLight { get; init; } = NextDefaults.SheetFillLight;
-    public string FillDark { get; init; } = NextDefaults.SheetFillDark;
-    public string BorderLight { get; init; } = NextDefaults.SheetBorderLight;
-    public string BorderDark { get; init; } = NextDefaults.SheetBorderDark;
-    public double BorderWidth { get; init; } = NextDefaults.SheetBorderWidth;
-    public double CornerRadius { get; init; } = NextDefaults.SheetCornerRadius;
-    public string Corners { get; init; } = NextDefaults.SheetCorners;
-    public string ShadowColorLight { get; init; } = NextDefaults.SheetShadowColorLight;
-    public string ShadowColorDark { get; init; } = NextDefaults.SheetShadowColorDark;
-    public double ShadowRadius { get; init; } = NextDefaults.SheetShadowRadius;
-    public double ShadowOpacity { get; init; } = NextDefaults.SheetShadowOpacity;
-    public double ShadowX { get; init; } = NextDefaults.SheetShadowX;
-    public double ShadowY { get; init; } = NextDefaults.SheetShadowY;
-    public double PaddingTop { get; init; } = NextDefaults.SheetPaddingTop;
-    public double PaddingLeading { get; init; } = NextDefaults.SheetPaddingLeading;
-    public double PaddingBottom { get; init; } = NextDefaults.SheetPaddingBottom;
-    public double PaddingTrailing { get; init; } = NextDefaults.SheetPaddingTrailing;
-    public double MinHeight { get; init; } = NextDefaults.SheetMinHeight;
-    public bool FlexibleWidth { get; init; } = NextDefaults.SheetFlexibleWidth;
-    public string FrameAlignment { get; init; } = NextDefaults.SheetFrameAlignment;
-    public double MaxWidth { get; init; } = NextDefaults.SheetMaxWidth;
-    public bool FlexibleHeight { get; init; } = NextDefaults.SheetFlexibleHeight;
     public System.Action<string>? Dismissed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -7705,11 +5861,6 @@ public sealed class Sheet : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -7745,116 +5896,6 @@ public sealed class Sheet : Element
             native.HiddenInCompactWidth = HiddenInCompactWidth;
             changed.Add("hiddenInCompactWidth");
         }
-        if (old is null || old.FillLight != FillLight)
-        {
-            native.FillLight = FillLight;
-            changed.Add("fillLight");
-        }
-        if (old is null || old.FillDark != FillDark)
-        {
-            native.FillDark = FillDark;
-            changed.Add("fillDark");
-        }
-        if (old is null || old.BorderLight != BorderLight)
-        {
-            native.BorderLight = BorderLight;
-            changed.Add("borderLight");
-        }
-        if (old is null || old.BorderDark != BorderDark)
-        {
-            native.BorderDark = BorderDark;
-            changed.Add("borderDark");
-        }
-        if (old is null || old.BorderWidth != BorderWidth)
-        {
-            native.BorderWidth = BorderWidth;
-            changed.Add("borderWidth");
-        }
-        if (old is null || old.CornerRadius != CornerRadius)
-        {
-            native.CornerRadius = CornerRadius;
-            changed.Add("cornerRadius");
-        }
-        if (old is null || old.Corners != Corners)
-        {
-            native.Corners = Corners;
-            changed.Add("corners");
-        }
-        if (old is null || old.ShadowColorLight != ShadowColorLight)
-        {
-            native.ShadowColorLight = ShadowColorLight;
-            changed.Add("shadowColorLight");
-        }
-        if (old is null || old.ShadowColorDark != ShadowColorDark)
-        {
-            native.ShadowColorDark = ShadowColorDark;
-            changed.Add("shadowColorDark");
-        }
-        if (old is null || old.ShadowRadius != ShadowRadius)
-        {
-            native.ShadowRadius = ShadowRadius;
-            changed.Add("shadowRadius");
-        }
-        if (old is null || old.ShadowOpacity != ShadowOpacity)
-        {
-            native.ShadowOpacity = ShadowOpacity;
-            changed.Add("shadowOpacity");
-        }
-        if (old is null || old.ShadowX != ShadowX)
-        {
-            native.ShadowX = ShadowX;
-            changed.Add("shadowX");
-        }
-        if (old is null || old.ShadowY != ShadowY)
-        {
-            native.ShadowY = ShadowY;
-            changed.Add("shadowY");
-        }
-        if (old is null || old.PaddingTop != PaddingTop)
-        {
-            native.PaddingTop = PaddingTop;
-            changed.Add("paddingTop");
-        }
-        if (old is null || old.PaddingLeading != PaddingLeading)
-        {
-            native.PaddingLeading = PaddingLeading;
-            changed.Add("paddingLeading");
-        }
-        if (old is null || old.PaddingBottom != PaddingBottom)
-        {
-            native.PaddingBottom = PaddingBottom;
-            changed.Add("paddingBottom");
-        }
-        if (old is null || old.PaddingTrailing != PaddingTrailing)
-        {
-            native.PaddingTrailing = PaddingTrailing;
-            changed.Add("paddingTrailing");
-        }
-        if (old is null || old.MinHeight != MinHeight)
-        {
-            native.MinHeight = MinHeight;
-            changed.Add("minHeight");
-        }
-        if (old is null || old.FlexibleWidth != FlexibleWidth)
-        {
-            native.FlexibleWidth = FlexibleWidth;
-            changed.Add("flexibleWidth");
-        }
-        if (old is null || old.FrameAlignment != FrameAlignment)
-        {
-            native.FrameAlignment = FrameAlignment;
-            changed.Add("frameAlignment");
-        }
-        if (old is null || old.MaxWidth != MaxWidth)
-        {
-            native.MaxWidth = MaxWidth;
-            changed.Add("maxWidth");
-        }
-        if (old is null || old.FlexibleHeight != FlexibleHeight)
-        {
-            native.FlexibleHeight = FlexibleHeight;
-            changed.Add("flexibleHeight");
-        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -7887,7 +5928,6 @@ public sealed class Cover : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.CoverAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.CoverSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.CoverSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.CoverOpacity;
     public bool SystemFont { get; init; } = NextDefaults.CoverSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.CoverLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.CoverFixedWidth;
@@ -7895,28 +5935,6 @@ public sealed class Cover : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.CoverDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.CoverDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.CoverHiddenInCompactWidth;
-    public string FillLight { get; init; } = NextDefaults.CoverFillLight;
-    public string FillDark { get; init; } = NextDefaults.CoverFillDark;
-    public string BorderLight { get; init; } = NextDefaults.CoverBorderLight;
-    public string BorderDark { get; init; } = NextDefaults.CoverBorderDark;
-    public double BorderWidth { get; init; } = NextDefaults.CoverBorderWidth;
-    public double CornerRadius { get; init; } = NextDefaults.CoverCornerRadius;
-    public string Corners { get; init; } = NextDefaults.CoverCorners;
-    public string ShadowColorLight { get; init; } = NextDefaults.CoverShadowColorLight;
-    public string ShadowColorDark { get; init; } = NextDefaults.CoverShadowColorDark;
-    public double ShadowRadius { get; init; } = NextDefaults.CoverShadowRadius;
-    public double ShadowOpacity { get; init; } = NextDefaults.CoverShadowOpacity;
-    public double ShadowX { get; init; } = NextDefaults.CoverShadowX;
-    public double ShadowY { get; init; } = NextDefaults.CoverShadowY;
-    public double PaddingTop { get; init; } = NextDefaults.CoverPaddingTop;
-    public double PaddingLeading { get; init; } = NextDefaults.CoverPaddingLeading;
-    public double PaddingBottom { get; init; } = NextDefaults.CoverPaddingBottom;
-    public double PaddingTrailing { get; init; } = NextDefaults.CoverPaddingTrailing;
-    public double MinHeight { get; init; } = NextDefaults.CoverMinHeight;
-    public bool FlexibleWidth { get; init; } = NextDefaults.CoverFlexibleWidth;
-    public string FrameAlignment { get; init; } = NextDefaults.CoverFrameAlignment;
-    public double MaxWidth { get; init; } = NextDefaults.CoverMaxWidth;
-    public bool FlexibleHeight { get; init; } = NextDefaults.CoverFlexibleHeight;
     public System.Action<string>? Dismissed { get; init; }
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -7985,11 +6003,6 @@ public sealed class Cover : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -8025,116 +6038,6 @@ public sealed class Cover : Element
             native.HiddenInCompactWidth = HiddenInCompactWidth;
             changed.Add("hiddenInCompactWidth");
         }
-        if (old is null || old.FillLight != FillLight)
-        {
-            native.FillLight = FillLight;
-            changed.Add("fillLight");
-        }
-        if (old is null || old.FillDark != FillDark)
-        {
-            native.FillDark = FillDark;
-            changed.Add("fillDark");
-        }
-        if (old is null || old.BorderLight != BorderLight)
-        {
-            native.BorderLight = BorderLight;
-            changed.Add("borderLight");
-        }
-        if (old is null || old.BorderDark != BorderDark)
-        {
-            native.BorderDark = BorderDark;
-            changed.Add("borderDark");
-        }
-        if (old is null || old.BorderWidth != BorderWidth)
-        {
-            native.BorderWidth = BorderWidth;
-            changed.Add("borderWidth");
-        }
-        if (old is null || old.CornerRadius != CornerRadius)
-        {
-            native.CornerRadius = CornerRadius;
-            changed.Add("cornerRadius");
-        }
-        if (old is null || old.Corners != Corners)
-        {
-            native.Corners = Corners;
-            changed.Add("corners");
-        }
-        if (old is null || old.ShadowColorLight != ShadowColorLight)
-        {
-            native.ShadowColorLight = ShadowColorLight;
-            changed.Add("shadowColorLight");
-        }
-        if (old is null || old.ShadowColorDark != ShadowColorDark)
-        {
-            native.ShadowColorDark = ShadowColorDark;
-            changed.Add("shadowColorDark");
-        }
-        if (old is null || old.ShadowRadius != ShadowRadius)
-        {
-            native.ShadowRadius = ShadowRadius;
-            changed.Add("shadowRadius");
-        }
-        if (old is null || old.ShadowOpacity != ShadowOpacity)
-        {
-            native.ShadowOpacity = ShadowOpacity;
-            changed.Add("shadowOpacity");
-        }
-        if (old is null || old.ShadowX != ShadowX)
-        {
-            native.ShadowX = ShadowX;
-            changed.Add("shadowX");
-        }
-        if (old is null || old.ShadowY != ShadowY)
-        {
-            native.ShadowY = ShadowY;
-            changed.Add("shadowY");
-        }
-        if (old is null || old.PaddingTop != PaddingTop)
-        {
-            native.PaddingTop = PaddingTop;
-            changed.Add("paddingTop");
-        }
-        if (old is null || old.PaddingLeading != PaddingLeading)
-        {
-            native.PaddingLeading = PaddingLeading;
-            changed.Add("paddingLeading");
-        }
-        if (old is null || old.PaddingBottom != PaddingBottom)
-        {
-            native.PaddingBottom = PaddingBottom;
-            changed.Add("paddingBottom");
-        }
-        if (old is null || old.PaddingTrailing != PaddingTrailing)
-        {
-            native.PaddingTrailing = PaddingTrailing;
-            changed.Add("paddingTrailing");
-        }
-        if (old is null || old.MinHeight != MinHeight)
-        {
-            native.MinHeight = MinHeight;
-            changed.Add("minHeight");
-        }
-        if (old is null || old.FlexibleWidth != FlexibleWidth)
-        {
-            native.FlexibleWidth = FlexibleWidth;
-            changed.Add("flexibleWidth");
-        }
-        if (old is null || old.FrameAlignment != FrameAlignment)
-        {
-            native.FrameAlignment = FrameAlignment;
-            changed.Add("frameAlignment");
-        }
-        if (old is null || old.MaxWidth != MaxWidth)
-        {
-            native.MaxWidth = MaxWidth;
-            changed.Add("maxWidth");
-        }
-        if (old is null || old.FlexibleHeight != FlexibleHeight)
-        {
-            native.FlexibleHeight = FlexibleHeight;
-            changed.Add("flexibleHeight");
-        }
     }
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
@@ -8167,7 +6070,6 @@ public sealed class ToolbarItem : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.ToolbarItemAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ToolbarItemSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ToolbarItemSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.ToolbarItemOpacity;
     public bool SystemFont { get; init; } = NextDefaults.ToolbarItemSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ToolbarItemLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ToolbarItemFixedWidth;
@@ -8239,11 +6141,6 @@ public sealed class ToolbarItem : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -8311,7 +6208,6 @@ public sealed class Toolbar : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.ToolbarAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ToolbarSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ToolbarSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.ToolbarOpacity;
     public bool SystemFont { get; init; } = NextDefaults.ToolbarSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ToolbarLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ToolbarFixedWidth;
@@ -8383,11 +6279,6 @@ public sealed class Toolbar : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -8436,426 +6327,6 @@ public sealed class Toolbar : Element
 
 }
 
-public sealed class Surface : Element
-{
-    public Surface(string key) : base(key) { }
-
-    public string Axis { get; init; } = NextDefaults.SurfaceAxis;
-    public double Spacing { get; init; } = NextDefaults.SurfaceSpacing;
-    /// <summary>
-    /// Horizontal alignment of children in a vertical Surface: leading (default), center or trailing. A
-    /// horizontal Surface ignores this value and centers its children vertically, as the 0.1.x
-    /// Views.HStack does.
-    /// </summary>
-    public string Alignment { get; init; } = NextDefaults.SurfaceAlignment;
-    public string Title { get; init; } = NextDefaults.SurfaceTitle;
-    public string AccessibilityText { get; init; } = NextDefaults.SurfaceAccessibilityText;
-    public bool AccessibilitySelected { get; init; } = NextDefaults.SurfaceAccessibilitySelected;
-    public bool AccessibilityHidden { get; init; } = NextDefaults.SurfaceAccessibilityHidden;
-    public string SpeechLanguage { get; init; } = NextDefaults.SurfaceSpeechLanguage;
-    public string Announcement { get; init; } = NextDefaults.SurfaceAnnouncement;
-    public double AnnouncementRequest { get; init; } = NextDefaults.SurfaceAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SurfaceSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SurfaceSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.SurfaceOpacity;
-    public bool SystemFont { get; init; } = NextDefaults.SurfaceSystemFont;
-    public double LayoutPriority { get; init; } = NextDefaults.SurfaceLayoutPriority;
-    public bool FixedWidth { get; init; } = NextDefaults.SurfaceFixedWidth;
-    public bool RowBackgroundHidden { get; init; } = NextDefaults.SurfaceRowBackgroundHidden;
-    public bool DoubleTapEnabled { get; init; } = NextDefaults.SurfaceDoubleTapEnabled;
-    public string DoubleTapActionName { get; init; } = NextDefaults.SurfaceDoubleTapActionName;
-    public bool HiddenInCompactWidth { get; init; } = NextDefaults.SurfaceHiddenInCompactWidth;
-    public string FillLight { get; init; } = NextDefaults.SurfaceFillLight;
-    public string FillDark { get; init; } = NextDefaults.SurfaceFillDark;
-    public string BorderLight { get; init; } = NextDefaults.SurfaceBorderLight;
-    public string BorderDark { get; init; } = NextDefaults.SurfaceBorderDark;
-    public double BorderWidth { get; init; } = NextDefaults.SurfaceBorderWidth;
-    public double CornerRadius { get; init; } = NextDefaults.SurfaceCornerRadius;
-    public string Corners { get; init; } = NextDefaults.SurfaceCorners;
-    public string ShadowColorLight { get; init; } = NextDefaults.SurfaceShadowColorLight;
-    public string ShadowColorDark { get; init; } = NextDefaults.SurfaceShadowColorDark;
-    public double ShadowRadius { get; init; } = NextDefaults.SurfaceShadowRadius;
-    public double ShadowOpacity { get; init; } = NextDefaults.SurfaceShadowOpacity;
-    public double ShadowX { get; init; } = NextDefaults.SurfaceShadowX;
-    public double ShadowY { get; init; } = NextDefaults.SurfaceShadowY;
-    public double PaddingTop { get; init; } = NextDefaults.SurfacePaddingTop;
-    public double PaddingLeading { get; init; } = NextDefaults.SurfacePaddingLeading;
-    public double PaddingBottom { get; init; } = NextDefaults.SurfacePaddingBottom;
-    public double PaddingTrailing { get; init; } = NextDefaults.SurfacePaddingTrailing;
-    public double MinHeight { get; init; } = NextDefaults.SurfaceMinHeight;
-    public bool FlexibleWidth { get; init; } = NextDefaults.SurfaceFlexibleWidth;
-    public string FrameAlignment { get; init; } = NextDefaults.SurfaceFrameAlignment;
-    public double MaxWidth { get; init; } = NextDefaults.SurfaceMaxWidth;
-    public bool FlexibleHeight { get; init; } = NextDefaults.SurfaceFlexibleHeight;
-    /// <summary>
-    /// Hides the tab bar while this page shows. By default it is hidden in every width. See
-    /// TabBarHiddenOnlyInCompactWidth.
-    /// </summary>
-    public bool TabBarHidden { get; init; } = NextDefaults.SurfaceTabBarHidden;
-    /// <summary>
-    /// With TabBarHidden: hide the tab bar only in a compact horizontal size class (iPhone, narrow iPad
-    /// window). In a regular width the tab bar stays. iOS only; no effect without TabBarHidden.
-    /// </summary>
-    public bool TabBarHiddenOnlyInCompactWidth { get; init; } = NextDefaults.SurfaceTabBarHiddenOnlyInCompactWidth;
-    public string NavigationBarBackgroundLight { get; init; } = NextDefaults.SurfaceNavigationBarBackgroundLight;
-    public string NavigationBarBackgroundDark { get; init; } = NextDefaults.SurfaceNavigationBarBackgroundDark;
-    public string NavigationBarColorScheme { get; init; } = NextDefaults.SurfaceNavigationBarColorScheme;
-    public string TabBarBackgroundLight { get; init; } = NextDefaults.SurfaceTabBarBackgroundLight;
-    public string TabBarBackgroundDark { get; init; } = NextDefaults.SurfaceTabBarBackgroundDark;
-    public string TabBarColorScheme { get; init; } = NextDefaults.SurfaceTabBarColorScheme;
-    public string NavigationSubtitle { get; init; } = NextDefaults.SurfaceNavigationSubtitle;
-    public bool SearchEnabled { get; init; } = NextDefaults.SurfaceSearchEnabled;
-    public string SearchText { get; init; } = NextDefaults.SurfaceSearchText;
-    public string SearchPrompt { get; init; } = NextDefaults.SurfaceSearchPrompt;
-    public SearchToken[] SearchTokens { get; init; } = NextDefaults.SurfaceSearchTokens;
-    public SearchToken[] SearchSuggestedTokens { get; init; } = NextDefaults.SurfaceSearchSuggestedTokens;
-    public string TitleDisplayMode { get; init; } = NextDefaults.SurfaceTitleDisplayMode;
-    public bool ThemedTitle { get; init; } = NextDefaults.SurfaceThemedTitle;
-    public string SearchPlacement { get; init; } = NextDefaults.SurfaceSearchPlacement;
-    public bool SearchKeepsToolbar { get; init; } = NextDefaults.SurfaceSearchKeepsToolbar;
-    public string ScrollDismissesKeyboard { get; init; } = NextDefaults.SurfaceScrollDismissesKeyboard;
-    public System.Action<string>? SwipeSelected { get; init; }
-    public System.Action<string>? DoubleTapped { get; init; }
-    public System.Action<string>? SearchChanged { get; init; }
-    public System.Action<string>? SearchTokensChanged { get; init; }
-    public Element[] Children { get; init; } = [];
-    internal override Element[] ChildElements => Children;
-
-    internal override NXTNode CreateNode() => NXTFactory.Surface(Key);
-
-    internal override void Attach(NXTNode node, Mounted mounted)
-    {
-        var native = (NXTSurface)node;
-        var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Surface)current.Element).SwipeSelected?.Invoke(value)));
-        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Surface)current.Element).DoubleTapped?.Invoke(value)));
-        native.SetSearchChanged(value => Mounted.Invoke(target, current => ((Surface)current.Element).SearchChanged?.Invoke(value)));
-        native.SetSearchTokensChanged(value => Mounted.Invoke(target, current => ((Surface)current.Element).SearchTokensChanged?.Invoke(value)));
-    }
-
-    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
-    {
-        var native = (NXTSurface)node;
-        var old = previous as Surface;
-        if (old is null || old.Axis != Axis)
-        {
-            native.Axis = Axis;
-            changed.Add("axis");
-        }
-        if (old is null || old.Spacing != Spacing)
-        {
-            native.Spacing = Spacing;
-            changed.Add("spacing");
-        }
-        if (old is null || old.Alignment != Alignment)
-        {
-            native.Alignment = Alignment;
-            changed.Add("alignment");
-        }
-        if (old is null || old.Title != Title)
-        {
-            native.Title = Title;
-            changed.Add("title");
-        }
-        if (old is null || old.AccessibilityText != AccessibilityText)
-        {
-            native.AccessibilityText = AccessibilityText;
-            changed.Add("accessibilityText");
-        }
-        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
-        {
-            native.AccessibilitySelected = AccessibilitySelected;
-            changed.Add("accessibilitySelected");
-        }
-        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
-        {
-            native.AccessibilityHidden = AccessibilityHidden;
-            changed.Add("accessibilityHidden");
-        }
-        if (old is null || old.SpeechLanguage != SpeechLanguage)
-        {
-            native.SpeechLanguage = SpeechLanguage;
-            changed.Add("speechLanguage");
-        }
-        if (old is null || old.Announcement != Announcement)
-        {
-            native.Announcement = Announcement;
-            changed.Add("announcement");
-        }
-        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
-        {
-            native.AnnouncementRequest = AnnouncementRequest;
-            changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
-        if (old is null || old.SystemFont != SystemFont)
-        {
-            native.SystemFont = SystemFont;
-            changed.Add("systemFont");
-        }
-        if (old is null || old.LayoutPriority != LayoutPriority)
-        {
-            native.LayoutPriority = LayoutPriority;
-            changed.Add("layoutPriority");
-        }
-        if (old is null || old.FixedWidth != FixedWidth)
-        {
-            native.FixedWidth = FixedWidth;
-            changed.Add("fixedWidth");
-        }
-        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
-        {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            changed.Add("rowBackgroundHidden");
-        }
-        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
-        {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            changed.Add("doubleTapEnabled");
-        }
-        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
-        {
-            native.DoubleTapActionName = DoubleTapActionName;
-            changed.Add("doubleTapActionName");
-        }
-        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
-        {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            changed.Add("hiddenInCompactWidth");
-        }
-        if (old is null || old.FillLight != FillLight)
-        {
-            native.FillLight = FillLight;
-            changed.Add("fillLight");
-        }
-        if (old is null || old.FillDark != FillDark)
-        {
-            native.FillDark = FillDark;
-            changed.Add("fillDark");
-        }
-        if (old is null || old.BorderLight != BorderLight)
-        {
-            native.BorderLight = BorderLight;
-            changed.Add("borderLight");
-        }
-        if (old is null || old.BorderDark != BorderDark)
-        {
-            native.BorderDark = BorderDark;
-            changed.Add("borderDark");
-        }
-        if (old is null || old.BorderWidth != BorderWidth)
-        {
-            native.BorderWidth = BorderWidth;
-            changed.Add("borderWidth");
-        }
-        if (old is null || old.CornerRadius != CornerRadius)
-        {
-            native.CornerRadius = CornerRadius;
-            changed.Add("cornerRadius");
-        }
-        if (old is null || old.Corners != Corners)
-        {
-            native.Corners = Corners;
-            changed.Add("corners");
-        }
-        if (old is null || old.ShadowColorLight != ShadowColorLight)
-        {
-            native.ShadowColorLight = ShadowColorLight;
-            changed.Add("shadowColorLight");
-        }
-        if (old is null || old.ShadowColorDark != ShadowColorDark)
-        {
-            native.ShadowColorDark = ShadowColorDark;
-            changed.Add("shadowColorDark");
-        }
-        if (old is null || old.ShadowRadius != ShadowRadius)
-        {
-            native.ShadowRadius = ShadowRadius;
-            changed.Add("shadowRadius");
-        }
-        if (old is null || old.ShadowOpacity != ShadowOpacity)
-        {
-            native.ShadowOpacity = ShadowOpacity;
-            changed.Add("shadowOpacity");
-        }
-        if (old is null || old.ShadowX != ShadowX)
-        {
-            native.ShadowX = ShadowX;
-            changed.Add("shadowX");
-        }
-        if (old is null || old.ShadowY != ShadowY)
-        {
-            native.ShadowY = ShadowY;
-            changed.Add("shadowY");
-        }
-        if (old is null || old.PaddingTop != PaddingTop)
-        {
-            native.PaddingTop = PaddingTop;
-            changed.Add("paddingTop");
-        }
-        if (old is null || old.PaddingLeading != PaddingLeading)
-        {
-            native.PaddingLeading = PaddingLeading;
-            changed.Add("paddingLeading");
-        }
-        if (old is null || old.PaddingBottom != PaddingBottom)
-        {
-            native.PaddingBottom = PaddingBottom;
-            changed.Add("paddingBottom");
-        }
-        if (old is null || old.PaddingTrailing != PaddingTrailing)
-        {
-            native.PaddingTrailing = PaddingTrailing;
-            changed.Add("paddingTrailing");
-        }
-        if (old is null || old.MinHeight != MinHeight)
-        {
-            native.MinHeight = MinHeight;
-            changed.Add("minHeight");
-        }
-        if (old is null || old.FlexibleWidth != FlexibleWidth)
-        {
-            native.FlexibleWidth = FlexibleWidth;
-            changed.Add("flexibleWidth");
-        }
-        if (old is null || old.FrameAlignment != FrameAlignment)
-        {
-            native.FrameAlignment = FrameAlignment;
-            changed.Add("frameAlignment");
-        }
-        if (old is null || old.MaxWidth != MaxWidth)
-        {
-            native.MaxWidth = MaxWidth;
-            changed.Add("maxWidth");
-        }
-        if (old is null || old.FlexibleHeight != FlexibleHeight)
-        {
-            native.FlexibleHeight = FlexibleHeight;
-            changed.Add("flexibleHeight");
-        }
-        if (old is null || old.TabBarHidden != TabBarHidden)
-        {
-            native.TabBarHidden = TabBarHidden;
-            changed.Add("tabBarHidden");
-        }
-        if (old is null || old.TabBarHiddenOnlyInCompactWidth != TabBarHiddenOnlyInCompactWidth)
-        {
-            native.TabBarHiddenOnlyInCompactWidth = TabBarHiddenOnlyInCompactWidth;
-            changed.Add("tabBarHiddenOnlyInCompactWidth");
-        }
-        if (old is null || old.NavigationBarBackgroundLight != NavigationBarBackgroundLight)
-        {
-            native.NavigationBarBackgroundLight = NavigationBarBackgroundLight;
-            changed.Add("navigationBarBackgroundLight");
-        }
-        if (old is null || old.NavigationBarBackgroundDark != NavigationBarBackgroundDark)
-        {
-            native.NavigationBarBackgroundDark = NavigationBarBackgroundDark;
-            changed.Add("navigationBarBackgroundDark");
-        }
-        if (old is null || old.NavigationBarColorScheme != NavigationBarColorScheme)
-        {
-            native.NavigationBarColorScheme = NavigationBarColorScheme;
-            changed.Add("navigationBarColorScheme");
-        }
-        if (old is null || old.TabBarBackgroundLight != TabBarBackgroundLight)
-        {
-            native.TabBarBackgroundLight = TabBarBackgroundLight;
-            changed.Add("tabBarBackgroundLight");
-        }
-        if (old is null || old.TabBarBackgroundDark != TabBarBackgroundDark)
-        {
-            native.TabBarBackgroundDark = TabBarBackgroundDark;
-            changed.Add("tabBarBackgroundDark");
-        }
-        if (old is null || old.TabBarColorScheme != TabBarColorScheme)
-        {
-            native.TabBarColorScheme = TabBarColorScheme;
-            changed.Add("tabBarColorScheme");
-        }
-        if (old is null || old.NavigationSubtitle != NavigationSubtitle)
-        {
-            native.NavigationSubtitle = NavigationSubtitle;
-            changed.Add("navigationSubtitle");
-        }
-        if (old is null || old.SearchEnabled != SearchEnabled)
-        {
-            native.SearchEnabled = SearchEnabled;
-            changed.Add("searchEnabled");
-        }
-        if (native.SearchText != SearchText)
-            native.SearchText = SearchText;
-        if (old is null || old.SearchText != SearchText)
-        {
-            changed.Add("searchText");
-        }
-        if (old is null || old.SearchPrompt != SearchPrompt)
-        {
-            native.SearchPrompt = SearchPrompt;
-            changed.Add("searchPrompt");
-        }
-        if (old is null || !old.SearchTokens.SequenceEqual(SearchTokens))
-        {
-            native.SearchTokens = System.Array.ConvertAll(SearchTokens, item => item.ToNative());
-            changed.Add("searchTokens");
-        }
-        if (old is null || !old.SearchSuggestedTokens.SequenceEqual(SearchSuggestedTokens))
-        {
-            native.SearchSuggestedTokens = System.Array.ConvertAll(SearchSuggestedTokens, item => item.ToNative());
-            changed.Add("searchSuggestedTokens");
-        }
-        if (old is null || old.TitleDisplayMode != TitleDisplayMode)
-        {
-            native.TitleDisplayMode = TitleDisplayMode;
-            changed.Add("titleDisplayMode");
-        }
-        if (old is null || old.ThemedTitle != ThemedTitle)
-        {
-            native.ThemedTitle = ThemedTitle;
-            changed.Add("themedTitle");
-        }
-        if (old is null || old.SearchPlacement != SearchPlacement)
-        {
-            native.SearchPlacement = SearchPlacement;
-            changed.Add("searchPlacement");
-        }
-        if (old is null || old.SearchKeepsToolbar != SearchKeepsToolbar)
-        {
-            native.SearchKeepsToolbar = SearchKeepsToolbar;
-            changed.Add("searchKeepsToolbar");
-        }
-        if (old is null || old.ScrollDismissesKeyboard != ScrollDismissesKeyboard)
-        {
-            native.ScrollDismissesKeyboard = ScrollDismissesKeyboard;
-            changed.Add("scrollDismissesKeyboard");
-        }
-    }
-
-    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
-        ((NXTSurface)node).SetChildren(children);
-
-    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
-    {
-        ((NXTSurface)node).Modifiers = modifiers;
-        return true;
-    }
-
-}
-
 public sealed class Circle : Element
 {
     public Circle(string key) : base(key) { }
@@ -8874,7 +6345,6 @@ public sealed class Circle : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.CircleAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.CircleSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.CircleSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.CircleOpacity;
     public bool SystemFont { get; init; } = NextDefaults.CircleSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.CircleLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.CircleFixedWidth;
@@ -8971,11 +6441,6 @@ public sealed class Circle : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -9040,7 +6505,6 @@ public sealed class VGrid : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.VGridAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.VGridSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.VGridSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.VGridOpacity;
     public bool SystemFont { get; init; } = NextDefaults.VGridSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.VGridLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.VGridFixedWidth;
@@ -9127,11 +6591,6 @@ public sealed class VGrid : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -9207,7 +6666,6 @@ public sealed class Scroll : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.ScrollAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ScrollSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ScrollSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.ScrollOpacity;
     public bool SystemFont { get; init; } = NextDefaults.ScrollSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ScrollLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ScrollFixedWidth;
@@ -9354,11 +6812,6 @@ public sealed class Scroll : Element
         {
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
-        }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -9521,7 +6974,6 @@ public sealed class ConfirmationDialog : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.ConfirmationDialogAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ConfirmationDialogSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ConfirmationDialogSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.ConfirmationDialogOpacity;
     public bool SystemFont { get; init; } = NextDefaults.ConfirmationDialogSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ConfirmationDialogLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ConfirmationDialogFixedWidth;
@@ -9618,11 +7070,6 @@ public sealed class ConfirmationDialog : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -9687,7 +7134,6 @@ public sealed class Alert : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.AlertAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.AlertSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.AlertSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.AlertOpacity;
     public bool SystemFont { get; init; } = NextDefaults.AlertSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.AlertLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.AlertFixedWidth;
@@ -9779,11 +7225,6 @@ public sealed class Alert : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -9848,7 +7289,6 @@ public sealed class Menu : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.MenuAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.MenuSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.MenuSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.MenuOpacity;
     public bool SystemFont { get; init; } = NextDefaults.MenuSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.MenuLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.MenuFixedWidth;
@@ -9935,11 +7375,6 @@ public sealed class Menu : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -10005,7 +7440,6 @@ public sealed class PhotosPicker : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.PhotosPickerAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.PhotosPickerSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.PhotosPickerSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.PhotosPickerOpacity;
     public bool SystemFont { get; init; } = NextDefaults.PhotosPickerSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.PhotosPickerLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.PhotosPickerFixedWidth;
@@ -10101,11 +7535,6 @@ public sealed class PhotosPicker : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -10167,7 +7596,6 @@ public sealed class FileImporter : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.FileImporterAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.FileImporterSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.FileImporterSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.FileImporterOpacity;
     public bool SystemFont { get; init; } = NextDefaults.FileImporterSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.FileImporterLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.FileImporterFixedWidth;
@@ -10263,11 +7691,6 @@ public sealed class FileImporter : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -10337,7 +7760,6 @@ public sealed class WebView : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.WebViewAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.WebViewSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.WebViewSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.WebViewOpacity;
     public bool SystemFont { get; init; } = NextDefaults.WebViewSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.WebViewLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.WebViewFixedWidth;
@@ -10453,11 +7875,6 @@ public sealed class WebView : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -10529,7 +7946,6 @@ public sealed class TextEditor : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.TextEditorAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.TextEditorSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.TextEditorSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.TextEditorOpacity;
     public bool SystemFont { get; init; } = NextDefaults.TextEditorSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.TextEditorLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.TextEditorFixedWidth;
@@ -10649,11 +8065,6 @@ public sealed class TextEditor : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -10713,7 +8124,6 @@ public sealed class HScroll : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.HScrollAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.HScrollSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.HScrollSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.HScrollOpacity;
     public bool SystemFont { get; init; } = NextDefaults.HScrollSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.HScrollLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.HScrollFixedWidth;
@@ -10790,11 +8200,6 @@ public sealed class HScroll : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -10856,7 +8261,6 @@ public sealed class FitStack : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.FitStackAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.FitStackSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.FitStackSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.FitStackOpacity;
     public bool SystemFont { get; init; } = NextDefaults.FitStackSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.FitStackLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.FitStackFixedWidth;
@@ -10927,11 +8331,6 @@ public sealed class FitStack : Element
         {
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
-        }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -11009,7 +8408,6 @@ public sealed class Toast : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.ToastAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ToastSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ToastSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.ToastOpacity;
     public bool SystemFont { get; init; } = NextDefaults.ToastSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ToastLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ToastFixedWidth;
@@ -11159,11 +8557,6 @@ public sealed class Toast : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -11233,7 +8626,6 @@ public sealed class BlockingOverlay : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.BlockingOverlayAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.BlockingOverlaySwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.BlockingOverlaySwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.BlockingOverlayOpacity;
     public bool SystemFont { get; init; } = NextDefaults.BlockingOverlaySystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.BlockingOverlayLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.BlockingOverlayFixedWidth;
@@ -11327,11 +8719,6 @@ public sealed class BlockingOverlay : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -11400,7 +8787,6 @@ public sealed class BottomInset : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.BottomInsetAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.BottomInsetSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.BottomInsetSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.BottomInsetOpacity;
     public bool SystemFont { get; init; } = NextDefaults.BottomInsetSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.BottomInsetLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.BottomInsetFixedWidth;
@@ -11487,11 +8873,6 @@ public sealed class BottomInset : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -11565,7 +8946,6 @@ public sealed class Waveform : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.WaveformAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.WaveformSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.WaveformSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.WaveformOpacity;
     public bool SystemFont { get; init; } = NextDefaults.WaveformSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.WaveformLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.WaveformFixedWidth;
@@ -11698,11 +9078,6 @@ public sealed class Waveform : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -11763,7 +9138,6 @@ public sealed class Flow : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.FlowAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.FlowSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.FlowSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.FlowOpacity;
     public bool SystemFont { get; init; } = NextDefaults.FlowSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.FlowLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.FlowFixedWidth;
@@ -11845,11 +9219,6 @@ public sealed class Flow : Element
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
         }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -11912,7 +9281,6 @@ public sealed class Divider : Element
     public double AnnouncementRequest { get; init; } = NextDefaults.DividerAnnouncementRequest;
     public SwipeAction[] SwipeActions { get; init; } = NextDefaults.DividerSwipeActions;
     public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.DividerSwipeAllowsFullSwipe;
-    public double Opacity { get; init; } = NextDefaults.DividerOpacity;
     public bool SystemFont { get; init; } = NextDefaults.DividerSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.DividerLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.DividerFixedWidth;
@@ -11986,11 +9354,6 @@ public sealed class Divider : Element
         {
             native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
             changed.Add("swipeAllowsFullSwipe");
-        }
-        if (old is null || old.Opacity != Opacity)
-        {
-            native.Opacity = Opacity;
-            changed.Add("opacity");
         }
         if (old is null || old.SystemFont != SystemFont)
         {

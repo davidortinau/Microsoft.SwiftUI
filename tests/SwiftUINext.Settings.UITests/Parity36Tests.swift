@@ -32,6 +32,43 @@ final class Parity36Tests: XCTestCase {
         let inner = app.staticTexts["o6.inner"].frame, outer = app.descendants(matching: .any)["o6.outer"].firstMatch.frame
         XCTAssertEqual(inner.height, 20.3, accuracy: 1, "O6 inner"); XCTAssertEqual(outer.height, 20.3, accuracy: 1, "O6 outer")
     }
+
+    // .36 onTapGesture probes T1-T4 (-NextScreen p36tap). The same taps as PlainProbeTests.test10TapGesture.
+    func test2TapGestureMatchesPlainSwiftUI() {
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p36tap"])
+        XCTAssertTrue(app.staticTexts["t.count"].waitForExistence(timeout: 15))
+        let results = NextTapProbe.run(app) { x, y in
+            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y)).tap()
+        }
+        for line in results { print("NEXT_TAP \(line)") }
+        XCTAssertEqual(results.map { $0.components(separatedBy: " = ")[1] }, NextTapProbe.expected)
+        shot("p36-tap")
+    }
+}
+
+/// A copy of PlainProbeTests TapProbe: the same taps at the same spots.
+enum NextTapProbe {
+    /// The plain SwiftUI values (PlainProbeTests.test10TapGesture), not values from Next.
+    static let expected = ["Taps: 1", "Taps: 2", "Taps: 12", "Taps: 112", "Taps: 1112", "Taps: 1112", "Taps: 11112"]
+
+    static func run(_ app: XCUIApplication, tapAt: (CGFloat, CGFloat) -> Void) -> [String] {
+        func value() -> String {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.8))
+            // SwiftUI Text("\(Int)") adds a grouping separator; compare the number only.
+            return app.staticTexts["t.count"].label.replacingOccurrences(of: ",", with: "")
+        }
+        var out: [String] = []
+        let t1 = app.staticTexts["t1.text"].frame, t2 = app.staticTexts["t2.text"].frame
+        let t3 = app.staticTexts["t3.text"].frame, t4 = app.staticTexts["t4.text"]
+        tapAt(t1.midX, t1.midY); out.append("T1 text = \(value())")
+        tapAt(t1.minX - 15, t1.midY); out.append("T1 padding (no content shape) = \(value())")
+        tapAt(t2.minX - 15, t2.midY); out.append("T2 padding (content shape) = \(value())")
+        app.buttons["t3.button"].tap(); out.append("T3 child button = \(value())")
+        tapAt(t3.maxX + 15, t3.midY); out.append("T3 container padding = \(value())")
+        t4.tap(); RunLoop.current.run(until: Date().addingTimeInterval(0.6)); out.append("T4 single tap on count 2 = \(value())")
+        t4.doubleTap(); out.append("T4 double tap = \(value())")
+        return out
+    }
 }
 
 enum NextOrderProbe {

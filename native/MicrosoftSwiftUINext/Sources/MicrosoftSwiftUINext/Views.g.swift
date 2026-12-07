@@ -118,7 +118,6 @@ public final class NXTMap: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -248,7 +247,6 @@ private struct NXTMapView: View {
 public final class NXTText: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var modifiers: [NXTModifier] = []
     @objc public var value: String = ""
-    @objc public var lineLimit: Double = 0.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -257,7 +255,6 @@ public final class NXTText: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -281,54 +278,6 @@ private struct NXTTextView: View {
     let model: NXTText
     var body: some View {
         Text(verbatim: model.value)
-            .lineLimit(nextLineLimit(model.lineLimit))
-            .truncationMode(.tail)
-            .accessibilityIdentifier(model.key)
-    }
-}
-
-@objc(NXTCaption)
-@Observable
-public final class NXTCaption: NXTNode, NextCommonModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var value: String = ""
-    @objc public var lineLimit: Double = 0.0
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var swipeActions: [NXTSwipeAction] = []
-    @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var swipeSelected: ((String) -> Void)?
-    @objc(setSwipeSelected:)
-    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
-        self.swipeSelected = handler
-    }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-}
-
-private struct NXTCaptionView: View {
-    let model: NXTCaption
-    var body: some View {
-        Text(verbatim: model.value)
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .lineLimit(nextLineLimit(model.lineLimit))
-            .truncationMode(.tail)
             .accessibilityIdentifier(model.key)
     }
 }
@@ -356,7 +305,6 @@ public final class NXTTextField: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -438,7 +386,6 @@ public final class NXTSecureField: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -518,7 +465,6 @@ public final class NXTLabeledContent: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -597,6 +543,8 @@ private struct NXTLabeledContentView: View {
 @Observable
 public final class NXTVStack: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var modifiers: [NXTModifier] = []
+    @objc public var alignment: String = "center"
+    @objc public var spacing: Double = .nan
     @objc public var identifier: String = ""
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
@@ -606,7 +554,6 @@ public final class NXTVStack: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -669,7 +616,7 @@ public final class NXTVStack: NXTNode, NextCommonModel, NXTModifiable {
 private struct NXTVStackView: View {
     let model: NXTVStack
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: nextEnumHorizontalAlignment(model.alignment), spacing: model.spacing.isNaN ? nil : model.spacing) {
             ForEach(model.children, id: \.key) { child in
                 nextRender(child)
             }
@@ -682,7 +629,8 @@ private struct NXTVStackView: View {
 @Observable
 public final class NXTHStack: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var modifiers: [NXTModifier] = []
-    @objc public var spacing: Double = -1.0
+    @objc public var alignment: String = "center"
+    @objc public var spacing: Double = .nan
     @objc public var identifier: String = ""
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
@@ -692,7 +640,6 @@ public final class NXTHStack: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -755,7 +702,7 @@ public final class NXTHStack: NXTNode, NextCommonModel, NXTModifiable {
 private struct NXTHStackView: View {
     let model: NXTHStack
     var body: some View {
-        HStack(spacing: model.spacing < 0 ? nil : model.spacing) {
+        HStack(alignment: nextEnumVerticalAlignment(model.alignment), spacing: model.spacing.isNaN ? nil : model.spacing) {
             ForEach(model.children, id: \.key) { child in
                 nextRender(child)
             }
@@ -776,7 +723,6 @@ public final class NXTSpacer: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -813,7 +759,6 @@ public final class NXTSymbol: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var size: Double = 0.0
     @objc public var weight: Double = 400.0
     @objc public var renderingMode: String = ""
-    @objc public var imageScale: String = ""
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -822,7 +767,6 @@ public final class NXTSymbol: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -859,7 +803,6 @@ private struct NXTSymbolView: View {
         Image(systemName: model.name)
             .symbolRenderingMode(renderingMode)
             .font(model.size > 0 ? .system(size: model.size, weight: nextFontWeight(model.weight)) : nil)
-            .nextImageScale(model.imageScale)
             .foregroundStyle(palette.color(model.colorLight, model.colorDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary))
     }
 }
@@ -879,7 +822,6 @@ public final class NXTList: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -988,7 +930,6 @@ private struct NXTListView: View {
                     nextRender(child).nextRow(rowColor, separator: model.rowSeparator, insets: rowInsets, child: child)
                 }
             }
-            .listStyle(.plain)
             .environment(\.nextScrollTo, NextScrollAction { id in proxy.scrollTo(id, anchor: .bottom) })
         }
         .accessibilityIdentifier(model.key)
@@ -1003,14 +944,11 @@ private struct NXTListView: View {
 
 @objc(NXTButton)
 @Observable
-public final class NXTButton: NXTNode, NextCommonModel, NextBoxModel, NextButtonBoxModel, NXTModifiable {
+public final class NXTButton: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var modifiers: [NXTModifier] = []
-    @objc public var style: String = "automatic"
+    @objc public var title: String = ""
+    @objc public var systemImage: String = ""
     @objc public var role: String = ""
-    @objc public var tintLight: String = ""
-    @objc public var tintDark: String = ""
-    @objc public var isEnabled: Bool = true
-    @objc public var borderRadius: Double = -1.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -1019,7 +957,6 @@ public final class NXTButton: NXTNode, NextCommonModel, NextBoxModel, NextButton
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -1027,41 +964,6 @@ public final class NXTButton: NXTNode, NextCommonModel, NextBoxModel, NextButton
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @objc public var fillLight: String = ""
-    @objc public var fillDark: String = ""
-    @objc public var borderLight: String = ""
-    @objc public var borderDark: String = ""
-    @objc public var borderWidth: Double = 0.0
-    @objc public var cornerRadius: Double = 0.0
-    @objc public var corners: String = ""
-    @objc public var shadowColorLight: String = ""
-    @objc public var shadowColorDark: String = ""
-    @objc public var shadowRadius: Double = 0.0
-    @objc public var shadowOpacity: Double = 1.0
-    @objc public var shadowX: Double = 0.0
-    @objc public var shadowY: Double = 0.0
-    @objc public var paddingTop: Double = 0.0
-    @objc public var paddingLeading: Double = 0.0
-    @objc public var paddingBottom: Double = 0.0
-    @objc public var paddingTrailing: Double = 0.0
-    @objc public var minHeight: Double = 0.0
-    @objc public var flexibleWidth: Bool = false
-    @objc public var frameAlignment: String = "leading"
-    @objc public var maxWidth: Double = 0.0
-    @objc public var flexibleHeight: Bool = false
-    @objc public var foregroundLight: String = ""
-    @objc public var foregroundDark: String = ""
-    @objc public var disabledFillLight: String = ""
-    @objc public var disabledFillDark: String = ""
-    @objc public var disabledBorderLight: String = ""
-    @objc public var disabledBorderDark: String = ""
-    @objc public var disabledForegroundLight: String = ""
-    @objc public var disabledForegroundDark: String = ""
-    @objc public var disabledOpacity: Double = 1.0
-    @objc public var pressedOpacity: Double = 0.85
-    @objc public var fontSize: Double = 0.0
-    @objc public var fontWeight: Double = 0.0
-    @objc public var fontHeading: Bool = false
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
     public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
@@ -1122,20 +1024,23 @@ public final class NXTButton: NXTNode, NextCommonModel, NextBoxModel, NextButton
 
 private struct NXTButtonView: View {
     let model: NXTButton
-    @Environment(\.nextPalette) private var palette
-    @Environment(\.colorScheme) private var scheme
-    var body: some View {
-        Button(role: nextButtonRole(model.role)) {
-            model.action?()
-        } label: {
-            ForEach(model.children, id: \.key) { child in
-                nextRender(child)
+    @ViewBuilder private var button: some View {
+        if !model.children.isEmpty {
+            Button(role: nextButtonRole(model.role)) {
+                model.action?()
+            } label: {
+                ForEach(model.children, id: \.key) { child in
+                    nextRender(child)
+                }
             }
+        } else if model.systemImage.isEmpty {
+            Button(model.title, role: nextButtonRole(model.role)) { model.action?() }
+        } else {
+            Button(model.title, systemImage: model.systemImage, role: nextButtonRole(model.role)) { model.action?() }
         }
-        .nextButtonStyle(model.style, box: model)
-        .nextBorderRadius(model.borderRadius)
-        .nextTint(palette.color(model.tintLight, model.tintDark, scheme))
-        .disabled(!model.isEnabled)
+    }
+    var body: some View {
+        button
         .accessibilityIdentifier(model.key)
     }
 }
@@ -1153,7 +1058,6 @@ public final class NXTNavigation: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -1244,137 +1148,6 @@ private struct NXTNavigationView: View {
     }
 }
 
-@objc(NXTPage)
-@Observable
-public final class NXTPage: NXTNode, NextCommonModel, NextRowsModel, NextPageModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var title: String = ""
-    @objc public var backgroundLight: String = ""
-    @objc public var backgroundDark: String = ""
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var swipeActions: [NXTSwipeAction] = []
-    @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @objc public var rowBackgroundLight: String = ""
-    @objc public var rowBackgroundDark: String = ""
-    @objc public var rowSeparator: String = ""
-    @objc public var rowInsetTop: Double = -1.0
-    @objc public var rowInsetLeading: Double = -1.0
-    @objc public var rowInsetBottom: Double = -1.0
-    @objc public var rowInsetTrailing: Double = -1.0
-    @objc public var tabBarHidden: Bool = false
-    @objc public var tabBarHiddenOnlyInCompactWidth: Bool = false
-    @objc public var navigationBarBackgroundLight: String = ""
-    @objc public var navigationBarBackgroundDark: String = ""
-    @objc public var navigationBarColorScheme: String = ""
-    @objc public var tabBarBackgroundLight: String = ""
-    @objc public var tabBarBackgroundDark: String = ""
-    @objc public var tabBarColorScheme: String = ""
-    @objc public var navigationSubtitle: String = ""
-    @objc public var searchEnabled: Bool = false
-    @objc public var searchText: String = ""
-    @objc public var searchPrompt: String = ""
-    @objc public var searchTokens: [NXTSearchToken] = []
-    @objc public var searchSuggestedTokens: [NXTSearchToken] = []
-    @objc public var titleDisplayMode: String = ""
-    @objc public var themedTitle: Bool = false
-    @objc public var searchPlacement: String = ""
-    @objc public var searchKeepsToolbar: Bool = false
-    @objc public var scrollDismissesKeyboard: String = ""
-    @ObservationIgnored var swipeSelected: ((String) -> Void)?
-    @objc(setSwipeSelected:)
-    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
-        self.swipeSelected = handler
-    }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-    @ObservationIgnored var searchChanged: ((String) -> Void)?
-    @objc(setSearchChanged:)
-    public func setSearchChanged(_ handler: @escaping (String) -> Void) {
-        self.searchChanged = handler
-    }
-    @ObservationIgnored var searchTokensChanged: ((String) -> Void)?
-    @objc(setSearchTokensChanged:)
-    public func setSearchTokensChanged(_ handler: @escaping (String) -> Void) {
-        self.searchTokensChanged = handler
-    }
-    public private(set) var children: [NXTNode] = []
-
-    @objc(addChild:)
-    public func addChild(_ child: NXTNode) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: addChild must run on the main thread")
-            return false
-        }
-        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
-            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
-            return false
-        }
-        children.append(child)
-        return true
-    }
-
-    @objc(setChildren:)
-    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: setChildren must run on the main thread")
-            return false
-        }
-        guard !newChildren.contains(where: { $0 === self }),
-              Set(newChildren.map(\.key)).count == newChildren.count else {
-            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
-            return false
-        }
-        children = newChildren
-        return true
-    }
-
-    @objc(clearChildren)
-    public func clearChildren() -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: clearChildren must run on the main thread")
-            return false
-        }
-        children.removeAll()
-        return true
-    }
-}
-
-private struct NXTPageView: View {
-    let model: NXTPage
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.nextPalette) private var palette
-    private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) }
-    var body: some View {
-        List {
-            ForEach(model.children, id: \.key) { child in
-                nextRender(child).nextRow(rowColor, separator: model.rowSeparator, child: child)
-            }
-        }
-        .navigationTitle(model.title)
-        .accessibilityIdentifier(model.key)
-        .nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))
-        .environment(\.nextRowBackground, rowColor)
-        .environment(\.nextRowSeparator, model.rowSeparator)
-        .nextPage(model, title: model.title)
-    }
-}
-
 @objc(NXTForm)
 @Observable
 public final class NXTForm: NXTNode, NextCommonModel, NextRowsModel, NextPageModel, NXTModifiable {
@@ -1392,7 +1165,6 @@ public final class NXTForm: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -1540,7 +1312,6 @@ public final class NXTSection: NXTNode, NextCommonModel, NextRowsModel, NXTModif
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -1654,7 +1425,6 @@ public final class NXTToggle: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -1715,7 +1485,6 @@ public final class NXTSlider: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -1788,7 +1557,6 @@ public final class NXTPicker: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -1875,7 +1643,6 @@ public final class NXTProgress: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -1928,130 +1695,6 @@ private struct NXTProgressView: View {
     }
 }
 
-@objc(NXTActionButton)
-@Observable
-public final class NXTActionButton: NXTNode, NextCommonModel, NextBoxModel, NextButtonBoxModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var title: String = ""
-    @objc public var symbol: String = ""
-    @objc public var isEnabled: Bool = true
-    @objc public var style: String = "automatic"
-    @objc public var role: String = ""
-    @objc public var tintLight: String = ""
-    @objc public var tintDark: String = ""
-    @objc public var controlSize: String = "regular"
-    @objc public var fullWidth: Bool = false
-    @objc public var borderRadius: Double = -1.0
-    @objc public var iconSpacing: Double = -1.0
-    @objc public var lineLimit: Double = 0.0
-    @objc public var lineHeight: Double = 0.0
-    @objc public var imageScale: String = ""
-    @objc public var badgeCount: Double = 0.0
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var swipeActions: [NXTSwipeAction] = []
-    @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @objc public var fillLight: String = ""
-    @objc public var fillDark: String = ""
-    @objc public var borderLight: String = ""
-    @objc public var borderDark: String = ""
-    @objc public var borderWidth: Double = 0.0
-    @objc public var cornerRadius: Double = 0.0
-    @objc public var corners: String = ""
-    @objc public var shadowColorLight: String = ""
-    @objc public var shadowColorDark: String = ""
-    @objc public var shadowRadius: Double = 0.0
-    @objc public var shadowOpacity: Double = 1.0
-    @objc public var shadowX: Double = 0.0
-    @objc public var shadowY: Double = 0.0
-    @objc public var paddingTop: Double = 0.0
-    @objc public var paddingLeading: Double = 0.0
-    @objc public var paddingBottom: Double = 0.0
-    @objc public var paddingTrailing: Double = 0.0
-    @objc public var minHeight: Double = 0.0
-    @objc public var flexibleWidth: Bool = false
-    @objc public var frameAlignment: String = "leading"
-    @objc public var maxWidth: Double = 0.0
-    @objc public var flexibleHeight: Bool = false
-    @objc public var foregroundLight: String = ""
-    @objc public var foregroundDark: String = ""
-    @objc public var disabledFillLight: String = ""
-    @objc public var disabledFillDark: String = ""
-    @objc public var disabledBorderLight: String = ""
-    @objc public var disabledBorderDark: String = ""
-    @objc public var disabledForegroundLight: String = ""
-    @objc public var disabledForegroundDark: String = ""
-    @objc public var disabledOpacity: Double = 1.0
-    @objc public var pressedOpacity: Double = 0.85
-    @objc public var fontSize: Double = 0.0
-    @objc public var fontWeight: Double = 0.0
-    @objc public var fontHeading: Bool = false
-    @ObservationIgnored var swipeSelected: ((String) -> Void)?
-    @objc(setSwipeSelected:)
-    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
-        self.swipeSelected = handler
-    }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-    @ObservationIgnored var action: (() -> Void)?
-
-    @objc(setAction:)
-    public func setAction(_ action: @escaping () -> Void) {
-        self.action = action
-    }
-}
-
-private struct NXTActionButtonView: View {
-    let model: NXTActionButton
-    @Environment(\.nextPalette) private var palette
-    @Environment(\.colorScheme) private var scheme
-    var body: some View {
-        Button(role: nextButtonRole(model.role)) {
-            model.action?()
-        } label: {
-            Group {
-                if model.symbol.isEmpty {
-                    Text(model.title)
-                } else if model.title.isEmpty && !model.accessibilityText.isEmpty {
-                    // Icon-only: the toolbar and VoiceOver read the accessibility text, not the symbol name.
-                    Label(model.accessibilityText, systemImage: model.symbol).labelStyle(.iconOnly)
-                } else {
-                    Label(model.title, systemImage: model.symbol).nextIconSpacing(model.iconSpacing, style: model.style)
-                }
-            }
-            .nextImageScale(model.imageScale)
-            .nextControlLineHeight(model.lineHeight)
-            .lineLimit(nextLineLimit(model.lineLimit))
-            .truncationMode(.tail)
-            .frame(maxWidth: model.fullWidth ? .infinity : nil)
-            .nextButtonLabel(style: model.style, role: model.role, enabled: model.isEnabled, foreground: palette.color(model.foregroundLight, model.foregroundDark, scheme))
-        }
-        .nextButtonStyle(model.style, box: model)
-        .nextBorderRadius(model.borderRadius)
-        .nextControlSize(model.controlSize)
-        .nextTint(palette.color(model.tintLight, model.tintDark, scheme))
-        .disabled(!model.isEnabled)
-        // Always applied, so a count that crosses 0 changes the badge and not the button's identity.
-        .badge(model.badgeCount > 0 ? Int(min(model.badgeCount, 99_999)) : 0)
-        .accessibilityIdentifier(model.key)
-    }
-}
-
 @objc(NXTNavigationStack)
 @Observable
 public final class NXTNavigationStack: NXTNode, NextCommonModel, NXTModifiable {
@@ -2065,7 +1708,6 @@ public final class NXTNavigationStack: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -2202,7 +1844,6 @@ public final class NXTTabs: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -2316,7 +1957,6 @@ public final class NXTTab: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -2412,7 +2052,6 @@ public final class NXTSplitView: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -2620,7 +2259,6 @@ public final class NXTTheme: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -2734,78 +2372,6 @@ private struct NXTThemeView: View {
     }
 }
 
-@objc(NXTStyledText)
-@Observable
-public final class NXTStyledText: NXTNode, NextCommonModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var value: String = ""
-    @objc public var size: Double = 0.0
-    @objc public var weight: Double = 400.0
-    @objc public var lineHeight: Double = 0.0
-    @objc public var fontName: String = ""
-    @objc public var colorLight: String = ""
-    @objc public var colorDark: String = ""
-    @objc public var heading: Bool = false
-    @objc public var scaled: Bool = false
-    @objc public var strikethrough: Bool = false
-    @objc public var underline: Bool = false
-    @objc public var lineLimit: Double = 0.0
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var swipeActions: [NXTSwipeAction] = []
-    @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var swipeSelected: ((String) -> Void)?
-    @objc(setSwipeSelected:)
-    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
-        self.swipeSelected = handler
-    }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-}
-
-private struct NXTStyledTextView: View {
-    let model: NXTStyledText
-    @Environment(\.nextTypography) private var typography
-    @Environment(\.dynamicTypeSize) private var dynamicType
-    @Environment(\.nextPalette) private var palette
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.font) private var inheritedFont
-    // C# computes the size from its own type scale (SourceUiStyle); the system does not scale it again.
-    private var points: Double { model.scaled ? typography.size(model.size, dynamicType) : model.size }
-    private var font: Font? {
-        // Size 0 keeps the inherited (Theme) font; .font(nil) would reset it to the system font.
-        if model.size <= 0 { return inheritedFont }
-        if !model.fontName.isEmpty { return .custom(model.fontName, fixedSize: points) }
-        return typography.font(points: points, weight: model.weight, heading: model.heading)
-    }
-    var body: some View {
-        Text(verbatim: model.value)
-            .font(font)
-            .strikethrough(model.strikethrough)
-            .underline(model.underline)
-            .nextLineHeight(model.size > 0 ? model.lineHeight : 0, points: points)
-            .nextForeground(palette.color(model.colorLight, model.colorDark, scheme))
-            .lineLimit(nextLineLimit(model.lineLimit))
-            .truncationMode(.tail)
-            .accessibilityIdentifier(model.key)
-    }
-}
-
 @objc(NXTGauge)
 @Observable
 public final class NXTGauge: NXTNode, NextCommonModel, NXTModifiable {
@@ -2828,7 +2394,6 @@ public final class NXTGauge: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -2898,7 +2463,6 @@ public final class NXTByteImage: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -2965,7 +2529,7 @@ private struct NXTByteImageView: View {
 
 @objc(NXTSheet)
 @Observable
-public final class NXTSheet: NXTNode, NextCommonModel, NextBoxModel, NXTModifiable {
+public final class NXTSheet: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var modifiers: [NXTModifier] = []
     @objc public var detents: String = "large"
     @objc public var dragIndicator: String = "automatic"
@@ -2978,7 +2542,6 @@ public final class NXTSheet: NXTNode, NextCommonModel, NextBoxModel, NXTModifiab
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -2986,28 +2549,6 @@ public final class NXTSheet: NXTNode, NextCommonModel, NextBoxModel, NXTModifiab
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @objc public var fillLight: String = ""
-    @objc public var fillDark: String = ""
-    @objc public var borderLight: String = ""
-    @objc public var borderDark: String = ""
-    @objc public var borderWidth: Double = 0.0
-    @objc public var cornerRadius: Double = 0.0
-    @objc public var corners: String = ""
-    @objc public var shadowColorLight: String = ""
-    @objc public var shadowColorDark: String = ""
-    @objc public var shadowRadius: Double = 0.0
-    @objc public var shadowOpacity: Double = 1.0
-    @objc public var shadowX: Double = 0.0
-    @objc public var shadowY: Double = 0.0
-    @objc public var paddingTop: Double = 0.0
-    @objc public var paddingLeading: Double = 0.0
-    @objc public var paddingBottom: Double = 0.0
-    @objc public var paddingTrailing: Double = 0.0
-    @objc public var minHeight: Double = 0.0
-    @objc public var flexibleWidth: Bool = false
-    @objc public var frameAlignment: String = "leading"
-    @objc public var maxWidth: Double = 0.0
-    @objc public var flexibleHeight: Bool = false
     @ObservationIgnored var dismissed: ((String) -> Void)?
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
@@ -3104,7 +2645,6 @@ private struct NXTSheetView: View {
                     nextRender(destination)
                 }
             }
-            .nextBox(model)
             .presentationDetents(nextDetents(model.detents))
             .presentationDragIndicator(nextVisibility(model.dragIndicator))
             .interactiveDismissDisabled(model.dismissDisabled)
@@ -3114,7 +2654,7 @@ private struct NXTSheetView: View {
 
 @objc(NXTCover)
 @Observable
-public final class NXTCover: NXTNode, NextCommonModel, NextBoxModel, NXTModifiable {
+public final class NXTCover: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var modifiers: [NXTModifier] = []
     @objc public var dismissDisabled: Bool = false
     @objc public var accessibilityText: String = ""
@@ -3125,7 +2665,6 @@ public final class NXTCover: NXTNode, NextCommonModel, NextBoxModel, NXTModifiab
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -3133,28 +2672,6 @@ public final class NXTCover: NXTNode, NextCommonModel, NextBoxModel, NXTModifiab
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @objc public var fillLight: String = ""
-    @objc public var fillDark: String = ""
-    @objc public var borderLight: String = ""
-    @objc public var borderDark: String = ""
-    @objc public var borderWidth: Double = 0.0
-    @objc public var cornerRadius: Double = 0.0
-    @objc public var corners: String = ""
-    @objc public var shadowColorLight: String = ""
-    @objc public var shadowColorDark: String = ""
-    @objc public var shadowRadius: Double = 0.0
-    @objc public var shadowOpacity: Double = 1.0
-    @objc public var shadowX: Double = 0.0
-    @objc public var shadowY: Double = 0.0
-    @objc public var paddingTop: Double = 0.0
-    @objc public var paddingLeading: Double = 0.0
-    @objc public var paddingBottom: Double = 0.0
-    @objc public var paddingTrailing: Double = 0.0
-    @objc public var minHeight: Double = 0.0
-    @objc public var flexibleWidth: Bool = false
-    @objc public var frameAlignment: String = "leading"
-    @objc public var maxWidth: Double = 0.0
-    @objc public var flexibleHeight: Bool = false
     @ObservationIgnored var dismissed: ((String) -> Void)?
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
@@ -3251,7 +2768,6 @@ private struct NXTCoverView: View {
                     nextRender(destination)
                 }
             }
-            .nextBox(model)
             .interactiveDismissDisabled(model.dismissDisabled)
         }
     }
@@ -3270,7 +2786,6 @@ public final class NXTToolbarItem: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -3359,7 +2874,6 @@ public final class NXTToolbar: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -3457,164 +2971,6 @@ private struct NXTToolbarView: View {
     }
 }
 
-@objc(NXTSurface)
-@Observable
-public final class NXTSurface: NXTNode, NextCommonModel, NextBoxModel, NextPageModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var axis: String = "vertical"
-    @objc public var spacing: Double = 0.0
-    @objc public var alignment: String = "leading"
-    @objc public var title: String = ""
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var swipeActions: [NXTSwipeAction] = []
-    @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @objc public var fillLight: String = ""
-    @objc public var fillDark: String = ""
-    @objc public var borderLight: String = ""
-    @objc public var borderDark: String = ""
-    @objc public var borderWidth: Double = 0.0
-    @objc public var cornerRadius: Double = 0.0
-    @objc public var corners: String = ""
-    @objc public var shadowColorLight: String = ""
-    @objc public var shadowColorDark: String = ""
-    @objc public var shadowRadius: Double = 0.0
-    @objc public var shadowOpacity: Double = 1.0
-    @objc public var shadowX: Double = 0.0
-    @objc public var shadowY: Double = 0.0
-    @objc public var paddingTop: Double = 0.0
-    @objc public var paddingLeading: Double = 0.0
-    @objc public var paddingBottom: Double = 0.0
-    @objc public var paddingTrailing: Double = 0.0
-    @objc public var minHeight: Double = 0.0
-    @objc public var flexibleWidth: Bool = false
-    @objc public var frameAlignment: String = "leading"
-    @objc public var maxWidth: Double = 0.0
-    @objc public var flexibleHeight: Bool = false
-    @objc public var tabBarHidden: Bool = false
-    @objc public var tabBarHiddenOnlyInCompactWidth: Bool = false
-    @objc public var navigationBarBackgroundLight: String = ""
-    @objc public var navigationBarBackgroundDark: String = ""
-    @objc public var navigationBarColorScheme: String = ""
-    @objc public var tabBarBackgroundLight: String = ""
-    @objc public var tabBarBackgroundDark: String = ""
-    @objc public var tabBarColorScheme: String = ""
-    @objc public var navigationSubtitle: String = ""
-    @objc public var searchEnabled: Bool = false
-    @objc public var searchText: String = ""
-    @objc public var searchPrompt: String = ""
-    @objc public var searchTokens: [NXTSearchToken] = []
-    @objc public var searchSuggestedTokens: [NXTSearchToken] = []
-    @objc public var titleDisplayMode: String = ""
-    @objc public var themedTitle: Bool = false
-    @objc public var searchPlacement: String = ""
-    @objc public var searchKeepsToolbar: Bool = false
-    @objc public var scrollDismissesKeyboard: String = ""
-    @ObservationIgnored var swipeSelected: ((String) -> Void)?
-    @objc(setSwipeSelected:)
-    public func setSwipeSelected(_ handler: @escaping (String) -> Void) {
-        self.swipeSelected = handler
-    }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-    @ObservationIgnored var searchChanged: ((String) -> Void)?
-    @objc(setSearchChanged:)
-    public func setSearchChanged(_ handler: @escaping (String) -> Void) {
-        self.searchChanged = handler
-    }
-    @ObservationIgnored var searchTokensChanged: ((String) -> Void)?
-    @objc(setSearchTokensChanged:)
-    public func setSearchTokensChanged(_ handler: @escaping (String) -> Void) {
-        self.searchTokensChanged = handler
-    }
-    public private(set) var children: [NXTNode] = []
-
-    @objc(addChild:)
-    public func addChild(_ child: NXTNode) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: addChild must run on the main thread")
-            return false
-        }
-        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
-            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
-            return false
-        }
-        children.append(child)
-        return true
-    }
-
-    @objc(setChildren:)
-    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: setChildren must run on the main thread")
-            return false
-        }
-        guard !newChildren.contains(where: { $0 === self }),
-              Set(newChildren.map(\.key)).count == newChildren.count else {
-            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
-            return false
-        }
-        children = newChildren
-        return true
-    }
-
-    @objc(clearChildren)
-    public func clearChildren() -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: clearChildren must run on the main thread")
-            return false
-        }
-        children.removeAll()
-        return true
-    }
-}
-
-private struct NXTSurfaceView: View {
-    let model: NXTSurface
-    private var stackAlignment: HorizontalAlignment {
-        model.alignment == "center" ? .center : model.alignment == "trailing" ? .trailing : .leading
-    }
-    var body: some View {
-        Group {
-            if model.axis == "horizontal" {
-                HStack(spacing: model.spacing) {
-                    ForEach(model.children, id: \.key) { child in nextRender(child) }
-                }
-            } else {
-                VStack(alignment: stackAlignment, spacing: model.spacing) {
-                    ForEach(model.children, id: \.key) { child in nextRender(child) }
-                }
-            }
-        }
-        // An untitled square Surface fill is a background color: it goes under the bars and the home
-        // indicator it touches. A titled Surface uses the page fill below, so the fill is drawn once.
-        .nextBox(model, edgeFill: model.title.isEmpty)
-        // A titled Surface is a page: its fill goes under the navigation bar and the home indicator.
-        .modifier(NextPageFillModifier(box: model, active: !model.title.isEmpty))
-        // A titled Surface is a page that does not scroll (VStack { ... }.navigationTitle), so
-        // FlexibleHeight children share the height below the navigation bar.
-        .nextIf(!model.title.isEmpty) { $0.navigationTitle(model.title) }
-        .nextPage(model, title: model.title)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier(model.key)
-    }
-}
-
 @objc(NXTCircle)
 @Observable
 public final class NXTCircle: NXTNode, NextCommonModel, NXTModifiable {
@@ -3633,7 +2989,6 @@ public final class NXTCircle: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -3725,7 +3080,6 @@ public final class NXTVGrid: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -3822,7 +3176,6 @@ public final class NXTScroll: NXTNode, NextCommonModel, NextPageModel, NXTModifi
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -3952,7 +3305,6 @@ public final class NXTConfirmationDialog: NXTNode, NextCommonModel, NXTModifiabl
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -4072,7 +3424,6 @@ public final class NXTAlert: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -4192,7 +3543,6 @@ public final class NXTMenu: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -4290,7 +3640,6 @@ public final class NXTPhotosPicker: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -4376,7 +3725,6 @@ public final class NXTFileImporter: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -4501,7 +3849,6 @@ public final class NXTWebView: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -4573,7 +3920,6 @@ public final class NXTTextEditor: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -4648,7 +3994,6 @@ public final class NXTHScroll: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -4735,7 +4080,6 @@ public final class NXTFitStack: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -4839,7 +4183,6 @@ public final class NXTToast: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -4964,7 +4307,6 @@ public final class NXTBlockingOverlay: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -5096,7 +4438,6 @@ public final class NXTBottomInset: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -5207,7 +4548,6 @@ public final class NXTWaveform: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -5288,7 +4628,6 @@ public final class NXTFlow: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -5373,7 +4712,6 @@ public final class NXTDivider: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var announcementRequest: Double = 0.0
     @objc public var swipeActions: [NXTSwipeAction] = []
     @objc public var swipeAllowsFullSwipe: Bool = false
-    @objc public var opacity: Double = 1.0
     @objc public var systemFont: Bool = false
     @objc public var layoutPriority: Double = 0.0
     @objc public var fixedWidth: Bool = false
@@ -5434,10 +4772,6 @@ public final class NXTFactory: NSObject {
     public static func text(key: String) -> NXTText {
         NXTText(key: key)
     }
-    @objc(captionWithKey:)
-    public static func caption(key: String) -> NXTCaption {
-        NXTCaption(key: key)
-    }
     @objc(textFieldWithKey:)
     public static func textField(key: String) -> NXTTextField {
         NXTTextField(key: key)
@@ -5478,10 +4812,6 @@ public final class NXTFactory: NSObject {
     public static func navigation(key: String) -> NXTNavigation {
         NXTNavigation(key: key)
     }
-    @objc(pageWithKey:)
-    public static func page(key: String) -> NXTPage {
-        NXTPage(key: key)
-    }
     @objc(formWithKey:)
     public static func form(key: String) -> NXTForm {
         NXTForm(key: key)
@@ -5506,10 +4836,6 @@ public final class NXTFactory: NSObject {
     public static func progress(key: String) -> NXTProgress {
         NXTProgress(key: key)
     }
-    @objc(actionButtonWithKey:)
-    public static func actionButton(key: String) -> NXTActionButton {
-        NXTActionButton(key: key)
-    }
     @objc(navigationStackWithKey:)
     public static func navigationStack(key: String) -> NXTNavigationStack {
         NXTNavigationStack(key: key)
@@ -5529,10 +4855,6 @@ public final class NXTFactory: NSObject {
     @objc(themeWithKey:)
     public static func theme(key: String) -> NXTTheme {
         NXTTheme(key: key)
-    }
-    @objc(styledTextWithKey:)
-    public static func styledText(key: String) -> NXTStyledText {
-        NXTStyledText(key: key)
     }
     @objc(gaugeWithKey:)
     public static func gauge(key: String) -> NXTGauge {
@@ -5557,10 +4879,6 @@ public final class NXTFactory: NSObject {
     @objc(toolbarWithKey:)
     public static func toolbar(key: String) -> NXTToolbar {
         NXTToolbar(key: key)
-    }
-    @objc(surfaceWithKey:)
-    public static func surface(key: String) -> NXTSurface {
-        NXTSurface(key: key)
     }
     @objc(circleWithKey:)
     public static func circle(key: String) -> NXTCircle {
@@ -5638,6 +4956,8 @@ public final class NXTFactory: NSObject {
     public static func modPaddingLength(length: Double) -> NXTModifier { NXTModPaddingLength(length: length) }
     @objc(modPaddingEdgesWithEdges:length:)
     public static func modPaddingEdges(edges: Int, length: Double) -> NXTModifier { NXTModPaddingEdges(edges: edges, length: length) }
+    @objc(modPaddingInsetsWithInsets:)
+    public static func modPaddingInsets(insets: String) -> NXTModifier { NXTModPaddingInsets(insets: insets) }
     @objc(modFrameFixedWithWidth:height:alignment:)
     public static func modFrameFixed(width: Double, height: Double, alignment: String) -> NXTModifier { NXTModFrameFixed(width: width, height: height, alignment: alignment) }
     @objc(modFrameFlexibleWithMinWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)
@@ -5660,6 +4980,10 @@ public final class NXTFactory: NSObject {
     public static func modClipShape(shape: String) -> NXTModifier { NXTModClipShape(shape: shape) }
     @objc(modContentShapeWithShape:)
     public static func modContentShape(shape: String) -> NXTModifier { NXTModContentShape(shape: shape) }
+    @objc(modOnTapGestureWithPerform:)
+    public static func modOnTapGesture(perform: @escaping () -> Void) -> NXTModifier { NXTModOnTapGesture(perform: perform) }
+    @objc(modOnTapGestureCountWithCount:perform:)
+    public static func modOnTapGestureCount(count: Int, perform: @escaping () -> Void) -> NXTModifier { NXTModOnTapGestureCount(count: count, perform: perform) }
     @objc(modShadowWithRadius:color:x:y:)
     public static func modShadow(radius: Double, color: String, x: Double, y: Double) -> NXTModifier { NXTModShadow(radius: radius, color: color, x: x, y: y) }
     @objc(modForegroundStyleWithStyle:)
@@ -5680,6 +5004,16 @@ public final class NXTFactory: NSObject {
     public static func modStrikethrough(isActive: Bool, pattern: String, color: String) -> NXTModifier { NXTModStrikethrough(isActive: isActive, pattern: pattern, color: color) }
     @objc(modLineSpacingWithLineSpacing:)
     public static func modLineSpacing(lineSpacing: Double) -> NXTModifier { NXTModLineSpacing(lineSpacing: lineSpacing) }
+    @objc(modLineHeightWithLineHeight:)
+    public static func modLineHeight(lineHeight: String) -> NXTModifier { NXTModLineHeight(lineHeight: lineHeight) }
+    @objc(modLineLimitWithNumber:)
+    public static func modLineLimit(number: Int) -> NXTModifier { NXTModLineLimit(number: number) }
+    @objc(modImageScaleWithScale:)
+    public static func modImageScale(scale: String) -> NXTModifier { NXTModImageScale(scale: scale) }
+    @objc(modBadgeWithCount:)
+    public static func modBadge(count: Int) -> NXTModifier { NXTModBadge(count: count) }
+    @objc(modListStyleWithStyle:)
+    public static func modListStyle(style: String) -> NXTModifier { NXTModListStyle(style: style) }
     @objc(modMultilineTextAlignmentWithAlignment:)
     public static func modMultilineTextAlignment(alignment: String) -> NXTModifier { NXTModMultilineTextAlignment(alignment: alignment) }
     @objc(modTrackingWithTracking:)
@@ -5688,6 +5022,8 @@ public final class NXTFactory: NSObject {
     public static func modKerning(kerning: Double) -> NXTModifier { NXTModKerning(kerning: kerning) }
     @objc(modTextCaseWithTextCase:)
     public static func modTextCase(textCase: String) -> NXTModifier { NXTModTextCase(textCase: textCase) }
+    @objc(modOpacityWithOpacity:)
+    public static func modOpacity(opacity: Double) -> NXTModifier { NXTModOpacity(opacity: opacity) }
     @objc(modOffsetWithX:y:)
     public static func modOffset(x: Double, y: Double) -> NXTModifier { NXTModOffset(x: x, y: y) }
     @objc(modZIndexWithValue:)
@@ -5714,6 +5050,8 @@ public final class NXTFactory: NSObject {
     public static func modTextFieldStyle(style: String) -> NXTModifier { NXTModTextFieldStyle(style: style) }
     @objc(modNavigationTitleWithTitle:)
     public static func modNavigationTitle(title: String) -> NXTModifier { NXTModNavigationTitle(title: title) }
+    @objc(modToolbarTitleDisplayModeWithMode:)
+    public static func modToolbarTitleDisplayMode(mode: String) -> NXTModifier { NXTModToolbarTitleDisplayMode(mode: mode) }
     @objc(modScrollContentBackgroundWithVisibility:)
     public static func modScrollContentBackground(visibility: String) -> NXTModifier { NXTModScrollContentBackground(visibility: visibility) }
     @objc(modListRowBackgroundWithColor:)
@@ -5733,7 +5071,6 @@ func nextRender(_ node: NXTNode) -> AnyView {
     switch node {
     case let model as NXTMap: return AnyView(NextModifierChain(model: model, content: AnyView(NXTMapView(model: model).nextCommon(model))))
     case let model as NXTText: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTextView(model: model).nextCommon(model))))
-    case let model as NXTCaption: return AnyView(NextModifierChain(model: model, content: AnyView(NXTCaptionView(model: model).nextCommon(model))))
     case let model as NXTTextField: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTextFieldView(model: model).nextCommon(model))))
     case let model as NXTSecureField: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSecureFieldView(model: model).nextCommon(model))))
     case let model as NXTLabeledContent: return AnyView(NextModifierChain(model: model, content: AnyView(NXTLabeledContentView(model: model).nextCommon(model))))
@@ -5744,27 +5081,23 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTList: return AnyView(NextModifierChain(model: model, content: AnyView(NXTListView(model: model).nextCommon(model))))
     case let model as NXTButton: return AnyView(NextModifierChain(model: model, content: AnyView(NXTButtonView(model: model).nextCommon(model))))
     case let model as NXTNavigation: return AnyView(NextModifierChain(model: model, content: AnyView(NXTNavigationView(model: model).nextCommon(model))))
-    case let model as NXTPage: return AnyView(NextModifierChain(model: model, content: AnyView(NXTPageView(model: model).nextCommon(model))))
     case let model as NXTForm: return AnyView(NextModifierChain(model: model, content: AnyView(NXTFormView(model: model).nextCommon(model))))
     case let model as NXTSection: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSectionView(model: model).nextCommon(model))))
     case let model as NXTToggle: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToggleView(model: model).nextCommon(model))))
     case let model as NXTSlider: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSliderView(model: model).nextCommon(model))))
     case let model as NXTPicker: return AnyView(NextModifierChain(model: model, content: AnyView(NXTPickerView(model: model).nextCommon(model))))
     case let model as NXTProgress: return AnyView(NextModifierChain(model: model, content: AnyView(NXTProgressView(model: model).nextCommon(model))))
-    case let model as NXTActionButton: return AnyView(NextModifierChain(model: model, content: AnyView(NXTActionButtonView(model: model).nextCommon(model))))
     case let model as NXTNavigationStack: return AnyView(NextModifierChain(model: model, content: AnyView(NXTNavigationStackView(model: model).nextCommon(model))))
     case let model as NXTTabs: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTabsView(model: model).nextCommon(model))))
     case let model as NXTTab: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTabView(model: model).nextCommon(model))))
     case let model as NXTSplitView: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSplitViewView(model: model).nextCommon(model))))
     case let model as NXTTheme: return AnyView(NextModifierChain(model: model, content: AnyView(NXTThemeView(model: model).nextCommon(model))))
-    case let model as NXTStyledText: return AnyView(NextModifierChain(model: model, content: AnyView(NXTStyledTextView(model: model).nextCommon(model))))
     case let model as NXTGauge: return AnyView(NextModifierChain(model: model, content: AnyView(NXTGaugeView(model: model).nextCommon(model))))
     case let model as NXTByteImage: return AnyView(NextModifierChain(model: model, content: AnyView(NXTByteImageView(model: model).nextCommon(model))))
     case let model as NXTSheet: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSheetView(model: model).nextCommon(model))))
     case let model as NXTCover: return AnyView(NextModifierChain(model: model, content: AnyView(NXTCoverView(model: model).nextCommon(model))))
     case let model as NXTToolbarItem: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToolbarItemView(model: model).nextCommon(model))))
     case let model as NXTToolbar: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToolbarView(model: model).nextCommon(model))))
-    case let model as NXTSurface: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSurfaceView(model: model).nextCommon(model))))
     case let model as NXTCircle: return AnyView(NextModifierChain(model: model, content: AnyView(NXTCircleView(model: model).nextCommon(model))))
     case let model as NXTVGrid: return AnyView(NextModifierChain(model: model, content: AnyView(NXTVGridView(model: model).nextCommon(model))))
     case let model as NXTScroll: return AnyView(NextModifierChain(model: model, content: AnyView(NXTScrollView(model: model).nextCommon(model))))
@@ -5802,6 +5135,26 @@ func nextEnumAlignment(_ value: String) -> Alignment {
     case "topTrailing": return .topTrailing
     case "bottomLeading": return .bottomLeading
     case "bottomTrailing": return .bottomTrailing
+    default: return .center
+    }
+}
+
+func nextEnumHorizontalAlignment(_ value: String) -> HorizontalAlignment {
+    switch value {
+    case "center": return .center
+    case "leading": return .leading
+    case "trailing": return .trailing
+    default: return .center
+    }
+}
+
+func nextEnumVerticalAlignment(_ value: String) -> VerticalAlignment {
+    switch value {
+    case "center": return .center
+    case "top": return .top
+    case "bottom": return .bottom
+    case "firstTextBaseline": return .firstTextBaseline
+    case "lastTextBaseline": return .lastTextBaseline
     default: return .center
     }
 }
@@ -5879,11 +5232,32 @@ func nextEnumControlSize(_ value: String) -> ControlSize {
     }
 }
 
+func nextEnumImageScale(_ value: String) -> Image.Scale {
+    switch value {
+    case "small": return .small
+    case "medium": return .medium
+    case "large": return .large
+    default: return .small
+    }
+}
+
 func nextEnumVisibility(_ value: String) -> Visibility {
     switch value {
     case "automatic": return .automatic
     case "visible": return .visible
     case "hidden": return .hidden
+    default: return .automatic
+    }
+}
+
+func nextEnumToolbarTitleDisplayMode(_ value: String) -> ToolbarTitleDisplayMode {
+    switch value {
+    case "automatic": return .automatic
+    case "inline": return .inline
+    #if os(iOS)
+    case "large": return .large
+    #endif
+    case "inlineLarge": return .inlineLarge
     default: return .automatic
     }
 }
@@ -5949,6 +5323,19 @@ final class NXTModPaddingEdges: NXTModifier {
         let edges = nextModEdges(self.edges)
         let length: CGFloat? = self.length.isNaN ? nil : CGFloat(self.length)
         return AnyView(content.padding(edges, length))
+    }
+}
+
+final class NXTModPaddingInsets: NXTModifier {
+    let insets: String
+    init(insets: String) {
+        self.insets = insets
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let insets = nextModEdgeInsets(self.insets)
+        return AnyView(content.padding(insets))
     }
 }
 
@@ -6140,6 +5527,35 @@ final class NXTModContentShape: NXTModifier {
     }
 }
 
+final class NXTModOnTapGesture: NXTModifier {
+    let perform: () -> Void
+    init(perform: @escaping () -> Void) {
+        self.perform = perform
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let perform = self.perform
+        return AnyView(content.onTapGesture(perform: perform))
+    }
+}
+
+final class NXTModOnTapGestureCount: NXTModifier {
+    let count: Int
+    let perform: () -> Void
+    init(count: Int, perform: @escaping () -> Void) {
+        self.count = count
+        self.perform = perform
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let count = self.count
+        let perform = self.perform
+        return AnyView(content.onTapGesture(count: count, perform: perform))
+    }
+}
+
 final class NXTModShadow: NXTModifier {
     let radius: Double
     let color: String
@@ -6291,6 +5707,81 @@ final class NXTModLineSpacing: NXTModifier {
     }
 }
 
+final class NXTModLineHeight: NXTModifier {
+    let lineHeight: String
+    init(lineHeight: String) {
+        self.lineHeight = lineHeight
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let lineHeight: String? = self.lineHeight.isEmpty ? nil : String(self.lineHeight)
+        return AnyView(content.nextModLineHeight(lineHeight))
+    }
+}
+
+final class NXTModLineLimit: NXTModifier {
+    let number: Int
+    init(number: Int) {
+        self.number = number
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let number: Int? = self.number == Int.min ? nil : self.number
+        return AnyView(content.lineLimit(number))
+    }
+}
+
+final class NXTModImageScale: NXTModifier {
+    let scale: String
+    init(scale: String) {
+        self.scale = scale
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let scale = nextEnumImageScale(self.scale)
+        return AnyView(content.imageScale(scale))
+    }
+}
+
+final class NXTModBadge: NXTModifier {
+    let count: Int
+    init(count: Int) {
+        self.count = count
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let count = self.count
+        return AnyView(content.badge(count))
+    }
+}
+
+final class NXTModListStyle: NXTModifier {
+    let style: String
+    init(style: String) {
+        self.style = style
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        switch self.style {
+        case "plain": return AnyView(content.listStyle(.plain))
+        case "inset": return AnyView(content.listStyle(.inset))
+        case "sidebar": return AnyView(content.listStyle(.sidebar))
+        #if os(iOS)
+        case "insetGrouped": return AnyView(content.listStyle(.insetGrouped))
+        #endif
+        #if os(iOS)
+        case "grouped": return AnyView(content.listStyle(.grouped))
+        #endif
+        default: return AnyView(content.listStyle(.automatic))
+        }
+    }
+}
+
 final class NXTModMultilineTextAlignment: NXTModifier {
     let alignment: String
     init(alignment: String) {
@@ -6340,6 +5831,19 @@ final class NXTModTextCase: NXTModifier {
     override func apply(_ content: AnyView) -> AnyView {
         let textCase: Text.Case? = self.textCase.isEmpty ? nil : nextEnumTextCase(self.textCase)
         return AnyView(content.textCase(textCase))
+    }
+}
+
+final class NXTModOpacity: NXTModifier {
+    let opacity: Double
+    init(opacity: Double) {
+        self.opacity = opacity
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let opacity = self.opacity
+        return AnyView(content.opacity(opacity))
     }
 }
 
@@ -6527,6 +6031,19 @@ final class NXTModNavigationTitle: NXTModifier {
     override func apply(_ content: AnyView) -> AnyView {
         let title = self.title
         return AnyView(content.navigationTitle(Text(verbatim: title)))
+    }
+}
+
+final class NXTModToolbarTitleDisplayMode: NXTModifier {
+    let mode: String
+    init(mode: String) {
+        self.mode = mode
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let mode = nextEnumToolbarTitleDisplayMode(self.mode)
+        return AnyView(content.toolbarTitleDisplayMode(mode))
     }
 }
 

@@ -1,7 +1,7 @@
 import SwiftUI
 
 // Plain SwiftUI controls for the Next runtime probes (no bridge, no extra modifiers).
-// -Probe rowtap | ids | idsplain | split | toolbar | hit | seg | spell | tile | listrow | order
+// -Probe rowtap | ids | idsplain | split | toolbar | toolbarfg | toolbarprimary | hit | seg | spell | tile | listrow | order | tap
 @main
 struct PlainProbeApp: App {
     var body: some Scene {
@@ -25,12 +25,18 @@ struct Root: View {
         case "idsplain": ids(tagged: false)
         case "split": split
         case "toolbar": toolbar
+        case "toolbarfg": toolbar.foregroundStyle(.foreground)
+        case "toolbarprimary": toolbar.foregroundStyle(.primary)
         case "hit": hit
         case "seg": seg
         case "spell": spell
         case "tile": tile
         case "order": order
         case "listrow": listRow
+        case "tap": tapProbe
+        case "cap": cap
+        case "swipe": swipe
+        case "listbtn": listButtons
         default: rowTap
         }
     }
@@ -101,6 +107,18 @@ struct Root: View {
         } detail: {
             Text("Choose a page")
         }, "p.split", true)
+    }
+
+    // .36: Buttons with a Text label in a plain List (the Beans list rows), default style.
+    var listButtons: some View {
+        NavigationStack {
+            List {
+                Button { } label: { Text("Add bean") }.accessibilityIdentifier("p.lb.label")
+                Button("Sort: A to Z") { }.accessibilityIdentifier("p.lb.title")
+            }
+            .listStyle(.plain)
+            .navigationTitle("Beans")
+        }
     }
 
     // R8-14: plain text toolbar button under a red tint in dark mode.
@@ -180,6 +198,7 @@ struct Root: View {
     func mode(_ id: String, _ title: String, _ selected: Bool, _ value: Bool) -> some View {
         Button { today = value } label: { Text(title).lineLimit(nil).truncationMode(.tail) }
             .buttonStyle(BoxStyle(selected: selected))
+            .accessibilityAddTraits(selected ? .isSelected : [])
             .accessibilityIdentifier(id)
     }
     var seg: some View {
@@ -243,6 +262,43 @@ struct Root: View {
     }
     // .36 modifier-order probes O1-O6. Each text carries an inner identifier so its own frame is
     // known; the coloured pixels show where the modifier drew. Pure red and pure blue.
+    // The Parity15 board caps: a padded caption in a VStack with frame(maxWidth: 200) and a border,
+    // for a short and a long text.
+    func capped(_ id: String, _ text: String) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(text).font(.caption).foregroundStyle(.secondary)
+        }
+        .padding(4)
+        .frame(maxWidth: 200)
+        .overlay { Rectangle().strokeBorder(Color.blue, lineWidth: 1) }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(id)
+    }
+    /// A plain-style row Button with swipe actions, in both modifier orders.
+    var swipe: some View {
+        List {
+            Button { } label: { Text("Inner plain") }
+                .buttonStyle(.plain)
+                .swipeActions { Button("Delete", role: .destructive) { }.accessibilityIdentifier("p.swipe.inner.delete") }
+                .accessibilityIdentifier("p.swipe.inner")
+            Button { } label: { Text("Outer plain") }
+                .swipeActions { Button("Delete", role: .destructive) { }.accessibilityIdentifier("p.swipe.outer.delete") }
+                .accessibilityIdentifier("p.swipe.outer")
+                .buttonStyle(.plain)
+        }
+    }
+
+    var cap: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 12) {
+                capped("p.capShort", "Hi")
+                capped("p.capLong", "Listen to the sentence, then repeat it aloud at the same speed and with the same rhythm")
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        }
+    }
+
     var order: some View {
         let red = Color(red: 1, green: 0, blue: 0), blue = Color(red: 0, green: 0, blue: 1)
         return VStack(alignment: .leading, spacing: 24) {
@@ -253,6 +309,25 @@ struct Root: View {
             Text("Order5").accessibilityIdentifier("o5.text").padding(12).background(red, in: Capsule()).padding(8)
             Text("Inner").accessibilityIdentifier("o6.inner").padding(20)
             Text("Outer").padding(20).accessibilityIdentifier("o6.outer")
+            Spacer()
+        }
+        .padding(.top, 60)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    // .36 onTapGesture probes T1-T4. Counts: T1 +1, T2 +10, T3 button +100, T3 row +1000, T4 +10000.
+    var tapProbe: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            Text("Taps: \(taps)").accessibilityIdentifier("t.count")
+            Text("Plain").accessibilityIdentifier("t1.text").padding(30).onTapGesture { taps += 1 }
+            Text("Shaped").accessibilityIdentifier("t2.text").padding(30).contentShape(Rectangle()).onTapGesture { taps += 10 }
+            HStack {
+                Button("Child") { taps += 100 }.accessibilityIdentifier("t3.button")
+                Text("Row").accessibilityIdentifier("t3.text")
+            }
+            .padding(30)
+            .contentShape(Rectangle())
+            .onTapGesture { taps += 1000 }
+            Text("Double").accessibilityIdentifier("t4.text").padding(10).onTapGesture(count: 2) { taps += 10000 }
             Spacer()
         }
         .padding(.top, 60)

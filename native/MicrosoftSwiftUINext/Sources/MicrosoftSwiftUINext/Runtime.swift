@@ -98,12 +98,16 @@ extension Color {
 }
 
 extension View {
-    // These modifiers keep the same view structure when a role is unset, so a theme change does
-    // not replace the subtree (an if/else would reset navigation and text input state below it).
+    /// Theme foreground. Unset applies no foregroundStyle, as in plain SwiftUI: an explicit
+    /// `.primary` overrides the tint of text Buttons (measured, Parity28 test3). Changing between
+    /// set and unset replaces the subtree, so an app that changes its theme keeps a foreground set.
+    @ViewBuilder
     func nextForeground(_ color: Color?) -> some View {
-        foregroundStyle(color.map(AnyShapeStyle.init) ?? AnyShapeStyle(.primary))
+        if let color { foregroundStyle(color) } else { self }
     }
 
+    // These modifiers keep the same view structure when a role is unset, so a theme change does
+    // not replace the subtree (an if/else would reset navigation and text input state below it).
     func nextBackground(_ color: Color?) -> some View {
         background(color ?? Color.clear)
     }
@@ -148,7 +152,8 @@ extension View {
         case "borderedProminent": buttonStyle(.borderedProminent)
         case "borderless": buttonStyle(.borderless)
         case "plain": buttonStyle(.plain)
-        default: buttonStyle(.automatic)
+        // As a plain SwiftUI Button: no style, so the button keeps the style from its environment.
+        default: self
         }
     }
 
@@ -158,67 +163,9 @@ extension View {
         if radius >= 0 { buttonBorderShape(.roundedRectangle(radius: radius)) } else { self }
     }
 
-    @ViewBuilder func nextControlSize(_ name: String) -> some View {
-        switch name {
-        case "mini": controlSize(.mini)
-        case "small": controlSize(.small)
-        case "large": controlSize(.large)
-        case "extraLarge": controlSize(.extraLarge)
-        default: controlSize(.regular)
-        }
-    }
-
-    /// A Theme sets a foreground style on the whole tree, and that style replaces the tint and the
-    /// disabled color of a button label. The label gets its color again here: white on a prominent
-    /// fill (or the Foreground color, for example an OnPrimary role), the tint (or red for a
-    /// destructive role) on other styles, and tertiary when disabled.
-    @ViewBuilder func nextButtonLabel(style: String, role: String, enabled: Bool, foreground: Color?) -> some View {
-        if style == "bootstrap" || style == "plain" && enabled {
-            self
-        } else if style == "borderedProminent" && enabled {
-            foregroundStyle(foreground ?? .white)
-        } else {
-            foregroundStyle(!enabled ? AnyShapeStyle(.tertiary)
-                            : role == "destructive" ? AnyShapeStyle(.red) : AnyShapeStyle(.tint))
-        }
-    }
-
-    /// A Label in a Form or List row gets the row's icon column, and under fixedSize its title gets
-    /// almost no width (one character per line). A bootstrap button or a set spacing draws the
-    /// symbol and the title in an HStack, as the released app does. Other buttons keep the Label.
-    @ViewBuilder func nextIconSpacing(_ spacing: Double, style: String) -> some View {
-        if spacing >= 0 || style == "bootstrap" {
-            labelStyle(NextIconTitleLabelStyle(spacing: spacing >= 0 ? spacing : nil))
-        } else { self }
-    }
-
-    /// The Symbol image scale. An empty or unknown name keeps the font size.
-    @ViewBuilder func nextImageScale(_ name: String) -> some View {
-        switch name {
-        case "small": imageScale(.small)
-        case "medium": imageScale(.medium)
-        case "large": imageScale(.large)
-        default: self
-        }
-    }
-
     /// Applies the tint only when it is set, so an unset value keeps the tint from the Theme.
     @ViewBuilder func nextTint(_ color: Color?) -> some View {
         if let color { tint(color) } else { self }
-    }
-
-    /// A line height as a multiple of the font size, as the 0.1.x shim does (`msuLineHeight`).
-    /// iOS 26 sets the height of every line; earlier systems add the extra space between lines.
-    @ViewBuilder func nextLineHeight(_ multiple: Double, points: Double) -> some View {
-        if multiple > 0 {
-            if #available(iOS 26.0, macOS 26.0, *) {
-                lineHeight(.multiple(factor: multiple))
-            } else {
-                lineSpacing(max(0, (multiple - 1) * points))
-            }
-        } else {
-            self
-        }
     }
 
     /// A control's line height as a multiple of its (inherited) font size. Controls have no font
@@ -232,18 +179,6 @@ extension View {
             }
         } else {
             self
-        }
-    }
-}
-
-/// The symbol and the title side by side, without the icon column of a list row.
-struct NextIconTitleLabelStyle: LabelStyle {
-    let spacing: CGFloat?
-
-    func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: spacing) {
-            configuration.icon
-            configuration.title
         }
     }
 }
@@ -525,269 +460,6 @@ extension EnvironmentValues {
     @Entry var nextSplitColumnKeepsTabBar = false
 }
 
-// MARK: Box styling (Surface, buttons, circles)
-
-/// Properties of the "box" group in the schema.
-protocol NextBoxModel: AnyObject {
-    var fillLight: String { get }
-    var fillDark: String { get }
-    var borderLight: String { get }
-    var borderDark: String { get }
-    var borderWidth: Double { get }
-    var cornerRadius: Double { get }
-    var corners: String { get }
-    var shadowColorLight: String { get }
-    var shadowColorDark: String { get }
-    var shadowRadius: Double { get }
-    var shadowOpacity: Double { get }
-    var shadowX: Double { get }
-    var shadowY: Double { get }
-    var paddingTop: Double { get }
-    var paddingLeading: Double { get }
-    var paddingBottom: Double { get }
-    var paddingTrailing: Double { get }
-    var minHeight: Double { get }
-    var flexibleWidth: Bool { get }
-    var frameAlignment: String { get }
-    var maxWidth: Double { get }
-    var flexibleHeight: Bool { get }
-}
-
-/// Properties of the "buttonBox" group: colors for the enabled and disabled states, and the label font.
-protocol NextButtonBoxModel: NextBoxModel {
-    var foregroundLight: String { get }
-    var foregroundDark: String { get }
-    var disabledFillLight: String { get }
-    var disabledFillDark: String { get }
-    var disabledBorderLight: String { get }
-    var disabledBorderDark: String { get }
-    var disabledForegroundLight: String { get }
-    var disabledForegroundDark: String { get }
-    var disabledOpacity: Double { get }
-    var pressedOpacity: Double { get }
-    var fontSize: Double { get }
-    var fontWeight: Double { get }
-    var fontHeading: Bool { get }
-}
-
-/// A rectangle with an elliptical radius at each corner, as CSS border-radius draws it. `corners` is
-/// eight numbers: top-left x y, top-right x y, bottom-right x y, bottom-left x y. Empty uses `radius`
-/// at every corner. Radii that do not fit are reduced together, as CSS does.
-struct NextBoxShape: InsettableShape {
-    var radii: [Double]
-    var inset = 0.0
-
-    init(radius: Double, corners: String) {
-        let values = corners.split(whereSeparator: { $0 == "," || $0 == " " }).compactMap { Double($0) }
-        radii = values.count == 8 ? values.map { max(0, $0) } : Array(repeating: max(0, radius), count: 8)
-    }
-
-    var isSquare: Bool { radii.allSatisfy { $0 == 0 } }
-
-    func inset(by amount: CGFloat) -> NextBoxShape {
-        var shape = self
-        shape.inset += amount
-        return shape
-    }
-
-    func path(in bounds: CGRect) -> Path {
-        let rect = bounds.insetBy(dx: inset, dy: inset)
-        guard rect.width > 0, rect.height > 0 else { return Path() }
-        let r = radii
-        let sums = [r[0] + r[2], r[6] + r[4], r[1] + r[7], r[3] + r[5]]
-        let limits = [rect.width, rect.width, rect.height, rect.height]
-        var factor = 1.0
-        for (sum, limit) in zip(sums, limits) where sum > limit { factor = min(factor, limit / sum) }
-        let s = r.map { max(0, $0 * factor - inset) }
-        let k = 0.5522847498
-        var path = Path()
-        let (minX, minY, maxX, maxY) = (rect.minX, rect.minY, rect.maxX, rect.maxY)
-        path.move(to: CGPoint(x: minX + s[0], y: minY))
-        path.addLine(to: CGPoint(x: maxX - s[2], y: minY))
-        path.addCurve(to: CGPoint(x: maxX, y: minY + s[3]),
-                      control1: CGPoint(x: maxX - s[2] + s[2] * k, y: minY),
-                      control2: CGPoint(x: maxX, y: minY + s[3] - s[3] * k))
-        path.addLine(to: CGPoint(x: maxX, y: maxY - s[5]))
-        path.addCurve(to: CGPoint(x: maxX - s[4], y: maxY),
-                      control1: CGPoint(x: maxX, y: maxY - s[5] + s[5] * k),
-                      control2: CGPoint(x: maxX - s[4] + s[4] * k, y: maxY))
-        path.addLine(to: CGPoint(x: minX + s[6], y: maxY))
-        path.addCurve(to: CGPoint(x: minX, y: maxY - s[7]),
-                      control1: CGPoint(x: minX + s[6] - s[6] * k, y: maxY),
-                      control2: CGPoint(x: minX, y: maxY - s[7] + s[7] * k))
-        path.addLine(to: CGPoint(x: minX, y: minY + s[1]))
-        path.addCurve(to: CGPoint(x: minX + s[0], y: minY),
-                      control1: CGPoint(x: minX, y: minY + s[1] - s[1] * k),
-                      control2: CGPoint(x: minX + s[0] - s[0] * k, y: minY))
-        path.closeSubpath()
-        return path
-    }
-}
-
-func nextHorizontalAlignment(_ name: String) -> Alignment {
-    switch name {
-    case "center": return .center
-    case "trailing": return .trailing
-    default: return .leading
-    }
-}
-
-/// Padding, size, fill, border, and shadow from a box model. Unset values keep the same view
-/// structure (clear colors, zero widths), so a theme change does not replace the content.
-struct NextBoxModifier: ViewModifier {
-    let box: NextBoxModel
-    var fill: Color? = nil
-    var border: Color? = nil
-    /// A square fill is a background color (the 0.1.x bridge `background(fill)`): it goes under
-    /// the bars and the home indicator that the box touches. Rounded fills stay in the safe area.
-    var edgeFill = false
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.nextPalette) private var palette
-
-    func body(content: Content) -> some View {
-        let shape = NextBoxShape(radius: box.cornerRadius, corners: box.corners)
-        let fillEdges: Edge.Set = edgeFill && shape.isSquare ? .all : []
-        let shadow = (palette.color(box.shadowColorLight, box.shadowColorDark, scheme) ?? .clear)
-            .opacity(box.shadowOpacity)
-        content
-            .padding(EdgeInsets(top: box.paddingTop, leading: box.paddingLeading,
-                                bottom: box.paddingBottom, trailing: box.paddingTrailing))
-            // MaxWidth without FlexibleWidth only caps the natural width; frame(maxWidth:) would
-            // also stretch a short box up to the cap.
-            .modifier(NextWidthCap(cap: box.maxWidth > 0 && !box.flexibleWidth ? box.maxWidth : 0))
-            .frame(maxWidth: box.flexibleWidth ? (box.maxWidth > 0 ? box.maxWidth : .infinity) : nil,
-                   minHeight: box.minHeight > 0 ? box.minHeight : nil,
-                   maxHeight: box.flexibleHeight ? .infinity : nil,
-                   alignment: nextHorizontalAlignment(box.frameAlignment))
-            .background {
-                shape.fill(fill ?? palette.color(box.fillLight, box.fillDark, scheme) ?? .clear)
-                    .shadow(color: shadow, radius: box.shadowRadius, x: box.shadowX, y: box.shadowY)
-                    .ignoresSafeArea(edges: fillEdges)
-            }
-            .overlay {
-                shape.strokeBorder(border ?? palette.color(box.borderLight, box.borderDark, scheme) ?? .clear,
-                                   lineWidth: max(0, box.borderWidth))
-            }
-            // MaxWidth with FlexibleWidth: the box is as wide as offered up to MaxWidth, and that
-            // box is placed at the alignment in the full width (a centered column).
-            .frame(maxWidth: box.maxWidth > 0 && box.flexibleWidth ? .infinity : nil,
-                   alignment: nextHorizontalAlignment(box.frameAlignment))
-    }
-}
-
-/// The fill of a page box (a titled Surface) behind the navigation bar and the home indicator.
-/// The box fill is a `background { }` view and stays in the safe area; `background(_:ignoresSafeAreaEdges:)`
-/// with a color extends to every edge the box touches, as the Scroll, Form, and Page backgrounds do.
-struct NextPageFillModifier: ViewModifier {
-    let box: NextBoxModel
-    let active: Bool
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.nextPalette) private var palette
-
-    func body(content: Content) -> some View {
-        content.background(active ? palette.color(box.fillLight, box.fillDark, scheme) ?? .clear : .clear,
-                           ignoresSafeAreaEdges: .all)
-    }
-}
-
-/// Proposes at most `cap` points of width and reports the child's own size. A cap of 0 adds no
-/// layout, so boxes without MaxWidth keep their structure and alignment guides.
-struct NextWidthCap: ViewModifier {
-    let cap: Double
-
-    @ViewBuilder
-    func body(content: Content) -> some View {
-        if cap > 0 {
-            NextWidthCapLayout(cap: cap) { content }
-        } else {
-            content
-        }
-    }
-}
-
-struct NextWidthCapLayout: Layout {
-    let cap: Double
-
-    private func capped(_ proposal: ProposedViewSize) -> ProposedViewSize {
-        return ProposedViewSize(width: min(proposal.width ?? cap, cap), height: proposal.height)
-    }
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        guard let child = subviews.first else { return .zero }
-        let size = child.sizeThatFits(capped(proposal))
-        return CGSize(width: min(size.width, cap), height: size.height)
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        guard let child = subviews.first else { return }
-        child.place(at: bounds.origin, anchor: .topLeading,
-                    proposal: ProposedViewSize(width: bounds.width, height: bounds.height))
-    }
-
-    // Forward the child's guides (text baselines, list-row separators) so the wrapper is invisible.
-    func explicitAlignment(of guide: HorizontalAlignment, in bounds: CGRect, proposal: ProposedViewSize,
-                           subviews: Subviews, cache: inout ()) -> CGFloat? {
-        guard let child = subviews.first else { return nil }
-        return bounds.minX + child.dimensions(in: ProposedViewSize(width: bounds.width, height: bounds.height))[guide]
-    }
-
-    func explicitAlignment(of guide: VerticalAlignment, in bounds: CGRect, proposal: ProposedViewSize,
-                           subviews: Subviews, cache: inout ()) -> CGFloat? {
-        guard let child = subviews.first else { return nil }
-        return bounds.minY + child.dimensions(in: ProposedViewSize(width: bounds.width, height: bounds.height))[guide]
-    }
-}
-
-extension View {
-    func nextBox(_ box: NextBoxModel, edgeFill: Bool = false) -> some View {
-        modifier(NextBoxModifier(box: box, edgeFill: edgeFill))
-    }
-}
-
-/// The Bootstrap button from the released app: a box with its own enabled, pressed, and disabled
-/// colors. The label color is set here, so the Theme foreground does not replace it.
-struct NextBootstrapButtonStyle: ButtonStyle {
-    let box: NextButtonBoxModel
-
-    func makeBody(configuration: Configuration) -> some View {
-        NextBootstrapButtonBody(box: box, configuration: configuration)
-    }
-}
-
-private struct NextBootstrapButtonBody: View {
-    let box: NextButtonBoxModel
-    let configuration: ButtonStyleConfiguration
-    @Environment(\.isEnabled) private var enabled
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.nextPalette) private var palette
-    @Environment(\.nextTypography) private var typography
-    @Environment(\.dynamicTypeSize) private var dynamicType
-
-    var body: some View {
-        let fill = enabled ? palette.color(box.fillLight, box.fillDark, scheme)
-            : palette.color(box.disabledFillLight, box.disabledFillDark, scheme) ?? palette.color(box.fillLight, box.fillDark, scheme)
-        let border = enabled ? palette.color(box.borderLight, box.borderDark, scheme)
-            : palette.color(box.disabledBorderLight, box.disabledBorderDark, scheme) ?? palette.color(box.borderLight, box.borderDark, scheme)
-        let foreground = enabled ? palette.color(box.foregroundLight, box.foregroundDark, scheme)
-            : palette.color(box.disabledForegroundLight, box.disabledForegroundDark, scheme) ?? palette.color(box.foregroundLight, box.foregroundDark, scheme)
-        configuration.label
-            .font(box.fontSize > 0 || box.fontWeight > 0
-                  ? typography.font(size: box.fontSize, weight: box.fontWeight > 0 ? box.fontWeight : 400,
-                                    heading: box.fontHeading, dynamicType: dynamicType)
-                  : nil)
-            .nextForeground(foreground)
-            .modifier(NextBoxModifier(box: box, fill: fill ?? .clear, border: border ?? .clear))
-            .opacity(enabled ? (configuration.isPressed ? box.pressedOpacity : 1) : box.disabledOpacity)
-    }
-}
-
-extension View {
-    /// The "bootstrap" style uses the box properties of the node. Other names use the system styles.
-    @ViewBuilder func nextButtonStyle(_ name: String, box: NextButtonBoxModel) -> some View {
-        if name == "bootstrap" { buttonStyle(NextBootstrapButtonStyle(box: box)) } else { nextButtonStyle(name) }
-    }
-}
-
 // MARK: Rows and pages
 
 /// Properties of the "rows" group (Form, List, and Section).
@@ -918,7 +590,7 @@ struct NextTitleModifier: ViewModifier {
             .accessibilityAddTraits(.isHeader)
     }
 
-    // An unset mode applies nothing, so a nested Surface or List does not replace the page's mode.
+    // An unset mode applies nothing, so a nested page or List does not replace the outer page's mode.
     func body(content: Content) -> some View {
         #if os(iOS)
         if #available(iOS 26.0, *) {
@@ -1475,7 +1147,6 @@ protocol NextCommonModel: AnyObject {
     var doubleTapEnabled: Bool { get }
     var doubleTapActionName: String { get }
     var doubleTapped: ((String) -> Void)? { get }
-    var opacity: Double { get }
     var systemFont: Bool { get }
     var layoutPriority: Double { get }
     var fixedWidth: Bool { get }
@@ -1506,7 +1177,7 @@ private struct NextCommonModifier: ViewModifier {
     private var spoken: String {
         if !model.accessibilityText.isEmpty { return model.accessibilityText }
         guard !model.speechLanguage.isEmpty else { return "" }
-        return (model as? NXTText)?.value ?? (model as? NXTStyledText)?.value ?? ""
+        return (model as? NXTText)?.value ?? ""
     }
 
     private var label: Text {
@@ -1525,12 +1196,11 @@ private struct NextCommonModifier: ViewModifier {
     }
 
     private func decorated(_ content: Content) -> some View {
-        doubleTapped(swiped(combined(content
+        doubleTapped(combined(content
             // systemFont: the node and its labels use the system font, not the Theme font.
             .transformEnvironment(\.font) { font in if model.systemFont { font = nil } }
-            .fixedSize(horizontal: model.fixedWidth, vertical: false))))
+            .fixedSize(horizontal: model.fixedWidth, vertical: false)))
             .nextIf(scrollTargets) { $0.id(model.key) }
-            .opacity(model.opacity)
             .layoutPriority(model.layoutPriority)
             .accessibilityLabel(label, isEnabled: !spoken.isEmpty && !ownsLabel)
             .accessibilityAddTraits(model.accessibilitySelected ? .isSelected : [])
@@ -1596,10 +1266,26 @@ private struct NextCommonModifier: ViewModifier {
         }
     }
 
+}
+
+/// The SwipeActions property. It is applied after the whole modifier chain, as Swift code
+/// writes `.swipeActions` last on a row: a chain `.ButtonStyle(Plain)` then stays inside it, and
+/// does not style the action buttons. (Measured in plain SwiftUI, PlainProbe test12: with
+/// `.buttonStyle(.plain)` outside `.swipeActions` the row shows no actions.) A 1:1 chain
+/// `.swipeActions { }` replaces this property when the chain accepts view content.
+struct NextSwipeActionsModifier: ViewModifier {
+    let model: NextCommonModel
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.nextPalette) private var palette
+
+    func body(content: Content) -> some View {
+        swiped(content)
+    }
+
     /// Swipe actions attach only when a node has them: an empty `.swipeActions` on a child view
     /// hides the actions of its row.
     @ViewBuilder
-    private func swiped(_ content: some View) -> some View {
+    private func swiped(_ content: Content) -> some View {
         if model.swipeActions.isEmpty {
             content
         } else {

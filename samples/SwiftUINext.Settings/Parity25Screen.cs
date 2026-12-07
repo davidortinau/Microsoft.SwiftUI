@@ -94,7 +94,7 @@ internal sealed class Parity25Screen : Component
                 Title = "Settings",
                 Children =
                 [
-                    new Section("native.p25.sidebar.status") { Children = [new Caption("native.p25.status") { Value = $"last={_last}" }] },
+                    new Section("native.p25.sidebar.status") { Children = [new Text("native.p25.status") { Value = $"last={_last}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)] },
                     new Section("native.p25.sidebar.rows")
                     {
                         Children = Enumerable.Range(1, 24).Select(i => (Element)Row("native.p25.row." + i, $"Setting {i}", "page" + i)).ToArray(),
@@ -111,7 +111,7 @@ internal sealed class Parity25Screen : Component
                     {
                         Children =
                         [
-                            new Caption("native.p25.detail.status") { Value = $"page={_page}" },
+                            new Text("native.p25.detail.status") { Value = $"page={_page}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                             .. Enumerable.Range(1, 30).Select(i => (Element)new Text("native.p25.detail.p" + i) { Value = $"Detail line {i}" }),
                         ],
                     },
@@ -153,10 +153,9 @@ internal sealed class Parity25Screen : Component
                         [
                             new Button("native.p25.library.vocabulary")
                             {
-                                Style = "plain",
                                 Action = () => SetState(() => { _libraryLevels = 1; Log("open:vocabulary"); }),
                                 Children = [new Text("native.p25.library.vocabulary.title") { Value = "Vocabulary" }],
-                            },
+                            }.ButtonStyle(PrimitiveButtonStyle.Plain),
                         ],
                     },
                 ],
@@ -180,15 +179,14 @@ internal sealed class Parity25Screen : Component
                         TitleDisplayMode = "inline",
                         Children =
                         [
-                            new Section("native.p25.vocab.head") { Children = [new Caption("native.p25.trail") { Value = _trail }] },
+                            new Section("native.p25.vocab.head") { Children = [new Text("native.p25.trail") { Value = _trail }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)] },
                             new Section("native.p25.vocab.words")
                             {
                                 Children = Enumerable.Range(1, 40).Select(i => (Element)new Button("native.p25.vocab.word." + i)
                                 {
-                                    Style = "plain",
                                     Action = () => SetState(() => { _libraryLevels = 2; Log("open:word" + i); }),
                                     Children = [new Text("native.p25.vocab.word." + i + ".title") { Value = $"단어 {i}" }],
-                                }).ToArray(),
+                                }.ButtonStyle(PrimitiveButtonStyle.Plain)).ToArray(),
                             },
                         ],
                     },
@@ -212,7 +210,7 @@ internal sealed class Parity25Screen : Component
                         Title = "Edit Vocabulary Word",
                         TitleDisplayMode = "inline",
                         TabBarHidden = true,
-                        Children = [new Section("native.p25.word.body") { Children = [new Caption("native.p25.word.status") { Value = "word" }, new Caption("native.p25.word.trail") { Value = _trail }] }],
+                        Children = [new Section("native.p25.word.body") { Children = [new Text("native.p25.word.status") { Value = "word" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary), new Text("native.p25.word.trail") { Value = _trail }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)] }],
                     },
                     BarItem("native.p25.word.delete", "trash", "Delete"),
                 ],
@@ -236,16 +234,14 @@ internal sealed class Parity25Screen : Component
             .. Enumerable.Range(1, 40).Select(i => (Element)new Text("native.p25.study.p" + i) { Value = $"Paragraph {i}. 오늘은 날씨가 좋아서 공원에 갔어요." }),
             new Button("native.p25.study.open")
             {
-                Style = "bordered",
                 Action = () => SetState(() => { _pushed = true; Log("open:pushed"); }),
                 Children = [new Text("native.p25.study.open.title") { Value = "Open" }],
-            },
+            }.ButtonStyle(PrimitiveButtonStyle.Bordered),
             new Button("native.p25.study.openHidden")
             {
-                Style = "bordered",
                 Action = () => SetState(() => { _hiddenPushed = true; Log("open:hidden"); }),
                 Children = [new Text("native.p25.study.openHidden.title") { Value = "Open editor" }],
-            },
+            }.ButtonStyle(PrimitiveButtonStyle.Bordered),
         ],
     };
 
@@ -266,7 +262,7 @@ internal sealed class Parity25Screen : Component
                         Title = "Editor",
                         TitleDisplayMode = "inline",
                         TabBarHidden = true,
-                        Children = [new Section("native.p25.hidden.body") { Children = [new Caption("native.p25.hidden.status") { Value = "hidden" }] }],
+                        Children = [new Section("native.p25.hidden.body") { Children = [new Text("native.p25.hidden.status") { Value = "hidden" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)] }],
                     },
                     BarItem("native.p25.hidden.delete", "trash", "Delete"),
                     BarItem("native.p25.hidden.save", "checkmark", "Save"),
@@ -276,9 +272,10 @@ internal sealed class Parity25Screen : Component
         ],
     };
 
-    private ToolbarItem BarItem(string key, string symbol, string text, double badge = 0) => new(key + ".item")
+    private ToolbarItem BarItem(string key, string symbol, string text, int badge = 0) => new(key + ".item")
     {
-        Children = [new ActionButton(key) { Symbol = symbol, AccessibilityText = text, BadgeCount = badge, Action = () => Log("bar:" + text) }],
+        // Badge is always applied, so a count that crosses 0 changes the badge and not the button.
+        Children = [new Button(key) { Title = text, SystemImage = symbol, Action = () => Log("bar:" + text) }.LabelStyle(LabelStyle.IconOnly).Badge(badge)],
     };
 
     private Element PushedPage() => new Scroll("native.p25.pushed")
@@ -287,7 +284,7 @@ internal sealed class Parity25Screen : Component
         TitleDisplayMode = "inline",
         Children =
         [
-            new Caption("native.p25.pushed.status") { Value = "pushed" },
+            new Text("native.p25.pushed.status") { Value = "pushed" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
             .. Enumerable.Range(1, 40).Select(i => (Element)new Text("native.p25.pushed.p" + i) { Value = $"Pushed paragraph {i}. 오늘은 날씨가 좋아서 공원에 갔어요." }),
         ],
     };

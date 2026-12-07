@@ -1,6 +1,6 @@
 import XCTest
 
-// The .13 SentenceStudio items in the -NextScreen p13 sample: Text and StyledText LineLimit with tail
+// The .13 SentenceStudio items in the -NextScreen p13 sample: Text LineLimit (with and without a font) with tail
 // truncation, and Toggle.LabelsHidden that keeps the title as the accessibility label.
 final class Parity13Tests: XCTestCase {
     private func shot(_ name: String) {

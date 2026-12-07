@@ -140,29 +140,27 @@ internal sealed class ShellScreen : Component
                     // The visibility button is separate from the field and stays usable while signing in.
                     new Button("native.signin.password.toggle")
                     {
-                        Style = "plain",
                         Action = () => _showPassword = !_showPassword,
                         Children = [new Symbol("native.signin.password.toggle.icon") { Name = _showPassword ? "eye.slash" : "eye" }],
-                    },
+                    }.ButtonStyle(PrimitiveButtonStyle.Plain),
                 ],
             },
             new Toggle("native.signin.remember") { Title = T("SignIn.Remember"), IsOn = _remember, IsEnabled = editable, Changed = value => _remember = value },
         };
         var actions = new List<Element>
         {
-            new ActionButton("native.signin.submit")
+            new Button("native.signin.submit")
             {
                 Title = T("SignIn.Submit"),
-                Symbol = "person.crop.circle.badge.checkmark",
-                IsEnabled = editable && _email.Length > 0 && _password.Length > 0,
+                SystemImage = "person.crop.circle.badge.checkmark",
                 Action = SubmitSignIn,
-            },
-            new Caption("native.signin.hint") { Value = F("SignIn.Hint", DemoEmail, DemoPassword) },
+            }.Disabled(!(editable && _email.Length > 0 && _password.Length > 0)),
+            new Text("native.signin.hint") { Value = F("SignIn.Hint", DemoEmail, DemoPassword) }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
         };
         if (_authenticating)
             actions.Add(new Progress("native.signin.progress") { Title = T("SignIn.Working") });
         if (_signInError is { } error)
-            actions.Add(new Caption("native.signin.error") { Value = error });
+            actions.Add(new Text("native.signin.error") { Value = error }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary));
         return new NavigationStack("native.signin.stack")
         {
             Children =
@@ -249,17 +247,16 @@ internal sealed class ShellScreen : Component
         PathChanged = count => PopStudy((int)count),
         Children =
         [
-            new Page("native.study.home")
+            new List("native.study.home")
             {
-                Title = T("Study.Title"),
                 Children =
                 [
-                    new Caption("native.study.scene") { Value = F("Study.Scene", _scenePhases.LastOrDefault() ?? "-", _scenePhases.Count, string.Join(",", _scenePhases.TakeLast(6))) },
+                    new Text("native.study.scene") { Value = F("Study.Scene", _scenePhases.LastOrDefault() ?? "-", _scenePhases.Count, string.Join(",", _scenePhases.TakeLast(6))) }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                     StudyOpen(1),
                     new Toggle("native.study.block") { Title = T("Study.BlockBack"), IsOn = _blockBack, Changed = value => _blockBack = value },
                     new Toggle("native.study.hide") { Title = T("Study.HideBack"), IsOn = _hideBack, Changed = value => _hideBack = value },
                 ],
-            },
+            }.NavigationTitle(T("Study.Title")),
         ],
         Path = Enumerable.Range(1, _studyDepth).Select(StudyLesson).ToArray(),
     };
@@ -271,10 +268,10 @@ internal sealed class ShellScreen : Component
             rows.Add(StudyOpen(level + 1));
         rows.Add(new Toggle($"native.study.lesson{level}.block") { Title = T("Study.BlockBack"), IsOn = _blockBack, Changed = value => _blockBack = value });
         rows.Add(new Toggle($"native.study.lesson{level}.hide") { Title = T("Study.HideBack"), IsOn = _hideBack, Changed = value => _hideBack = value });
-        rows.Add(new Button($"native.study.lesson{level}.home") { Style = "plain", Action = () => { _studyDepth = 0; _studyNotice = null; }, Children = [new Text($"native.study.lesson{level}.home.title") { Value = T("Study.Home") }] });
+        rows.Add(new Button($"native.study.lesson{level}.home") { Action = () => { _studyDepth = 0; _studyNotice = null; }, Children = [new Text($"native.study.lesson{level}.home.title") { Value = T("Study.Home") }] }.ButtonStyle(PrimitiveButtonStyle.Plain));
         if (_studyNotice is { } notice && level == _studyDepth)
-            rows.Add(new Caption($"native.study.lesson{level}.notice") { Value = notice });
-        return new Page($"native.study.lesson{level}") { Title = F("Study.Lesson", level), Children = rows.ToArray() };
+            rows.Add(new Text($"native.study.lesson{level}.notice") { Value = notice }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary));
+        return new List($"native.study.lesson{level}") { Children = rows.ToArray() }.NavigationTitle(F("Study.Lesson", level));
     }
 
     private Button StudyOpen(int level) => new($"native.study.open{level}")
@@ -309,33 +306,29 @@ internal sealed class ShellScreen : Component
     {
         var collection = Collections.FirstOrDefault(c => c.Id == _collection);
         Element content = collection.Id is null
-            ? new Caption("native.library.content.empty") { Value = T("Library.PickCollection") }
-            : new Page("native.library.content")
+            ? new Text("native.library.content.empty") { Value = T("Library.PickCollection") }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)
+            : new List("native.library.content")
             {
-                Title = collection.Name,
                 Children = collection.Resources.Select((name, i) => (Element)new Button($"native.library.resource.{collection.Id}{i}")
                 {
-                    Style = "plain",
                     Action = () => { _resource = name; _vocabulary = false; _libraryColumn = "detail"; },
                     Children = [new Text($"native.library.resource.{collection.Id}{i}.title") { Value = name }],
-                }).ToArray(),
-            };
+                }.ButtonStyle(PrimitiveButtonStyle.Plain)).ToArray(),
+            }.NavigationTitle(collection.Name);
         Element detailRoot = _resource is null
-            ? new Caption("native.library.detail.empty") { Value = T("Library.PickResource") }
-            : new Page("native.library.detail")
+            ? new Text("native.library.detail.empty") { Value = T("Library.PickResource") }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)
+            : new List("native.library.detail")
             {
-                Title = _resource,
                 Children =
                 [
                     new Text("native.library.detail.name") { Value = _resource },
                     new Button("native.library.detail.vocab")
                     {
-                        Style = "plain",
                         Action = () => _vocabulary = true,
                         Children = [new Text("native.library.detail.vocab.title") { Value = T("Library.Vocabulary") }],
-                    },
+                    }.ButtonStyle(PrimitiveButtonStyle.Plain),
                 ],
-            };
+            }.NavigationTitle(_resource);
         return new SplitView("native.library.split")
         {
             PreferredCompactColumn = _libraryColumn,
@@ -347,23 +340,21 @@ internal sealed class ShellScreen : Component
             VisibilityChanged = value => Console.WriteLine($"NEXT_SPLIT library visibility={value}"),
             Children =
             [
-                new Page("native.library.sidebar")
+                new List("native.library.sidebar")
                 {
-                    Title = T("Library.Collections"),
                     Children = Collections.Select(c => (Element)new Button($"native.library.collection.{c.Id}")
                     {
-                        Style = "plain",
                         Action = () => { _collection = c.Id; _resource = null; _vocabulary = false; _libraryColumn = "content"; },
                         Children = [new Text($"native.library.collection.{c.Id}.title") { Value = c.Name }],
-                    }).ToArray(),
-                },
+                    }.ButtonStyle(PrimitiveButtonStyle.Plain)).ToArray(),
+                }.NavigationTitle(T("Library.Collections")),
                 content,
                 new NavigationStack("native.library.detail.stack")
                 {
                     PathChanged = count => _vocabulary = count > 0,
                     Children = [detailRoot],
                     Path = _vocabulary && _resource is not null
-                        ? [new Page("native.library.vocab") { Title = T("Library.Vocabulary"), Children = [new Text("native.library.vocab.word") { Value = "안녕하세요 · hello" }] }]
+                        ? [new List("native.library.vocab") { Children = [new Text("native.library.vocab.word") { Value = "안녕하세요 · hello" }] }.NavigationTitle(T("Library.Vocabulary"))]
                         : [],
                 },
             ],
@@ -379,7 +370,7 @@ internal sealed class ShellScreen : Component
             "quiz" => new ComponentHost("native.settings.detail.quiz", _quiz),
             "language" => Language(),
             "appearance" => Appearance(),
-            _ => new Caption("native.settings.detail.empty") { Value = T("Settings.Pick") },
+            _ => new Text("native.settings.detail.empty") { Value = T("Settings.Pick") }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
         };
         return new SplitView("native.settings.split")
         {
@@ -390,18 +381,17 @@ internal sealed class ShellScreen : Component
             CompactColumnChanged = SettingsColumnChanged,
             Children =
             [
-                new Page("native.settings.sidebar")
+                new List("native.settings.sidebar")
                 {
-                    Title = T("Tab.Settings"),
                     Children =
                     [
                         SettingsRow("native.settings.quiz.open", T("Settings.Quiz"), "quiz"),
-                        new Caption("native.settings.quiz.summary") { Value = SettingsScreen.Summary(_store.Read()) },
+                        new Text("native.settings.quiz.summary") { Value = SettingsScreen.Summary(_store.Read()) }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                         SettingsRow("native.settings.language.open", T("Settings.Language"), "language"),
                         SettingsRow("native.settings.appearance.open", T("Settings.Appearance"), "appearance"),
-                        new ActionButton("native.settings.signout") { Title = T("Settings.SignOut"), Symbol = "rectangle.portrait.and.arrow.right", Action = SignOut },
+                        new Button("native.settings.signout") { Title = T("Settings.SignOut"), SystemImage = "rectangle.portrait.and.arrow.right", Action = SignOut },
                     ],
-                },
+                }.NavigationTitle(T("Tab.Settings")),
                 detail,
             ],
         };
@@ -471,7 +461,7 @@ internal sealed class ShellScreen : Component
                         Selection = NextLocalization.Culture.TwoLetterISOLanguageName,
                         Changed = SetLanguage,
                     },
-                    new Caption("native.settings.language.sample") { Value = F("Language.Sample", DateTime.Now.ToString("D", NextLocalization.Culture)) },
+                    new Text("native.settings.language.sample") { Value = F("Language.Sample", DateTime.Now.ToString("D", NextLocalization.Culture)) }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                 ],
             },
             new Section("native.settings.language.practice.section")
@@ -481,7 +471,7 @@ internal sealed class ShellScreen : Component
                 [
                     // A controlled field that C# keeps as typed: equal values are not written back (IME-safe).
                     new TextField("native.settings.language.practice") { Placeholder = "안녕하세요", Value = _practice, Changed = value => _practice = value },
-                    new Caption("native.settings.language.count") { Value = F("Language.Count", _practice.Length, _practice) },
+                    new Text("native.settings.language.count") { Value = F("Language.Count", _practice.Length, _practice) }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                 ],
             },
         ],
@@ -533,7 +523,7 @@ internal sealed class ShellScreen : Component
                             Selection = _colorScheme,
                             Changed = value => _colorScheme = value,
                         },
-                        new Caption("native.settings.appearance.environment") { Value = F("Appearance.Environment", _systemTypeSize, size, _width) },
+                        new Text("native.settings.appearance.environment") { Value = F("Appearance.Environment", _systemTypeSize, size, _width) }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                     ],
                 },
                 new Section("native.settings.appearance.roles")
@@ -544,22 +534,24 @@ internal sealed class ShellScreen : Component
                         Role("native.settings.appearance.role.title", T("Appearance.Sample.Title"), title),
                         Role("native.settings.appearance.role.body", T("Appearance.Sample.Body"), body),
                         Role("native.settings.appearance.role.caption", T("Appearance.Sample.Caption"), caption),
-                        new Caption("native.settings.appearance.sizes") { Value = $"title {title.Size:0.0} · body {body.Size:0.0} · caption {caption.Size:0.0}" },
+                        new Text("native.settings.appearance.sizes") { Value = $"title {title.Size:0.0} · body {body.Size:0.0} · caption {caption.Size:0.0}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                     ],
                 },
             ],
         };
     }
 
-    private static StyledText Role(string key, string text, SourceStyle.Resolved style) => new(key)
-    {
-        Value = text,
-        Size = style.Size,
-        Weight = style.Weight,
-        LineHeight = style.LineHeight,
-        ColorLight = style.Light,
-        ColorDark = style.Dark,
-    };
+    private static Element Role(string key, string text, SourceStyle.Resolved style) =>
+        new Text(key) { Value = text }
+            .Font(Font.System(style.Size).Weight(style.Weight switch
+            {
+                >= 650 => FontWeight.Bold,
+                >= 550 => FontWeight.Semibold,
+                >= 450 => FontWeight.Medium,
+                _ => FontWeight.Regular,
+            }))
+            .LineHeight(LineHeight.Multiple(style.LineHeight))
+            .ForegroundStyle(Color.Dynamic(Color.FromHex(style.Light), Color.FromHex(style.Dark)));
 }
 
 // The SourceUiStyle model: C# computes the font for each role from the system dynamic type size and the

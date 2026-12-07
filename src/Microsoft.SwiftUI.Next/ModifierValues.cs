@@ -13,7 +13,37 @@ public abstract record Modifier
 {
     private protected Modifier() { }
 
-    internal abstract NXTModifier ToNative();
+    internal abstract NXTModifier ToNative(ModifierTarget target);
+}
+
+/// <summary>
+/// Where a modifier sits: the mounted element and the index of the modifier in its chain. A modifier
+/// with a C# action (for example <c>OnTapGesture</c>) gives the native closure from <see cref="Action{T}"/>.
+/// The closure runs the action of the modifier at the same index on the current element, as an event
+/// handler does, and then renders the component. Thus a new lambda on each render is not sent again.
+/// </summary>
+internal readonly struct ModifierTarget
+{
+    private readonly WeakReference<Mounted> _mounted;
+    private readonly int _index;
+
+    internal ModifierTarget(Mounted mounted, int index)
+    {
+        _mounted = new WeakReference<Mounted>(mounted);
+        _index = index;
+    }
+
+    internal Action Action<T>(Func<T, Action> select) where T : Modifier
+    {
+        var mounted = _mounted;
+        var index = _index;
+        return () => Mounted.Invoke(mounted, current =>
+        {
+            var modifiers = current.Element.Modifiers;
+            if (index < modifiers.Count && modifiers[index] is T modifier)
+                select(modifier)();
+        });
+    }
 }
 
 /// <summary>SwiftUI <c>Edge.Set</c>: a set of edges of a view.</summary>
@@ -195,6 +225,41 @@ public enum FontDesign
     Rounded,
     /// <summary>SwiftUI <c>.monospaced</c>.</summary>
     Monospaced,
+}
+
+/// <summary>
+/// SwiftUI <c>AttributedString.LineHeight</c>, for the <c>LineHeight</c> modifier (iOS 26 and macOS 26
+/// or later; earlier systems ignore it).
+/// </summary>
+public readonly record struct LineHeight
+{
+    private LineHeight(string spec) => Spec = spec;
+
+    internal string Spec { get; }
+
+    /// <summary>SwiftUI <c>.variable</c>.</summary>
+    public static LineHeight Variable => new("variable");
+    /// <summary>SwiftUI <c>.normal</c>.</summary>
+    public static LineHeight Normal => new("normal");
+    /// <summary>SwiftUI <c>.tight</c>.</summary>
+    public static LineHeight Tight => new("tight");
+    /// <summary>SwiftUI <c>.loose</c>.</summary>
+    public static LineHeight Loose => new("loose");
+
+    /// <summary>SwiftUI <c>.multiple(factor:)</c>: the line height as a multiple of the font size.</summary>
+    public static LineHeight Multiple(double factor) => new(FormattableString.Invariant($"multiple:{factor}"));
+
+    /// <summary>SwiftUI <c>.leading(increase:)</c>.</summary>
+    public static LineHeight Leading(double increase) => new(FormattableString.Invariant($"leading:{increase}"));
+
+    /// <summary>SwiftUI <c>.exact(points:)</c>.</summary>
+    public static LineHeight Exact(double points) => new(FormattableString.Invariant($"exact:{points}"));
+}
+
+/// <summary>SwiftUI <c>EdgeInsets(top:leading:bottom:trailing:)</c>, for <c>Padding(EdgeInsets)</c>.</summary>
+public readonly record struct EdgeInsets(double Top = 0, double Leading = 0, double Bottom = 0, double Trailing = 0)
+{
+    internal string Spec => FormattableString.Invariant($"{Top},{Leading},{Bottom},{Trailing}");
 }
 
 /// <summary>SwiftUI <c>Font</c>. Chain the methods as in Swift: <c>Font.Title.Bold()</c>.</summary>

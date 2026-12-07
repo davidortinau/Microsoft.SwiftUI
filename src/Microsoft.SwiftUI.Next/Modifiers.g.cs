@@ -30,6 +30,36 @@ public enum Alignment
 }
 
 /// <summary>
+/// SwiftUI HorizontalAlignment: how a VStack places its children across its width.
+/// </summary>
+public enum HorizontalAlignment
+{
+    /// <summary>SwiftUI <c>.center</c>.</summary>
+    Center,
+    /// <summary>SwiftUI <c>.leading</c>.</summary>
+    Leading,
+    /// <summary>SwiftUI <c>.trailing</c>.</summary>
+    Trailing,
+}
+
+/// <summary>
+/// SwiftUI VerticalAlignment: how an HStack places its children across its height.
+/// </summary>
+public enum VerticalAlignment
+{
+    /// <summary>SwiftUI <c>.center</c>.</summary>
+    Center,
+    /// <summary>SwiftUI <c>.top</c>.</summary>
+    Top,
+    /// <summary>SwiftUI <c>.bottom</c>.</summary>
+    Bottom,
+    /// <summary>SwiftUI <c>.firstTextBaseline</c>.</summary>
+    FirstTextBaseline,
+    /// <summary>SwiftUI <c>.lastTextBaseline</c>.</summary>
+    LastTextBaseline,
+}
+
+/// <summary>
 /// SwiftUI TextAlignment: the alignment of the lines of a multiline text.
 /// </summary>
 public enum TextAlignment
@@ -142,6 +172,19 @@ public enum ControlSize
 }
 
 /// <summary>
+/// SwiftUI Image.Scale: the scale of images (SF Symbols) relative to the font.
+/// </summary>
+public enum ImageScale
+{
+    /// <summary>SwiftUI <c>.small</c>.</summary>
+    Small,
+    /// <summary>SwiftUI <c>.medium</c>.</summary>
+    Medium,
+    /// <summary>SwiftUI <c>.large</c>.</summary>
+    Large,
+}
+
+/// <summary>
 /// SwiftUI Visibility.
 /// </summary>
 public enum Visibility
@@ -152,6 +195,22 @@ public enum Visibility
     Visible,
     /// <summary>SwiftUI <c>.hidden</c>.</summary>
     Hidden,
+}
+
+/// <summary>
+/// SwiftUI ToolbarTitleDisplayMode. Large exists only on iOS; on macOS it uses Automatic, as Swift
+/// code for macOS cannot use it.
+/// </summary>
+public enum ToolbarTitleDisplayMode
+{
+    /// <summary>SwiftUI <c>.automatic</c>.</summary>
+    Automatic,
+    /// <summary>SwiftUI <c>.inline</c>.</summary>
+    Inline,
+    /// <summary>SwiftUI <c>.large</c>.</summary>
+    Large,
+    /// <summary>SwiftUI <c>.inlineLarge</c>.</summary>
+    InlineLarge,
 }
 
 /// <summary>
@@ -257,6 +316,27 @@ public enum TextFieldStyle
     RoundedBorder,
 }
 
+/// <summary>
+/// The built-in SwiftUI list styles (the static members of ListStyle). Automatic is the SwiftUI
+/// default (inset grouped on iOS). InsetGrouped and Grouped exist only on iOS; on macOS they use
+/// Automatic, as Swift code for macOS cannot use them.
+/// </summary>
+public enum ListStyle
+{
+    /// <summary>SwiftUI <c>.automatic</c>.</summary>
+    Automatic,
+    /// <summary>SwiftUI <c>.plain</c>.</summary>
+    Plain,
+    /// <summary>SwiftUI <c>.inset</c>.</summary>
+    Inset,
+    /// <summary>SwiftUI <c>.sidebar</c>.</summary>
+    Sidebar,
+    /// <summary>SwiftUI <c>.insetGrouped</c>.</summary>
+    InsetGrouped,
+    /// <summary>SwiftUI <c>.grouped</c>.</summary>
+    Grouped,
+}
+
 internal static class NextEnumSpecs
 {
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.Alignment value) => value switch
@@ -270,6 +350,24 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.Alignment.TopTrailing => "topTrailing",
         global::Microsoft.SwiftUI.Next.Elements.Alignment.BottomLeading => "bottomLeading",
         global::Microsoft.SwiftUI.Next.Elements.Alignment.BottomTrailing => "bottomTrailing",
+        _ => "center",
+    };
+
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.HorizontalAlignment value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.HorizontalAlignment.Center => "center",
+        global::Microsoft.SwiftUI.Next.Elements.HorizontalAlignment.Leading => "leading",
+        global::Microsoft.SwiftUI.Next.Elements.HorizontalAlignment.Trailing => "trailing",
+        _ => "center",
+    };
+
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.VerticalAlignment value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.VerticalAlignment.Center => "center",
+        global::Microsoft.SwiftUI.Next.Elements.VerticalAlignment.Top => "top",
+        global::Microsoft.SwiftUI.Next.Elements.VerticalAlignment.Bottom => "bottom",
+        global::Microsoft.SwiftUI.Next.Elements.VerticalAlignment.FirstTextBaseline => "firstTextBaseline",
+        global::Microsoft.SwiftUI.Next.Elements.VerticalAlignment.LastTextBaseline => "lastTextBaseline",
         _ => "center",
     };
 
@@ -339,11 +437,28 @@ internal static class NextEnumSpecs
         _ => "regular",
     };
 
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.ImageScale value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.ImageScale.Small => "small",
+        global::Microsoft.SwiftUI.Next.Elements.ImageScale.Medium => "medium",
+        global::Microsoft.SwiftUI.Next.Elements.ImageScale.Large => "large",
+        _ => "small",
+    };
+
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.Visibility value) => value switch
     {
         global::Microsoft.SwiftUI.Next.Elements.Visibility.Automatic => "automatic",
         global::Microsoft.SwiftUI.Next.Elements.Visibility.Visible => "visible",
         global::Microsoft.SwiftUI.Next.Elements.Visibility.Hidden => "hidden",
+        _ => "automatic",
+    };
+
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.ToolbarTitleDisplayMode value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.ToolbarTitleDisplayMode.Automatic => "automatic",
+        global::Microsoft.SwiftUI.Next.Elements.ToolbarTitleDisplayMode.Inline => "inline",
+        global::Microsoft.SwiftUI.Next.Elements.ToolbarTitleDisplayMode.Large => "large",
+        global::Microsoft.SwiftUI.Next.Elements.ToolbarTitleDisplayMode.InlineLarge => "inlineLarge",
         _ => "automatic",
     };
 
@@ -406,236 +521,305 @@ internal static class NextEnumSpecs
         _ => "automatic",
     };
 
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.ListStyle value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.ListStyle.Automatic => "automatic",
+        global::Microsoft.SwiftUI.Next.Elements.ListStyle.Plain => "plain",
+        global::Microsoft.SwiftUI.Next.Elements.ListStyle.Inset => "inset",
+        global::Microsoft.SwiftUI.Next.Elements.ListStyle.Sidebar => "sidebar",
+        global::Microsoft.SwiftUI.Next.Elements.ListStyle.InsetGrouped => "insetGrouped",
+        global::Microsoft.SwiftUI.Next.Elements.ListStyle.Grouped => "grouped",
+        _ => "automatic",
+    };
+
 }
 
 internal sealed record PaddingLengthModifier(double Length) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModPaddingLength(Length);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModPaddingLength(Length);
 }
 
 internal sealed record PaddingEdgesModifier(global::Microsoft.SwiftUI.Next.Elements.EdgeSet Edges, double? Length) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModPaddingEdges((nint)(int)Edges, Length ?? double.NaN);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModPaddingEdges((nint)(int)Edges, Length ?? double.NaN);
+}
+
+internal sealed record PaddingInsetsModifier(global::Microsoft.SwiftUI.Next.Elements.EdgeInsets Insets) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModPaddingInsets(Insets.Spec);
 }
 
 internal sealed record FrameFixedModifier(double? Width, double? Height, global::Microsoft.SwiftUI.Next.Elements.Alignment Alignment) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModFrameFixed(Width ?? double.NaN, Height ?? double.NaN, Alignment.Spec());
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModFrameFixed(Width ?? double.NaN, Height ?? double.NaN, Alignment.Spec());
 }
 
 internal sealed record FrameFlexibleModifier(double? MinWidth, double? IdealWidth, double? MaxWidth, double? MinHeight, double? IdealHeight, double? MaxHeight, global::Microsoft.SwiftUI.Next.Elements.Alignment Alignment) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModFrameFlexible(MinWidth ?? double.NaN, IdealWidth ?? double.NaN, MaxWidth ?? double.NaN, MinHeight ?? double.NaN, IdealHeight ?? double.NaN, MaxHeight ?? double.NaN, Alignment.Spec());
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModFrameFlexible(MinWidth ?? double.NaN, IdealWidth ?? double.NaN, MaxWidth ?? double.NaN, MinHeight ?? double.NaN, IdealHeight ?? double.NaN, MaxHeight ?? double.NaN, Alignment.Spec());
 }
 
 internal sealed record BackgroundStyleModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeStyle Style, global::Microsoft.SwiftUI.Next.Elements.EdgeSet IgnoresSafeAreaEdges) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModBackgroundStyle(Style.Spec, (nint)(int)IgnoresSafeAreaEdges);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModBackgroundStyle(Style.Spec, (nint)(int)IgnoresSafeAreaEdges);
 }
 
 internal sealed record BackgroundInShapeModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeStyle Style, global::Microsoft.SwiftUI.Next.Elements.Shape Shape) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModBackgroundInShape(Style.Spec, Shape.Spec);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModBackgroundInShape(Style.Spec, Shape.Spec);
 }
 
 internal sealed record BackgroundViewModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeView View, global::Microsoft.SwiftUI.Next.Elements.Alignment Alignment) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModBackgroundView(View.Spec, Alignment.Spec());
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModBackgroundView(View.Spec, Alignment.Spec());
 }
 
 internal sealed record OverlayStyleModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeStyle Style, global::Microsoft.SwiftUI.Next.Elements.EdgeSet IgnoresSafeAreaEdges) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModOverlayStyle(Style.Spec, (nint)(int)IgnoresSafeAreaEdges);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOverlayStyle(Style.Spec, (nint)(int)IgnoresSafeAreaEdges);
 }
 
 internal sealed record OverlayInShapeModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeStyle Style, global::Microsoft.SwiftUI.Next.Elements.Shape Shape) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModOverlayInShape(Style.Spec, Shape.Spec);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOverlayInShape(Style.Spec, Shape.Spec);
 }
 
 internal sealed record OverlayViewModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeView View, global::Microsoft.SwiftUI.Next.Elements.Alignment Alignment) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModOverlayView(View.Spec, Alignment.Spec());
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOverlayView(View.Spec, Alignment.Spec());
 }
 
 internal sealed record BorderModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeStyle Style, double Width) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModBorder(Style.Spec, Width);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModBorder(Style.Spec, Width);
 }
 
 internal sealed record ClipShapeModifier(global::Microsoft.SwiftUI.Next.Elements.Shape Shape) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModClipShape(Shape.Spec);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModClipShape(Shape.Spec);
 }
 
 internal sealed record ContentShapeModifier(global::Microsoft.SwiftUI.Next.Elements.Shape Shape) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModContentShape(Shape.Spec);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModContentShape(Shape.Spec);
+}
+
+internal sealed record OnTapGestureModifier(System.Action Perform) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOnTapGesture(target.Action<OnTapGestureModifier>(modifier => modifier.Perform));
+
+    public bool Equals(OnTapGestureModifier? other) => other is not null;
+
+    public override int GetHashCode() => 0;
+}
+
+internal sealed record OnTapGestureCountModifier(int Count, System.Action Perform) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOnTapGestureCount((nint)Count, target.Action<OnTapGestureCountModifier>(modifier => modifier.Perform));
+
+    public bool Equals(OnTapGestureCountModifier? other) => other is not null && other.Count == Count;
+
+    public override int GetHashCode() => System.HashCode.Combine(Count);
 }
 
 internal sealed record ShadowModifier(double Radius, global::Microsoft.SwiftUI.Next.Elements.Color? Color, double X, double Y) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModShadow(Radius, Color?.Spec ?? "", X, Y);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModShadow(Radius, Color?.Spec ?? "", X, Y);
 }
 
 internal sealed record ForegroundStyleModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeStyle Style) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModForegroundStyle(Style.Spec);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModForegroundStyle(Style.Spec);
 }
 
 internal sealed record TintModifier(global::Microsoft.SwiftUI.Next.Elements.Color? Tint) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModTint(Tint?.Spec ?? "");
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModTint(Tint?.Spec ?? "");
 }
 
 internal sealed record FontModifier(global::Microsoft.SwiftUI.Next.Elements.Font? Font) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModFont(Font?.Spec ?? "");
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModFont(Font?.Spec ?? "");
 }
 
 internal sealed record FontWeightModifier(global::Microsoft.SwiftUI.Next.Elements.FontWeight? Weight) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModFontWeight(Weight?.Spec() ?? "");
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModFontWeight(Weight?.Spec() ?? "");
 }
 
 internal sealed record BoldModifier(bool IsActive) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModBold(IsActive);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModBold(IsActive);
 }
 
 internal sealed record ItalicModifier(bool IsActive) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModItalic(IsActive);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModItalic(IsActive);
 }
 
 internal sealed record UnderlineModifier(bool IsActive, global::Microsoft.SwiftUI.Next.Elements.LinePattern Pattern, global::Microsoft.SwiftUI.Next.Elements.Color? Color) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModUnderline(IsActive, Pattern.Spec(), Color?.Spec ?? "");
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModUnderline(IsActive, Pattern.Spec(), Color?.Spec ?? "");
 }
 
 internal sealed record StrikethroughModifier(bool IsActive, global::Microsoft.SwiftUI.Next.Elements.LinePattern Pattern, global::Microsoft.SwiftUI.Next.Elements.Color? Color) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModStrikethrough(IsActive, Pattern.Spec(), Color?.Spec ?? "");
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModStrikethrough(IsActive, Pattern.Spec(), Color?.Spec ?? "");
 }
 
 internal sealed record LineSpacingModifier(double LineSpacing) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModLineSpacing(LineSpacing);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModLineSpacing(LineSpacing);
+}
+
+internal sealed record LineHeightModifier(global::Microsoft.SwiftUI.Next.Elements.LineHeight? LineHeight) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModLineHeight(LineHeight?.Spec ?? "");
+}
+
+internal sealed record LineLimitModifier(int? Number) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModLineLimit(Number is { } numberValue ? (nint)numberValue : nint.MinValue);
+}
+
+internal sealed record ImageScaleModifier(global::Microsoft.SwiftUI.Next.Elements.ImageScale Scale) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModImageScale(Scale.Spec());
+}
+
+internal sealed record BadgeModifier(int Count) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModBadge((nint)Count);
+}
+
+internal sealed record ListStyleModifier(global::Microsoft.SwiftUI.Next.Elements.ListStyle Style) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModListStyle(Style.Spec());
 }
 
 internal sealed record MultilineTextAlignmentModifier(global::Microsoft.SwiftUI.Next.Elements.TextAlignment Alignment) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModMultilineTextAlignment(Alignment.Spec());
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModMultilineTextAlignment(Alignment.Spec());
 }
 
 internal sealed record TrackingModifier(double Tracking) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModTracking(Tracking);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModTracking(Tracking);
 }
 
 internal sealed record KerningModifier(double Kerning) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModKerning(Kerning);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModKerning(Kerning);
 }
 
 internal sealed record TextCaseModifier(global::Microsoft.SwiftUI.Next.Elements.TextCase? TextCase) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModTextCase(TextCase?.Spec() ?? "");
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModTextCase(TextCase?.Spec() ?? "");
+}
+
+internal sealed record OpacityModifier(double Opacity) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOpacity(Opacity);
 }
 
 internal sealed record OffsetModifier(double X, double Y) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModOffset(X, Y);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOffset(X, Y);
 }
 
 internal sealed record ZIndexModifier(double Value) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModZIndex(Value);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModZIndex(Value);
 }
 
 internal sealed record FixedSizeModifier(bool Horizontal, bool Vertical) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModFixedSize(Horizontal, Vertical);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModFixedSize(Horizontal, Vertical);
 }
 
 internal sealed record AccessibilityIdentifierModifier(string Identifier) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModAccessibilityIdentifier(Identifier);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAccessibilityIdentifier(Identifier);
 }
 
 internal sealed record AccessibilityLabelModifier(string Label) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModAccessibilityLabel(Label);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAccessibilityLabel(Label);
 }
 
 internal sealed record AccessibilityElementModifier(global::Microsoft.SwiftUI.Next.Elements.AccessibilityChildBehavior Children) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModAccessibilityElement(Children.Spec());
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAccessibilityElement(Children.Spec());
 }
 
 internal sealed record DisabledModifier(bool Disabled) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModDisabled(Disabled);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModDisabled(Disabled);
 }
 
 internal sealed record ButtonStyleModifier(global::Microsoft.SwiftUI.Next.Elements.PrimitiveButtonStyle Style) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModButtonStyle(Style.Spec());
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModButtonStyle(Style.Spec());
 }
 
 internal sealed record ButtonBorderShapeModifier(global::Microsoft.SwiftUI.Next.Elements.ButtonBorderShape Shape) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModButtonBorderShape(Shape.Spec());
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModButtonBorderShape(Shape.Spec());
 }
 
 internal sealed record ControlSizeModifier(global::Microsoft.SwiftUI.Next.Elements.ControlSize ControlSize) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModControlSize(ControlSize.Spec());
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModControlSize(ControlSize.Spec());
 }
 
 internal sealed record LabelStyleModifier(global::Microsoft.SwiftUI.Next.Elements.LabelStyle Style) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModLabelStyle(Style.Spec());
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModLabelStyle(Style.Spec());
 }
 
 internal sealed record TextFieldStyleModifier(global::Microsoft.SwiftUI.Next.Elements.TextFieldStyle Style) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModTextFieldStyle(Style.Spec());
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModTextFieldStyle(Style.Spec());
 }
 
 internal sealed record NavigationTitleModifier(string Title) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModNavigationTitle(Title);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModNavigationTitle(Title);
+}
+
+internal sealed record ToolbarTitleDisplayModeModifier(global::Microsoft.SwiftUI.Next.Elements.ToolbarTitleDisplayMode Mode) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModToolbarTitleDisplayMode(Mode.Spec());
 }
 
 internal sealed record ScrollContentBackgroundModifier(global::Microsoft.SwiftUI.Next.Elements.Visibility Visibility) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModScrollContentBackground(Visibility.Spec());
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModScrollContentBackground(Visibility.Spec());
 }
 
 internal sealed record ListRowBackgroundModifier(global::Microsoft.SwiftUI.Next.Elements.Color? Color) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModListRowBackground(Color?.Spec ?? "");
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModListRowBackground(Color?.Spec ?? "");
 }
 
 internal sealed record PreferredColorSchemeModifier(global::Microsoft.SwiftUI.Next.Elements.ColorScheme? ColorScheme) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModPreferredColorScheme(ColorScheme?.Spec() ?? "");
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModPreferredColorScheme(ColorScheme?.Spec() ?? "");
 }
 
 internal sealed record IgnoresSafeAreaModifier(global::Microsoft.SwiftUI.Next.Elements.SafeAreaRegions Regions, global::Microsoft.SwiftUI.Next.Elements.EdgeSet Edges) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModIgnoresSafeArea(Regions.Spec(), (nint)(int)Edges);
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModIgnoresSafeArea(Regions.Spec(), (nint)(int)Edges);
 }
 
 internal sealed record HiddenModifier() : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModHidden();
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModHidden();
 }
 
 internal sealed record DynamicTypeSizeModifier(global::Microsoft.SwiftUI.Next.Elements.DynamicTypeSize Size) : Modifier
 {
-    internal override NXTModifier ToNative() => NXTFactory.ModDynamicTypeSize(Size.Spec());
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModDynamicTypeSize(Size.Spec());
 }
 
 /// <summary>
@@ -669,6 +853,18 @@ public static class ElementModifiers
     public static T Padding<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.EdgeSet edges = global::Microsoft.SwiftUI.Next.Elements.EdgeSet.All, double? length = null) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
         return (T)element.WithModifier(new PaddingEdgesModifier(edges, length));
+    }
+
+    /// <summary>
+    /// Adds a different padding on each edge: Padding(new EdgeInsets(Top: 16, Leading: 20)).
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: padding(_ insets: EdgeInsets). A property of the same name hides this method on Scroll;
+    /// set that property there.
+    /// </remarks>
+    public static T Padding<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.EdgeInsets insets) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new PaddingInsetsModifier(insets));
     }
 
     /// <summary>
@@ -799,6 +995,36 @@ public static class ElementModifiers
     }
 
     /// <summary>
+    /// Runs the action when the user taps the view. Only the drawn parts of the view receive the tap;
+    /// add ContentShape first to make the whole frame tappable, as in SwiftUI. A container also passes
+    /// the tap to its children: a tap on a child control goes to the control.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: func onTapGesture(count: Int = 1, perform action: @escaping () -&gt; Void) -&gt; some
+    /// View.
+    /// </remarks>
+    public static T OnTapGesture<T>(this T element, System.Action perform) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(perform);
+        return (T)element.WithModifier(new OnTapGestureModifier(perform));
+    }
+
+    /// <summary>
+    /// Runs the action when the user taps the view the given number of times (2 is a double tap). Only
+    /// the drawn parts of the view receive the tap; add ContentShape first to make the whole frame
+    /// tappable, as in SwiftUI.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: func onTapGesture(count: Int = 1, perform action: @escaping () -&gt; Void) -&gt; some
+    /// View.
+    /// </remarks>
+    public static T OnTapGesture<T>(this T element, int count, System.Action perform) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(perform);
+        return (T)element.WithModifier(new OnTapGestureCountModifier(count, perform));
+    }
+
+    /// <summary>
     /// Adds a shadow. The radius comes first in C# because it has no default value. A null color uses
     /// the SwiftUI default color.
     /// </summary>
@@ -848,8 +1074,7 @@ public static class ElementModifiers
     /// Sets the font weight of the text in the view.
     /// </summary>
     /// <remarks>
-    /// SwiftUI: fontWeight(_ weight: Font.Weight?). A property of the same name hides this method on
-    /// ActionButton, Button; set that property there.
+    /// SwiftUI: fontWeight(_ weight: Font.Weight?).
     /// </remarks>
     public static T FontWeight<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.FontWeight? weight) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
@@ -883,8 +1108,7 @@ public static class ElementModifiers
     /// </summary>
     /// <remarks>
     /// SwiftUI: underline(_ isActive: Bool = true, pattern: Text.LineStyle.Pattern = .solid, color:
-    /// Color? = nil). A property of the same name hides this method on StyledText; set that property
-    /// there.
+    /// Color? = nil).
     /// </remarks>
     public static T Underline<T>(this T element, bool isActive = true, global::Microsoft.SwiftUI.Next.Elements.LinePattern pattern = global::Microsoft.SwiftUI.Next.Elements.LinePattern.Solid, global::Microsoft.SwiftUI.Next.Elements.Color? color = null) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
@@ -896,8 +1120,7 @@ public static class ElementModifiers
     /// </summary>
     /// <remarks>
     /// SwiftUI: strikethrough(_ isActive: Bool = true, pattern: Text.LineStyle.Pattern = .solid, color:
-    /// Color? = nil). A property of the same name hides this method on StyledText; set that property
-    /// there.
+    /// Color? = nil).
     /// </remarks>
     public static T Strikethrough<T>(this T element, bool isActive = true, global::Microsoft.SwiftUI.Next.Elements.LinePattern pattern = global::Microsoft.SwiftUI.Next.Elements.LinePattern.Solid, global::Microsoft.SwiftUI.Next.Elements.Color? color = null) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
@@ -914,6 +1137,66 @@ public static class ElementModifiers
     public static T LineSpacing<T>(this T element, double lineSpacing) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
         return (T)element.WithModifier(new LineSpacingModifier(lineSpacing));
+    }
+
+    /// <summary>
+    /// Sets the height of each line of text (iOS 26 and macOS 26 or later). On earlier systems it has
+    /// no effect, as the same Swift code behind if #available.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: lineHeight(_ lineHeight: AttributedString.LineHeight?). A property of the same name
+    /// hides this method on SecureField, TextEditor, TextField; set that property there.
+    /// </remarks>
+    public static T LineHeight<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.LineHeight? lineHeight) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new LineHeightModifier(lineHeight));
+    }
+
+    /// <summary>
+    /// Sets the maximum number of lines that text can use in the view. Null removes the limit.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: lineLimit(_ number: Int?).
+    /// </remarks>
+    public static T LineLimit<T>(this T element, int? number) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new LineLimitModifier(number));
+    }
+
+    /// <summary>
+    /// Scales the images (SF Symbols) in the view relative to the font.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: imageScale(_ scale: Image.Scale).
+    /// </remarks>
+    public static T ImageScale<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.ImageScale scale) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new ImageScaleModifier(scale));
+    }
+
+    /// <summary>
+    /// Shows a count badge on a list row or tab item (and on a toolbar item, where the system supports
+    /// it). 0 shows no badge.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: badge(_ count: Int).
+    /// </remarks>
+    public static T Badge<T>(this T element, int count) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new BadgeModifier(count));
+    }
+
+    /// <summary>
+    /// Sets the style of the lists in the view to a built-in SwiftUI style. A List with no listStyle
+    /// has the SwiftUI default (Automatic).
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: listStyle(_ style: some ListStyle). A property of the same name hides this method on
+    /// Form; set that property there.
+    /// </remarks>
+    public static T ListStyle<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.ListStyle style) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new ListStyleModifier(style));
     }
 
     /// <summary>
@@ -958,6 +1241,17 @@ public static class ElementModifiers
     public static T TextCase<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.TextCase? textCase) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
         return (T)element.WithModifier(new TextCaseModifier(textCase));
+    }
+
+    /// <summary>
+    /// Sets the transparency of the view: 0 is fully transparent, 1 is fully opaque.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: opacity(_ opacity: Double).
+    /// </remarks>
+    public static T Opacity<T>(this T element, double opacity) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new OpacityModifier(opacity));
     }
 
     /// <summary>
@@ -1066,8 +1360,7 @@ public static class ElementModifiers
     /// Sets the size of the controls in the view.
     /// </summary>
     /// <remarks>
-    /// SwiftUI: controlSize(_ controlSize: ControlSize). A property of the same name hides this method
-    /// on ActionButton; set that property there.
+    /// SwiftUI: controlSize(_ controlSize: ControlSize).
     /// </remarks>
     public static T ControlSize<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.ControlSize controlSize) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
@@ -1106,6 +1399,17 @@ public static class ElementModifiers
     {
         ArgumentNullException.ThrowIfNull(title);
         return (T)element.WithModifier(new NavigationTitleModifier(title));
+    }
+
+    /// <summary>
+    /// Sets how the navigation title shows in the toolbar (inline, large or automatic).
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: toolbarTitleDisplayMode(_ mode: ToolbarTitleDisplayMode).
+    /// </remarks>
+    public static T ToolbarTitleDisplayMode<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.ToolbarTitleDisplayMode mode) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new ToolbarTitleDisplayModeModifier(mode));
     }
 
     /// <summary>

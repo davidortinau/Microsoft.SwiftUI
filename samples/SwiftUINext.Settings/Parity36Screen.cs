@@ -3,19 +3,57 @@ using Microsoft.SwiftUI.Next.Elements;
 
 namespace SwiftUINext.Settings;
 
-// -NextScreen p36order: the .36 modifier-order probes O1-O6. The plain SwiftUI probe app
+// -NextScreen p36order: the .36 modifier-order probes O1-O6. -NextScreen p36tap: the onTapGesture
+// probes T1-T4 (PlainProbe -Probe tap). The plain SwiftUI probe app
 // (PlainProbe, -Probe order) has the same views and modifiers in Swift; the test measures the
 // coloured pixels in both. The modifiers apply in C# call order, as in Swift.
 // The Next VStack has a fixed spacing of 4, so 20-point spacers keep the probes apart (plain: 24).
 internal sealed class Parity36Screen : Component
 {
+    private readonly bool _tap;
+    private int _taps;
+
+    public Parity36Screen(bool tap) => _tap = tap;
+
     private static readonly Color Red = Color.FromRgb(1, 0, 0);
     private static readonly Color Blue = Color.FromRgb(0, 0, 1);
 
     private static Spacer Gap(string key) => new Spacer(key).Frame(height: 20);
 
-    protected override Element Body() => new VStack("native.p36")
+    protected override Element Body() => _tap ? TapProbe() : OrderProbe();
+
+    // The same views and modifiers as PlainProbe tapProbe. Only the drawn parts take a tap unless
+    // ContentShape comes first; a child button takes its own tap.
+    private Element TapProbe() => new VStack("native.p36")
     {
+        Alignment = HorizontalAlignment.Leading,
+        Spacing = 4,
+        Children =
+        [
+            new Text("t.count") { Value = $"Taps: {_taps}" },
+            Gap("t.gap0"),
+            new Text("t1.text") { Value = "Plain" }.Padding(30).OnTapGesture(() => _taps += 1),
+            Gap("t.gap1"),
+            new Text("t2.text") { Value = "Shaped" }.Padding(30).ContentShape(Shape.Rectangle).OnTapGesture(() => _taps += 10),
+            Gap("t.gap2"),
+            new HStack("t3.row")
+            {
+                Children =
+                [
+                    new Button("t3.button") { Action = () => _taps += 100, Children = [new Text("t3.button.title") { Value = "Child" }] },
+                    new Text("t3.text") { Value = "Row" },
+                ],
+            }.Padding(30).ContentShape(Shape.Rectangle).OnTapGesture(() => _taps += 1000),
+            Gap("t.gap3"),
+            new Text("t4.text") { Value = "Double" }.Padding(10).OnTapGesture(2, () => _taps += 10000),
+            new Spacer("native.p36.spacer"),
+        ],
+    }.Padding(EdgeSet.Top, 60).Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading);
+
+    private static Element OrderProbe() => new VStack("native.p36")
+    {
+        Alignment = HorizontalAlignment.Leading,
+        Spacing = 4,
         Children =
         [
             new Text("o1.text") { Value = "Order1" }.Padding(20).Background(Red),

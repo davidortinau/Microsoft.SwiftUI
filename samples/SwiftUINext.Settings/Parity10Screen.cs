@@ -132,7 +132,7 @@ internal sealed class Parity10Screen : Component
                             Selection = _mode,
                             Changed = v => SetState(() => { _mode = v; Log("mode:" + v); }),
                         },
-                        new Caption("native.p10.status") { Value = $"last={_last} count={visible.Length}" },
+                        new Text("native.p10.status") { Value = $"last={_last} count={visible.Length}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                     ],
                 },
                 new Section("native.p10.pairs")
@@ -141,7 +141,6 @@ internal sealed class Parity10Screen : Component
                     [
                         .. visible.Select(p => (Element)new Button("native.p10.pair." + p.Id)
                         {
-                            Style = "plain",
                             AccessibilityText = p.Label,
                             Action = () => SetState(() => Log("open:" + p.Id)),
                             SwipeActions =
@@ -165,14 +164,16 @@ internal sealed class Parity10Screen : Component
                             [
                                 new VStack("native.p10.pair.lines." + p.Id)
                                 {
+                                    Alignment = HorizontalAlignment.Leading,
+                                    Spacing = 4,
                                     Children =
                                     [
                                         new Text("native.p10.pair.text." + p.Id) { Value = p.Label },
-                                        new Caption("native.p10.pair.contrast." + p.Id) { Value = "Initial consonant" },
+                                        new Text("native.p10.pair.contrast." + p.Id) { Value = "Initial consonant" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                                     ],
                                 },
                             ],
-                        }),
+                        }.ButtonStyle(PrimitiveButtonStyle.Plain)),
                     ],
                 },
             ],
@@ -209,40 +210,37 @@ internal sealed class Parity10Screen : Component
         ScrollAnchor = "center",
         Children =
         [
-            new Caption("native.p10.reading.status") { Value = $"word={_word} target={_target}" },
+            new Text("native.p10.reading.status") { Value = $"word={_word} target={_target}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
             new HStack("native.p10.reading.jumps")
             {
                 Children =
                 [
-                    new Button("native.p10.reading.jump") { Style = "bordered", Action = () => SetState(() => { _target = "native.p10.reading.p30"; _request++; Log("jump:30"); }), Children = [new Text("native.p10.reading.jump.title") { Value = "Jump to 30" }] },
+                    new Button("native.p10.reading.jump") { Action = () => SetState(() => { _target = "native.p10.reading.p30"; _request++; Log("jump:30"); }), Children = [new Text("native.p10.reading.jump.title") { Value = "Jump to 30" }] }.ButtonStyle(PrimitiveButtonStyle.Bordered),
                     new Button("native.p10.reading.open")
                     {
-                        Style = "bordered",
                         Action = () => SetState(() => { _detail = true; Log("open:detail"); }),
                         Children = [new Text("native.p10.reading.open.title") { Value = "Open" }],
-                    },
+                    }.ButtonStyle(PrimitiveButtonStyle.Bordered),
                     new Button("native.p10.reading.hosted")
                     {
-                        Style = "bordered",
                         Action = () => SetState(() => { _hosted = true; Log("open:hosted"); }),
                         Children = [new Text("native.p10.reading.hosted.title") { Value = "Hosted" }],
-                    },
+                    }.ButtonStyle(PrimitiveButtonStyle.Bordered),
                     new Button("native.p10.reading.word")
                     {
-                        Style = "plain",
                         AccessibilityText = "사과",
                         DoubleTapEnabled = true,
                         DoubleTapActionName = "Look up word",
                         DoubleTapped = key => SetState(() => { _word = "사과"; Log("doubletap:" + key); }),
                         Action = () => SetState(() => Log("tap:word")),
-                        Children = [new StyledText("native.p10.reading.word.text") { Value = "사과", Underline = true, ColorLight = "#0D6EFD", ColorDark = "#6EA8FE" }],
-                    },
+                        Children = [new Text("native.p10.reading.word.text") { Value = "사과" }.Underline().ForegroundStyle(Color.Dynamic(Color.FromHex("#0D6EFD"), Color.FromHex("#6EA8FE")))],
+                    }.ButtonStyle(PrimitiveButtonStyle.Plain),
                 ],
             },
             new Divider("native.p10.reading.divider") { ColorLight = "#0D6EFD", ColorDark = "#6EA8FE" },
             .. Enumerable.Range(1, 40).Select(i => (Element)new Text("native.p10.reading.p" + i) { Value = $"Paragraph {i}. 오늘은 날씨가 좋아서 공원에 갔어요." }),
-            new Button("native.p10.reading.top") { Style = "bordered", Action = () => SetState(() => { _target = "native.p10.reading.status"; _request++; Log("jump:top"); }), Children = [new Text("native.p10.reading.top.title") { Value = "Back to top" }] },
-            new Button("native.p10.reading.hostedBottom") { Style = "bordered", Action = () => SetState(() => { _hosted = true; Log("open:hosted"); }), Children = [new Text("native.p10.reading.hostedBottom.title") { Value = "Hosted (bottom)" }] },
+            new Button("native.p10.reading.top") { Action = () => SetState(() => { _target = "native.p10.reading.status"; _request++; Log("jump:top"); }), Children = [new Text("native.p10.reading.top.title") { Value = "Back to top" }] }.ButtonStyle(PrimitiveButtonStyle.Bordered),
+            new Button("native.p10.reading.hostedBottom") { Action = () => SetState(() => { _hosted = true; Log("open:hosted"); }), Children = [new Text("native.p10.reading.hostedBottom.title") { Value = "Hosted (bottom)" }] }.ButtonStyle(PrimitiveButtonStyle.Bordered),
         ],
     };
 
@@ -256,7 +254,7 @@ internal sealed class Parity10Screen : Component
         TabBarHidden = true,
         Children =
         [
-            new Caption("native.p10.detail.status") { Value = $"last={_last}" },
+            new Text("native.p10.detail.status") { Value = $"last={_last}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
             new TextField("native.p10.detail.answer")
             {
                 Placeholder = "Describe the scene",
@@ -295,7 +293,7 @@ internal sealed class Parity10Screen : Component
             {
                 Children =
                 [
-                    new Caption("native.p10.account.status") { Value = $"last={_last} story={_story.Length}" },
+                    new Text("native.p10.account.status") { Value = $"last={_last} story={_story.Length}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                     new TextField("native.p10.name")
                     {
                         Placeholder = "Name", Value = _name, SubmitBehavior = "dismiss", TextAlignment = "trailing",

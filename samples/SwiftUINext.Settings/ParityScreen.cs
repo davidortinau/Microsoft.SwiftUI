@@ -66,49 +66,49 @@ internal sealed class ParityScreen : Component
                         Placement = "primaryAction",
                         Children =
                         [
-                            new ActionButton("native.parity.toolbar.add")
+                            new Button("native.parity.toolbar.add")
                             {
-                                Symbol = "plus",
-                                AccessibilityText = "Add item",
+                                SystemImage = "plus",
+                                Title = "Add item",
                                 Action = () => Log("toolbar-add"),
-                            },
+                            }.LabelStyle(LabelStyle.IconOnly),
                         ],
                     },
                 ],
             },
-            new Surface("native.parity.inset.surface")
+            new VStack("native.parity.inset.surface")
             {
-                PaddingTop = 10,
-                PaddingBottom = 10,
-                PaddingLeading = 20,
-                PaddingTrailing = 20,
-                FlexibleWidth = true,
+                Alignment = HorizontalAlignment.Leading,
+                Spacing = 0,
                 Children =
                 [
                     new HStack("native.parity.inset.bar")
                     {
                         Children =
                         [
-                            new Caption("native.parity.inset.text") { Value = $"position={_position:0.00}" },
+                            new Text("native.parity.inset.text") { Value = $"position={_position:0.00}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                             new Spacer("native.parity.inset.spacer"),
-                            new ActionButton("native.parity.inset.play")
+                            new Button("native.parity.inset.play")
                             {
-                                Symbol = "play.fill",
-                                AccessibilityText = "Play",
+                                SystemImage = "play.fill",
+                                Title = "Play",
                                 Action = () => Log("play"),
-                            },
+                            }.LabelStyle(LabelStyle.IconOnly),
                             // R8-8: the same symbol at the large image scale, as the SentenceStudio Diary buttons.
-                            new ActionButton("native.parity.inset.playLarge")
+                            new Button("native.parity.inset.playLarge")
                             {
-                                Symbol = "play.fill",
-                                ImageScale = "large",
-                                AccessibilityText = "Play large",
+                                SystemImage = "play.fill",
+                                Title = "Play large",
                                 Action = () => Log("play-large"),
-                            },
+                            }.ImageScale(ImageScale.Large).LabelStyle(LabelStyle.IconOnly),
                         ],
                     },
                 ],
-            },
+            }
+            .Padding(new EdgeInsets(10, 20, 10, 20))
+            .Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading)
+            .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+            .AccessibilityIdentifier("native.parity.inset.surface"),
         ],
     };
 
@@ -124,7 +124,7 @@ internal sealed class ParityScreen : Component
                 Title = "Titles",
                 Children =
                 [
-                    new Caption("native.parity.status") { Value = $"last={_last} mode={_mode} themed={_themed}" },
+                    new Text("native.parity.status") { Value = $"last={_last} mode={_mode} themed={_themed}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                     new Picker("native.parity.mode")
                     {
                         Title = "Title mode",
@@ -172,7 +172,7 @@ internal sealed class ParityScreen : Component
                 Title = "Text",
                 Children =
                 [
-                    new StyledText("native.parity.strike") { Value = "Finished task", Strikethrough = _done, Opacity = _done ? 0.5 : 1 },
+                    new Text("native.parity.strike") { Value = "Finished task" }.Strikethrough(_done).Opacity(_done ? 0.5 : 1),
                     new Toggle("native.parity.done") { Title = "Done", IsOn = _done, Changed = v => { _done = v; Log("done:" + v); } },
                     new HStack("native.parity.crowded")
                     {
@@ -222,12 +222,11 @@ internal sealed class ParityScreen : Component
                         Children =
                         [
                             .. new[] { "나는", "학교에", "갑니다", "오늘은", "날씨가", "좋습니다", "친구와", "함께" }
-                                .Select((w, i) => (Element)new ActionButton("native.parity.flow.word." + i)
+                                .Select((w, i) => (Element)new Button("native.parity.flow.word." + i)
                                 {
                                     Title = w,
-                                    Style = "bordered",
                                     Action = () => Log("word:" + i),
-                                }),
+                                }.ButtonStyle(PrimitiveButtonStyle.Bordered)),
                         ],
                     },
                 ],
@@ -242,21 +241,24 @@ internal sealed class ParityScreen : Component
                         Value = _confirm,
                         Changed = v => { _confirm = v; Log("confirm:" + v); },
                     },
-                    new Surface("native.parity.centered")
+                    new VStack("native.parity.centered")
                     {
-                        FlexibleWidth = true,
-                        FrameAlignment = "center",
+                        Alignment = HorizontalAlignment.Leading,
+                        Spacing = 0,
                         RowBackgroundHidden = true,
                         Children =
                         [
-                            new ActionButton("native.parity.delete")
+                            new Button("native.parity.delete")
                             {
                                 Title = "Delete profile",
                                 Role = "destructive",
                                 Action = () => { _alert = true; Log("alert-open"); },
                             },
                         ],
-                    },
+                    }
+                    .Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Center)
+                    .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+                    .AccessibilityIdentifier("native.parity.centered"),
                 ],
             },
             new Alert("native.parity.alert")

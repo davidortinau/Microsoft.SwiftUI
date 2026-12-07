@@ -3,7 +3,7 @@ using Microsoft.SwiftUI.Next.Elements;
 
 namespace SwiftUINext.Settings;
 
-// -NextScreen p26lineheight: LineHeight on ActionButton, TextField, SecureField and TextEditor
+// -NextScreen p26lineheight: LineHeight on Button, TextField, SecureField and TextEditor
 // (SentenceStudio SourceUiStyle Button and Input roles use 1.5). Each control is shown without
 // and with LineHeight; the test runs at a large Dynamic Type size, where the 44 pt minimum
 // height does not hide the difference.
@@ -33,17 +33,15 @@ internal sealed class Parity26Screen : Component
             {
                 Children =
                 [
-                    new Surface("native.p26.page")
+                    new VStack("native.p26.page")
                     {
+                        Alignment = HorizontalAlignment.Leading,
                         Spacing = 12,
                         Children =
                         [
-                            Pair("button", (key, lh) => new ActionButton(key)
-                            {
-                                Title = "Go",
-                                Style = "bordered",
-                                LineHeight = lh,
-                            }),
+                            Pair("button", (key, lh) => new Button(key) { Title = "Go" }
+                                .ButtonStyle(PrimitiveButtonStyle.Bordered)
+                                .LineHeight(lh > 0 ? LineHeight.Multiple(lh) : null)),
                             Pair("field", (key, lh) => new TextField(key)
                             {
                                 Placeholder = "Name",
@@ -74,7 +72,9 @@ internal sealed class Parity26Screen : Component
                                 Changed = v => SetState(() => _notes = v),
                             }),
                         ],
-                    },
+                    }
+                    .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+                    .AccessibilityIdentifier("native.p26.page"),
                 ],
             },
         ],

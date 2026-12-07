@@ -4,11 +4,11 @@ using Microsoft.SwiftUI.Next.Elements;
 namespace SwiftUINext.Settings;
 
 // SentenceStudio .17 reports.
-// -NextScreen p17fill: an untitled square Surface with a fill (the iPad Library column placeholder,
+// -NextScreen p17fill: an untitled VStack with a square background color (the iPad Library column placeholder,
 // Next/NextAppComponent.cs:616; source ApplicationScene.Library.cs:79-89 VStack.WithBackgroundColor).
 // -NextScreen p17round: the same page with a corner radius (a card: the fill stays in the safe area).
 // -NextScreen p17split: the Library split with the placeholder in the content and detail columns.
-// -NextScreen p17a11y: a horizontal row with a flexible Button and a flexible empty Surface with
+// -NextScreen p17a11y: a horizontal row with a flexible Button and a flexible empty VStack with
 // AccessibilityHidden (the Matching board before the app fix), then the hidden cell becomes a Button.
 // -NextScreen p17hstack: HStack.Spacing (.22): unset (SwiftUI default), 12 (source
 // ApplicationScene.Library.cs:239-240 row.Spacing = 12) and 0.
@@ -37,11 +37,14 @@ internal sealed class Parity17Screen : Component
         {
             Children =
             [
-                new Surface("native.p17.hstacks")
+                new VStack("native.p17.hstacks")
                 {
+                    Alignment = HorizontalAlignment.Leading,
                     Spacing = 16,
-                    Children = [SpacedRow("default", -1), SpacedRow("s12", 12), SpacedRow("s0", 0)],
-                },
+                    Children = [SpacedRow("default", null), SpacedRow("s12", 12), SpacedRow("s0", 0)],
+                }
+                .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+                .AccessibilityIdentifier("native.p17.hstacks"),
             ],
         },
         "p17header" => new NavigationStack("native.p17.stack")
@@ -55,14 +58,14 @@ internal sealed class Parity17Screen : Component
                         new Section("native.p17.header.default")
                         {
                             Title = "Default header",
-                            Children = [new Caption("native.p17.header.default.row") { Value = "Row" }],
+                            Children = [new Text("native.p17.header.default.row") { Value = "Row" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)],
                         },
                         new Section("native.p17.header.colored")
                         {
                             Title = "Colored header",
                             HeaderColorLight = "#FF0000",
                             HeaderColorDark = "#FF0000",
-                            Children = [new Caption("native.p17.header.colored.row") { Value = "Row" }],
+                            Children = [new Text("native.p17.header.colored.row") { Value = "Row" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)],
                         },
                     ],
                 },
@@ -71,26 +74,34 @@ internal sealed class Parity17Screen : Component
         _ => new NavigationStack("native.p17.stack") { Children = [Placeholder("native.p17.page", "Choose an item", _mode == "p17round" ? 16 : 0)] },
     };
 
-    private static HStack SpacedRow(string name, double spacing) => new($"native.p17.hstack.{name}")
+    private static HStack SpacedRow(string name, double? spacing) => new($"native.p17.hstack.{name}")
     {
         Spacing = spacing,
         Children =
         [
-            new Button($"native.p17.hstack.{name}.a") { Style = "plain", Children = [new Caption($"native.p17.hstack.{name}.a.text") { Value = "A" }] },
-            new Button($"native.p17.hstack.{name}.b") { Style = "plain", Children = [new Caption($"native.p17.hstack.{name}.b.text") { Value = "B" }] },
+            new Button($"native.p17.hstack.{name}.a") { Children = [new Text($"native.p17.hstack.{name}.a.text") { Value = "A" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)] }.ButtonStyle(PrimitiveButtonStyle.Plain),
+            new Button($"native.p17.hstack.{name}.b") { Children = [new Text($"native.p17.hstack.{name}.b.text") { Value = "B" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)] }.ButtonStyle(PrimitiveButtonStyle.Plain),
         ],
     };
 
-    private static Surface Placeholder(string id, string text, double radius = 0) => new(id)
+    // A square fill is Background(Color): it goes under the safe area, as in SwiftUI. A card fill
+    // (a rounded shape) stays inside the safe area.
+    private static Element Placeholder(string id, string text, double radius = 0)
     {
-        FlexibleWidth = true,
-        FlexibleHeight = true,
-        FrameAlignment = "center",
-        CornerRadius = radius,
-        FillLight = PageFill,
-        FillDark = PageFill,
-        Children = [new Caption(id + ".text") { Value = text }],
-    };
+        var stack = new VStack(id)
+        {
+            Alignment = HorizontalAlignment.Leading,
+            Spacing = 0,
+            Children = [new Text(id + ".text") { Value = text }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)],
+        }
+        .Frame(maxWidth: double.PositiveInfinity, maxHeight: double.PositiveInfinity, alignment: Alignment.Center);
+        var filled = radius > 0
+            ? stack.Background(Shape.RoundedRectangle(radius).Fill(Color.FromHex(PageFill)))
+            : stack.Background(Color.FromHex(PageFill));
+        return filled
+            .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+            .AccessibilityIdentifier(id);
+    }
 
     private Element Split() => new SplitView("native.p17.split")
     {
@@ -100,34 +111,42 @@ internal sealed class Parity17Screen : Component
             new Form("native.p17.sidebar")
             {
                 Title = "Library",
-                Children = [new Section("native.p17.rows") { Children = [new Caption("native.p17.row") { Value = "Resources" }] }],
+                Children = [new Section("native.p17.rows") { Children = [new Text("native.p17.row") { Value = "Resources" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)] }],
             },
             Placeholder("native.p17.content", "Choose a place"),
             new NavigationStack("native.p17.detail.stack") { Children = [Placeholder("native.p17.detail", "Choose an item")] },
         ],
     };
 
-    private Element A11yRow() => new Surface("native.p17.board")
+    private Element A11yRow() => new VStack("native.p17.board")
     {
+        Alignment = HorizontalAlignment.Leading,
         Spacing = 12,
-        PaddingTop = 12, PaddingBottom = 12, PaddingLeading = 12, PaddingTrailing = 12,
-        FlexibleWidth = true,
         Children =
         [
-            new Caption("native.p17.status") { Value = $"taps={_taps}" },
-            new Surface("native.p17.row")
+            new Text("native.p17.status") { Value = $"taps={_taps}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
+            new HStack("native.p17.row")
             {
-                Axis = "horizontal",
                 Spacing = 4,
-                FlexibleWidth = true,
                 Children =
                 [
                     Tile("native.p17.tile0"),
                     _revealed
                         ? Tile("native.p17.tile1")
-                        : new Surface("native.p17.hidden") { FlexibleWidth = true, FlexibleHeight = true, AccessibilityHidden = true },
+                        : new VStack("native.p17.hidden")
+                        {
+                            Alignment = HorizontalAlignment.Leading,
+                            Spacing = 0,
+                            AccessibilityHidden = true,
+                        }
+                        .Frame(maxWidth: double.PositiveInfinity, maxHeight: double.PositiveInfinity, alignment: Alignment.Leading)
+                        .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+                        .AccessibilityIdentifier("native.p17.hidden"),
                 ],
-            },
+            }
+            .Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading)
+            .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+            .AccessibilityIdentifier("native.p17.row"),
             // Controls for the cause: one difference from the row above in each.
             ControlRow("a", hidden: false, child: false, first: false),
             ControlRow("b", hidden: true, child: true, first: false),
@@ -135,43 +154,53 @@ internal sealed class Parity17Screen : Component
             ControlRow("d", hidden: true, child: false, first: false, flexibleHeight: false),
             new Button("native.p17.reveal")
             {
-                Style = "plain",
                 Action = () => SetState(() => _revealed = true),
-                Children = [new Caption("native.p17.reveal.text") { Value = "Reveal" }],
-            },
+                Children = [new Text("native.p17.reveal.text") { Value = "Reveal" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)],
+            }.ButtonStyle(PrimitiveButtonStyle.Plain),
         ],
-    };
+    }
+    .Padding(12)
+    .Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading)
+    .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+    .AccessibilityIdentifier("native.p17.board");
 
     private Element ControlRow(string name, bool hidden, bool child, bool first, bool flexibleHeight = true)
     {
-        var cell = new Surface($"native.p17.{name}.cell")
+        var cell = new VStack($"native.p17.{name}.cell")
         {
-            FlexibleWidth = true,
-            FlexibleHeight = flexibleHeight,
+            Alignment = HorizontalAlignment.Leading,
+            Spacing = 0,
             AccessibilityHidden = hidden,
-            Children = child ? [new Caption($"native.p17.{name}.cell.text") { Value = " " }] : [],
-        };
+            Children = child ? [new Text($"native.p17.{name}.cell.text") { Value = " " }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)] : [],
+        }
+        .Frame(maxWidth: double.PositiveInfinity, maxHeight: flexibleHeight ? double.PositiveInfinity : null, alignment: Alignment.Leading)
+        .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+        .AccessibilityIdentifier($"native.p17.{name}.cell");
         var tile = Tile($"native.p17.{name}.tile");
-        return new Surface($"native.p17.{name}.row")
+        return new HStack($"native.p17.{name}.row")
         {
-            Axis = "horizontal",
             Spacing = 4,
-            FlexibleWidth = true,
             Children = first ? [cell, tile] : [tile, cell],
-        };
+        }
+        .Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading)
+        .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+        .AccessibilityIdentifier($"native.p17.{name}.row");
     }
 
+    // A plain-style Button whose label has a flexible leading frame with a 44-point minimum height
+    // a clear rounded fill, and a 2-point rounded border, as Swift code writes it.
     private Element Tile(string id) => new Button(id)
     {
-        Style = "bootstrap",
-        FlexibleWidth = true,
-        FlexibleHeight = true,
-        MinHeight = 44,
-        CornerRadius = 6,
-        BorderWidth = 2,
-        BorderLight = "#DEE2E6",
-        BorderDark = "#495057",
         Action = () => SetState(() => _taps++),
-        Children = [new Caption(id + ".text") { Value = id[^5..] }],
-    };
+        Children =
+        [
+            new Text(id + ".text") { Value = id[^5..] }
+                .Font(Font.Caption)
+                .ForegroundStyle(ShapeStyle.Secondary)
+                .Frame(maxWidth: double.PositiveInfinity, minHeight: 44, maxHeight: double.PositiveInfinity, alignment: Alignment.Leading)
+                .Background(Shape.RoundedRectangle(6).Fill(Color.Clear))
+                .Overlay(Shape.RoundedRectangle(6).StrokeBorder(Color.Dynamic(Color.FromHex("#DEE2E6"), Color.FromHex("#495057")), lineWidth: 2)),
+        ],
+    }
+    .ButtonStyle(PrimitiveButtonStyle.Plain);
 }

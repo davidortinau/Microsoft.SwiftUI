@@ -92,6 +92,34 @@ final class PlainProbeTests: XCTestCase {
         print("PLAIN_BAR save=\(save.frame) red=\(red(s)) white=\(white(s)) add red=\(red(a)) white=\(white(a)) inPage red=\(red(b)) tinted green=\(green(t)) white=\(white(t))")
     }
 
+    // .36: the default Button color in a plain List (Beans list rows).
+    func test14PlainListButtonColor() {
+        let app = launch("listbtn")
+        let a = app.buttons["p.lb.label"], b = app.buttons["p.lb.title"]
+        XCTAssertTrue(a.waitForExistence(timeout: 15))
+        sleep(1)
+        func blue(_ p: [(Int, Int, Int)]) -> Int { p.filter { $0.2 > 180 && $0.0 < 80 && $0.1 < 160 }.count }
+        func dark(_ p: [(Int, Int, Int)]) -> Int { p.filter { $0.0 < 60 && $0.1 < 60 && $0.2 < 60 }.count }
+        let pa = pixels(a.frame), pb = pixels(b.frame)
+        print("PLAIN_LB label blue=\(blue(pa)) dark=\(dark(pa)) title blue=\(blue(pb)) dark=\(dark(pb))")
+    }
+
+    // .36: does a foregroundStyle above the stack change the text toolbar button color?
+    // (Next Theme foreground when unset: no modifier, .foreground or .primary.)
+    func test13ToolbarForegroundStyle() {
+        func red(_ p: [(Int, Int, Int)]) -> Int { p.filter { $0.0 > 190 && $0.1 < 90 && $0.2 < 90 }.count }
+        func white(_ p: [(Int, Int, Int)]) -> Int { p.filter { $0.0 > 200 && $0.1 > 200 && $0.2 > 200 }.count }
+        for mode in ["toolbar", "toolbarfg", "toolbarprimary"] {
+            let app = launch(mode)
+            let save = app.buttons["p.save"], inPage = app.buttons["p.inpage"]
+            XCTAssertTrue(save.waitForExistence(timeout: 15))
+            sleep(1)
+            let s = pixels(save.frame), b = pixels(inPage.frame)
+            print("PLAIN_FG mode=\(mode) save red=\(red(s)) white=\(white(s)) inPage red=\(red(b)) white=\(white(b))")
+            app.terminate()
+        }
+    }
+
     // .35: the spots of Parity29, and a map pin corner (no Next test yet: MapTests is in the Beans
     // UITests, which cannot restore while the feed returns 401).
     func test4HitShapes() {
@@ -185,6 +213,40 @@ final class PlainProbeTests: XCTestCase {
         XCTAssertEqual([a, b, c, d, e], ["Taps: 0", "Taps: 0", "Taps: 1", "Taps: 11", "Taps: 21"])
         shot("plain-listrow")
     }
+    // .36 onTapGesture probes T1-T4 (the Next copy is Parity36Tests.test2TapGestureMatchesPlainSwiftUI).
+    func test10TapGesture() {
+        let app = launch("tap")
+        let count = app.staticTexts["t.count"]
+        XCTAssertTrue(count.waitForExistence(timeout: 10))
+        let results = TapProbe.run(app) { at(app, $0, $1) }
+        for line in results { print("PLAIN_TAP \(line)") }
+        XCTAssertEqual(results.map { $0.components(separatedBy: " = ")[1] }, TapProbe.expected)
+        shot("plain-tap")
+    }
+
+    func test11FrameMaxWidthCap() {
+        let app = launch("cap")
+        let short = app.otherElements["p.capShort"]
+        XCTAssertTrue(short.waitForExistence(timeout: 10))
+        let long = app.otherElements["p.capLong"].frame
+        print("PLAIN_CAP capShort=\(short.frame) capLong=\(long)")
+        shot("plain-cap")
+    }
+
+    func test12SwipeActionsAndButtonStyleOrder() {
+        let app = launch("swipe")
+        for name in ["inner", "outer"] {
+            let row = app.buttons["p.swipe.\(name)"]
+            XCTAssertTrue(row.waitForExistence(timeout: 10))
+            row.swipeLeft()
+            let delete = app.buttons["p.swipe.\(name).delete"]
+            let shown = delete.waitForExistence(timeout: 3)
+            print("PLAIN_SWIPE \(name) deleteShown=\(shown) frame=\(shown ? delete.frame : .zero)")
+            shot("plain-swipe-\(name)")
+            if shown { row.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)).tap(); RunLoop.current.run(until: Date().addingTimeInterval(1)) }
+        }
+    }
+
     func test8ModifierOrder() {
         let app = launch("order")
         XCTAssertTrue(app.staticTexts["o1.text"].waitForExistence(timeout: 10))
@@ -276,5 +338,30 @@ enum SpellPixels {
             }
         }
         return count
+    }
+}
+
+/// The T1-T4 tap sequence. The same code is in Parity36Tests, so both apps get the same taps.
+enum TapProbe {
+    /// Measured in plain SwiftUI (test10TapGesture); the Next probe must give the same values.
+    static let expected = ["Taps: 1", "Taps: 2", "Taps: 12", "Taps: 112", "Taps: 1112", "Taps: 1112", "Taps: 11112"]
+
+    static func run(_ app: XCUIApplication, tapAt: (CGFloat, CGFloat) -> Void) -> [String] {
+        func value() -> String {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.8))
+            // SwiftUI Text("\(Int)") adds a grouping separator; compare the number only.
+            return app.staticTexts["t.count"].label.replacingOccurrences(of: ",", with: "")
+        }
+        var out: [String] = []
+        let t1 = app.staticTexts["t1.text"].frame, t2 = app.staticTexts["t2.text"].frame
+        let t3 = app.staticTexts["t3.text"].frame, t4 = app.staticTexts["t4.text"]
+        tapAt(t1.midX, t1.midY); out.append("T1 text = \(value())")
+        tapAt(t1.minX - 15, t1.midY); out.append("T1 padding (no content shape) = \(value())")
+        tapAt(t2.minX - 15, t2.midY); out.append("T2 padding (content shape) = \(value())")
+        app.buttons["t3.button"].tap(); out.append("T3 child button = \(value())")
+        tapAt(t3.maxX + 15, t3.midY); out.append("T3 container padding = \(value())")
+        t4.tap(); RunLoop.current.run(until: Date().addingTimeInterval(0.6)); out.append("T4 single tap on count 2 = \(value())")
+        t4.doubleTap(); out.append("T4 double tap = \(value())")
+        return out
     }
 }

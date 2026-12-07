@@ -6,14 +6,14 @@ namespace SwiftUINext.Settings;
 // -NextScreen p29hit: the .35 purity batch. Next adds no hit shapes that plain SwiftUI does not
 // have. The plain SwiftUI probe app (PlainProbe, -Probe hit) has the same composition, and the test
 // taps the same spots in both.
-// A Surface with a fill and a double tap: a double tap on the padded fill counts (the fill is drawn).
-// A Surface with no fill and a double tap: a double tap on the empty padding counts (+10), as in
+// A padded VStack with a fill and a double tap: a double tap on the padded fill counts (the fill is drawn).
+// A padded VStack with no fill and a double tap: a double tap on the empty padding counts (+10), as in
 // plain SwiftUI (PLAIN_HIT surf.clear: a padded VStack with no background and the same gesture).
 // A Button with two texts 80 points apart, the default (automatic, as in SwiftUI) and plain style:
 // a tap in the gap.
 // Do not rely on field initializers: Hot Reload does not run them.
-// -NextScreen p29seg: Slice 1 difference #11. Two full-width bootstrap ActionButtons in a horizontal
-// Surface with spacing 0 (SentenceStudio DashboardChooseOwn.cs Mode, NextStyle.Button: padding 16/10
+// -NextScreen p29seg: Slice 1 difference #11. Two full-width bootstrap buttons in a horizontal
+// HStack with spacing 0 (SentenceStudio DashboardChooseOwn.cs Mode, NextStyle.Button: padding 16/10
 // and 16/6, minimum height 44, font 16). The plain probe (-Probe seg) has the same composition.
 // -NextScreen p29spell: Slice 1 difference #5. An email TextField in a LabeledContent row, trailing,
 // Return dismisses (SentenceStudio AccountParts.Field). Sign In removes the focus.
@@ -47,46 +47,42 @@ internal sealed class Parity29Screen : Component
         _ => Hit(),
     };
 
-    private ActionButton Mode(string key, string title, bool selected, bool value) => new(key)
+    // The same composition as the plain probe's BoxStyle, written as the button label (SwiftUI Next
+    // has no ButtonStyle adapter yet), on a plain-style button.
+    private Element Mode(string key, string title, bool selected, bool value) => new Button(key)
     {
-        Title = title,
-        Style = "bootstrap",
-        FlexibleWidth = true,
-        FrameAlignment = "center",
-        MinHeight = 44,
-        PaddingTop = selected ? 10 : 6,
-        PaddingBottom = selected ? 10 : 6,
-        PaddingLeading = 16,
-        PaddingTrailing = 16,
-        CornerRadius = 6,
-        FontSize = 16,
-        FillLight = selected ? "#6E8EFB" : "",
-        FillDark = selected ? "#6E8EFB" : "",
-        BorderLight = selected ? "#6E8EFB" : "#3A3F55",
-        BorderDark = selected ? "#6E8EFB" : "#3A3F55",
-        BorderWidth = 1,
-        ForegroundLight = selected ? "#FFFFFF" : "#000000",
-        ForegroundDark = selected ? "#FFFFFF" : "#FFFFFF",
         AccessibilitySelected = selected,
         Action = () => SetState(() => _today = value),
-    };
+        Children =
+        [
+            new Text(key + ".title") { Value = title }
+                .Font(Font.System(16))
+                .ForegroundStyle(selected ? Color.White : ShapeStyle.Primary)
+                .Padding(new EdgeInsets(selected ? 10 : 6, 16, selected ? 10 : 6, 16))
+                .Frame(maxWidth: double.PositiveInfinity, minHeight: 44)
+                .Background(Shape.RoundedRectangle(6).Fill(selected ? Color.FromHex("#6E8EFB") : Color.Clear))
+                .Overlay(Shape.RoundedRectangle(6).StrokeBorder(selected ? Color.FromHex("#6E8EFB") : Color.Gray, lineWidth: 1)),
+        ],
+    }
+    .ButtonStyle(PrimitiveButtonStyle.Plain);
 
     private Element Segments() => new Scroll("native.p29seg")
     {
         Title = "Segments",
         Children =
         [
-            new Surface("native.p29.mode")
+            new HStack("native.p29.mode")
             {
-                Axis = "horizontal",
                 Spacing = 0,
-                FlexibleWidth = true,
                 Children =
                 [
                     Mode("native.p29.mode.today", "Today's Plan", _today, true),
                     Mode("native.p29.mode.chooseown", "Choose My Own", !_today, false),
                 ],
-            },
+            }
+            .Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading)
+            .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+            .AccessibilityIdentifier("native.p29.mode"),
         ],
     };
 
@@ -127,35 +123,32 @@ internal sealed class Parity29Screen : Component
         Title = "Hit test",
         Children =
         [
-            new Caption("native.p29.taps") { Value = $"Taps: {_taps}" },
-            new Surface("native.p29.surf.fill")
+            new Text("native.p29.taps") { Value = $"Taps: {_taps}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
+            new VStack("native.p29.surf.fill")
             {
-                FillLight = "#CCE0FF",
-                FillDark = "#CCE0FF",
-                CornerRadius = 12,
-                PaddingTop = 24,
-                PaddingLeading = 24,
-                PaddingBottom = 24,
-                PaddingTrailing = 24,
-                FlexibleWidth = true,
+                Alignment = HorizontalAlignment.Leading,
+                Spacing = 0,
                 DoubleTapEnabled = true,
                 DoubleTapped = _ => Add(1),
                 Children = [new Text("native.p29.surf.fill.text") { Value = "Filled" }],
-            },
-            new Surface("native.p29.surf.clear")
+            }
+            .Padding(24)
+            .Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading)
+            .Background(Shape.RoundedRectangle(12).Fill(Color.FromHex("#CCE0FF")))
+            .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+            .AccessibilityIdentifier("native.p29.surf.fill"),
+            new VStack("native.p29.surf.clear")
             {
-                FillLight = "",
-                FillDark = "",
-                CornerRadius = 12,
-                PaddingTop = 24,
-                PaddingLeading = 24,
-                PaddingBottom = 24,
-                PaddingTrailing = 24,
-                FlexibleWidth = true,
+                Alignment = HorizontalAlignment.Leading,
+                Spacing = 0,
                 DoubleTapEnabled = true,
                 DoubleTapped = _ => Add(10),
                 Children = [new Text("native.p29.surf.clear.text") { Value = "Clear" }],
-            },
+            }
+            .Padding(24)
+            .Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading)
+            .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+            .AccessibilityIdentifier("native.p29.surf.clear"),
             new Button("native.p29.gap")
             {
                 Action = () => Add(100),
@@ -163,10 +156,9 @@ internal sealed class Parity29Screen : Component
             },
             new Button("native.p29.gapplain")
             {
-                Style = "plain",
                 Action = () => Add(1000),
                 Children = [new HStack("native.p29.gapplain.row") { Spacing = 80, Children = [new Text("native.p29.gapplain.a") { Value = "AAAA" }, new Text("native.p29.gapplain.b") { Value = "BBBB" }] }],
-            },
+            }.ButtonStyle(PrimitiveButtonStyle.Plain),
         ],
     };
 }

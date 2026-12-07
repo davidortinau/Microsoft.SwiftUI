@@ -39,7 +39,7 @@ final class Parity27Tests: XCTestCase {
 
     /// R8-18: XCUIElement.tap() on the button (the app's testRSubmitHitArea tap, and the point that
     /// VoiceOver activates). The button's accessibility frame is the whole Form cell, so the tap goes
-    /// to the row. On .32 the row Surface had a full-width box contentShape that took the tap and the
+    /// to the row. On .32 the row Surface (removed in .36) had a full-width box contentShape that took the tap and the
     /// test failed (0 taps). The 0.1.x bridge triggers the button.
     func test1ElementTapTriggersTheButton() {
         let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p27rowtap"])
@@ -60,7 +60,7 @@ final class Parity27Tests: XCTestCase {
     func test2TapOnThePillTriggersTheButton() {
         let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p27rowtap"])
         _ = row(app)
-        // The pill starts at the leading edge of the row Surface (measured: x 32, width 76).
+        // The pill starts at the leading edge of the row VStack (measured: x 32, width 76).
         let surface = el(app, "native.p27.submit.row").frame
         app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: surface.minX + 24, dy: surface.midY)).tap()
         XCTAssertTrue(taps(app, 1), "a tap on the pill triggers the button")

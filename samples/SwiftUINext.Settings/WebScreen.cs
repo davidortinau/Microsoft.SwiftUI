@@ -58,6 +58,8 @@ internal sealed class WebScreen : Component
         [
             new VStack("native.web.column")
             {
+                Alignment = HorizontalAlignment.Leading,
+                Spacing = 4,
                 Children =
                 [
                     new WebView("native.web.player")
@@ -87,30 +89,28 @@ internal sealed class WebScreen : Component
                         },
                         Height = 220,
                     },
-                    new Caption("native.web.status") { Value = $"status={_status} loads={_loads} time={_time:0}" },
+                    new Text("native.web.status") { Value = $"status={_status} loads={_loads} time={_time:0}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                     new HStack("native.web.buttons")
                     {
                         Children =
                         [
-                            new ActionButton("native.web.seek") { Title = "Seek 30", Style = "bordered", Action = () => Seek(30) },
-                            new ActionButton("native.web.read") { Title = "Read time", Style = "bordered", Action = () => Run(ReadTime) },
-                            new ActionButton("native.web.follow")
+                            new Button("native.web.seek") { Title = "Seek 30", Action = () => Seek(30) }.ButtonStyle(PrimitiveButtonStyle.Bordered),
+                            new Button("native.web.read") { Title = "Read time", Action = () => Run(ReadTime) }.ButtonStyle(PrimitiveButtonStyle.Bordered),
+                            new Button("native.web.follow")
                             {
                                 Title = _polling ? "Stop" : "Follow",
-                                Style = "bordered",
                                 Action = () => { _polling = !_polling; Poll(); },
-                            },
+                            }.ButtonStyle(PrimitiveButtonStyle.Bordered),
                         ],
                     },
                     new List("native.web.transcript")
                     {
-                        Children = [.. Transcript.Select((entry, index) => (Element)new ActionButton($"native.web.line.{index}")
+                        Children = [.. Transcript.Select((entry, index) => (Element)new Button($"native.web.line.{index}")
                         {
                             Title = (IsActive(index) ? "▶ " : "") + $"{entry.Start:0}s {entry.Line}",
-                            Style = "plain",
                             Action = () => Seek(entry.Start),
-                        })],
-                    },
+                        }.ButtonStyle(PrimitiveButtonStyle.Plain))],
+                    }.ListStyle(ListStyle.Plain),
                 ],
             },
         ],

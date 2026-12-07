@@ -45,7 +45,7 @@ final class Parity29Tests: XCTestCase {
         XCTAssertEqual(afterGapPlain, "Taps: 121", "a plain-style Button does not take a tap in its label gap, as in plain SwiftUI")
     }
 
-    // Slice 1 #11: the split of two full-width bootstrap buttons in a horizontal Surface with spacing
+    // Slice 1 #11: the split of two full-width bootstrap buttons in an HStack with spacing
     // 0. The probe prints the frames; PlainProbe test5SegmentSplit prints the plain SwiftUI frames.
     func test2SegmentSplitMatchesPlainSwiftUI() {
         let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p29seg"])

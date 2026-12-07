@@ -261,193 +261,6 @@
     }
   ],
   "propertyGroups": {
-    "box": {
-      "protocol": "NextBoxModel",
-      "properties": [
-        {
-          "name": "fillLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "fillDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "borderLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "borderDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "borderWidth",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "cornerRadius",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "corners",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "shadowColorLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "shadowColorDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "shadowRadius",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "shadowOpacity",
-          "type": "double",
-          "default": 1.0
-        },
-        {
-          "name": "shadowX",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "shadowY",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "paddingTop",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "paddingLeading",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "paddingBottom",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "paddingTrailing",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "minHeight",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "flexibleWidth",
-          "type": "bool",
-          "default": false
-        },
-        {
-          "name": "frameAlignment",
-          "type": "string",
-          "default": "leading"
-        },
-        {
-          "name": "maxWidth",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "flexibleHeight",
-          "type": "bool",
-          "default": false
-        }
-      ]
-    },
-    "buttonBox": {
-      "protocol": "NextButtonBoxModel",
-      "properties": [
-        {
-          "name": "foregroundLight",
-          "type": "string",
-          "default": "",
-          "doc": "The label color of a bootstrap button, and of an enabled borderedProminent ActionButton title (white when empty). Other styles use the tint; Button children keep their own colors."
-        },
-        {
-          "name": "foregroundDark",
-          "type": "string",
-          "default": "",
-          "doc": "The dark-mode label color of a bootstrap button, and of an enabled borderedProminent ActionButton title (white when empty). Other styles use the tint; Button children keep their own colors."
-        },
-        {
-          "name": "disabledFillLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "disabledFillDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "disabledBorderLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "disabledBorderDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "disabledForegroundLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "disabledForegroundDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "disabledOpacity",
-          "type": "double",
-          "default": 1.0
-        },
-        {
-          "name": "pressedOpacity",
-          "type": "double",
-          "default": 0.85
-        },
-        {
-          "name": "fontSize",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "fontWeight",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "fontHeading",
-          "type": "bool",
-          "default": false
-        }
-      ]
-    },
     "rows": {
       "protocol": "NextRowsModel",
       "properties": [
@@ -645,11 +458,6 @@
           "name": "swipeAllowsFullSwipe",
           "type": "bool",
           "default": false
-        },
-        {
-          "name": "opacity",
-          "type": "double",
-          "default": 1.0
         },
         {
           "name": "systemFont",
@@ -858,40 +666,10 @@
           "name": "value",
           "type": "string",
           "default": ""
-        },
-        {
-          "name": "lineLimit",
-          "type": "double",
-          "default": 0.0
         }
       ],
       "body": [
         "Text(verbatim: model.value)",
-        "    .lineLimit(nextLineLimit(model.lineLimit))",
-        "    .truncationMode(.tail)",
-        "    .accessibilityIdentifier(model.key)"
-      ]
-    },
-    {
-      "name": "Caption",
-      "properties": [
-        {
-          "name": "value",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "lineLimit",
-          "type": "double",
-          "default": 0.0
-        }
-      ],
-      "body": [
-        "Text(verbatim: model.value)",
-        "    .font(.caption)",
-        "    .foregroundStyle(.secondary)",
-        "    .lineLimit(nextLineLimit(model.lineLimit))",
-        "    .truncationMode(.tail)",
         "    .accessibilityIdentifier(model.key)"
       ]
     },
@@ -1093,7 +871,7 @@
       "name": "VStack",
       "children": true,
       "body": [
-        "VStack(alignment: .leading, spacing: 4) {",
+        "VStack(alignment: nextEnumHorizontalAlignment(model.alignment), spacing: model.spacing.isNaN ? nil : model.spacing) {",
         "    ForEach(model.children, id: \\.key) { child in",
         "        nextRender(child)",
         "    }",
@@ -1102,10 +880,24 @@
       ],
       "properties": [
         {
+          "name": "alignment",
+          "type": "string",
+          "enum": "HorizontalAlignment",
+          "default": "center",
+          "doc": "SwiftUI VStack(alignment:). The default is .center, as in SwiftUI."
+        },
+        {
+          "name": "spacing",
+          "type": "double",
+          "nullable": true,
+          "default": null,
+          "doc": "SwiftUI VStack(spacing:) in points. Null (the default) is nil: the SwiftUI default spacing between the children."
+        },
+        {
           "name": "identifier",
           "type": "string",
           "default": "",
-          "doc": "The accessibility identifier of the stack as one container; the children keep their own identifiers. Empty (the default) adds no container, so the tree does not change. The key is not used, as in the 0.1.x bridge, where a stack has an identifier only when one is set."
+          "doc": "The accessibility identifier of the stack as one container; the children keep their own identifiers. Empty (the default) adds no container, so the tree does not change."
         }
       ]
     },
@@ -1114,20 +906,28 @@
       "children": true,
       "properties": [
         {
+          "name": "alignment",
+          "type": "string",
+          "enum": "VerticalAlignment",
+          "default": "center",
+          "doc": "SwiftUI HStack(alignment:). The default is .center, as in SwiftUI."
+        },
+        {
           "name": "spacing",
           "type": "double",
-          "default": -1.0,
-          "doc": "Space between children in points. A negative value (the default) uses the SwiftUI default spacing. The row is always centered vertically, as the 0.1.x Views.HStack is."
+          "nullable": true,
+          "default": null,
+          "doc": "SwiftUI HStack(spacing:) in points. Null (the default) is nil: the SwiftUI default spacing between the children. A negative value is a negative spacing, as in SwiftUI."
         },
         {
           "name": "identifier",
           "type": "string",
           "default": "",
-          "doc": "The accessibility identifier of the row as one container; the children keep their own identifiers. Empty (the default) adds no container, so the tree does not change. The key is not used, as in the 0.1.x bridge, where a stack has an identifier only when one is set."
+          "doc": "The accessibility identifier of the stack as one container; the children keep their own identifiers. Empty (the default) adds no container, so the tree does not change."
         }
       ],
       "body": [
-        "HStack(spacing: model.spacing < 0 ? nil : model.spacing) {",
+        "HStack(alignment: nextEnumVerticalAlignment(model.alignment), spacing: model.spacing.isNaN ? nil : model.spacing) {",
         "    ForEach(model.children, id: \\.key) { child in",
         "        nextRender(child)",
         "    }",
@@ -1173,19 +973,12 @@
           "name": "renderingMode",
           "type": "string",
           "default": ""
-        },
-        {
-          "name": "imageScale",
-          "type": "string",
-          "default": "",
-          "doc": "The SwiftUI image scale relative to the font: small, medium, or large. The 0.1.x Views.Image used large at the body font. Empty keeps the font size."
         }
       ],
       "body": [
         "Image(systemName: model.name)",
         "    .symbolRenderingMode(renderingMode)",
         "    .font(model.size > 0 ? .system(size: model.size, weight: nextFontWeight(model.weight)) : nil)",
-        "    .nextImageScale(model.imageScale)",
         "    .foregroundStyle(palette.color(model.colorLight, model.colorDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary))"
       ],
       "members": [
@@ -1212,7 +1005,6 @@
         "            nextRender(child).nextRow(rowColor, separator: model.rowSeparator, insets: rowInsets, child: child)",
         "        }",
         "    }",
-        "    .listStyle(.plain)",
         "    .environment(\\.nextScrollTo, NextScrollAction { id in proxy.scrollTo(id, anchor: .bottom) })",
         "}",
         ".accessibilityIdentifier(model.key)",
@@ -1256,58 +1048,45 @@
       "children": true,
       "action": true,
       "body": [
-        "Button(role: nextButtonRole(model.role)) {",
-        "    model.action?()",
-        "} label: {",
-        "    ForEach(model.children, id: \\.key) { child in",
-        "        nextRender(child)",
-        "    }",
-        "}",
-        ".nextButtonStyle(model.style, box: model)",
-        ".nextBorderRadius(model.borderRadius)",
-        ".nextTint(palette.color(model.tintLight, model.tintDark, scheme))",
-        ".disabled(!model.isEnabled)",
+        "button",
         ".accessibilityIdentifier(model.key)"
       ],
       "properties": [
         {
-          "name": "style",
+          "name": "title",
           "type": "string",
-          "default": "automatic"
+          "default": "",
+          "doc": "The title of a button with no children: SwiftUI Button(_ title:, role:, action:), or Button(_ title:, systemImage:, role:, action:) when SystemImage is set. Children (a custom label) take precedence."
+        },
+        {
+          "name": "systemImage",
+          "type": "string",
+          "default": "",
+          "doc": "The SF Symbol name of a button with no children, as the SwiftUI Button(_ title:, systemImage:, role:, action:) initializer. Use .LabelStyle(LabelStyle.IconOnly) for an icon-only button; VoiceOver then reads the title."
         },
         {
           "name": "role",
           "type": "string",
-          "default": ""
-        },
-        {
-          "name": "tintLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "tintDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "isEnabled",
-          "type": "bool",
-          "default": true
-        },
-        {
-          "name": "borderRadius",
-          "type": "double",
-          "default": -1.0
+          "default": "",
+          "doc": "The SwiftUI ButtonRole: \"destructive\", \"cancel\", or empty for none. Use the .ButtonStyle, .Tint, .Disabled, and .ButtonBorderShape modifiers for appearance and state, as in SwiftUI."
         }
       ],
       "members": [
-        "@Environment(\\.nextPalette) private var palette",
-        "@Environment(\\.colorScheme) private var scheme"
-      ],
-      "groups": [
-        "box",
-        "buttonBox"
+        "@ViewBuilder private var button: some View {",
+        "    if !model.children.isEmpty {",
+        "        Button(role: nextButtonRole(model.role)) {",
+        "            model.action?()",
+        "        } label: {",
+        "            ForEach(model.children, id: \\.key) { child in",
+        "                nextRender(child)",
+        "            }",
+        "        }",
+        "    } else if model.systemImage.isEmpty {",
+        "        Button(model.title, role: nextButtonRole(model.role)) { model.action?() }",
+        "    } else {",
+        "        Button(model.title, systemImage: model.systemImage, role: nextButtonRole(model.role)) { model.action?() }",
+        "    }",
+        "}"
       ]
     },
     {
@@ -1347,49 +1126,6 @@
         "    }",
         "}",
         ".nextExpandsTabBar(on: model.destination != nil, isPush: { !$0 && $1 })"
-      ]
-    },
-    {
-      "name": "Page",
-      "properties": [
-        {
-          "name": "title",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "backgroundLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "backgroundDark",
-          "type": "string",
-          "default": ""
-        }
-      ],
-      "children": true,
-      "body": [
-        "List {",
-        "    ForEach(model.children, id: \\.key) { child in",
-        "        nextRender(child).nextRow(rowColor, separator: model.rowSeparator, child: child)",
-        "    }",
-        "}",
-        ".navigationTitle(model.title)",
-        ".accessibilityIdentifier(model.key)",
-        ".nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))",
-        ".environment(\\.nextRowBackground, rowColor)",
-        ".environment(\\.nextRowSeparator, model.rowSeparator)",
-        ".nextPage(model, title: model.title)"
-      ],
-      "groups": [
-        "rows",
-        "page"
-      ],
-      "members": [
-        "@Environment(\\.colorScheme) private var scheme",
-        "@Environment(\\.nextPalette) private var palette",
-        "private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) }"
       ]
     },
     {
@@ -1822,128 +1558,6 @@
         "@Environment(\\.colorScheme) private var scheme",
         "private var total: Double { model.total > 0 ? model.total : 1 }",
         "private var drawn: Bool { model.height > 0 || !model.trackLight.isEmpty || !model.trackDark.isEmpty }"
-      ]
-    },
-    {
-      "name": "ActionButton",
-      "properties": [
-        {
-          "name": "title",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "symbol",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "isEnabled",
-          "type": "bool",
-          "default": true
-        },
-        {
-          "name": "style",
-          "type": "string",
-          "default": "automatic"
-        },
-        {
-          "name": "role",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "tintLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "tintDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "controlSize",
-          "type": "string",
-          "default": "regular"
-        },
-        {
-          "name": "fullWidth",
-          "type": "bool",
-          "default": false
-        },
-        {
-          "name": "borderRadius",
-          "type": "double",
-          "default": -1.0
-        },
-        {
-          "name": "iconSpacing",
-          "type": "double",
-          "default": -1.0
-        },
-        {
-          "name": "lineLimit",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "lineHeight",
-          "type": "double",
-          "default": 0.0,
-          "doc": "The line height as a multiple of the font size (the source LineHeight), on iOS 26 and macOS 26 and later; earlier systems keep the font's line height. 0 keeps the font's line height."
-        },
-        {
-          "name": "imageScale",
-          "type": "string",
-          "default": "",
-          "doc": "The SwiftUI image scale of the symbol relative to the font: small, medium, or large, as Symbol.imageScale. Empty keeps the default scale."
-        },
-        {
-          "name": "badgeCount",
-          "type": "double",
-          "default": 0.0,
-          "doc": "A count badge on the button (for example a toolbar entry with unread notices), as the 0.1.x button .badge(count) does. 0 shows no badge."
-        }
-      ],
-      "action": true,
-      "body": [
-        "Button(role: nextButtonRole(model.role)) {",
-        "    model.action?()",
-        "} label: {",
-        "    Group {",
-        "        if model.symbol.isEmpty {",
-        "            Text(model.title)",
-        "        } else if model.title.isEmpty && !model.accessibilityText.isEmpty {",
-        "            // Icon-only: the toolbar and VoiceOver read the accessibility text, not the symbol name.",
-        "            Label(model.accessibilityText, systemImage: model.symbol).labelStyle(.iconOnly)",
-        "        } else {",
-        "            Label(model.title, systemImage: model.symbol).nextIconSpacing(model.iconSpacing, style: model.style)",
-        "        }",
-        "    }",
-        "    .nextImageScale(model.imageScale)",
-        "    .nextControlLineHeight(model.lineHeight)",
-        "    .lineLimit(nextLineLimit(model.lineLimit))",
-        "    .truncationMode(.tail)",
-        "    .frame(maxWidth: model.fullWidth ? .infinity : nil)",
-        "    .nextButtonLabel(style: model.style, role: model.role, enabled: model.isEnabled, foreground: palette.color(model.foregroundLight, model.foregroundDark, scheme))",
-        "}",
-        ".nextButtonStyle(model.style, box: model)",
-        ".nextBorderRadius(model.borderRadius)",
-        ".nextControlSize(model.controlSize)",
-        ".nextTint(palette.color(model.tintLight, model.tintDark, scheme))",
-        ".disabled(!model.isEnabled)",
-        "// Always applied, so a count that crosses 0 changes the badge and not the button's identity.",
-        ".badge(model.badgeCount > 0 ? Int(min(model.badgeCount, 99_999)) : 0)",
-        ".accessibilityIdentifier(model.key)"
-      ],
-      "members": [
-        "@Environment(\\.nextPalette) private var palette",
-        "@Environment(\\.colorScheme) private var scheme"
-      ],
-      "groups": [
-        "box",
-        "buttonBox"
       ]
     },
     {
@@ -2416,98 +2030,6 @@
       ]
     },
     {
-      "name": "StyledText",
-      "properties": [
-        {
-          "name": "value",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "size",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "weight",
-          "type": "double",
-          "default": 400.0
-        },
-        {
-          "name": "lineHeight",
-          "type": "double",
-          "default": 0.0,
-          "doc": "The line height as a multiple of the font size (the source LineHeight). It sets the height of every line, the first line too. 0 keeps the font's line height. It applies only when Size is set."
-        },
-        {
-          "name": "fontName",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "colorLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "colorDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "heading",
-          "type": "bool",
-          "default": false
-        },
-        {
-          "name": "scaled",
-          "type": "bool",
-          "default": false
-        },
-        {
-          "name": "strikethrough",
-          "type": "bool",
-          "default": false
-        },
-        {
-          "name": "underline",
-          "type": "bool",
-          "default": false
-        },
-        {
-          "name": "lineLimit",
-          "type": "double",
-          "default": 0.0
-        }
-      ],
-      "members": [
-        "@Environment(\\.nextTypography) private var typography",
-        "@Environment(\\.dynamicTypeSize) private var dynamicType",
-        "@Environment(\\.nextPalette) private var palette",
-        "@Environment(\\.colorScheme) private var scheme",
-        "@Environment(\\.font) private var inheritedFont",
-        "// C# computes the size from its own type scale (SourceUiStyle); the system does not scale it again.",
-        "private var points: Double { model.scaled ? typography.size(model.size, dynamicType) : model.size }",
-        "private var font: Font? {",
-        "    // Size 0 keeps the inherited (Theme) font; .font(nil) would reset it to the system font.",
-        "    if model.size <= 0 { return inheritedFont }",
-        "    if !model.fontName.isEmpty { return .custom(model.fontName, fixedSize: points) }",
-        "    return typography.font(points: points, weight: model.weight, heading: model.heading)",
-        "}"
-      ],
-      "body": [
-        "Text(verbatim: model.value)",
-        "    .font(font)",
-        "    .strikethrough(model.strikethrough)",
-        "    .underline(model.underline)",
-        "    .nextLineHeight(model.size > 0 ? model.lineHeight : 0, points: points)",
-        "    .nextForeground(palette.color(model.colorLight, model.colorDark, scheme))",
-        "    .lineLimit(nextLineLimit(model.lineLimit))",
-        "    .truncationMode(.tail)",
-        "    .accessibilityIdentifier(model.key)"
-      ]
-    },
-    {
       "name": "Gauge",
       "properties": [
         {
@@ -2743,14 +2265,10 @@
         "            nextRender(destination)",
         "        }",
         "    }",
-        "    .nextBox(model)",
         "    .presentationDetents(nextDetents(model.detents))",
         "    .presentationDragIndicator(nextVisibility(model.dragIndicator))",
         "    .interactiveDismissDisabled(model.dismissDisabled)",
         "}"
-      ],
-      "groups": [
-        "box"
       ]
     },
     {
@@ -2808,12 +2326,8 @@
         "            nextRender(destination)",
         "        }",
         "    }",
-        "    .nextBox(model)",
         "    .interactiveDismissDisabled(model.dismissDisabled)",
         "}"
-      ],
-      "groups": [
-        "box"
       ]
     },
     {
@@ -2885,66 +2399,6 @@
         "// R8-11: an overlay is a descendant of the content, so its toolbar items follow the content's items.",
         ".nextIf(!model.itemsFollowContent) { $0.toolbar { bar } }",
         ".nextIf(model.itemsFollowContent) { $0.overlay { Color.clear.allowsHitTesting(false).toolbar { bar } } }"
-      ]
-    },
-    {
-      "name": "Surface",
-      "children": true,
-      "groups": [
-        "box",
-        "page"
-      ],
-      "properties": [
-        {
-          "name": "axis",
-          "type": "string",
-          "default": "vertical"
-        },
-        {
-          "name": "spacing",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "alignment",
-          "type": "string",
-          "default": "leading",
-          "doc": "Horizontal alignment of children in a vertical Surface: leading (default), center or trailing. A horizontal Surface ignores this value and centers its children vertically, as the 0.1.x Views.HStack does."
-        },
-        {
-          "name": "title",
-          "type": "string",
-          "default": ""
-        }
-      ],
-      "members": [
-        "private var stackAlignment: HorizontalAlignment {",
-        "    model.alignment == \"center\" ? .center : model.alignment == \"trailing\" ? .trailing : .leading",
-        "}"
-      ],
-      "body": [
-        "Group {",
-        "    if model.axis == \"horizontal\" {",
-        "        HStack(spacing: model.spacing) {",
-        "            ForEach(model.children, id: \\.key) { child in nextRender(child) }",
-        "        }",
-        "    } else {",
-        "        VStack(alignment: stackAlignment, spacing: model.spacing) {",
-        "            ForEach(model.children, id: \\.key) { child in nextRender(child) }",
-        "        }",
-        "    }",
-        "}",
-        "// An untitled square Surface fill is a background color: it goes under the bars and the home",
-        "// indicator it touches. A titled Surface uses the page fill below, so the fill is drawn once.",
-        ".nextBox(model, edgeFill: model.title.isEmpty)",
-        "// A titled Surface is a page: its fill goes under the navigation bar and the home indicator.",
-        ".modifier(NextPageFillModifier(box: model, active: !model.title.isEmpty))",
-        "// A titled Surface is a page that does not scroll (VStack { ... }.navigationTitle), so",
-        "// FlexibleHeight children share the height below the navigation bar.",
-        ".nextIf(!model.title.isEmpty) { $0.navigationTitle(model.title) }",
-        ".nextPage(model, title: model.title)",
-        ".accessibilityElement(children: .contain)",
-        ".accessibilityIdentifier(model.key)"
       ]
     },
     {
@@ -4160,6 +3614,52 @@
       ]
     },
     {
+      "name": "HorizontalAlignment",
+      "doc": "SwiftUI HorizontalAlignment: how a VStack places its children across its width.",
+      "swiftType": "HorizontalAlignment",
+      "cases": [
+        {
+          "name": "center",
+          "swift": ".center"
+        },
+        {
+          "name": "leading",
+          "swift": ".leading"
+        },
+        {
+          "name": "trailing",
+          "swift": ".trailing"
+        }
+      ]
+    },
+    {
+      "name": "VerticalAlignment",
+      "doc": "SwiftUI VerticalAlignment: how an HStack places its children across its height.",
+      "swiftType": "VerticalAlignment",
+      "cases": [
+        {
+          "name": "center",
+          "swift": ".center"
+        },
+        {
+          "name": "top",
+          "swift": ".top"
+        },
+        {
+          "name": "bottom",
+          "swift": ".bottom"
+        },
+        {
+          "name": "firstTextBaseline",
+          "swift": ".firstTextBaseline"
+        },
+        {
+          "name": "lastTextBaseline",
+          "swift": ".lastTextBaseline"
+        }
+      ]
+    },
+    {
       "name": "TextAlignment",
       "doc": "SwiftUI TextAlignment: the alignment of the lines of a multiline text.",
       "swiftType": "TextAlignment",
@@ -4333,6 +3833,25 @@
       ]
     },
     {
+      "name": "ImageScale",
+      "doc": "SwiftUI Image.Scale: the scale of images (SF Symbols) relative to the font.",
+      "swiftType": "Image.Scale",
+      "cases": [
+        {
+          "name": "small",
+          "swift": ".small"
+        },
+        {
+          "name": "medium",
+          "swift": ".medium"
+        },
+        {
+          "name": "large",
+          "swift": ".large"
+        }
+      ]
+    },
+    {
       "name": "Visibility",
       "doc": "SwiftUI Visibility.",
       "swiftType": "Visibility",
@@ -4348,6 +3867,30 @@
         {
           "name": "hidden",
           "swift": ".hidden"
+        }
+      ]
+    },
+    {
+      "name": "ToolbarTitleDisplayMode",
+      "doc": "SwiftUI ToolbarTitleDisplayMode. Large exists only on iOS; on macOS it uses Automatic, as Swift code for macOS cannot use it.",
+      "swiftType": "ToolbarTitleDisplayMode",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "inline",
+          "swift": ".inline"
+        },
+        {
+          "name": "large",
+          "swift": ".large",
+          "platform": "iOS"
+        },
+        {
+          "name": "inlineLarge",
+          "swift": ".inlineLarge"
         }
       ]
     },
@@ -4505,6 +4048,38 @@
           "swift": ".roundedBorder"
         }
       ]
+    },
+    {
+      "name": "ListStyle",
+      "doc": "The built-in SwiftUI list styles (the static members of ListStyle). Automatic is the SwiftUI default (inset grouped on iOS). InsetGrouped and Grouped exist only on iOS; on macOS they use Automatic, as Swift code for macOS cannot use them.",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "plain",
+          "swift": ".plain"
+        },
+        {
+          "name": "inset",
+          "swift": ".inset"
+        },
+        {
+          "name": "sidebar",
+          "swift": ".sidebar"
+        },
+        {
+          "name": "insetGrouped",
+          "swift": ".insetGrouped",
+          "platform": "iOS"
+        },
+        {
+          "name": "grouped",
+          "swift": ".grouped",
+          "platform": "iOS"
+        }
+      ]
     }
   ],
   "modifiers": [
@@ -4539,6 +4114,19 @@
         }
       ],
       "body": "content.padding(edges, length)"
+    },
+    {
+      "name": "padding",
+      "variant": "Insets",
+      "swift": "padding(_ insets: EdgeInsets)",
+      "doc": "Adds a different padding on each edge: Padding(new EdgeInsets(Top: 16, Leading: 20)).",
+      "arguments": [
+        {
+          "name": "insets",
+          "type": "EdgeInsets"
+        }
+      ],
+      "body": "content.padding(insets)"
     },
     {
       "name": "frame",
@@ -4758,6 +4346,35 @@
       "body": "content.contentShape(shape)"
     },
     {
+      "name": "onTapGesture",
+      "swift": "func onTapGesture(count: Int = 1, perform action: @escaping () -> Void) -> some View",
+      "doc": "Runs the action when the user taps the view. Only the drawn parts of the view receive the tap; add ContentShape first to make the whole frame tappable, as in SwiftUI. A container also passes the tap to its children: a tap on a child control goes to the control.",
+      "arguments": [
+        {
+          "name": "perform",
+          "type": "action"
+        }
+      ],
+      "body": "content.onTapGesture(perform: perform)"
+    },
+    {
+      "name": "onTapGesture",
+      "variant": "Count",
+      "swift": "func onTapGesture(count: Int = 1, perform action: @escaping () -> Void) -> some View",
+      "doc": "Runs the action when the user taps the view the given number of times (2 is a double tap). Only the drawn parts of the view receive the tap; add ContentShape first to make the whole frame tappable, as in SwiftUI.",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "int"
+        },
+        {
+          "name": "perform",
+          "type": "action"
+        }
+      ],
+      "body": "content.onTapGesture(count: count, perform: perform)"
+    },
+    {
       "name": "shadow",
       "swift": "shadow(color: Color = Color(.sRGBLinear, white: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0)",
       "doc": "Adds a shadow. The radius comes first in C# because it has no default value. A null color uses the SwiftUI default color.",
@@ -4917,6 +4534,66 @@
       "body": "content.lineSpacing(lineSpacing)"
     },
     {
+      "name": "lineHeight",
+      "swift": "lineHeight(_ lineHeight: AttributedString.LineHeight?)",
+      "doc": "Sets the height of each line of text (iOS 26 and macOS 26 or later). On earlier systems it has no effect, as the same Swift code behind if #available.",
+      "arguments": [
+        {
+          "name": "lineHeight",
+          "type": "LineHeight?"
+        }
+      ],
+      "body": "content.nextModLineHeight(lineHeight)"
+    },
+    {
+      "name": "lineLimit",
+      "swift": "lineLimit(_ number: Int?)",
+      "doc": "Sets the maximum number of lines that text can use in the view. Null removes the limit.",
+      "arguments": [
+        {
+          "name": "number",
+          "type": "int?"
+        }
+      ],
+      "body": "content.lineLimit(number)"
+    },
+    {
+      "name": "imageScale",
+      "swift": "imageScale(_ scale: Image.Scale)",
+      "doc": "Scales the images (SF Symbols) in the view relative to the font.",
+      "arguments": [
+        {
+          "name": "scale",
+          "type": "ImageScale"
+        }
+      ],
+      "body": "content.imageScale(scale)"
+    },
+    {
+      "name": "badge",
+      "swift": "badge(_ count: Int)",
+      "doc": "Shows a count badge on a list row or tab item (and on a toolbar item, where the system supports it). 0 shows no badge.",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "int"
+        }
+      ],
+      "body": "content.badge(count)"
+    },
+    {
+      "name": "listStyle",
+      "swift": "listStyle(_ style: some ListStyle)",
+      "doc": "Sets the style of the lists in the view to a built-in SwiftUI style. A List with no listStyle has the SwiftUI default (Automatic).",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "ListStyle"
+        }
+      ],
+      "body": "content.listStyle($style)"
+    },
+    {
       "name": "multilineTextAlignment",
       "swift": "multilineTextAlignment(_ alignment: TextAlignment)",
       "doc": "Sets the alignment of the lines of a multiline text.",
@@ -4963,6 +4640,18 @@
         }
       ],
       "body": "content.textCase(textCase)"
+    },
+    {
+      "name": "opacity",
+      "swift": "opacity(_ opacity: Double)",
+      "doc": "Sets the transparency of the view: 0 is fully transparent, 1 is fully opaque.",
+      "arguments": [
+        {
+          "name": "opacity",
+          "type": "double"
+        }
+      ],
+      "body": "content.opacity(opacity)"
     },
     {
       "name": "offset",
@@ -5132,6 +4821,18 @@
         }
       ],
       "body": "content.navigationTitle(Text(verbatim: title))"
+    },
+    {
+      "name": "toolbarTitleDisplayMode",
+      "swift": "toolbarTitleDisplayMode(_ mode: ToolbarTitleDisplayMode)",
+      "doc": "Sets how the navigation title shows in the toolbar (inline, large or automatic).",
+      "arguments": [
+        {
+          "name": "mode",
+          "type": "ToolbarTitleDisplayMode"
+        }
+      ],
+      "body": "content.toolbarTitleDisplayMode(mode)"
     },
     {
       "name": "scrollContentBackground",

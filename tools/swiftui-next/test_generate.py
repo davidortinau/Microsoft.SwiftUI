@@ -280,7 +280,8 @@ class GeneratorTests(unittest.TestCase):
         enums = [{"name": "Alignment", "swiftType": "Alignment", "doc": "Alignment.",
                   "cases": [{"name": "center", "swift": ".center"}, {"name": "leading", "swift": ".leading"}]},
                  {"name": "PrimitiveButtonStyle", "doc": "Styles.",
-                  "cases": [{"name": "automatic", "swift": ".automatic"}, {"name": "plain", "swift": ".plain"}]}]
+                  "cases": [{"name": "automatic", "swift": ".automatic"}, {"name": "plain", "swift": ".plain"},
+                            {"name": "insetGrouped", "swift": ".insetGrouped", "platform": "iOS"}]}]
         modifiers = [
             {"name": "padding", "variant": "Length", "swift": "padding(_ length: CGFloat)", "doc": "Pads.",
              "arguments": [{"name": "length", "type": "double"}], "body": "content.padding(length)"},
@@ -294,6 +295,8 @@ class GeneratorTests(unittest.TestCase):
             {"name": "buttonStyle", "swift": "buttonStyle(_:)", "doc": "Styles.",
              "arguments": [{"name": "style", "type": "PrimitiveButtonStyle"}], "body": "content.buttonStyle($style)"},
             {"name": "hidden", "swift": "hidden()", "doc": "Hides.", "arguments": [], "body": "content.hidden()"},
+            {"name": "lineLimit", "swift": "lineLimit(_ number: Int?)", "doc": "Limits.",
+             "arguments": [{"name": "number", "type": "int?"}], "body": "content.lineLimit(number)"},
         ]
         result = self.run_generator(self.modifier_schema(modifiers, enums))
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -307,6 +310,8 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn("let alignment = nextEnumAlignment(self.alignment)", swift)
         self.assertIn('case "plain": return AnyView(content.buttonStyle(.plain))', swift)
         self.assertIn("default: return AnyView(content.buttonStyle(.automatic))", swift)
+        # An iOS-only style case compiles only on iOS; macOS uses the default case.
+        self.assertIn('#if os(iOS)\n        case "insetGrouped": return AnyView(content.buttonStyle(.insetGrouped))\n        #endif', swift)
         self.assertIn("    override init() {", swift)
         self.assertIn("@objc(modBackgroundWithStyle:shape:)", swift)
         self.assertIn("@objc(modHidden)", swift)
@@ -321,10 +326,60 @@ class GeneratorTests(unittest.TestCase):
         # Label has a Padding property, so the Padding method cannot be called on it.
         self.assertIn("hides this method on Label", csharp)
         self.assertIn("((NXTDot)node).Modifiers = modifiers;", elements)
+        # A null int crosses the transport as Int.min, so lineLimit(nil) stays "no limit".
+        self.assertIn("let number: Int? = self.number == Int.min ? nil : self.number", swift)
+        self.assertIn("NXTFactory.ModLineLimit(Number is { } numberValue ? (nint)numberValue : nint.MinValue)", csharp)
         if shutil.which("swiftc"):
             parsed = subprocess.run(["swiftc", "-parse", str(self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift")],
                                     capture_output=True, text=True)
             self.assertEqual(parsed.returncode, 0, parsed.stderr)
+
+    def test_action_arguments_route_to_the_current_element_and_are_not_compared(self):
+        modifiers = [{"name": "onTapGesture", "variant": "Count", "swift": "onTapGesture(count:perform:)",
+                      "doc": "Taps.", "arguments": [{"name": "count", "type": "int"}, {"name": "perform", "type": "action"}],
+                      "body": "content.onTapGesture(count: count, perform: perform)"}]
+        result = self.run_generator(self.modifier_schema(modifiers))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text(encoding="utf-8")
+        binding = (self.root / "src/Microsoft.SwiftUI.Next/Native/ApiDefinition.g.cs").read_text(encoding="utf-8")
+        csharp = (self.root / "src/Microsoft.SwiftUI.Next/Modifiers.g.cs").read_text(encoding="utf-8")
+        self.assertIn("init(count: Int, perform: @escaping () -> Void) {", swift)
+        self.assertIn("public static func modOnTapGestureCount(count: Int, perform: @escaping () -> Void)", swift)
+        self.assertIn("NXTModifier ModOnTapGestureCount(nint count, Action perform);", binding)
+        self.assertIn("target.Action<OnTapGestureCountModifier>(modifier => modifier.Perform)", csharp)
+        self.assertIn("public bool Equals(OnTapGestureCountModifier? other) => other is not null && other.Count == Count;", csharp)
+        self.assertIn("ArgumentNullException.ThrowIfNull(perform);", csharp)
+        bad = dict(modifiers[0], arguments=[{"name": "perform", "type": "action", "default": None}])
+        self.assertNotEqual(self.run_generator(self.modifier_schema([bad])).returncode, 0)
+        if shutil.which("swiftc"):
+            parsed = subprocess.run(["swiftc", "-parse", str(self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift")],
+                                    capture_output=True, text=True)
+            self.assertEqual(parsed.returncode, 0, parsed.stderr)
+
+    def test_enum_and_nullable_view_properties_map_to_swiftui_values(self):
+        enums = [{"name": "HorizontalAlignment", "swiftType": "HorizontalAlignment", "doc": "Alignment.",
+                  "cases": [{"name": "center", "swift": ".center"}, {"name": "leading", "swift": ".leading"}]}]
+        schema = self.modifier_schema([], enums)
+        schema["views"][1] = {"name": "Column", "children": True, "properties": [
+            {"name": "alignment", "type": "string", "enum": "HorizontalAlignment", "default": "center"},
+            {"name": "spacing", "type": "double", "nullable": True, "default": None}],
+            "body": "VStack(alignment: nextEnumHorizontalAlignment(model.alignment), spacing: model.spacing.isNaN ? nil : model.spacing) { EmptyView() }"}
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text(encoding="utf-8")
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text(encoding="utf-8")
+        self.assertIn('@objc public var alignment: String = "center"', swift)
+        self.assertIn("@objc public var spacing: Double = .nan", swift)
+        self.assertIn("public static HorizontalAlignment ColumnAlignment => HorizontalAlignment.Center;", elements)
+        self.assertIn("public static double? ColumnSpacing => null;", elements)
+        self.assertIn("native.Alignment = Alignment.Spec();", elements)
+        self.assertIn("native.Spacing = Spacing ?? double.NaN;", elements)
+        for bad in ({"name": "alignment", "type": "string", "enum": "HorizontalAlignment", "default": "top"},
+                    {"name": "alignment", "type": "string", "enum": "Missing", "default": "center"},
+                    {"name": "spacing", "type": "string", "nullable": True, "default": None},
+                    {"name": "spacing", "type": "double", "default": None}):
+            schema["views"][1]["properties"] = [bad]
+            self.assertNotEqual(self.run_generator(schema).returncode, 0, bad)
 
     def test_invalid_modifiers_are_rejected(self):
         good = {"name": "zIndex", "swift": "zIndex(_:)", "doc": "Orders.",

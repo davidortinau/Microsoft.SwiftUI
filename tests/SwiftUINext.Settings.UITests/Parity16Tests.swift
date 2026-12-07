@@ -1,6 +1,6 @@
 import XCTest
 
-// The Matching board in the -NextScreen p16 sample (titled Surface) and p16scroll (Scroll and VGrid).
+// The Matching board in the -NextScreen p16 sample (titled VStack page) and p16scroll (Scroll and VGrid).
 final class Parity16Tests: XCTestCase {
     private func shot(_ name: String) {
         let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = name; a.lifetime = .keepAlways; add(a)
@@ -12,16 +12,16 @@ final class Parity16Tests: XCTestCase {
         (0..<4).flatMap { row in (0..<2).map { el(app, "native.p16.tile\(row)\($0)").frame } }
     }
 
-    /// Surface.Title: the board is a titled page that does not scroll. The four tile rows share the
+    /// navigationTitle: the board is a titled page that does not scroll. The four tile rows share the
     /// height below the status row, so each tile is much taller than its 44-point minimum.
     func test1TitledSurfaceTilesFillHeight() {
         continueAfterFailure = false
         let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p16"])
         let grid = el(app, "native.p16.grid")
         XCTAssertTrue(grid.waitForExistence(timeout: 15))
-        XCTAssertTrue(app.navigationBars["Matching"].exists, "the Surface title is the navigation title")
+        XCTAssertTrue(app.navigationBars["Matching"].exists, "the page title is the navigation title")
         XCTAssertTrue(el(app, "native.p16.newGame").exists)
-        XCTAssertEqual(app.scrollViews.count, 0, "the titled Surface does not scroll")
+        XCTAssertEqual(app.scrollViews.count, 0, "the titled VStack page does not scroll")
         let window = app.windows.firstMatch.frame
         let frames = tiles(app)
         print("P16_BOARD window=\(window) grid=\(grid.frame) tiles=\(frames)")
@@ -67,7 +67,7 @@ final class Parity16Tests: XCTestCase {
         }
     }
 
-    /// .17: the fill of a titled Surface page goes under the navigation bar, the status bar, and
+    /// .17: the background(Color) of a titled VStack page goes under the navigation bar, the status bar, and
     /// the home indicator, as a Scroll background does. The tile layout does not change.
     func test3TitledSurfaceFillUnderSafeArea() {
         continueAfterFailure = true

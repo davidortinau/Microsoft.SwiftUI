@@ -43,7 +43,7 @@ internal sealed class BeansScreen : Component
     protected override Element Body() => new Navigation("beans.navigation")
     {
         Title = "Beans",
-        Children = [new List("beans.list") { Children = ListRows() }],
+        Children = [new List("beans.list") { Children = ListRows() }.ListStyle(ListStyle.Plain)],
         Destination = _shopMap is { } map ? new ComponentHost("shops.host", map) : _detail is { } detail ? DetailPage(detail) : null,
         Dismissed = _ => CloseDestination(),
     };
@@ -55,7 +55,9 @@ internal sealed class BeansScreen : Component
             [
                 new VStack("beans.error")
                 {
-                    Children = [new Caption("beans.error.title") { Value = "ERROR" }, new Text("beans.error.message") { Value = message }],
+                    Alignment = HorizontalAlignment.Leading,
+                    Spacing = 4,
+                    Children = [new Text("beans.error.title") { Value = "ERROR" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary), new Text("beans.error.message") { Value = message }],
                 },
                 Button("beans.retry", "Retry", () => { _listError = null; _beans = null; Load(); }),
             ];
@@ -70,7 +72,9 @@ internal sealed class BeansScreen : Component
             [
                 new VStack("beans.empty")
                 {
-                    Children = [new Caption("beans.empty.title") { Value = "NO BEANS" }, new Text("beans.empty.message") { Value = "Add your favorite coffee beans" }],
+                    Alignment = HorizontalAlignment.Leading,
+                    Spacing = 4,
+                    Children = [new Text("beans.empty.title") { Value = "NO BEANS" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary), new Text("beans.empty.message") { Value = "Add your favorite coffee beans" }],
                 },
                 Button("beans.add-samples", "Add sample beans", AddSamples),
                 Button("beans.add", "Add bean", OpenNew),
@@ -108,7 +112,9 @@ internal sealed class BeansScreen : Component
                     [
                         new VStack($"bean.{id}.text")
                         {
-                            Children = [new Text($"bean.{id}.name") { Value = bean.Name }, new Caption($"bean.{id}.subtitle") { Value = subtitle }],
+                            Alignment = HorizontalAlignment.Leading,
+                            Spacing = 4,
+                            Children = [new Text($"bean.{id}.name") { Value = bean.Name }, new Text($"bean.{id}.subtitle") { Value = subtitle }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)],
                         },
                         new Spacer($"bean.{id}.spacer"),
                         new Symbol($"bean.{id}.chevron") { Name = "chevron.right" },
@@ -122,9 +128,9 @@ internal sealed class BeansScreen : Component
     {
         var key = $"bean.detail.{detail.Key}";
         if (detail.Message is { } message && detail.Draft is null)
-            return new Page(key) { Title = "Bean", Children = [new Text("bean.error") { Value = message }] };
+            return new List(key) { Children = [new Text("bean.error") { Value = message }] }.NavigationTitle("Bean");
         if (detail.Draft is not { } draft)
-            return new Page(key) { Title = "Bean", Children = [new Text("bean.loading") { Value = "Loading bean..." }] };
+            return new List(key) { Children = [new Text("bean.loading") { Value = "Loading bean..." }] }.NavigationTitle("Bean");
 
         var children = new List<Element>
         {
@@ -138,7 +144,7 @@ internal sealed class BeansScreen : Component
         };
         if (draft.IsEditing)
             children.Add(Button("bean.delete", "Delete bean", () => Delete(detail)));
-        return new Page(key) { Title = draft.IsEditing ? "Edit Bean" : "New Bean", Children = children.ToArray() };
+        return new List(key) { Children = children.ToArray() }.NavigationTitle(draft.IsEditing ? "Edit Bean" : "New Bean");
     }
 
     private static VStack Field(string key, string label, string placeholder, string value, Action<string> changed) =>
@@ -146,7 +152,7 @@ internal sealed class BeansScreen : Component
         {
             Children =
             [
-                new Caption($"bean.{key}.label") { Value = label },
+                new Text($"bean.{key}.label") { Value = label }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                 new TextField($"bean.{key}.input") { Placeholder = placeholder, Value = value, Changed = changed },
             ],
         };

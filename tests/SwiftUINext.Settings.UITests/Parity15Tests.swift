@@ -24,7 +24,7 @@ final class Parity15Tests: XCTestCase {
                 el(app, "native.p15.fixed").switches.firstMatch.tap()
                 XCTAssertTrue(el(app, "native.p15.status").label.hasPrefix("fixed=0"))
             }
-            // In a Form, a leaf element reports the row cell's frame; the Surface around the
+            // In a Form, a leaf element reports the row cell's frame; the VStack around the
             // standalone button reports the content frame.
             let retry = el(app, "native.p15.retry").frame
             let alone = el(app, "native.p15.aloneRow").frame
@@ -38,11 +38,11 @@ final class Parity15Tests: XCTestCase {
         XCTAssertTrue(el(app, "native.p15.status").label.hasSuffix("last=native.p15.retry"))
     }
 
-    /// Caption.LineLimit and ActionButton.LineLimit keep a long text on one line; a Caption without
+    /// The LineLimit modifier on the caption text and on the button keep a long text on one line; a caption without
     /// a limit wraps.
     func test2LineLimits() {
         let app = launch()
-        // The Surface around each control reports the content frame (see test1).
+        // The VStack around each control reports the content frame (see test1).
         let one = el(app, "native.p15.caption1Row").frame
         let all = el(app, "native.p15.captionAllRow").frame
         let row = el(app, "native.p15.button1Row").frame
@@ -56,8 +56,8 @@ final class Parity15Tests: XCTestCase {
         XCTAssertTrue(el(app, "native.p15.status").label.hasSuffix("last=button1"))
     }
 
-    /// Surface.FlexibleHeight: the three board rows share the grid height, and the grid fills the
-    /// page below the toggle. Surface.MaxWidth: the grid is 320 points wide and centered; without the
+    /// frame(maxHeight: .infinity): the three board rows share the grid height, and the grid fills the
+    /// page below the toggle. frame(maxWidth: 320): the grid is 320 points wide and centered; without the
     /// cap it is as wide as the page content.
     func test3BoardFlexibleHeightAndMaxWidth() {
         continueAfterFailure = false
@@ -78,7 +78,9 @@ final class Parity15Tests: XCTestCase {
         let short = el(app, "native.p15.capShort").frame
         let long = el(app, "native.p15.capLong").frame
         print("P15_BOARD capShort=\(short) capLong=\(long)")
-        XCTAssertLessThan(short.width, 40, "MaxWidth must not stretch a short box: \(short)")
+        // Measured in plain SwiftUI (PlainProbe test11FrameMaxWidthCap): frame(maxWidth: 200) gives both
+        // boxes the cap width (capShort 200x22.3, capLong 200x54.3), because the parent proposes more than 200.
+        XCTAssertEqual(short.width, 200, accuracy: 1, "plain SwiftUI frame(maxWidth:) takes the cap: \(short)")
         XCTAssertEqual(long.width, 200, accuracy: 1)
         XCTAssertGreaterThan(long.height, short.height * 1.5, "the long text wraps at the cap")
         shot("p15-board-capped")

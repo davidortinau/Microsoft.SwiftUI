@@ -80,10 +80,10 @@ internal sealed class Parity12Screen : Component
             {
                 Children =
                 [
-                    new Caption("native.p12.status") { Value = $"last={_last} sheetDismissed={_sheetDismissed}" },
+                    new Text("native.p12.status") { Value = $"last={_last} sheetDismissed={_sheetDismissed}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                     new Text("native.p12.file") { Value = _file },
-                    new ActionButton("native.p12.open") { Title = "Import options", Action = () => SetState(() => { _sheet = true; Log("sheet:open"); }) },
-                    new ActionButton("native.p12.direct") { Title = "Choose File now", Action = () => SetState(() => { _importerOpen = true; Log("importer:open"); }) },
+                    new Button("native.p12.open") { Title = "Import options", Action = () => SetState(() => { _sheet = true; Log("sheet:open"); }) },
+                    new Button("native.p12.direct") { Title = "Choose File now", Action = () => SetState(() => { _importerOpen = true; Log("importer:open"); }) },
                 ],
             },
         ],
@@ -100,13 +100,12 @@ internal sealed class Parity12Screen : Component
                 [
                     new Text("native.p12.sheet.text") { Value = "Import a CSV or text file" },
                     // The source order: close the sheet here, then open the chooser in Sheet.Dismissed.
-                    new ActionButton("native.p12.sheet.choose")
+                    new Button("native.p12.sheet.choose")
                     {
                         Title = "Choose File",
-                        Style = "borderedProminent",
                         Action = () => SetState(() => { _importAfterDismiss = true; _sheet = false; Log("sheet:close-for-import"); }),
-                    },
-                    new ActionButton("native.p12.sheet.close") { Title = "Close", Action = () => SetState(() => { _sheet = false; Log("sheet:close"); }) },
+                    }.ButtonStyle(PrimitiveButtonStyle.BorderedProminent),
+                    new Button("native.p12.sheet.close") { Title = "Close", Action = () => SetState(() => { _sheet = false; Log("sheet:close"); }) },
                 ],
             },
         ],

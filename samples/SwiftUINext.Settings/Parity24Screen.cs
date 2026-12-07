@@ -31,10 +31,9 @@ internal sealed class Parity24Screen : Component
     {
         Children =
         [
-            new Surface("native.p24.page")
+            new VStack("native.p24.page")
             {
-                Title = "Controls",
-                TitleDisplayMode = "inline",
+                Alignment = HorizontalAlignment.Leading,
                 Spacing = 16,
                 Children =
                 [
@@ -52,10 +51,10 @@ internal sealed class Parity24Screen : Component
                         Value = _password,
                         Changed = value => SetState(() => _password = value),
                     },
-                    new Caption("native.p24.status")
+                    new Text("native.p24.status")
                     {
                         Value = $"email={_email} password={_password.Length} speed={_speed} mode={_mode}",
-                    },
+                    }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                     new Toggle("native.p24.toggle")
                     {
                         Title = "Red toggle",
@@ -140,30 +139,22 @@ internal sealed class Parity24Screen : Component
                         Value = 0.5,
                     },
                     // Symbol ImageScale (the 0.1.x Views.Image used large) and an OnPrimary-style
-                    // label color on an enabled borderedProminent ActionButton.
+                    // label color on an enabled borderedProminent Button.
                     new HStack("native.p24.row")
                     {
                         Spacing = 12,
                         Children =
                         [
                             new Symbol("native.p24.symbol") { Name = "star.fill", AccessibilityText = "Star" },
-                            new Symbol("native.p24.symbol.large") { Name = "star.fill", ImageScale = "large", AccessibilityText = "Large star" },
-                            new ActionButton("native.p24.prominent")
+                            new Symbol("native.p24.symbol.large") { Name = "star.fill", AccessibilityText = "Large star" }.ImageScale(ImageScale.Large),
+                            new Button("native.p24.prominent")
                             {
                                 Title = "WWWW",
-                                Style = "borderedProminent",
-                                TintLight = "#00C800",
-                                TintDark = "#00C800",
-                                ForegroundLight = "#FF0000",
-                                ForegroundDark = "#FF0000",
-                            },
-                            new ActionButton("native.p24.prominent.white")
+                            }.ButtonStyle(PrimitiveButtonStyle.BorderedProminent).Tint(Color.FromHex("#00C800")).ForegroundStyle(Color.FromHex("#FF0000")),
+                            new Button("native.p24.prominent.white")
                             {
                                 Title = "WWWW",
-                                Style = "borderedProminent",
-                                TintLight = "#00C800",
-                                TintDark = "#00C800",
-                            },
+                            }.ButtonStyle(PrimitiveButtonStyle.BorderedProminent).Tint(Color.FromHex("#00C800")),
                         ],
                     },
                     // F-27: LineHeight sets the height of one line too (0.1.x lineHeight(.multiple)).
@@ -172,12 +163,16 @@ internal sealed class Parity24Screen : Component
                         Spacing = 12,
                         Children =
                         [
-                            new StyledText("native.p24.line.normal") { Value = "Line", Size = 17 },
-                            new StyledText("native.p24.line.tall") { Value = "Tall", Size = 17, LineHeight = 2 },
+                            new Text("native.p24.line.normal") { Value = "Line" }.Font(Font.System(17)),
+                            new Text("native.p24.line.tall") { Value = "Tall" }.Font(Font.System(17)).LineHeight(LineHeight.Multiple(2)),
                         ],
                     },
                 ],
-            },
+            }
+            .NavigationTitle("Controls")
+            .ToolbarTitleDisplayMode(ToolbarTitleDisplayMode.Inline)
+            .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+            .AccessibilityIdentifier("native.p24.page"),
         ],
     };
 }

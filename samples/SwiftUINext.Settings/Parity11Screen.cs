@@ -92,21 +92,19 @@ internal sealed class Parity11Screen : Component
             {
                 Children =
                 [
-                    new Caption("native.p11.status") { Value = $"last={_last} imported={_imported} dismissed={_dismissed}" },
+                    new Text("native.p11.status") { Value = $"last={_last} imported={_imported} dismissed={_dismissed}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                     new Text("native.p11.file") { Value = _file },
                     new Text("native.p11.preview") { Value = _preview },
                     new Button("native.p11.choose")
                     {
-                        Style = "plain",
                         Action = () => SetState(() => { _multiple = false; _importerOpen = true; Log("open:one"); }),
                         Children = [Row("native.p11.choose", "doc", "Choose File")],
-                    },
+                    }.ButtonStyle(PrimitiveButtonStyle.Plain),
                     new Button("native.p11.chooseMany")
                     {
-                        Style = "plain",
                         Action = () => SetState(() => { _multiple = true; _importerOpen = true; Log("open:many"); }),
                         Children = [Row("native.p11.chooseMany", "doc.on.doc", "Choose Files")],
-                    },
+                    }.ButtonStyle(PrimitiveButtonStyle.Plain),
                 ],
             },
             new Section("native.p11.keyboard")

@@ -150,7 +150,7 @@ final class Parity25Tests: XCTestCase {
         XCTAssertLessThan(delete.frame.minX, save.frame.minX, "the page items keep their order")
         XCTAssertLessThan(save.frame.minX, ask.frame.minX, "the outer item follows the page items")
         XCTAssertTrue(ask.isHittable, "the overlay toolbar item still takes taps")
-        XCTAssertEqual(ask.value as? String, "3 items", "ActionButton.BadgeCount shows a count badge")
+        XCTAssertEqual(ask.value as? String, "3 items", "The Badge modifier shows a count badge")
     }
 
     /// R8-2, the app path as SentenceStudio has it on the phone: Library (a collapsed three-column

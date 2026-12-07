@@ -19,12 +19,11 @@ internal sealed class ShopMapScreen : Component
     {
         var pins = Pins(_separated);
         var title = pins.FirstOrDefault(pin => pin.Identifier == _selectedId)?.Title ?? "None";
-        return new Page("shops.page")
+        return new List("shops.page")
         {
-            Title = "Shop map",
             Children =
             [
-                new Caption("shops.fixture") { Value = "Sample locations, not saved shops" },
+                new Text("shops.fixture") { Value = "Sample locations, not saved shops" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                 new Map("shops.map")
                 {
                     Pins = pins,
@@ -39,13 +38,13 @@ internal sealed class ShopMapScreen : Component
                     CameraChanged = OnCameraChanged,
                 },
                 new Text("shops.selection") { Value = $"Selection: {title}; events: {_tapCount}" },
-                new Caption("shops.camera") { Value = $"Camera: {_cameraReason}; events: {_cameraCount}" },
+                new Text("shops.camera") { Value = $"Camera: {_cameraReason}; events: {_cameraCount}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                 Button("shops.reset", "Reset camera", () => _resetCount++),
                 Button("shops.separate", "Separate / overlap pins", () => _separated = !_separated),
                 Button("shops.resize", "Change map height", () => _small = !_small),
-                new Caption("shops.help") { Value = "Tap a pin twice to clear. Tap the map to clear. The last pin is on top at an overlap." },
+                new Text("shops.help") { Value = "Tap a pin twice to clear. Tap the map to clear. The last pin is on top at an overlap." }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
             ],
-        };
+        }.NavigationTitle("Shop map");
     }
 
     private static Button Button(string key, string label, Action action) =>

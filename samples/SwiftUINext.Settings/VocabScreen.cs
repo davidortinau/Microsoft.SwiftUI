@@ -67,9 +67,8 @@ internal sealed class VocabScreen : Component
             .Where(w => _search.Length == 0 || w.Word.Contains(_search) || w.Meaning.Contains(_search, StringComparison.OrdinalIgnoreCase))
             .Where(w => _tokens.Length == 0 || _tokens.Any(t => (t == "known") == w.Known))
             .ToArray();
-        return new Page("native.vocab.page")
+        return new List("native.vocab.page")
         {
-            Title = "Vocabulary",
             NavigationSubtitle = $"{visible.Length} word(s)",
             SearchEnabled = true,
             SearchText = _search,
@@ -80,7 +79,7 @@ internal sealed class VocabScreen : Component
             SearchTokensChanged = ids => { _tokens = ids.Length == 0 ? [] : ids.Split(';'); Log("tokens:" + ids); },
             Children =
             [
-                new Caption("native.vocab.status") { Value = $"last={_last} count={visible.Length}" },
+                new Text("native.vocab.status") { Value = $"last={_last} count={visible.Length}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                 .. visible.Select(w => (Element)new HStack("native.vocab.row." + w.Id)
                 {
                     AccessibilityText = $"{w.Word}, {w.Meaning}, {(w.Known ? "known" : "learning")}",
@@ -102,7 +101,7 @@ internal sealed class VocabScreen : Component
                     [
                         new Text("native.vocab.word." + w.Id) { Value = w.Word },
                         new Spacer("native.vocab.spacer." + w.Id),
-                        new Caption("native.vocab.meaning." + w.Id) { Value = w.Meaning },
+                        new Text("native.vocab.meaning." + w.Id) { Value = w.Meaning }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                     ],
                 }),
                 new Text("native.vocab.badges.title") { Value = "Badges" },
@@ -112,17 +111,16 @@ internal sealed class VocabScreen : Component
                     Children =
                     [
                         .. new[] { "Core", "Textbook", "Formal", "Level 3", "Flagged", "Unknown 12", "Learning 8", "Known 30" }
-                            .Select((b, i) => (Element)new Surface("native.vocab.badge." + i)
+                            .Select((b, i) => (Element)new VStack("native.vocab.badge." + i)
                             {
-                                FillLight = "#E7F5FF",
-                                FillDark = "#1C3A5A",
-                                CornerRadius = 10,
-                                PaddingTop = 4,
-                                PaddingBottom = 4,
-                                PaddingLeading = 10,
-                                PaddingTrailing = 10,
-                                Children = [new Caption("native.vocab.badge.text." + i) { Value = b }],
-                            }),
+                                Alignment = HorizontalAlignment.Leading,
+                                Spacing = 0,
+                                Children = [new Text("native.vocab.badge.text." + i) { Value = b }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)],
+                            }
+                            .Padding(new EdgeInsets(4, 10, 4, 10))
+                            .Background(Shape.RoundedRectangle(10).Fill(Color.Dynamic(Color.FromHex("#E7F5FF"), Color.FromHex("#1C3A5A"))))
+                            .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+                            .AccessibilityIdentifier("native.vocab.badge." + i)),
                     ],
                 },
                 new Toggle("native.vocab.wide") { Title = "Long tile text", IsOn = _wide, Changed = v => _wide = v },
@@ -138,8 +136,8 @@ internal sealed class VocabScreen : Component
                     MinHeight = 100,
                     Changed = v => _story = v,
                 },
-                new Caption("native.vocab.story.state") { Value = $"story chars={_story.Length} lines={_story.Split('\n').Length}" },
-                new ActionButton("native.vocab.announce")
+                new Text("native.vocab.story.state") { Value = $"story chars={_story.Length} lines={_story.Split('\n').Length}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
+                new Button("native.vocab.announce")
                 {
                     Title = "Announce",
                     Announcement = "Three words due today",
@@ -147,7 +145,7 @@ internal sealed class VocabScreen : Component
                     Action = () => { _announce++; Log("announce:" + _announce); },
                 },
             ],
-        };
+        }.NavigationTitle("Vocabulary");
     }
 
     private Element Tile(string id, string term) => new Button("native.vocab.tile." + id)
@@ -155,7 +153,6 @@ internal sealed class VocabScreen : Component
         AccessibilityText = term + (_selectedTile == id ? ", selected" : ""),
         AccessibilitySelected = _selectedTile == id,
         SpeechLanguage = "ko-KR",
-        Style = "bordered",
         Action = () => { _selectedTile = id; Log("tile:" + id); },
         Children =
         [
@@ -168,5 +165,5 @@ internal sealed class VocabScreen : Component
                 ],
             },
         ],
-    };
+    }.ButtonStyle(PrimitiveButtonStyle.Bordered);
 }

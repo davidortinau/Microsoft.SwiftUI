@@ -39,7 +39,7 @@ internal sealed class Parity18Screen : Component
         Children =
         [
             new Tab("library") { Title = "Library", Symbol = "books.vertical", Children = [Split()] },
-            new Tab("other") { Title = "Other", Symbol = "square.grid.2x2", Children = [new Caption("native.p18.other") { Value = "Other" }] },
+            new Tab("other") { Title = "Other", Symbol = "square.grid.2x2", Children = [new Text("native.p18.other") { Value = "Other" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)] },
         ],
     };
 
@@ -60,12 +60,12 @@ internal sealed class Parity18Screen : Component
             new Form("native.p18.sidebar")
             {
                 Title = "Library",
-                Children = [new Section("native.p18.rows") { Children = [new Caption("native.p18.row") { Value = "Resources" }] }],
+                Children = [new Section("native.p18.rows") { Children = [new Text("native.p18.row") { Value = "Resources" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)] }],
             },
             new Form("native.p18.content")
             {
                 Title = "Resources",
-                Children = [new Section("native.p18.items") { Children = [new Caption("native.p18.item") { Value = "Resource 1" }] }],
+                Children = [new Section("native.p18.items") { Children = [new Text("native.p18.item") { Value = "Resource 1" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)] }],
             },
             // A page pushed on the detail stack (source ApplicationScene.YouTube.cs:102, a
             // WithTabBarHidden page pushed from the resource editor) is not a column root.
@@ -94,9 +94,9 @@ internal sealed class Parity18Screen : Component
                     {
                         Children =
                         [
-                            new Caption("native.p18.status") { Value = $"sizeClass={_sizeClass} reports={_reports}" },
-                            new Caption("native.p18.regularOnly") { Value = "Regular width only", HiddenInCompactWidth = true },
-                            new ActionButton("native.p18.push") { Title = "Add Channel", Action = () => SetState(() => _pushed = true) },
+                            new Text("native.p18.status") { Value = $"sizeClass={_sizeClass} reports={_reports}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
+                            new Text("native.p18.regularOnly") { Value = "Regular width only", HiddenInCompactWidth = true }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
+                            new Button("native.p18.push") { Title = "Add Channel", Action = () => SetState(() => _pushed = true) },
                         ],
                     },
                 ],
@@ -105,7 +105,7 @@ internal sealed class Parity18Screen : Component
             {
                 Placement = "primaryAction",
                 HiddenInCompactWidth = true,
-                Children = [new ActionButton("native.p18.fullScreen") { Title = "Full Screen", Symbol = "arrow.up.left.and.arrow.down.right" }],
+                Children = [new Button("native.p18.fullScreen") { Title = "Full Screen", SystemImage = "arrow.up.left.and.arrow.down.right" }],
             },
         ],
     };
@@ -116,6 +116,6 @@ internal sealed class Parity18Screen : Component
         TitleDisplayMode = "inline",
         TabBarHidden = true,
         TabBarHiddenOnlyInCompactWidth = onlyCompact,
-        Children = [new Section("native.p18.pushed.section") { Children = [new Caption("native.p18.pushed.caption") { Value = "Pushed page" }] }],
+        Children = [new Section("native.p18.pushed.section") { Children = [new Text("native.p18.pushed.caption") { Value = "Pushed page" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)] }],
     };
 }

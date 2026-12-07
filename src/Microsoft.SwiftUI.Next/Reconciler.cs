@@ -103,7 +103,7 @@ public abstract class Component
     /// <summary>
     /// Builds the UI. The root element must have the same type and key on every render. If the root
     /// changes, the render is skipped and a NEXT_RENDER_ERROR line is written. Put variable content
-    /// inside a stable root (for example a Surface or Scroll) instead.
+    /// inside a stable root (for example a VStack or Scroll) instead.
     /// </summary>
     protected abstract Element Body();
 
@@ -187,7 +187,7 @@ public abstract class Component
         var mounted = new Mounted(this, element, node);
         element.Attach(node, mounted);
         element.Apply(node, null, []);
-        ApplyModifiers(element, node, null, null);
+        ApplyModifiers(element, mounted, null, null);
         log.Created.Add(element.Key);
         mounted.Children = element.ChildElements.Select(child => Mount(child, log)).ToList();
         if (mounted.Children.Count > 0 && !element.SetChildren(node, mounted.Children.Select(child => child.Node).ToArray()))
@@ -210,12 +210,13 @@ public abstract class Component
     /// Sends the modifier chain when it differs from the previous element. Modifiers are value records,
     /// so equal arguments in the same order send nothing.
     /// </summary>
-    private static void ApplyModifiers(Element element, NXTNode node, Element? previous, List<string>? changed)
+    private static void ApplyModifiers(Element element, Mounted mounted, Element? previous, List<string>? changed)
     {
         var modifiers = element.Modifiers;
         if (previous is null ? modifiers.Count == 0 : modifiers.SequenceEqual(previous.Modifiers))
             return;
-        if (!element.SetModifiers(node, modifiers.Select(modifier => modifier.ToNative()).ToArray()))
+        var native = modifiers.Select((modifier, index) => modifier.ToNative(new ModifierTarget(mounted, index))).ToArray();
+        if (!element.SetModifiers(mounted.Node, native))
         {
             Console.WriteLine($"NEXT_MODIFIER_ERROR key={element.Key} error=Unsupported " +
                 "fix=Apply the modifiers to a view inside the component, not to the ComponentHost.");
@@ -228,7 +229,7 @@ public abstract class Component
     {
         var changed = new List<string>();
         element.Apply(mounted.Node, mounted.Element, changed);
-        ApplyModifiers(element, mounted.Node, mounted.Element, changed);
+        ApplyModifiers(element, mounted, mounted.Element, changed);
         log.Updated.AddRange(changed.Select(name => $"{element.Key}.{name}"));
         mounted.Element = element;
 

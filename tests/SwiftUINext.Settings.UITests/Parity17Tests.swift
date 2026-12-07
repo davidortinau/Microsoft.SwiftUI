@@ -30,8 +30,8 @@ final class Parity17Tests: XCTestCase {
         return [CGPoint(x: 12, y: 4), CGPoint(x: w.midX, y: 30), CGPoint(x: 12, y: w.maxY - 6)]
     }
 
-    /// An untitled square Surface fill goes under the safe area, as the old bridge
-    /// `background(Color)` does (the iPad Library column placeholder).
+    /// An untitled VStack with a square `background(Color)` goes under the safe area, as plain SwiftUI
+    /// `background(_:ignoresSafeAreaEdges:)` does (the iPad Library column placeholder).
     func test1SquareSurfaceFillUnderSafeArea() {
         continueAfterFailure = true
         let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p17fill"])
@@ -45,7 +45,7 @@ final class Parity17Tests: XCTestCase {
         shot("p17-fill-square")
     }
 
-    /// A rounded Surface is a card: its fill keeps the shape in the safe area (no change).
+    /// A VStack with `background(RoundedRectangle.fill)` is a card: its fill keeps the shape in the safe area (no change).
     func test2RoundedSurfaceFillStaysInSafeArea() {
         continueAfterFailure = true
         let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p17round"])
@@ -84,10 +84,10 @@ final class Parity17Tests: XCTestCase {
         shot("p17-split")
     }
 
-    /// The Matching row: a Button and an empty Surface with AccessibilityHidden, both flexible.
+    /// The Matching row: a Button and an empty VStack with AccessibilityHidden, both flexible.
     /// Up to .32, XCUI reported the whole row as the Button frame when its sibling had
     /// AccessibilityHidden (rows tile0, b, c, d), and the frame stayed after the cell became a Button.
-    /// Since .33 a Surface without a double tap has no full-box hit shape, and .35 removed the last
+    /// Since .33 a box without a double tap has no full-box hit shape, and .35 removed the last
     /// added hit shapes. Each Button reports its own half, as row a does. VoiceOver is not verified.
     func test4ButtonFrameBesideHiddenSurface() {
         continueAfterFailure = true

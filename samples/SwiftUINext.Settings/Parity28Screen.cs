@@ -64,23 +64,23 @@ internal sealed class Parity28Screen : Component
                                     {
                                         Children =
                                         [
-                                            new ActionButton("native.p28.bar.inpage") { Title = "In page", Action = () => Tap("inpage") },
-                                            new Caption("native.p28.bar.last") { Value = "last=" + _last },
+                                            new Button("native.p28.bar.inpage") { Title = "In page", Action = () => Tap("inpage") },
+                                            new Text("native.p28.bar.last") { Value = "last=" + _last }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                                         ],
                                     },
                                 ],
                             },
                             new ToolbarItem("native.p28.bar.save.item")
                             {
-                                Children = [new ActionButton("native.p28.bar.save") { Title = "Save", Action = () => Tap("save") }],
+                                Children = [new Button("native.p28.bar.save") { Title = "Save", Action = () => Tap("save") }],
                             },
                             new ToolbarItem("native.p28.bar.tinted.item")
                             {
-                                Children = [new ActionButton("native.p28.bar.tinted") { Title = "Go", TintLight = "#00FF00", TintDark = "#00FF00", Action = () => Tap("tinted") }],
+                                Children = [new Button("native.p28.bar.tinted") { Title = "Go", Action = () => Tap("tinted") }.Tint(Color.FromHex("#00FF00"))],
                             },
                             new ToolbarItem("native.p28.bar.add.item")
                             {
-                                Children = [new ActionButton("native.p28.bar.add") { Symbol = "plus", AccessibilityText = "Add", Action = () => Tap("add") }],
+                                Children = [new Button("native.p28.bar.add") { SystemImage = "plus", Title = "Add", Action = () => Tap("add") }.LabelStyle(LabelStyle.IconOnly)],
                             },
                         ],
                     },
@@ -91,6 +91,8 @@ internal sealed class Parity28Screen : Component
 
     private Element Ids() => new VStack("native.p28.root")
     {
+        Alignment = HorizontalAlignment.Leading,
+        Spacing = 4,
         Identifier = "native.p28.root",
         Children =
         [
@@ -101,11 +103,13 @@ internal sealed class Parity28Screen : Component
                 [
                     new Text("native.p28.row.a") { Value = "Left" },
                     new Text("native.p28.row.b") { Value = "Right" },
-                    new ActionButton("native.p28.row.button") { Title = "Row button", Action = () => Tap("row") },
+                    new Button("native.p28.row.button") { Title = "Row button", Action = () => Tap("row") },
                 ],
             },
             new VStack("native.p28.plain")
             {
+                Alignment = HorizontalAlignment.Leading,
+                Spacing = 4,
                 Children = [new Text("native.p28.plain.text") { Value = "No identifier" }],
             },
             new Scroll("native.p28.scroll")
@@ -115,8 +119,8 @@ internal sealed class Parity28Screen : Component
                 [
                     new Text("native.p28.item0") { Value = "First item" },
                     new Text("native.p28.item1") { Value = "Second item" },
-                    new ActionButton("native.p28.content.button") { Title = "Content button", Action = () => Tap("content") },
-                    new Caption("native.p28.ids.last") { Value = "last=" + _last },
+                    new Button("native.p28.content.button") { Title = "Content button", Action = () => Tap("content") },
+                    new Text("native.p28.ids.last") { Value = "last=" + _last }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                 ],
             },
         ],
@@ -146,7 +150,6 @@ internal sealed class Parity28Screen : Component
     // The SentenceStudio Next ProfileRow shape: a plain button around a name and a language pair.
     private static Element ProfileRow(string id) => new Button(id)
     {
-        Style = "plain",
         Children =
         [
             new HStack(id + ".label")
@@ -155,6 +158,8 @@ internal sealed class Parity28Screen : Component
                 [
                     new VStack(id + ".text")
                     {
+                        Alignment = HorizontalAlignment.Leading,
+                        Spacing = 4,
                         Children =
                         [
                             new Text(id + ".name") { Value = "Learner" },
@@ -165,5 +170,5 @@ internal sealed class Parity28Screen : Component
                 ],
             },
         ],
-    };
+    }.ButtonStyle(PrimitiveButtonStyle.Plain);
 }

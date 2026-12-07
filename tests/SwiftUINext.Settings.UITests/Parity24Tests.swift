@@ -147,7 +147,7 @@ final class Parity24Tests: XCTestCase {
     }
 
     /// Symbol ImageScale scales the glyph from the font (the 0.1.x Views.Image used large), and
-    /// Foreground colors an enabled borderedProminent ActionButton title (white when unset).
+    /// ForegroundStyle colors an enabled borderedProminent Button title (white when unset).
     func test6SymbolScaleAndProminentForeground() {
         let app = launch()
         let normal = el(app, "native.p24.symbol")

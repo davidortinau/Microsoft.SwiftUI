@@ -99,8 +99,8 @@ public static class Program
             GC.KeepAlive(p14);
             return;
         }
-        // -NextScreen p15 shows the .15 SentenceStudio items (bootstrap ActionButton FixedWidth, Caption and ActionButton line limits).
-        // -NextScreen p15board shows the Matching board (Surface FlexibleHeight and MaxWidth).
+        // -NextScreen p15 shows the .15 SentenceStudio items (bootstrap button with a fixed size, text and button line limits).
+        // -NextScreen p15board shows the Matching board (flexible heights and a capped width).
         var screen15 = Foundation.NSUserDefaults.StandardUserDefaults.StringForKey("NextScreen");
         if (screen15 == "p15" || screen15 == "p15board")
         {
@@ -109,7 +109,7 @@ public static class Program
             GC.KeepAlive(p15);
             return;
         }
-        // -NextScreen p16 shows the Matching board on a titled Surface; p16scroll shows it in a Scroll and a VGrid.
+        // -NextScreen p16 shows the Matching board on a titled VStack page; p16scroll shows it in a Scroll and a VGrid.
         if (screen15 == "p16" || screen15 == "p16scroll")
         {
             var p16 = new Parity16Screen(screen15 == "p16scroll");
@@ -150,10 +150,10 @@ public static class Program
             GC.KeepAlive(p28);
             return;
         }
-        // -NextScreen p36order shows the .36 modifier-order probes O1-O6.
-        if (screen15 is "p36order")
+        // -NextScreen p36order shows the .36 modifier-order probes O1-O6; p36tap the onTapGesture probes.
+        if (screen15 is "p36order" or "p36tap")
         {
-            var p36 = new Parity36Screen();
+            var p36 = new Parity36Screen(screen15 is "p36tap");
             NextApplication.Run(p36.Root);
             GC.KeepAlive(p36);
             return;
@@ -259,9 +259,9 @@ internal sealed partial class SettingsScreen : Component
                         Action = Open,
                         Children = [new HStack("native.settings.quiz.open.row") { Children = [new Text("native.settings.quiz.open.title") { Value = "Voice & Quiz" }, new Spacer("native.settings.quiz.open.spacer"), new Symbol("native.settings.quiz.open.chevron") { Name = "chevron.right" }] }],
                     },
-                    new Caption("native.settings.quiz.summary") { Value = Summary(_store.Read()) },
+                    new Text("native.settings.quiz.summary") { Value = Summary(_store.Read()) }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                 ],
-            },
+            }.ListStyle(ListStyle.Plain),
         ],
         Destination = _draft is { } draft ? QuizForm(draft) : null,
         Dismissed = _ => Close(),
@@ -298,6 +298,8 @@ internal sealed partial class SettingsScreen : Component
             });
         voice.Add(new VStack("native.settings.quiz.direction.group")
         {
+            Alignment = HorizontalAlignment.Leading,
+            Spacing = 4,
             Children =
             [
                 new Text("native.settings.quiz.direction.label") { Value = "Prompt Language" },
@@ -314,7 +316,7 @@ internal sealed partial class SettingsScreen : Component
                     Selection = quiz.Direction,
                     Changed = value => Edit(draft => draft with { Direction = value }),
                 },
-                new Caption("native.settings.quiz.direction.help") { Value = "Choose which side of the vocab card is shown as the prompt." },
+                new Text("native.settings.quiz.direction.help") { Value = "Choose which side of the vocab card is shown as the prompt." }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
             ],
         });
         voice.Add(Switch("native.settings.quiz.autoplay", "Autoplay Audio", quiz.AutoplayAudio, value => draft => draft with { AutoplayAudio = value }));
@@ -325,6 +327,8 @@ internal sealed partial class SettingsScreen : Component
         {
             new VStack("native.settings.quiz.duration.group")
             {
+                Alignment = HorizontalAlignment.Leading,
+                Spacing = 4,
                 Children =
                 [
                     new Text("native.settings.quiz.duration.label") { Value = duration },
@@ -335,12 +339,12 @@ internal sealed partial class SettingsScreen : Component
                     },
                 ],
             },
-            new ActionButton("native.settings.quiz.save") { Title = "Save Preferences", Symbol = "checkmark.circle", IsEnabled = !_voiceLoading, Action = Save },
+            new Button("native.settings.quiz.save") { Title = "Save Preferences", SystemImage = "checkmark.circle", Action = Save }.Disabled(!(!_voiceLoading)),
         };
         if (_embedded && HasUnsavedChanges)
-            last.Add(new ActionButton("native.settings.quiz.discard") { Title = "Discard Changes", Symbol = "arrow.uturn.backward", Action = Discard });
+            last.Add(new Button("native.settings.quiz.discard") { Title = "Discard Changes", SystemImage = "arrow.uturn.backward", Action = Discard });
         if (_feedback is { } feedback)
-            last.Add(new Caption("native.settings.quiz.feedback") { Value = feedback });
+            last.Add(new Text("native.settings.quiz.feedback") { Value = feedback }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary));
 
         return new Form("native.settings.quiz")
         {
@@ -356,7 +360,7 @@ internal sealed partial class SettingsScreen : Component
                         Switch("native.settings.quiz.text", "Text", quiz.TextPrompt, value => draft => draft with { TextPrompt = value }),
                         Switch("native.settings.quiz.audio", "Audio", quiz.AudioPrompt, value => draft => draft with { AudioPrompt = value }),
                         Switch("native.settings.quiz.photo", "Photo", quiz.PhotoPrompt, value => draft => draft with { PhotoPrompt = value }),
-                        new Caption("native.settings.quiz.modalities.help") { Value = "Choose which cues to show for the prompt. If a photo isn't available, the quiz falls back to text." },
+                        new Text("native.settings.quiz.modalities.help") { Value = "Choose which cues to show for the prompt. If a photo isn't available, the quiz falls back to text." }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                     ],
                 },
                 new Section("native.settings.quiz.section.save") { Children = last.ToArray() },

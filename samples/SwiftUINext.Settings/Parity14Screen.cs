@@ -96,33 +96,29 @@ internal sealed class Parity14Screen : Component
                     {
                         Children =
                         [
-                            new Caption("native.p14.status") { Value = $"last={_last} taps={_taps} unread={_unread} checking={(_checking ? 1 : 0)}" },
+                            new Text("native.p14.status") { Value = $"last={_last} taps={_taps} unread={_unread} checking={(_checking ? 1 : 0)}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                             new Button("native.p14.reset")
                             {
-                                Style = "plain",
                                 Action = () => SetState(() => Log("none")),
                                 Children = [new Text("native.p14.reset.title") { Value = "Reset" }],
-                            },
-                            // "automatic" is the SwiftUI default style: a Form row takes the tap on all of its width.
+                            }.ButtonStyle(PrimitiveButtonStyle.Plain),
+                            // No button style: the SwiftUI automatic style: a Form row takes the tap on all of its width.
                             new Button("native.p14.textButton")
                             {
-                                Style = "automatic",
                                 Action = () => SetState(() => { _taps++; Log("text"); }),
                                 Children = [new Text("native.p14.textButton.title") { Value = "Text button" }],
                             },
                             new Button("native.p14.iconButton")
                             {
-                                Style = "automatic",
                                 Action = () => SetState(() => { _taps++; Log("icon"); }),
                                 Children = [Row("native.p14.iconButton", "doc", "Icon button")],
                             },
                             // The "plain" style takes the tap only on its label, as SwiftUI .plain does.
                             new Button("native.p14.plainButton")
                             {
-                                Style = "plain",
                                 Action = () => SetState(() => { _taps++; Log("plain"); }),
                                 Children = [new Text("native.p14.plainButton.title") { Value = "Plain button" }],
-                            },
+                            }.ButtonStyle(PrimitiveButtonStyle.Plain),
                         ],
                     },
                     new Section("native.p14.badge")
@@ -131,16 +127,14 @@ internal sealed class Parity14Screen : Component
                         [
                             new Button("native.p14.unreadAdd")
                             {
-                                Style = "plain",
                                 Action = () => SetState(() => { _unread++; Log("unread:" + _unread); }),
                                 Children = [new Text("native.p14.unreadAdd.title") { Value = "Add notice" }],
-                            },
+                            }.ButtonStyle(PrimitiveButtonStyle.Plain),
                             new Button("native.p14.unreadClear")
                             {
-                                Style = "plain",
                                 Action = () => SetState(() => { _unread = 0; Log("unread:0"); }),
                                 Children = [new Text("native.p14.unreadClear.title") { Value = "Read all notices" }],
-                            },
+                            }.ButtonStyle(PrimitiveButtonStyle.Plain),
                         ],
                     },
                     new Section("native.p14.overlaySection")
@@ -155,10 +149,9 @@ internal sealed class Parity14Screen : Component
                             },
                             new Button("native.p14.check")
                             {
-                                Style = "plain",
                                 Action = () => SetState(StartCheck),
                                 Children = [new Text("native.p14.check.title") { Value = "Check slot" }],
-                            },
+                            }.ButtonStyle(PrimitiveButtonStyle.Plain),
                         ],
                     },
                 ],

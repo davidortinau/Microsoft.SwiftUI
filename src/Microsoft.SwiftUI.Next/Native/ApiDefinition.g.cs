@@ -251,9 +251,6 @@ interface NXTMap
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -299,9 +296,6 @@ interface NXTText
     [Export("value")]
     string Value { get; set; }
 
-    [Export("lineLimit")]
-    double LineLimit { get; set; }
-
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -325,78 +319,6 @@ interface NXTText
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
-
-    [Export("systemFont")]
-    bool SystemFont { get; set; }
-
-    [Export("layoutPriority")]
-    double LayoutPriority { get; set; }
-
-    [Export("fixedWidth")]
-    bool FixedWidth { get; set; }
-
-    [Export("rowBackgroundHidden")]
-    bool RowBackgroundHidden { get; set; }
-
-    [Export("doubleTapEnabled")]
-    bool DoubleTapEnabled { get; set; }
-
-    [Export("doubleTapActionName")]
-    string DoubleTapActionName { get; set; }
-
-    [Export("hiddenInCompactWidth")]
-    bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
-
-    [Export("setDoubleTapped:")]
-    void SetDoubleTapped(Action<string> handler);
-
-}
-
-[BaseType(typeof(NXTNode))]
-[DisableDefaultCtor]
-interface NXTCaption
-{
-    [Export("modifiers", ArgumentSemantic.Copy)]
-    NXTModifier[] Modifiers { get; set; }
-
-    [Export("value")]
-    string Value { get; set; }
-
-    [Export("lineLimit")]
-    double LineLimit { get; set; }
-
-    [Export("accessibilityText")]
-    string AccessibilityText { get; set; }
-
-    [Export("accessibilitySelected")]
-    bool AccessibilitySelected { get; set; }
-
-    [Export("accessibilityHidden")]
-    bool AccessibilityHidden { get; set; }
-
-    [Export("speechLanguage")]
-    string SpeechLanguage { get; set; }
-
-    [Export("announcement")]
-    string Announcement { get; set; }
-
-    [Export("announcementRequest")]
-    double AnnouncementRequest { get; set; }
-
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -491,9 +413,6 @@ interface NXTTextField
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -587,9 +506,6 @@ interface NXTSecureField
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -659,9 +575,6 @@ interface NXTLabeledContent
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -707,6 +620,12 @@ interface NXTVStack
     [Export("modifiers", ArgumentSemantic.Copy)]
     NXTModifier[] Modifiers { get; set; }
 
+    [Export("alignment")]
+    string Alignment { get; set; }
+
+    [Export("spacing")]
+    double Spacing { get; set; }
+
     [Export("identifier")]
     string Identifier { get; set; }
 
@@ -733,9 +652,6 @@ interface NXTVStack
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -782,6 +698,9 @@ interface NXTHStack
     [Export("modifiers", ArgumentSemantic.Copy)]
     NXTModifier[] Modifiers { get; set; }
 
+    [Export("alignment")]
+    string Alignment { get; set; }
+
     [Export("spacing")]
     double Spacing { get; set; }
 
@@ -811,9 +730,6 @@ interface NXTHStack
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -884,9 +800,6 @@ interface NXTSpacer
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -941,9 +854,6 @@ interface NXTSymbol
     [Export("renderingMode")]
     string RenderingMode { get; set; }
 
-    [Export("imageScale")]
-    string ImageScale { get; set; }
-
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -967,9 +877,6 @@ interface NXTSymbol
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -1039,9 +946,6 @@ interface NXTList
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -1172,23 +1076,14 @@ interface NXTButton
     [Export("modifiers", ArgumentSemantic.Copy)]
     NXTModifier[] Modifiers { get; set; }
 
-    [Export("style")]
-    string Style { get; set; }
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("systemImage")]
+    string SystemImage { get; set; }
 
     [Export("role")]
     string Role { get; set; }
-
-    [Export("tintLight")]
-    string TintLight { get; set; }
-
-    [Export("tintDark")]
-    string TintDark { get; set; }
-
-    [Export("isEnabled")]
-    bool IsEnabled { get; set; }
-
-    [Export("borderRadius")]
-    double BorderRadius { get; set; }
 
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
@@ -1214,9 +1109,6 @@ interface NXTButton
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -1237,111 +1129,6 @@ interface NXTButton
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("fillLight")]
-    string FillLight { get; set; }
-
-    [Export("fillDark")]
-    string FillDark { get; set; }
-
-    [Export("borderLight")]
-    string BorderLight { get; set; }
-
-    [Export("borderDark")]
-    string BorderDark { get; set; }
-
-    [Export("borderWidth")]
-    double BorderWidth { get; set; }
-
-    [Export("cornerRadius")]
-    double CornerRadius { get; set; }
-
-    [Export("corners")]
-    string Corners { get; set; }
-
-    [Export("shadowColorLight")]
-    string ShadowColorLight { get; set; }
-
-    [Export("shadowColorDark")]
-    string ShadowColorDark { get; set; }
-
-    [Export("shadowRadius")]
-    double ShadowRadius { get; set; }
-
-    [Export("shadowOpacity")]
-    double ShadowOpacity { get; set; }
-
-    [Export("shadowX")]
-    double ShadowX { get; set; }
-
-    [Export("shadowY")]
-    double ShadowY { get; set; }
-
-    [Export("paddingTop")]
-    double PaddingTop { get; set; }
-
-    [Export("paddingLeading")]
-    double PaddingLeading { get; set; }
-
-    [Export("paddingBottom")]
-    double PaddingBottom { get; set; }
-
-    [Export("paddingTrailing")]
-    double PaddingTrailing { get; set; }
-
-    [Export("minHeight")]
-    double MinHeight { get; set; }
-
-    [Export("flexibleWidth")]
-    bool FlexibleWidth { get; set; }
-
-    [Export("frameAlignment")]
-    string FrameAlignment { get; set; }
-
-    [Export("maxWidth")]
-    double MaxWidth { get; set; }
-
-    [Export("flexibleHeight")]
-    bool FlexibleHeight { get; set; }
-
-    [Export("foregroundLight")]
-    string ForegroundLight { get; set; }
-
-    [Export("foregroundDark")]
-    string ForegroundDark { get; set; }
-
-    [Export("disabledFillLight")]
-    string DisabledFillLight { get; set; }
-
-    [Export("disabledFillDark")]
-    string DisabledFillDark { get; set; }
-
-    [Export("disabledBorderLight")]
-    string DisabledBorderLight { get; set; }
-
-    [Export("disabledBorderDark")]
-    string DisabledBorderDark { get; set; }
-
-    [Export("disabledForegroundLight")]
-    string DisabledForegroundLight { get; set; }
-
-    [Export("disabledForegroundDark")]
-    string DisabledForegroundDark { get; set; }
-
-    [Export("disabledOpacity")]
-    double DisabledOpacity { get; set; }
-
-    [Export("pressedOpacity")]
-    double PressedOpacity { get; set; }
-
-    [Export("fontSize")]
-    double FontSize { get; set; }
-
-    [Export("fontWeight")]
-    double FontWeight { get; set; }
-
-    [Export("fontHeading")]
-    bool FontHeading { get; set; }
 
     [Export("setSwipeSelected:")]
     void SetSwipeSelected(Action<string> handler);
@@ -1397,9 +1184,6 @@ interface NXTNavigation
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -1441,171 +1225,6 @@ interface NXTNavigation
 
     [NullAllowed, Export("destination", ArgumentSemantic.Strong)]
     NXTNode Destination { get; set; }
-
-}
-
-[BaseType(typeof(NXTNode))]
-[DisableDefaultCtor]
-interface NXTPage
-{
-    [Export("modifiers", ArgumentSemantic.Copy)]
-    NXTModifier[] Modifiers { get; set; }
-
-    [Export("title")]
-    string Title { get; set; }
-
-    [Export("backgroundLight")]
-    string BackgroundLight { get; set; }
-
-    [Export("backgroundDark")]
-    string BackgroundDark { get; set; }
-
-    [Export("accessibilityText")]
-    string AccessibilityText { get; set; }
-
-    [Export("accessibilitySelected")]
-    bool AccessibilitySelected { get; set; }
-
-    [Export("accessibilityHidden")]
-    bool AccessibilityHidden { get; set; }
-
-    [Export("speechLanguage")]
-    string SpeechLanguage { get; set; }
-
-    [Export("announcement")]
-    string Announcement { get; set; }
-
-    [Export("announcementRequest")]
-    double AnnouncementRequest { get; set; }
-
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
-
-    [Export("systemFont")]
-    bool SystemFont { get; set; }
-
-    [Export("layoutPriority")]
-    double LayoutPriority { get; set; }
-
-    [Export("fixedWidth")]
-    bool FixedWidth { get; set; }
-
-    [Export("rowBackgroundHidden")]
-    bool RowBackgroundHidden { get; set; }
-
-    [Export("doubleTapEnabled")]
-    bool DoubleTapEnabled { get; set; }
-
-    [Export("doubleTapActionName")]
-    string DoubleTapActionName { get; set; }
-
-    [Export("hiddenInCompactWidth")]
-    bool HiddenInCompactWidth { get; set; }
-
-    [Export("rowBackgroundLight")]
-    string RowBackgroundLight { get; set; }
-
-    [Export("rowBackgroundDark")]
-    string RowBackgroundDark { get; set; }
-
-    [Export("rowSeparator")]
-    string RowSeparator { get; set; }
-
-    [Export("rowInsetTop")]
-    double RowInsetTop { get; set; }
-
-    [Export("rowInsetLeading")]
-    double RowInsetLeading { get; set; }
-
-    [Export("rowInsetBottom")]
-    double RowInsetBottom { get; set; }
-
-    [Export("rowInsetTrailing")]
-    double RowInsetTrailing { get; set; }
-
-    [Export("tabBarHidden")]
-    bool TabBarHidden { get; set; }
-
-    [Export("tabBarHiddenOnlyInCompactWidth")]
-    bool TabBarHiddenOnlyInCompactWidth { get; set; }
-
-    [Export("navigationBarBackgroundLight")]
-    string NavigationBarBackgroundLight { get; set; }
-
-    [Export("navigationBarBackgroundDark")]
-    string NavigationBarBackgroundDark { get; set; }
-
-    [Export("navigationBarColorScheme")]
-    string NavigationBarColorScheme { get; set; }
-
-    [Export("tabBarBackgroundLight")]
-    string TabBarBackgroundLight { get; set; }
-
-    [Export("tabBarBackgroundDark")]
-    string TabBarBackgroundDark { get; set; }
-
-    [Export("tabBarColorScheme")]
-    string TabBarColorScheme { get; set; }
-
-    [Export("navigationSubtitle")]
-    string NavigationSubtitle { get; set; }
-
-    [Export("searchEnabled")]
-    bool SearchEnabled { get; set; }
-
-    [Export("searchText")]
-    string SearchText { get; set; }
-
-    [Export("searchPrompt")]
-    string SearchPrompt { get; set; }
-
-    [Export("searchTokens")]
-    NXTSearchToken[] SearchTokens { get; set; }
-
-    [Export("searchSuggestedTokens")]
-    NXTSearchToken[] SearchSuggestedTokens { get; set; }
-
-    [Export("titleDisplayMode")]
-    string TitleDisplayMode { get; set; }
-
-    [Export("themedTitle")]
-    bool ThemedTitle { get; set; }
-
-    [Export("searchPlacement")]
-    string SearchPlacement { get; set; }
-
-    [Export("searchKeepsToolbar")]
-    bool SearchKeepsToolbar { get; set; }
-
-    [Export("scrollDismissesKeyboard")]
-    string ScrollDismissesKeyboard { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
-
-    [Export("setDoubleTapped:")]
-    void SetDoubleTapped(Action<string> handler);
-
-    [Export("setSearchChanged:")]
-    void SetSearchChanged(Action<string> handler);
-
-    [Export("setSearchTokensChanged:")]
-    void SetSearchTokensChanged(Action<string> handler);
-
-    [Export("addChild:")]
-    bool AddChild(NXTNode child);
-
-    [Export("setChildren:")]
-    bool SetChildren(NXTNode[] children);
-
-    [Export("clearChildren")]
-    bool ClearChildren();
 
 }
 
@@ -1654,9 +1273,6 @@ interface NXTForm
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -1829,9 +1445,6 @@ interface NXTSection
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -1940,9 +1553,6 @@ interface NXTToggle
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -2023,9 +1633,6 @@ interface NXTSlider
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -2110,9 +1717,6 @@ interface NXTPicker
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -2201,9 +1805,6 @@ interface NXTProgress
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -2230,222 +1831,6 @@ interface NXTProgress
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
-
-}
-
-[BaseType(typeof(NXTNode))]
-[DisableDefaultCtor]
-interface NXTActionButton
-{
-    [Export("modifiers", ArgumentSemantic.Copy)]
-    NXTModifier[] Modifiers { get; set; }
-
-    [Export("title")]
-    string Title { get; set; }
-
-    [Export("symbol")]
-    string Symbol { get; set; }
-
-    [Export("isEnabled")]
-    bool IsEnabled { get; set; }
-
-    [Export("style")]
-    string Style { get; set; }
-
-    [Export("role")]
-    string Role { get; set; }
-
-    [Export("tintLight")]
-    string TintLight { get; set; }
-
-    [Export("tintDark")]
-    string TintDark { get; set; }
-
-    [Export("controlSize")]
-    string ControlSize { get; set; }
-
-    [Export("fullWidth")]
-    bool FullWidth { get; set; }
-
-    [Export("borderRadius")]
-    double BorderRadius { get; set; }
-
-    [Export("iconSpacing")]
-    double IconSpacing { get; set; }
-
-    [Export("lineLimit")]
-    double LineLimit { get; set; }
-
-    [Export("lineHeight")]
-    double LineHeight { get; set; }
-
-    [Export("imageScale")]
-    string ImageScale { get; set; }
-
-    [Export("badgeCount")]
-    double BadgeCount { get; set; }
-
-    [Export("accessibilityText")]
-    string AccessibilityText { get; set; }
-
-    [Export("accessibilitySelected")]
-    bool AccessibilitySelected { get; set; }
-
-    [Export("accessibilityHidden")]
-    bool AccessibilityHidden { get; set; }
-
-    [Export("speechLanguage")]
-    string SpeechLanguage { get; set; }
-
-    [Export("announcement")]
-    string Announcement { get; set; }
-
-    [Export("announcementRequest")]
-    double AnnouncementRequest { get; set; }
-
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
-
-    [Export("systemFont")]
-    bool SystemFont { get; set; }
-
-    [Export("layoutPriority")]
-    double LayoutPriority { get; set; }
-
-    [Export("fixedWidth")]
-    bool FixedWidth { get; set; }
-
-    [Export("rowBackgroundHidden")]
-    bool RowBackgroundHidden { get; set; }
-
-    [Export("doubleTapEnabled")]
-    bool DoubleTapEnabled { get; set; }
-
-    [Export("doubleTapActionName")]
-    string DoubleTapActionName { get; set; }
-
-    [Export("hiddenInCompactWidth")]
-    bool HiddenInCompactWidth { get; set; }
-
-    [Export("fillLight")]
-    string FillLight { get; set; }
-
-    [Export("fillDark")]
-    string FillDark { get; set; }
-
-    [Export("borderLight")]
-    string BorderLight { get; set; }
-
-    [Export("borderDark")]
-    string BorderDark { get; set; }
-
-    [Export("borderWidth")]
-    double BorderWidth { get; set; }
-
-    [Export("cornerRadius")]
-    double CornerRadius { get; set; }
-
-    [Export("corners")]
-    string Corners { get; set; }
-
-    [Export("shadowColorLight")]
-    string ShadowColorLight { get; set; }
-
-    [Export("shadowColorDark")]
-    string ShadowColorDark { get; set; }
-
-    [Export("shadowRadius")]
-    double ShadowRadius { get; set; }
-
-    [Export("shadowOpacity")]
-    double ShadowOpacity { get; set; }
-
-    [Export("shadowX")]
-    double ShadowX { get; set; }
-
-    [Export("shadowY")]
-    double ShadowY { get; set; }
-
-    [Export("paddingTop")]
-    double PaddingTop { get; set; }
-
-    [Export("paddingLeading")]
-    double PaddingLeading { get; set; }
-
-    [Export("paddingBottom")]
-    double PaddingBottom { get; set; }
-
-    [Export("paddingTrailing")]
-    double PaddingTrailing { get; set; }
-
-    [Export("minHeight")]
-    double MinHeight { get; set; }
-
-    [Export("flexibleWidth")]
-    bool FlexibleWidth { get; set; }
-
-    [Export("frameAlignment")]
-    string FrameAlignment { get; set; }
-
-    [Export("maxWidth")]
-    double MaxWidth { get; set; }
-
-    [Export("flexibleHeight")]
-    bool FlexibleHeight { get; set; }
-
-    [Export("foregroundLight")]
-    string ForegroundLight { get; set; }
-
-    [Export("foregroundDark")]
-    string ForegroundDark { get; set; }
-
-    [Export("disabledFillLight")]
-    string DisabledFillLight { get; set; }
-
-    [Export("disabledFillDark")]
-    string DisabledFillDark { get; set; }
-
-    [Export("disabledBorderLight")]
-    string DisabledBorderLight { get; set; }
-
-    [Export("disabledBorderDark")]
-    string DisabledBorderDark { get; set; }
-
-    [Export("disabledForegroundLight")]
-    string DisabledForegroundLight { get; set; }
-
-    [Export("disabledForegroundDark")]
-    string DisabledForegroundDark { get; set; }
-
-    [Export("disabledOpacity")]
-    double DisabledOpacity { get; set; }
-
-    [Export("pressedOpacity")]
-    double PressedOpacity { get; set; }
-
-    [Export("fontSize")]
-    double FontSize { get; set; }
-
-    [Export("fontWeight")]
-    double FontWeight { get; set; }
-
-    [Export("fontHeading")]
-    bool FontHeading { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
-
-    [Export("setDoubleTapped:")]
-    void SetDoubleTapped(Action<string> handler);
-
-    [Export("setAction:")]
-    void SetAction(Action action);
 
 }
 
@@ -2482,9 +1867,6 @@ interface NXTNavigationStack
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -2569,9 +1951,6 @@ interface NXTTabs
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -2659,9 +2038,6 @@ interface NXTTab
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -2767,9 +2143,6 @@ interface NXTSplitView
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -2897,9 +2270,6 @@ interface NXTTheme
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -2941,105 +2311,6 @@ interface NXTTheme
 
     [Export("clearChildren")]
     bool ClearChildren();
-
-}
-
-[BaseType(typeof(NXTNode))]
-[DisableDefaultCtor]
-interface NXTStyledText
-{
-    [Export("modifiers", ArgumentSemantic.Copy)]
-    NXTModifier[] Modifiers { get; set; }
-
-    [Export("value")]
-    string Value { get; set; }
-
-    [Export("size")]
-    double Size { get; set; }
-
-    [Export("weight")]
-    double Weight { get; set; }
-
-    [Export("lineHeight")]
-    double LineHeight { get; set; }
-
-    [Export("fontName")]
-    string FontName { get; set; }
-
-    [Export("colorLight")]
-    string ColorLight { get; set; }
-
-    [Export("colorDark")]
-    string ColorDark { get; set; }
-
-    [Export("heading")]
-    bool Heading { get; set; }
-
-    [Export("scaled")]
-    bool Scaled { get; set; }
-
-    [Export("strikethrough")]
-    bool Strikethrough { get; set; }
-
-    [Export("underline")]
-    bool Underline { get; set; }
-
-    [Export("lineLimit")]
-    double LineLimit { get; set; }
-
-    [Export("accessibilityText")]
-    string AccessibilityText { get; set; }
-
-    [Export("accessibilitySelected")]
-    bool AccessibilitySelected { get; set; }
-
-    [Export("accessibilityHidden")]
-    bool AccessibilityHidden { get; set; }
-
-    [Export("speechLanguage")]
-    string SpeechLanguage { get; set; }
-
-    [Export("announcement")]
-    string Announcement { get; set; }
-
-    [Export("announcementRequest")]
-    double AnnouncementRequest { get; set; }
-
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
-
-    [Export("systemFont")]
-    bool SystemFont { get; set; }
-
-    [Export("layoutPriority")]
-    double LayoutPriority { get; set; }
-
-    [Export("fixedWidth")]
-    bool FixedWidth { get; set; }
-
-    [Export("rowBackgroundHidden")]
-    bool RowBackgroundHidden { get; set; }
-
-    [Export("doubleTapEnabled")]
-    bool DoubleTapEnabled { get; set; }
-
-    [Export("doubleTapActionName")]
-    string DoubleTapActionName { get; set; }
-
-    [Export("hiddenInCompactWidth")]
-    bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
-
-    [Export("setDoubleTapped:")]
-    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -3103,9 +2374,6 @@ interface NXTGauge
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -3191,9 +2459,6 @@ interface NXTByteImage
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -3263,9 +2528,6 @@ interface NXTSheet
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -3286,72 +2548,6 @@ interface NXTSheet
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("fillLight")]
-    string FillLight { get; set; }
-
-    [Export("fillDark")]
-    string FillDark { get; set; }
-
-    [Export("borderLight")]
-    string BorderLight { get; set; }
-
-    [Export("borderDark")]
-    string BorderDark { get; set; }
-
-    [Export("borderWidth")]
-    double BorderWidth { get; set; }
-
-    [Export("cornerRadius")]
-    double CornerRadius { get; set; }
-
-    [Export("corners")]
-    string Corners { get; set; }
-
-    [Export("shadowColorLight")]
-    string ShadowColorLight { get; set; }
-
-    [Export("shadowColorDark")]
-    string ShadowColorDark { get; set; }
-
-    [Export("shadowRadius")]
-    double ShadowRadius { get; set; }
-
-    [Export("shadowOpacity")]
-    double ShadowOpacity { get; set; }
-
-    [Export("shadowX")]
-    double ShadowX { get; set; }
-
-    [Export("shadowY")]
-    double ShadowY { get; set; }
-
-    [Export("paddingTop")]
-    double PaddingTop { get; set; }
-
-    [Export("paddingLeading")]
-    double PaddingLeading { get; set; }
-
-    [Export("paddingBottom")]
-    double PaddingBottom { get; set; }
-
-    [Export("paddingTrailing")]
-    double PaddingTrailing { get; set; }
-
-    [Export("minHeight")]
-    double MinHeight { get; set; }
-
-    [Export("flexibleWidth")]
-    bool FlexibleWidth { get; set; }
-
-    [Export("frameAlignment")]
-    string FrameAlignment { get; set; }
-
-    [Export("maxWidth")]
-    double MaxWidth { get; set; }
-
-    [Export("flexibleHeight")]
-    bool FlexibleHeight { get; set; }
 
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
@@ -3410,9 +2606,6 @@ interface NXTCover
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -3433,72 +2626,6 @@ interface NXTCover
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("fillLight")]
-    string FillLight { get; set; }
-
-    [Export("fillDark")]
-    string FillDark { get; set; }
-
-    [Export("borderLight")]
-    string BorderLight { get; set; }
-
-    [Export("borderDark")]
-    string BorderDark { get; set; }
-
-    [Export("borderWidth")]
-    double BorderWidth { get; set; }
-
-    [Export("cornerRadius")]
-    double CornerRadius { get; set; }
-
-    [Export("corners")]
-    string Corners { get; set; }
-
-    [Export("shadowColorLight")]
-    string ShadowColorLight { get; set; }
-
-    [Export("shadowColorDark")]
-    string ShadowColorDark { get; set; }
-
-    [Export("shadowRadius")]
-    double ShadowRadius { get; set; }
-
-    [Export("shadowOpacity")]
-    double ShadowOpacity { get; set; }
-
-    [Export("shadowX")]
-    double ShadowX { get; set; }
-
-    [Export("shadowY")]
-    double ShadowY { get; set; }
-
-    [Export("paddingTop")]
-    double PaddingTop { get; set; }
-
-    [Export("paddingLeading")]
-    double PaddingLeading { get; set; }
-
-    [Export("paddingBottom")]
-    double PaddingBottom { get; set; }
-
-    [Export("paddingTrailing")]
-    double PaddingTrailing { get; set; }
-
-    [Export("minHeight")]
-    double MinHeight { get; set; }
-
-    [Export("flexibleWidth")]
-    bool FlexibleWidth { get; set; }
-
-    [Export("frameAlignment")]
-    string FrameAlignment { get; set; }
-
-    [Export("maxWidth")]
-    double MaxWidth { get; set; }
-
-    [Export("flexibleHeight")]
-    bool FlexibleHeight { get; set; }
 
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
@@ -3556,9 +2683,6 @@ interface NXTToolbarItem
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -3632,9 +2756,6 @@ interface NXTToolbar
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -3661,219 +2782,6 @@ interface NXTToolbar
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
-
-    [Export("addChild:")]
-    bool AddChild(NXTNode child);
-
-    [Export("setChildren:")]
-    bool SetChildren(NXTNode[] children);
-
-    [Export("clearChildren")]
-    bool ClearChildren();
-
-}
-
-[BaseType(typeof(NXTNode))]
-[DisableDefaultCtor]
-interface NXTSurface
-{
-    [Export("modifiers", ArgumentSemantic.Copy)]
-    NXTModifier[] Modifiers { get; set; }
-
-    [Export("axis")]
-    string Axis { get; set; }
-
-    [Export("spacing")]
-    double Spacing { get; set; }
-
-    [Export("alignment")]
-    string Alignment { get; set; }
-
-    [Export("title")]
-    string Title { get; set; }
-
-    [Export("accessibilityText")]
-    string AccessibilityText { get; set; }
-
-    [Export("accessibilitySelected")]
-    bool AccessibilitySelected { get; set; }
-
-    [Export("accessibilityHidden")]
-    bool AccessibilityHidden { get; set; }
-
-    [Export("speechLanguage")]
-    string SpeechLanguage { get; set; }
-
-    [Export("announcement")]
-    string Announcement { get; set; }
-
-    [Export("announcementRequest")]
-    double AnnouncementRequest { get; set; }
-
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
-
-    [Export("systemFont")]
-    bool SystemFont { get; set; }
-
-    [Export("layoutPriority")]
-    double LayoutPriority { get; set; }
-
-    [Export("fixedWidth")]
-    bool FixedWidth { get; set; }
-
-    [Export("rowBackgroundHidden")]
-    bool RowBackgroundHidden { get; set; }
-
-    [Export("doubleTapEnabled")]
-    bool DoubleTapEnabled { get; set; }
-
-    [Export("doubleTapActionName")]
-    string DoubleTapActionName { get; set; }
-
-    [Export("hiddenInCompactWidth")]
-    bool HiddenInCompactWidth { get; set; }
-
-    [Export("fillLight")]
-    string FillLight { get; set; }
-
-    [Export("fillDark")]
-    string FillDark { get; set; }
-
-    [Export("borderLight")]
-    string BorderLight { get; set; }
-
-    [Export("borderDark")]
-    string BorderDark { get; set; }
-
-    [Export("borderWidth")]
-    double BorderWidth { get; set; }
-
-    [Export("cornerRadius")]
-    double CornerRadius { get; set; }
-
-    [Export("corners")]
-    string Corners { get; set; }
-
-    [Export("shadowColorLight")]
-    string ShadowColorLight { get; set; }
-
-    [Export("shadowColorDark")]
-    string ShadowColorDark { get; set; }
-
-    [Export("shadowRadius")]
-    double ShadowRadius { get; set; }
-
-    [Export("shadowOpacity")]
-    double ShadowOpacity { get; set; }
-
-    [Export("shadowX")]
-    double ShadowX { get; set; }
-
-    [Export("shadowY")]
-    double ShadowY { get; set; }
-
-    [Export("paddingTop")]
-    double PaddingTop { get; set; }
-
-    [Export("paddingLeading")]
-    double PaddingLeading { get; set; }
-
-    [Export("paddingBottom")]
-    double PaddingBottom { get; set; }
-
-    [Export("paddingTrailing")]
-    double PaddingTrailing { get; set; }
-
-    [Export("minHeight")]
-    double MinHeight { get; set; }
-
-    [Export("flexibleWidth")]
-    bool FlexibleWidth { get; set; }
-
-    [Export("frameAlignment")]
-    string FrameAlignment { get; set; }
-
-    [Export("maxWidth")]
-    double MaxWidth { get; set; }
-
-    [Export("flexibleHeight")]
-    bool FlexibleHeight { get; set; }
-
-    [Export("tabBarHidden")]
-    bool TabBarHidden { get; set; }
-
-    [Export("tabBarHiddenOnlyInCompactWidth")]
-    bool TabBarHiddenOnlyInCompactWidth { get; set; }
-
-    [Export("navigationBarBackgroundLight")]
-    string NavigationBarBackgroundLight { get; set; }
-
-    [Export("navigationBarBackgroundDark")]
-    string NavigationBarBackgroundDark { get; set; }
-
-    [Export("navigationBarColorScheme")]
-    string NavigationBarColorScheme { get; set; }
-
-    [Export("tabBarBackgroundLight")]
-    string TabBarBackgroundLight { get; set; }
-
-    [Export("tabBarBackgroundDark")]
-    string TabBarBackgroundDark { get; set; }
-
-    [Export("tabBarColorScheme")]
-    string TabBarColorScheme { get; set; }
-
-    [Export("navigationSubtitle")]
-    string NavigationSubtitle { get; set; }
-
-    [Export("searchEnabled")]
-    bool SearchEnabled { get; set; }
-
-    [Export("searchText")]
-    string SearchText { get; set; }
-
-    [Export("searchPrompt")]
-    string SearchPrompt { get; set; }
-
-    [Export("searchTokens")]
-    NXTSearchToken[] SearchTokens { get; set; }
-
-    [Export("searchSuggestedTokens")]
-    NXTSearchToken[] SearchSuggestedTokens { get; set; }
-
-    [Export("titleDisplayMode")]
-    string TitleDisplayMode { get; set; }
-
-    [Export("themedTitle")]
-    bool ThemedTitle { get; set; }
-
-    [Export("searchPlacement")]
-    string SearchPlacement { get; set; }
-
-    [Export("searchKeepsToolbar")]
-    bool SearchKeepsToolbar { get; set; }
-
-    [Export("scrollDismissesKeyboard")]
-    string ScrollDismissesKeyboard { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
-
-    [Export("setDoubleTapped:")]
-    void SetDoubleTapped(Action<string> handler);
-
-    [Export("setSearchChanged:")]
-    void SetSearchChanged(Action<string> handler);
-
-    [Export("setSearchTokensChanged:")]
-    void SetSearchTokensChanged(Action<string> handler);
 
     [Export("addChild:")]
     bool AddChild(NXTNode child);
@@ -3934,9 +2842,6 @@ interface NXTCircle
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -4018,9 +2923,6 @@ interface NXTVGrid
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -4120,9 +3022,6 @@ interface NXTScroll
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -4271,9 +3170,6 @@ interface NXTConfirmationDialog
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -4360,9 +3256,6 @@ interface NXTAlert
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -4451,9 +3344,6 @@ interface NXTMenu
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -4538,9 +3428,6 @@ interface NXTPhotosPicker
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -4621,9 +3508,6 @@ interface NXTFileImporter
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -4733,9 +3617,6 @@ interface NXTWebView
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -4835,9 +3716,6 @@ interface NXTTextEditor
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -4910,9 +3788,6 @@ interface NXTHScroll
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -4984,9 +3859,6 @@ interface NXTFitStack
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -5105,9 +3977,6 @@ interface NXTToast
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -5195,9 +4064,6 @@ interface NXTBlockingOverlay
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -5281,9 +4147,6 @@ interface NXTBottomInset
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -5393,9 +4256,6 @@ interface NXTWaveform
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -5467,9 +4327,6 @@ interface NXTFlow
 
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
-
-    [Export("opacity")]
-    double Opacity { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -5546,9 +4403,6 @@ interface NXTDivider
     [Export("swipeAllowsFullSwipe")]
     bool SwipeAllowsFullSwipe { get; set; }
 
-    [Export("opacity")]
-    double Opacity { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -5623,9 +4477,6 @@ interface NXTFactory
     [Static, Export("textWithKey:")]
     NXTText Text(string key);
 
-    [Static, Export("captionWithKey:")]
-    NXTCaption Caption(string key);
-
     [Static, Export("textFieldWithKey:")]
     NXTTextField TextField(string key);
 
@@ -5656,9 +4507,6 @@ interface NXTFactory
     [Static, Export("navigationWithKey:")]
     NXTNavigation Navigation(string key);
 
-    [Static, Export("pageWithKey:")]
-    NXTPage Page(string key);
-
     [Static, Export("formWithKey:")]
     NXTForm Form(string key);
 
@@ -5677,9 +4525,6 @@ interface NXTFactory
     [Static, Export("progressWithKey:")]
     NXTProgress Progress(string key);
 
-    [Static, Export("actionButtonWithKey:")]
-    NXTActionButton ActionButton(string key);
-
     [Static, Export("navigationStackWithKey:")]
     NXTNavigationStack NavigationStack(string key);
 
@@ -5694,9 +4539,6 @@ interface NXTFactory
 
     [Static, Export("themeWithKey:")]
     NXTTheme Theme(string key);
-
-    [Static, Export("styledTextWithKey:")]
-    NXTStyledText StyledText(string key);
 
     [Static, Export("gaugeWithKey:")]
     NXTGauge Gauge(string key);
@@ -5715,9 +4557,6 @@ interface NXTFactory
 
     [Static, Export("toolbarWithKey:")]
     NXTToolbar Toolbar(string key);
-
-    [Static, Export("surfaceWithKey:")]
-    NXTSurface Surface(string key);
 
     [Static, Export("circleWithKey:")]
     NXTCircle Circle(string key);
@@ -5779,6 +4618,9 @@ interface NXTFactory
     [Static, Export("modPaddingEdgesWithEdges:length:")]
     NXTModifier ModPaddingEdges(nint edges, double length);
 
+    [Static, Export("modPaddingInsetsWithInsets:")]
+    NXTModifier ModPaddingInsets(string insets);
+
     [Static, Export("modFrameFixedWithWidth:height:alignment:")]
     NXTModifier ModFrameFixed(double width, double height, string alignment);
 
@@ -5812,6 +4654,12 @@ interface NXTFactory
     [Static, Export("modContentShapeWithShape:")]
     NXTModifier ModContentShape(string shape);
 
+    [Static, Export("modOnTapGestureWithPerform:")]
+    NXTModifier ModOnTapGesture(Action perform);
+
+    [Static, Export("modOnTapGestureCountWithCount:perform:")]
+    NXTModifier ModOnTapGestureCount(nint count, Action perform);
+
     [Static, Export("modShadowWithRadius:color:x:y:")]
     NXTModifier ModShadow(double radius, string color, double x, double y);
 
@@ -5842,6 +4690,21 @@ interface NXTFactory
     [Static, Export("modLineSpacingWithLineSpacing:")]
     NXTModifier ModLineSpacing(double lineSpacing);
 
+    [Static, Export("modLineHeightWithLineHeight:")]
+    NXTModifier ModLineHeight(string lineHeight);
+
+    [Static, Export("modLineLimitWithNumber:")]
+    NXTModifier ModLineLimit(nint number);
+
+    [Static, Export("modImageScaleWithScale:")]
+    NXTModifier ModImageScale(string scale);
+
+    [Static, Export("modBadgeWithCount:")]
+    NXTModifier ModBadge(nint count);
+
+    [Static, Export("modListStyleWithStyle:")]
+    NXTModifier ModListStyle(string style);
+
     [Static, Export("modMultilineTextAlignmentWithAlignment:")]
     NXTModifier ModMultilineTextAlignment(string alignment);
 
@@ -5853,6 +4716,9 @@ interface NXTFactory
 
     [Static, Export("modTextCaseWithTextCase:")]
     NXTModifier ModTextCase(string textCase);
+
+    [Static, Export("modOpacityWithOpacity:")]
+    NXTModifier ModOpacity(double opacity);
 
     [Static, Export("modOffsetWithX:y:")]
     NXTModifier ModOffset(double x, double y);
@@ -5892,6 +4758,9 @@ interface NXTFactory
 
     [Static, Export("modNavigationTitleWithTitle:")]
     NXTModifier ModNavigationTitle(string title);
+
+    [Static, Export("modToolbarTitleDisplayModeWithMode:")]
+    NXTModifier ModToolbarTitleDisplayMode(string mode);
 
     [Static, Export("modScrollContentBackgroundWithVisibility:")]
     NXTModifier ModScrollContentBackground(string visibility);

@@ -70,16 +70,15 @@ internal sealed class Parity23Screen : Component
         Placement = "primaryAction",
         Children =
         [
-            new ActionButton($"native.p23.{name}")
+            new Button($"native.p23.{name}")
             {
                 Title = name,
-                Symbol = symbol,
-                TintLight = "#3366FF",
-                TintDark = "#3366FF",
-                // While busy the wand is removed and the other items are disabled, as the source.
-                IsEnabled = _wandShown,
+                SystemImage = symbol,
                 Action = name == "wand" ? WandAction(_wandGeneration) : () => { },
-            },
+            }
+            .Tint(Color.FromHex("#3366FF"))
+            // While busy the wand is removed and the other items are disabled, as the source.
+            .Disabled(!_wandShown),
         ],
     };
 
@@ -91,14 +90,13 @@ internal sealed class Parity23Screen : Component
         _tappedGeneration = generation;
     });
 
-    private Element Page(string tab) => new Surface($"native.p23.{tab}.page")
+    private Element Page(string tab) => new VStack($"native.p23.{tab}.page")
     {
-        Title = tab == "study" ? "Study" : "Other",
-        TitleDisplayMode = "inline",
+        Alignment = HorizontalAlignment.Leading,
         Spacing = 12,
         Children =
         [
-            new ActionButton($"native.p23.{tab}.toggle")
+            new Button($"native.p23.{tab}.toggle")
             {
                 Title = _wandShown ? "Start busy" : "End busy",
                 Action = () => SetState(() =>
@@ -108,7 +106,7 @@ internal sealed class Parity23Screen : Component
                         _wandGeneration++;
                 }),
             },
-            new ActionButton($"native.p23.{tab}.collect")
+            new Button($"native.p23.{tab}.collect")
             {
                 Title = "Collect garbage",
                 Action = () => SetState(() =>
@@ -121,10 +119,14 @@ internal sealed class Parity23Screen : Component
                     _collections++;
                 }),
             },
-            new Caption($"native.p23.{tab}.status")
+            new Text($"native.p23.{tab}.status")
             {
                 Value = $"wand={(_wandShown ? "shown" : "hidden")} taps={_wandTaps} gc={_collections} gen={_wandGeneration} tapped={_tappedGeneration}",
-            },
+            }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
         ],
-    };
+    }
+    .NavigationTitle(tab == "study" ? "Study" : "Other")
+    .ToolbarTitleDisplayMode(ToolbarTitleDisplayMode.Inline)
+    .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+    .AccessibilityIdentifier($"native.p23.{tab}.page");
 }

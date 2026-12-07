@@ -90,24 +90,24 @@ internal sealed class ControlsScreen : Component
         [
             new Section("native.controls.status.section")
             {
-                Children = [new Caption("native.controls.status") { Value = "last=" + _last }],
+                Children = [new Text("native.controls.status") { Value = "last=" + _last }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary)],
             },
             new Section("native.controls.dialogs")
             {
                 Title = "Dialogs",
                 Children =
                 [
-                    new ActionButton("native.controls.confirm.open") { Title = "Delete skill", Role = "destructive", Action = () => _confirm = true },
-                    new ActionButton("native.controls.alert.open") { Title = "Reset progress", Action = () => _alert = true },
+                    new Button("native.controls.confirm.open") { Title = "Delete skill", Role = "destructive", Action = () => _confirm = true },
+                    new Button("native.controls.alert.open") { Title = "Reset progress", Action = () => _alert = true },
                     new Menu("native.controls.menu")
                     {
                         Title = "More",
                         Symbol = "ellipsis.circle",
                         Children =
                         [
-                            new ActionButton("native.controls.menu.edit") { Title = "Edit", Symbol = "pencil", Action = () => Log("menu:edit") },
-                            new ActionButton("native.controls.menu.share") { Title = "Share", Symbol = "square.and.arrow.up", Action = () => Log("menu:share") },
-                            new ActionButton("native.controls.menu.delete") { Title = "Delete", Role = "destructive", Action = () => Log("menu:delete") },
+                            new Button("native.controls.menu.edit") { Title = "Edit", SystemImage = "pencil", Action = () => Log("menu:edit") },
+                            new Button("native.controls.menu.share") { Title = "Share", SystemImage = "square.and.arrow.up", Action = () => Log("menu:share") },
+                            new Button("native.controls.menu.delete") { Title = "Delete", Role = "destructive", Action = () => Log("menu:delete") },
                         ],
                     },
                 ],
@@ -141,7 +141,7 @@ internal sealed class ControlsScreen : Component
                         ],
                         Changed = v => { _speed = v; Log("picker:" + v); },
                     },
-                    new Caption("native.controls.enabled.state") { Value = $"enabled={_enabled} volume={_volume:0.00} speed={_speed}" },
+                    new Text("native.controls.enabled.state") { Value = $"enabled={_enabled} volume={_volume:0.00} speed={_speed}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                 ],
             },
             new Section("native.controls.text")
@@ -161,8 +161,8 @@ internal sealed class ControlsScreen : Component
                     {
                         Children =
                         [
-                            new ActionButton("native.controls.focus.set") { Title = "Focus name", Style = "bordered", Action = () => _nameFocused = true },
-                            new ActionButton("native.controls.focus.clear") { Title = "Clear focus", Style = "bordered", Action = () => _nameFocused = false },
+                            new Button("native.controls.focus.set") { Title = "Focus name", Action = () => _nameFocused = true }.ButtonStyle(PrimitiveButtonStyle.Bordered),
+                            new Button("native.controls.focus.clear") { Title = "Clear focus", Action = () => _nameFocused = false }.ButtonStyle(PrimitiveButtonStyle.Bordered),
                         ],
                     },
                     new SecureField("native.controls.password")
@@ -173,13 +173,13 @@ internal sealed class ControlsScreen : Component
                         ContentType = "password",
                         Changed = v => _password = v,
                     },
-                    new ActionButton("native.controls.password.reveal")
+                    new Button("native.controls.password.reveal")
                     {
                         Title = _revealed ? "Hide password" : "Show password",
-                        Symbol = _revealed ? "eye.slash" : "eye",
+                        SystemImage = _revealed ? "eye.slash" : "eye",
                         Action = () => _revealed = !_revealed,
                     },
-                    new Caption("native.controls.text.state") { Value = $"focus={_nameFocused} revealed={_revealed} chars={_password.Length}" },
+                    new Text("native.controls.text.state") { Value = $"focus={_nameFocused} revealed={_revealed} chars={_password.Length}" }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                 ],
             },
             new Section("native.controls.photo")
@@ -199,7 +199,7 @@ internal sealed class ControlsScreen : Component
                         Cancelled = _ => { _photoStatus = "cancelled"; Log("photo:cancelled"); },
                         Failed = error => { _photoStatus = "failed " + error; Log("photo:failed"); },
                     },
-                    new Caption("native.controls.photo.state") { Value = _photoStatus },
+                    new Text("native.controls.photo.state") { Value = _photoStatus }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                     new ByteImage("native.controls.photo.image") { Data = _photo ?? [], Height = 120, ContentMode = "fit" },
                 ],
             },

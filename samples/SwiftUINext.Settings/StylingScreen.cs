@@ -52,6 +52,8 @@ internal sealed class StylingScreen : Component
 
     private Preset Current => Presets[_preset];
 
+    private NextPaletteReader Palette => new(Current.Palette);
+
     // _breakRoot proves that a changed root key gives a diagnostic and does not end the app.
     protected override Element Body() => new Theme(_breakRoot ? "native.styling.theme.changed" : "native.styling.theme")
     {
@@ -173,30 +175,32 @@ internal sealed class StylingScreen : Component
             {
                 Detents = "medium",
                 DragIndicator = "visible",
-                PaddingTop = 24,
-                PaddingLeading = 24,
-                PaddingBottom = 24,
-                PaddingTrailing = 24,
-                FillLight = "@surface",
-                FillDark = "@surface",
-                FlexibleWidth = true,
-                Destination = _sheet ? SheetContent() : null,
+                // The sheet content pads itself and fills a rectangle in the safe area, as Swift code writes it.
+                Destination = _sheet
+                    ? SheetContent()
+                        .Padding(24)
+                        .Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading)
+                        .Background(Shape.Rectangle.Fill(Palette.Role("surface")))
+                    : null,
                 Dismissed = _ => _sheet = false,
                 Children = [Cards()],
             },
         ],
     };
 
-    private Element SheetContent() => new Surface("native.styling.sheet.content")
+    private Element SheetContent() => new VStack("native.styling.sheet.content")
     {
+        Alignment = HorizontalAlignment.Leading,
         Spacing = 12,
-        FlexibleWidth = true,
         Children =
         [
-            new StyledText("native.styling.sheet.title") { Value = "Sheet padding", Size = 20, Weight = 700, Heading = true, Scaled = true, ColorLight = "@text", ColorDark = "@text" },
-            new StyledText("native.styling.sheet.body") { Value = "The sheet content has 24 points of padding on each side.", Size = 15, Scaled = true, ColorLight = "@secondary", ColorDark = "@secondary" },
+            ThemeText("native.styling.sheet.title", "Sheet padding", 20, "text", heading: true, weight: 700),
+            ThemeText("native.styling.sheet.body", "The sheet content has 24 points of padding on each side.", 15, "secondary"),
         ],
-    };
+    }
+    .Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading)
+    .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+    .AccessibilityIdentifier("native.styling.sheet.content");
 
     private Element Cards() => new Scroll("native.styling.cards")
             {
@@ -213,8 +217,8 @@ internal sealed class StylingScreen : Component
                 [
                     ThemePicker("native.styling.cards.theme.picker"),
                     Card("native.styling.card.progress",
-                        new StyledText("native.styling.card.progress.title") { Value = "Today's plan", Size = 20, Weight = 700, Heading = true, Scaled = true, ColorLight = "@text", ColorDark = "@text" },
-                        new StyledText("native.styling.card.progress.body") { Value = "3 of 5 activities done", Size = 15, Scaled = true, ColorLight = "@secondary", ColorDark = "@secondary" },
+                        ThemeText("native.styling.card.progress.title", "Today's plan", 20, "text", heading: true, weight: 700),
+                        ThemeText("native.styling.card.progress.body", "3 of 5 activities done", 15, "secondary"),
                         new HStack("native.styling.card.progress.symbols")
                         {
                             Children =
@@ -225,12 +229,12 @@ internal sealed class StylingScreen : Component
                             ],
                         }),
                     Card("native.styling.card.buttons",
-                        Button("native.styling.button.primary", "Start", Current.Radius, enabled: true, corners: ""),
-                        Button("native.styling.button.disabled", "Disabled", Current.Radius, enabled: false, corners: ""),
-                        Button("native.styling.button.group", "Group corners", Current.SmallRadius, enabled: true, corners: Current.GroupCorners),
-                        new StyledText("native.styling.button.taps") { Value = $"Taps: {_taps}", Size = 13, ColorLight = "@secondary", ColorDark = "@secondary" },
-                        new ActionButton("native.styling.sheet.open") { Title = "Open sheet", Action = () => _sheet = true },
-                        new ActionButton("native.styling.root.probe")
+                        Button("native.styling.button.primary", "Start", Current.Radius, enabled: true),
+                        Button("native.styling.button.disabled", "Disabled", Current.Radius, enabled: false),
+                        Button("native.styling.button.group", "Group corners", Current.SmallRadius, enabled: true),
+                        ThemeText("native.styling.button.taps", $"Taps: {_taps}", 13, "secondary", scaled: false),
+                        new Button("native.styling.sheet.open") { Title = "Open sheet", Action = () => _sheet = true },
+                        new Button("native.styling.root.probe")
                         {
                             Title = "Change root key",
                             Action = () =>
@@ -241,9 +245,9 @@ internal sealed class StylingScreen : Component
                                 _probes++;
                             },
                         },
-                        new StyledText("native.styling.root.probes") { Value = $"Probes: {_probes}", Size = 13, ColorLight = "@secondary", ColorDark = "@secondary" }),
+                        ThemeText("native.styling.root.probes", $"Probes: {_probes}", 13, "secondary", scaled: false)),
                     Card("native.styling.card.swatches",
-                        new StyledText("native.styling.card.swatches.title") { Value = "Themes", Size = 17, Weight = 700, Heading = true, Scaled = true, ColorLight = "@text", ColorDark = "@text" },
+                        ThemeText("native.styling.card.swatches.title", "Themes", 17, "text", heading: true, weight: 700),
                         new VGrid("native.styling.swatches")
                         {
                             Columns = 3,
@@ -261,70 +265,85 @@ internal sealed class StylingScreen : Component
                         }),
                     // Enough content to scroll, so the tab bar minimizes on scroll down.
                     Card("native.styling.card.recent",
-                        [new StyledText("native.styling.card.recent.title") { Value = "Recent activity", Size = 17, Weight = 700, Heading = true, Scaled = true, ColorLight = "@text", ColorDark = "@text" },
-                         .. Enumerable.Range(1, 12).Select(i => (Element)new StyledText($"native.styling.card.recent.{i}") { Value = $"Session {i}: 10 words reviewed", Size = 15, Scaled = true, ColorLight = "@secondary", ColorDark = "@secondary" })]),
+                        [ThemeText("native.styling.card.recent.title", "Recent activity", 17, "text", heading: true, weight: 700),
+                         .. Enumerable.Range(1, 12).Select(i => (Element)ThemeText($"native.styling.card.recent.{i}", $"Session {i}: 10 words reviewed", 15, "secondary"))]),
                 ],
             };
 
     private static string SwatchColor(Preset preset) =>
         new NextPaletteReader(preset.Palette).Primary;
 
-    private Element Card(string key, params Element[] children) => new Surface(key)
+    private Element Card(string key, params Element[] children) => new VStack(key)
     {
+        Alignment = HorizontalAlignment.Leading,
         Spacing = 10,
-        FlexibleWidth = true,
-        PaddingTop = 16,
-        PaddingLeading = 16,
-        PaddingBottom = 16,
-        PaddingTrailing = 16,
-        CornerRadius = 16,
-        FillLight = "@card",
-        FillDark = "@card",
-        BorderLight = "@border",
-        BorderDark = "@border",
-        BorderWidth = 1,
-        ShadowColorLight = "#000000",
-        ShadowColorDark = "#000000",
-        ShadowRadius = 15,
-        ShadowOpacity = 0.15,
-        ShadowY = 4,
         Children = children,
-    };
+    }
+    .Padding(16)
+    .Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading)
+    .Background(Shape.RoundedRectangle(16).Fill(Palette.Role("card")))
+    .Overlay(Shape.RoundedRectangle(16).StrokeBorder(Palette.Role("border"), lineWidth: 1))
+    .Shadow(15, color: Color.Black.Opacity(0.15), y: 4)
+    .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
+    .AccessibilityIdentifier(key);
 
-    private Element Button(string key, string title, double radius, bool enabled, string corners) => new ActionButton(key)
+    // The app's Bootstrap button as Swift code writes it: a custom label (theme font, palette
+    // colors, padding, a filled and stroked rounded rectangle) on a plain-style button.
+    // The Sketchy preset's elliptical per-corner radii (GroupCorners) need a custom Shape, which
+    // SwiftUI Next cannot express yet; this button uses one corner radius.
+    private Element Button(string key, string title, double radius, bool enabled) => new Button(key)
     {
-        Title = title,
-        Style = "bootstrap",
-        IsEnabled = enabled,
-        FlexibleWidth = true,
-        FrameAlignment = "center",
-        MinHeight = 44,
-        PaddingTop = 10,
-        PaddingBottom = 10,
-        PaddingLeading = 16,
-        PaddingTrailing = 16,
-        CornerRadius = radius,
-        Corners = corners,
-        FillLight = "@primary",
-        FillDark = "@primary",
-        BorderLight = "@primary",
-        BorderDark = "@primary",
-        BorderWidth = Current.ButtonBorder,
-        ForegroundLight = "@onPrimary",
-        ForegroundDark = "@onPrimary",
-        DisabledOpacity = 0.65,
-        FontSize = 16,
-        FontWeight = 600,
         Action = () => SetState(() => _taps++),
-    };
+        Children =
+        [
+            new Text(key + ".title") { Value = title }
+                .Font(ThemeFont(16 * _scale, 600, false))
+                .ForegroundStyle(Palette.Role("onPrimary"))
+                .Padding(new EdgeInsets(10, 16, 10, 16))
+                .Frame(maxWidth: double.PositiveInfinity, minHeight: 44)
+                .Background(Shape.RoundedRectangle(radius).Fill(Palette.Role("primary")))
+                .Overlay(Shape.RoundedRectangle(radius).StrokeBorder(Palette.Role("primary"), lineWidth: Current.ButtonBorder)),
+        ],
+    }
+    .ButtonStyle(PrimitiveButtonStyle.Plain)
+    .Disabled(!enabled)
+    .Opacity(enabled ? 1 : 0.65);
 
-    // Reads the light primary hex from a palette string for the theme swatches.
+    // The app owns its theme: a text in the theme face, at the theme scale, in a palette role color.
+    // `scaled` texts also follow Dynamic Type: a theme face uses Font.custom(_:size:) (relative to body,
+    // as in SwiftUI). The system face at a point size does not scale in SwiftUI either; that needs a
+    // @ScaledMetric adapter, which Next does not have yet.
+    private Element ThemeText(string key, string value, double size, string role, bool heading = false, double weight = 400, bool scaled = true) =>
+        new Text(key) { Value = value }
+            .Font(ThemeFont(size * _scale, weight, heading, scaled))
+            .ForegroundStyle(new NextPaletteReader(Current.Palette).Role(role));
+
+    private Font ThemeFont(double points, double weight, bool heading, bool scaled = false)
+    {
+        var bold = weight >= 600;
+        var body = bold && Current.BoldFont.Length > 0 ? Current.BoldFont : Current.Font;
+        var headingFace = bold && Current.HeadingBoldFont.Length > 0 ? Current.HeadingBoldFont : Current.HeadingFont;
+        var face = heading && headingFace.Length > 0 ? headingFace : body;
+        if (face.Length > 0)
+            return scaled ? Font.Custom(face, points) : Font.CustomFixedSize(face, points);
+        return Font.System(points).Weight(bold ? FontWeight.Bold : FontWeight.Regular);
+    }
+
+    // Reads a palette string ("role=#light/#dark;...") for the theme swatches and the text colors.
     private readonly record struct NextPaletteReader(string Palette)
     {
-        public string Primary => Palette.Split(';')
+        public string Primary => Hexes("primary")[0];
+
+        public Color Role(string role)
+        {
+            var hexes = Hexes(role);
+            return hexes.Length > 1 ? Color.Dynamic(Color.FromHex(hexes[0]), Color.FromHex(hexes[1])) : Color.FromHex(hexes[0]);
+        }
+
+        private string[] Hexes(string role) => Palette.Split(';')
             .Select(entry => entry.Split('='))
-            .Where(parts => parts.Length == 2 && parts[0] == "primary")
-            .Select(parts => parts[1].Split('/')[0])
-            .FirstOrDefault() ?? "";
+            .Where(parts => parts.Length == 2 && parts[0] == role)
+            .Select(parts => parts[1].Split('/'))
+            .FirstOrDefault() ?? [""];
     }
 }

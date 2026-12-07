@@ -1,7 +1,7 @@
 import XCTest
 import UIKit
 
-// LineHeight on ActionButton, TextField, SecureField and TextEditor in the -NextScreen
+// LineHeight on Button, TextField, SecureField and TextEditor in the -NextScreen
 // p26lineheight sample, at a large Dynamic Type size (the 44 pt minimum height hides the
 // difference at the default size). Each control is shown without and with LineHeight 1.5.
 final class Parity26Tests: XCTestCase {
