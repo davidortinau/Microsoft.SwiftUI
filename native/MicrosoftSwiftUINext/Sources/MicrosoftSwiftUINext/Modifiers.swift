@@ -1,0 +1,254 @@
+import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
+
+// The ordered SwiftUI modifier chain. C# gives each node a list of NXTModifier objects in call
+// order. NextModifierChain applies them to the view in the same order, so `.padding(20)
+// .background(.red)` in C# is `.padding(20).background(.red)` in SwiftUI. Each generated
+// modifier (Views.g.swift, from the schema "modifiers") is one SwiftUI call and adds no behavior.
+
+/// One SwiftUI view modifier with its arguments. The generator writes one subclass per modifier.
+@objc(NXTModifier)
+open class NXTModifier: NSObject {
+    @MainActor
+    open func apply(_ content: AnyView) -> AnyView { content }
+}
+
+/// A node that carries an ordered list of SwiftUI modifiers.
+@MainActor
+protocol NXTModifiable: AnyObject {
+    var modifiers: [NXTModifier] { get }
+}
+
+/// Applies the modifiers of a node to its view, first to last. The body reads `model.modifiers`,
+/// so a new list from C# draws the view again.
+struct NextModifierChain<Model: NXTModifiable>: View {
+    let model: Model
+    let content: AnyView
+
+    var body: some View {
+        model.modifiers.reduce(content) { view, modifier in modifier.apply(view) }
+    }
+}
+
+// MARK: Spec parsers. The C# value types (ModifierValues.cs) write these strings.
+
+private let nextNamedColors: [String: Color] = [
+    "red": .red, "orange": .orange, "yellow": .yellow, "green": .green, "mint": .mint, "teal": .teal,
+    "cyan": .cyan, "blue": .blue, "indigo": .indigo, "purple": .purple, "pink": .pink, "brown": .brown,
+    "white": .white, "gray": .gray, "black": .black, "clear": .clear, "primary": .primary,
+    "secondary": .secondary, "accentColor": .accentColor,
+]
+
+/// A color spec: a SwiftUI color name, "#RRGGBB[AA]", "rgb:r,g,b,a" (sRGB 0...1),
+/// "dynamic:<light>|<dark>" or "op:<opacity>:<color>". An invalid spec is clear.
+func nextModColor(_ spec: String) -> Color {
+    if let named = nextNamedColors[spec] { return named }
+    if spec.hasPrefix("#") { return Color(nextHex: spec) ?? .clear }
+    if spec.hasPrefix("rgb:") {
+        let parts = spec.dropFirst(4).split(separator: ",").compactMap { Double($0) }
+        guard parts.count == 4 else { return .clear }
+        return Color(.sRGB, red: parts[0], green: parts[1], blue: parts[2], opacity: parts[3])
+    }
+    if spec.hasPrefix("op:") {
+        let rest = spec.dropFirst(3)
+        guard let colon = rest.firstIndex(of: ":"), let opacity = Double(rest[..<colon]) else { return .clear }
+        return nextModColor(String(rest[rest.index(after: colon)...])).opacity(opacity)
+    }
+    if spec.hasPrefix("dynamic:") {
+        let pair = spec.dropFirst(8).split(separator: "|", maxSplits: 1).map(String.init)
+        guard pair.count == 2 else { return .clear }
+        let light = nextModColor(pair[0]), dark = nextModColor(pair[1])
+        #if canImport(UIKit)
+        return Color(UIColor { traits in
+            UIColor(traits.userInterfaceStyle == .dark ? dark : light)
+        })
+        #elseif canImport(AppKit)
+        return Color(NSColor(name: nil) { appearance in
+            NSColor(appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? dark : light)
+        })
+        #else
+        return light
+        #endif
+    }
+    return .clear
+}
+
+/// A shape style spec: a color spec, "style:<name>" (the hierarchical and semantic styles) or
+/// "material:<name>".
+func nextModShapeStyle(_ spec: String) -> AnyShapeStyle {
+    if spec.hasPrefix("style:") {
+        switch spec.dropFirst(6) {
+        case "primary": return AnyShapeStyle(.primary)
+        case "secondary": return AnyShapeStyle(.secondary)
+        case "tertiary": return AnyShapeStyle(.tertiary)
+        case "quaternary": return AnyShapeStyle(.quaternary)
+        case "quinary": return AnyShapeStyle(.quinary)
+        case "tint": return AnyShapeStyle(.tint)
+        case "foreground": return AnyShapeStyle(.foreground)
+        case "background": return AnyShapeStyle(.background)
+        case "separator": return AnyShapeStyle(.separator)
+        default: return AnyShapeStyle(.clear)
+        }
+    }
+    if spec.hasPrefix("material:") {
+        switch spec.dropFirst(9) {
+        case "ultraThin": return AnyShapeStyle(.ultraThinMaterial)
+        case "thin": return AnyShapeStyle(.thinMaterial)
+        case "thick": return AnyShapeStyle(.thickMaterial)
+        case "ultraThick": return AnyShapeStyle(.ultraThickMaterial)
+        case "bar": return AnyShapeStyle(.bar)
+        default: return AnyShapeStyle(.regularMaterial)
+        }
+    }
+    return AnyShapeStyle(nextModColor(spec))
+}
+
+private func nextModDesign(_ name: Substring?) -> Font.Design? {
+    switch name {
+    case "default": return .default
+    case "serif": return .serif
+    case "rounded": return .rounded
+    case "monospaced": return .monospaced
+    default: return nil
+    }
+}
+
+private func nextModTextStyle(_ name: Substring) -> Font.TextStyle {
+    switch name {
+    case "largeTitle": return .largeTitle
+    case "title": return .title
+    case "title2": return .title2
+    case "title3": return .title3
+    case "headline": return .headline
+    case "subheadline": return .subheadline
+    case "callout": return .callout
+    case "footnote": return .footnote
+    case "caption": return .caption
+    case "caption2": return .caption2
+    default: return .body
+    }
+}
+
+/// A font spec: "style:<textStyle>[:<design>]", "system:<size>[:<design>]",
+/// "custom:<name>:<size>[:<relativeTo>]" or "fixed:<name>:<size>", then options after ";":
+/// "weight=<weight>", "bold", "italic", "monospacedDigit", "monospaced".
+func nextModFont(_ spec: String) -> Font {
+    let parts = spec.split(separator: ";")
+    guard let head = parts.first else { return .body }
+    let fields = head.split(separator: ":", omittingEmptySubsequences: false)
+    var font: Font
+    switch fields.first {
+    case "style":
+        let style = nextModTextStyle(fields.count > 1 ? fields[1] : "body")
+        let design = nextModDesign(fields.count > 2 ? fields[2] : nil)
+        font = design.map { .system(style, design: $0) } ?? .system(style)
+    case "system":
+        let size = CGFloat(Double(fields.count > 1 ? String(fields[1]) : "") ?? 17)
+        let design = nextModDesign(fields.count > 2 ? fields[2] : nil)
+        font = design.map { .system(size: size, design: $0) } ?? .system(size: size)
+    case "custom" where fields.count >= 3:
+        let size = CGFloat(Double(String(fields[2])) ?? 17)
+        font = fields.count > 3
+            ? .custom(String(fields[1]), size: size, relativeTo: nextModTextStyle(fields[3]))
+            : .custom(String(fields[1]), size: size)
+    case "fixed" where fields.count >= 3:
+        font = .custom(String(fields[1]), fixedSize: CGFloat(Double(String(fields[2])) ?? 17))
+    default:
+        font = .body
+    }
+    for option in parts.dropFirst() {
+        switch option {
+        case "bold": font = font.bold()
+        case "italic": font = font.italic()
+        case "monospacedDigit": font = font.monospacedDigit()
+        case "monospaced": font = font.monospaced()
+        default:
+            if option.hasPrefix("weight=") { font = font.weight(nextEnumFontWeight(String(option.dropFirst(7)))) }
+        }
+    }
+    return font
+}
+
+private func nextModCornerStyle(_ fields: [Substring], at index: Int) -> RoundedCornerStyle? {
+    guard fields.count > index else { return nil }
+    switch fields[index] {
+    case "circular": return .circular
+    case "continuous": return .continuous
+    default: return nil
+    }
+}
+
+/// The shape for a shape spec: "rect", "rounded:<radius>[:<style>]", "capsule", "circle", "ellipse"
+/// or "uneven:<topLeading>,<bottomLeading>,<bottomTrailing>,<topTrailing>[:<style>]".
+private func nextShape(_ spec: String) -> any InsettableShape {
+    let fields = spec.split(separator: ":", omittingEmptySubsequences: false)
+    switch fields.first {
+    case "rounded":
+        let radius = CGFloat(Double(fields.count > 1 ? String(fields[1]) : "") ?? 0)
+        if let style = nextModCornerStyle(fields, at: 2) {
+            return RoundedRectangle(cornerRadius: radius, style: style)
+        }
+        return RoundedRectangle(cornerRadius: radius)
+    case "capsule": return Capsule()
+    case "circle": return Circle()
+    case "ellipse": return Ellipse()
+    case "uneven":
+        let radii = (fields.count > 1 ? fields[1] : "").split(separator: ",").map { CGFloat(Double($0) ?? 0) }
+        let value = { (index: Int) in radii.count > index ? radii[index] : 0 }
+        if let style = nextModCornerStyle(fields, at: 2) {
+            return UnevenRoundedRectangle(topLeadingRadius: value(0), bottomLeadingRadius: value(1),
+                                          bottomTrailingRadius: value(2), topTrailingRadius: value(3),
+                                          style: style)
+        }
+        return UnevenRoundedRectangle(topLeadingRadius: value(0), bottomLeadingRadius: value(1),
+                                      bottomTrailingRadius: value(2), topTrailingRadius: value(3))
+    default: return Rectangle()
+    }
+}
+
+private func nextAnyShape<S: InsettableShape>(_ shape: S) -> AnyShape { AnyShape(shape) }
+
+func nextModShape(_ spec: String) -> AnyShape {
+    nextAnyShape(nextShape(spec))
+}
+
+@MainActor
+private func nextShapeView<S: InsettableShape>(_ shape: S, _ kind: Substring, _ width: CGFloat,
+                                               _ style: AnyShapeStyle) -> AnyView {
+    switch kind {
+    case "fill": return AnyView(shape.fill(style))
+    case "stroke": return AnyView(shape.stroke(style, lineWidth: width))
+    case "strokeBorder": return AnyView(shape.strokeBorder(style, lineWidth: width))
+    default: return AnyView(EmptyView())
+    }
+}
+
+/// A shape view spec: "fill;<style>;<shape>", "stroke;<lineWidth>;<style>;<shape>" or
+/// "strokeBorder;<lineWidth>;<style>;<shape>".
+@MainActor
+func nextModShapeView(_ spec: String) -> AnyView {
+    let head = spec.split(separator: ";", maxSplits: 1, omittingEmptySubsequences: false)
+    guard head.count == 2 else { return AnyView(EmptyView()) }
+    if head[0] == "fill" {
+        let parts = head[1].split(separator: ";", maxSplits: 1, omittingEmptySubsequences: false).map(String.init)
+        guard parts.count == 2 else { return AnyView(EmptyView()) }
+        return nextShapeView(nextShape(parts[1]), "fill", 0, nextModShapeStyle(parts[0]))
+    }
+    let parts = head[1].split(separator: ";", maxSplits: 2, omittingEmptySubsequences: false).map(String.init)
+    guard parts.count == 3 else { return AnyView(EmptyView()) }
+    return nextShapeView(nextShape(parts[2]), head[0], CGFloat(Double(parts[0]) ?? 1), nextModShapeStyle(parts[1]))
+}
+
+/// The C# EdgeSet flags: top 1, leading 2, bottom 4, trailing 8.
+func nextModEdges(_ value: Int) -> Edge.Set {
+    var edges: Edge.Set = []
+    if value & 1 != 0 { edges.insert(.top) }
+    if value & 2 != 0 { edges.insert(.leading) }
+    if value & 4 != 0 { edges.insert(.bottom) }
+    if value & 8 != 0 { edges.insert(.trailing) }
+    return edges
+}

@@ -1810,6 +1810,12 @@ public sealed class Map : Element
         }
     }
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTMap)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class Text : Element
@@ -1943,6 +1949,12 @@ public sealed class Text : Element
         }
     }
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTText)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class Caption : Element
@@ -2074,6 +2086,12 @@ public sealed class Caption : Element
             native.HiddenInCompactWidth = HiddenInCompactWidth;
             changed.Add("hiddenInCompactWidth");
         }
+    }
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTCaption)node).Modifiers = modifiers;
+        return true;
     }
 
 }
@@ -2274,6 +2292,12 @@ public sealed class TextField : Element
         }
     }
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTTextField)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class SecureField : Element
@@ -2452,6 +2476,12 @@ public sealed class SecureField : Element
         }
     }
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTSecureField)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class LabeledContent : Element
@@ -2583,6 +2613,12 @@ public sealed class LabeledContent : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTLabeledContent)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTLabeledContent)node).Modifiers = modifiers;
+        return true;
+    }
 
 }
 
@@ -2720,6 +2756,12 @@ public sealed class VStack : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTVStack)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTVStack)node).Modifiers = modifiers;
+        return true;
+    }
 
 }
 
@@ -2868,6 +2910,12 @@ public sealed class HStack : Element
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTHStack)node).SetChildren(children);
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTHStack)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class Spacer : Element
@@ -2987,6 +3035,12 @@ public sealed class Spacer : Element
             native.HiddenInCompactWidth = HiddenInCompactWidth;
             changed.Add("hiddenInCompactWidth");
         }
+    }
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTSpacer)node).Modifiers = modifiers;
+        return true;
     }
 
 }
@@ -3154,6 +3208,12 @@ public sealed class Symbol : Element
             native.HiddenInCompactWidth = HiddenInCompactWidth;
             changed.Add("hiddenInCompactWidth");
         }
+    }
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTSymbol)node).Modifiers = modifiers;
+        return true;
     }
 
 }
@@ -3468,6 +3528,12 @@ public sealed class List : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTList)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTList)node).Modifiers = modifiers;
+        return true;
+    }
 
 }
 
@@ -3852,6 +3918,12 @@ public sealed class Button : Element
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTButton)node).SetChildren(children);
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTButton)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class Navigation : Element
@@ -3993,6 +4065,12 @@ public sealed class Navigation : Element
 
     internal override IntPtr GetDestinationHandle(NXTNode node) =>
         ((NXTNavigation)node).Destination?.Handle ?? IntPtr.Zero;
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTNavigation)node).Modifiers = modifiers;
+        return true;
+    }
 
 }
 
@@ -4306,6 +4384,12 @@ public sealed class Page : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTPage)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTPage)node).Modifiers = modifiers;
+        return true;
+    }
 
 }
 
@@ -4632,6 +4716,12 @@ public sealed class Form : Element
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTForm)node).SetChildren(children);
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTForm)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class Section : Element
@@ -4844,6 +4934,12 @@ public sealed class Section : Element
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTSection)node).SetChildren(children);
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTSection)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class Toggle : Element
@@ -5010,6 +5106,12 @@ public sealed class Toggle : Element
         }
     }
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTToggle)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class Slider : Element
@@ -5168,6 +5270,12 @@ public sealed class Slider : Element
             native.HiddenInCompactWidth = HiddenInCompactWidth;
             changed.Add("hiddenInCompactWidth");
         }
+    }
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTSlider)node).Modifiers = modifiers;
+        return true;
     }
 
 }
@@ -5344,6 +5452,12 @@ public sealed class Picker : Element
             native.HiddenInCompactWidth = HiddenInCompactWidth;
             changed.Add("hiddenInCompactWidth");
         }
+    }
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTPicker)node).Modifiers = modifiers;
+        return true;
     }
 
 }
@@ -5525,6 +5639,12 @@ public sealed class Progress : Element
             native.HiddenInCompactWidth = HiddenInCompactWidth;
             changed.Add("hiddenInCompactWidth");
         }
+    }
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTProgress)node).Modifiers = modifiers;
+        return true;
     }
 
 }
@@ -5971,6 +6091,12 @@ public sealed class ActionButton : Element
         }
     }
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTActionButton)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class NavigationStack : Element
@@ -6109,6 +6235,12 @@ public sealed class NavigationStack : Element
 
     internal override bool SetPath(NXTNode node, NXTNode[] path) =>
         ((NXTNavigationStack)node).SetPath(path);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTNavigationStack)node).Modifiers = modifiers;
+        return true;
+    }
 
 }
 
@@ -6256,6 +6388,12 @@ public sealed class Tabs : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTTabs)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTTabs)node).Modifiers = modifiers;
+        return true;
+    }
 
 }
 
@@ -6412,6 +6550,12 @@ public sealed class Tab : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTTab)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTTab)node).Modifiers = modifiers;
+        return true;
+    }
 
 }
 
@@ -6631,6 +6775,12 @@ public sealed class SplitView : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTSplitView)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTSplitView)node).Modifiers = modifiers;
+        return true;
+    }
 
 }
 
@@ -6858,6 +7008,12 @@ public sealed class Theme : Element
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTTheme)node).SetChildren(children);
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTTheme)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class StyledText : Element
@@ -7056,6 +7212,12 @@ public sealed class StyledText : Element
         }
     }
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTStyledText)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class Gauge : Element
@@ -7237,6 +7399,12 @@ public sealed class Gauge : Element
         }
     }
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTGauge)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class ByteImage : Element
@@ -7404,6 +7572,12 @@ public sealed class ByteImage : Element
             native.HiddenInCompactWidth = HiddenInCompactWidth;
             changed.Add("hiddenInCompactWidth");
         }
+    }
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTByteImage)node).Modifiers = modifiers;
+        return true;
     }
 
 }
@@ -7692,6 +7866,12 @@ public sealed class Sheet : Element
     internal override IntPtr GetDestinationHandle(NXTNode node) =>
         ((NXTSheet)node).Destination?.Handle ?? IntPtr.Zero;
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTSheet)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class Cover : Element
@@ -7966,6 +8146,12 @@ public sealed class Cover : Element
     internal override IntPtr GetDestinationHandle(NXTNode node) =>
         ((NXTCover)node).Destination?.Handle ?? IntPtr.Zero;
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTCover)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class ToolbarItem : Element
@@ -8097,6 +8283,12 @@ public sealed class ToolbarItem : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTToolbarItem)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTToolbarItem)node).Modifiers = modifiers;
+        return true;
+    }
 
 }
 
@@ -8235,6 +8427,12 @@ public sealed class Toolbar : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTToolbar)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTToolbar)node).Modifiers = modifiers;
+        return true;
+    }
 
 }
 
@@ -8650,6 +8848,12 @@ public sealed class Surface : Element
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTSurface)node).SetChildren(children);
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTSurface)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class Circle : Element
@@ -8812,6 +9016,12 @@ public sealed class Circle : Element
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTCircle)node).SetChildren(children);
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTCircle)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class VGrid : Element
@@ -8961,6 +9171,12 @@ public sealed class VGrid : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTVGrid)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTVGrid)node).Modifiers = modifiers;
+        return true;
+    }
 
 }
 
@@ -9280,6 +9496,12 @@ public sealed class Scroll : Element
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTScroll)node).SetChildren(children);
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTScroll)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class ConfirmationDialog : Element
@@ -9441,6 +9663,12 @@ public sealed class ConfirmationDialog : Element
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTConfirmationDialog)node).SetChildren(children);
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTConfirmationDialog)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class Alert : Element
@@ -9596,6 +9824,12 @@ public sealed class Alert : Element
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTAlert)node).SetChildren(children);
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTAlert)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class Menu : Element
@@ -9745,6 +9979,12 @@ public sealed class Menu : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTMenu)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTMenu)node).Modifiers = modifiers;
+        return true;
+    }
 
 }
 
@@ -9901,6 +10141,12 @@ public sealed class PhotosPicker : Element
             native.HiddenInCompactWidth = HiddenInCompactWidth;
             changed.Add("hiddenInCompactWidth");
         }
+    }
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTPhotosPicker)node).Modifiers = modifiers;
+        return true;
     }
 
 }
@@ -10061,6 +10307,12 @@ public sealed class FileImporter : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTFileImporter)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTFileImporter)node).Modifiers = modifiers;
+        return true;
+    }
 
 }
 
@@ -10241,6 +10493,12 @@ public sealed class WebView : Element
             native.HiddenInCompactWidth = HiddenInCompactWidth;
             changed.Add("hiddenInCompactWidth");
         }
+    }
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTWebView)node).Modifiers = modifiers;
+        return true;
     }
 
 }
@@ -10433,6 +10691,12 @@ public sealed class TextEditor : Element
         }
     }
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTTextEditor)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class HScroll : Element
@@ -10571,6 +10835,12 @@ public sealed class HScroll : Element
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTHScroll)node).SetChildren(children);
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTHScroll)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class FitStack : Element
@@ -10702,6 +10972,12 @@ public sealed class FitStack : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTFitStack)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTFitStack)node).Modifiers = modifiers;
+        return true;
+    }
 
 }
 
@@ -10928,6 +11204,12 @@ public sealed class Toast : Element
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTToast)node).SetChildren(children);
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTToast)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class BlockingOverlay : Element
@@ -11090,6 +11372,12 @@ public sealed class BlockingOverlay : Element
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTBlockingOverlay)node).SetChildren(children);
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTBlockingOverlay)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class BottomInset : Element
@@ -11243,6 +11531,12 @@ public sealed class BottomInset : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTBottomInset)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTBottomInset)node).Modifiers = modifiers;
+        return true;
+    }
 
 }
 
@@ -11446,6 +11740,12 @@ public sealed class Waveform : Element
         }
     }
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTWaveform)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class Flow : Element
@@ -11590,6 +11890,12 @@ public sealed class Flow : Element
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTFlow)node).SetChildren(children);
 
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTFlow)node).Modifiers = modifiers;
+        return true;
+    }
+
 }
 
 public sealed class Divider : Element
@@ -11721,6 +12027,12 @@ public sealed class Divider : Element
             native.HiddenInCompactWidth = HiddenInCompactWidth;
             changed.Add("hiddenInCompactWidth");
         }
+    }
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTDivider)node).Modifiers = modifiers;
+        return true;
     }
 
 }

@@ -100,7 +100,8 @@ public final class NXTWaveformBar: NSObject {
 
 @objc(NXTMap)
 @Observable
-public final class NXTMap: NXTNode, NextCommonModel {
+public final class NXTMap: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var pins: [NXTMapPin] = []
     @objc public var selectedId: String = ""
     @objc public var resetToken: String = ""
@@ -244,7 +245,8 @@ private struct NXTMapView: View {
 
 @objc(NXTText)
 @Observable
-public final class NXTText: NXTNode, NextCommonModel {
+public final class NXTText: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var value: String = ""
     @objc public var lineLimit: Double = 0.0
     @objc public var accessibilityText: String = ""
@@ -287,7 +289,8 @@ private struct NXTTextView: View {
 
 @objc(NXTCaption)
 @Observable
-public final class NXTCaption: NXTNode, NextCommonModel {
+public final class NXTCaption: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var value: String = ""
     @objc public var lineLimit: Double = 0.0
     @objc public var accessibilityText: String = ""
@@ -332,7 +335,8 @@ private struct NXTCaptionView: View {
 
 @objc(NXTTextField)
 @Observable
-public final class NXTTextField: NXTNode, NextCommonModel {
+public final class NXTTextField: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var placeholder: String = ""
     @objc public var value: String = ""
     @objc public var isEnabled: Bool = true
@@ -416,7 +420,8 @@ private struct NXTTextFieldView: View {
 
 @objc(NXTSecureField)
 @Observable
-public final class NXTSecureField: NXTNode, NextCommonModel {
+public final class NXTSecureField: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var placeholder: String = ""
     @objc public var value: String = ""
     @objc public var isEnabled: Bool = true
@@ -502,7 +507,8 @@ private struct NXTSecureFieldView: View {
 
 @objc(NXTLabeledContent)
 @Observable
-public final class NXTLabeledContent: NXTNode, NextCommonModel {
+public final class NXTLabeledContent: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var title: String = ""
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
@@ -589,7 +595,8 @@ private struct NXTLabeledContentView: View {
 
 @objc(NXTVStack)
 @Observable
-public final class NXTVStack: NXTNode, NextCommonModel {
+public final class NXTVStack: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var identifier: String = ""
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
@@ -673,7 +680,8 @@ private struct NXTVStackView: View {
 
 @objc(NXTHStack)
 @Observable
-public final class NXTHStack: NXTNode, NextCommonModel {
+public final class NXTHStack: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var spacing: Double = -1.0
     @objc public var identifier: String = ""
     @objc public var accessibilityText: String = ""
@@ -758,7 +766,8 @@ private struct NXTHStackView: View {
 
 @objc(NXTSpacer)
 @Observable
-public final class NXTSpacer: NXTNode, NextCommonModel {
+public final class NXTSpacer: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -796,7 +805,8 @@ private struct NXTSpacerView: View {
 
 @objc(NXTSymbol)
 @Observable
-public final class NXTSymbol: NXTNode, NextCommonModel {
+public final class NXTSymbol: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var name: String = ""
     @objc public var colorLight: String = ""
     @objc public var colorDark: String = ""
@@ -856,7 +866,8 @@ private struct NXTSymbolView: View {
 
 @objc(NXTList)
 @Observable
-public final class NXTList: NXTNode, NextCommonModel, NextRowsModel, NextPageModel {
+public final class NXTList: NXTNode, NextCommonModel, NextRowsModel, NextPageModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var backgroundLight: String = ""
     @objc public var backgroundDark: String = ""
     @objc public var sectionSpacing: Double = -1.0
@@ -992,7 +1003,8 @@ private struct NXTListView: View {
 
 @objc(NXTButton)
 @Observable
-public final class NXTButton: NXTNode, NextCommonModel, NextBoxModel, NextButtonBoxModel {
+public final class NXTButton: NXTNode, NextCommonModel, NextBoxModel, NextButtonBoxModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var style: String = "automatic"
     @objc public var role: String = ""
     @objc public var tintLight: String = ""
@@ -1130,7 +1142,8 @@ private struct NXTButtonView: View {
 
 @objc(NXTNavigation)
 @Observable
-public final class NXTNavigation: NXTNode, NextCommonModel {
+public final class NXTNavigation: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var title: String = ""
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
@@ -1233,7 +1246,8 @@ private struct NXTNavigationView: View {
 
 @objc(NXTPage)
 @Observable
-public final class NXTPage: NXTNode, NextCommonModel, NextRowsModel, NextPageModel {
+public final class NXTPage: NXTNode, NextCommonModel, NextRowsModel, NextPageModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var title: String = ""
     @objc public var backgroundLight: String = ""
     @objc public var backgroundDark: String = ""
@@ -1363,7 +1377,8 @@ private struct NXTPageView: View {
 
 @objc(NXTForm)
 @Observable
-public final class NXTForm: NXTNode, NextCommonModel, NextRowsModel, NextPageModel {
+public final class NXTForm: NXTNode, NextCommonModel, NextRowsModel, NextPageModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var title: String = ""
     @objc public var backgroundLight: String = ""
     @objc public var backgroundDark: String = ""
@@ -1509,7 +1524,8 @@ private struct NXTFormView: View {
 
 @objc(NXTSection)
 @Observable
-public final class NXTSection: NXTNode, NextCommonModel, NextRowsModel {
+public final class NXTSection: NXTNode, NextCommonModel, NextRowsModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var title: String = ""
     @objc public var headerSize: Double = 0.0
     @objc public var headerWeight: Double = 400.0
@@ -1622,7 +1638,8 @@ private struct NXTSectionView: View {
 
 @objc(NXTToggle)
 @Observable
-public final class NXTToggle: NXTNode, NextCommonModel {
+public final class NXTToggle: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var title: String = ""
     @objc public var isOn: Bool = false
     @objc public var isEnabled: Bool = true
@@ -1682,7 +1699,8 @@ private struct NXTToggleView: View {
 
 @objc(NXTSlider)
 @Observable
-public final class NXTSlider: NXTNode, NextCommonModel {
+public final class NXTSlider: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var title: String = ""
     @objc public var value: Double = 0.0
     @objc public var minimum: Double = 0.0
@@ -1753,7 +1771,8 @@ private struct NXTSliderView: View {
 
 @objc(NXTPicker)
 @Observable
-public final class NXTPicker: NXTNode, NextCommonModel {
+public final class NXTPicker: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var title: String = ""
     @objc public var options: [NXTPickerOption] = []
     @objc public var selection: String = ""
@@ -1838,7 +1857,8 @@ private struct NXTPickerView: View {
 
 @objc(NXTProgress)
 @Observable
-public final class NXTProgress: NXTNode, NextCommonModel {
+public final class NXTProgress: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var title: String = ""
     @objc public var value: Double = -1
     @objc public var total: Double = 1
@@ -1910,7 +1930,8 @@ private struct NXTProgressView: View {
 
 @objc(NXTActionButton)
 @Observable
-public final class NXTActionButton: NXTNode, NextCommonModel, NextBoxModel, NextButtonBoxModel {
+public final class NXTActionButton: NXTNode, NextCommonModel, NextBoxModel, NextButtonBoxModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var title: String = ""
     @objc public var symbol: String = ""
     @objc public var isEnabled: Bool = true
@@ -2033,7 +2054,8 @@ private struct NXTActionButtonView: View {
 
 @objc(NXTNavigationStack)
 @Observable
-public final class NXTNavigationStack: NXTNode, NextCommonModel {
+public final class NXTNavigationStack: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var canGoBack: Bool = true
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
@@ -2167,7 +2189,8 @@ private struct NXTNavigationStackView: View {
 
 @objc(NXTTabs)
 @Observable
-public final class NXTTabs: NXTNode, NextCommonModel {
+public final class NXTTabs: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var selection: String = ""
     @objc public var style: String = "automatic"
     @objc public var minimizeBehavior: String = ""
@@ -2278,7 +2301,8 @@ private struct NXTTabsView: View {
 
 @objc(NXTTab)
 @Observable
-public final class NXTTab: NXTNode, NextCommonModel {
+public final class NXTTab: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var title: String = ""
     @objc public var symbol: String = ""
     @objc public var role: String = ""
@@ -2366,7 +2390,8 @@ private struct NXTTabView: View {
 
 @objc(NXTSplitView)
 @Observable
-public final class NXTSplitView: NXTNode, NextCommonModel {
+public final class NXTSplitView: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var columnVisibility: String = "automatic"
     @objc public var preferredCompactColumn: String = "sidebar"
     @objc public var style: String = "automatic"
@@ -2569,7 +2594,8 @@ private struct NXTSplitViewView: View {
 
 @objc(NXTTheme)
 @Observable
-public final class NXTTheme: NXTNode, NextCommonModel {
+public final class NXTTheme: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var tintLight: String = ""
     @objc public var tintDark: String = ""
     @objc public var foregroundLight: String = ""
@@ -2710,7 +2736,8 @@ private struct NXTThemeView: View {
 
 @objc(NXTStyledText)
 @Observable
-public final class NXTStyledText: NXTNode, NextCommonModel {
+public final class NXTStyledText: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var value: String = ""
     @objc public var size: Double = 0.0
     @objc public var weight: Double = 400.0
@@ -2781,7 +2808,8 @@ private struct NXTStyledTextView: View {
 
 @objc(NXTGauge)
 @Observable
-public final class NXTGauge: NXTNode, NextCommonModel {
+public final class NXTGauge: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var value: Double = 0
     @objc public var minimum: Double = 0
     @objc public var maximum: Double = 1
@@ -2852,7 +2880,8 @@ private struct NXTGaugeView: View {
 
 @objc(NXTByteImage)
 @Observable
-public final class NXTByteImage: NXTNode, NextCommonModel {
+public final class NXTByteImage: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var data: Data = Data()
     @objc public var contentMode: String = "fit"
     @objc public var width: Double = 0
@@ -2936,7 +2965,8 @@ private struct NXTByteImageView: View {
 
 @objc(NXTSheet)
 @Observable
-public final class NXTSheet: NXTNode, NextCommonModel, NextBoxModel {
+public final class NXTSheet: NXTNode, NextCommonModel, NextBoxModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var detents: String = "large"
     @objc public var dragIndicator: String = "automatic"
     @objc public var dismissDisabled: Bool = false
@@ -3084,7 +3114,8 @@ private struct NXTSheetView: View {
 
 @objc(NXTCover)
 @Observable
-public final class NXTCover: NXTNode, NextCommonModel, NextBoxModel {
+public final class NXTCover: NXTNode, NextCommonModel, NextBoxModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var dismissDisabled: Bool = false
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
@@ -3228,7 +3259,8 @@ private struct NXTCoverView: View {
 
 @objc(NXTToolbarItem)
 @Observable
-public final class NXTToolbarItem: NXTNode, NextCommonModel {
+public final class NXTToolbarItem: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var placement: String = "automatic"
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
@@ -3316,7 +3348,8 @@ private struct NXTToolbarItemView: View {
 
 @objc(NXTToolbar)
 @Observable
-public final class NXTToolbar: NXTNode, NextCommonModel {
+public final class NXTToolbar: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var itemsFollowContent: Bool = false
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
@@ -3426,7 +3459,8 @@ private struct NXTToolbarView: View {
 
 @objc(NXTSurface)
 @Observable
-public final class NXTSurface: NXTNode, NextCommonModel, NextBoxModel, NextPageModel {
+public final class NXTSurface: NXTNode, NextCommonModel, NextBoxModel, NextPageModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var axis: String = "vertical"
     @objc public var spacing: Double = 0.0
     @objc public var alignment: String = "leading"
@@ -3583,7 +3617,8 @@ private struct NXTSurfaceView: View {
 
 @objc(NXTCircle)
 @Observable
-public final class NXTCircle: NXTNode, NextCommonModel {
+public final class NXTCircle: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var diameter: Double = 24.0
     @objc public var fillLight: String = ""
     @objc public var fillDark: String = ""
@@ -3676,7 +3711,8 @@ private struct NXTCircleView: View {
 
 @objc(NXTVGrid)
 @Observable
-public final class NXTVGrid: NXTNode, NextCommonModel {
+public final class NXTVGrid: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var columns: Double = 2.0
     @objc public var minimumWidth: Double = 0.0
     @objc public var spacing: Double = 8.0
@@ -3766,7 +3802,8 @@ private struct NXTVGridView: View {
 
 @objc(NXTScroll)
 @Observable
-public final class NXTScroll: NXTNode, NextCommonModel, NextPageModel {
+public final class NXTScroll: NXTNode, NextCommonModel, NextPageModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var title: String = ""
     @objc public var spacing: Double = 12.0
     @objc public var padding: Double = 16.0
@@ -3900,7 +3937,8 @@ private struct NXTScrollView: View {
 
 @objc(NXTConfirmationDialog)
 @Observable
-public final class NXTConfirmationDialog: NXTNode, NextCommonModel {
+public final class NXTConfirmationDialog: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var title: String = ""
     @objc public var message: String = ""
     @objc public var isPresented: Bool = false
@@ -4020,7 +4058,8 @@ private struct NXTConfirmationDialogView: View {
 
 @objc(NXTAlert)
 @Observable
-public final class NXTAlert: NXTNode, NextCommonModel {
+public final class NXTAlert: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var title: String = ""
     @objc public var message: String = ""
     @objc public var isPresented: Bool = false
@@ -4139,7 +4178,8 @@ private struct NXTAlertView: View {
 
 @objc(NXTMenu)
 @Observable
-public final class NXTMenu: NXTNode, NextCommonModel {
+public final class NXTMenu: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var title: String = ""
     @objc public var symbol: String = ""
     @objc public var iconOnly: Bool = false
@@ -4235,7 +4275,8 @@ private struct NXTMenuView: View {
 
 @objc(NXTPhotosPicker)
 @Observable
-public final class NXTPhotosPicker: NXTNode, NextCommonModel {
+public final class NXTPhotosPicker: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var title: String = ""
     @objc public var symbol: String = "photo"
     @objc public var isEnabled: Bool = true
@@ -4321,7 +4362,8 @@ private struct NXTPhotosPickerView: View {
 
 @objc(NXTFileImporter)
 @Observable
-public final class NXTFileImporter: NXTNode, NextCommonModel {
+public final class NXTFileImporter: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var isPresented: Bool = false
     @objc public var contentTypes: String = ""
     @objc public var allowsMultiple: Bool = false
@@ -4440,7 +4482,8 @@ private struct NXTFileImporterView: View {
 
 @objc(NXTWebView)
 @Observable
-public final class NXTWebView: NXTNode, NextCommonModel {
+public final class NXTWebView: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var url: String = ""
     @objc public var html: String = ""
     @objc public var baseUrl: String = ""
@@ -4510,7 +4553,8 @@ private struct NXTWebViewView: View {
 
 @objc(NXTTextEditor)
 @Observable
-public final class NXTTextEditor: NXTNode, NextCommonModel {
+public final class NXTTextEditor: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var placeholder: String = ""
     @objc public var value: String = ""
     @objc public var isEnabled: Bool = true
@@ -4592,7 +4636,8 @@ private struct NXTTextEditorView: View {
 
 @objc(NXTHScroll)
 @Observable
-public final class NXTHScroll: NXTNode, NextCommonModel {
+public final class NXTHScroll: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var spacing: Double = 8.0
     @objc public var showsIndicators: Bool = false
     @objc public var accessibilityText: String = ""
@@ -4679,7 +4724,8 @@ private struct NXTHScrollView: View {
 
 @objc(NXTFitStack)
 @Observable
-public final class NXTFitStack: NXTNode, NextCommonModel {
+public final class NXTFitStack: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var spacing: Double = 8.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
@@ -4767,7 +4813,8 @@ private struct NXTFitStackView: View {
 
 @objc(NXTToast)
 @Observable
-public final class NXTToast: NXTNode, NextCommonModel {
+public final class NXTToast: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var message: String = ""
     @objc public var symbol: String = ""
     @objc public var isPresented: Bool = false
@@ -4902,7 +4949,8 @@ private struct NXTToastView: View {
 
 @objc(NXTBlockingOverlay)
 @Observable
-public final class NXTBlockingOverlay: NXTNode, NextCommonModel {
+public final class NXTBlockingOverlay: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var isPresented: Bool = false
     @objc public var status: String = ""
     @objc public var cancelTitle: String = ""
@@ -5034,7 +5082,8 @@ private struct NXTBlockingOverlayView: View {
 
 @objc(NXTBottomInset)
 @Observable
-public final class NXTBottomInset: NXTNode, NextCommonModel {
+public final class NXTBottomInset: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var spacing: Double = 0.0
     @objc public var backgroundLight: String = ""
     @objc public var backgroundDark: String = ""
@@ -5135,7 +5184,8 @@ private struct NXTBottomInsetView: View {
 
 @objc(NXTWaveform)
 @Observable
-public final class NXTWaveform: NXTNode, NextCommonModel {
+public final class NXTWaveform: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var bars: [NXTWaveformBar] = []
     @objc public var position: Double = 0.0
     @objc public var playedLight: String = ""
@@ -5225,7 +5275,8 @@ private struct NXTWaveformView: View {
 
 @objc(NXTFlow)
 @Observable
-public final class NXTFlow: NXTNode, NextCommonModel {
+public final class NXTFlow: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var spacing: Double = 8.0
     @objc public var lineSpacing: Double = 8.0
     @objc public var alignment: String = "leading"
@@ -5310,7 +5361,8 @@ private struct NXTFlowView: View {
 
 @objc(NXTDivider)
 @Observable
-public final class NXTDivider: NXTNode, NextCommonModel {
+public final class NXTDivider: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
     @objc public var colorLight: String = ""
     @objc public var colorDark: String = ""
     @objc public var accessibilityText: String = ""
@@ -5582,65 +5634,976 @@ public final class NXTFactory: NSObject {
     public static func divider(key: String) -> NXTDivider {
         NXTDivider(key: key)
     }
+    @objc(modPaddingLengthWithLength:)
+    public static func modPaddingLength(length: Double) -> NXTModifier { NXTModPaddingLength(length: length) }
+    @objc(modPaddingEdgesWithEdges:length:)
+    public static func modPaddingEdges(edges: Int, length: Double) -> NXTModifier { NXTModPaddingEdges(edges: edges, length: length) }
+    @objc(modFrameFixedWithWidth:height:alignment:)
+    public static func modFrameFixed(width: Double, height: Double, alignment: String) -> NXTModifier { NXTModFrameFixed(width: width, height: height, alignment: alignment) }
+    @objc(modFrameFlexibleWithMinWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)
+    public static func modFrameFlexible(minWidth: Double, idealWidth: Double, maxWidth: Double, minHeight: Double, idealHeight: Double, maxHeight: Double, alignment: String) -> NXTModifier { NXTModFrameFlexible(minWidth: minWidth, idealWidth: idealWidth, maxWidth: maxWidth, minHeight: minHeight, idealHeight: idealHeight, maxHeight: maxHeight, alignment: alignment) }
+    @objc(modBackgroundStyleWithStyle:ignoresSafeAreaEdges:)
+    public static func modBackgroundStyle(style: String, ignoresSafeAreaEdges: Int) -> NXTModifier { NXTModBackgroundStyle(style: style, ignoresSafeAreaEdges: ignoresSafeAreaEdges) }
+    @objc(modBackgroundInShapeWithStyle:shape:)
+    public static func modBackgroundInShape(style: String, shape: String) -> NXTModifier { NXTModBackgroundInShape(style: style, shape: shape) }
+    @objc(modBackgroundViewWithView:alignment:)
+    public static func modBackgroundView(view: String, alignment: String) -> NXTModifier { NXTModBackgroundView(view: view, alignment: alignment) }
+    @objc(modOverlayStyleWithStyle:ignoresSafeAreaEdges:)
+    public static func modOverlayStyle(style: String, ignoresSafeAreaEdges: Int) -> NXTModifier { NXTModOverlayStyle(style: style, ignoresSafeAreaEdges: ignoresSafeAreaEdges) }
+    @objc(modOverlayInShapeWithStyle:shape:)
+    public static func modOverlayInShape(style: String, shape: String) -> NXTModifier { NXTModOverlayInShape(style: style, shape: shape) }
+    @objc(modOverlayViewWithView:alignment:)
+    public static func modOverlayView(view: String, alignment: String) -> NXTModifier { NXTModOverlayView(view: view, alignment: alignment) }
+    @objc(modBorderWithStyle:width:)
+    public static func modBorder(style: String, width: Double) -> NXTModifier { NXTModBorder(style: style, width: width) }
+    @objc(modClipShapeWithShape:)
+    public static func modClipShape(shape: String) -> NXTModifier { NXTModClipShape(shape: shape) }
+    @objc(modContentShapeWithShape:)
+    public static func modContentShape(shape: String) -> NXTModifier { NXTModContentShape(shape: shape) }
+    @objc(modShadowWithRadius:color:x:y:)
+    public static func modShadow(radius: Double, color: String, x: Double, y: Double) -> NXTModifier { NXTModShadow(radius: radius, color: color, x: x, y: y) }
+    @objc(modForegroundStyleWithStyle:)
+    public static func modForegroundStyle(style: String) -> NXTModifier { NXTModForegroundStyle(style: style) }
+    @objc(modTintWithTint:)
+    public static func modTint(tint: String) -> NXTModifier { NXTModTint(tint: tint) }
+    @objc(modFontWithFont:)
+    public static func modFont(font: String) -> NXTModifier { NXTModFont(font: font) }
+    @objc(modFontWeightWithWeight:)
+    public static func modFontWeight(weight: String) -> NXTModifier { NXTModFontWeight(weight: weight) }
+    @objc(modBoldWithIsActive:)
+    public static func modBold(isActive: Bool) -> NXTModifier { NXTModBold(isActive: isActive) }
+    @objc(modItalicWithIsActive:)
+    public static func modItalic(isActive: Bool) -> NXTModifier { NXTModItalic(isActive: isActive) }
+    @objc(modUnderlineWithIsActive:pattern:color:)
+    public static func modUnderline(isActive: Bool, pattern: String, color: String) -> NXTModifier { NXTModUnderline(isActive: isActive, pattern: pattern, color: color) }
+    @objc(modStrikethroughWithIsActive:pattern:color:)
+    public static func modStrikethrough(isActive: Bool, pattern: String, color: String) -> NXTModifier { NXTModStrikethrough(isActive: isActive, pattern: pattern, color: color) }
+    @objc(modLineSpacingWithLineSpacing:)
+    public static func modLineSpacing(lineSpacing: Double) -> NXTModifier { NXTModLineSpacing(lineSpacing: lineSpacing) }
+    @objc(modMultilineTextAlignmentWithAlignment:)
+    public static func modMultilineTextAlignment(alignment: String) -> NXTModifier { NXTModMultilineTextAlignment(alignment: alignment) }
+    @objc(modTrackingWithTracking:)
+    public static func modTracking(tracking: Double) -> NXTModifier { NXTModTracking(tracking: tracking) }
+    @objc(modKerningWithKerning:)
+    public static func modKerning(kerning: Double) -> NXTModifier { NXTModKerning(kerning: kerning) }
+    @objc(modTextCaseWithTextCase:)
+    public static func modTextCase(textCase: String) -> NXTModifier { NXTModTextCase(textCase: textCase) }
+    @objc(modOffsetWithX:y:)
+    public static func modOffset(x: Double, y: Double) -> NXTModifier { NXTModOffset(x: x, y: y) }
+    @objc(modZIndexWithValue:)
+    public static func modZIndex(value: Double) -> NXTModifier { NXTModZIndex(value: value) }
+    @objc(modFixedSizeWithHorizontal:vertical:)
+    public static func modFixedSize(horizontal: Bool, vertical: Bool) -> NXTModifier { NXTModFixedSize(horizontal: horizontal, vertical: vertical) }
+    @objc(modAccessibilityIdentifierWithIdentifier:)
+    public static func modAccessibilityIdentifier(identifier: String) -> NXTModifier { NXTModAccessibilityIdentifier(identifier: identifier) }
+    @objc(modAccessibilityLabelWithLabel:)
+    public static func modAccessibilityLabel(label: String) -> NXTModifier { NXTModAccessibilityLabel(label: label) }
+    @objc(modAccessibilityElementWithChildren:)
+    public static func modAccessibilityElement(children: String) -> NXTModifier { NXTModAccessibilityElement(children: children) }
+    @objc(modDisabledWithDisabled:)
+    public static func modDisabled(disabled: Bool) -> NXTModifier { NXTModDisabled(disabled: disabled) }
+    @objc(modButtonStyleWithStyle:)
+    public static func modButtonStyle(style: String) -> NXTModifier { NXTModButtonStyle(style: style) }
+    @objc(modButtonBorderShapeWithShape:)
+    public static func modButtonBorderShape(shape: String) -> NXTModifier { NXTModButtonBorderShape(shape: shape) }
+    @objc(modControlSizeWithControlSize:)
+    public static func modControlSize(controlSize: String) -> NXTModifier { NXTModControlSize(controlSize: controlSize) }
+    @objc(modLabelStyleWithStyle:)
+    public static func modLabelStyle(style: String) -> NXTModifier { NXTModLabelStyle(style: style) }
+    @objc(modTextFieldStyleWithStyle:)
+    public static func modTextFieldStyle(style: String) -> NXTModifier { NXTModTextFieldStyle(style: style) }
+    @objc(modNavigationTitleWithTitle:)
+    public static func modNavigationTitle(title: String) -> NXTModifier { NXTModNavigationTitle(title: title) }
+    @objc(modScrollContentBackgroundWithVisibility:)
+    public static func modScrollContentBackground(visibility: String) -> NXTModifier { NXTModScrollContentBackground(visibility: visibility) }
+    @objc(modListRowBackgroundWithColor:)
+    public static func modListRowBackground(color: String) -> NXTModifier { NXTModListRowBackground(color: color) }
+    @objc(modPreferredColorSchemeWithColorScheme:)
+    public static func modPreferredColorScheme(colorScheme: String) -> NXTModifier { NXTModPreferredColorScheme(colorScheme: colorScheme) }
+    @objc(modIgnoresSafeAreaWithRegions:edges:)
+    public static func modIgnoresSafeArea(regions: String, edges: Int) -> NXTModifier { NXTModIgnoresSafeArea(regions: regions, edges: edges) }
+    @objc(modHidden)
+    public static func modHidden() -> NXTModifier { NXTModHidden() }
+    @objc(modDynamicTypeSizeWithSize:)
+    public static func modDynamicTypeSize(size: String) -> NXTModifier { NXTModDynamicTypeSize(size: size) }
 }
 
 @MainActor
 func nextRender(_ node: NXTNode) -> AnyView {
     switch node {
-    case let model as NXTMap: return AnyView(NXTMapView(model: model).nextCommon(model))
-    case let model as NXTText: return AnyView(NXTTextView(model: model).nextCommon(model))
-    case let model as NXTCaption: return AnyView(NXTCaptionView(model: model).nextCommon(model))
-    case let model as NXTTextField: return AnyView(NXTTextFieldView(model: model).nextCommon(model))
-    case let model as NXTSecureField: return AnyView(NXTSecureFieldView(model: model).nextCommon(model))
-    case let model as NXTLabeledContent: return AnyView(NXTLabeledContentView(model: model).nextCommon(model))
-    case let model as NXTVStack: return AnyView(NXTVStackView(model: model).nextCommon(model))
-    case let model as NXTHStack: return AnyView(NXTHStackView(model: model).nextCommon(model))
-    case let model as NXTSpacer: return AnyView(NXTSpacerView(model: model).nextCommon(model))
-    case let model as NXTSymbol: return AnyView(NXTSymbolView(model: model).nextCommon(model))
-    case let model as NXTList: return AnyView(NXTListView(model: model).nextCommon(model))
-    case let model as NXTButton: return AnyView(NXTButtonView(model: model).nextCommon(model))
-    case let model as NXTNavigation: return AnyView(NXTNavigationView(model: model).nextCommon(model))
-    case let model as NXTPage: return AnyView(NXTPageView(model: model).nextCommon(model))
-    case let model as NXTForm: return AnyView(NXTFormView(model: model).nextCommon(model))
-    case let model as NXTSection: return AnyView(NXTSectionView(model: model).nextCommon(model))
-    case let model as NXTToggle: return AnyView(NXTToggleView(model: model).nextCommon(model))
-    case let model as NXTSlider: return AnyView(NXTSliderView(model: model).nextCommon(model))
-    case let model as NXTPicker: return AnyView(NXTPickerView(model: model).nextCommon(model))
-    case let model as NXTProgress: return AnyView(NXTProgressView(model: model).nextCommon(model))
-    case let model as NXTActionButton: return AnyView(NXTActionButtonView(model: model).nextCommon(model))
-    case let model as NXTNavigationStack: return AnyView(NXTNavigationStackView(model: model).nextCommon(model))
-    case let model as NXTTabs: return AnyView(NXTTabsView(model: model).nextCommon(model))
-    case let model as NXTTab: return AnyView(NXTTabView(model: model).nextCommon(model))
-    case let model as NXTSplitView: return AnyView(NXTSplitViewView(model: model).nextCommon(model))
-    case let model as NXTTheme: return AnyView(NXTThemeView(model: model).nextCommon(model))
-    case let model as NXTStyledText: return AnyView(NXTStyledTextView(model: model).nextCommon(model))
-    case let model as NXTGauge: return AnyView(NXTGaugeView(model: model).nextCommon(model))
-    case let model as NXTByteImage: return AnyView(NXTByteImageView(model: model).nextCommon(model))
-    case let model as NXTSheet: return AnyView(NXTSheetView(model: model).nextCommon(model))
-    case let model as NXTCover: return AnyView(NXTCoverView(model: model).nextCommon(model))
-    case let model as NXTToolbarItem: return AnyView(NXTToolbarItemView(model: model).nextCommon(model))
-    case let model as NXTToolbar: return AnyView(NXTToolbarView(model: model).nextCommon(model))
-    case let model as NXTSurface: return AnyView(NXTSurfaceView(model: model).nextCommon(model))
-    case let model as NXTCircle: return AnyView(NXTCircleView(model: model).nextCommon(model))
-    case let model as NXTVGrid: return AnyView(NXTVGridView(model: model).nextCommon(model))
-    case let model as NXTScroll: return AnyView(NXTScrollView(model: model).nextCommon(model))
-    case let model as NXTConfirmationDialog: return AnyView(NXTConfirmationDialogView(model: model).nextCommon(model))
-    case let model as NXTAlert: return AnyView(NXTAlertView(model: model).nextCommon(model))
-    case let model as NXTMenu: return AnyView(NXTMenuView(model: model).nextCommon(model))
-    case let model as NXTPhotosPicker: return AnyView(NXTPhotosPickerView(model: model).nextCommon(model))
-    case let model as NXTFileImporter: return AnyView(NXTFileImporterView(model: model).nextCommon(model))
-    case let model as NXTWebView: return AnyView(NXTWebViewView(model: model).nextCommon(model))
-    case let model as NXTTextEditor: return AnyView(NXTTextEditorView(model: model).nextCommon(model))
-    case let model as NXTHScroll: return AnyView(NXTHScrollView(model: model).nextCommon(model))
-    case let model as NXTFitStack: return AnyView(NXTFitStackView(model: model).nextCommon(model))
-    case let model as NXTToast: return AnyView(NXTToastView(model: model).nextCommon(model))
-    case let model as NXTBlockingOverlay: return AnyView(NXTBlockingOverlayView(model: model).nextCommon(model))
-    case let model as NXTBottomInset: return AnyView(NXTBottomInsetView(model: model).nextCommon(model))
-    case let model as NXTWaveform: return AnyView(NXTWaveformView(model: model).nextCommon(model))
-    case let model as NXTFlow: return AnyView(NXTFlowView(model: model).nextCommon(model))
-    case let model as NXTDivider: return AnyView(NXTDividerView(model: model).nextCommon(model))
+    case let model as NXTMap: return AnyView(NextModifierChain(model: model, content: AnyView(NXTMapView(model: model).nextCommon(model))))
+    case let model as NXTText: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTextView(model: model).nextCommon(model))))
+    case let model as NXTCaption: return AnyView(NextModifierChain(model: model, content: AnyView(NXTCaptionView(model: model).nextCommon(model))))
+    case let model as NXTTextField: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTextFieldView(model: model).nextCommon(model))))
+    case let model as NXTSecureField: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSecureFieldView(model: model).nextCommon(model))))
+    case let model as NXTLabeledContent: return AnyView(NextModifierChain(model: model, content: AnyView(NXTLabeledContentView(model: model).nextCommon(model))))
+    case let model as NXTVStack: return AnyView(NextModifierChain(model: model, content: AnyView(NXTVStackView(model: model).nextCommon(model))))
+    case let model as NXTHStack: return AnyView(NextModifierChain(model: model, content: AnyView(NXTHStackView(model: model).nextCommon(model))))
+    case let model as NXTSpacer: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSpacerView(model: model).nextCommon(model))))
+    case let model as NXTSymbol: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSymbolView(model: model).nextCommon(model))))
+    case let model as NXTList: return AnyView(NextModifierChain(model: model, content: AnyView(NXTListView(model: model).nextCommon(model))))
+    case let model as NXTButton: return AnyView(NextModifierChain(model: model, content: AnyView(NXTButtonView(model: model).nextCommon(model))))
+    case let model as NXTNavigation: return AnyView(NextModifierChain(model: model, content: AnyView(NXTNavigationView(model: model).nextCommon(model))))
+    case let model as NXTPage: return AnyView(NextModifierChain(model: model, content: AnyView(NXTPageView(model: model).nextCommon(model))))
+    case let model as NXTForm: return AnyView(NextModifierChain(model: model, content: AnyView(NXTFormView(model: model).nextCommon(model))))
+    case let model as NXTSection: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSectionView(model: model).nextCommon(model))))
+    case let model as NXTToggle: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToggleView(model: model).nextCommon(model))))
+    case let model as NXTSlider: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSliderView(model: model).nextCommon(model))))
+    case let model as NXTPicker: return AnyView(NextModifierChain(model: model, content: AnyView(NXTPickerView(model: model).nextCommon(model))))
+    case let model as NXTProgress: return AnyView(NextModifierChain(model: model, content: AnyView(NXTProgressView(model: model).nextCommon(model))))
+    case let model as NXTActionButton: return AnyView(NextModifierChain(model: model, content: AnyView(NXTActionButtonView(model: model).nextCommon(model))))
+    case let model as NXTNavigationStack: return AnyView(NextModifierChain(model: model, content: AnyView(NXTNavigationStackView(model: model).nextCommon(model))))
+    case let model as NXTTabs: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTabsView(model: model).nextCommon(model))))
+    case let model as NXTTab: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTabView(model: model).nextCommon(model))))
+    case let model as NXTSplitView: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSplitViewView(model: model).nextCommon(model))))
+    case let model as NXTTheme: return AnyView(NextModifierChain(model: model, content: AnyView(NXTThemeView(model: model).nextCommon(model))))
+    case let model as NXTStyledText: return AnyView(NextModifierChain(model: model, content: AnyView(NXTStyledTextView(model: model).nextCommon(model))))
+    case let model as NXTGauge: return AnyView(NextModifierChain(model: model, content: AnyView(NXTGaugeView(model: model).nextCommon(model))))
+    case let model as NXTByteImage: return AnyView(NextModifierChain(model: model, content: AnyView(NXTByteImageView(model: model).nextCommon(model))))
+    case let model as NXTSheet: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSheetView(model: model).nextCommon(model))))
+    case let model as NXTCover: return AnyView(NextModifierChain(model: model, content: AnyView(NXTCoverView(model: model).nextCommon(model))))
+    case let model as NXTToolbarItem: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToolbarItemView(model: model).nextCommon(model))))
+    case let model as NXTToolbar: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToolbarView(model: model).nextCommon(model))))
+    case let model as NXTSurface: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSurfaceView(model: model).nextCommon(model))))
+    case let model as NXTCircle: return AnyView(NextModifierChain(model: model, content: AnyView(NXTCircleView(model: model).nextCommon(model))))
+    case let model as NXTVGrid: return AnyView(NextModifierChain(model: model, content: AnyView(NXTVGridView(model: model).nextCommon(model))))
+    case let model as NXTScroll: return AnyView(NextModifierChain(model: model, content: AnyView(NXTScrollView(model: model).nextCommon(model))))
+    case let model as NXTConfirmationDialog: return AnyView(NextModifierChain(model: model, content: AnyView(NXTConfirmationDialogView(model: model).nextCommon(model))))
+    case let model as NXTAlert: return AnyView(NextModifierChain(model: model, content: AnyView(NXTAlertView(model: model).nextCommon(model))))
+    case let model as NXTMenu: return AnyView(NextModifierChain(model: model, content: AnyView(NXTMenuView(model: model).nextCommon(model))))
+    case let model as NXTPhotosPicker: return AnyView(NextModifierChain(model: model, content: AnyView(NXTPhotosPickerView(model: model).nextCommon(model))))
+    case let model as NXTFileImporter: return AnyView(NextModifierChain(model: model, content: AnyView(NXTFileImporterView(model: model).nextCommon(model))))
+    case let model as NXTWebView: return AnyView(NextModifierChain(model: model, content: AnyView(NXTWebViewView(model: model).nextCommon(model))))
+    case let model as NXTTextEditor: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTextEditorView(model: model).nextCommon(model))))
+    case let model as NXTHScroll: return AnyView(NextModifierChain(model: model, content: AnyView(NXTHScrollView(model: model).nextCommon(model))))
+    case let model as NXTFitStack: return AnyView(NextModifierChain(model: model, content: AnyView(NXTFitStackView(model: model).nextCommon(model))))
+    case let model as NXTToast: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToastView(model: model).nextCommon(model))))
+    case let model as NXTBlockingOverlay: return AnyView(NextModifierChain(model: model, content: AnyView(NXTBlockingOverlayView(model: model).nextCommon(model))))
+    case let model as NXTBottomInset: return AnyView(NextModifierChain(model: model, content: AnyView(NXTBottomInsetView(model: model).nextCommon(model))))
+    case let model as NXTWaveform: return AnyView(NextModifierChain(model: model, content: AnyView(NXTWaveformView(model: model).nextCommon(model))))
+    case let model as NXTFlow: return AnyView(NextModifierChain(model: model, content: AnyView(NXTFlowView(model: model).nextCommon(model))))
+    case let model as NXTDivider: return AnyView(NextModifierChain(model: model, content: AnyView(NXTDividerView(model: model).nextCommon(model))))
     default:
         NSLog("SwiftUI Next: unsupported node type %@", String(describing: type(of: node)))
         return AnyView(Text("Unsupported SwiftUI Next node").foregroundStyle(.red))
+    }
+}
+
+// MARK: SwiftUI enumerations and modifiers (schema "enums" and "modifiers")
+
+func nextEnumAlignment(_ value: String) -> Alignment {
+    switch value {
+    case "center": return .center
+    case "leading": return .leading
+    case "trailing": return .trailing
+    case "top": return .top
+    case "bottom": return .bottom
+    case "topLeading": return .topLeading
+    case "topTrailing": return .topTrailing
+    case "bottomLeading": return .bottomLeading
+    case "bottomTrailing": return .bottomTrailing
+    default: return .center
+    }
+}
+
+func nextEnumTextAlignment(_ value: String) -> TextAlignment {
+    switch value {
+    case "leading": return .leading
+    case "center": return .center
+    case "trailing": return .trailing
+    default: return .leading
+    }
+}
+
+func nextEnumFontWeight(_ value: String) -> Font.Weight {
+    switch value {
+    case "regular": return .regular
+    case "ultraLight": return .ultraLight
+    case "thin": return .thin
+    case "light": return .light
+    case "medium": return .medium
+    case "semibold": return .semibold
+    case "bold": return .bold
+    case "heavy": return .heavy
+    case "black": return .black
+    default: return .regular
+    }
+}
+
+func nextEnumLinePattern(_ value: String) -> Text.LineStyle.Pattern {
+    switch value {
+    case "solid": return .solid
+    case "dot": return .dot
+    case "dash": return .dash
+    case "dashDot": return .dashDot
+    case "dashDotDot": return .dashDotDot
+    default: return .solid
+    }
+}
+
+func nextEnumTextCase(_ value: String) -> Text.Case {
+    switch value {
+    case "uppercase": return .uppercase
+    case "lowercase": return .lowercase
+    default: return .uppercase
+    }
+}
+
+func nextEnumAccessibilityChildBehavior(_ value: String) -> AccessibilityChildBehavior {
+    switch value {
+    case "ignore": return .ignore
+    case "contain": return .contain
+    case "combine": return .combine
+    default: return .ignore
+    }
+}
+
+func nextEnumButtonBorderShape(_ value: String) -> ButtonBorderShape {
+    switch value {
+    case "automatic": return .automatic
+    case "capsule": return .capsule
+    case "roundedRectangle": return .roundedRectangle
+    case "circle": return .circle
+    default: return .automatic
+    }
+}
+
+func nextEnumControlSize(_ value: String) -> ControlSize {
+    switch value {
+    case "regular": return .regular
+    case "mini": return .mini
+    case "small": return .small
+    case "large": return .large
+    case "extraLarge": return .extraLarge
+    default: return .regular
+    }
+}
+
+func nextEnumVisibility(_ value: String) -> Visibility {
+    switch value {
+    case "automatic": return .automatic
+    case "visible": return .visible
+    case "hidden": return .hidden
+    default: return .automatic
+    }
+}
+
+func nextEnumColorScheme(_ value: String) -> ColorScheme {
+    switch value {
+    case "light": return .light
+    case "dark": return .dark
+    default: return .light
+    }
+}
+
+func nextEnumSafeAreaRegions(_ value: String) -> SafeAreaRegions {
+    switch value {
+    case "all": return .all
+    case "container": return .container
+    case "keyboard": return .keyboard
+    default: return .all
+    }
+}
+
+func nextEnumDynamicTypeSize(_ value: String) -> DynamicTypeSize {
+    switch value {
+    case "large": return .large
+    case "xSmall": return .xSmall
+    case "small": return .small
+    case "medium": return .medium
+    case "xLarge": return .xLarge
+    case "xxLarge": return .xxLarge
+    case "xxxLarge": return .xxxLarge
+    case "accessibility1": return .accessibility1
+    case "accessibility2": return .accessibility2
+    case "accessibility3": return .accessibility3
+    case "accessibility4": return .accessibility4
+    case "accessibility5": return .accessibility5
+    default: return .large
+    }
+}
+
+final class NXTModPaddingLength: NXTModifier {
+    let length: Double
+    init(length: Double) {
+        self.length = length
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let length = self.length
+        return AnyView(content.padding(length))
+    }
+}
+
+final class NXTModPaddingEdges: NXTModifier {
+    let edges: Int
+    let length: Double
+    init(edges: Int, length: Double) {
+        self.edges = edges
+        self.length = length
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let edges = nextModEdges(self.edges)
+        let length: CGFloat? = self.length.isNaN ? nil : CGFloat(self.length)
+        return AnyView(content.padding(edges, length))
+    }
+}
+
+final class NXTModFrameFixed: NXTModifier {
+    let width: Double
+    let height: Double
+    let alignment: String
+    init(width: Double, height: Double, alignment: String) {
+        self.width = width
+        self.height = height
+        self.alignment = alignment
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let width: CGFloat? = self.width.isNaN ? nil : CGFloat(self.width)
+        let height: CGFloat? = self.height.isNaN ? nil : CGFloat(self.height)
+        let alignment = nextEnumAlignment(self.alignment)
+        return AnyView(content.frame(width: width, height: height, alignment: alignment))
+    }
+}
+
+final class NXTModFrameFlexible: NXTModifier {
+    let minWidth: Double
+    let idealWidth: Double
+    let maxWidth: Double
+    let minHeight: Double
+    let idealHeight: Double
+    let maxHeight: Double
+    let alignment: String
+    init(minWidth: Double, idealWidth: Double, maxWidth: Double, minHeight: Double, idealHeight: Double, maxHeight: Double, alignment: String) {
+        self.minWidth = minWidth
+        self.idealWidth = idealWidth
+        self.maxWidth = maxWidth
+        self.minHeight = minHeight
+        self.idealHeight = idealHeight
+        self.maxHeight = maxHeight
+        self.alignment = alignment
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let minWidth: CGFloat? = self.minWidth.isNaN ? nil : CGFloat(self.minWidth)
+        let idealWidth: CGFloat? = self.idealWidth.isNaN ? nil : CGFloat(self.idealWidth)
+        let maxWidth: CGFloat? = self.maxWidth.isNaN ? nil : CGFloat(self.maxWidth)
+        let minHeight: CGFloat? = self.minHeight.isNaN ? nil : CGFloat(self.minHeight)
+        let idealHeight: CGFloat? = self.idealHeight.isNaN ? nil : CGFloat(self.idealHeight)
+        let maxHeight: CGFloat? = self.maxHeight.isNaN ? nil : CGFloat(self.maxHeight)
+        let alignment = nextEnumAlignment(self.alignment)
+        return AnyView(content.frame(minWidth: minWidth, idealWidth: idealWidth, maxWidth: maxWidth, minHeight: minHeight, idealHeight: idealHeight, maxHeight: maxHeight, alignment: alignment))
+    }
+}
+
+final class NXTModBackgroundStyle: NXTModifier {
+    let style: String
+    let ignoresSafeAreaEdges: Int
+    init(style: String, ignoresSafeAreaEdges: Int) {
+        self.style = style
+        self.ignoresSafeAreaEdges = ignoresSafeAreaEdges
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let style = nextModShapeStyle(self.style)
+        let ignoresSafeAreaEdges = nextModEdges(self.ignoresSafeAreaEdges)
+        return AnyView(content.background(style, ignoresSafeAreaEdges: ignoresSafeAreaEdges))
+    }
+}
+
+final class NXTModBackgroundInShape: NXTModifier {
+    let style: String
+    let shape: String
+    init(style: String, shape: String) {
+        self.style = style
+        self.shape = shape
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let style = nextModShapeStyle(self.style)
+        let shape = nextModShape(self.shape)
+        return AnyView(content.background(style, in: shape))
+    }
+}
+
+final class NXTModBackgroundView: NXTModifier {
+    let view: String
+    let alignment: String
+    init(view: String, alignment: String) {
+        self.view = view
+        self.alignment = alignment
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let view = nextModShapeView(self.view)
+        let alignment = nextEnumAlignment(self.alignment)
+        return AnyView(content.background(alignment: alignment) { view })
+    }
+}
+
+final class NXTModOverlayStyle: NXTModifier {
+    let style: String
+    let ignoresSafeAreaEdges: Int
+    init(style: String, ignoresSafeAreaEdges: Int) {
+        self.style = style
+        self.ignoresSafeAreaEdges = ignoresSafeAreaEdges
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let style = nextModShapeStyle(self.style)
+        let ignoresSafeAreaEdges = nextModEdges(self.ignoresSafeAreaEdges)
+        return AnyView(content.overlay(style, ignoresSafeAreaEdges: ignoresSafeAreaEdges))
+    }
+}
+
+final class NXTModOverlayInShape: NXTModifier {
+    let style: String
+    let shape: String
+    init(style: String, shape: String) {
+        self.style = style
+        self.shape = shape
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let style = nextModShapeStyle(self.style)
+        let shape = nextModShape(self.shape)
+        return AnyView(content.overlay(style, in: shape))
+    }
+}
+
+final class NXTModOverlayView: NXTModifier {
+    let view: String
+    let alignment: String
+    init(view: String, alignment: String) {
+        self.view = view
+        self.alignment = alignment
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let view = nextModShapeView(self.view)
+        let alignment = nextEnumAlignment(self.alignment)
+        return AnyView(content.overlay(alignment: alignment) { view })
+    }
+}
+
+final class NXTModBorder: NXTModifier {
+    let style: String
+    let width: Double
+    init(style: String, width: Double) {
+        self.style = style
+        self.width = width
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let style = nextModShapeStyle(self.style)
+        let width = self.width
+        return AnyView(content.border(style, width: width))
+    }
+}
+
+final class NXTModClipShape: NXTModifier {
+    let shape: String
+    init(shape: String) {
+        self.shape = shape
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let shape = nextModShape(self.shape)
+        return AnyView(content.clipShape(shape))
+    }
+}
+
+final class NXTModContentShape: NXTModifier {
+    let shape: String
+    init(shape: String) {
+        self.shape = shape
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let shape = nextModShape(self.shape)
+        return AnyView(content.contentShape(shape))
+    }
+}
+
+final class NXTModShadow: NXTModifier {
+    let radius: Double
+    let color: String
+    let x: Double
+    let y: Double
+    init(radius: Double, color: String, x: Double, y: Double) {
+        self.radius = radius
+        self.color = color
+        self.x = x
+        self.y = y
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let radius = self.radius
+        let color: Color? = self.color.isEmpty ? nil : nextModColor(self.color)
+        let x = self.x
+        let y = self.y
+        return AnyView(content.shadow(color: color ?? Color(.sRGBLinear, white: 0, opacity: 0.33), radius: radius, x: x, y: y))
+    }
+}
+
+final class NXTModForegroundStyle: NXTModifier {
+    let style: String
+    init(style: String) {
+        self.style = style
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let style = nextModShapeStyle(self.style)
+        return AnyView(content.foregroundStyle(style))
+    }
+}
+
+final class NXTModTint: NXTModifier {
+    let tint: String
+    init(tint: String) {
+        self.tint = tint
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let tint: Color? = self.tint.isEmpty ? nil : nextModColor(self.tint)
+        return AnyView(content.tint(tint))
+    }
+}
+
+final class NXTModFont: NXTModifier {
+    let font: String
+    init(font: String) {
+        self.font = font
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let font: Font? = self.font.isEmpty ? nil : nextModFont(self.font)
+        return AnyView(content.font(font))
+    }
+}
+
+final class NXTModFontWeight: NXTModifier {
+    let weight: String
+    init(weight: String) {
+        self.weight = weight
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let weight: Font.Weight? = self.weight.isEmpty ? nil : nextEnumFontWeight(self.weight)
+        return AnyView(content.fontWeight(weight))
+    }
+}
+
+final class NXTModBold: NXTModifier {
+    let isActive: Bool
+    init(isActive: Bool) {
+        self.isActive = isActive
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let isActive = self.isActive
+        return AnyView(content.bold(isActive))
+    }
+}
+
+final class NXTModItalic: NXTModifier {
+    let isActive: Bool
+    init(isActive: Bool) {
+        self.isActive = isActive
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let isActive = self.isActive
+        return AnyView(content.italic(isActive))
+    }
+}
+
+final class NXTModUnderline: NXTModifier {
+    let isActive: Bool
+    let pattern: String
+    let color: String
+    init(isActive: Bool, pattern: String, color: String) {
+        self.isActive = isActive
+        self.pattern = pattern
+        self.color = color
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let isActive = self.isActive
+        let pattern = nextEnumLinePattern(self.pattern)
+        let color: Color? = self.color.isEmpty ? nil : nextModColor(self.color)
+        return AnyView(content.underline(isActive, pattern: pattern, color: color))
+    }
+}
+
+final class NXTModStrikethrough: NXTModifier {
+    let isActive: Bool
+    let pattern: String
+    let color: String
+    init(isActive: Bool, pattern: String, color: String) {
+        self.isActive = isActive
+        self.pattern = pattern
+        self.color = color
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let isActive = self.isActive
+        let pattern = nextEnumLinePattern(self.pattern)
+        let color: Color? = self.color.isEmpty ? nil : nextModColor(self.color)
+        return AnyView(content.strikethrough(isActive, pattern: pattern, color: color))
+    }
+}
+
+final class NXTModLineSpacing: NXTModifier {
+    let lineSpacing: Double
+    init(lineSpacing: Double) {
+        self.lineSpacing = lineSpacing
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let lineSpacing = self.lineSpacing
+        return AnyView(content.lineSpacing(lineSpacing))
+    }
+}
+
+final class NXTModMultilineTextAlignment: NXTModifier {
+    let alignment: String
+    init(alignment: String) {
+        self.alignment = alignment
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let alignment = nextEnumTextAlignment(self.alignment)
+        return AnyView(content.multilineTextAlignment(alignment))
+    }
+}
+
+final class NXTModTracking: NXTModifier {
+    let tracking: Double
+    init(tracking: Double) {
+        self.tracking = tracking
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let tracking = self.tracking
+        return AnyView(content.tracking(tracking))
+    }
+}
+
+final class NXTModKerning: NXTModifier {
+    let kerning: Double
+    init(kerning: Double) {
+        self.kerning = kerning
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let kerning = self.kerning
+        return AnyView(content.kerning(kerning))
+    }
+}
+
+final class NXTModTextCase: NXTModifier {
+    let textCase: String
+    init(textCase: String) {
+        self.textCase = textCase
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let textCase: Text.Case? = self.textCase.isEmpty ? nil : nextEnumTextCase(self.textCase)
+        return AnyView(content.textCase(textCase))
+    }
+}
+
+final class NXTModOffset: NXTModifier {
+    let x: Double
+    let y: Double
+    init(x: Double, y: Double) {
+        self.x = x
+        self.y = y
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let x = self.x
+        let y = self.y
+        return AnyView(content.offset(x: x, y: y))
+    }
+}
+
+final class NXTModZIndex: NXTModifier {
+    let value: Double
+    init(value: Double) {
+        self.value = value
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let value = self.value
+        return AnyView(content.zIndex(value))
+    }
+}
+
+final class NXTModFixedSize: NXTModifier {
+    let horizontal: Bool
+    let vertical: Bool
+    init(horizontal: Bool, vertical: Bool) {
+        self.horizontal = horizontal
+        self.vertical = vertical
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let horizontal = self.horizontal
+        let vertical = self.vertical
+        return AnyView(content.fixedSize(horizontal: horizontal, vertical: vertical))
+    }
+}
+
+final class NXTModAccessibilityIdentifier: NXTModifier {
+    let identifier: String
+    init(identifier: String) {
+        self.identifier = identifier
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let identifier = self.identifier
+        return AnyView(content.accessibilityIdentifier(identifier))
+    }
+}
+
+final class NXTModAccessibilityLabel: NXTModifier {
+    let label: String
+    init(label: String) {
+        self.label = label
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let label = self.label
+        return AnyView(content.accessibilityLabel(Text(verbatim: label)))
+    }
+}
+
+final class NXTModAccessibilityElement: NXTModifier {
+    let children: String
+    init(children: String) {
+        self.children = children
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let children = nextEnumAccessibilityChildBehavior(self.children)
+        return AnyView(content.accessibilityElement(children: children))
+    }
+}
+
+final class NXTModDisabled: NXTModifier {
+    let disabled: Bool
+    init(disabled: Bool) {
+        self.disabled = disabled
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let disabled = self.disabled
+        return AnyView(content.disabled(disabled))
+    }
+}
+
+final class NXTModButtonStyle: NXTModifier {
+    let style: String
+    init(style: String) {
+        self.style = style
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        switch self.style {
+        case "plain": return AnyView(content.buttonStyle(.plain))
+        case "bordered": return AnyView(content.buttonStyle(.bordered))
+        case "borderedProminent": return AnyView(content.buttonStyle(.borderedProminent))
+        case "borderless": return AnyView(content.buttonStyle(.borderless))
+        default: return AnyView(content.buttonStyle(.automatic))
+        }
+    }
+}
+
+final class NXTModButtonBorderShape: NXTModifier {
+    let shape: String
+    init(shape: String) {
+        self.shape = shape
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let shape = nextEnumButtonBorderShape(self.shape)
+        return AnyView(content.buttonBorderShape(shape))
+    }
+}
+
+final class NXTModControlSize: NXTModifier {
+    let controlSize: String
+    init(controlSize: String) {
+        self.controlSize = controlSize
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let controlSize = nextEnumControlSize(self.controlSize)
+        return AnyView(content.controlSize(controlSize))
+    }
+}
+
+final class NXTModLabelStyle: NXTModifier {
+    let style: String
+    init(style: String) {
+        self.style = style
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        switch self.style {
+        case "iconOnly": return AnyView(content.labelStyle(.iconOnly))
+        case "titleOnly": return AnyView(content.labelStyle(.titleOnly))
+        case "titleAndIcon": return AnyView(content.labelStyle(.titleAndIcon))
+        default: return AnyView(content.labelStyle(.automatic))
+        }
+    }
+}
+
+final class NXTModTextFieldStyle: NXTModifier {
+    let style: String
+    init(style: String) {
+        self.style = style
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        switch self.style {
+        case "plain": return AnyView(content.textFieldStyle(.plain))
+        case "roundedBorder": return AnyView(content.textFieldStyle(.roundedBorder))
+        default: return AnyView(content.textFieldStyle(.automatic))
+        }
+    }
+}
+
+final class NXTModNavigationTitle: NXTModifier {
+    let title: String
+    init(title: String) {
+        self.title = title
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let title = self.title
+        return AnyView(content.navigationTitle(Text(verbatim: title)))
+    }
+}
+
+final class NXTModScrollContentBackground: NXTModifier {
+    let visibility: String
+    init(visibility: String) {
+        self.visibility = visibility
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let visibility = nextEnumVisibility(self.visibility)
+        return AnyView(content.scrollContentBackground(visibility))
+    }
+}
+
+final class NXTModListRowBackground: NXTModifier {
+    let color: String
+    init(color: String) {
+        self.color = color
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let color: Color? = self.color.isEmpty ? nil : nextModColor(self.color)
+        return AnyView(content.listRowBackground(color))
+    }
+}
+
+final class NXTModPreferredColorScheme: NXTModifier {
+    let colorScheme: String
+    init(colorScheme: String) {
+        self.colorScheme = colorScheme
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let colorScheme: ColorScheme? = self.colorScheme.isEmpty ? nil : nextEnumColorScheme(self.colorScheme)
+        return AnyView(content.preferredColorScheme(colorScheme))
+    }
+}
+
+final class NXTModIgnoresSafeArea: NXTModifier {
+    let regions: String
+    let edges: Int
+    init(regions: String, edges: Int) {
+        self.regions = regions
+        self.edges = edges
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let regions = nextEnumSafeAreaRegions(self.regions)
+        let edges = nextModEdges(self.edges)
+        return AnyView(content.ignoresSafeArea(regions, edges: edges))
+    }
+}
+
+final class NXTModHidden: NXTModifier {
+    override init() {
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        return AnyView(content.hidden())
+    }
+}
+
+final class NXTModDynamicTypeSize: NXTModifier {
+    let size: String
+    init(size: String) {
+        self.size = size
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let size = nextEnumDynamicTypeSize(self.size)
+        return AnyView(content.dynamicTypeSize(size))
     }
 }

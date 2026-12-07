@@ -19,6 +19,20 @@ public abstract class Element
 
     public string Key { get; }
 
+    private Modifier[] _modifiers = [];
+
+    /// <summary>The SwiftUI modifiers of this element, in call order (see <see cref="ElementModifiers"/>).</summary>
+    internal IReadOnlyList<Modifier> Modifiers => _modifiers;
+
+    /// <summary>A copy of this element with one more modifier at the end of the chain.</summary>
+    internal Element WithModifier(Modifier modifier)
+    {
+        ArgumentNullException.ThrowIfNull(modifier);
+        var copy = (Element)MemberwiseClone();
+        copy._modifiers = [.. _modifiers, modifier];
+        return copy;
+    }
+
     internal virtual Element[] ChildElements => [];
     internal virtual Element? DestinationElement => null;
     internal virtual Element[]? PathElements => null;
@@ -29,6 +43,7 @@ public abstract class Element
     internal virtual void SetDestination(NXTNode node, NXTNode? destination) { }
     internal virtual IntPtr GetDestinationHandle(NXTNode node) => IntPtr.Zero;
     internal virtual bool SetPath(NXTNode node, NXTNode[] path) => false;
+    internal virtual bool SetModifiers(NXTNode node, NXTModifier[] modifiers) => false;
     internal virtual bool CanPatch(Element previous) => true;
 }
 
@@ -172,6 +187,7 @@ public abstract class Component
         var mounted = new Mounted(this, element, node);
         element.Attach(node, mounted);
         element.Apply(node, null, []);
+        ApplyModifiers(element, node, null, null);
         log.Created.Add(element.Key);
         mounted.Children = element.ChildElements.Select(child => Mount(child, log)).ToList();
         if (mounted.Children.Count > 0 && !element.SetChildren(node, mounted.Children.Select(child => child.Node).ToArray()))
@@ -190,10 +206,29 @@ public abstract class Component
         return mounted;
     }
 
+    /// <summary>
+    /// Sends the modifier chain when it differs from the previous element. Modifiers are value records,
+    /// so equal arguments in the same order send nothing.
+    /// </summary>
+    private static void ApplyModifiers(Element element, NXTNode node, Element? previous, List<string>? changed)
+    {
+        var modifiers = element.Modifiers;
+        if (previous is null ? modifiers.Count == 0 : modifiers.SequenceEqual(previous.Modifiers))
+            return;
+        if (!element.SetModifiers(node, modifiers.Select(modifier => modifier.ToNative()).ToArray()))
+        {
+            Console.WriteLine($"NEXT_MODIFIER_ERROR key={element.Key} error=Unsupported " +
+                "fix=Apply the modifiers to a view inside the component, not to the ComponentHost.");
+            return;
+        }
+        changed?.Add("modifiers");
+    }
+
     private void Patch(Mounted mounted, Element element, RenderLog log)
     {
         var changed = new List<string>();
         element.Apply(mounted.Node, mounted.Element, changed);
+        ApplyModifiers(element, mounted.Node, mounted.Element, changed);
         log.Updated.AddRange(changed.Select(name => $"{element.Key}.{name}"));
         mounted.Element = element;
 

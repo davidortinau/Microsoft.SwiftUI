@@ -4114,5 +4114,1097 @@
         "    .accessibilityIdentifier(model.key)"
       ]
     }
+  ],
+  "enums": [
+    {
+      "name": "Alignment",
+      "doc": "SwiftUI Alignment: the position of a view inside a frame or a background.",
+      "swiftType": "Alignment",
+      "cases": [
+        {
+          "name": "center",
+          "swift": ".center"
+        },
+        {
+          "name": "leading",
+          "swift": ".leading"
+        },
+        {
+          "name": "trailing",
+          "swift": ".trailing"
+        },
+        {
+          "name": "top",
+          "swift": ".top"
+        },
+        {
+          "name": "bottom",
+          "swift": ".bottom"
+        },
+        {
+          "name": "topLeading",
+          "swift": ".topLeading"
+        },
+        {
+          "name": "topTrailing",
+          "swift": ".topTrailing"
+        },
+        {
+          "name": "bottomLeading",
+          "swift": ".bottomLeading"
+        },
+        {
+          "name": "bottomTrailing",
+          "swift": ".bottomTrailing"
+        }
+      ]
+    },
+    {
+      "name": "TextAlignment",
+      "doc": "SwiftUI TextAlignment: the alignment of the lines of a multiline text.",
+      "swiftType": "TextAlignment",
+      "cases": [
+        {
+          "name": "leading",
+          "swift": ".leading"
+        },
+        {
+          "name": "center",
+          "swift": ".center"
+        },
+        {
+          "name": "trailing",
+          "swift": ".trailing"
+        }
+      ]
+    },
+    {
+      "name": "FontWeight",
+      "doc": "SwiftUI Font.Weight.",
+      "swiftType": "Font.Weight",
+      "cases": [
+        {
+          "name": "regular",
+          "swift": ".regular"
+        },
+        {
+          "name": "ultraLight",
+          "swift": ".ultraLight"
+        },
+        {
+          "name": "thin",
+          "swift": ".thin"
+        },
+        {
+          "name": "light",
+          "swift": ".light"
+        },
+        {
+          "name": "medium",
+          "swift": ".medium"
+        },
+        {
+          "name": "semibold",
+          "swift": ".semibold"
+        },
+        {
+          "name": "bold",
+          "swift": ".bold"
+        },
+        {
+          "name": "heavy",
+          "swift": ".heavy"
+        },
+        {
+          "name": "black",
+          "swift": ".black"
+        }
+      ]
+    },
+    {
+      "name": "LinePattern",
+      "doc": "SwiftUI Text.LineStyle.Pattern: the pattern of an underline or a strikethrough line.",
+      "swiftType": "Text.LineStyle.Pattern",
+      "cases": [
+        {
+          "name": "solid",
+          "swift": ".solid"
+        },
+        {
+          "name": "dot",
+          "swift": ".dot"
+        },
+        {
+          "name": "dash",
+          "swift": ".dash"
+        },
+        {
+          "name": "dashDot",
+          "swift": ".dashDot"
+        },
+        {
+          "name": "dashDotDot",
+          "swift": ".dashDotDot"
+        }
+      ]
+    },
+    {
+      "name": "TextCase",
+      "doc": "SwiftUI Text.Case.",
+      "swiftType": "Text.Case",
+      "cases": [
+        {
+          "name": "uppercase",
+          "swift": ".uppercase"
+        },
+        {
+          "name": "lowercase",
+          "swift": ".lowercase"
+        }
+      ]
+    },
+    {
+      "name": "AccessibilityChildBehavior",
+      "doc": "SwiftUI AccessibilityChildBehavior: how an accessibility element uses the accessibility elements of its children.",
+      "swiftType": "AccessibilityChildBehavior",
+      "cases": [
+        {
+          "name": "ignore",
+          "swift": ".ignore"
+        },
+        {
+          "name": "contain",
+          "swift": ".contain"
+        },
+        {
+          "name": "combine",
+          "swift": ".combine"
+        }
+      ]
+    },
+    {
+      "name": "ButtonBorderShape",
+      "doc": "SwiftUI ButtonBorderShape: the shape of a bordered button.",
+      "swiftType": "ButtonBorderShape",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "capsule",
+          "swift": ".capsule"
+        },
+        {
+          "name": "roundedRectangle",
+          "swift": ".roundedRectangle"
+        },
+        {
+          "name": "circle",
+          "swift": ".circle"
+        }
+      ]
+    },
+    {
+      "name": "ControlSize",
+      "doc": "SwiftUI ControlSize.",
+      "swiftType": "ControlSize",
+      "cases": [
+        {
+          "name": "regular",
+          "swift": ".regular"
+        },
+        {
+          "name": "mini",
+          "swift": ".mini"
+        },
+        {
+          "name": "small",
+          "swift": ".small"
+        },
+        {
+          "name": "large",
+          "swift": ".large"
+        },
+        {
+          "name": "extraLarge",
+          "swift": ".extraLarge"
+        }
+      ]
+    },
+    {
+      "name": "Visibility",
+      "doc": "SwiftUI Visibility.",
+      "swiftType": "Visibility",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "visible",
+          "swift": ".visible"
+        },
+        {
+          "name": "hidden",
+          "swift": ".hidden"
+        }
+      ]
+    },
+    {
+      "name": "ColorScheme",
+      "doc": "SwiftUI ColorScheme.",
+      "swiftType": "ColorScheme",
+      "cases": [
+        {
+          "name": "light",
+          "swift": ".light"
+        },
+        {
+          "name": "dark",
+          "swift": ".dark"
+        }
+      ]
+    },
+    {
+      "name": "SafeAreaRegions",
+      "doc": "SwiftUI SafeAreaRegions.",
+      "swiftType": "SafeAreaRegions",
+      "cases": [
+        {
+          "name": "all",
+          "swift": ".all"
+        },
+        {
+          "name": "container",
+          "swift": ".container"
+        },
+        {
+          "name": "keyboard",
+          "swift": ".keyboard"
+        }
+      ]
+    },
+    {
+      "name": "DynamicTypeSize",
+      "doc": "SwiftUI DynamicTypeSize.",
+      "swiftType": "DynamicTypeSize",
+      "cases": [
+        {
+          "name": "large",
+          "swift": ".large"
+        },
+        {
+          "name": "xSmall",
+          "swift": ".xSmall"
+        },
+        {
+          "name": "small",
+          "swift": ".small"
+        },
+        {
+          "name": "medium",
+          "swift": ".medium"
+        },
+        {
+          "name": "xLarge",
+          "swift": ".xLarge"
+        },
+        {
+          "name": "xxLarge",
+          "swift": ".xxLarge"
+        },
+        {
+          "name": "xxxLarge",
+          "swift": ".xxxLarge"
+        },
+        {
+          "name": "accessibility1",
+          "swift": ".accessibility1"
+        },
+        {
+          "name": "accessibility2",
+          "swift": ".accessibility2"
+        },
+        {
+          "name": "accessibility3",
+          "swift": ".accessibility3"
+        },
+        {
+          "name": "accessibility4",
+          "swift": ".accessibility4"
+        },
+        {
+          "name": "accessibility5",
+          "swift": ".accessibility5"
+        }
+      ]
+    },
+    {
+      "name": "PrimitiveButtonStyle",
+      "doc": "The built-in SwiftUI button styles (the static members of PrimitiveButtonStyle): .automatic, .plain, .bordered, .borderedProminent, .borderless.",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "plain",
+          "swift": ".plain"
+        },
+        {
+          "name": "bordered",
+          "swift": ".bordered"
+        },
+        {
+          "name": "borderedProminent",
+          "swift": ".borderedProminent"
+        },
+        {
+          "name": "borderless",
+          "swift": ".borderless"
+        }
+      ]
+    },
+    {
+      "name": "LabelStyle",
+      "doc": "The built-in SwiftUI label styles (the static members of LabelStyle): .automatic, .iconOnly, .titleOnly, .titleAndIcon.",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "iconOnly",
+          "swift": ".iconOnly"
+        },
+        {
+          "name": "titleOnly",
+          "swift": ".titleOnly"
+        },
+        {
+          "name": "titleAndIcon",
+          "swift": ".titleAndIcon"
+        }
+      ]
+    },
+    {
+      "name": "TextFieldStyle",
+      "doc": "The built-in SwiftUI text field styles (the static members of TextFieldStyle): .automatic, .plain, .roundedBorder.",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "plain",
+          "swift": ".plain"
+        },
+        {
+          "name": "roundedBorder",
+          "swift": ".roundedBorder"
+        }
+      ]
+    }
+  ],
+  "modifiers": [
+    {
+      "name": "padding",
+      "variant": "Length",
+      "swift": "padding(_ length: CGFloat)",
+      "doc": "Adds the same padding on all edges.",
+      "arguments": [
+        {
+          "name": "length",
+          "type": "double"
+        }
+      ],
+      "body": "content.padding(length)"
+    },
+    {
+      "name": "padding",
+      "variant": "Edges",
+      "swift": "padding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil)",
+      "doc": "Adds padding on the given edges. A null length uses the system default padding.",
+      "arguments": [
+        {
+          "name": "edges",
+          "type": "EdgeSet",
+          "default": "All"
+        },
+        {
+          "name": "length",
+          "type": "double?",
+          "default": null
+        }
+      ],
+      "body": "content.padding(edges, length)"
+    },
+    {
+      "name": "frame",
+      "variant": "Fixed",
+      "swift": "frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center)",
+      "doc": "Places the view in a frame of a fixed size. A null size keeps the size of the view on that axis.",
+      "arguments": [
+        {
+          "name": "width",
+          "type": "double?",
+          "default": null
+        },
+        {
+          "name": "height",
+          "type": "double?",
+          "default": null
+        },
+        {
+          "name": "alignment",
+          "type": "Alignment",
+          "default": "center"
+        }
+      ],
+      "body": "content.frame(width: width, height: height, alignment: alignment)"
+    },
+    {
+      "name": "frame",
+      "variant": "Flexible",
+      "swift": "frame(minWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)",
+      "doc": "Places the view in a flexible frame. Use double.PositiveInfinity for .infinity. Call it with named arguments: Frame() and Frame(alignment:) alone match the fixed overload too.",
+      "arguments": [
+        {
+          "name": "minWidth",
+          "type": "double?",
+          "default": null
+        },
+        {
+          "name": "idealWidth",
+          "type": "double?",
+          "default": null
+        },
+        {
+          "name": "maxWidth",
+          "type": "double?",
+          "default": null
+        },
+        {
+          "name": "minHeight",
+          "type": "double?",
+          "default": null
+        },
+        {
+          "name": "idealHeight",
+          "type": "double?",
+          "default": null
+        },
+        {
+          "name": "maxHeight",
+          "type": "double?",
+          "default": null
+        },
+        {
+          "name": "alignment",
+          "type": "Alignment",
+          "default": "center"
+        }
+      ],
+      "body": "content.frame(minWidth: minWidth, idealWidth: idealWidth, maxWidth: maxWidth, minHeight: minHeight, idealHeight: idealHeight, maxHeight: maxHeight, alignment: alignment)"
+    },
+    {
+      "name": "background",
+      "variant": "Style",
+      "swift": "background(_ style: some ShapeStyle, ignoresSafeAreaEdges edges: Edge.Set = .all)",
+      "doc": "Fills the area behind the view with a style. The fill goes into the safe area on the given edges.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "ShapeStyle"
+        },
+        {
+          "name": "ignoresSafeAreaEdges",
+          "type": "EdgeSet",
+          "default": "All"
+        }
+      ],
+      "body": "content.background(style, ignoresSafeAreaEdges: ignoresSafeAreaEdges)"
+    },
+    {
+      "name": "background",
+      "variant": "InShape",
+      "swift": "background(_ style: some ShapeStyle, in shape: some Shape, fillStyle: FillStyle = FillStyle())",
+      "doc": "Fills a shape behind the view with a style.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "ShapeStyle"
+        },
+        {
+          "name": "shape",
+          "type": "Shape",
+          "label": "in"
+        }
+      ],
+      "body": "content.background(style, in: shape)"
+    },
+    {
+      "name": "background",
+      "variant": "View",
+      "swift": "background(alignment: Alignment = .center, content: () -> some View)",
+      "doc": "Puts a shape view behind the view, for example Shape.RoundedRectangle(12).Fill(color).",
+      "arguments": [
+        {
+          "name": "view",
+          "type": "ShapeView"
+        },
+        {
+          "name": "alignment",
+          "type": "Alignment",
+          "default": "center"
+        }
+      ],
+      "body": "content.background(alignment: alignment) { view }"
+    },
+    {
+      "name": "overlay",
+      "variant": "Style",
+      "swift": "overlay(_ style: some ShapeStyle, ignoresSafeAreaEdges edges: Edge.Set = .all)",
+      "doc": "Fills the area in front of the view with a style.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "ShapeStyle"
+        },
+        {
+          "name": "ignoresSafeAreaEdges",
+          "type": "EdgeSet",
+          "default": "All"
+        }
+      ],
+      "body": "content.overlay(style, ignoresSafeAreaEdges: ignoresSafeAreaEdges)"
+    },
+    {
+      "name": "overlay",
+      "variant": "InShape",
+      "swift": "overlay(_ style: some ShapeStyle, in shape: some Shape, fillStyle: FillStyle = FillStyle())",
+      "doc": "Fills a shape in front of the view with a style.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "ShapeStyle"
+        },
+        {
+          "name": "shape",
+          "type": "Shape",
+          "label": "in"
+        }
+      ],
+      "body": "content.overlay(style, in: shape)"
+    },
+    {
+      "name": "overlay",
+      "variant": "View",
+      "swift": "overlay(alignment: Alignment = .center, content: () -> some View)",
+      "doc": "Puts a shape view in front of the view, for example a border: Shape.RoundedRectangle(12).StrokeBorder(Color.Gray, 1).",
+      "arguments": [
+        {
+          "name": "view",
+          "type": "ShapeView"
+        },
+        {
+          "name": "alignment",
+          "type": "Alignment",
+          "default": "center"
+        }
+      ],
+      "body": "content.overlay(alignment: alignment) { view }"
+    },
+    {
+      "name": "border",
+      "swift": "border(_ content: some ShapeStyle, width: CGFloat = 1)",
+      "doc": "Draws a rectangular border of the given width inside the frame of the view.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "ShapeStyle"
+        },
+        {
+          "name": "width",
+          "type": "double",
+          "default": 1
+        }
+      ],
+      "body": "content.border(style, width: width)"
+    },
+    {
+      "name": "clipShape",
+      "swift": "clipShape(_ shape: some Shape, style: FillStyle = FillStyle())",
+      "doc": "Clips the view to a shape.",
+      "arguments": [
+        {
+          "name": "shape",
+          "type": "Shape"
+        }
+      ],
+      "body": "content.clipShape(shape)"
+    },
+    {
+      "name": "contentShape",
+      "swift": "contentShape(_ shape: some Shape, eoFill: Bool = false)",
+      "doc": "Sets the shape that hit testing uses. The library does not add a content shape to any view; only this call does.",
+      "arguments": [
+        {
+          "name": "shape",
+          "type": "Shape"
+        }
+      ],
+      "body": "content.contentShape(shape)"
+    },
+    {
+      "name": "shadow",
+      "swift": "shadow(color: Color = Color(.sRGBLinear, white: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0)",
+      "doc": "Adds a shadow. The radius comes first in C# because it has no default value. A null color uses the SwiftUI default color.",
+      "arguments": [
+        {
+          "name": "radius",
+          "type": "double"
+        },
+        {
+          "name": "color",
+          "type": "Color?",
+          "default": null
+        },
+        {
+          "name": "x",
+          "type": "double",
+          "default": 0
+        },
+        {
+          "name": "y",
+          "type": "double",
+          "default": 0
+        }
+      ],
+      "body": "content.shadow(color: color ?? Color(.sRGBLinear, white: 0, opacity: 0.33), radius: radius, x: x, y: y)"
+    },
+    {
+      "name": "foregroundStyle",
+      "swift": "foregroundStyle(_ style: some ShapeStyle)",
+      "doc": "Sets the foreground style of the view and its children.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "ShapeStyle"
+        }
+      ],
+      "body": "content.foregroundStyle(style)"
+    },
+    {
+      "name": "tint",
+      "swift": "tint(_ tint: Color?)",
+      "doc": "Sets the tint color of the view and its children. Null uses the default tint.",
+      "arguments": [
+        {
+          "name": "tint",
+          "type": "Color?"
+        }
+      ],
+      "body": "content.tint(tint)"
+    },
+    {
+      "name": "font",
+      "swift": "font(_ font: Font?)",
+      "doc": "Sets the default font of the text in the view. Null uses the inherited font.",
+      "arguments": [
+        {
+          "name": "font",
+          "type": "Font?"
+        }
+      ],
+      "body": "content.font(font)"
+    },
+    {
+      "name": "fontWeight",
+      "swift": "fontWeight(_ weight: Font.Weight?)",
+      "doc": "Sets the font weight of the text in the view.",
+      "arguments": [
+        {
+          "name": "weight",
+          "type": "FontWeight?"
+        }
+      ],
+      "body": "content.fontWeight(weight)"
+    },
+    {
+      "name": "bold",
+      "swift": "bold(_ isActive: Bool = true)",
+      "doc": "Makes the text in the view bold.",
+      "arguments": [
+        {
+          "name": "isActive",
+          "type": "bool",
+          "default": true
+        }
+      ],
+      "body": "content.bold(isActive)"
+    },
+    {
+      "name": "italic",
+      "swift": "italic(_ isActive: Bool = true)",
+      "doc": "Makes the text in the view italic.",
+      "arguments": [
+        {
+          "name": "isActive",
+          "type": "bool",
+          "default": true
+        }
+      ],
+      "body": "content.italic(isActive)"
+    },
+    {
+      "name": "underline",
+      "swift": "underline(_ isActive: Bool = true, pattern: Text.LineStyle.Pattern = .solid, color: Color? = nil)",
+      "doc": "Underlines the text in the view.",
+      "arguments": [
+        {
+          "name": "isActive",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "pattern",
+          "type": "LinePattern",
+          "default": "solid"
+        },
+        {
+          "name": "color",
+          "type": "Color?",
+          "default": null
+        }
+      ],
+      "body": "content.underline(isActive, pattern: pattern, color: color)"
+    },
+    {
+      "name": "strikethrough",
+      "swift": "strikethrough(_ isActive: Bool = true, pattern: Text.LineStyle.Pattern = .solid, color: Color? = nil)",
+      "doc": "Draws a line through the text in the view.",
+      "arguments": [
+        {
+          "name": "isActive",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "pattern",
+          "type": "LinePattern",
+          "default": "solid"
+        },
+        {
+          "name": "color",
+          "type": "Color?",
+          "default": null
+        }
+      ],
+      "body": "content.strikethrough(isActive, pattern: pattern, color: color)"
+    },
+    {
+      "name": "lineSpacing",
+      "swift": "lineSpacing(_ lineSpacing: CGFloat)",
+      "doc": "Sets the space between the lines of text.",
+      "arguments": [
+        {
+          "name": "lineSpacing",
+          "type": "double"
+        }
+      ],
+      "body": "content.lineSpacing(lineSpacing)"
+    },
+    {
+      "name": "multilineTextAlignment",
+      "swift": "multilineTextAlignment(_ alignment: TextAlignment)",
+      "doc": "Sets the alignment of the lines of a multiline text.",
+      "arguments": [
+        {
+          "name": "alignment",
+          "type": "TextAlignment"
+        }
+      ],
+      "body": "content.multilineTextAlignment(alignment)"
+    },
+    {
+      "name": "tracking",
+      "swift": "tracking(_ tracking: CGFloat)",
+      "doc": "Sets the space between characters, in points.",
+      "arguments": [
+        {
+          "name": "tracking",
+          "type": "double"
+        }
+      ],
+      "body": "content.tracking(tracking)"
+    },
+    {
+      "name": "kerning",
+      "swift": "kerning(_ kerning: CGFloat)",
+      "doc": "Sets the kerning between characters, in points.",
+      "arguments": [
+        {
+          "name": "kerning",
+          "type": "double"
+        }
+      ],
+      "body": "content.kerning(kerning)"
+    },
+    {
+      "name": "textCase",
+      "swift": "textCase(_ textCase: Text.Case?)",
+      "doc": "Changes the case of the text in the view. Null keeps the case.",
+      "arguments": [
+        {
+          "name": "textCase",
+          "type": "TextCase?"
+        }
+      ],
+      "body": "content.textCase(textCase)"
+    },
+    {
+      "name": "offset",
+      "swift": "offset(x: CGFloat = 0, y: CGFloat = 0)",
+      "doc": "Moves the drawing of the view. The layout does not change.",
+      "arguments": [
+        {
+          "name": "x",
+          "type": "double",
+          "default": 0
+        },
+        {
+          "name": "y",
+          "type": "double",
+          "default": 0
+        }
+      ],
+      "body": "content.offset(x: x, y: y)"
+    },
+    {
+      "name": "zIndex",
+      "swift": "zIndex(_ value: Double)",
+      "doc": "Sets the order of the view in front of or behind its siblings in a stack.",
+      "arguments": [
+        {
+          "name": "value",
+          "type": "double"
+        }
+      ],
+      "body": "content.zIndex(value)"
+    },
+    {
+      "name": "fixedSize",
+      "swift": "fixedSize(horizontal: Bool, vertical: Bool)",
+      "doc": "Keeps the ideal size of the view on the given axes. FixedSize() keeps it on both axes, as .fixedSize() does.",
+      "arguments": [
+        {
+          "name": "horizontal",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "vertical",
+          "type": "bool",
+          "default": true
+        }
+      ],
+      "body": "content.fixedSize(horizontal: horizontal, vertical: vertical)"
+    },
+    {
+      "name": "accessibilityIdentifier",
+      "swift": "accessibilityIdentifier(_ identifier: String)",
+      "doc": "Sets the identifier that UI tests use to find the view.",
+      "arguments": [
+        {
+          "name": "identifier",
+          "type": "string"
+        }
+      ],
+      "body": "content.accessibilityIdentifier(identifier)"
+    },
+    {
+      "name": "accessibilityLabel",
+      "swift": "accessibilityLabel(_ label: Text)",
+      "doc": "Sets the label that VoiceOver speaks. The text is not localized again.",
+      "arguments": [
+        {
+          "name": "label",
+          "type": "string"
+        }
+      ],
+      "body": "content.accessibilityLabel(Text(verbatim: label))"
+    },
+    {
+      "name": "accessibilityElement",
+      "swift": "accessibilityElement(children: AccessibilityChildBehavior = .ignore)",
+      "doc": "Makes the view an accessibility element.",
+      "arguments": [
+        {
+          "name": "children",
+          "type": "AccessibilityChildBehavior",
+          "default": "ignore"
+        }
+      ],
+      "body": "content.accessibilityElement(children: children)"
+    },
+    {
+      "name": "disabled",
+      "swift": "disabled(_ disabled: Bool)",
+      "doc": "Disables the controls in the view.",
+      "arguments": [
+        {
+          "name": "disabled",
+          "type": "bool"
+        }
+      ],
+      "body": "content.disabled(disabled)"
+    },
+    {
+      "name": "buttonStyle",
+      "swift": "buttonStyle(_ style: some PrimitiveButtonStyle)",
+      "doc": "Sets the style of the buttons in the view to a built-in SwiftUI style.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "PrimitiveButtonStyle"
+        }
+      ],
+      "body": "content.buttonStyle($style)"
+    },
+    {
+      "name": "buttonBorderShape",
+      "swift": "buttonBorderShape(_ shape: ButtonBorderShape)",
+      "doc": "Sets the border shape of the bordered buttons in the view.",
+      "arguments": [
+        {
+          "name": "shape",
+          "type": "ButtonBorderShape"
+        }
+      ],
+      "body": "content.buttonBorderShape(shape)"
+    },
+    {
+      "name": "controlSize",
+      "swift": "controlSize(_ controlSize: ControlSize)",
+      "doc": "Sets the size of the controls in the view.",
+      "arguments": [
+        {
+          "name": "controlSize",
+          "type": "ControlSize"
+        }
+      ],
+      "body": "content.controlSize(controlSize)"
+    },
+    {
+      "name": "labelStyle",
+      "swift": "labelStyle(_ style: some LabelStyle)",
+      "doc": "Sets the style of the labels in the view to a built-in SwiftUI style.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "LabelStyle"
+        }
+      ],
+      "body": "content.labelStyle($style)"
+    },
+    {
+      "name": "textFieldStyle",
+      "swift": "textFieldStyle(_ style: some TextFieldStyle)",
+      "doc": "Sets the style of the text fields in the view to a built-in SwiftUI style.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "TextFieldStyle"
+        }
+      ],
+      "body": "content.textFieldStyle($style)"
+    },
+    {
+      "name": "navigationTitle",
+      "swift": "navigationTitle(_ title: String)",
+      "doc": "Sets the title of the navigation bar for this view.",
+      "arguments": [
+        {
+          "name": "title",
+          "type": "string"
+        }
+      ],
+      "body": "content.navigationTitle(Text(verbatim: title))"
+    },
+    {
+      "name": "scrollContentBackground",
+      "swift": "scrollContentBackground(_ visibility: Visibility)",
+      "doc": "Shows or hides the system background of a scrollable view, for example a List or a Form.",
+      "arguments": [
+        {
+          "name": "visibility",
+          "type": "Visibility"
+        }
+      ],
+      "body": "content.scrollContentBackground(visibility)"
+    },
+    {
+      "name": "listRowBackground",
+      "swift": "listRowBackground(_ view: some View?)",
+      "doc": "Sets the background of the list row that contains this view. Null uses the system background.",
+      "arguments": [
+        {
+          "name": "color",
+          "type": "Color?"
+        }
+      ],
+      "body": "content.listRowBackground(color)"
+    },
+    {
+      "name": "preferredColorScheme",
+      "swift": "preferredColorScheme(_ colorScheme: ColorScheme?)",
+      "doc": "Sets the color scheme of the presentation that contains this view. Null uses the system setting.",
+      "arguments": [
+        {
+          "name": "colorScheme",
+          "type": "ColorScheme?"
+        }
+      ],
+      "body": "content.preferredColorScheme(colorScheme)"
+    },
+    {
+      "name": "ignoresSafeArea",
+      "swift": "ignoresSafeArea(_ regions: SafeAreaRegions = .all, edges: Edge.Set = .all)",
+      "doc": "Extends the view into the safe area on the given edges.",
+      "arguments": [
+        {
+          "name": "regions",
+          "type": "SafeAreaRegions",
+          "default": "all"
+        },
+        {
+          "name": "edges",
+          "type": "EdgeSet",
+          "default": "All"
+        }
+      ],
+      "body": "content.ignoresSafeArea(regions, edges: edges)"
+    },
+    {
+      "name": "hidden",
+      "swift": "hidden()",
+      "doc": "Hides the view. The view keeps its space in the layout.",
+      "arguments": [],
+      "body": "content.hidden()"
+    },
+    {
+      "name": "dynamicTypeSize",
+      "swift": "dynamicTypeSize(_ size: DynamicTypeSize)",
+      "doc": "Sets the Dynamic Type size of the view and its children.",
+      "arguments": [
+        {
+          "name": "size",
+          "type": "DynamicTypeSize"
+        }
+      ],
+      "body": "content.dynamicTypeSize(size)"
+    }
   ]
 }

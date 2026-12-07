@@ -200,6 +200,9 @@ interface NXTWaveformBar
 [DisableDefaultCtor]
 interface NXTMap
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("pins")]
     NXTMapPin[] Pins { get; set; }
 
@@ -290,6 +293,9 @@ interface NXTMap
 [DisableDefaultCtor]
 interface NXTText
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("value")]
     string Value { get; set; }
 
@@ -356,6 +362,9 @@ interface NXTText
 [DisableDefaultCtor]
 interface NXTCaption
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("value")]
     string Value { get; set; }
 
@@ -422,6 +431,9 @@ interface NXTCaption
 [DisableDefaultCtor]
 interface NXTTextField
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("placeholder")]
     string Placeholder { get; set; }
 
@@ -524,6 +536,9 @@ interface NXTTextField
 [DisableDefaultCtor]
 interface NXTSecureField
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("placeholder")]
     string Placeholder { get; set; }
 
@@ -614,6 +629,9 @@ interface NXTSecureField
 [DisableDefaultCtor]
 interface NXTLabeledContent
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("title")]
     string Title { get; set; }
 
@@ -686,6 +704,9 @@ interface NXTLabeledContent
 [DisableDefaultCtor]
 interface NXTVStack
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("identifier")]
     string Identifier { get; set; }
 
@@ -758,6 +779,9 @@ interface NXTVStack
 [DisableDefaultCtor]
 interface NXTHStack
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("spacing")]
     double Spacing { get; set; }
 
@@ -833,6 +857,9 @@ interface NXTHStack
 [DisableDefaultCtor]
 interface NXTSpacer
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 
@@ -893,6 +920,9 @@ interface NXTSpacer
 [DisableDefaultCtor]
 interface NXTSymbol
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("name")]
     string Name { get; set; }
 
@@ -974,6 +1004,9 @@ interface NXTSymbol
 [DisableDefaultCtor]
 interface NXTList
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("backgroundLight")]
     string BackgroundLight { get; set; }
 
@@ -1136,6 +1169,9 @@ interface NXTList
 [DisableDefaultCtor]
 interface NXTButton
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("style")]
     string Style { get; set; }
 
@@ -1331,6 +1367,9 @@ interface NXTButton
 [DisableDefaultCtor]
 interface NXTNavigation
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("title")]
     string Title { get; set; }
 
@@ -1409,6 +1448,9 @@ interface NXTNavigation
 [DisableDefaultCtor]
 interface NXTPage
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("title")]
     string Title { get; set; }
 
@@ -1571,6 +1613,9 @@ interface NXTPage
 [DisableDefaultCtor]
 interface NXTForm
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("title")]
     string Title { get; set; }
 
@@ -1739,6 +1784,9 @@ interface NXTForm
 [DisableDefaultCtor]
 interface NXTSection
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("title")]
     string Title { get; set; }
 
@@ -1847,6 +1895,9 @@ interface NXTSection
 [DisableDefaultCtor]
 interface NXTToggle
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("title")]
     string Title { get; set; }
 
@@ -1928,6 +1979,9 @@ interface NXTToggle
 [DisableDefaultCtor]
 interface NXTSlider
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("title")]
     string Title { get; set; }
 
@@ -2009,6 +2063,9 @@ interface NXTSlider
 [DisableDefaultCtor]
 interface NXTPicker
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("title")]
     string Title { get; set; }
 
@@ -2093,6 +2150,9 @@ interface NXTPicker
 [DisableDefaultCtor]
 interface NXTProgress
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("title")]
     string Title { get; set; }
 
@@ -2177,6 +2237,9 @@ interface NXTProgress
 [DisableDefaultCtor]
 interface NXTActionButton
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("title")]
     string Title { get; set; }
 
@@ -2390,6 +2453,9 @@ interface NXTActionButton
 [DisableDefaultCtor]
 interface NXTNavigationStack
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("canGoBack")]
     bool CanGoBack { get; set; }
 
@@ -2468,6 +2534,9 @@ interface NXTNavigationStack
 [DisableDefaultCtor]
 interface NXTTabs
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("selection")]
     string Selection { get; set; }
 
@@ -2549,6 +2618,9 @@ interface NXTTabs
 [DisableDefaultCtor]
 interface NXTTab
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("title")]
     string Title { get; set; }
 
@@ -2633,6 +2705,9 @@ interface NXTTab
 [DisableDefaultCtor]
 interface NXTSplitView
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("columnVisibility")]
     string ColumnVisibility { get; set; }
 
@@ -2747,6 +2822,9 @@ interface NXTSplitView
 [DisableDefaultCtor]
 interface NXTTheme
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("tintLight")]
     string TintLight { get; set; }
 
@@ -2870,6 +2948,9 @@ interface NXTTheme
 [DisableDefaultCtor]
 interface NXTStyledText
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("value")]
     string Value { get; set; }
 
@@ -2966,6 +3047,9 @@ interface NXTStyledText
 [DisableDefaultCtor]
 interface NXTGauge
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("value")]
     double Value { get; set; }
 
@@ -3056,6 +3140,9 @@ interface NXTGauge
 [DisableDefaultCtor]
 interface NXTByteImage
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("data")]
     NSData Data { get; set; }
 
@@ -3140,6 +3227,9 @@ interface NXTByteImage
 [DisableDefaultCtor]
 interface NXTSheet
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("detents")]
     string Detents { get; set; }
 
@@ -3290,6 +3380,9 @@ interface NXTSheet
 [DisableDefaultCtor]
 interface NXTCover
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("dismissDisabled")]
     bool DismissDisabled { get; set; }
 
@@ -3434,6 +3527,9 @@ interface NXTCover
 [DisableDefaultCtor]
 interface NXTToolbarItem
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("placement")]
     string Placement { get; set; }
 
@@ -3506,6 +3602,9 @@ interface NXTToolbarItem
 [DisableDefaultCtor]
 interface NXTToolbar
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("itemsFollowContent")]
     bool ItemsFollowContent { get; set; }
 
@@ -3578,6 +3677,9 @@ interface NXTToolbar
 [DisableDefaultCtor]
 interface NXTSurface
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("axis")]
     string Axis { get; set; }
 
@@ -3788,6 +3890,9 @@ interface NXTSurface
 [DisableDefaultCtor]
 interface NXTCircle
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("diameter")]
     double Diameter { get; set; }
 
@@ -3875,6 +3980,9 @@ interface NXTCircle
 [DisableDefaultCtor]
 interface NXTVGrid
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("columns")]
     double Columns { get; set; }
 
@@ -3956,6 +4064,9 @@ interface NXTVGrid
 [DisableDefaultCtor]
 interface NXTScroll
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("title")]
     string Title { get; set; }
 
@@ -4118,6 +4229,9 @@ interface NXTScroll
 [DisableDefaultCtor]
 interface NXTConfirmationDialog
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("title")]
     string Title { get; set; }
 
@@ -4208,6 +4322,9 @@ interface NXTConfirmationDialog
 [DisableDefaultCtor]
 interface NXTAlert
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("title")]
     string Title { get; set; }
 
@@ -4295,6 +4412,9 @@ interface NXTAlert
 [DisableDefaultCtor]
 interface NXTMenu
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("title")]
     string Title { get; set; }
 
@@ -4376,6 +4496,9 @@ interface NXTMenu
 [DisableDefaultCtor]
 interface NXTPhotosPicker
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("title")]
     string Title { get; set; }
 
@@ -4460,6 +4583,9 @@ interface NXTPhotosPicker
 [DisableDefaultCtor]
 interface NXTFileImporter
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("isPresented")]
     bool IsPresented { get; set; }
 
@@ -4553,6 +4679,9 @@ interface NXTFileImporter
 [DisableDefaultCtor]
 interface NXTWebView
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("url")]
     string Url { get; set; }
 
@@ -4649,6 +4778,9 @@ interface NXTWebView
 [DisableDefaultCtor]
 interface NXTTextEditor
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("placeholder")]
     string Placeholder { get; set; }
 
@@ -4745,6 +4877,9 @@ interface NXTTextEditor
 [DisableDefaultCtor]
 interface NXTHScroll
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("spacing")]
     double Spacing { get; set; }
 
@@ -4820,6 +4955,9 @@ interface NXTHScroll
 [DisableDefaultCtor]
 interface NXTFitStack
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("spacing")]
     double Spacing { get; set; }
 
@@ -4892,6 +5030,9 @@ interface NXTFitStack
 [DisableDefaultCtor]
 interface NXTToast
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("message")]
     string Message { get; set; }
 
@@ -5012,6 +5153,9 @@ interface NXTToast
 [DisableDefaultCtor]
 interface NXTBlockingOverlay
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("isPresented")]
     bool IsPresented { get; set; }
 
@@ -5099,6 +5243,9 @@ interface NXTBlockingOverlay
 [DisableDefaultCtor]
 interface NXTBottomInset
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("spacing")]
     double Spacing { get; set; }
 
@@ -5180,6 +5327,9 @@ interface NXTBottomInset
 [DisableDefaultCtor]
 interface NXTWaveform
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("bars")]
     NXTWaveformBar[] Bars { get; set; }
 
@@ -5282,6 +5432,9 @@ interface NXTWaveform
 [DisableDefaultCtor]
 interface NXTFlow
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("spacing")]
     double Spacing { get; set; }
 
@@ -5360,6 +5513,9 @@ interface NXTFlow
 [DisableDefaultCtor]
 interface NXTDivider
 {
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
     [Export("colorLight")]
     string ColorLight { get; set; }
 
@@ -5420,6 +5576,12 @@ interface NXTDivider
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
 
+}
+
+[BaseType(typeof(NSObject))]
+[DisableDefaultCtor]
+interface NXTModifier
+{
 }
 
 [BaseType(typeof(NSObject))]
@@ -5610,6 +5772,144 @@ interface NXTFactory
 
     [Static, Export("dividerWithKey:")]
     NXTDivider Divider(string key);
+
+    [Static, Export("modPaddingLengthWithLength:")]
+    NXTModifier ModPaddingLength(double length);
+
+    [Static, Export("modPaddingEdgesWithEdges:length:")]
+    NXTModifier ModPaddingEdges(nint edges, double length);
+
+    [Static, Export("modFrameFixedWithWidth:height:alignment:")]
+    NXTModifier ModFrameFixed(double width, double height, string alignment);
+
+    [Static, Export("modFrameFlexibleWithMinWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:")]
+    NXTModifier ModFrameFlexible(double minWidth, double idealWidth, double maxWidth, double minHeight, double idealHeight, double maxHeight, string alignment);
+
+    [Static, Export("modBackgroundStyleWithStyle:ignoresSafeAreaEdges:")]
+    NXTModifier ModBackgroundStyle(string style, nint ignoresSafeAreaEdges);
+
+    [Static, Export("modBackgroundInShapeWithStyle:shape:")]
+    NXTModifier ModBackgroundInShape(string style, string shape);
+
+    [Static, Export("modBackgroundViewWithView:alignment:")]
+    NXTModifier ModBackgroundView(string view, string alignment);
+
+    [Static, Export("modOverlayStyleWithStyle:ignoresSafeAreaEdges:")]
+    NXTModifier ModOverlayStyle(string style, nint ignoresSafeAreaEdges);
+
+    [Static, Export("modOverlayInShapeWithStyle:shape:")]
+    NXTModifier ModOverlayInShape(string style, string shape);
+
+    [Static, Export("modOverlayViewWithView:alignment:")]
+    NXTModifier ModOverlayView(string view, string alignment);
+
+    [Static, Export("modBorderWithStyle:width:")]
+    NXTModifier ModBorder(string style, double width);
+
+    [Static, Export("modClipShapeWithShape:")]
+    NXTModifier ModClipShape(string shape);
+
+    [Static, Export("modContentShapeWithShape:")]
+    NXTModifier ModContentShape(string shape);
+
+    [Static, Export("modShadowWithRadius:color:x:y:")]
+    NXTModifier ModShadow(double radius, string color, double x, double y);
+
+    [Static, Export("modForegroundStyleWithStyle:")]
+    NXTModifier ModForegroundStyle(string style);
+
+    [Static, Export("modTintWithTint:")]
+    NXTModifier ModTint(string tint);
+
+    [Static, Export("modFontWithFont:")]
+    NXTModifier ModFont(string font);
+
+    [Static, Export("modFontWeightWithWeight:")]
+    NXTModifier ModFontWeight(string weight);
+
+    [Static, Export("modBoldWithIsActive:")]
+    NXTModifier ModBold(bool isActive);
+
+    [Static, Export("modItalicWithIsActive:")]
+    NXTModifier ModItalic(bool isActive);
+
+    [Static, Export("modUnderlineWithIsActive:pattern:color:")]
+    NXTModifier ModUnderline(bool isActive, string pattern, string color);
+
+    [Static, Export("modStrikethroughWithIsActive:pattern:color:")]
+    NXTModifier ModStrikethrough(bool isActive, string pattern, string color);
+
+    [Static, Export("modLineSpacingWithLineSpacing:")]
+    NXTModifier ModLineSpacing(double lineSpacing);
+
+    [Static, Export("modMultilineTextAlignmentWithAlignment:")]
+    NXTModifier ModMultilineTextAlignment(string alignment);
+
+    [Static, Export("modTrackingWithTracking:")]
+    NXTModifier ModTracking(double tracking);
+
+    [Static, Export("modKerningWithKerning:")]
+    NXTModifier ModKerning(double kerning);
+
+    [Static, Export("modTextCaseWithTextCase:")]
+    NXTModifier ModTextCase(string textCase);
+
+    [Static, Export("modOffsetWithX:y:")]
+    NXTModifier ModOffset(double x, double y);
+
+    [Static, Export("modZIndexWithValue:")]
+    NXTModifier ModZIndex(double value);
+
+    [Static, Export("modFixedSizeWithHorizontal:vertical:")]
+    NXTModifier ModFixedSize(bool horizontal, bool vertical);
+
+    [Static, Export("modAccessibilityIdentifierWithIdentifier:")]
+    NXTModifier ModAccessibilityIdentifier(string identifier);
+
+    [Static, Export("modAccessibilityLabelWithLabel:")]
+    NXTModifier ModAccessibilityLabel(string label);
+
+    [Static, Export("modAccessibilityElementWithChildren:")]
+    NXTModifier ModAccessibilityElement(string children);
+
+    [Static, Export("modDisabledWithDisabled:")]
+    NXTModifier ModDisabled(bool disabled);
+
+    [Static, Export("modButtonStyleWithStyle:")]
+    NXTModifier ModButtonStyle(string style);
+
+    [Static, Export("modButtonBorderShapeWithShape:")]
+    NXTModifier ModButtonBorderShape(string shape);
+
+    [Static, Export("modControlSizeWithControlSize:")]
+    NXTModifier ModControlSize(string controlSize);
+
+    [Static, Export("modLabelStyleWithStyle:")]
+    NXTModifier ModLabelStyle(string style);
+
+    [Static, Export("modTextFieldStyleWithStyle:")]
+    NXTModifier ModTextFieldStyle(string style);
+
+    [Static, Export("modNavigationTitleWithTitle:")]
+    NXTModifier ModNavigationTitle(string title);
+
+    [Static, Export("modScrollContentBackgroundWithVisibility:")]
+    NXTModifier ModScrollContentBackground(string visibility);
+
+    [Static, Export("modListRowBackgroundWithColor:")]
+    NXTModifier ModListRowBackground(string color);
+
+    [Static, Export("modPreferredColorSchemeWithColorScheme:")]
+    NXTModifier ModPreferredColorScheme(string colorScheme);
+
+    [Static, Export("modIgnoresSafeAreaWithRegions:edges:")]
+    NXTModifier ModIgnoresSafeArea(string regions, nint edges);
+
+    [Static, Export("modHidden")]
+    NXTModifier ModHidden();
+
+    [Static, Export("modDynamicTypeSizeWithSize:")]
+    NXTModifier ModDynamicTypeSize(string size);
 
 }
 

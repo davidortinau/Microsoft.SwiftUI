@@ -150,6 +150,14 @@ public static class Program
             GC.KeepAlive(p28);
             return;
         }
+        // -NextScreen p36order shows the .36 modifier-order probes O1-O6.
+        if (screen15 is "p36order")
+        {
+            var p36 = new Parity36Screen();
+            NextApplication.Run(p36.Root);
+            GC.KeepAlive(p36);
+            return;
+        }
         // -NextScreen p29hit shows the .35 hit-test probes (no added hit shapes).
         if (screen15 is "p29hit" or "p29seg" or "p29spell")
         {

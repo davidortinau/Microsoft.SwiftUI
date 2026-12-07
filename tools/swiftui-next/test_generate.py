@@ -39,7 +39,7 @@ class GeneratorTests(unittest.TestCase):
         swift = self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift"
         binding = self.root / "src/Microsoft.SwiftUI.Next/Native/ApiDefinition.g.cs"
         facade = self.root / "src/Microsoft.SwiftUI.Next/NextUI.g.cs"
-        self.assertIn('case let model as NXTGreeting: return AnyView(NXTGreetingView(model: model))',
+        self.assertIn('case let model as NXTGreeting: return AnyView(NextModifierChain(model: model, content: AnyView(NXTGreetingView(model: model))))',
                       swift.read_text(encoding="utf-8"))
         self.assertIn("interface NXTGreeting", binding.read_text(encoding="utf-8"))
         self.assertIn("NXTFactory.Greeting(key)", facade.read_text(encoding="utf-8"))
@@ -59,8 +59,8 @@ class GeneratorTests(unittest.TestCase):
         result = self.run_generator(schema)
         self.assertEqual(result.returncode, 0, result.stderr)
         swift = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text()
-        self.assertIn("public final class NXTCard: NXTNode, BoxModel {", swift)
-        self.assertIn("public final class NXTDot: NXTNode, BoxModel {", swift)
+        self.assertIn("public final class NXTCard: NXTNode, BoxModel, NXTModifiable {", swift)
+        self.assertIn("public final class NXTDot: NXTNode, BoxModel, NXTModifiable {", swift)
         self.assertEqual(swift.count('@objc public var fillLight: String = ""'), 2)
         elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
         self.assertIn("FillLight", elements)
@@ -89,8 +89,8 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         swift = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text()
         for name in ("Card", "Dot"):
-            self.assertIn(f"public final class NXT{name}: NXTNode, CommonModel {{", swift)
-            self.assertIn(f"return AnyView(NXT{name}View(model: model).nextCommon(model))", swift)
+            self.assertIn(f"public final class NXT{name}: NXTNode, CommonModel, NXTModifiable {{", swift)
+            self.assertIn(f"content: AnyView(NXT{name}View(model: model).nextCommon(model))))", swift)
         self.assertEqual(swift.count("var swipeSelected: ((String) -> Void)?"), 2)
         elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
         self.assertIn("SwipeSelected", elements)
@@ -262,6 +262,90 @@ class GeneratorTests(unittest.TestCase):
             parsed = subprocess.run(["swiftc", "-parse", str(self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift")],
                                     capture_output=True, text=True)
             self.assertEqual(parsed.returncode, 0, parsed.stderr)
+
+    def modifier_schema(self, modifiers, enums=None):
+        schema = {
+            "version": 1,
+            "views": [{"name": "Label", "properties": [{"name": "value", "type": "string", "default": ""},
+                                                        {"name": "padding", "type": "double", "default": 0}],
+                       "body": "Text(verbatim: model.value)"},
+                      {"name": "Dot", "body": "EmptyView()"}],
+            "modifiers": modifiers,
+        }
+        if enums is not None:
+            schema["enums"] = enums
+        return schema
+
+    def test_modifiers_generate_ordered_chain_classes_factories_and_extensions(self):
+        enums = [{"name": "Alignment", "swiftType": "Alignment", "doc": "Alignment.",
+                  "cases": [{"name": "center", "swift": ".center"}, {"name": "leading", "swift": ".leading"}]},
+                 {"name": "PrimitiveButtonStyle", "doc": "Styles.",
+                  "cases": [{"name": "automatic", "swift": ".automatic"}, {"name": "plain", "swift": ".plain"}]}]
+        modifiers = [
+            {"name": "padding", "variant": "Length", "swift": "padding(_ length: CGFloat)", "doc": "Pads.",
+             "arguments": [{"name": "length", "type": "double"}], "body": "content.padding(length)"},
+            {"name": "frame", "swift": "frame(width:height:alignment:)", "doc": "Frames.",
+             "arguments": [{"name": "width", "type": "double?", "default": None},
+                           {"name": "alignment", "type": "Alignment", "default": "center"}],
+             "body": "content.frame(width: width, alignment: alignment)"},
+            {"name": "background", "swift": "background(_:in:)", "doc": "Fills.",
+             "arguments": [{"name": "style", "type": "ShapeStyle"}, {"name": "shape", "type": "Shape", "label": "in"}],
+             "body": "content.background(style, in: shape)"},
+            {"name": "buttonStyle", "swift": "buttonStyle(_:)", "doc": "Styles.",
+             "arguments": [{"name": "style", "type": "PrimitiveButtonStyle"}], "body": "content.buttonStyle($style)"},
+            {"name": "hidden", "swift": "hidden()", "doc": "Hides.", "arguments": [], "body": "content.hidden()"},
+        ]
+        result = self.run_generator(self.modifier_schema(modifiers, enums))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text(encoding="utf-8")
+        binding = (self.root / "src/Microsoft.SwiftUI.Next/Native/ApiDefinition.g.cs").read_text(encoding="utf-8")
+        csharp = (self.root / "src/Microsoft.SwiftUI.Next/Modifiers.g.cs").read_text(encoding="utf-8")
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text(encoding="utf-8")
+        self.assertIn("final class NXTModPaddingLength: NXTModifier {", swift)
+        self.assertIn("return AnyView(content.padding(length))", swift)
+        self.assertIn("let width: CGFloat? = self.width.isNaN ? nil : CGFloat(self.width)", swift)
+        self.assertIn("let alignment = nextEnumAlignment(self.alignment)", swift)
+        self.assertIn('case "plain": return AnyView(content.buttonStyle(.plain))', swift)
+        self.assertIn("default: return AnyView(content.buttonStyle(.automatic))", swift)
+        self.assertIn("    override init() {", swift)
+        self.assertIn("@objc(modBackgroundWithStyle:shape:)", swift)
+        self.assertIn("@objc(modHidden)", swift)
+        self.assertIn('[Static, Export("modFrameWithWidth:alignment:")]', binding)
+        self.assertIn("NXTModifier ModFrame(double width, string alignment);", binding)
+        self.assertIn('[Export("modifiers", ArgumentSemantic.Copy)]', binding)
+        self.assertIn("ShapeStyle style, global::Microsoft.SwiftUI.Next.Elements.Shape @in)", csharp)
+        self.assertIn("double? width = null, global::Microsoft.SwiftUI.Next.Elements.Alignment alignment = "
+                      "global::Microsoft.SwiftUI.Next.Elements.Alignment.Center)", csharp)
+        self.assertIn("NXTFactory.ModFrame(Width ?? double.NaN, Alignment.Spec())", csharp)
+        self.assertIn("return (T)element.WithModifier(new PaddingLengthModifier(length));", csharp)
+        # Label has a Padding property, so the Padding method cannot be called on it.
+        self.assertIn("hides this method on Label", csharp)
+        self.assertIn("((NXTDot)node).Modifiers = modifiers;", elements)
+        if shutil.which("swiftc"):
+            parsed = subprocess.run(["swiftc", "-parse", str(self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift")],
+                                    capture_output=True, text=True)
+            self.assertEqual(parsed.returncode, 0, parsed.stderr)
+
+    def test_invalid_modifiers_are_rejected(self):
+        good = {"name": "zIndex", "swift": "zIndex(_:)", "doc": "Orders.",
+                "arguments": [{"name": "value", "type": "double"}], "body": "content.zIndex(value)"}
+        cases = [
+            # The body must be one SwiftUI call chain on the content, not added behavior.
+            dict(good, body="Color.red.onTapGesture { }"),
+            dict(good, arguments=[{"name": "value", "type": "Unknown"}]),
+            dict(good, arguments=[{"name": "a", "type": "double", "default": 0}, {"name": "value", "type": "double"}]),
+            dict(good, arguments=[{"name": "value", "type": "bool?"}]),
+            dict(good, arguments=[{"name": "element", "type": "double"}]),
+        ]
+        for modifier in cases:
+            result = self.run_generator(self.modifier_schema([modifier]))
+            self.assertNotEqual(result.returncode, 0, modifier)
+        duplicate = self.run_generator(self.modifier_schema([good, good]))
+        self.assertNotEqual(duplicate.returncode, 0)
+        everywhere = dict(good, name="value", body="content.zIndex(value)")
+        schema = self.modifier_schema([everywhere])
+        schema["views"][1]["properties"] = [{"name": "value", "type": "string", "default": ""}]
+        self.assertIn("cannot be called", self.run_generator(schema).stderr)
 
     def test_elements_use_default_getters_and_unchanged_outputs_are_not_rewritten(self):
         schema = {"version": 1, "views": [
