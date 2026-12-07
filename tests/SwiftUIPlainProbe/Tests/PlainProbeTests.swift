@@ -92,7 +92,8 @@ final class PlainProbeTests: XCTestCase {
         print("PLAIN_BAR save=\(save.frame) red=\(red(s)) white=\(white(s)) add red=\(red(a)) white=\(white(a)) inPage red=\(red(b)) tinted green=\(green(t)) white=\(white(t))")
     }
 
-    // .35: the spots of Parity29 and MapTests.testPinCornerGoesToMap.
+    // .35: the spots of Parity29, and a map pin corner (no Next test yet: MapTests is in the Beans
+    // UITests, which cannot restore while the feed returns 401).
     func test4HitShapes() {
         let app = launch("hit")
         let fill = app.staticTexts["p.surf.filled.text"], clear = app.staticTexts["p.surf.clear.text"]
