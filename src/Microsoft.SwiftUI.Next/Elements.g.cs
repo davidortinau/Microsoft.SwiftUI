@@ -177,6 +177,19 @@ public static class NextDefaults
     public static bool ButtonStyleLabelDoubleTapEnabled => false;
     public static string ButtonStyleLabelDoubleTapActionName => "";
     public static bool ButtonStyleLabelHiddenInCompactWidth => false;
+    public static string CustomLayoutAccessibilityText => "";
+    public static bool CustomLayoutAccessibilitySelected => false;
+    public static bool CustomLayoutAccessibilityHidden => false;
+    public static string CustomLayoutSpeechLanguage => "";
+    public static string CustomLayoutAnnouncement => "";
+    public static double CustomLayoutAnnouncementRequest => 0.0;
+    public static bool CustomLayoutSystemFont => false;
+    public static double CustomLayoutLayoutPriority => 0.0;
+    public static bool CustomLayoutFixedWidth => false;
+    public static bool CustomLayoutRowBackgroundHidden => false;
+    public static bool CustomLayoutDoubleTapEnabled => false;
+    public static string CustomLayoutDoubleTapActionName => "";
+    public static bool CustomLayoutHiddenInCompactWidth => false;
     public static VerticalAlignment HStackAlignment => VerticalAlignment.Center;
     public static double? HStackSpacing => null;
     public static string HStackIdentifier => "";
@@ -2281,6 +2294,125 @@ public sealed class ButtonStyleLabel : Element
     internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
     {
         ((NXTButtonStyleLabel)node).Modifiers = modifiers;
+        return true;
+    }
+
+}
+
+public sealed class CustomLayout : Element
+{
+    public CustomLayout(string key) : base(key) { }
+
+    public string AccessibilityText { get; init; } = NextDefaults.CustomLayoutAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.CustomLayoutAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.CustomLayoutAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.CustomLayoutSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.CustomLayoutAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.CustomLayoutAnnouncementRequest;
+    public bool SystemFont { get; init; } = NextDefaults.CustomLayoutSystemFont;
+    public double LayoutPriority { get; init; } = NextDefaults.CustomLayoutLayoutPriority;
+    public bool FixedWidth { get; init; } = NextDefaults.CustomLayoutFixedWidth;
+    public bool RowBackgroundHidden { get; init; } = NextDefaults.CustomLayoutRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.CustomLayoutDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.CustomLayoutDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.CustomLayoutHiddenInCompactWidth;
+    public System.Action<string>? DoubleTapped { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+    /// <summary>The layout that sizes and places the children, as a SwiftUI Layout value does.</summary>
+    public Layout? Layout { get; init; }
+
+    internal override NXTNode CreateNode() => NXTFactory.CustomLayout(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTCustomLayout)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((CustomLayout)current.Element).DoubleTapped?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTCustomLayout)node;
+        var old = previous as CustomLayout;
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            native.AccessibilityText = AccessibilityText;
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            native.AccessibilitySelected = AccessibilitySelected;
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            native.AccessibilityHidden = AccessibilityHidden;
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            native.SpeechLanguage = SpeechLanguage;
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            native.Announcement = Announcement;
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            native.AnnouncementRequest = AnnouncementRequest;
+            changed.Add("announcementRequest");
+        }
+        if (old is null || old.SystemFont != SystemFont)
+        {
+            native.SystemFont = SystemFont;
+            changed.Add("systemFont");
+        }
+        if (old is null || old.LayoutPriority != LayoutPriority)
+        {
+            native.LayoutPriority = LayoutPriority;
+            changed.Add("layoutPriority");
+        }
+        if (old is null || old.FixedWidth != FixedWidth)
+        {
+            native.FixedWidth = FixedWidth;
+            changed.Add("fixedWidth");
+        }
+        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
+        {
+            native.RowBackgroundHidden = RowBackgroundHidden;
+            changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            native.DoubleTapEnabled = DoubleTapEnabled;
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            native.DoubleTapActionName = DoubleTapActionName;
+            changed.Add("doubleTapActionName");
+        }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            native.HiddenInCompactWidth = HiddenInCompactWidth;
+            changed.Add("hiddenInCompactWidth");
+        }
+        if (previous is not CustomLayout before || !Equals(before.Layout, Layout))
+        {
+            ((NXTCustomLayout)node).Layout = Layout is null ? null : new LayoutBridge(Layout);
+            changed.Add("layout");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTCustomLayout)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTCustomLayout)node).Modifiers = modifiers;
         return true;
     }
 

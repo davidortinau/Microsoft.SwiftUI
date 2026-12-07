@@ -41,6 +41,7 @@ struct Root: View {
         case "env": EnvProbe()
         case "scaled": ScaledProbe()
         case "btnstyle": BtnStyleProbe()
+        case "layout": LayoutProbe()
         default: rowTap
         }
     }
@@ -580,6 +581,65 @@ struct BtnStyleProbe: View {
                 Button("Inner") { taps += 10 }.accessibilityIdentifier("b4")
             }
             .buttonStyle(ProbeStyle { })
+            Spacer()
+        }
+        .padding(.top, 60)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// The .37 Layout probes L1-L4 (Parity37Screen p37layout has the same FlowLayout in C#).
+struct ProbeFlowLayout: Layout {
+    var spacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let maxWidth = proposal.width ?? .infinity
+        var x: CGFloat = 0, y: CGFloat = 0, row: CGFloat = 0, width: CGFloat = 0
+        for subview in subviews {
+            let size = subview.sizeThatFits(.unspecified)
+            if x > 0 && x + size.width > maxWidth { y += row + spacing; x = 0; row = 0 }
+            x += size.width
+            width = max(width, x)
+            x += spacing
+            row = max(row, size.height)
+        }
+        return CGSize(width: width, height: y + row)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var x: CGFloat = 0, y: CGFloat = 0, row: CGFloat = 0
+        for subview in subviews {
+            let size = subview.sizeThatFits(.unspecified)
+            if x > 0 && x + size.width > bounds.width { y += row + spacing; x = 0; row = 0 }
+            subview.place(at: CGPoint(x: bounds.minX + x, y: bounds.minY + y), anchor: .topLeading, proposal: .unspecified)
+            x += size.width + spacing
+            row = max(row, size.height)
+        }
+    }
+}
+
+let probeChipWords = ["Espresso", "Latte", "Flat white", "Mocha", "Cortado", "Ristretto", "Lungo", "Cold brew", "Macchiato", "Pour over"]
+
+struct LayoutProbe: View {
+    @State private var wide = false
+    @State private var loose = false
+    @State private var size = "none"
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Button("Narrow") { wide.toggle() }.accessibilityIdentifier("l.wide")
+                Button("Spacing") { loose.toggle() }.accessibilityIdentifier("l.spacing")
+            }
+            Text(size).accessibilityIdentifier("l.size")
+            ProbeFlowLayout(spacing: loose ? 10 : 4) {
+                ForEach(0..<30, id: \.self) { i in
+                    Text("\(probeChipWords[i % 10]) \(i)").padding(.horizontal, 6).accessibilityIdentifier("c\(i)")
+                }
+            }
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { s in
+                size = String(format: "%.1fx%.1f", s.width, s.height)
+            }
+            .frame(width: wide ? 200 : 320, alignment: .leading)
             Spacer()
         }
         .padding(.top, 60)

@@ -74,13 +74,13 @@ def load_schema(path):
         if not isinstance(imports, list) or any(
                 not isinstance(item, str) or not IDENTIFIER.fullmatch(item) for item in imports):
             raise ValueError(f"{name}.imports must contain module names")
-        for flag in ("children", "action", "destination", "path", "managed"):
+        for flag in ("children", "action", "destination", "path", "managed", "layout"):
             if flag in view and not isinstance(view[flag], bool):
                 raise ValueError(f"{name}.{flag} must be a boolean")
         properties = view.get("properties", [])
         if not isinstance(properties, list):
             raise ValueError(f"{name}.properties must be an array")
-        property_names = {"key", "children", "action", "destination", "path"}
+        property_names = {"key", "children", "action", "destination", "path", "layout"}
         events = view.get("events", [])
         if not isinstance(events, list):
             raise ValueError(f"{name}.events must be an array")
@@ -97,7 +97,7 @@ def load_schema(path):
             prop_name = prop.get("name")
             if (not isinstance(prop_name, str) or not IDENTIFIER.fullmatch(prop_name)
                     or not prop_name[0].islower()
-                    or prop_name in {"key", "children", "action", "destination", "path"}
+                    or prop_name in {"key", "children", "action", "destination", "path", "layout"}
                     or prop_name in property_names):
                 raise ValueError(f"Invalid or duplicate property in {name}: {prop_name!r}")
             property_names.add(prop_name)
@@ -286,6 +286,9 @@ def swift_source(views, records, enum_map=None, modifiers=None):
             ]
         if view.get("destination"):
             lines.append("    @objc public var destination: NXTNode?")
+        if view.get("layout"):
+            # The C# Layout (a generic adapter for the SwiftUI Layout protocol). NextLayoutHost calls it.
+            lines.append("    @objc public var layout: NXTLayoutDelegate?")
         if view.get("path"):
             lines += [
                 "    public private(set) var path: [NXTNode] = []",
@@ -414,6 +417,8 @@ def binding_source(views, records, modifiers=None):
             lines += ['    [Export("setAction:")]', "    void SetAction(Action action);", ""]
         if view.get("destination"):
             lines += ['    [NullAllowed, Export("destination", ArgumentSemantic.Strong)]', "    NXTNode Destination { get; set; }", ""]
+        if view.get("layout"):
+            lines += ['    [NullAllowed, Export("layout", ArgumentSemantic.Strong)]', "    INXTLayoutDelegate Layout { get; set; }", ""]
         if view.get("path"):
             lines += ['    [Export("setPath:")]', "    bool SetPath(NXTNode[] path);", ""]
         lines += ["}", ""]
@@ -575,6 +580,9 @@ def elements_source(views, records):
         if view.get("destination"):
             lines += ["    public Element? Destination { get; init; }",
                       "    internal override Element? DestinationElement => Destination;"]
+        if view.get("layout"):
+            lines += ["    /// <summary>The layout that sizes and places the children, as a SwiftUI Layout value does.</summary>",
+                      "    public Layout? Layout { get; init; }"]
         if view.get("path"):
             lines += ["    public Element[] Path { get; init; } = [];",
                       "    internal override Element[]? PathElements => Path;"]
@@ -617,6 +625,11 @@ def elements_source(views, records):
                 lines += [f"        if (old is null || old.{member} != {member})", "        {",
                           f"            native.{member} = {value};"]
             lines += [f'            changed.Add("{prop["name"]}");', "        }"]
+        if view.get("layout"):
+            # A layout that is not equal (record equality, or a different object) invalidates the layout.
+            lines += ["        if (previous is not " + name + " before || !Equals(before.Layout, Layout))", "        {",
+                      f"            (({'NXT' + name})node).Layout = Layout is null ? null : new LayoutBridge(Layout);",
+                      '            changed.Add("layout");', "        }"]
         lines += ["    }", ""]
         if view.get("children"):
             lines += ["    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>",

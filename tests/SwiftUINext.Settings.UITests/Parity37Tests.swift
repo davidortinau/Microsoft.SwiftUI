@@ -64,6 +64,19 @@ final class Parity37Tests: XCTestCase {
         ])
         shot("p37-btnstyle")
     }
+
+    // Layout adapter L1-L4 (-NextScreen p37layout; plain: PlainProbeTests.test17Layout).
+    func test5Layout() {
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p37layout"])
+        XCTAssertTrue(app.buttons["l.wide"].waitForExistence(timeout: 15))
+        let out = LayoutProbe.run(app)
+        for line in out { print("NEXT_LAYOUT \(line)") }
+        XCTAssertEqual(out.filter { $0.contains(" size = ") || $0.contains(" rows = ") }, [
+            "L1 size = 299.3x263.7", "L1 rows = 11", "L2 size = 199.0x458.3", "L2 rows = 19",
+            "L3 size = 196.7x596.7", "L3 rows = 20", "L4 size = 311.3x323.7", "L4 rows = 11",
+        ])
+        shot("p37-layout")
+    }
 }
 
 /// The G1-G3 geometry checks. The same code is in PlainProbeTests and Parity37Tests.
@@ -167,6 +180,32 @@ enum BtnProbe {
         app.buttons["b4"].tap(); settle()
         out.append("B4 tap \(app.staticTexts["b.taps"].label)")
         out.append("b1 frame after = \(rect(app.buttons["b1"].frame))")
+        return out
+    }
+}
+
+/// The L1-L4 FlowLayout checks. The same code is in PlainProbeTests and Parity37Tests.
+enum LayoutProbe {
+    /// L1 width 320, L2 width 200, L3 200 with spacing 10, L4 320 with spacing 10. Each state gives the
+    /// container size and the frame of each of the 30 chips.
+    static func run(_ app: XCUIApplication) -> [String] {
+        func settle() { RunLoop.current.run(until: Date().addingTimeInterval(0.8)) }
+        func state(_ name: String) -> [String] {
+            settle()
+            var out = ["\(name) size = \(app.staticTexts["l.size"].label)"]
+            var rows = Set<String>()
+            for i in 0..<30 {
+                let f = app.staticTexts["c\(i)"].frame
+                rows.insert(String(format: "%.1f", f.minY))
+                out.append(String(format: "\(name) c\(i) = %.1f,%.1f,%.1f,%.1f", f.minX, f.minY, f.width, f.height))
+            }
+            out.append("\(name) rows = \(rows.count)")
+            return out
+        }
+        var out = state("L1")
+        app.buttons["l.wide"].tap(); out += state("L2")
+        app.buttons["l.spacing"].tap(); out += state("L3")
+        app.buttons["l.wide"].tap(); out += state("L4")
         return out
     }
 }

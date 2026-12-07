@@ -1606,3 +1606,68 @@ private struct NextButtonStyleBody: View {
         }
     }
 }
+
+// MARK: Layout adapter
+
+/// The C# Layout behind a CustomLayout. SwiftUI calls it synchronously in its layout pass. A nil width or
+/// height of ProposedViewSize crosses as NaN.
+@objc public protocol NXTLayoutDelegate: NSObjectProtocol {
+    @objc(sizeThatFitsWidth:height:subviews:)
+    func sizeThatFits(width: Double, height: Double, subviews: NXTLayoutSubviews) -> CGSize
+    @objc(placeSubviewsInBounds:width:height:subviews:)
+    func placeSubviews(bounds: CGRect, width: Double, height: Double, subviews: NXTLayoutSubviews)
+}
+
+/// LayoutSubviews for the duration of one call from SwiftUI. After the call it has no subviews.
+@objc(NXTLayoutSubviews)
+public final class NXTLayoutSubviews: NSObject {
+    private var subviews: LayoutSubviews?
+
+    init(_ subviews: LayoutSubviews) { self.subviews = subviews }
+
+    func end() { subviews = nil }
+
+    private static func proposal(_ width: Double, _ height: Double) -> ProposedViewSize {
+        ProposedViewSize(width: width.isNaN ? nil : width, height: height.isNaN ? nil : height)
+    }
+
+    private func subview(_ index: Int) -> LayoutSubview? {
+        guard let subviews, subviews.indices.contains(index) else {
+            NSLog("SwiftUI Next: LayoutSubviews index %d is not valid in this call", index)
+            return nil
+        }
+        return subviews[index]
+    }
+
+    @objc public var count: Int { subviews?.count ?? 0 }
+
+    @objc(sizeThatFitsAt:width:height:)
+    public func sizeThatFits(at index: Int, width: Double, height: Double) -> CGSize {
+        subview(index)?.sizeThatFits(Self.proposal(width, height)) ?? .zero
+    }
+
+    @objc(placeAt:x:y:anchorX:anchorY:width:height:)
+    public func place(at index: Int, x: Double, y: Double, anchorX: Double, anchorY: Double, width: Double, height: Double) {
+        subview(index)?.place(at: CGPoint(x: x, y: y), anchor: UnitPoint(x: anchorX, y: anchorY),
+                              proposal: Self.proposal(width, height))
+    }
+}
+
+/// The SwiftUI Layout that a CustomLayout uses. With no delegate it takes no space.
+struct NextLayoutHost: Layout {
+    let delegate: NXTLayoutDelegate?
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let delegate else { return .zero }
+        let proxy = NXTLayoutSubviews(subviews)
+        defer { proxy.end() }
+        return delegate.sizeThatFits(width: proposal.width ?? .nan, height: proposal.height ?? .nan, subviews: proxy)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let delegate else { return }
+        let proxy = NXTLayoutSubviews(subviews)
+        defer { proxy.end() }
+        delegate.placeSubviews(bounds: bounds, width: proposal.width ?? .nan, height: proposal.height ?? .nan, subviews: proxy)
+    }
+}

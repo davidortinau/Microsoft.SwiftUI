@@ -60,6 +60,7 @@ internal sealed class Parity37Screen : Component
         "env" => EnvironmentProbe(),
         "scaled" => ScaledProbe(),
         "btnstyle" => ButtonStyleProbe(),
+        "layout" => LayoutProbe(),
         _ => GeometryProbe(),
     };
 
@@ -78,6 +79,37 @@ internal sealed class Parity37Screen : Component
             new Button("b3") { Title = "Delete", Role = "destructive", Action = () => { } }.ButtonStyle(new ProbeStyle(() => { })),
             new VStack("b4.stack") { Children = [new Button("b4") { Title = "Inner", Action = () => _taps += 10 }] }
                 .ButtonStyle(new ProbeStyle(() => { })),
+            new Spacer("native.p37.spacer"),
+        ],
+    }.Padding(EdgeSet.Top, 60).Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading);
+
+    private static readonly string[] ChipWords =
+        ["Espresso", "Latte", "Flat white", "Mocha", "Cortado", "Ristretto", "Lungo", "Cold brew", "Macchiato", "Pour over"];
+
+    // L1-L4: the same FlowLayout as the plain app (ProbeFlowLayout), 30 chips at widths 320 and 200, and a
+    // spacing change (a layout value that is not equal must lay out the chips again).
+    private Element LayoutProbe() => new VStack("native.p37")
+    {
+        Alignment = HorizontalAlignment.Leading,
+        Spacing = 8,
+        Children =
+        [
+            new HStack("l.buttons")
+            {
+                Children =
+                [
+                    new Button("l.wide") { Title = "Narrow", Action = () => _long = !_long },
+                    new Button("l.spacing") { Title = "Spacing", Action = () => _toggled = !_toggled },
+                ],
+            },
+            new Text("l.size") { Value = _size },
+            new CustomLayout("l.flow")
+            {
+                Layout = new ProbeFlowLayout(_toggled ? 10 : 4),
+                Children = [.. Enumerable.Range(0, 30).Select(i => new Text($"c{i}") { Value = $"{ChipWords[i % 10]} {i}" }.Padding(EdgeSet.Horizontal, 6))],
+            }
+                .OnGeometryChange((CGSize s) => _size = $"{F(s.Width)}x{F(s.Height)}")
+                .Frame(width: _long ? 200 : 320, alignment: Alignment.Leading),
             new Spacer("native.p37.spacer"),
         ],
     }.Padding(EdgeSet.Top, 60).Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading);
@@ -232,5 +264,38 @@ internal sealed class EnvReader : Component
             Children = [new Text(_id + ".value") { Value = _describe(this) }, new Text(_id + ".renders") { Value = $"{_renders}" }],
         };
         return _ownAccent is null ? root : root.Environment(Parity37Screen.Accent, _ownAccent);
+    }
+}
+
+/// The FlowLayout of the plain probe app (ProbeFlowLayout in App.swift), written with the C# Layout adapter.
+internal sealed record ProbeFlowLayout(double Spacing) : Layout
+{
+    public override CGSize SizeThatFits(ProposedViewSize proposal, LayoutSubviews subviews)
+    {
+        var maxWidth = proposal.Width ?? double.PositiveInfinity;
+        double x = 0, y = 0, row = 0, width = 0;
+        foreach (var subview in subviews)
+        {
+            var size = subview.SizeThatFits(ProposedViewSize.Unspecified);
+            if (x > 0 && x + size.Width > maxWidth) { y += row + Spacing; x = 0; row = 0; }
+            x += size.Width;
+            width = Math.Max(width, x);
+            x += Spacing;
+            row = Math.Max(row, size.Height);
+        }
+        return new CGSize(width, y + row);
+    }
+
+    public override void PlaceSubviews(CGRect bounds, ProposedViewSize proposal, LayoutSubviews subviews)
+    {
+        double x = 0, y = 0, row = 0;
+        foreach (var subview in subviews)
+        {
+            var size = subview.SizeThatFits(ProposedViewSize.Unspecified);
+            if (x > 0 && x + size.Width > bounds.Width) { y += row + Spacing; x = 0; row = 0; }
+            subview.Place(new CGPoint(bounds.X + x, bounds.Y + y), UnitPoint.TopLeading, ProposedViewSize.Unspecified);
+            x += size.Width + Spacing;
+            row = Math.Max(row, size.Height);
+        }
     }
 }

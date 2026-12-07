@@ -675,6 +675,82 @@ private struct NXTButtonStyleLabelView: View {
     }
 }
 
+@objc(NXTCustomLayout)
+@Observable
+public final class NXTCustomLayout: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var systemFont: Bool = false
+    @objc public var layoutPriority: Double = 0.0
+    @objc public var fixedWidth: Bool = false
+    @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+    @objc public var layout: NXTLayoutDelegate?
+}
+
+private struct NXTCustomLayoutView: View {
+    let model: NXTCustomLayout
+    var body: some View {
+        NextLayoutHost(delegate: model.layout) {
+            ForEach(model.children, id: \.key) { child in
+                nextRender(child)
+            }
+        }
+    }
+}
+
 @objc(NXTHStack)
 @Observable
 public final class NXTHStack: NXTNode, NextCommonModel, NXTModifiable {
@@ -4557,6 +4633,10 @@ public final class NXTFactory: NSObject {
     public static func buttonStyleLabel(key: String) -> NXTButtonStyleLabel {
         NXTButtonStyleLabel(key: key)
     }
+    @objc(customLayoutWithKey:)
+    public static func customLayout(key: String) -> NXTCustomLayout {
+        NXTCustomLayout(key: key)
+    }
     @objc(hStackWithKey:)
     public static func hStack(key: String) -> NXTHStack {
         NXTHStack(key: key)
@@ -4864,6 +4944,7 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTVStack: return AnyView(NextModifierChain(model: model, content: AnyView(NXTVStackView(model: model).nextCommon(model))))
     case let model as NXTGroup: return AnyView(NextModifierChain(model: model, content: AnyView(NXTGroupView(model: model).nextCommon(model))))
     case let model as NXTButtonStyleLabel: return AnyView(NextModifierChain(model: model, content: AnyView(NXTButtonStyleLabelView(model: model).nextCommon(model))))
+    case let model as NXTCustomLayout: return AnyView(NextModifierChain(model: model, content: AnyView(NXTCustomLayoutView(model: model).nextCommon(model))))
     case let model as NXTHStack: return AnyView(NextModifierChain(model: model, content: AnyView(NXTHStackView(model: model).nextCommon(model))))
     case let model as NXTSpacer: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSpacerView(model: model).nextCommon(model))))
     case let model as NXTSymbol: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSymbolView(model: model).nextCommon(model))))

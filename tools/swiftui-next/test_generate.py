@@ -415,6 +415,22 @@ class GeneratorTests(unittest.TestCase):
             schema["views"][1]["properties"] = [bad]
             self.assertNotEqual(self.run_generator(schema).returncode, 0, bad)
 
+    def test_layout_flag_adds_a_delegate_that_changes_only_when_the_layout_is_not_equal(self):
+        schema = {"version": 1, "views": [
+            {"name": "Flow", "children": True, "layout": True, "body": "NextLayoutHost(delegate: model.layout) { EmptyView() }"}]}
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text(encoding="utf-8")
+        binding = (self.root / "src/Microsoft.SwiftUI.Next/Native/ApiDefinition.g.cs").read_text(encoding="utf-8")
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text(encoding="utf-8")
+        self.assertIn("@objc public var layout: NXTLayoutDelegate?", swift)
+        self.assertIn("INXTLayoutDelegate Layout { get; set; }", binding)
+        self.assertIn("public Layout? Layout { get; init; }", elements)
+        self.assertIn("!Equals(before.Layout, Layout)", elements)
+        self.assertIn("new LayoutBridge(Layout)", elements)
+        schema["views"][0]["properties"] = [{"name": "layout", "type": "string", "default": ""}]
+        self.assertNotEqual(self.run_generator(schema).returncode, 0)
+
     def test_invalid_modifiers_are_rejected(self):
         good = {"name": "zIndex", "swift": "zIndex(_:)", "doc": "Orders.",
                 "arguments": [{"name": "value", "type": "double"}], "body": "content.zIndex(value)"}

@@ -857,6 +857,19 @@
       ]
     },
     {
+      "name": "CustomLayout",
+      "children": true,
+      "layout": true,
+      "doc": "A view that sizes and places its children with a C# Layout, as a SwiftUI value of a type that conforms to the Layout protocol does (FlowLayout { ... } in Swift).",
+      "body": [
+        "NextLayoutHost(delegate: model.layout) {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "    }",
+        "}"
+      ]
+    },
+    {
       "name": "HStack",
       "children": true,
       "properties": [
