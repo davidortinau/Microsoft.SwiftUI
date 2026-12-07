@@ -236,6 +236,7 @@ internal sealed class Parity38Screen : Component
     // PlainProbeTests.test28PriorityState): the view must stay, so the scroll offset stays.
     private bool _high;
     private bool _fixed;
+    private bool _nested;
 
     private Element PriorityState() => new VStack("native.p38.lpstate")
     {
@@ -243,9 +244,20 @@ internal sealed class Parity38Screen : Component
         Spacing = 16,
         Children =
         [
-            new Text("lp.value") { Value = (_high ? "p=1" : "p=0") + (_fixed ? " f=1" : " f=0") },
+            new Text("lp.value") { Value = (_high ? "p=1" : "p=0") + (_fixed ? " f=1" : " f=0") + (_nested ? " n=1" : " n=0") },
             new Button("lp.toggle") { Title = "Toggle", Action = () => SetState(() => _high = !_high) },
             new Button("lp.fixed") { Title = "Fixed", Action = () => SetState(() => _fixed = !_fixed) },
+            new Button("lp.nested") { Title = "Nested", Action = () => SetState(() => _nested = !_nested) },
+            new Group("lp.outer")
+            {
+                FixedWidth = _nested,
+                LayoutPriority = _nested ? 1 : 0,
+                Children =
+                [
+                    new Group("lp.inner")
+                    {
+                        Children =
+                        [
             new Scroll("lp.scroll")
             {
                 Spacing = 0,
@@ -253,6 +265,10 @@ internal sealed class Parity38Screen : Component
                 LayoutPriority = _high ? 1 : 0,
                 FixedWidth = _fixed,
                 Children = [.. Enumerable.Range(0, 40).Select(i => (Element)new Text($"lp.row.{i}") { Value = $"Row {i}" }.Frame(height: 44))],
+            },
+                        ],
+                    },
+                ],
             },
         ],
     }.Padding(20);
@@ -379,6 +395,32 @@ internal sealed class Parity38Screen : Component
                     },
                 ],
             }.Frame(width: 360),
+            new VStack("hs.row6")
+            {
+                Spacing = 0,
+                Children =
+                [
+                    new Scroll("hs.t6a") { Spacing = 0, Padding = 0, Children = [new Text("hs.t6at") { Value = "a" }] },
+                    new Group("hs.group6")
+                    {
+                        FixedWidth = true,
+                        Children = [new Scroll("hs.t6b") { Spacing = 0, Padding = 0, LayoutPriority = 1, Children = [new Text("hs.t6bt") { Value = "b" }] }],
+                    },
+                ],
+            }.Frame(height: 150),
+            new VStack("hs.row7")
+            {
+                Spacing = 0,
+                Children =
+                [
+                    new Scroll("hs.t7a") { Spacing = 0, Padding = 0, Children = [new Text("hs.t7at") { Value = "a" }] },
+                    new Group("hs.group7")
+                    {
+                        FixedWidth = false,
+                        Children = [new Scroll("hs.t7b") { Spacing = 0, Padding = 0, LayoutPriority = 1, Children = [new Text("hs.t7bt") { Value = "b" }] }],
+                    },
+                ],
+            }.Frame(height: 150),
             new Spacer("hs.end"),
         ],
     }.Padding(EdgeSet.Top, 20);

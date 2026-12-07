@@ -84,6 +84,10 @@ final class Parity38Tests: XCTestCase {
         let out5 = "t5a=\(Int(t5a.width.rounded()))x\(Int(t5a.height.rounded())) t5=\(Int(t5.width.rounded()))x\(Int(t5.height.rounded()))"
         print("NEXT_HSTACK \(out5)")
         XCTAssertEqual(out5, "t5a=112x49 t5=219x24", "plain row t5")
+        // t6: an outer fixedSize on a Group hides the child's own layoutPriority; t7: control without it.
+        let out6 = "t6a=\(Int(app.scrollViews["hs.t6a"].frame.height.rounded())) t7a=\(Int(app.scrollViews["hs.t7a"].frame.height.rounded()))"
+        print("NEXT_HSTACK \(out6)")
+        XCTAssertEqual(out6, "t6a=75 t7a=0", "plain rows t6 and t7")
         XCTAssertEqual("\(Int(t.frame.width.rounded()))x\(Int(t.frame.height.rounded()))", "219x24",
                        "plain SwiftUI gives the Text its ideal width; 157x49 was the wrapped-Spacer split")
         shot("p38-hstack")
@@ -141,13 +145,13 @@ final class Parity38Tests: XCTestCase {
         app.scrollViews["lp.scroll"].swipeUp(); settle()
         let scrolled = row.frame.minY
         var parts = ["moved=\(scrolled < start)"]
-        for id in ["lp.toggle", "lp.toggle", "lp.fixed", "lp.fixed"] {
+        for id in ["lp.toggle", "lp.toggle", "lp.fixed", "lp.fixed", "lp.nested", "lp.nested"] {
             app.buttons[id].tap(); settle()
             parts.append("\(app.staticTexts["lp.value"].label) kept=\(row.frame.minY == scrolled)")
         }
         let out = parts.joined(separator: " ")
         print("NEXT_LPSTATE \(out)")
-        XCTAssertEqual(out, "moved=true p=1 f=0 kept=true p=0 f=0 kept=true p=0 f=1 kept=true p=0 f=0 kept=true")
+        XCTAssertEqual(out, "moved=true p=1 f=0 n=0 kept=true p=0 f=0 n=0 kept=true p=0 f=1 n=0 kept=true p=0 f=0 n=0 kept=true p=0 f=0 n=1 kept=true p=0 f=0 n=0 kept=true")
     }
 
     // S2: the font of a Symbol with no Size (-NextScreen p38symfont; plain: PlainProbeTests.test29SymbolFont).

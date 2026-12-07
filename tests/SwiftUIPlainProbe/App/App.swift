@@ -906,6 +906,21 @@ struct HStackSpacerProbe: View {
                 }
             }
             .frame(width: 360)
+            VStack(spacing: 0) {
+                ScrollView { Text("a") }.accessibilityIdentifier("hs.t6a")
+                Group {
+                    ScrollView { Text("b") }.layoutPriority(1)
+                }
+                .fixedSize(horizontal: true, vertical: false)
+            }
+            .frame(height: 150)
+            VStack(spacing: 0) {
+                ScrollView { Text("a") }.accessibilityIdentifier("hs.t7a")
+                Group {
+                    ScrollView { Text("b") }.layoutPriority(1)
+                }
+            }
+            .frame(height: 150)
             Spacer()
         }
         .padding(.top, 20)
@@ -988,11 +1003,14 @@ struct LabelFrameProbe: View {
 struct PriorityStateProbe: View {
     @State private var high = false
     @State private var fixed = false
+    @State private var nested = false
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text((high ? "p=1" : "p=0") + (fixed ? " f=1" : " f=0")).accessibilityIdentifier("lp.value")
+            Text((high ? "p=1" : "p=0") + (fixed ? " f=1" : " f=0") + (nested ? " n=1" : " n=0")).accessibilityIdentifier("lp.value")
             Button("Toggle") { high.toggle() }.accessibilityIdentifier("lp.toggle")
             Button("Fixed") { fixed.toggle() }.accessibilityIdentifier("lp.fixed")
+            Button("Nested") { nested.toggle() }.accessibilityIdentifier("lp.nested")
+            Group { Group {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(0..<40) { i in Text("Row \(i)").frame(height: 44).accessibilityIdentifier("lp.row.\(i)") }
@@ -1001,6 +1019,9 @@ struct PriorityStateProbe: View {
             .fixedSize(horizontal: fixed, vertical: false)
             .layoutPriority(high ? 1 : 0)
             .accessibilityIdentifier("lp.scroll")
+            } }
+            .fixedSize(horizontal: nested, vertical: false)
+            .layoutPriority(nested ? 1 : 0)
         }
         .padding(20)
     }
