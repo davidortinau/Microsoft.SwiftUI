@@ -282,6 +282,9 @@ final class PlainProbeTests: XCTestCase {
         let out = EnvProbe.run(app)
         for line in out { print("PLAIN_ENV \(line)") }
         EnvProbe.check(out)
+        let late = EnvProbe.late(app)
+        print("PLAIN_ENV \(late)")
+        XCTAssertEqual(late, EnvProbe.lateExpected)
         shot("plain-env")
     }
 
@@ -289,14 +292,21 @@ final class PlainProbeTests: XCTestCase {
     func test15ScaledMetric() {
         let app = launch("scaled")
         XCTAssertTrue(app.staticTexts["m1.value"].waitForExistence(timeout: 15))
-        for line in ScaledProbe.run(app) { print("PLAIN_SCALED \(line)") }
+        let out = ScaledProbe.run(app)
+        for line in out { print("PLAIN_SCALED \(line)") }
+        XCTAssertEqual(out, ScaledProbe.expected)
         shot("plain-scaled")
     }
 
     func test16ButtonStyle() {
         let app = launch("btnstyle")
         XCTAssertTrue(app.buttons["b1"].waitForExistence(timeout: 15))
-        for line in BtnProbe.run(app) { print("PLAIN_BTN \(line)") }
+        let out = BtnProbe.run(app)
+        for line in out { print("PLAIN_BTN \(line)") }
+        XCTAssertEqual(out, BtnProbe.expected)
+        let dim = BtnProbe.dim(app)
+        for line in dim { print("PLAIN_BTN \(line)") }
+        XCTAssertEqual(dim, BtnProbe.dimExpected)
         shot("plain-btnstyle")
     }
 
@@ -476,6 +486,19 @@ enum GeoProbe {
 enum EnvProbe {
     static let ids = ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
 
+    /// E8: a first environment read in a later body keeps the view identity (focus and text stay).
+    static func late(_ app: XCUIApplication) -> String {
+        func settle() { RunLoop.current.run(until: Date().addingTimeInterval(0.8)) }
+        let field = app.textFields["e8.field"]
+        field.tap(); settle()
+        field.typeText("abc"); settle()
+        app.buttons["e8.read"].tap(); settle()
+        let focus = (field.value(forKey: "hasKeyboardFocus") as? Bool) ?? false
+        return "E8 value = \(app.staticTexts["e8.value"].label) field = \(field.value as? String ?? "") focus = \(focus) keyboard = \(app.keyboards.count)"
+    }
+
+    static let lateExpected = "E8 value = scheme=light field = abc focus = true keyboard = 1"
+
     static func run(_ app: XCUIApplication) -> [String] {
         func settle() { RunLoop.current.run(until: Date().addingTimeInterval(0.8)) }
         settle()
@@ -504,6 +527,9 @@ enum EnvProbe {
 /// The M1-M5 ScaledMetric checks. The same code is in PlainProbeTests and Parity37Tests.
 enum ScaledProbe {
     static let ids = ["m1", "m2", "m3", "m4", "m5"]
+    /// The measured plain SwiftUI values (@ScaledMetric(relativeTo:)).
+    static let expected = ["before m1 = 40.00", "before m2 = 34.67", "before m3 = 46.67", "before m4 = 41.33",
+                           "before m5 = 40.00", "after m5 = 112.67"]
 
     static func run(_ app: XCUIApplication) -> [String] {
         func settle() { RunLoop.current.run(until: Date().addingTimeInterval(0.8)) }
@@ -518,6 +544,39 @@ enum ScaledProbe {
 /// The B1-B5 ButtonStyle checks. The same code is in PlainProbeTests and Parity37Tests.
 enum BtnProbe {
     static let ids = ["b1", "b2", "b3", "b4", "b5"]
+
+    /// D1: the pixels of an enabled (b1) and a disabled (b2) button with the custom style at rest: a
+    /// background pixel inside the padding, and the darkest pixel (the label text). An added disabled dim
+    /// makes both lighter.
+    // Measured in plain SwiftUI: a disabled custom ButtonStyle gets no system dim.
+    static let dimExpected = ["D1 b1 bg = 0,136,255 darkest = 0,0,0", "D1 b2 bg = 0,136,255 darkest = 0,0,0"]
+
+    static func dim(_ app: XCUIApplication) -> [String] {
+        RunLoop.current.run(until: Date().addingTimeInterval(0.8))
+        let pixels = ExtrasProbe.Pixels()
+        return ["b1", "b2"].map { id in
+            let f = app.buttons[id].frame
+            let bg = pixels.rgb(CGPoint(x: f.minX + 4, y: f.minY + 4))
+            var dark = (255, 255, 255)
+            for y in stride(from: f.minY + 2, to: f.maxY - 2, by: 1.0 / pixels.scale) {
+                for x in stride(from: f.minX + 2, to: f.maxX - 2, by: 1.0 / pixels.scale) {
+                    let c = pixels.rgb(CGPoint(x: x, y: y))
+                    if c.0 + c.1 + c.2 < dark.0 + dark.1 + dark.2 { dark = c }
+                }
+            }
+            return "D1 \(id) bg = \(bg.0),\(bg.1),\(bg.2) darkest = \(dark.0),\(dark.1),\(dark.2)"
+        }
+    }
+    /// The measured plain SwiftUI values (the same ProbeStyle in Swift).
+    static let expected = [
+        "b1 label = Tap, enabled, none", "b1 enabled = true", "b1 frame = 0.0,178.7,166.7,44.3",
+        "b2 label = Off, disabled, none", "b2 enabled = false", "b2 frame = 0.0,231.0,167.0,44.3",
+        "b3 label = Delete, enabled, destructive", "b3 enabled = true", "b3 frame = 0.0,283.3,236.0,44.3",
+        "b4 label = Inner, enabled, none", "b4 enabled = true", "b4 frame = 35.0,335.7,178.0,44.3",
+        "b5 label = Remove, enabled, destructive", "b5 enabled = true", "b5 frame = 0.0,388.0,248.0,44.3",
+        "start taps=0 presses=0", "B1 tap taps=1 presses=1", "B1 press taps=2 presses=2",
+        "B2 tap taps=2 presses=2", "B4 tap taps=12", "b1 frame after = 0.0,178.7,166.7,44.3",
+    ]
 
     static func run(_ app: XCUIApplication) -> [String] {
         func settle() { RunLoop.current.run(until: Date().addingTimeInterval(0.8)) }

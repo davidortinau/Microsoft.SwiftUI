@@ -474,6 +474,20 @@ struct AccentReader: View {
     }
 }
 
+/// E8: the body starts to use the @Environment value after "e8.read" is tapped (Next: LateReader).
+struct LateReader: View {
+    @Environment(\.colorScheme) private var scheme
+    @State private var read = false
+    @State private var text = ""
+    var body: some View {
+        VStack(alignment: .leading) {
+            Text(read ? "scheme=\(scheme == .dark ? "dark" : "light")" : "none").accessibilityIdentifier("e8.value")
+            TextField("Late", text: $text).accessibilityIdentifier("e8.field")
+            Button("Read") { read = true }.accessibilityIdentifier("e8.read")
+        }
+    }
+}
+
 struct EnvProbe: View {
     @State private var toggled = false
     var body: some View {
@@ -493,6 +507,7 @@ struct EnvProbe: View {
             }
             .environment(\.accent, toggled ? "purple" : "green")
             SchemeReader(id: "e7")
+            LateReader()
             Spacer()
         }
         .padding(.top, 60)

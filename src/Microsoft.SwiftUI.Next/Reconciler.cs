@@ -107,7 +107,6 @@ public abstract class Component
     private ImmutableDictionary<EnvironmentKey, object?> _inherited = EnvironmentChain.Empty;
     private Dictionary<string, string>? _nativeEnvironment;
     private readonly Dictionary<EnvironmentKey, object?> _reads = [];
-    private bool _readsNative;
 
     /// <summary>
     /// Builds the UI. The root element must have the same type and key on every render. If the root
@@ -144,7 +143,6 @@ public abstract class Component
         ArgumentNullException.ThrowIfNull(key);
         var value = Resolve(key);
         _reads[key] = value;
-        _readsNative |= key.BuiltIn;
         return (T)value!;
     }
 
@@ -199,9 +197,11 @@ public abstract class Component
         var log = new RenderLog();
         _reads.Clear();
         var element = Body();
-        // Once the component reads a built-in value, its root always has the reader, so the chain
-        // (and the SwiftUI identity below it) does not change between renders.
-        if (_readsNative)
+        // Every view root has the reader from the first render, so a read that starts in a later render
+        // does not change the chain (and the SwiftUI identity below it), as a SwiftUI @Environment read
+        // does not. A root of the same type every render (checked below) keeps this stable. The reader
+        // draws nothing; with no reads, a report does not render.
+        if (element is not ComponentHost)
             element = element.WithModifier(new EnvironmentReaderModifier(OnEnvironmentReport));
         if (_root is null)
         {

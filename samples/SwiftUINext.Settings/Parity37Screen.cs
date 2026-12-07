@@ -26,6 +26,7 @@ internal sealed class Parity37Screen : Component
     private int _presses;
     private readonly EnvReader[] _readers;
     private readonly ScaledReader[] _scaled;
+    private readonly LateReader _late = new();
 
     public Parity37Screen(string mode)
     {
@@ -255,6 +256,7 @@ internal sealed class Parity37Screen : Component
                 ],
             }.Environment(Accent, _toggled ? "purple" : "green"),
             new ComponentHost("e7.host", _readers[6]),
+            new ComponentHost("e8.host", _late),
             new Spacer("native.p37.spacer"),
         ],
     }.Padding(EdgeSet.Top, 60).Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading);
@@ -325,6 +327,27 @@ internal sealed class ScaledReader : Component
             Children = [new Text(_id + ".value") { Value = metric.ToString("0.00", CultureInfo.InvariantCulture) }],
         };
     }
+}
+
+/// <summary>
+/// E8: reads the color scheme only after "e8.read" is tapped, as a SwiftUI view whose body starts to use an
+/// @Environment property. The field below must keep its focus and text (the same view identity).
+/// </summary>
+internal sealed class LateReader : Component
+{
+    private bool _read;
+    private string _text = "";
+
+    protected override Element Body() => new VStack("e8")
+    {
+        Alignment = HorizontalAlignment.Leading,
+        Children =
+        [
+            new Text("e8.value") { Value = _read ? "scheme=" + (EnvironmentValue(EnvironmentValues.ColorScheme) == ColorScheme.Dark ? "dark" : "light") : "none" },
+            new TextField("e8.field") { Placeholder = "Late", Value = _text, Changed = v => _text = v },
+            new Button("e8.read") { Title = "Read", Action = () => _read = true },
+        ],
+    };
 }
 
 /// <summary>A child component that shows environment values and its render count (-NextScreen p37env).</summary>
