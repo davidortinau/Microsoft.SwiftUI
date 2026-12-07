@@ -481,6 +481,15 @@ public readonly record struct ShapeView
 
     internal string Spec { get; }
 
+    /// <summary>
+    /// SwiftUI <c>shapeView.shadow(color:radius:x:y:)</c>: a shadow of the shape view only. In a background,
+    /// <c>.Background(Shape.RoundedRectangle(12).Fill(Color.White).Shadow(8))</c> gives the card a shadow and
+    /// does not put a shadow on the content, as <c>.background(RoundedRectangle(cornerRadius: 12).fill(.white).shadow(radius: 8))</c>
+    /// does in Swift. A null color uses the SwiftUI default color.
+    /// </summary>
+    public ShapeView Shadow(double radius, Color? color = null, double x = 0, double y = 0) =>
+        new(FormattableString.Invariant($"shadow;{radius},{x},{y};") + $"{color?.Spec};{Spec}");
+
     /// <inheritdoc/>
     public override string ToString() => Spec ?? "";
 }

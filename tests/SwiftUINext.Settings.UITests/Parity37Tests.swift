@@ -58,7 +58,8 @@ final class Parity37Tests: XCTestCase {
             "b1 label = Tap, enabled, none", "b1 enabled = true", "b1 frame = 0.0,178.7,166.7,44.3",
             "b2 label = Off, disabled, none", "b2 enabled = false", "b2 frame = 0.0,231.0,167.0,44.3",
             "b3 label = Delete, enabled, destructive", "b3 enabled = true", "b3 frame = 0.0,283.3,236.0,44.3",
-            "b4 label = Inner, enabled, none", "b4 enabled = true", "b4 frame = 0.0,335.7,177.7,44.3",
+            "b4 label = Inner, enabled, none", "b4 enabled = true", "b4 frame = 35.0,335.7,178.0,44.3",
+            "b5 label = Remove, enabled, destructive", "b5 enabled = true", "b5 frame = 0.0,388.0,248.0,44.3",
             "start taps=0 presses=0", "B1 tap taps=1 presses=1", "B1 press taps=2 presses=2",
             "B2 tap taps=2 presses=2", "B4 tap taps=12", "b1 frame after = 0.0,178.7,166.7,44.3",
         ])
@@ -76,6 +77,39 @@ final class Parity37Tests: XCTestCase {
             "L3 size = 196.7x596.7", "L3 rows = 20", "L4 size = 311.3x323.7", "L4 rows = 11",
         ])
         shot("p37-layout")
+    }
+
+    func test6Extras() {
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p37extras"])
+        XCTAssertTrue(app.buttons["x.hide"].waitForExistence(timeout: 15))
+        let out = ExtrasProbe.run(app)
+        for line in out { print("NEXT_EXTRAS \(line)") }
+        ExtrasProbe.verify(out)
+        shot("p37-extras")
+        // R1: a C#-only Environment before OnTapGesture moves its chain index; taps still count.
+        let taps = app.staticTexts["r1.taps"]
+        taps.tap()
+        app.buttons["r1.shift"].tap()
+        taps.tap()
+        app.buttons["r1.shift"].tap()
+        taps.tap()
+        RunLoop.current.run(until: Date().addingTimeInterval(0.5))
+        print("NEXT_EXTRAS R1 \(taps.label)")
+        XCTAssertEqual(taps.label, "chainTaps=3")
+        let keyboard = ExtrasProbe.keyboard(app)
+        for line in keyboard { print("NEXT_EXTRAS \(line)") }
+        XCTAssertEqual(keyboard, ExtrasProbe.keyboardExpected)
+        shot("p37-extras-keyboard")
+    }
+
+    // Y1-Y3: a symbol with no color or size inherits the parent foreground style, font and tint.
+    func test7Symbol() {
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p37symbol"])
+        XCTAssertTrue(app.staticTexts["y.end"].waitForExistence(timeout: 15))
+        let out = SymbolProbe.run(app)
+        for line in out { print("NEXT_SYMBOL \(line)") }
+        XCTAssertEqual(out, SymbolProbe.expected)
+        shot("p37-symbol")
     }
 }
 
@@ -157,7 +191,7 @@ enum ScaledProbe {
 
 /// The B1-B5 ButtonStyle checks. The same code is in PlainProbeTests and Parity37Tests.
 enum BtnProbe {
-    static let ids = ["b1", "b2", "b3", "b4"]
+    static let ids = ["b1", "b2", "b3", "b4", "b5"]
 
     static func run(_ app: XCUIApplication) -> [String] {
         func settle() { RunLoop.current.run(until: Date().addingTimeInterval(0.8)) }
@@ -206,6 +240,155 @@ enum LayoutProbe {
         app.buttons["l.wide"].tap(); out += state("L2")
         app.buttons["l.spacing"].tap(); out += state("L3")
         app.buttons["l.wide"].tap(); out += state("L4")
+        return out
+    }
+}
+
+/// The T, C and S checks of the .37 additions. The same code is in PlainProbeTests and Parity37Tests.
+enum ExtrasProbe {
+    static func run(_ app: XCUIApplication) -> [String] {
+        func settle() { RunLoop.current.run(until: Date().addingTimeInterval(0.8)) }
+        func bar() -> String {
+            let two = app.tabBars.buttons["Two"]
+            return "tabBar=\(app.tabBars.firstMatch.exists) two.exists=\(two.exists) two.hittable=\(two.exists && two.isHittable)"
+        }
+        settle()
+        var out = ["T1 \(bar())"]
+        let pixels = Pixels()
+        func row(_ from: String, _ to: String) -> CGRect {
+            let a = app.staticTexts[from].frame, b = app.staticTexts[to].frame
+            return CGRect(x: 0, y: a.maxY + 1, width: pixels.width, height: b.minY - a.maxY - 2)
+        }
+        let gray: (Int, Int, Int) -> Bool = { abs($0 - 230) < 12 && abs($1 - 230) < 12 && abs($2 - 230) < 12 }
+        for (name, from, to) in [("C1", "x.c1", "x.c2"), ("C2", "x.c2", "x.s1")] {
+            let area = row(from, to)
+            let box = pixels.box(area) { !gray($0, $1, $2) && !($0 > 245 && $1 > 245 && $2 > 245) }
+            if box.isNull { out.append("\(name) none"); continue }
+            let c = pixels.rgb(CGPoint(x: box.midX, y: box.midY))
+            out.append("\(name) size = \(f(box.width))x\(f(box.height)) overlap = \(c.0),\(c.1),\(c.2)")
+        }
+        for (name, from, to) in [("S1", "x.s1", "x.s2"), ("S2", "x.s2", "x.s3"), ("S3", "x.s3", "x.end")] {
+            let area = row(from, to)
+            let card = pixels.box(area) { $0 > 245 && $1 > 245 && $2 > 245 }
+            let red = pixels.box(area) { $0 > 200 && $1 < 70 && $2 < 70 }
+            if card.isNull || red.isNull { out.append("\(name) card=\(card.isNull ? "none" : "ok") red=\(red.isNull ? "none" : "ok")"); continue }
+            // Inset by the corner radius: the offset shadow shows in the transparent rounded corners.
+            let inside = pixels.count(card.insetBy(dx: 12, dy: 12)) { $0 > 200 && $1 < 70 && $2 < 70 }
+            out.append("\(name) card = \(f(card.width))x\(f(card.height)) redBelow = \(f(red.maxY - card.maxY)) redOnCard = \(inside > 0)")
+        }
+        app.buttons["x.hide"].tap(); settle()
+        out.append("T2 \(bar())")
+        app.buttons["x.hide"].tap(); settle()
+        out.append("T3 \(bar())")
+        return out
+    }
+
+    /// The measured plain SwiftUI values (PlainProbeTests.test18Extras). Sizes allow 1 pt for the
+    /// antialiased edges; colors, the shadow position and the bar state are exact.
+    static func verify(_ out: [String]) {
+        func line(_ prefix: String) -> String { out.first { $0.hasPrefix(prefix + " ") } ?? "\(prefix) missing" }
+        func size(_ text: String, _ key: String) -> (CGFloat, CGFloat) {
+            guard let r = text.range(of: key + " = ") else { return (-1, -1) }
+            let parts = text[r.upperBound...].split(separator: " ")[0].split(separator: "x")
+            return (CGFloat(Double(parts[0]) ?? -1), CGFloat(Double(parts[1]) ?? -1))
+        }
+        XCTAssertEqual(line("T1"), "T1 tabBar=true two.exists=true two.hittable=true")
+        XCTAssertEqual(line("T2"), "T2 tabBar=false two.exists=false two.hittable=false")
+        XCTAssertEqual(line("T3"), "T3 tabBar=true two.exists=true two.hittable=true")
+        for (name, overlap) in [("C1", "121,57,185"), ("C2", "114,114,242")] {
+            let text = line(name), s = size(text, "size")
+            XCTAssertTrue(text.hasSuffix("overlap = \(overlap)"), text)
+            XCTAssertEqual(s.0, 90, accuracy: 1, text); XCTAssertEqual(s.1, 60, accuracy: 1, text)
+        }
+        for (name, below, onCard) in [("S1", "5.7", false), ("S2", "5.7", true), ("S3", "6.0", false)] {
+            let text = line(name), s = size(text, "card")
+            XCTAssertTrue(text.hasSuffix("redBelow = \(below) redOnCard = \(onCard)"), text)
+            XCTAssertEqual(s.0, 108.3, accuracy: 1, text); XCTAssertEqual(s.1, 72.7, accuracy: 1, text)
+        }
+    }
+
+    static let keyboardExpected = ["K1 keyboard=1 key1=true keyDot=true keyA=false keyCount=12"]
+
+    /// K1: keyboardType(.decimalPad). Run it last: the keyboard covers the lower part of the page.
+    static func keyboard(_ app: XCUIApplication) -> [String] {
+        app.textFields["k1"].tap()
+        RunLoop.current.run(until: Date().addingTimeInterval(1.5))
+        let keys = app.keyboards.keys
+        return ["K1 keyboard=\(app.keyboards.count) key1=\(keys["1"].exists) keyDot=\(keys["."].exists) keyA=\(keys["A"].exists || keys["a"].exists) keyCount=\(keys.count)"]
+    }
+
+    static func f(_ v: CGFloat) -> String { String(format: "%.1f", v) }
+
+    /// One screenshot as RGBA bytes, read in points.
+    struct Pixels {
+        let data: [UInt8]
+        let w: Int, h: Int, scale: CGFloat
+        var width: CGFloat { CGFloat(w) / scale }
+        init() {
+            let image = XCUIScreen.main.screenshot().image
+            let cg = image.cgImage!
+            scale = CGFloat(cg.width) / image.size.width
+            w = cg.width; h = cg.height
+            var bytes = [UInt8](repeating: 0, count: w * h * 4)
+            CGContext(data: &bytes, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                .draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+            data = bytes
+        }
+        func rgb(_ p: CGPoint) -> (Int, Int, Int) {
+            let i = (Int(p.y * scale) * w + Int(p.x * scale)) * 4
+            return (Int(data[i]), Int(data[i + 1]), Int(data[i + 2]))
+        }
+        private func each(_ area: CGRect, _ body: (Int, Int, Int, Int, Int) -> Void) {
+            for y in max(0, Int(area.minY * scale))..<max(0, min(h, Int(area.maxY * scale))) {
+                for x in max(0, Int(area.minX * scale))..<max(0, min(w, Int(area.maxX * scale))) {
+                    let i = (y * w + x) * 4
+                    body(x, y, Int(data[i]), Int(data[i + 1]), Int(data[i + 2]))
+                }
+            }
+        }
+        func box(_ area: CGRect, _ match: (Int, Int, Int) -> Bool) -> CGRect {
+            var minX = Int.max, minY = Int.max, maxX = -1, maxY = -1
+            each(area) { x, y, r, g, b in
+                if match(r, g, b) { minX = min(minX, x); minY = min(minY, y); maxX = max(maxX, x); maxY = max(maxY, y) }
+            }
+            if maxX < 0 { return .null }
+            return CGRect(x: CGFloat(minX) / scale, y: CGFloat(minY) / scale,
+                          width: CGFloat(maxX - minX + 1) / scale, height: CGFloat(maxY - minY + 1) / scale)
+        }
+        func count(_ area: CGRect, _ match: (Int, Int, Int) -> Bool) -> Int {
+            var n = 0
+            each(area) { _, _, r, g, b in if match(r, g, b) { n += 1 } }
+            return n
+        }
+    }
+}
+
+/// Y1-Y3: the symbol glyph in each row (not the gray page and not the blue button). The same code is in
+/// PlainProbeTests and Parity37Tests.
+enum SymbolProbe {
+    /// The measured plain SwiftUI values (PlainProbeTests.test19Symbol).
+    static let expected = [
+        "Y1 glyph = 22.0x21.0 center = 255,255,255",
+        "Y2 glyph = 37.3x35.7 center = 255,0,0",
+        "Y3 glyph = 18.7x18.0 center = 255,0,0",
+    ]
+    static func run(_ app: XCUIApplication) -> [String] {
+        RunLoop.current.run(until: Date().addingTimeInterval(0.8))
+        let pixels = ExtrasProbe.Pixels()
+        var out: [String] = []
+        for (name, from, to) in [("Y1", "y.1", "y.2"), ("Y2", "y.2", "y.3"), ("Y3", "y.3", "y.end")] {
+            let a = app.staticTexts[from].frame, b = app.staticTexts[to].frame
+            let area = CGRect(x: 0, y: a.maxY + 1, width: pixels.width, height: b.minY - a.maxY - 2)
+            let glyph = pixels.box(area) { r, g, bl in
+                let gray = abs(r - 230) < 20 && abs(g - 230) < 20 && abs(bl - 230) < 20
+                let blue = r < 40 && g < 40 && bl > 215
+                return !gray && !blue
+            }
+            if glyph.isNull { out.append("\(name) none"); continue }
+            let c = pixels.rgb(CGPoint(x: glyph.midX, y: glyph.midY))
+            out.append("\(name) glyph = \(ExtrasProbe.f(glyph.width))x\(ExtrasProbe.f(glyph.height)) center = \(c.0),\(c.1),\(c.2)")
+        }
         return out
     }
 }

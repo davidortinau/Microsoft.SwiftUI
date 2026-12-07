@@ -198,6 +198,54 @@ public enum Visibility
 }
 
 /// <summary>
+/// SwiftUI UIKeyboardType for keyboardType(_:). iOS only; on macOS the modifier does nothing, as
+/// macOS has no software keyboard type.
+/// </summary>
+public enum KeyboardType
+{
+    /// <summary>SwiftUI <c>.default</c>.</summary>
+    Default,
+    /// <summary>SwiftUI <c>.asciiCapable</c>.</summary>
+    AsciiCapable,
+    /// <summary>SwiftUI <c>.numbersAndPunctuation</c>.</summary>
+    NumbersAndPunctuation,
+    /// <summary>SwiftUI <c>.URL</c>.</summary>
+    Url,
+    /// <summary>SwiftUI <c>.numberPad</c>.</summary>
+    NumberPad,
+    /// <summary>SwiftUI <c>.phonePad</c>.</summary>
+    PhonePad,
+    /// <summary>SwiftUI <c>.namePhonePad</c>.</summary>
+    NamePhonePad,
+    /// <summary>SwiftUI <c>.emailAddress</c>.</summary>
+    EmailAddress,
+    /// <summary>SwiftUI <c>.decimalPad</c>.</summary>
+    DecimalPad,
+    /// <summary>SwiftUI <c>.twitter</c>.</summary>
+    Twitter,
+    /// <summary>SwiftUI <c>.webSearch</c>.</summary>
+    WebSearch,
+    /// <summary>SwiftUI <c>.asciiCapableNumberPad</c>.</summary>
+    AsciiCapableNumberPad,
+}
+
+/// <summary>
+/// SwiftUI ToolbarPlacement: the bar that toolbarVisibility changes. navigationBar, tabBar and
+/// bottomBar are iOS only; on macOS they are automatic.
+/// </summary>
+public enum ToolbarPlacement
+{
+    /// <summary>SwiftUI <c>.automatic</c>.</summary>
+    Automatic,
+    /// <summary>SwiftUI <c>.navigationBar</c>.</summary>
+    NavigationBar,
+    /// <summary>SwiftUI <c>.tabBar</c>.</summary>
+    TabBar,
+    /// <summary>SwiftUI <c>.bottomBar</c>.</summary>
+    BottomBar,
+}
+
+/// <summary>
 /// SwiftUI ToolbarTitleDisplayMode. Large exists only on iOS; on macOS it uses Automatic, as Swift
 /// code for macOS cannot use it.
 /// </summary>
@@ -483,6 +531,32 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.Visibility.Automatic => "automatic",
         global::Microsoft.SwiftUI.Next.Elements.Visibility.Visible => "visible",
         global::Microsoft.SwiftUI.Next.Elements.Visibility.Hidden => "hidden",
+        _ => "automatic",
+    };
+
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.KeyboardType value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.KeyboardType.Default => "default",
+        global::Microsoft.SwiftUI.Next.Elements.KeyboardType.AsciiCapable => "asciiCapable",
+        global::Microsoft.SwiftUI.Next.Elements.KeyboardType.NumbersAndPunctuation => "numbersAndPunctuation",
+        global::Microsoft.SwiftUI.Next.Elements.KeyboardType.Url => "url",
+        global::Microsoft.SwiftUI.Next.Elements.KeyboardType.NumberPad => "numberPad",
+        global::Microsoft.SwiftUI.Next.Elements.KeyboardType.PhonePad => "phonePad",
+        global::Microsoft.SwiftUI.Next.Elements.KeyboardType.NamePhonePad => "namePhonePad",
+        global::Microsoft.SwiftUI.Next.Elements.KeyboardType.EmailAddress => "emailAddress",
+        global::Microsoft.SwiftUI.Next.Elements.KeyboardType.DecimalPad => "decimalPad",
+        global::Microsoft.SwiftUI.Next.Elements.KeyboardType.Twitter => "twitter",
+        global::Microsoft.SwiftUI.Next.Elements.KeyboardType.WebSearch => "webSearch",
+        global::Microsoft.SwiftUI.Next.Elements.KeyboardType.AsciiCapableNumberPad => "asciiCapableNumberPad",
+        _ => "default",
+    };
+
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement.Automatic => "automatic",
+        global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement.NavigationBar => "navigationBar",
+        global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement.TabBar => "tabBar",
+        global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement.BottomBar => "bottomBar",
         _ => "automatic",
     };
 
@@ -804,6 +878,16 @@ internal sealed record OpacityModifier(double Opacity) : Modifier
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOpacity(Opacity);
 }
 
+internal sealed record KeyboardTypeModifier(global::Microsoft.SwiftUI.Next.Elements.KeyboardType Type) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModKeyboardType(Type.Spec());
+}
+
+internal sealed record CompositingGroupModifier() : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModCompositingGroup();
+}
+
 internal sealed record OffsetModifier(double X, double Y) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOffset(X, Y);
@@ -872,6 +956,11 @@ internal sealed record NavigationTitleModifier(string Title) : Modifier
 internal sealed record ToolbarTitleDisplayModeModifier(global::Microsoft.SwiftUI.Next.Elements.ToolbarTitleDisplayMode Mode) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModToolbarTitleDisplayMode(Mode.Spec());
+}
+
+internal sealed record ToolbarVisibilityModifier(global::Microsoft.SwiftUI.Next.Elements.Visibility Visibility, global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement Bars) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModToolbarVisibility(Visibility.Spec(), Bars.Spec());
 }
 
 internal sealed record ScrollContentBackgroundModifier(global::Microsoft.SwiftUI.Next.Elements.Visibility Visibility) : Modifier
@@ -1437,6 +1526,31 @@ public static class ElementModifiers
     }
 
     /// <summary>
+    /// Sets the software keyboard for a text field, as SwiftUI .keyboardType(.decimalPad). iOS only; on
+    /// macOS it does nothing.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: keyboardType(_ type: UIKeyboardType).
+    /// </remarks>
+    public static T KeyboardType<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.KeyboardType type) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new KeyboardTypeModifier(type));
+    }
+
+    /// <summary>
+    /// Draws the view and its children as one layer before the modifiers after it (for example Opacity,
+    /// Shadow or BlendMode) apply, as in SwiftUI. Without it, Opacity applies to each child, so
+    /// overlapping children show through each other.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: compositingGroup().
+    /// </remarks>
+    public static T CompositingGroup<T>(this T element) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new CompositingGroupModifier());
+    }
+
+    /// <summary>
     /// Moves the drawing of the view. The layout does not change.
     /// </summary>
     /// <remarks>
@@ -1592,6 +1706,19 @@ public static class ElementModifiers
     public static T ToolbarTitleDisplayMode<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.ToolbarTitleDisplayMode mode) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
         return (T)element.WithModifier(new ToolbarTitleDisplayModeModifier(mode));
+    }
+
+    /// <summary>
+    /// Shows or hides a bar, as SwiftUI .toolbarVisibility(.hidden, for: .tabBar) (the same as
+    /// .toolbar(.hidden, for: .tabBar)). Put it on the content of a tab or a navigation destination;
+    /// the nearest bar of that kind uses it.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: toolbarVisibility(_ visibility: Visibility, for bars: ToolbarPlacement...).
+    /// </remarks>
+    public static T ToolbarVisibility<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.Visibility visibility, global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement @for) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new ToolbarVisibilityModifier(visibility, @for));
     }
 
     /// <summary>

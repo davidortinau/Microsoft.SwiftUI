@@ -173,12 +173,28 @@ internal static class EnvironmentChain
         _ => null,
     };
 
-    /// <summary>Parses a NextEnvironmentReader report: name=value pairs separated by ';'.</summary>
-    internal static Dictionary<string, string> ParseReport(string report) =>
-        report.Split(';', StringSplitOptions.RemoveEmptyEntries)
-            .Select(pair => pair.Split('=', 2))
-            .Where(parts => parts.Length == 2)
-            .ToDictionary(parts => parts[0], parts => parts[1]);
+    /// <summary>
+    /// Parses a NextEnvironmentReader report: name=value pairs separated by ';'. The locale is the last
+    /// pair, and its value is the rest of the report, because a locale identifier can contain ';'
+    /// (for example <c>th_TH@calendar=buddhist;numbers=thai</c>).
+    /// </summary>
+    internal static Dictionary<string, string> ParseReport(string report)
+    {
+        var values = new Dictionary<string, string>();
+        var locale = report.StartsWith("locale=", StringComparison.Ordinal) ? 0 : report.IndexOf(";locale=", StringComparison.Ordinal);
+        if (locale >= 0)
+        {
+            var start = report.IndexOf('=', locale) + 1;
+            values["locale"] = report[start..];
+            report = report[..locale];
+        }
+        foreach (var parts in report.Split(';', StringSplitOptions.RemoveEmptyEntries).Select(pair => pair.Split('=', 2)))
+        {
+            if (parts.Length == 2)
+                values[parts[0]] = parts[1];
+        }
+        return values;
+    }
 }
 
 /// <summary>

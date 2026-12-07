@@ -1583,26 +1583,38 @@ struct NextButtonStyleLabel: View {
 }
 
 /// The host of a C# ButtonStyle. C# builds the body for each state before the render, so no C# code runs
-/// in makeBody. SwiftUI calls makeBody, and the host shows the body for configuration.isPressed and
-/// isEnabled: [normal, pressed, disabled, disabled and pressed].
+/// in makeBody. SwiftUI calls makeBody, and the host shows the body for configuration.role, isPressed and
+/// isEnabled: for each role (none, destructive, cancel) [normal, pressed, disabled, disabled and pressed].
 struct NextButtonStyle: ButtonStyle {
     let bodies: [NXTNode]
 
     func makeBody(configuration: Configuration) -> some View {
-        NextButtonStyleBody(label: AnyView(configuration.label), isPressed: configuration.isPressed, bodies: bodies)
+        let role: Int
+        switch configuration.role {
+        case .some(.destructive): role = 1
+        case .some(.cancel): role = 2
+        default: role = 0
+        }
+        return NextButtonStyleBody(label: AnyView(configuration.label), isPressed: configuration.isPressed, role: role, bodies: bodies)
     }
 }
 
 private struct NextButtonStyleBody: View {
     let label: AnyView
     let isPressed: Bool
+    let role: Int
     let bodies: [NXTNode]
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.nextScrollTargets) private var scrollTargets
 
     var body: some View {
-        let index = (isEnabled ? 0 : 2) + (isPressed ? 1 : 0)
+        let index = role * 4 + (isEnabled ? 0 : 2) + (isPressed ? 1 : 0)
         if bodies.indices.contains(index) {
-            nextRender(bodies[index]).environment(\.nextButtonStyleLabel, label)
+            // The state bodies have different root keys. No scroll .id(key) in a body, so a press keeps
+            // the view identity inside a Scroll too, as a Swift makeBody does. The label keeps its ids.
+            nextRender(bodies[index])
+                .environment(\.nextButtonStyleLabel, AnyView(label.environment(\.nextScrollTargets, scrollTargets)))
+                .environment(\.nextScrollTargets, false)
         }
     }
 }

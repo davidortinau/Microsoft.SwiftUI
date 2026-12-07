@@ -945,9 +945,11 @@
       ],
       "body": [
         "Image(systemName: model.name)",
-        "    .symbolRenderingMode(renderingMode)",
-        "    .font(model.size > 0 ? .system(size: model.size, weight: nextFontWeight(model.weight)) : nil)",
-        "    .foregroundStyle(palette.color(model.colorLight, model.colorDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary))"
+        "    // An unset value applies no modifier, so the symbol inherits the parent font, foreground style and",
+        "    // rendering mode, as a plain Image(systemName:) does (measured, Parity37 test7Symbol).",
+        "    .nextIf(renderingMode != nil) { $0.symbolRenderingMode(renderingMode) }",
+        "    .nextIf(model.size > 0) { $0.font(.system(size: model.size, weight: nextFontWeight(model.weight))) }",
+        "    .nextForeground(palette.color(model.colorLight, model.colorDark, scheme))"
       ],
       "members": [
         "@Environment(\\.colorScheme) private var scheme",
@@ -1208,7 +1210,7 @@
         "} header: {",
         "    if !model.title.isEmpty {",
         "        let header = Text(verbatim: model.title)",
-        "            .font(model.headerSize > 0 ? typography.font(size: model.headerSize, weight: model.headerWeight, heading: model.headerHeading, dynamicType: dynamicType) : nil)",
+        "            .nextIf(model.headerSize > 0) { $0.font(typography.font(size: model.headerSize, weight: model.headerWeight, heading: model.headerHeading, dynamicType: dynamicType)) }",
         "        // No HeaderColor keeps the native header color, as the old bridge Text(node.text).",
         "        if let headerColor { header.foregroundStyle(headerColor) } else { header }",
         "    }",
@@ -3839,6 +3841,97 @@
       ]
     },
     {
+      "name": "KeyboardType",
+      "doc": "SwiftUI UIKeyboardType for keyboardType(_:). iOS only; on macOS the modifier does nothing, as macOS has no software keyboard type.",
+      "cases": [
+        {
+          "name": "default",
+          "swift": ".default"
+        },
+        {
+          "name": "asciiCapable",
+          "swift": ".asciiCapable",
+          "platform": "iOS"
+        },
+        {
+          "name": "numbersAndPunctuation",
+          "swift": ".numbersAndPunctuation",
+          "platform": "iOS"
+        },
+        {
+          "name": "url",
+          "swift": ".URL",
+          "platform": "iOS"
+        },
+        {
+          "name": "numberPad",
+          "swift": ".numberPad",
+          "platform": "iOS"
+        },
+        {
+          "name": "phonePad",
+          "swift": ".phonePad",
+          "platform": "iOS"
+        },
+        {
+          "name": "namePhonePad",
+          "swift": ".namePhonePad",
+          "platform": "iOS"
+        },
+        {
+          "name": "emailAddress",
+          "swift": ".emailAddress",
+          "platform": "iOS"
+        },
+        {
+          "name": "decimalPad",
+          "swift": ".decimalPad",
+          "platform": "iOS"
+        },
+        {
+          "name": "twitter",
+          "swift": ".twitter",
+          "platform": "iOS"
+        },
+        {
+          "name": "webSearch",
+          "swift": ".webSearch",
+          "platform": "iOS"
+        },
+        {
+          "name": "asciiCapableNumberPad",
+          "swift": ".asciiCapableNumberPad",
+          "platform": "iOS"
+        }
+      ]
+    },
+    {
+      "name": "ToolbarPlacement",
+      "doc": "SwiftUI ToolbarPlacement: the bar that toolbarVisibility changes. navigationBar, tabBar and bottomBar are iOS only; on macOS they are automatic.",
+      "swiftType": "ToolbarPlacement",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "navigationBar",
+          "swift": ".navigationBar",
+          "platform": "iOS"
+        },
+        {
+          "name": "tabBar",
+          "swift": ".tabBar",
+          "platform": "iOS"
+        },
+        {
+          "name": "bottomBar",
+          "swift": ".bottomBar",
+          "platform": "iOS"
+        }
+      ]
+    },
+    {
       "name": "ToolbarTitleDisplayMode",
       "doc": "SwiftUI ToolbarTitleDisplayMode. Large exists only on iOS; on macOS it uses Automatic, as Swift code for macOS cannot use it.",
       "swiftType": "ToolbarTitleDisplayMode",
@@ -4720,6 +4813,25 @@
       "body": "content.opacity(opacity)"
     },
     {
+      "name": "keyboardType",
+      "swift": "keyboardType(_ type: UIKeyboardType)",
+      "doc": "Sets the software keyboard for a text field, as SwiftUI .keyboardType(.decimalPad). iOS only; on macOS it does nothing.",
+      "arguments": [
+        {
+          "name": "type",
+          "type": "KeyboardType"
+        }
+      ],
+      "body": "content.nextKeyboardType($type)"
+    },
+    {
+      "name": "compositingGroup",
+      "swift": "compositingGroup()",
+      "doc": "Draws the view and its children as one layer before the modifiers after it (for example Opacity, Shadow or BlendMode) apply, as in SwiftUI. Without it, Opacity applies to each child, so overlapping children show through each other.",
+      "arguments": [],
+      "body": "content.compositingGroup()"
+    },
+    {
       "name": "offset",
       "swift": "offset(x: CGFloat = 0, y: CGFloat = 0)",
       "doc": "Moves the drawing of the view. The layout does not change.",
@@ -4899,6 +5011,23 @@
         }
       ],
       "body": "content.toolbarTitleDisplayMode(mode)"
+    },
+    {
+      "name": "toolbarVisibility",
+      "swift": "toolbarVisibility(_ visibility: Visibility, for bars: ToolbarPlacement...)",
+      "doc": "Shows or hides a bar, as SwiftUI .toolbarVisibility(.hidden, for: .tabBar) (the same as .toolbar(.hidden, for: .tabBar)). Put it on the content of a tab or a navigation destination; the nearest bar of that kind uses it.",
+      "arguments": [
+        {
+          "name": "visibility",
+          "type": "Visibility"
+        },
+        {
+          "name": "bars",
+          "type": "ToolbarPlacement",
+          "label": "for"
+        }
+      ],
+      "body": "content.toolbarVisibility(visibility, for: bars)"
     },
     {
       "name": "scrollContentBackground",

@@ -4453,6 +4453,12 @@ interface NXTFactory
     [Static, Export("modOpacityWithOpacity:")]
     NXTModifier ModOpacity(double opacity);
 
+    [Static, Export("modKeyboardTypeWithType:")]
+    NXTModifier ModKeyboardType(string type);
+
+    [Static, Export("modCompositingGroup")]
+    NXTModifier ModCompositingGroup();
+
     [Static, Export("modOffsetWithX:y:")]
     NXTModifier ModOffset(double x, double y);
 
@@ -4494,6 +4500,9 @@ interface NXTFactory
 
     [Static, Export("modToolbarTitleDisplayModeWithMode:")]
     NXTModifier ModToolbarTitleDisplayMode(string mode);
+
+    [Static, Export("modToolbarVisibilityWithVisibility:bars:")]
+    NXTModifier ModToolbarVisibility(string visibility, string bars);
 
     [Static, Export("modScrollContentBackgroundWithVisibility:")]
     NXTModifier ModScrollContentBackground(string visibility);

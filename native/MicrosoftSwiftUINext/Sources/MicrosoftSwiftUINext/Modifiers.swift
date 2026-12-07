@@ -228,11 +228,18 @@ private func nextShapeView<S: InsettableShape>(_ shape: S, _ kind: Substring, _ 
 }
 
 /// A shape view spec: "fill;<style>;<shape>", "stroke;<lineWidth>;<style>;<shape>" or
-/// "strokeBorder;<lineWidth>;<style>;<shape>".
+/// "strokeBorder;<lineWidth>;<style>;<shape>", or "shadow;<radius>,<x>,<y>;<color>;<shape view>".
 @MainActor
 func nextModShapeView(_ spec: String) -> AnyView {
     let head = spec.split(separator: ";", maxSplits: 1, omittingEmptySubsequences: false)
     guard head.count == 2 else { return AnyView(EmptyView()) }
+    if head[0] == "shadow" {
+        let parts = head[1].split(separator: ";", maxSplits: 2, omittingEmptySubsequences: false).map(String.init)
+        let values = parts.first?.split(separator: ",").compactMap { Double($0) } ?? []
+        guard parts.count == 3, values.count == 3 else { return AnyView(EmptyView()) }
+        let color = parts[1].isEmpty ? Color(.sRGBLinear, white: 0, opacity: 0.33) : nextModColor(parts[1])
+        return AnyView(nextModShapeView(parts[2]).shadow(color: color, radius: values[0], x: values[1], y: values[2]))
+    }
     if head[0] == "fill" {
         let parts = head[1].split(separator: ";", maxSplits: 1, omittingEmptySubsequences: false).map(String.init)
         guard parts.count == 2 else { return AnyView(EmptyView()) }
@@ -286,3 +293,16 @@ func nextModLineHeightValue(_ spec: String) -> AttributedString.LineHeight {
     default: return .normal
     }
 }
+
+// keyboardType(_:) exists only on iOS. On macOS the generated modifier compiles only its first case
+// (.default) and applies no change, as macOS SwiftUI has no keyboardType modifier.
+#if os(iOS)
+extension View {
+    func nextKeyboardType(_ type: UIKeyboardType) -> some View { keyboardType(type) }
+}
+#else
+enum NextNoKeyboardType { case `default` }
+extension View {
+    func nextKeyboardType(_ type: NextNoKeyboardType) -> some View { self }
+}
+#endif

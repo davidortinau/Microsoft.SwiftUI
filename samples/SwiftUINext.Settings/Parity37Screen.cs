@@ -16,8 +16,12 @@ internal sealed class Parity37Screen : Component
     private readonly string _mode;
     private string _size;
     private string _frame;
+    private string _amount = "";
     private bool _long;
     private bool _toggled;
+    private bool _hideBar;
+    private bool _shift;
+    private int _chainTaps;
     private int _taps;
     private int _presses;
     private readonly EnvReader[] _readers;
@@ -61,6 +65,8 @@ internal sealed class Parity37Screen : Component
         "scaled" => ScaledProbe(),
         "btnstyle" => ButtonStyleProbe(),
         "layout" => LayoutProbe(),
+        "extras" => ExtrasProbe(),
+        "symbol" => SymbolProbe(),
         _ => GeometryProbe(),
     };
 
@@ -77,7 +83,10 @@ internal sealed class Parity37Screen : Component
             new Button("b1") { Title = "Tap", Action = () => _taps += 1 }.ButtonStyle(new ProbeStyle(() => _presses += 1)),
             new Button("b2") { Title = "Off", Action = () => _taps += 100 }.Disabled(true).ButtonStyle(new ProbeStyle(() => _presses += 100)),
             new Button("b3") { Title = "Delete", Role = "destructive", Action = () => { } }.ButtonStyle(new ProbeStyle(() => { })),
-            new VStack("b4.stack") { Children = [new Button("b4") { Title = "Inner", Action = () => _taps += 10 }] }
+            new VStack("b4.stack")
+            {
+                Children = [new Button("b4") { Title = "Inner", Action = () => _taps += 10 }, new Button("b5") { Title = "Remove", Role = "destructive", Action = () => { } }],
+            }
                 .ButtonStyle(new ProbeStyle(() => { })),
             new Spacer("native.p37.spacer"),
         ],
@@ -85,6 +94,86 @@ internal sealed class Parity37Screen : Component
 
     private static readonly string[] ChipWords =
         ["Espresso", "Latte", "Flat white", "Mocha", "Cortado", "Ristretto", "Lungo", "Cold brew", "Macchiato", "Pour over"];
+
+    // T1-T2 toolbarVisibility(.hidden, for: .tabBar), C1-C2 compositingGroup, S1-S3 a shadow on a shape view,
+    // on the whole card, and on a composited card. The plain app (-Probe extras) has the same views in Swift.
+    private Element ExtrasProbe() => new Tabs("native.p37.tabs")
+    {
+        Selection = "x.tab.one",
+        Children =
+        [
+            new Tab("x.tab.one")
+            {
+                Title = "One",
+                Symbol = "1.circle",
+                Children = [ExtrasContent().ToolbarVisibility(_hideBar ? Visibility.Hidden : Visibility.Automatic, ToolbarPlacement.TabBar)],
+            },
+            new Tab("x.tab.two") { Title = "Two", Symbol = "2.circle", Children = [new Text("x.two") { Value = "Two" }] },
+        ],
+    };
+
+    private static readonly Color ProbeRed = Color.FromRgb(1, 0, 0);
+    private static readonly Color ProbeBlue = Color.FromRgb(0, 0, 1);
+
+    private static Element Square(string key, Color color) =>
+        new Text(key) { Value = "" }.Frame(width: 60, height: 60).Background(color);
+
+    private static Element Pair(string key) => new HStack(key) { Spacing = -30, Children = [Square(key + ".a", ProbeRed), Square(key + ".b", ProbeBlue)] };
+
+    // Y1-Y3: a Symbol with no color or size inherits the foreground style, font and tint of its parent, as a
+    // plain Image(systemName:) (PlainProbe "symbol" has the same views).
+    private Element SymbolProbe() => new VStack("native.p37")
+    {
+        Alignment = HorizontalAlignment.Leading,
+        Spacing = 8,
+        Children =
+        [
+            new Text("y.1") { Value = "Y1" },
+            new Button("y1.button") { Action = () => { }, Children = [new Symbol("y1.symbol") { Name = "star.fill" }] }
+                .ForegroundStyle(Color.White).Font(Font.Title3).Padding(12).Background(ProbeBlue),
+            new Text("y.2") { Value = "Y2" },
+            new HStack("y2.stack") { Children = [new Symbol("y2.symbol") { Name = "star.fill" }] }
+                .Font(Font.LargeTitle).ForegroundStyle(ProbeRed),
+            new Text("y.3") { Value = "Y3" },
+            new Button("y3.button") { Action = () => { }, Children = [new Symbol("y3.symbol") { Name = "star.fill" }] }.Tint(ProbeRed),
+            new Text("y.end") { Value = "End" },
+        ],
+    }.Padding(16).Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading).Background(Color.FromRgb(0.9, 0.9, 0.9));
+
+    // R1: an app environment value (C# only, not sent to SwiftUI) added before OnTapGesture moves the tap
+    // to a new chain index. A tap must still count after the shift. Next-only regression check.
+    private Element ShiftedTapper()
+    {
+        Element tapper = new Text("r1.taps") { Value = $"chainTaps={_chainTaps}" };
+        if (_shift)
+            tapper = tapper.Environment(Accent, "shifted");
+        return tapper.OnTapGesture(() => _chainTaps += 1);
+    }
+
+    private static Element Card(string key) => new Text(key) { Value = "Card" }.Font(Font.LargeTitle).Bold().Padding(16);
+
+    private Element ExtrasContent() => new VStack("native.p37")
+    {
+        Alignment = HorizontalAlignment.Leading,
+        Spacing = 8,
+        Children =
+        [
+            new Button("x.hide") { Title = "Hide bar", Action = () => _hideBar = !_hideBar },
+            new Text("x.c1") { Value = "C1" },
+            Pair("c1").Opacity(0.5),
+            new Text("x.c2") { Value = "C2" },
+            Pair("c2").CompositingGroup().Opacity(0.5),
+            new Text("x.s1") { Value = "S1" },
+            Card("s1.text").Background(Shape.RoundedRectangle(12).Fill(Color.White).Shadow(0, ProbeRed, 0, 6)),
+            new Text("x.s2") { Value = "S2" },
+            Card("s2.text").Background(Shape.RoundedRectangle(12).Fill(Color.White)).Shadow(0, ProbeRed, 0, 6),
+            new Text("x.s3") { Value = "S3" },
+            Card("s3.text").Background(Shape.RoundedRectangle(12).Fill(Color.White)).CompositingGroup().Shadow(0, ProbeRed, 0, 6),
+            new Text("x.end") { Value = "End" },
+            new TextField("k1") { Placeholder = "Amount", Value = _amount, Changed = v => _amount = v }.KeyboardType(KeyboardType.DecimalPad),
+            new HStack("r1.row") { Spacing = 12, Children = [new Button("r1.shift") { Title = "Shift", Action = () => _shift = !_shift }, ShiftedTapper()] },
+        ],
+    }.Padding(16).Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading).Background(Color.FromRgb(0.9, 0.9, 0.9));
 
     // L1-L4: the same FlowLayout as the plain app (ProbeFlowLayout), 30 chips at widths 320 and 200, and a
     // spacing change (a layout value that is not equal must lay out the chips again).

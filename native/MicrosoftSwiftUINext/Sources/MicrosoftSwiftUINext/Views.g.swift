@@ -906,9 +906,11 @@ private struct NXTSymbolView: View {
     }
     var body: some View {
         Image(systemName: model.name)
-            .symbolRenderingMode(renderingMode)
-            .font(model.size > 0 ? .system(size: model.size, weight: nextFontWeight(model.weight)) : nil)
-            .foregroundStyle(palette.color(model.colorLight, model.colorDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary))
+            // An unset value applies no modifier, so the symbol inherits the parent font, foreground style and
+            // rendering mode, as a plain Image(systemName:) does (measured, Parity37 test7Symbol).
+            .nextIf(renderingMode != nil) { $0.symbolRenderingMode(renderingMode) }
+            .nextIf(model.size > 0) { $0.font(.system(size: model.size, weight: nextFontWeight(model.weight))) }
+            .nextForeground(palette.color(model.colorLight, model.colorDark, scheme))
     }
 }
 
@@ -1469,7 +1471,7 @@ private struct NXTSectionView: View {
         } header: {
             if !model.title.isEmpty {
                 let header = Text(verbatim: model.title)
-                    .font(model.headerSize > 0 ? typography.font(size: model.headerSize, weight: model.headerWeight, heading: model.headerHeading, dynamicType: dynamicType) : nil)
+                    .nextIf(model.headerSize > 0) { $0.font(typography.font(size: model.headerSize, weight: model.headerWeight, heading: model.headerHeading, dynamicType: dynamicType)) }
                 // No HeaderColor keeps the native header color, as the old bridge Text(node.text).
                 if let headerColor { header.foregroundStyle(headerColor) } else { header }
             }
@@ -4879,6 +4881,10 @@ public final class NXTFactory: NSObject {
     public static func modTextCase(textCase: String) -> NXTModifier { NXTModTextCase(textCase: textCase) }
     @objc(modOpacityWithOpacity:)
     public static func modOpacity(opacity: Double) -> NXTModifier { NXTModOpacity(opacity: opacity) }
+    @objc(modKeyboardTypeWithType:)
+    public static func modKeyboardType(type: String) -> NXTModifier { NXTModKeyboardType(type: type) }
+    @objc(modCompositingGroup)
+    public static func modCompositingGroup() -> NXTModifier { NXTModCompositingGroup() }
     @objc(modOffsetWithX:y:)
     public static func modOffset(x: Double, y: Double) -> NXTModifier { NXTModOffset(x: x, y: y) }
     @objc(modZIndexWithValue:)
@@ -4907,6 +4913,8 @@ public final class NXTFactory: NSObject {
     public static func modNavigationTitle(title: String) -> NXTModifier { NXTModNavigationTitle(title: title) }
     @objc(modToolbarTitleDisplayModeWithMode:)
     public static func modToolbarTitleDisplayMode(mode: String) -> NXTModifier { NXTModToolbarTitleDisplayMode(mode: mode) }
+    @objc(modToolbarVisibilityWithVisibility:bars:)
+    public static func modToolbarVisibility(visibility: String, bars: String) -> NXTModifier { NXTModToolbarVisibility(visibility: visibility, bars: bars) }
     @objc(modScrollContentBackgroundWithVisibility:)
     public static func modScrollContentBackground(visibility: String) -> NXTModifier { NXTModScrollContentBackground(visibility: visibility) }
     @objc(modListRowBackgroundWithColor:)
@@ -5116,6 +5124,22 @@ func nextEnumVisibility(_ value: String) -> Visibility {
     case "automatic": return .automatic
     case "visible": return .visible
     case "hidden": return .hidden
+    default: return .automatic
+    }
+}
+
+func nextEnumToolbarPlacement(_ value: String) -> ToolbarPlacement {
+    switch value {
+    case "automatic": return .automatic
+    #if os(iOS)
+    case "navigationBar": return .navigationBar
+    #endif
+    #if os(iOS)
+    case "tabBar": return .tabBar
+    #endif
+    #if os(iOS)
+    case "bottomBar": return .bottomBar
+    #endif
     default: return .automatic
     }
 }
@@ -5783,6 +5807,63 @@ final class NXTModOpacity: NXTModifier {
     }
 }
 
+final class NXTModKeyboardType: NXTModifier {
+    let type: String
+    init(type: String) {
+        self.type = type
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        switch self.type {
+        #if os(iOS)
+        case "asciiCapable": return AnyView(content.nextKeyboardType(.asciiCapable))
+        #endif
+        #if os(iOS)
+        case "numbersAndPunctuation": return AnyView(content.nextKeyboardType(.numbersAndPunctuation))
+        #endif
+        #if os(iOS)
+        case "url": return AnyView(content.nextKeyboardType(.URL))
+        #endif
+        #if os(iOS)
+        case "numberPad": return AnyView(content.nextKeyboardType(.numberPad))
+        #endif
+        #if os(iOS)
+        case "phonePad": return AnyView(content.nextKeyboardType(.phonePad))
+        #endif
+        #if os(iOS)
+        case "namePhonePad": return AnyView(content.nextKeyboardType(.namePhonePad))
+        #endif
+        #if os(iOS)
+        case "emailAddress": return AnyView(content.nextKeyboardType(.emailAddress))
+        #endif
+        #if os(iOS)
+        case "decimalPad": return AnyView(content.nextKeyboardType(.decimalPad))
+        #endif
+        #if os(iOS)
+        case "twitter": return AnyView(content.nextKeyboardType(.twitter))
+        #endif
+        #if os(iOS)
+        case "webSearch": return AnyView(content.nextKeyboardType(.webSearch))
+        #endif
+        #if os(iOS)
+        case "asciiCapableNumberPad": return AnyView(content.nextKeyboardType(.asciiCapableNumberPad))
+        #endif
+        default: return AnyView(content.nextKeyboardType(.default))
+        }
+    }
+}
+
+final class NXTModCompositingGroup: NXTModifier {
+    override init() {
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        return AnyView(content.compositingGroup())
+    }
+}
+
 final class NXTModOffset: NXTModifier {
     let x: Double
     let y: Double
@@ -5980,6 +6061,22 @@ final class NXTModToolbarTitleDisplayMode: NXTModifier {
     override func apply(_ content: AnyView) -> AnyView {
         let mode = nextEnumToolbarTitleDisplayMode(self.mode)
         return AnyView(content.toolbarTitleDisplayMode(mode))
+    }
+}
+
+final class NXTModToolbarVisibility: NXTModifier {
+    let visibility: String
+    let bars: String
+    init(visibility: String, bars: String) {
+        self.visibility = visibility
+        self.bars = bars
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let visibility = nextEnumVisibility(self.visibility)
+        let bars = nextEnumToolbarPlacement(self.bars)
+        return AnyView(content.toolbarVisibility(visibility, for: bars))
     }
 }
 

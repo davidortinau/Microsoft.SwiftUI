@@ -1,7 +1,7 @@
 import SwiftUI
 
 // Plain SwiftUI controls for the Next runtime probes (no bridge, no extra modifiers).
-// -Probe rowtap | ids | idsplain | split | toolbar | toolbarfg | toolbarprimary | hit | seg | spell | tile | listrow | order | tap | geo | env | scaled
+// -Probe rowtap | ids | idsplain | split | toolbar | toolbarfg | toolbarprimary | hit | seg | spell | tile | listrow | order | tap | geo | env | scaled | btnstyle | layout | extras
 @main
 struct PlainProbeApp: App {
     var body: some Scene {
@@ -42,6 +42,8 @@ struct Root: View {
         case "scaled": ScaledProbe()
         case "btnstyle": BtnStyleProbe()
         case "layout": LayoutProbe()
+        case "extras": ExtrasProbe()
+        case "symbol": SymbolProbe()
         default: rowTap
         }
     }
@@ -579,6 +581,7 @@ struct BtnStyleProbe: View {
             Button("Delete", role: .destructive) { }.accessibilityIdentifier("b3").buttonStyle(ProbeStyle { })
             VStack {
                 Button("Inner") { taps += 10 }.accessibilityIdentifier("b4")
+                Button("Remove", role: .destructive) { }.accessibilityIdentifier("b5")
             }
             .buttonStyle(ProbeStyle { })
             Spacer()
@@ -644,5 +647,78 @@ struct LayoutProbe: View {
         }
         .padding(.top, 60)
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+// T1-T2 toolbarVisibility(.hidden, for: .tabBar), C1-C2 compositingGroup, S1-S3 a shadow on a shape view,
+// on the whole card, and on a composited card. Parity37Screen "extras" has the same views in C#.
+struct ExtrasProbe: View {
+    @State private var hideBar = false
+    @State private var amount = ""
+    private let red = Color(.sRGB, red: 1, green: 0, blue: 0)
+    private let blue = Color(.sRGB, red: 0, green: 0, blue: 1)
+
+    var body: some View {
+        TabView(selection: .constant("x.tab.one")) {
+            Tab("One", systemImage: "1.circle", value: "x.tab.one") {
+                content.toolbarVisibility(hideBar ? .hidden : .automatic, for: .tabBar)
+            }
+            .accessibilityIdentifier("x.tab.one")
+            Tab("Two", systemImage: "2.circle", value: "x.tab.two") {
+                Text("Two").accessibilityIdentifier("x.two")
+            }
+            .accessibilityIdentifier("x.tab.two")
+        }
+    }
+
+    private func square(_ color: Color) -> some View { Text("").frame(width: 60, height: 60).background(color) }
+    private func pair() -> some View { HStack(spacing: -30) { square(red); square(blue) } }
+    private func card(_ id: String) -> some View {
+        Text("Card").font(.largeTitle).bold().accessibilityIdentifier(id).padding(16)
+    }
+    private func label(_ text: String, _ id: String) -> some View { Text(text).accessibilityIdentifier(id) }
+
+    private var content: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Button("Hide bar") { hideBar.toggle() }.accessibilityIdentifier("x.hide")
+            label("C1", "x.c1")
+            pair().opacity(0.5)
+            label("C2", "x.c2")
+            pair().compositingGroup().opacity(0.5)
+            label("S1", "x.s1")
+            card("s1.text").background(RoundedRectangle(cornerRadius: 12).fill(.white).shadow(color: red, radius: 0, x: 0, y: 6))
+            label("S2", "x.s2")
+            card("s2.text").background(RoundedRectangle(cornerRadius: 12).fill(.white)).shadow(color: red, radius: 0, x: 0, y: 6)
+            label("S3", "x.s3")
+            card("s3.text").background(RoundedRectangle(cornerRadius: 12).fill(.white)).compositingGroup().shadow(color: red, radius: 0, x: 0, y: 6)
+            label("End", "x.end")
+            TextField("Amount", text: $amount).keyboardType(.decimalPad).accessibilityIdentifier("k1")
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.sRGB, red: 0.9, green: 0.9, blue: 0.9))
+    }
+}
+
+// Y1-Y3: Image(systemName:) with no color or size inherits the parent style. Parity37Screen "symbol" has the
+// same views in C#.
+struct SymbolProbe: View {
+    private let red = Color(.sRGB, red: 1, green: 0, blue: 0)
+    private let blue = Color(.sRGB, red: 0, green: 0, blue: 1)
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Y1").accessibilityIdentifier("y.1")
+            Button { } label: { Image(systemName: "star.fill") }
+                .foregroundStyle(.white).font(.title3).padding(12).background(blue)
+            Text("Y2").accessibilityIdentifier("y.2")
+            HStack { Image(systemName: "star.fill") }.font(.largeTitle).foregroundStyle(red)
+            Text("Y3").accessibilityIdentifier("y.3")
+            Button { } label: { Image(systemName: "star.fill") }.tint(red)
+            Text("End").accessibilityIdentifier("y.end")
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.sRGB, white: 0.9))
     }
 }

@@ -698,7 +698,13 @@ def swift_stored(kind):
 # A null int crosses the transport as nint.MinValue (Int.min in Swift), a null double as NaN.
 NULLABLE_SCALARS = {"double", "int"}
 CSHARP_KEYWORDS = {"in", "out", "ref", "base", "this", "params", "event", "object", "string", "default", "fixed",
-                   "checked", "lock", "operator", "explicit", "implicit", "internal", "is", "as", "new", "null"}
+                   "checked", "lock", "operator", "explicit", "implicit", "internal", "is", "as", "new", "null",
+                   "for", "foreach", "while", "do", "if", "else", "switch", "case", "return", "break", "continue",
+                   "goto", "try", "catch", "finally", "throw", "class", "struct", "interface", "enum", "delegate",
+                   "true", "false", "void", "bool", "byte", "sbyte", "char", "short", "ushort", "int", "uint", "long",
+                   "ulong", "float", "double", "decimal", "public", "private", "protected", "static", "const",
+                   "readonly", "virtual", "override", "abstract", "sealed", "volatile", "extern", "unsafe", "sizeof",
+                   "typeof", "stackalloc", "unchecked", "using", "namespace"}
 
 
 def modifier_class(modifier):

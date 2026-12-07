@@ -157,10 +157,13 @@ public abstract class Component
     protected double ScaledMetric(double value, TextStyle relativeTo = TextStyle.Body) =>
         NativeDefaults.Scale(value, relativeTo, EnvironmentValue(EnvironmentValues.DynamicTypeSize));
 
+    // A built-in key reads the native report when there is one: SwiftUI can change the value between the C#
+    // parent and this component (for example a view that sets the locale). The C# parent value is only the
+    // first guess; a parent change reaches the native view and comes back in the next report.
     private object? Resolve(EnvironmentKey key) =>
-        _inherited.TryGetValue(key, out var value) ? value
-        : key.BuiltIn && _nativeEnvironment is not null && _nativeEnvironment.TryGetValue(key.Name, out var text)
+        key.BuiltIn && _nativeEnvironment is not null && _nativeEnvironment.TryGetValue(key.Name, out var text)
             ? key.ParseNative(text)
+            : _inherited.TryGetValue(key, out var value) ? value
             : key.DefaultObject;
 
     private bool ReadValuesChanged() => _reads.Any(read => !Equals(Resolve(read.Key), read.Value));
@@ -288,8 +291,11 @@ public abstract class Component
         var modifiers = element.Modifiers;
         var slotsChanged = PatchSlots(element, mounted, previous, log, environment);
         // C#-only modifiers (app environment values) are not sent; the chain index stays the C# index.
+        // The native callbacks find their modifier by that index, so a changed index sends the chain again.
+        static IEnumerable<(Modifier, int)> Native(IReadOnlyList<Modifier> chain) =>
+            chain.Select((modifier, index) => (modifier, index)).Where(pair => pair.modifier.IsNative);
         if (!slotsChanged && (previous is null ? !modifiers.Any(modifier => modifier.IsNative)
-                : modifiers.Where(modifier => modifier.IsNative).SequenceEqual(previous.Modifiers.Where(modifier => modifier.IsNative))))
+                : Native(modifiers).SequenceEqual(Native(previous.Modifiers))))
             return;
         var native = modifiers.Select((modifier, index) => (modifier, index)).Where(pair => pair.modifier.IsNative)
             .Select(pair => pair.modifier.ToNative(new ModifierTarget(mounted, pair.index,
