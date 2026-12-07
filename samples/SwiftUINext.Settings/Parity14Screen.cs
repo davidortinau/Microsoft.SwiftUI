@@ -99,6 +99,7 @@ internal sealed class Parity14Screen : Component
                             new Caption("native.p14.status") { Value = $"last={_last} taps={_taps} unread={_unread} checking={(_checking ? 1 : 0)}" },
                             new Button("native.p14.reset")
                             {
+                                Style = "plain",
                                 Action = () => SetState(() => Log("none")),
                                 Children = [new Text("native.p14.reset.title") { Value = "Reset" }],
                             },
@@ -115,9 +116,10 @@ internal sealed class Parity14Screen : Component
                                 Action = () => SetState(() => { _taps++; Log("icon"); }),
                                 Children = [Row("native.p14.iconButton", "doc", "Icon button")],
                             },
-                            // The Next default "plain" style takes the tap only on its label, as SwiftUI .plain does.
+                            // The "plain" style takes the tap only on its label, as SwiftUI .plain does.
                             new Button("native.p14.plainButton")
                             {
+                                Style = "plain",
                                 Action = () => SetState(() => { _taps++; Log("plain"); }),
                                 Children = [new Text("native.p14.plainButton.title") { Value = "Plain button" }],
                             },
@@ -129,11 +131,13 @@ internal sealed class Parity14Screen : Component
                         [
                             new Button("native.p14.unreadAdd")
                             {
+                                Style = "plain",
                                 Action = () => SetState(() => { _unread++; Log("unread:" + _unread); }),
                                 Children = [new Text("native.p14.unreadAdd.title") { Value = "Add notice" }],
                             },
                             new Button("native.p14.unreadClear")
                             {
+                                Style = "plain",
                                 Action = () => SetState(() => { _unread = 0; Log("unread:0"); }),
                                 Children = [new Text("native.p14.unreadClear.title") { Value = "Read all notices" }],
                             },
@@ -151,6 +155,7 @@ internal sealed class Parity14Screen : Component
                             },
                             new Button("native.p14.check")
                             {
+                                Style = "plain",
                                 Action = () => SetState(StartCheck),
                                 Children = [new Text("native.p14.check.title") { Value = "Check slot" }],
                             },

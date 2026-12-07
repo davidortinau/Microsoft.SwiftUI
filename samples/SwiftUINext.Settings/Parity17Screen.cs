@@ -76,8 +76,8 @@ internal sealed class Parity17Screen : Component
         Spacing = spacing,
         Children =
         [
-            new Button($"native.p17.hstack.{name}.a") { Children = [new Caption($"native.p17.hstack.{name}.a.text") { Value = "A" }] },
-            new Button($"native.p17.hstack.{name}.b") { Children = [new Caption($"native.p17.hstack.{name}.b.text") { Value = "B" }] },
+            new Button($"native.p17.hstack.{name}.a") { Style = "plain", Children = [new Caption($"native.p17.hstack.{name}.a.text") { Value = "A" }] },
+            new Button($"native.p17.hstack.{name}.b") { Style = "plain", Children = [new Caption($"native.p17.hstack.{name}.b.text") { Value = "B" }] },
         ],
     };
 
@@ -135,6 +135,7 @@ internal sealed class Parity17Screen : Component
             ControlRow("d", hidden: true, child: false, first: false, flexibleHeight: false),
             new Button("native.p17.reveal")
             {
+                Style = "plain",
                 Action = () => SetState(() => _revealed = true),
                 Children = [new Caption("native.p17.reveal.text") { Value = "Reveal" }],
             },

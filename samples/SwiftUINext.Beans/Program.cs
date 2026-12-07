@@ -97,6 +97,7 @@ internal sealed class BeansScreen : Component
         var id = bean.Id;
         return new Button($"beans.item.{id}")
         {
+            Style = "plain",
             Action = () => OpenBean(id),
             Children =
             [

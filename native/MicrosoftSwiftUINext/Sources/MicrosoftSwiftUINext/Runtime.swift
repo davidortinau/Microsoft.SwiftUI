@@ -512,82 +512,6 @@ extension View {
     #endif
 }
 
-#if os(iOS)
-/// A tap outside a text input ends editing while a page with `dismissKeyboardOnTap` is on screen.
-/// SwiftUI has no tap-outside hook that also sees taps on List rows and buttons, so one window
-/// tap recognizer that does not cancel touches watches all taps. Pages count their appearances.
-@MainActor final class NextKeyboardTap: NSObject, UIGestureRecognizerDelegate {
-    static let shared = NextKeyboardTap()
-    private var users = 0
-    private var recognizer: UITapGestureRecognizer?
-
-    /// Returns true when the call took a count. Call `release()` only after a true result.
-    func retain() -> Bool {
-        if recognizer == nil {
-            let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
-            let window = scenes.first { $0.activationState == .foregroundActive }?.keyWindow
-                ?? scenes.compactMap(\.keyWindow).first
-            guard let window else { return false }
-            let tap = UITapGestureRecognizer(target: self, action: #selector(tapped))
-            tap.cancelsTouchesInView = false
-            tap.delegate = self
-            window.addGestureRecognizer(tap)
-            recognizer = tap
-        }
-        users += 1
-        return true
-    }
-
-    func release() {
-        users -= 1
-        guard users <= 0, let recognizer else { return }
-        users = 0
-        recognizer.view?.removeGestureRecognizer(recognizer)
-        self.recognizer = nil
-    }
-
-    @objc private func tapped() { nextDismissKeyboard() }
-
-    nonisolated func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
-        MainActor.assumeIsolated {
-            var view = touch.view
-            while let current = view {
-                if current is UITextField || current is UITextView { return false }
-                view = current.superview
-            }
-            return true
-        }
-    }
-
-    nonisolated func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
-                                       shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool { true }
-}
-
-/// One recognizer serves the active scene's key window. A second window does not get its own.
-struct NextKeyboardTapModifier: ViewModifier {
-    @State private var counted = false
-    @State private var visible = false
-
-    func body(content: Content) -> some View {
-        content
-            .onAppear {
-                visible = true
-                counted = NextKeyboardTap.shared.retain()
-                // At launch the window can become key after onAppear. Try again on the next turn.
-                if !counted {
-                    DispatchQueue.main.async {
-                        if visible && !counted { counted = NextKeyboardTap.shared.retain() }
-                    }
-                }
-            }
-            .onDisappear {
-                visible = false
-                if counted { NextKeyboardTap.shared.release(); counted = false }
-            }
-    }
-}
-#endif
-
 extension EnvironmentValues {
     @Entry var nextPalette = NextPalette()
     @Entry var nextTypography = NextTypography()
@@ -717,11 +641,6 @@ struct NextBoxModifier: ViewModifier {
     /// A square fill is a background color (the 0.1.x bridge `background(fill)`): it goes under
     /// the bars and the home indicator that the box touches. Rounded fills stay in the safe area.
     var edgeFill = false
-    /// The box takes taps in its whole shape. A layout Surface does not (R8-18): a full-width hit
-    /// shape around a button in a Form row takes the tap at the button's activation point (the row
-    /// center, used by VoiceOver and XCUIElement.tap()), so the button does not run. The 0.1.x
-    /// bridge HStack has no hit shape. Button labels (cards, chips) set their own hit shape.
-    var hitShape = true
     @Environment(\.colorScheme) private var scheme
     @Environment(\.nextPalette) private var palette
 
@@ -749,7 +668,6 @@ struct NextBoxModifier: ViewModifier {
                 shape.strokeBorder(border ?? palette.color(box.borderLight, box.borderDark, scheme) ?? .clear,
                                    lineWidth: max(0, box.borderWidth))
             }
-            .nextIf(hitShape) { $0.contentShape(shape) }
             // MaxWidth with FlexibleWidth: the box is as wide as offered up to MaxWidth, and that
             // box is placed at the alignment in the full width (a centered column).
             .frame(maxWidth: box.maxWidth > 0 && box.flexibleWidth ? .infinity : nil,
@@ -821,8 +739,8 @@ struct NextWidthCapLayout: Layout {
 }
 
 extension View {
-    func nextBox(_ box: NextBoxModel, edgeFill: Bool = false, hitShape: Bool = true) -> some View {
-        modifier(NextBoxModifier(box: box, edgeFill: edgeFill, hitShape: hitShape))
+    func nextBox(_ box: NextBoxModel, edgeFill: Bool = false) -> some View {
+        modifier(NextBoxModifier(box: box, edgeFill: edgeFill))
     }
 }
 
@@ -895,7 +813,6 @@ protocol NextPageModel: AnyObject {
     var tabBarColorScheme: String { get }
     var navigationSubtitle: String { get }
     var searchEnabled: Bool { get }
-    var dismissKeyboardOnTap: Bool { get }
     var scrollDismissesKeyboard: String { get }
     var searchText: String { get set }
     var searchPrompt: String { get }
@@ -1069,7 +986,6 @@ struct NextPageModifier: ViewModifier {
             .nextIf(!page.tabBarColorScheme.isEmpty) { $0.toolbarColorScheme(nextScheme(page.tabBarColorScheme), for: .tabBar) }
             .nextIf(page.searchEnabled) { $0.modifier(NextSearchModifier(page: page)) }
             .nextNavigationSubtitle(page.navigationSubtitle)
-            .nextIf(page.dismissKeyboardOnTap) { $0.modifier(NextKeyboardTapModifier()) }
             .nextIf(!page.scrollDismissesKeyboard.isEmpty) { $0.scrollDismissesKeyboard(nextKeyboardDismissMode(page.scrollDismissesKeyboard)) }
         #else
         content

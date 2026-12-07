@@ -146,6 +146,7 @@ internal sealed class Parity28Screen : Component
     // The SentenceStudio Next ProfileRow shape: a plain button around a name and a language pair.
     private static Element ProfileRow(string id) => new Button(id)
     {
+        Style = "plain",
         Children =
         [
             new HStack(id + ".label")

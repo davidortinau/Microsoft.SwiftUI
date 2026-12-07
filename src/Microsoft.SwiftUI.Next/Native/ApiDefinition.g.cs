@@ -1106,9 +1106,6 @@ interface NXTList
     [Export("searchKeepsToolbar")]
     bool SearchKeepsToolbar { get; set; }
 
-    [Export("dismissKeyboardOnTap")]
-    bool DismissKeyboardOnTap { get; set; }
-
     [Export("scrollDismissesKeyboard")]
     string ScrollDismissesKeyboard { get; set; }
 
@@ -1544,9 +1541,6 @@ interface NXTPage
     [Export("searchKeepsToolbar")]
     bool SearchKeepsToolbar { get; set; }
 
-    [Export("dismissKeyboardOnTap")]
-    bool DismissKeyboardOnTap { get; set; }
-
     [Export("scrollDismissesKeyboard")]
     string ScrollDismissesKeyboard { get; set; }
 
@@ -1714,9 +1708,6 @@ interface NXTForm
 
     [Export("searchKeepsToolbar")]
     bool SearchKeepsToolbar { get; set; }
-
-    [Export("dismissKeyboardOnTap")]
-    bool DismissKeyboardOnTap { get; set; }
 
     [Export("scrollDismissesKeyboard")]
     string ScrollDismissesKeyboard { get; set; }
@@ -3767,9 +3758,6 @@ interface NXTSurface
     [Export("searchKeepsToolbar")]
     bool SearchKeepsToolbar { get; set; }
 
-    [Export("dismissKeyboardOnTap")]
-    bool DismissKeyboardOnTap { get; set; }
-
     [Export("scrollDismissesKeyboard")]
     string ScrollDismissesKeyboard { get; set; }
 
@@ -4099,9 +4087,6 @@ interface NXTScroll
 
     [Export("searchKeepsToolbar")]
     bool SearchKeepsToolbar { get; set; }
-
-    [Export("dismissKeyboardOnTap")]
-    bool DismissKeyboardOnTap { get; set; }
 
     [Export("scrollDismissesKeyboard")]
     string ScrollDismissesKeyboard { get; set; }

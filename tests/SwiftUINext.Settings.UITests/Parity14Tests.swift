@@ -51,7 +51,7 @@ final class Parity14Tests: XCTestCase {
                 XCTAssertTrue(waitFor(2) { self.status(app).hasPrefix("last=\(expected) ") }, "\(id) at x=\(x): \(status(app))")
             }
         }
-        // Style "plain" (the Next default): the label only, as SwiftUI .plain in a Form.
+        // Style "plain" (set on the button): the label only, as SwiftUI .plain in a Form.
         let y = el(app, "native.p14.plainButton").frame.midY
         reset(app)
         tap(app, x: 0.1, y: y)

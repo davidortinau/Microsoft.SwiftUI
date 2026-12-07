@@ -296,9 +296,8 @@ public static class NextDefaults
     public static bool ListThemedTitle => false;
     public static string ListSearchPlacement => "";
     public static bool ListSearchKeepsToolbar => false;
-    public static bool ListDismissKeyboardOnTap => false;
     public static string ListScrollDismissesKeyboard => "";
-    public static string ButtonStyle => "plain";
+    public static string ButtonStyle => "automatic";
     public static string ButtonRole => "";
     public static string ButtonTintLight => "";
     public static string ButtonTintDark => "";
@@ -416,7 +415,6 @@ public static class NextDefaults
     public static bool PageThemedTitle => false;
     public static string PageSearchPlacement => "";
     public static bool PageSearchKeepsToolbar => false;
-    public static bool PageDismissKeyboardOnTap => false;
     public static string PageScrollDismissesKeyboard => "";
     public static string FormTitle => "";
     public static string FormBackgroundLight => "";
@@ -464,7 +462,6 @@ public static class NextDefaults
     public static bool FormThemedTitle => false;
     public static string FormSearchPlacement => "";
     public static bool FormSearchKeepsToolbar => false;
-    public static bool FormDismissKeyboardOnTap => false;
     public static string FormScrollDismissesKeyboard => "";
     public static string SectionTitle => "";
     public static double SectionHeaderSize => 0.0;
@@ -1021,7 +1018,6 @@ public static class NextDefaults
     public static bool SurfaceThemedTitle => false;
     public static string SurfaceSearchPlacement => "";
     public static bool SurfaceSearchKeepsToolbar => false;
-    public static bool SurfaceDismissKeyboardOnTap => false;
     public static string SurfaceScrollDismissesKeyboard => "";
     public static double CircleDiameter => 24.0;
     public static string CircleFillLight => "";
@@ -1109,7 +1105,6 @@ public static class NextDefaults
     public static bool ScrollThemedTitle => false;
     public static string ScrollSearchPlacement => "";
     public static bool ScrollSearchKeepsToolbar => false;
-    public static bool ScrollDismissKeyboardOnTap => false;
     public static string ScrollScrollDismissesKeyboard => "";
     public static string ConfirmationDialogTitle => "";
     public static string ConfirmationDialogMessage => "";
@@ -3219,7 +3214,6 @@ public sealed class List : Element
     public bool ThemedTitle { get; init; } = NextDefaults.ListThemedTitle;
     public string SearchPlacement { get; init; } = NextDefaults.ListSearchPlacement;
     public bool SearchKeepsToolbar { get; init; } = NextDefaults.ListSearchKeepsToolbar;
-    public bool DismissKeyboardOnTap { get; init; } = NextDefaults.ListDismissKeyboardOnTap;
     public string ScrollDismissesKeyboard { get; init; } = NextDefaults.ListScrollDismissesKeyboard;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -3464,11 +3458,6 @@ public sealed class List : Element
         {
             native.SearchKeepsToolbar = SearchKeepsToolbar;
             changed.Add("searchKeepsToolbar");
-        }
-        if (old is null || old.DismissKeyboardOnTap != DismissKeyboardOnTap)
-        {
-            native.DismissKeyboardOnTap = DismissKeyboardOnTap;
-            changed.Add("dismissKeyboardOnTap");
         }
         if (old is null || old.ScrollDismissesKeyboard != ScrollDismissesKeyboard)
         {
@@ -4063,7 +4052,6 @@ public sealed class Page : Element
     public bool ThemedTitle { get; init; } = NextDefaults.PageThemedTitle;
     public string SearchPlacement { get; init; } = NextDefaults.PageSearchPlacement;
     public bool SearchKeepsToolbar { get; init; } = NextDefaults.PageSearchKeepsToolbar;
-    public bool DismissKeyboardOnTap { get; init; } = NextDefaults.PageDismissKeyboardOnTap;
     public string ScrollDismissesKeyboard { get; init; } = NextDefaults.PageScrollDismissesKeyboard;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -4309,11 +4297,6 @@ public sealed class Page : Element
             native.SearchKeepsToolbar = SearchKeepsToolbar;
             changed.Add("searchKeepsToolbar");
         }
-        if (old is null || old.DismissKeyboardOnTap != DismissKeyboardOnTap)
-        {
-            native.DismissKeyboardOnTap = DismissKeyboardOnTap;
-            changed.Add("dismissKeyboardOnTap");
-        }
         if (old is null || old.ScrollDismissesKeyboard != ScrollDismissesKeyboard)
         {
             native.ScrollDismissesKeyboard = ScrollDismissesKeyboard;
@@ -4384,7 +4367,6 @@ public sealed class Form : Element
     public bool ThemedTitle { get; init; } = NextDefaults.FormThemedTitle;
     public string SearchPlacement { get; init; } = NextDefaults.FormSearchPlacement;
     public bool SearchKeepsToolbar { get; init; } = NextDefaults.FormSearchKeepsToolbar;
-    public bool DismissKeyboardOnTap { get; init; } = NextDefaults.FormDismissKeyboardOnTap;
     public string ScrollDismissesKeyboard { get; init; } = NextDefaults.FormScrollDismissesKeyboard;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -4639,11 +4621,6 @@ public sealed class Form : Element
         {
             native.SearchKeepsToolbar = SearchKeepsToolbar;
             changed.Add("searchKeepsToolbar");
-        }
-        if (old is null || old.DismissKeyboardOnTap != DismissKeyboardOnTap)
-        {
-            native.DismissKeyboardOnTap = DismissKeyboardOnTap;
-            changed.Add("dismissKeyboardOnTap");
         }
         if (old is null || old.ScrollDismissesKeyboard != ScrollDismissesKeyboard)
         {
@@ -8338,7 +8315,6 @@ public sealed class Surface : Element
     public bool ThemedTitle { get; init; } = NextDefaults.SurfaceThemedTitle;
     public string SearchPlacement { get; init; } = NextDefaults.SurfaceSearchPlacement;
     public bool SearchKeepsToolbar { get; init; } = NextDefaults.SurfaceSearchKeepsToolbar;
-    public bool DismissKeyboardOnTap { get; init; } = NextDefaults.SurfaceDismissKeyboardOnTap;
     public string ScrollDismissesKeyboard { get; init; } = NextDefaults.SurfaceScrollDismissesKeyboard;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -8663,11 +8639,6 @@ public sealed class Surface : Element
         {
             native.SearchKeepsToolbar = SearchKeepsToolbar;
             changed.Add("searchKeepsToolbar");
-        }
-        if (old is null || old.DismissKeyboardOnTap != DismissKeyboardOnTap)
-        {
-            native.DismissKeyboardOnTap = DismissKeyboardOnTap;
-            changed.Add("dismissKeyboardOnTap");
         }
         if (old is null || old.ScrollDismissesKeyboard != ScrollDismissesKeyboard)
         {
@@ -9054,7 +9025,6 @@ public sealed class Scroll : Element
     public bool ThemedTitle { get; init; } = NextDefaults.ScrollThemedTitle;
     public string SearchPlacement { get; init; } = NextDefaults.ScrollSearchPlacement;
     public bool SearchKeepsToolbar { get; init; } = NextDefaults.ScrollSearchKeepsToolbar;
-    public bool DismissKeyboardOnTap { get; init; } = NextDefaults.ScrollDismissKeyboardOnTap;
     public string ScrollDismissesKeyboard { get; init; } = NextDefaults.ScrollScrollDismissesKeyboard;
     public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
@@ -9299,11 +9269,6 @@ public sealed class Scroll : Element
         {
             native.SearchKeepsToolbar = SearchKeepsToolbar;
             changed.Add("searchKeepsToolbar");
-        }
-        if (old is null || old.DismissKeyboardOnTap != DismissKeyboardOnTap)
-        {
-            native.DismissKeyboardOnTap = DismissKeyboardOnTap;
-            changed.Add("dismissKeyboardOnTap");
         }
         if (old is null || old.ScrollDismissesKeyboard != ScrollDismissesKeyboard)
         {

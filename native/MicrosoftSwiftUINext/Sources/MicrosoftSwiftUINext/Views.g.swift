@@ -209,7 +209,6 @@ private struct NXTMapView: View {
                 .frame(width: 96, height: 44)
                 .foregroundStyle(.white)
                 .background(model.selectedId == item.pin.identifier ? Color.red : Color.brown, in: Capsule())
-                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(model.key + ".pin." + item.pin.identifier)
@@ -232,7 +231,6 @@ private struct NXTMapView: View {
                         pinButton(item)
                     }
                 }
-                .contentShape(Rectangle())
                 .clipped()
                 .onAppear { project(proxy) }
                 .onChange(of: model.pins) { project(proxy) }
@@ -903,7 +901,6 @@ public final class NXTList: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var themedTitle: Bool = false
     @objc public var searchPlacement: String = ""
     @objc public var searchKeepsToolbar: Bool = false
-    @objc public var dismissKeyboardOnTap: Bool = false
     @objc public var scrollDismissesKeyboard: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
@@ -996,7 +993,7 @@ private struct NXTListView: View {
 @objc(NXTButton)
 @Observable
 public final class NXTButton: NXTNode, NextCommonModel, NextBoxModel, NextButtonBoxModel {
-    @objc public var style: String = "plain"
+    @objc public var style: String = "automatic"
     @objc public var role: String = ""
     @objc public var tintLight: String = ""
     @objc public var tintDark: String = ""
@@ -1121,7 +1118,6 @@ private struct NXTButtonView: View {
         } label: {
             ForEach(model.children, id: \.key) { child in
                 nextRender(child)
-                    .contentShape(Rectangle())
             }
         }
         .nextButtonStyle(model.style, box: model)
@@ -1282,7 +1278,6 @@ public final class NXTPage: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var themedTitle: Bool = false
     @objc public var searchPlacement: String = ""
     @objc public var searchKeepsToolbar: Bool = false
-    @objc public var dismissKeyboardOnTap: Bool = false
     @objc public var scrollDismissesKeyboard: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
@@ -1415,7 +1410,6 @@ public final class NXTForm: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var themedTitle: Bool = false
     @objc public var searchPlacement: String = ""
     @objc public var searchKeepsToolbar: Bool = false
-    @objc public var dismissKeyboardOnTap: Bool = false
     @objc public var scrollDismissesKeyboard: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
@@ -2928,9 +2922,8 @@ private struct NXTByteImageView: View {
         .frame(width: model.width > 0 ? model.width : nil, height: model.height > 0 ? model.height : nil)
         .frame(maxWidth: model.width > 0 ? nil : .infinity)
         .clipShape(RoundedRectangle(cornerRadius: model.cornerRadius))
-        .contentShape(Rectangle())
-        .gesture(zoom, including: model.zoomable ? .all : .subviews)
-        .onTapGesture(count: 2) { if model.zoomable { withAnimation { reset() } } }
+        // Zoomable adds the zoom gestures. Without it the image has no gestures, as a plain Image.
+        .nextIf(model.zoomable) { $0.gesture(zoom).onTapGesture(count: 2) { withAnimation { reset() } } }
         .onChange(of: model.data) { reset() }
         .accessibilityElement(children: .ignore)
         .accessibilityAddTraits(.isImage)
@@ -3494,7 +3487,6 @@ public final class NXTSurface: NXTNode, NextCommonModel, NextBoxModel, NextPageM
     @objc public var themedTitle: Bool = false
     @objc public var searchPlacement: String = ""
     @objc public var searchKeepsToolbar: Bool = false
-    @objc public var dismissKeyboardOnTap: Bool = false
     @objc public var scrollDismissesKeyboard: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
@@ -3577,8 +3569,7 @@ private struct NXTSurfaceView: View {
         }
         // An untitled square Surface fill is a background color: it goes under the bars and the home
         // indicator it touches. A titled Surface uses the page fill below, so the fill is drawn once.
-        // Only a double-tap Surface takes taps in its whole box; other Surfaces do not take the tap at a button's activation point (R8-18).
-        .nextBox(model, edgeFill: model.title.isEmpty, hitShape: model.doubleTapEnabled)
+        .nextBox(model, edgeFill: model.title.isEmpty)
         // A titled Surface is a page: its fill goes under the navigation bar and the home indicator.
         .modifier(NextPageFillModifier(box: model, active: !model.title.isEmpty))
         // A titled Surface is a page that does not scroll (VStack { ... }.navigationTitle), so
@@ -3820,7 +3811,6 @@ public final class NXTScroll: NXTNode, NextCommonModel, NextPageModel {
     @objc public var themedTitle: Bool = false
     @objc public var searchPlacement: String = ""
     @objc public var searchKeepsToolbar: Bool = false
-    @objc public var dismissKeyboardOnTap: Bool = false
     @objc public var scrollDismissesKeyboard: String = ""
     @ObservationIgnored var swipeSelected: ((String) -> Void)?
     @objc(setSwipeSelected:)
@@ -4994,14 +4984,12 @@ public final class NXTBlockingOverlay: NXTNode, NextCommonModel {
 private struct NXTBlockingOverlayView: View {
     let model: NXTBlockingOverlay
     // The content stays in place but takes no touches and is hidden from VoiceOver while the
-    // overlay shows. A tap on the scrim does nothing: only C# (or the Cancel button) ends the wait.
+    // overlay shows (allowsHitTesting). A tap on the scrim does nothing: only C# (or the Cancel button) ends the wait.
     @ViewBuilder private var card: some View {
         if model.isPresented {
             ZStack {
                 Color.black.opacity(min(max(model.scrimOpacity, 0), 1))
                     .ignoresSafeArea()
-                    .contentShape(Rectangle())
-                    .onTapGesture {}
                     .accessibilityHidden(true)
                 VStack(spacing: 12) {
                     ProgressView()

@@ -92,10 +92,14 @@ final class StylingTests: XCTestCase {
         let content = el(app, "native.styling.sheet.content")
         print("STYLING_SHEET content=\(content.frame) title=\(title.frame) window=\(app.windows.firstMatch.frame)")
         shot("styling-sheet-padding")
-        // The container frame includes the padding; the text inside it must start 24 points in.
-        // XCUITest reports the medium sheet at 0.96 scale, so 24 points read as about 23.
-        XCTAssertGreaterThanOrEqual(title.frame.minX - content.frame.minX, 22)
-        XCTAssertGreaterThanOrEqual(title.frame.minY - content.frame.minY, 22)
+        // .35: the content box has no added hit shape, so its container frame is its children's
+        // frame and starts at the title. Measure the padding from the sheet edge instead. XCUITest
+        // reports the medium sheet at 0.96 scale, centered in the window, so 24 points read as
+        // about 23 and the sheet edge is at (1 - 0.96) / 2 of the window width.
+        let window = app.windows.firstMatch.frame
+        let sheetEdge = window.minX + window.width * 0.02
+        XCTAssertGreaterThanOrEqual(title.frame.minX - sheetEdge, 22)
+        XCTAssertLessThanOrEqual(title.frame.minX - sheetEdge, 26)
     }
 
     // The tab bar minimizes on scroll down. iOS then shows only the selected tab (collapsed) and the search

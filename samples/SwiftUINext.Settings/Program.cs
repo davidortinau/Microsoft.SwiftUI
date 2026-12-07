@@ -150,6 +150,14 @@ public static class Program
             GC.KeepAlive(p28);
             return;
         }
+        // -NextScreen p29hit shows the .35 hit-test probes (no added hit shapes).
+        if (screen15 is "p29hit" or "p29seg" or "p29spell")
+        {
+            var p29 = new Parity29Screen(screen15.Substring(3));
+            NextApplication.Run(p29.Root);
+            GC.KeepAlive(p29);
+            return;
+        }
         // -NextScreen p27rowtap shows a main button in its own Form row (R8-18); p27list is the List control.
         if (screen15 is "p27rowtap" or "p27list")
         {
@@ -239,6 +247,7 @@ internal sealed partial class SettingsScreen : Component
                 [
                     new Button("native.settings.quiz.open")
                     {
+                        Style = "plain",
                         Action = Open,
                         Children = [new HStack("native.settings.quiz.open.row") { Children = [new Text("native.settings.quiz.open.title") { Value = "Voice & Quiz" }, new Spacer("native.settings.quiz.open.spacer"), new Symbol("native.settings.quiz.open.chevron") { Name = "chevron.right" }] }],
                     },

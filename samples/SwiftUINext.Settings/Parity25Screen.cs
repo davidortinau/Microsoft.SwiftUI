@@ -153,6 +153,7 @@ internal sealed class Parity25Screen : Component
                         [
                             new Button("native.p25.library.vocabulary")
                             {
+                                Style = "plain",
                                 Action = () => SetState(() => { _libraryLevels = 1; Log("open:vocabulary"); }),
                                 Children = [new Text("native.p25.library.vocabulary.title") { Value = "Vocabulary" }],
                             },
@@ -184,6 +185,7 @@ internal sealed class Parity25Screen : Component
                             {
                                 Children = Enumerable.Range(1, 40).Select(i => (Element)new Button("native.p25.vocab.word." + i)
                                 {
+                                    Style = "plain",
                                     Action = () => SetState(() => { _libraryLevels = 2; Log("open:word" + i); }),
                                     Children = [new Text("native.p25.vocab.word." + i + ".title") { Value = $"단어 {i}" }],
                                 }).ToArray(),

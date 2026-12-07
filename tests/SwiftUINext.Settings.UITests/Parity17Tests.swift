@@ -109,8 +109,13 @@ final class Parity17Tests: XCTestCase {
         print("P17_A11Y after tile0=\(tile.frame) tile1=\(tile1.frame)")
         XCTAssertLessThan(tile1.frame.width, half, "tile1: \(tile1.frame)")
         XCTAssertLessThan(tile.frame.width, half, "after: \(tile.frame)")
+        // .35: the box has no added hit shape, so the empty center of this clear tile does not
+        // press it. Plain SwiftUI (PlainProbe test7TileCenterTap, the same ButtonStyle composition)
+        // also gives taps=0 at the center (measured). Tap the leading label text instead.
         tile1.tap()
-        XCTAssertEqual(el(app, "native.p17.status").label, "taps=1", "a tap on tile1 hits tile1")
+        XCTAssertEqual(el(app, "native.p17.status").label, "taps=0", "the empty center does not press the tile, as in plain SwiftUI")
+        tile1.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5)).withOffset(CGVector(dx: 16, dy: 0)).tap()
+        XCTAssertEqual(el(app, "native.p17.status").label, "taps=1", "a tap on the tile1 label hits tile1")
         shot("p17-a11y-after")
     }
 

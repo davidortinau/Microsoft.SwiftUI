@@ -97,11 +97,13 @@ internal sealed class Parity11Screen : Component
                     new Text("native.p11.preview") { Value = _preview },
                     new Button("native.p11.choose")
                     {
+                        Style = "plain",
                         Action = () => SetState(() => { _multiple = false; _importerOpen = true; Log("open:one"); }),
                         Children = [Row("native.p11.choose", "doc", "Choose File")],
                     },
                     new Button("native.p11.chooseMany")
                     {
+                        Style = "plain",
                         Action = () => SetState(() => { _multiple = true; _importerOpen = true; Log("open:many"); }),
                         Children = [Row("native.p11.chooseMany", "doc.on.doc", "Choose Files")],
                     },

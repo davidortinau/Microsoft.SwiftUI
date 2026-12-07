@@ -184,16 +184,16 @@ final class Parity10Tests: XCTestCase {
         XCTAssertTrue(el(app, "native.p10.detail.photo").exists)
         shot("p10-detail-spinner-photo")
 
-        // A tap outside the field closes the keyboard.
+        // A tap on text outside the field keeps the keyboard, as in plain SwiftUI (PLAIN_KB).
         let answer = el(app, "native.p10.detail.answer")
         answer.tap()
         let keyboard = app.keyboards.firstMatch
         XCTAssertTrue(keyboard.waitForExistence(timeout: 5))
         el(app, "native.p10.detail.line.2").tap()
-        XCTAssertTrue(waitFor(3) { !keyboard.exists }, "a tap outside the field closes the keyboard")
+        Thread.sleep(forTimeInterval: 1)
+        print("P10_KB_OUTSIDE keyboard=\(keyboard.exists)")
+        XCTAssertTrue(keyboard.exists, "no added recognizer: a tap outside the field keeps the keyboard")
         // Return runs Submitted (the source grades on Return).
-        answer.tap()
-        XCTAssertTrue(keyboard.waitForExistence(timeout: 5))
         for key in ["h", "i", "\n"] {
             let button = key == "\n" ? keyboard.buttons["return"]
                 : (keyboard.keys[key].exists ? keyboard.keys[key] : keyboard.keys[key.uppercased()])

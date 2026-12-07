@@ -141,6 +141,7 @@ internal sealed class Parity10Screen : Component
                     [
                         .. visible.Select(p => (Element)new Button("native.p10.pair." + p.Id)
                         {
+                            Style = "plain",
                             AccessibilityText = p.Label,
                             Action = () => SetState(() => Log("open:" + p.Id)),
                             SwipeActions =
@@ -228,6 +229,7 @@ internal sealed class Parity10Screen : Component
                     },
                     new Button("native.p10.reading.word")
                     {
+                        Style = "plain",
                         AccessibilityText = "사과",
                         DoubleTapEnabled = true,
                         DoubleTapActionName = "Look up word",
@@ -245,14 +247,13 @@ internal sealed class Parity10Screen : Component
     };
 
     // SceneComponent: a pushed activity page without the tab bar, a Grade row with a spinner,
-    // a rounded-rectangle Choose Photo button, Return that grades, and a tap outside that closes
-    // the keyboard.
+    // a rounded-rectangle Choose Photo button and Return that grades. A tap outside the field
+    // does not close the keyboard, as in plain SwiftUI (.35: no added keyboard tap recognizer).
     private Element DetailPage() => new Scroll("native.p10.detail")
     {
         Title = "Scene",
         TitleDisplayMode = "inline",
         TabBarHidden = true,
-        DismissKeyboardOnTap = true,
         Children =
         [
             new Caption("native.p10.detail.status") { Value = $"last={_last}" },

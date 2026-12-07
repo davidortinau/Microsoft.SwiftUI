@@ -140,6 +140,7 @@ internal sealed class ShellScreen : Component
                     // The visibility button is separate from the field and stays usable while signing in.
                     new Button("native.signin.password.toggle")
                     {
+                        Style = "plain",
                         Action = () => _showPassword = !_showPassword,
                         Children = [new Symbol("native.signin.password.toggle.icon") { Name = _showPassword ? "eye.slash" : "eye" }],
                     },
@@ -270,7 +271,7 @@ internal sealed class ShellScreen : Component
             rows.Add(StudyOpen(level + 1));
         rows.Add(new Toggle($"native.study.lesson{level}.block") { Title = T("Study.BlockBack"), IsOn = _blockBack, Changed = value => _blockBack = value });
         rows.Add(new Toggle($"native.study.lesson{level}.hide") { Title = T("Study.HideBack"), IsOn = _hideBack, Changed = value => _hideBack = value });
-        rows.Add(new Button($"native.study.lesson{level}.home") { Action = () => { _studyDepth = 0; _studyNotice = null; }, Children = [new Text($"native.study.lesson{level}.home.title") { Value = T("Study.Home") }] });
+        rows.Add(new Button($"native.study.lesson{level}.home") { Style = "plain", Action = () => { _studyDepth = 0; _studyNotice = null; }, Children = [new Text($"native.study.lesson{level}.home.title") { Value = T("Study.Home") }] });
         if (_studyNotice is { } notice && level == _studyDepth)
             rows.Add(new Caption($"native.study.lesson{level}.notice") { Value = notice });
         return new Page($"native.study.lesson{level}") { Title = F("Study.Lesson", level), Children = rows.ToArray() };
@@ -314,6 +315,7 @@ internal sealed class ShellScreen : Component
                 Title = collection.Name,
                 Children = collection.Resources.Select((name, i) => (Element)new Button($"native.library.resource.{collection.Id}{i}")
                 {
+                    Style = "plain",
                     Action = () => { _resource = name; _vocabulary = false; _libraryColumn = "detail"; },
                     Children = [new Text($"native.library.resource.{collection.Id}{i}.title") { Value = name }],
                 }).ToArray(),
@@ -328,6 +330,7 @@ internal sealed class ShellScreen : Component
                     new Text("native.library.detail.name") { Value = _resource },
                     new Button("native.library.detail.vocab")
                     {
+                        Style = "plain",
                         Action = () => _vocabulary = true,
                         Children = [new Text("native.library.detail.vocab.title") { Value = T("Library.Vocabulary") }],
                     },
@@ -349,6 +352,7 @@ internal sealed class ShellScreen : Component
                     Title = T("Library.Collections"),
                     Children = Collections.Select(c => (Element)new Button($"native.library.collection.{c.Id}")
                     {
+                        Style = "plain",
                         Action = () => { _collection = c.Id; _resource = null; _vocabulary = false; _libraryColumn = "content"; },
                         Children = [new Text($"native.library.collection.{c.Id}.title") { Value = c.Name }],
                     }).ToArray(),
