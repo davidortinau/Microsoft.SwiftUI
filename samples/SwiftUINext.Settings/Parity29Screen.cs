@@ -6,6 +6,7 @@ namespace SwiftUINext.Settings;
 // -NextScreen p29hit: the .35 purity batch. Next adds no hit shapes that plain SwiftUI does not
 // have. The plain SwiftUI probe app (PlainProbe, -Probe hit) has the same composition, and the test
 // taps the same spots in both.
+// The double tap is the last chain modifier (after padding, frame and background), as in the probe.
 // A padded VStack with a fill and a double tap: a double tap on the padded fill counts (the fill is drawn).
 // A padded VStack with no fill and a double tap: a double tap on the empty padding counts (+10), as in
 // plain SwiftUI (PLAIN_HIT surf.clear: a padded VStack with no background and the same gesture).
@@ -128,25 +129,23 @@ internal sealed class Parity29Screen : Component
             {
                 Alignment = HorizontalAlignment.Leading,
                 Spacing = 0,
-                DoubleTapEnabled = true,
-                DoubleTapped = _ => Add(1),
                 Children = [new Text("native.p29.surf.fill.text") { Value = "Filled" }],
             }
             .Padding(24)
             .Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading)
             .Background(Shape.RoundedRectangle(12).Fill(Color.FromHex("#CCE0FF")))
+            .OnTapGesture(count: 2, () => Add(1))
             .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
             .AccessibilityIdentifier("native.p29.surf.fill"),
             new VStack("native.p29.surf.clear")
             {
                 Alignment = HorizontalAlignment.Leading,
                 Spacing = 0,
-                DoubleTapEnabled = true,
-                DoubleTapped = _ => Add(10),
                 Children = [new Text("native.p29.surf.clear.text") { Value = "Clear" }],
             }
             .Padding(24)
             .Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading)
+            .OnTapGesture(count: 2, () => Add(10))
             .AccessibilityElement(children: AccessibilityChildBehavior.Contain)
             .AccessibilityIdentifier("native.p29.surf.clear"),
             new Button("native.p29.gap")

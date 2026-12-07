@@ -154,9 +154,9 @@ struct Root: View {
             .frame(maxWidth: .infinity)
         if let fill {
             box.background { RoundedRectangle(cornerRadius: 12).fill(fill) }
-                .highPriorityGesture(TapGesture(count: 2).onEnded { taps += value })
+                .onTapGesture(count: 2) { taps += value }
         } else {
-            box.highPriorityGesture(TapGesture(count: 2).onEnded { taps += value })
+            box.onTapGesture(count: 2) { taps += value }
         }
     }
     func gap(_ id: String, _ value: Int) -> some View {
