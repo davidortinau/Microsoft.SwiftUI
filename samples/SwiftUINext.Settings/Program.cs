@@ -141,10 +141,10 @@ public static class Program
             GC.KeepAlive(p26);
             return;
         }
-        // -NextScreen p27rowtap shows a main button in its own Form row (R8-18).
-        if (screen15 is "p27rowtap")
+        // -NextScreen p27rowtap shows a main button in its own Form row (R8-18); p27list is the List control.
+        if (screen15 is "p27rowtap" or "p27list")
         {
-            var p27 = new Parity27Screen();
+            var p27 = new Parity27Screen(screen15 == "p27list");
             NextApplication.Run(p27.Root);
             GC.KeepAlive(p27);
             return;

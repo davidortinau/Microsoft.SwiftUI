@@ -986,6 +986,7 @@ private struct NXTListView: View {
         .environment(\.nextRowInsets, rowInsets)
         .nextSectionSpacing(model.sectionSpacing)
         .nextPage(model)
+        .environment(\.nextFormRows, false)
     }
 }
 
@@ -1359,6 +1360,7 @@ private struct NXTPageView: View {
         .environment(\.nextRowBackground, rowColor)
         .environment(\.nextRowSeparator, model.rowSeparator)
         .nextPage(model, title: model.title)
+        .environment(\.nextFormRows, false)
     }
 }
 
@@ -1506,6 +1508,8 @@ private struct NXTFormView: View {
         .environment(\.nextRowInsets, rowInsets)
         .nextSectionSpacing(model.sectionSpacing)
         .nextPage(model, title: model.title)
+        // R8-18: only a Form row presses its only button on a tap anywhere in the row.
+        .environment(\.nextFormRows, true)
     }
 }
 

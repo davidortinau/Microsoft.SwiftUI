@@ -1212,7 +1212,8 @@
         ".environment(\\.nextRowSeparator, model.rowSeparator)",
         ".environment(\\.nextRowInsets, rowInsets)",
         ".nextSectionSpacing(model.sectionSpacing)",
-        ".nextPage(model)"
+        ".nextPage(model)",
+        ".environment(\\.nextFormRows, false)"
       ],
       "groups": [
         "rows",
@@ -1372,7 +1373,8 @@
         ".nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))",
         ".environment(\\.nextRowBackground, rowColor)",
         ".environment(\\.nextRowSeparator, model.rowSeparator)",
-        ".nextPage(model, title: model.title)"
+        ".nextPage(model, title: model.title)",
+        ".environment(\\.nextFormRows, false)"
       ],
       "groups": [
         "rows",
@@ -1433,7 +1435,9 @@
         ".environment(\\.nextRowSeparator, model.rowSeparator)",
         ".environment(\\.nextRowInsets, rowInsets)",
         ".nextSectionSpacing(model.sectionSpacing)",
-        ".nextPage(model, title: model.title)"
+        ".nextPage(model, title: model.title)",
+        "// R8-18: only a Form row presses its only button on a tap anywhere in the row.",
+        ".environment(\\.nextFormRows, true)"
       ],
       "groups": [
         "rows",
