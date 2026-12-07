@@ -143,22 +143,6 @@ internal sealed class Parity10Screen : Component
                         {
                             AccessibilityText = p.Label,
                             Action = () => SetState(() => Log("open:" + p.Id)),
-                            SwipeActions =
-                            [
-                                new SwipeAction
-                                {
-                                    Identifier = "delete", Title = "Delete", Symbol = "trash",
-                                    TintLight = "#DC3545", TintDark = "#DC3545",
-                                    AccessibilityText = "Delete " + p.Label,
-                                    AutomationId = "native.p10.pair." + p.Id + ".delete",
-                                },
-                            ],
-                            SwipeSelected = id => SetState(() =>
-                            {
-                                _deleted = [.. _deleted, p.Id];
-                                _toast = true;
-                                Log($"swipe:{p.Id}:{id}");
-                            }),
                             // Two lines, as the SentenceStudio PairRow: the pair and its contrast.
                             Children =
                             [
@@ -173,7 +157,23 @@ internal sealed class Parity10Screen : Component
                                     ],
                                 },
                             ],
-                        }.ButtonStyle(PrimitiveButtonStyle.Plain)),
+                        }
+                        .ButtonStyle(PrimitiveButtonStyle.Plain)
+                        // As in Swift, .swipeActions comes after .buttonStyle(.plain): the plain
+                        // style then does not reach the action buttons.
+                        .SwipeActions(
+                            new Button("native.p10.pair." + p.Id + ".delete")
+                            {
+                                Title = "Delete",
+                                SystemImage = "trash",
+                                AccessibilityText = "Delete " + p.Label,
+                                Action = () => SetState(() =>
+                                {
+                                    _deleted = [.. _deleted, p.Id];
+                                    _toast = true;
+                                    Log($"swipe:{p.Id}:delete");
+                                }),
+                            }.Tint(Color.FromHex("#DC3545")))),
                     ],
                 },
             ],

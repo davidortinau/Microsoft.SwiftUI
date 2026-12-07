@@ -1,7 +1,7 @@
 import SwiftUI
 
 // Plain SwiftUI controls for the Next runtime probes (no bridge, no extra modifiers).
-// -Probe rowtap | ids | idsplain | split | toolbar | toolbarfg | toolbarprimary | hit | seg | spell | tile | listrow | order | tap
+// -Probe rowtap | ids | idsplain | split | toolbar | toolbarfg | toolbarprimary | hit | seg | spell | tile | listrow | order | tap | geo
 @main
 struct PlainProbeApp: App {
     var body: some Scene {
@@ -37,6 +37,7 @@ struct Root: View {
         case "cap": cap
         case "swipe": swipe
         case "listbtn": listButtons
+        case "geo": GeoProbe()
         default: rowTap
         }
     }
@@ -376,5 +377,32 @@ struct BoxStyle: ButtonStyle {
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .center)
             .background { RoundedRectangle(cornerRadius: 6).fill(selected ? Color(red: 0.43, green: 0.56, blue: 0.98) : Color.clear) }
             .overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(selected ? Color(red: 0.43, green: 0.56, blue: 0.98) : Color.gray, lineWidth: 1) }
+    }
+}
+
+/// The .37 onGeometryChange probes G1-G3 (Parity37Screen p37geo has the same views in C#).
+struct GeoProbe: View {
+    @State private var size = "none"
+    @State private var frame = "none"
+    @State private var long = false
+
+    private func f(_ v: CGFloat) -> String { String(format: "%.1f", Double(v)) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(size).accessibilityIdentifier("g.size")
+            Text(frame).accessibilityIdentifier("g.frame")
+            Text(long ? "Geometry with a longer text" : "Geometry").accessibilityIdentifier("g1.text")
+                .padding(10)
+                .onGeometryChange(for: CGSize.self, of: { $0.size }, action: { size = "\(f($0.width))x\(f($0.height))" })
+            Text("Frame").accessibilityIdentifier("g2.text")
+                .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }, action: {
+                    frame = "\(f($0.minX)),\(f($0.minY)),\(f($0.width)),\(f($0.height))"
+                })
+            Button("Grow") { long.toggle() }.accessibilityIdentifier("g.grow")
+            Spacer()
+        }
+        .padding(.top, 60)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

@@ -37,15 +37,6 @@ public static class NextDefaults
     public static double ScriptResultRequest => 0.0;
     public static string ScriptResultValue => "";
     public static string ScriptResultError => "";
-    public static string SwipeActionIdentifier => "";
-    public static string SwipeActionTitle => "";
-    public static string SwipeActionSymbol => "";
-    public static string SwipeActionRole => "";
-    public static string SwipeActionTintLight => "";
-    public static string SwipeActionTintDark => "";
-    public static string SwipeActionEdge => "trailing";
-    public static string SwipeActionAccessibilityText => "";
-    public static string SwipeActionAutomationId => "";
     public static string SearchTokenIdentifier => "";
     public static string SearchTokenTitle => "";
     public static string SearchTokenSymbol => "";
@@ -64,8 +55,6 @@ public static class NextDefaults
     public static string MapSpeechLanguage => "";
     public static string MapAnnouncement => "";
     public static double MapAnnouncementRequest => 0.0;
-    public static SwipeAction[] MapSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool MapSwipeAllowsFullSwipe => false;
     public static bool MapSystemFont => false;
     public static double MapLayoutPriority => 0.0;
     public static bool MapFixedWidth => false;
@@ -80,8 +69,6 @@ public static class NextDefaults
     public static string TextSpeechLanguage => "";
     public static string TextAnnouncement => "";
     public static double TextAnnouncementRequest => 0.0;
-    public static SwipeAction[] TextSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool TextSwipeAllowsFullSwipe => false;
     public static bool TextSystemFont => false;
     public static double TextLayoutPriority => 0.0;
     public static bool TextFixedWidth => false;
@@ -106,8 +93,6 @@ public static class NextDefaults
     public static string TextFieldSpeechLanguage => "";
     public static string TextFieldAnnouncement => "";
     public static double TextFieldAnnouncementRequest => 0.0;
-    public static SwipeAction[] TextFieldSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool TextFieldSwipeAllowsFullSwipe => false;
     public static bool TextFieldSystemFont => false;
     public static double TextFieldLayoutPriority => 0.0;
     public static bool TextFieldFixedWidth => false;
@@ -129,8 +114,6 @@ public static class NextDefaults
     public static string SecureFieldSpeechLanguage => "";
     public static string SecureFieldAnnouncement => "";
     public static double SecureFieldAnnouncementRequest => 0.0;
-    public static SwipeAction[] SecureFieldSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool SecureFieldSwipeAllowsFullSwipe => false;
     public static bool SecureFieldSystemFont => false;
     public static double SecureFieldLayoutPriority => 0.0;
     public static bool SecureFieldFixedWidth => false;
@@ -145,8 +128,6 @@ public static class NextDefaults
     public static string LabeledContentSpeechLanguage => "";
     public static string LabeledContentAnnouncement => "";
     public static double LabeledContentAnnouncementRequest => 0.0;
-    public static SwipeAction[] LabeledContentSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool LabeledContentSwipeAllowsFullSwipe => false;
     public static bool LabeledContentSystemFont => false;
     public static double LabeledContentLayoutPriority => 0.0;
     public static bool LabeledContentFixedWidth => false;
@@ -163,8 +144,6 @@ public static class NextDefaults
     public static string VStackSpeechLanguage => "";
     public static string VStackAnnouncement => "";
     public static double VStackAnnouncementRequest => 0.0;
-    public static SwipeAction[] VStackSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool VStackSwipeAllowsFullSwipe => false;
     public static bool VStackSystemFont => false;
     public static double VStackLayoutPriority => 0.0;
     public static bool VStackFixedWidth => false;
@@ -181,8 +160,6 @@ public static class NextDefaults
     public static string HStackSpeechLanguage => "";
     public static string HStackAnnouncement => "";
     public static double HStackAnnouncementRequest => 0.0;
-    public static SwipeAction[] HStackSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool HStackSwipeAllowsFullSwipe => false;
     public static bool HStackSystemFont => false;
     public static double HStackLayoutPriority => 0.0;
     public static bool HStackFixedWidth => false;
@@ -196,8 +173,6 @@ public static class NextDefaults
     public static string SpacerSpeechLanguage => "";
     public static string SpacerAnnouncement => "";
     public static double SpacerAnnouncementRequest => 0.0;
-    public static SwipeAction[] SpacerSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool SpacerSwipeAllowsFullSwipe => false;
     public static bool SpacerSystemFont => false;
     public static double SpacerLayoutPriority => 0.0;
     public static bool SpacerFixedWidth => false;
@@ -217,8 +192,6 @@ public static class NextDefaults
     public static string SymbolSpeechLanguage => "";
     public static string SymbolAnnouncement => "";
     public static double SymbolAnnouncementRequest => 0.0;
-    public static SwipeAction[] SymbolSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool SymbolSwipeAllowsFullSwipe => false;
     public static bool SymbolSystemFont => false;
     public static double SymbolLayoutPriority => 0.0;
     public static bool SymbolFixedWidth => false;
@@ -235,8 +208,6 @@ public static class NextDefaults
     public static string ListSpeechLanguage => "";
     public static string ListAnnouncement => "";
     public static double ListAnnouncementRequest => 0.0;
-    public static SwipeAction[] ListSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool ListSwipeAllowsFullSwipe => false;
     public static bool ListSystemFont => false;
     public static double ListLayoutPriority => 0.0;
     public static bool ListFixedWidth => false;
@@ -279,8 +250,6 @@ public static class NextDefaults
     public static string ButtonSpeechLanguage => "";
     public static string ButtonAnnouncement => "";
     public static double ButtonAnnouncementRequest => 0.0;
-    public static SwipeAction[] ButtonSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool ButtonSwipeAllowsFullSwipe => false;
     public static bool ButtonSystemFont => false;
     public static double ButtonLayoutPriority => 0.0;
     public static bool ButtonFixedWidth => false;
@@ -295,8 +264,6 @@ public static class NextDefaults
     public static string NavigationSpeechLanguage => "";
     public static string NavigationAnnouncement => "";
     public static double NavigationAnnouncementRequest => 0.0;
-    public static SwipeAction[] NavigationSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool NavigationSwipeAllowsFullSwipe => false;
     public static bool NavigationSystemFont => false;
     public static double NavigationLayoutPriority => 0.0;
     public static bool NavigationFixedWidth => false;
@@ -315,8 +282,6 @@ public static class NextDefaults
     public static string FormSpeechLanguage => "";
     public static string FormAnnouncement => "";
     public static double FormAnnouncementRequest => 0.0;
-    public static SwipeAction[] FormSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool FormSwipeAllowsFullSwipe => false;
     public static bool FormSystemFont => false;
     public static double FormLayoutPriority => 0.0;
     public static bool FormFixedWidth => false;
@@ -362,8 +327,6 @@ public static class NextDefaults
     public static string SectionSpeechLanguage => "";
     public static string SectionAnnouncement => "";
     public static double SectionAnnouncementRequest => 0.0;
-    public static SwipeAction[] SectionSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool SectionSwipeAllowsFullSwipe => false;
     public static bool SectionSystemFont => false;
     public static double SectionLayoutPriority => 0.0;
     public static bool SectionFixedWidth => false;
@@ -390,8 +353,6 @@ public static class NextDefaults
     public static string ToggleSpeechLanguage => "";
     public static string ToggleAnnouncement => "";
     public static double ToggleAnnouncementRequest => 0.0;
-    public static SwipeAction[] ToggleSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool ToggleSwipeAllowsFullSwipe => false;
     public static bool ToggleSystemFont => false;
     public static double ToggleLayoutPriority => 0.0;
     public static bool ToggleFixedWidth => false;
@@ -411,8 +372,6 @@ public static class NextDefaults
     public static string SliderSpeechLanguage => "";
     public static string SliderAnnouncement => "";
     public static double SliderAnnouncementRequest => 0.0;
-    public static SwipeAction[] SliderSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool SliderSwipeAllowsFullSwipe => false;
     public static bool SliderSystemFont => false;
     public static double SliderLayoutPriority => 0.0;
     public static bool SliderFixedWidth => false;
@@ -433,8 +392,6 @@ public static class NextDefaults
     public static string PickerSpeechLanguage => "";
     public static string PickerAnnouncement => "";
     public static double PickerAnnouncementRequest => 0.0;
-    public static SwipeAction[] PickerSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool PickerSwipeAllowsFullSwipe => false;
     public static bool PickerSystemFont => false;
     public static double PickerLayoutPriority => 0.0;
     public static bool PickerFixedWidth => false;
@@ -456,8 +413,6 @@ public static class NextDefaults
     public static string ProgressSpeechLanguage => "";
     public static string ProgressAnnouncement => "";
     public static double ProgressAnnouncementRequest => 0.0;
-    public static SwipeAction[] ProgressSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool ProgressSwipeAllowsFullSwipe => false;
     public static bool ProgressSystemFont => false;
     public static double ProgressLayoutPriority => 0.0;
     public static bool ProgressFixedWidth => false;
@@ -472,8 +427,6 @@ public static class NextDefaults
     public static string NavigationStackSpeechLanguage => "";
     public static string NavigationStackAnnouncement => "";
     public static double NavigationStackAnnouncementRequest => 0.0;
-    public static SwipeAction[] NavigationStackSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool NavigationStackSwipeAllowsFullSwipe => false;
     public static bool NavigationStackSystemFont => false;
     public static double NavigationStackLayoutPriority => 0.0;
     public static bool NavigationStackFixedWidth => false;
@@ -490,8 +443,6 @@ public static class NextDefaults
     public static string TabsSpeechLanguage => "";
     public static string TabsAnnouncement => "";
     public static double TabsAnnouncementRequest => 0.0;
-    public static SwipeAction[] TabsSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool TabsSwipeAllowsFullSwipe => false;
     public static bool TabsSystemFont => false;
     public static double TabsLayoutPriority => 0.0;
     public static bool TabsFixedWidth => false;
@@ -510,8 +461,6 @@ public static class NextDefaults
     public static string TabSpeechLanguage => "";
     public static string TabAnnouncement => "";
     public static double TabAnnouncementRequest => 0.0;
-    public static SwipeAction[] TabSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool TabSwipeAllowsFullSwipe => false;
     public static bool TabSystemFont => false;
     public static double TabLayoutPriority => 0.0;
     public static bool TabFixedWidth => false;
@@ -537,8 +486,6 @@ public static class NextDefaults
     public static string SplitViewSpeechLanguage => "";
     public static string SplitViewAnnouncement => "";
     public static double SplitViewAnnouncementRequest => 0.0;
-    public static SwipeAction[] SplitViewSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool SplitViewSwipeAllowsFullSwipe => false;
     public static bool SplitViewSystemFont => false;
     public static double SplitViewLayoutPriority => 0.0;
     public static bool SplitViewFixedWidth => false;
@@ -568,8 +515,6 @@ public static class NextDefaults
     public static string ThemeSpeechLanguage => "";
     public static string ThemeAnnouncement => "";
     public static double ThemeAnnouncementRequest => 0.0;
-    public static SwipeAction[] ThemeSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool ThemeSwipeAllowsFullSwipe => false;
     public static bool ThemeSystemFont => false;
     public static double ThemeLayoutPriority => 0.0;
     public static bool ThemeFixedWidth => false;
@@ -593,8 +538,6 @@ public static class NextDefaults
     public static string GaugeSpeechLanguage => "";
     public static string GaugeAnnouncement => "";
     public static double GaugeAnnouncementRequest => 0.0;
-    public static SwipeAction[] GaugeSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool GaugeSwipeAllowsFullSwipe => false;
     public static bool GaugeSystemFont => false;
     public static double GaugeLayoutPriority => 0.0;
     public static bool GaugeFixedWidth => false;
@@ -616,8 +559,6 @@ public static class NextDefaults
     public static string ByteImageSpeechLanguage => "";
     public static string ByteImageAnnouncement => "";
     public static double ByteImageAnnouncementRequest => 0.0;
-    public static SwipeAction[] ByteImageSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool ByteImageSwipeAllowsFullSwipe => false;
     public static bool ByteImageSystemFont => false;
     public static double ByteImageLayoutPriority => 0.0;
     public static bool ByteImageFixedWidth => false;
@@ -634,8 +575,6 @@ public static class NextDefaults
     public static string SheetSpeechLanguage => "";
     public static string SheetAnnouncement => "";
     public static double SheetAnnouncementRequest => 0.0;
-    public static SwipeAction[] SheetSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool SheetSwipeAllowsFullSwipe => false;
     public static bool SheetSystemFont => false;
     public static double SheetLayoutPriority => 0.0;
     public static bool SheetFixedWidth => false;
@@ -650,8 +589,6 @@ public static class NextDefaults
     public static string CoverSpeechLanguage => "";
     public static string CoverAnnouncement => "";
     public static double CoverAnnouncementRequest => 0.0;
-    public static SwipeAction[] CoverSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool CoverSwipeAllowsFullSwipe => false;
     public static bool CoverSystemFont => false;
     public static double CoverLayoutPriority => 0.0;
     public static bool CoverFixedWidth => false;
@@ -666,8 +603,6 @@ public static class NextDefaults
     public static string ToolbarItemSpeechLanguage => "";
     public static string ToolbarItemAnnouncement => "";
     public static double ToolbarItemAnnouncementRequest => 0.0;
-    public static SwipeAction[] ToolbarItemSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool ToolbarItemSwipeAllowsFullSwipe => false;
     public static bool ToolbarItemSystemFont => false;
     public static double ToolbarItemLayoutPriority => 0.0;
     public static bool ToolbarItemFixedWidth => false;
@@ -682,8 +617,6 @@ public static class NextDefaults
     public static string ToolbarSpeechLanguage => "";
     public static string ToolbarAnnouncement => "";
     public static double ToolbarAnnouncementRequest => 0.0;
-    public static SwipeAction[] ToolbarSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool ToolbarSwipeAllowsFullSwipe => false;
     public static bool ToolbarSystemFont => false;
     public static double ToolbarLayoutPriority => 0.0;
     public static bool ToolbarFixedWidth => false;
@@ -703,8 +636,6 @@ public static class NextDefaults
     public static string CircleSpeechLanguage => "";
     public static string CircleAnnouncement => "";
     public static double CircleAnnouncementRequest => 0.0;
-    public static SwipeAction[] CircleSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool CircleSwipeAllowsFullSwipe => false;
     public static bool CircleSystemFont => false;
     public static double CircleLayoutPriority => 0.0;
     public static bool CircleFixedWidth => false;
@@ -722,8 +653,6 @@ public static class NextDefaults
     public static string VGridSpeechLanguage => "";
     public static string VGridAnnouncement => "";
     public static double VGridAnnouncementRequest => 0.0;
-    public static SwipeAction[] VGridSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool VGridSwipeAllowsFullSwipe => false;
     public static bool VGridSystemFont => false;
     public static double VGridLayoutPriority => 0.0;
     public static bool VGridFixedWidth => false;
@@ -747,8 +676,6 @@ public static class NextDefaults
     public static string ScrollSpeechLanguage => "";
     public static string ScrollAnnouncement => "";
     public static double ScrollAnnouncementRequest => 0.0;
-    public static SwipeAction[] ScrollSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool ScrollSwipeAllowsFullSwipe => false;
     public static bool ScrollSystemFont => false;
     public static double ScrollLayoutPriority => 0.0;
     public static bool ScrollFixedWidth => false;
@@ -786,8 +713,6 @@ public static class NextDefaults
     public static string ConfirmationDialogSpeechLanguage => "";
     public static string ConfirmationDialogAnnouncement => "";
     public static double ConfirmationDialogAnnouncementRequest => 0.0;
-    public static SwipeAction[] ConfirmationDialogSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool ConfirmationDialogSwipeAllowsFullSwipe => false;
     public static bool ConfirmationDialogSystemFont => false;
     public static double ConfirmationDialogLayoutPriority => 0.0;
     public static bool ConfirmationDialogFixedWidth => false;
@@ -805,8 +730,6 @@ public static class NextDefaults
     public static string AlertSpeechLanguage => "";
     public static string AlertAnnouncement => "";
     public static double AlertAnnouncementRequest => 0.0;
-    public static SwipeAction[] AlertSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool AlertSwipeAllowsFullSwipe => false;
     public static bool AlertSystemFont => false;
     public static double AlertLayoutPriority => 0.0;
     public static bool AlertFixedWidth => false;
@@ -824,8 +747,6 @@ public static class NextDefaults
     public static string MenuSpeechLanguage => "";
     public static string MenuAnnouncement => "";
     public static double MenuAnnouncementRequest => 0.0;
-    public static SwipeAction[] MenuSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool MenuSwipeAllowsFullSwipe => false;
     public static bool MenuSystemFont => false;
     public static double MenuLayoutPriority => 0.0;
     public static bool MenuFixedWidth => false;
@@ -844,8 +765,6 @@ public static class NextDefaults
     public static string PhotosPickerSpeechLanguage => "";
     public static string PhotosPickerAnnouncement => "";
     public static double PhotosPickerAnnouncementRequest => 0.0;
-    public static SwipeAction[] PhotosPickerSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool PhotosPickerSwipeAllowsFullSwipe => false;
     public static bool PhotosPickerSystemFont => false;
     public static double PhotosPickerLayoutPriority => 0.0;
     public static bool PhotosPickerFixedWidth => false;
@@ -863,8 +782,6 @@ public static class NextDefaults
     public static string FileImporterSpeechLanguage => "";
     public static string FileImporterAnnouncement => "";
     public static double FileImporterAnnouncementRequest => 0.0;
-    public static SwipeAction[] FileImporterSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool FileImporterSwipeAllowsFullSwipe => false;
     public static bool FileImporterSystemFont => false;
     public static double FileImporterLayoutPriority => 0.0;
     public static bool FileImporterFixedWidth => false;
@@ -887,8 +804,6 @@ public static class NextDefaults
     public static string WebViewSpeechLanguage => "";
     public static string WebViewAnnouncement => "";
     public static double WebViewAnnouncementRequest => 0.0;
-    public static SwipeAction[] WebViewSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool WebViewSwipeAllowsFullSwipe => false;
     public static bool WebViewSystemFont => false;
     public static double WebViewLayoutPriority => 0.0;
     public static bool WebViewFixedWidth => false;
@@ -912,8 +827,6 @@ public static class NextDefaults
     public static string TextEditorSpeechLanguage => "";
     public static string TextEditorAnnouncement => "";
     public static double TextEditorAnnouncementRequest => 0.0;
-    public static SwipeAction[] TextEditorSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool TextEditorSwipeAllowsFullSwipe => false;
     public static bool TextEditorSystemFont => false;
     public static double TextEditorLayoutPriority => 0.0;
     public static bool TextEditorFixedWidth => false;
@@ -929,8 +842,6 @@ public static class NextDefaults
     public static string HScrollSpeechLanguage => "";
     public static string HScrollAnnouncement => "";
     public static double HScrollAnnouncementRequest => 0.0;
-    public static SwipeAction[] HScrollSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool HScrollSwipeAllowsFullSwipe => false;
     public static bool HScrollSystemFont => false;
     public static double HScrollLayoutPriority => 0.0;
     public static bool HScrollFixedWidth => false;
@@ -945,8 +856,6 @@ public static class NextDefaults
     public static string FitStackSpeechLanguage => "";
     public static string FitStackAnnouncement => "";
     public static double FitStackAnnouncementRequest => 0.0;
-    public static SwipeAction[] FitStackSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool FitStackSwipeAllowsFullSwipe => false;
     public static bool FitStackSystemFont => false;
     public static double FitStackLayoutPriority => 0.0;
     public static bool FitStackFixedWidth => false;
@@ -976,8 +885,6 @@ public static class NextDefaults
     public static string ToastSpeechLanguage => "";
     public static string ToastAnnouncement => "";
     public static double ToastAnnouncementRequest => 0.0;
-    public static SwipeAction[] ToastSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool ToastSwipeAllowsFullSwipe => false;
     public static bool ToastSystemFont => false;
     public static double ToastLayoutPriority => 0.0;
     public static bool ToastFixedWidth => false;
@@ -996,8 +903,6 @@ public static class NextDefaults
     public static string BlockingOverlaySpeechLanguage => "";
     public static string BlockingOverlayAnnouncement => "";
     public static double BlockingOverlayAnnouncementRequest => 0.0;
-    public static SwipeAction[] BlockingOverlaySwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool BlockingOverlaySwipeAllowsFullSwipe => false;
     public static bool BlockingOverlaySystemFont => false;
     public static double BlockingOverlayLayoutPriority => 0.0;
     public static bool BlockingOverlayFixedWidth => false;
@@ -1015,8 +920,6 @@ public static class NextDefaults
     public static string BottomInsetSpeechLanguage => "";
     public static string BottomInsetAnnouncement => "";
     public static double BottomInsetAnnouncementRequest => 0.0;
-    public static SwipeAction[] BottomInsetSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool BottomInsetSwipeAllowsFullSwipe => false;
     public static bool BottomInsetSystemFont => false;
     public static double BottomInsetLayoutPriority => 0.0;
     public static bool BottomInsetFixedWidth => false;
@@ -1043,8 +946,6 @@ public static class NextDefaults
     public static string WaveformSpeechLanguage => "";
     public static string WaveformAnnouncement => "";
     public static double WaveformAnnouncementRequest => 0.0;
-    public static SwipeAction[] WaveformSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool WaveformSwipeAllowsFullSwipe => false;
     public static bool WaveformSystemFont => false;
     public static double WaveformLayoutPriority => 0.0;
     public static bool WaveformFixedWidth => false;
@@ -1061,8 +962,6 @@ public static class NextDefaults
     public static string FlowSpeechLanguage => "";
     public static string FlowAnnouncement => "";
     public static double FlowAnnouncementRequest => 0.0;
-    public static SwipeAction[] FlowSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool FlowSwipeAllowsFullSwipe => false;
     public static bool FlowSystemFont => false;
     public static double FlowLayoutPriority => 0.0;
     public static bool FlowFixedWidth => false;
@@ -1078,8 +977,6 @@ public static class NextDefaults
     public static string DividerSpeechLanguage => "";
     public static string DividerAnnouncement => "";
     public static double DividerAnnouncementRequest => 0.0;
-    public static SwipeAction[] DividerSwipeActions => System.Array.Empty<SwipeAction>();
-    public static bool DividerSwipeAllowsFullSwipe => false;
     public static bool DividerSystemFont => false;
     public static double DividerLayoutPriority => 0.0;
     public static bool DividerFixedWidth => false;
@@ -1237,34 +1134,6 @@ public sealed record ScriptResult
     };
 }
 
-public sealed record SwipeAction
-{
-    public string Identifier { get; init; } = NextDefaults.SwipeActionIdentifier;
-    public string Title { get; init; } = NextDefaults.SwipeActionTitle;
-    public string Symbol { get; init; } = NextDefaults.SwipeActionSymbol;
-    public string Role { get; init; } = NextDefaults.SwipeActionRole;
-    public string TintLight { get; init; } = NextDefaults.SwipeActionTintLight;
-    public string TintDark { get; init; } = NextDefaults.SwipeActionTintDark;
-    public string Edge { get; init; } = NextDefaults.SwipeActionEdge;
-    public string AccessibilityText { get; init; } = NextDefaults.SwipeActionAccessibilityText;
-    public string AutomationId { get; init; } = NextDefaults.SwipeActionAutomationId;
-
-    internal NXTSwipeAction ToNative()
-    {
-        var native = NXTFactory.SwipeAction();
-        native.Identifier = Identifier;
-        native.Title = Title;
-        native.Symbol = Symbol;
-        native.Role = Role;
-        native.TintLight = TintLight;
-        native.TintDark = TintDark;
-        native.Edge = Edge;
-        native.AccessibilityText = AccessibilityText;
-        native.AutomationId = AutomationId;
-        return native;
-    }
-}
-
 public sealed record SearchToken
 {
     public string Identifier { get; init; } = NextDefaults.SearchTokenIdentifier;
@@ -1311,8 +1180,6 @@ public sealed class Map : Element
     public string SpeechLanguage { get; init; } = NextDefaults.MapSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.MapAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.MapAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.MapSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.MapSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.MapSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.MapLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.MapFixedWidth;
@@ -1322,7 +1189,6 @@ public sealed class Map : Element
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.MapHiddenInCompactWidth;
     public System.Action<string>? PinTapped { get; init; }
     public System.Action<NXTMapCamera>? CameraChanged { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Map(Key);
@@ -1333,7 +1199,6 @@ public sealed class Map : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetPinTapped(value => Mounted.Invoke(target, current => ((Map)current.Element).PinTapped?.Invoke(value)));
         native.SetCameraChanged(value => Mounted.Invoke(target, current => ((Map)current.Element).CameraChanged?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Map)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Map)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -1411,16 +1276,6 @@ public sealed class Map : Element
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
         }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -1477,8 +1332,6 @@ public sealed class Text : Element
     public string SpeechLanguage { get; init; } = NextDefaults.TextSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.TextAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.TextAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.TextSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.TextSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.TextSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.TextLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.TextFixedWidth;
@@ -1486,7 +1339,6 @@ public sealed class Text : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.TextDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.TextDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.TextHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Text(Key);
@@ -1495,7 +1347,6 @@ public sealed class Text : Element
     {
         var native = (NXTText)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Text)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Text)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -1537,16 +1388,6 @@ public sealed class Text : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -1618,8 +1459,6 @@ public sealed class TextField : Element
     public string SpeechLanguage { get; init; } = NextDefaults.TextFieldSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.TextFieldAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.TextFieldAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.TextFieldSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.TextFieldSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.TextFieldSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.TextFieldLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.TextFieldFixedWidth;
@@ -1630,7 +1469,6 @@ public sealed class TextField : Element
     public System.Action<string>? Changed { get; init; }
     public System.Action<bool>? FocusChanged { get; init; }
     public System.Action<string>? Submitted { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.TextField(Key);
@@ -1642,7 +1480,6 @@ public sealed class TextField : Element
         native.SetChanged(value => Mounted.Invoke(target, current => ((TextField)current.Element).Changed?.Invoke(value)));
         native.SetFocusChanged(value => Mounted.Invoke(target, current => ((TextField)current.Element).FocusChanged?.Invoke(value)));
         native.SetSubmitted(value => Mounted.Invoke(target, current => ((TextField)current.Element).Submitted?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((TextField)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((TextField)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -1736,16 +1573,6 @@ public sealed class TextField : Element
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
         }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -1813,8 +1640,6 @@ public sealed class SecureField : Element
     public string SpeechLanguage { get; init; } = NextDefaults.SecureFieldSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.SecureFieldAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.SecureFieldAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SecureFieldSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SecureFieldSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.SecureFieldSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.SecureFieldLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SecureFieldFixedWidth;
@@ -1824,7 +1649,6 @@ public sealed class SecureField : Element
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.SecureFieldHiddenInCompactWidth;
     public System.Action<string>? Changed { get; init; }
     public System.Action<bool>? FocusChanged { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.SecureField(Key);
@@ -1835,7 +1659,6 @@ public sealed class SecureField : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((SecureField)current.Element).Changed?.Invoke(value)));
         native.SetFocusChanged(value => Mounted.Invoke(target, current => ((SecureField)current.Element).FocusChanged?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((SecureField)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((SecureField)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -1914,16 +1737,6 @@ public sealed class SecureField : Element
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
         }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -1980,8 +1793,6 @@ public sealed class LabeledContent : Element
     public string SpeechLanguage { get; init; } = NextDefaults.LabeledContentSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.LabeledContentAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.LabeledContentAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.LabeledContentSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.LabeledContentSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.LabeledContentSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.LabeledContentLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.LabeledContentFixedWidth;
@@ -1989,7 +1800,6 @@ public sealed class LabeledContent : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.LabeledContentDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.LabeledContentDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.LabeledContentHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -2000,7 +1810,6 @@ public sealed class LabeledContent : Element
     {
         var native = (NXTLabeledContent)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((LabeledContent)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((LabeledContent)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -2042,16 +1851,6 @@ public sealed class LabeledContent : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -2125,8 +1924,6 @@ public sealed class VStack : Element
     public string SpeechLanguage { get; init; } = NextDefaults.VStackSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.VStackAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.VStackAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.VStackSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.VStackSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.VStackSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.VStackLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.VStackFixedWidth;
@@ -2134,7 +1931,6 @@ public sealed class VStack : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.VStackDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.VStackDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.VStackHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -2145,7 +1941,6 @@ public sealed class VStack : Element
     {
         var native = (NXTVStack)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((VStack)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((VStack)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -2197,16 +1992,6 @@ public sealed class VStack : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -2280,8 +2065,6 @@ public sealed class HStack : Element
     public string SpeechLanguage { get; init; } = NextDefaults.HStackSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.HStackAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.HStackAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.HStackSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.HStackSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.HStackSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.HStackLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.HStackFixedWidth;
@@ -2289,7 +2072,6 @@ public sealed class HStack : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.HStackDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.HStackDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.HStackHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -2300,7 +2082,6 @@ public sealed class HStack : Element
     {
         var native = (NXTHStack)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((HStack)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((HStack)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -2352,16 +2133,6 @@ public sealed class HStack : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -2421,8 +2192,6 @@ public sealed class Spacer : Element
     public string SpeechLanguage { get; init; } = NextDefaults.SpacerSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.SpacerAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.SpacerAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SpacerSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SpacerSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.SpacerSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.SpacerLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SpacerFixedWidth;
@@ -2430,7 +2199,6 @@ public sealed class Spacer : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.SpacerDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.SpacerDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.SpacerHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Spacer(Key);
@@ -2439,7 +2207,6 @@ public sealed class Spacer : Element
     {
         var native = (NXTSpacer)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Spacer)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Spacer)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -2476,16 +2243,6 @@ public sealed class Spacer : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -2548,8 +2305,6 @@ public sealed class Symbol : Element
     public string SpeechLanguage { get; init; } = NextDefaults.SymbolSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.SymbolAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.SymbolAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SymbolSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SymbolSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.SymbolSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.SymbolLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SymbolFixedWidth;
@@ -2557,7 +2312,6 @@ public sealed class Symbol : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.SymbolDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.SymbolDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.SymbolHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Symbol(Key);
@@ -2566,7 +2320,6 @@ public sealed class Symbol : Element
     {
         var native = (NXTSymbol)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Symbol)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Symbol)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -2634,16 +2387,6 @@ public sealed class Symbol : Element
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
         }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -2702,8 +2445,6 @@ public sealed class List : Element
     public string SpeechLanguage { get; init; } = NextDefaults.ListSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.ListAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.ListAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ListSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ListSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.ListSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ListLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ListFixedWidth;
@@ -2745,7 +2486,6 @@ public sealed class List : Element
     public string SearchPlacement { get; init; } = NextDefaults.ListSearchPlacement;
     public bool SearchKeepsToolbar { get; init; } = NextDefaults.ListSearchKeepsToolbar;
     public string ScrollDismissesKeyboard { get; init; } = NextDefaults.ListScrollDismissesKeyboard;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public System.Action<string>? SearchChanged { get; init; }
     public System.Action<string>? SearchTokensChanged { get; init; }
@@ -2758,7 +2498,6 @@ public sealed class List : Element
     {
         var native = (NXTList)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((List)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((List)current.Element).DoubleTapped?.Invoke(value)));
         native.SetSearchChanged(value => Mounted.Invoke(target, current => ((List)current.Element).SearchChanged?.Invoke(value)));
         native.SetSearchTokensChanged(value => Mounted.Invoke(target, current => ((List)current.Element).SearchTokensChanged?.Invoke(value)));
@@ -2812,16 +2551,6 @@ public sealed class List : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -3029,8 +2758,6 @@ public sealed class Button : Element
     public string SpeechLanguage { get; init; } = NextDefaults.ButtonSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.ButtonAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.ButtonAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ButtonSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ButtonSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.ButtonSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ButtonLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ButtonFixedWidth;
@@ -3038,7 +2765,6 @@ public sealed class Button : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ButtonDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ButtonDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.ButtonHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public System.Action? Action { get; init; }
     public Element[] Children { get; init; } = [];
@@ -3050,7 +2776,6 @@ public sealed class Button : Element
     {
         var native = (NXTButton)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Button)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Button)current.Element).DoubleTapped?.Invoke(value)));
         native.SetAction(() => Mounted.Invoke(target, current => ((Button)current.Element).Action?.Invoke()));
     }
@@ -3103,16 +2828,6 @@ public sealed class Button : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -3173,8 +2888,6 @@ public sealed class Navigation : Element
     public string SpeechLanguage { get; init; } = NextDefaults.NavigationSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.NavigationAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.NavigationAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.NavigationSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.NavigationSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.NavigationSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.NavigationLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.NavigationFixedWidth;
@@ -3183,7 +2896,6 @@ public sealed class Navigation : Element
     public string DoubleTapActionName { get; init; } = NextDefaults.NavigationDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.NavigationHiddenInCompactWidth;
     public System.Action<string>? Dismissed { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -3197,7 +2909,6 @@ public sealed class Navigation : Element
         var native = (NXTNavigation)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetDismissed(value => Mounted.Invoke(target, current => ((Navigation)current.Element).Dismissed?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Navigation)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Navigation)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -3239,16 +2950,6 @@ public sealed class Navigation : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -3319,8 +3020,6 @@ public sealed class Form : Element
     public string SpeechLanguage { get; init; } = NextDefaults.FormSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.FormAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.FormAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.FormSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.FormSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.FormSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.FormLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.FormFixedWidth;
@@ -3362,7 +3061,6 @@ public sealed class Form : Element
     public string SearchPlacement { get; init; } = NextDefaults.FormSearchPlacement;
     public bool SearchKeepsToolbar { get; init; } = NextDefaults.FormSearchKeepsToolbar;
     public string ScrollDismissesKeyboard { get; init; } = NextDefaults.FormScrollDismissesKeyboard;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public System.Action<string>? SearchChanged { get; init; }
     public System.Action<string>? SearchTokensChanged { get; init; }
@@ -3375,7 +3073,6 @@ public sealed class Form : Element
     {
         var native = (NXTForm)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Form)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Form)current.Element).DoubleTapped?.Invoke(value)));
         native.SetSearchChanged(value => Mounted.Invoke(target, current => ((Form)current.Element).SearchChanged?.Invoke(value)));
         native.SetSearchTokensChanged(value => Mounted.Invoke(target, current => ((Form)current.Element).SearchTokensChanged?.Invoke(value)));
@@ -3439,16 +3136,6 @@ public sealed class Form : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -3653,8 +3340,6 @@ public sealed class Section : Element
     public string SpeechLanguage { get; init; } = NextDefaults.SectionSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.SectionAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.SectionAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SectionSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SectionSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.SectionSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.SectionLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SectionFixedWidth;
@@ -3669,7 +3354,6 @@ public sealed class Section : Element
     public double RowInsetLeading { get; init; } = NextDefaults.SectionRowInsetLeading;
     public double RowInsetBottom { get; init; } = NextDefaults.SectionRowInsetBottom;
     public double RowInsetTrailing { get; init; } = NextDefaults.SectionRowInsetTrailing;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -3680,7 +3364,6 @@ public sealed class Section : Element
     {
         var native = (NXTSection)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Section)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Section)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -3747,16 +3430,6 @@ public sealed class Section : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -3863,8 +3536,6 @@ public sealed class Toggle : Element
     public string SpeechLanguage { get; init; } = NextDefaults.ToggleSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.ToggleAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.ToggleAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ToggleSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ToggleSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.ToggleSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ToggleLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ToggleFixedWidth;
@@ -3873,7 +3544,6 @@ public sealed class Toggle : Element
     public string DoubleTapActionName { get; init; } = NextDefaults.ToggleDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.ToggleHiddenInCompactWidth;
     public System.Action<bool>? Changed { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Toggle(Key);
@@ -3883,7 +3553,6 @@ public sealed class Toggle : Element
         var native = (NXTToggle)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((Toggle)current.Element).Changed?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Toggle)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Toggle)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -3952,16 +3621,6 @@ public sealed class Toggle : Element
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
         }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -4023,8 +3682,6 @@ public sealed class Slider : Element
     public string SpeechLanguage { get; init; } = NextDefaults.SliderSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.SliderAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.SliderAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SliderSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SliderSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.SliderSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.SliderLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SliderFixedWidth;
@@ -4033,7 +3690,6 @@ public sealed class Slider : Element
     public string DoubleTapActionName { get; init; } = NextDefaults.SliderDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.SliderHiddenInCompactWidth;
     public System.Action<double>? Changed { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Slider(Key);
@@ -4043,7 +3699,6 @@ public sealed class Slider : Element
         var native = (NXTSlider)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((Slider)current.Element).Changed?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Slider)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Slider)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -4111,16 +3766,6 @@ public sealed class Slider : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -4194,8 +3839,6 @@ public sealed class Picker : Element
     public string SpeechLanguage { get; init; } = NextDefaults.PickerSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.PickerAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.PickerAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.PickerSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.PickerSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.PickerSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.PickerLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.PickerFixedWidth;
@@ -4204,7 +3847,6 @@ public sealed class Picker : Element
     public string DoubleTapActionName { get; init; } = NextDefaults.PickerDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.PickerHiddenInCompactWidth;
     public System.Action<string>? Changed { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Picker(Key);
@@ -4214,7 +3856,6 @@ public sealed class Picker : Element
         var native = (NXTPicker)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((Picker)current.Element).Changed?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Picker)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Picker)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -4287,16 +3928,6 @@ public sealed class Picker : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -4373,8 +4004,6 @@ public sealed class Progress : Element
     public string SpeechLanguage { get; init; } = NextDefaults.ProgressSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.ProgressAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.ProgressAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ProgressSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ProgressSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.ProgressSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ProgressLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ProgressFixedWidth;
@@ -4382,7 +4011,6 @@ public sealed class Progress : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ProgressDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ProgressDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.ProgressHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Progress(Key);
@@ -4391,7 +4019,6 @@ public sealed class Progress : Element
     {
         var native = (NXTProgress)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Progress)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Progress)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -4469,16 +4096,6 @@ public sealed class Progress : Element
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
         }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -4535,8 +4152,6 @@ public sealed class NavigationStack : Element
     public string SpeechLanguage { get; init; } = NextDefaults.NavigationStackSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.NavigationStackAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.NavigationStackAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.NavigationStackSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.NavigationStackSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.NavigationStackSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.NavigationStackLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.NavigationStackFixedWidth;
@@ -4545,7 +4160,6 @@ public sealed class NavigationStack : Element
     public string DoubleTapActionName { get; init; } = NextDefaults.NavigationStackDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.NavigationStackHiddenInCompactWidth;
     public System.Action<double>? PathChanged { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -4559,7 +4173,6 @@ public sealed class NavigationStack : Element
         var native = (NXTNavigationStack)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetPathChanged(value => Mounted.Invoke(target, current => ((NavigationStack)current.Element).PathChanged?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((NavigationStack)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((NavigationStack)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -4601,16 +4214,6 @@ public sealed class NavigationStack : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -4676,8 +4279,6 @@ public sealed class Tabs : Element
     public string SpeechLanguage { get; init; } = NextDefaults.TabsSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.TabsAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.TabsAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.TabsSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.TabsSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.TabsSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.TabsLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.TabsFixedWidth;
@@ -4686,7 +4287,6 @@ public sealed class Tabs : Element
     public string DoubleTapActionName { get; init; } = NextDefaults.TabsDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.TabsHiddenInCompactWidth;
     public System.Action<string>? Changed { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -4698,7 +4298,6 @@ public sealed class Tabs : Element
         var native = (NXTTabs)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((Tabs)current.Element).Changed?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Tabs)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Tabs)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -4751,16 +4350,6 @@ public sealed class Tabs : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -4825,8 +4414,6 @@ public sealed class Tab : Element
     public string SpeechLanguage { get; init; } = NextDefaults.TabSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.TabAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.TabAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.TabSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.TabSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.TabSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.TabLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.TabFixedWidth;
@@ -4834,7 +4421,6 @@ public sealed class Tab : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.TabDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.TabDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.TabHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -4845,7 +4431,6 @@ public sealed class Tab : Element
     {
         var native = (NXTTab)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Tab)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Tab)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -4907,16 +4492,6 @@ public sealed class Tab : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -5001,8 +4576,6 @@ public sealed class SplitView : Element
     public string SpeechLanguage { get; init; } = NextDefaults.SplitViewSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.SplitViewAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.SplitViewAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SplitViewSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SplitViewSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.SplitViewSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.SplitViewLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SplitViewFixedWidth;
@@ -5013,7 +4586,6 @@ public sealed class SplitView : Element
     public System.Action<string>? VisibilityChanged { get; init; }
     public System.Action<string>? CompactColumnChanged { get; init; }
     public System.Action<string>? HorizontalSizeClassChanged { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -5027,7 +4599,6 @@ public sealed class SplitView : Element
         native.SetVisibilityChanged(value => Mounted.Invoke(target, current => ((SplitView)current.Element).VisibilityChanged?.Invoke(value)));
         native.SetCompactColumnChanged(value => Mounted.Invoke(target, current => ((SplitView)current.Element).CompactColumnChanged?.Invoke(value)));
         native.SetHorizontalSizeClassChanged(value => Mounted.Invoke(target, current => ((SplitView)current.Element).HorizontalSizeClassChanged?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((SplitView)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((SplitView)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -5127,16 +4698,6 @@ public sealed class SplitView : Element
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
         }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -5211,8 +4772,6 @@ public sealed class Theme : Element
     public string SpeechLanguage { get; init; } = NextDefaults.ThemeSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.ThemeAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.ThemeAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ThemeSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ThemeSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.ThemeSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ThemeLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ThemeFixedWidth;
@@ -5222,7 +4781,6 @@ public sealed class Theme : Element
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.ThemeHiddenInCompactWidth;
     public System.Action<string>? DynamicTypeChanged { get; init; }
     public System.Action<double>? WidthChanged { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -5235,7 +4793,6 @@ public sealed class Theme : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetDynamicTypeChanged(value => Mounted.Invoke(target, current => ((Theme)current.Element).DynamicTypeChanged?.Invoke(value)));
         native.SetWidthChanged(value => Mounted.Invoke(target, current => ((Theme)current.Element).WidthChanged?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Theme)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Theme)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -5353,16 +4910,6 @@ public sealed class Theme : Element
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
         }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -5431,8 +4978,6 @@ public sealed class Gauge : Element
     public string SpeechLanguage { get; init; } = NextDefaults.GaugeSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.GaugeAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.GaugeAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.GaugeSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.GaugeSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.GaugeSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.GaugeLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.GaugeFixedWidth;
@@ -5440,7 +4985,6 @@ public sealed class Gauge : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.GaugeDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.GaugeDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.GaugeHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Gauge(Key);
@@ -5449,7 +4993,6 @@ public sealed class Gauge : Element
     {
         var native = (NXTGauge)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Gauge)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Gauge)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -5537,16 +5080,6 @@ public sealed class Gauge : Element
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
         }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -5610,8 +5143,6 @@ public sealed class ByteImage : Element
     public string SpeechLanguage { get; init; } = NextDefaults.ByteImageSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.ByteImageAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.ByteImageAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ByteImageSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ByteImageSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.ByteImageSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ByteImageLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ByteImageFixedWidth;
@@ -5619,7 +5150,6 @@ public sealed class ByteImage : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ByteImageDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ByteImageDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.ByteImageHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.ByteImage(Key);
@@ -5628,7 +5158,6 @@ public sealed class ByteImage : Element
     {
         var native = (NXTByteImage)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((ByteImage)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((ByteImage)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -5706,16 +5235,6 @@ public sealed class ByteImage : Element
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
         }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -5774,8 +5293,6 @@ public sealed class Sheet : Element
     public string SpeechLanguage { get; init; } = NextDefaults.SheetSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.SheetAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.SheetAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.SheetSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.SheetSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.SheetSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.SheetLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.SheetFixedWidth;
@@ -5784,7 +5301,6 @@ public sealed class Sheet : Element
     public string DoubleTapActionName { get; init; } = NextDefaults.SheetDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.SheetHiddenInCompactWidth;
     public System.Action<string>? Dismissed { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -5798,7 +5314,6 @@ public sealed class Sheet : Element
         var native = (NXTSheet)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetDismissed(value => Mounted.Invoke(target, current => ((Sheet)current.Element).Dismissed?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Sheet)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Sheet)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -5850,16 +5365,6 @@ public sealed class Sheet : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -5926,8 +5431,6 @@ public sealed class Cover : Element
     public string SpeechLanguage { get; init; } = NextDefaults.CoverSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.CoverAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.CoverAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.CoverSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.CoverSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.CoverSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.CoverLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.CoverFixedWidth;
@@ -5936,7 +5439,6 @@ public sealed class Cover : Element
     public string DoubleTapActionName { get; init; } = NextDefaults.CoverDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.CoverHiddenInCompactWidth;
     public System.Action<string>? Dismissed { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -5950,7 +5452,6 @@ public sealed class Cover : Element
         var native = (NXTCover)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetDismissed(value => Mounted.Invoke(target, current => ((Cover)current.Element).Dismissed?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Cover)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Cover)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -5992,16 +5493,6 @@ public sealed class Cover : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -6068,8 +5559,6 @@ public sealed class ToolbarItem : Element
     public string SpeechLanguage { get; init; } = NextDefaults.ToolbarItemSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.ToolbarItemAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.ToolbarItemAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ToolbarItemSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ToolbarItemSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.ToolbarItemSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ToolbarItemLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ToolbarItemFixedWidth;
@@ -6077,7 +5566,6 @@ public sealed class ToolbarItem : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ToolbarItemDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ToolbarItemDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.ToolbarItemHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -6088,7 +5576,6 @@ public sealed class ToolbarItem : Element
     {
         var native = (NXTToolbarItem)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((ToolbarItem)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((ToolbarItem)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -6130,16 +5617,6 @@ public sealed class ToolbarItem : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -6206,8 +5683,6 @@ public sealed class Toolbar : Element
     public string SpeechLanguage { get; init; } = NextDefaults.ToolbarSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.ToolbarAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.ToolbarAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ToolbarSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ToolbarSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.ToolbarSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ToolbarLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ToolbarFixedWidth;
@@ -6215,7 +5690,6 @@ public sealed class Toolbar : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.ToolbarDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.ToolbarDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.ToolbarHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -6226,7 +5700,6 @@ public sealed class Toolbar : Element
     {
         var native = (NXTToolbar)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Toolbar)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Toolbar)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -6268,16 +5741,6 @@ public sealed class Toolbar : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -6343,8 +5806,6 @@ public sealed class Circle : Element
     public string SpeechLanguage { get; init; } = NextDefaults.CircleSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.CircleAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.CircleAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.CircleSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.CircleSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.CircleSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.CircleLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.CircleFixedWidth;
@@ -6352,7 +5813,6 @@ public sealed class Circle : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.CircleDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.CircleDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.CircleHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -6363,7 +5823,6 @@ public sealed class Circle : Element
     {
         var native = (NXTCircle)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Circle)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Circle)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -6431,16 +5890,6 @@ public sealed class Circle : Element
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
         }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -6503,8 +5952,6 @@ public sealed class VGrid : Element
     public string SpeechLanguage { get; init; } = NextDefaults.VGridSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.VGridAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.VGridAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.VGridSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.VGridSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.VGridSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.VGridLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.VGridFixedWidth;
@@ -6512,7 +5959,6 @@ public sealed class VGrid : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.VGridDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.VGridDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.VGridHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -6523,7 +5969,6 @@ public sealed class VGrid : Element
     {
         var native = (NXTVGrid)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((VGrid)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((VGrid)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -6580,16 +6025,6 @@ public sealed class VGrid : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -6664,8 +6099,6 @@ public sealed class Scroll : Element
     public string SpeechLanguage { get; init; } = NextDefaults.ScrollSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.ScrollAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.ScrollAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ScrollSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ScrollSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.ScrollSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ScrollLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ScrollFixedWidth;
@@ -6700,7 +6133,6 @@ public sealed class Scroll : Element
     public string SearchPlacement { get; init; } = NextDefaults.ScrollSearchPlacement;
     public bool SearchKeepsToolbar { get; init; } = NextDefaults.ScrollSearchKeepsToolbar;
     public string ScrollDismissesKeyboard { get; init; } = NextDefaults.ScrollScrollDismissesKeyboard;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public System.Action<string>? SearchChanged { get; init; }
     public System.Action<string>? SearchTokensChanged { get; init; }
@@ -6713,7 +6145,6 @@ public sealed class Scroll : Element
     {
         var native = (NXTScroll)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Scroll)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Scroll)current.Element).DoubleTapped?.Invoke(value)));
         native.SetSearchChanged(value => Mounted.Invoke(target, current => ((Scroll)current.Element).SearchChanged?.Invoke(value)));
         native.SetSearchTokensChanged(value => Mounted.Invoke(target, current => ((Scroll)current.Element).SearchTokensChanged?.Invoke(value)));
@@ -6802,16 +6233,6 @@ public sealed class Scroll : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -6972,8 +6393,6 @@ public sealed class ConfirmationDialog : Element
     public string SpeechLanguage { get; init; } = NextDefaults.ConfirmationDialogSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.ConfirmationDialogAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.ConfirmationDialogAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ConfirmationDialogSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ConfirmationDialogSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.ConfirmationDialogSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ConfirmationDialogLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ConfirmationDialogFixedWidth;
@@ -6983,7 +6402,6 @@ public sealed class ConfirmationDialog : Element
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.ConfirmationDialogHiddenInCompactWidth;
     public System.Action<string>? Selected { get; init; }
     public System.Action<string>? Dismissed { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -6996,7 +6414,6 @@ public sealed class ConfirmationDialog : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetSelected(value => Mounted.Invoke(target, current => ((ConfirmationDialog)current.Element).Selected?.Invoke(value)));
         native.SetDismissed(value => Mounted.Invoke(target, current => ((ConfirmationDialog)current.Element).Dismissed?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((ConfirmationDialog)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((ConfirmationDialog)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -7060,16 +6477,6 @@ public sealed class ConfirmationDialog : Element
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
         }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -7132,8 +6539,6 @@ public sealed class Alert : Element
     public string SpeechLanguage { get; init; } = NextDefaults.AlertSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.AlertAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.AlertAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.AlertSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.AlertSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.AlertSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.AlertLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.AlertFixedWidth;
@@ -7143,7 +6548,6 @@ public sealed class Alert : Element
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.AlertHiddenInCompactWidth;
     public System.Action<string>? Selected { get; init; }
     public System.Action<string>? Dismissed { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -7156,7 +6560,6 @@ public sealed class Alert : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetSelected(value => Mounted.Invoke(target, current => ((Alert)current.Element).Selected?.Invoke(value)));
         native.SetDismissed(value => Mounted.Invoke(target, current => ((Alert)current.Element).Dismissed?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Alert)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Alert)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -7214,16 +6617,6 @@ public sealed class Alert : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -7287,8 +6680,6 @@ public sealed class Menu : Element
     public string SpeechLanguage { get; init; } = NextDefaults.MenuSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.MenuAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.MenuAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.MenuSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.MenuSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.MenuSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.MenuLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.MenuFixedWidth;
@@ -7296,7 +6687,6 @@ public sealed class Menu : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.MenuDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.MenuDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.MenuHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -7307,7 +6697,6 @@ public sealed class Menu : Element
     {
         var native = (NXTMenu)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Menu)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Menu)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -7364,16 +6753,6 @@ public sealed class Menu : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -7438,8 +6817,6 @@ public sealed class PhotosPicker : Element
     public string SpeechLanguage { get; init; } = NextDefaults.PhotosPickerSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.PhotosPickerAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.PhotosPickerAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.PhotosPickerSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.PhotosPickerSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.PhotosPickerSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.PhotosPickerLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.PhotosPickerFixedWidth;
@@ -7450,7 +6827,6 @@ public sealed class PhotosPicker : Element
     public System.Action<PhotoPick>? Picked { get; init; }
     public System.Action<string>? Cancelled { get; init; }
     public System.Action<string>? Failed { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.PhotosPicker(Key);
@@ -7462,7 +6838,6 @@ public sealed class PhotosPicker : Element
         native.SetPicked(value => Mounted.Invoke(target, current => ((PhotosPicker)current.Element).Picked?.Invoke(global::Microsoft.SwiftUI.Next.Elements.PhotoPick.FromNative(value))));
         native.SetCancelled(value => Mounted.Invoke(target, current => ((PhotosPicker)current.Element).Cancelled?.Invoke(value)));
         native.SetFailed(value => Mounted.Invoke(target, current => ((PhotosPicker)current.Element).Failed?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((PhotosPicker)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((PhotosPicker)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -7525,16 +6900,6 @@ public sealed class PhotosPicker : Element
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
         }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -7594,8 +6959,6 @@ public sealed class FileImporter : Element
     public string SpeechLanguage { get; init; } = NextDefaults.FileImporterSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.FileImporterAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.FileImporterAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.FileImporterSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.FileImporterSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.FileImporterSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.FileImporterLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.FileImporterFixedWidth;
@@ -7607,7 +6970,6 @@ public sealed class FileImporter : Element
     public System.Action<string>? Cancelled { get; init; }
     public System.Action<string>? Failed { get; init; }
     public System.Action<string>? Dismissed { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -7622,7 +6984,6 @@ public sealed class FileImporter : Element
         native.SetCancelled(value => Mounted.Invoke(target, current => ((FileImporter)current.Element).Cancelled?.Invoke(value)));
         native.SetFailed(value => Mounted.Invoke(target, current => ((FileImporter)current.Element).Failed?.Invoke(value)));
         native.SetDismissed(value => Mounted.Invoke(target, current => ((FileImporter)current.Element).Dismissed?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((FileImporter)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((FileImporter)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -7680,16 +7041,6 @@ public sealed class FileImporter : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -7758,8 +7109,6 @@ public sealed class WebView : Element
     public string SpeechLanguage { get; init; } = NextDefaults.WebViewSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.WebViewAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.WebViewAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.WebViewSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.WebViewSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.WebViewSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.WebViewLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.WebViewFixedWidth;
@@ -7770,7 +7119,6 @@ public sealed class WebView : Element
     public System.Action<string>? Loaded { get; init; }
     public System.Action<string>? Failed { get; init; }
     public System.Action<ScriptResult>? ScriptResult { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.WebView(Key);
@@ -7782,7 +7130,6 @@ public sealed class WebView : Element
         native.SetLoaded(value => Mounted.Invoke(target, current => ((WebView)current.Element).Loaded?.Invoke(value)));
         native.SetFailed(value => Mounted.Invoke(target, current => ((WebView)current.Element).Failed?.Invoke(value)));
         native.SetScriptResult(value => Mounted.Invoke(target, current => ((WebView)current.Element).ScriptResult?.Invoke(global::Microsoft.SwiftUI.Next.Elements.ScriptResult.FromNative(value))));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((WebView)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((WebView)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -7865,16 +7212,6 @@ public sealed class WebView : Element
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
         }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -7944,8 +7281,6 @@ public sealed class TextEditor : Element
     public string SpeechLanguage { get; init; } = NextDefaults.TextEditorSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.TextEditorAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.TextEditorAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.TextEditorSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.TextEditorSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.TextEditorSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.TextEditorLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.TextEditorFixedWidth;
@@ -7955,7 +7290,6 @@ public sealed class TextEditor : Element
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.TextEditorHiddenInCompactWidth;
     public System.Action<string>? Changed { get; init; }
     public System.Action<bool>? FocusChanged { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.TextEditor(Key);
@@ -7966,7 +7300,6 @@ public sealed class TextEditor : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetChanged(value => Mounted.Invoke(target, current => ((TextEditor)current.Element).Changed?.Invoke(value)));
         native.SetFocusChanged(value => Mounted.Invoke(target, current => ((TextEditor)current.Element).FocusChanged?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((TextEditor)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((TextEditor)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -8055,16 +7388,6 @@ public sealed class TextEditor : Element
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
         }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -8122,8 +7445,6 @@ public sealed class HScroll : Element
     public string SpeechLanguage { get; init; } = NextDefaults.HScrollSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.HScrollAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.HScrollAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.HScrollSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.HScrollSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.HScrollSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.HScrollLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.HScrollFixedWidth;
@@ -8131,7 +7452,6 @@ public sealed class HScroll : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.HScrollDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.HScrollDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.HScrollHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -8142,7 +7462,6 @@ public sealed class HScroll : Element
     {
         var native = (NXTHScroll)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((HScroll)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((HScroll)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -8189,16 +7508,6 @@ public sealed class HScroll : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -8259,8 +7568,6 @@ public sealed class FitStack : Element
     public string SpeechLanguage { get; init; } = NextDefaults.FitStackSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.FitStackAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.FitStackAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.FitStackSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.FitStackSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.FitStackSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.FitStackLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.FitStackFixedWidth;
@@ -8268,7 +7575,6 @@ public sealed class FitStack : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.FitStackDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.FitStackDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.FitStackHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -8279,7 +7585,6 @@ public sealed class FitStack : Element
     {
         var native = (NXTFitStack)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((FitStack)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((FitStack)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -8321,16 +7626,6 @@ public sealed class FitStack : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -8406,8 +7701,6 @@ public sealed class Toast : Element
     public string SpeechLanguage { get; init; } = NextDefaults.ToastSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.ToastAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.ToastAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.ToastSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.ToastSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.ToastSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.ToastLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.ToastFixedWidth;
@@ -8416,7 +7709,6 @@ public sealed class Toast : Element
     public string DoubleTapActionName { get; init; } = NextDefaults.ToastDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.ToastHiddenInCompactWidth;
     public System.Action<string>? Dismissed { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -8428,7 +7720,6 @@ public sealed class Toast : Element
         var native = (NXTToast)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetDismissed(value => Mounted.Invoke(target, current => ((Toast)current.Element).Dismissed?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Toast)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Toast)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -8547,16 +7838,6 @@ public sealed class Toast : Element
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
         }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -8624,8 +7905,6 @@ public sealed class BlockingOverlay : Element
     public string SpeechLanguage { get; init; } = NextDefaults.BlockingOverlaySpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.BlockingOverlayAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.BlockingOverlayAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.BlockingOverlaySwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.BlockingOverlaySwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.BlockingOverlaySystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.BlockingOverlayLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.BlockingOverlayFixedWidth;
@@ -8634,7 +7913,6 @@ public sealed class BlockingOverlay : Element
     public string DoubleTapActionName { get; init; } = NextDefaults.BlockingOverlayDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.BlockingOverlayHiddenInCompactWidth;
     public System.Action<string>? Cancelled { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -8646,7 +7924,6 @@ public sealed class BlockingOverlay : Element
         var native = (NXTBlockingOverlay)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetCancelled(value => Mounted.Invoke(target, current => ((BlockingOverlay)current.Element).Cancelled?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((BlockingOverlay)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((BlockingOverlay)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -8708,16 +7985,6 @@ public sealed class BlockingOverlay : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -8785,8 +8052,6 @@ public sealed class BottomInset : Element
     public string SpeechLanguage { get; init; } = NextDefaults.BottomInsetSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.BottomInsetAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.BottomInsetAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.BottomInsetSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.BottomInsetSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.BottomInsetSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.BottomInsetLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.BottomInsetFixedWidth;
@@ -8794,7 +8059,6 @@ public sealed class BottomInset : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.BottomInsetDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.BottomInsetDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.BottomInsetHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -8805,7 +8069,6 @@ public sealed class BottomInset : Element
     {
         var native = (NXTBottomInset)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((BottomInset)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((BottomInset)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -8862,16 +8125,6 @@ public sealed class BottomInset : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -8944,8 +8197,6 @@ public sealed class Waveform : Element
     public string SpeechLanguage { get; init; } = NextDefaults.WaveformSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.WaveformAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.WaveformAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.WaveformSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.WaveformSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.WaveformSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.WaveformLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.WaveformFixedWidth;
@@ -8954,7 +8205,6 @@ public sealed class Waveform : Element
     public string DoubleTapActionName { get; init; } = NextDefaults.WaveformDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.WaveformHiddenInCompactWidth;
     public System.Action<double>? Seeked { get; init; }
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Waveform(Key);
@@ -8964,7 +8214,6 @@ public sealed class Waveform : Element
         var native = (NXTWaveform)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetSeeked(value => Mounted.Invoke(target, current => ((Waveform)current.Element).Seeked?.Invoke(value)));
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Waveform)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Waveform)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -9068,16 +8317,6 @@ public sealed class Waveform : Element
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
         }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
-        }
         if (old is null || old.SystemFont != SystemFont)
         {
             native.SystemFont = SystemFont;
@@ -9136,8 +8375,6 @@ public sealed class Flow : Element
     public string SpeechLanguage { get; init; } = NextDefaults.FlowSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.FlowAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.FlowAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.FlowSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.FlowSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.FlowSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.FlowLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.FlowFixedWidth;
@@ -9145,7 +8382,6 @@ public sealed class Flow : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.FlowDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.FlowDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.FlowHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
@@ -9156,7 +8392,6 @@ public sealed class Flow : Element
     {
         var native = (NXTFlow)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Flow)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Flow)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -9208,16 +8443,6 @@ public sealed class Flow : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
@@ -9279,8 +8504,6 @@ public sealed class Divider : Element
     public string SpeechLanguage { get; init; } = NextDefaults.DividerSpeechLanguage;
     public string Announcement { get; init; } = NextDefaults.DividerAnnouncement;
     public double AnnouncementRequest { get; init; } = NextDefaults.DividerAnnouncementRequest;
-    public SwipeAction[] SwipeActions { get; init; } = NextDefaults.DividerSwipeActions;
-    public bool SwipeAllowsFullSwipe { get; init; } = NextDefaults.DividerSwipeAllowsFullSwipe;
     public bool SystemFont { get; init; } = NextDefaults.DividerSystemFont;
     public double LayoutPriority { get; init; } = NextDefaults.DividerLayoutPriority;
     public bool FixedWidth { get; init; } = NextDefaults.DividerFixedWidth;
@@ -9288,7 +8511,6 @@ public sealed class Divider : Element
     public bool DoubleTapEnabled { get; init; } = NextDefaults.DividerDoubleTapEnabled;
     public string DoubleTapActionName { get; init; } = NextDefaults.DividerDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.DividerHiddenInCompactWidth;
-    public System.Action<string>? SwipeSelected { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTFactory.Divider(Key);
@@ -9297,7 +8519,6 @@ public sealed class Divider : Element
     {
         var native = (NXTDivider)node;
         var target = new WeakReference<Mounted>(mounted);
-        native.SetSwipeSelected(value => Mounted.Invoke(target, current => ((Divider)current.Element).SwipeSelected?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Divider)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -9344,16 +8565,6 @@ public sealed class Divider : Element
         {
             native.AnnouncementRequest = AnnouncementRequest;
             changed.Add("announcementRequest");
-        }
-        if (old is null || !old.SwipeActions.SequenceEqual(SwipeActions))
-        {
-            native.SwipeActions = System.Array.ConvertAll(SwipeActions, item => item.ToNative());
-            changed.Add("swipeActions");
-        }
-        if (old is null || old.SwipeAllowsFullSwipe != SwipeAllowsFullSwipe)
-        {
-            native.SwipeAllowsFullSwipe = SwipeAllowsFullSwipe;
-            changed.Add("swipeAllowsFullSwipe");
         }
         if (old is null || old.SystemFont != SystemFont)
         {

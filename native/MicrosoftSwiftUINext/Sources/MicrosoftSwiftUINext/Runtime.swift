@@ -1129,7 +1129,7 @@ extension View {
     }
 }
 
-// MARK: Common accessibility and swipe actions
+// MARK: Common accessibility
 
 /// Properties that every view has (the schema "common" group). Each modifier has a neutral value,
 /// so a change applies in place and does not replace the view (a replaced view loses its state).
@@ -1141,9 +1141,6 @@ protocol NextCommonModel: AnyObject {
     var speechLanguage: String { get }
     var announcement: String { get }
     var announcementRequest: Double { get }
-    var swipeActions: [NXTSwipeAction] { get }
-    var swipeAllowsFullSwipe: Bool { get }
-    var swipeSelected: ((String) -> Void)? { get }
     var doubleTapEnabled: Bool { get }
     var doubleTapActionName: String { get }
     var doubleTapped: ((String) -> Void)? { get }
@@ -1266,55 +1263,6 @@ private struct NextCommonModifier: ViewModifier {
         }
     }
 
-}
-
-/// The SwipeActions property. It is applied after the whole modifier chain, as Swift code
-/// writes `.swipeActions` last on a row: a chain `.ButtonStyle(Plain)` then stays inside it, and
-/// does not style the action buttons. (Measured in plain SwiftUI, PlainProbe test12: with
-/// `.buttonStyle(.plain)` outside `.swipeActions` the row shows no actions.) A 1:1 chain
-/// `.swipeActions { }` replaces this property when the chain accepts view content.
-struct NextSwipeActionsModifier: ViewModifier {
-    let model: NextCommonModel
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.nextPalette) private var palette
-
-    func body(content: Content) -> some View {
-        swiped(content)
-    }
-
-    /// Swipe actions attach only when a node has them: an empty `.swipeActions` on a child view
-    /// hides the actions of its row.
-    @ViewBuilder
-    private func swiped(_ content: Content) -> some View {
-        if model.swipeActions.isEmpty {
-            content
-        } else {
-            let leading = model.swipeActions.filter { $0.edge == "leading" }
-            let trailing = model.swipeActions.filter { $0.edge != "leading" }
-            content
-                .swipeActions(edge: .trailing, allowsFullSwipe: model.swipeAllowsFullSwipe) {
-                    ForEach(trailing, id: \.identifier) { button($0) }
-                }
-                .swipeActions(edge: .leading, allowsFullSwipe: model.swipeAllowsFullSwipe) {
-                    ForEach(leading, id: \.identifier) { button($0) }
-                }
-        }
-    }
-
-    private func button(_ action: NXTSwipeAction) -> some View {
-        Button(role: nextButtonRole(action.role)) {
-            model.swipeSelected?(action.identifier)
-        } label: {
-            if action.symbol.isEmpty {
-                Text(verbatim: action.title)
-            } else {
-                Label(action.title, systemImage: action.symbol)
-            }
-        }
-        .tint(palette.color(action.tintLight, action.tintDark, scheme))
-        .nextIf(!action.accessibilityText.isEmpty) { $0.accessibilityLabel(Text(verbatim: action.accessibilityText)) }
-        .accessibilityIdentifier(action.automationId.isEmpty ? model.key + ".swipe." + action.identifier : action.automationId)
-    }
 }
 
 struct NextScrollTargetModifier: ViewModifier {

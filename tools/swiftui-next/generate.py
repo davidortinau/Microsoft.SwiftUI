@@ -655,7 +655,33 @@ SPEC_TYPES = {
 }
 # "action" is a C# System.Action. The native closure calls the action of the current element, so a new
 # lambda on each render is the same modifier (see ModifierTarget in ModifierValues.cs).
-SCALAR_TYPES = {"double", "int", "bool", "string", "EdgeSet", "action"}
+SCALAR_TYPES = {"double", "int", "bool", "string", "EdgeSet", "action", "content"}
+# "content" is view content (a SwiftUI @ViewBuilder closure): C# "params Element[]". The reconciler
+# mounts the elements as a keyed modifier slot and patches them on each render, as it does children.
+# Swift gets [NXTNode]; the body renders them with ForEach(name, id: \.key) { nextRender($0) }.
+# "action(T)" is a C# System.Action<T> that SwiftUI calls with a value (for example the size from
+# onGeometryChange). It is routed as "action" is. The value types are the SwiftUI types.
+ACTION_PAYLOADS = {"double": ("Double", "double"), "bool": ("Bool", "bool"), "string": ("String", "string"),
+                   "CGSize": ("CGSize", "CoreGraphics.CGSize"), "CGRect": ("CGRect", "CoreGraphics.CGRect")}
+
+
+def is_action(kind):
+    return kind == "action" or action_payload(kind) is not None
+
+
+def action_payload(kind):
+    """The value type of an "action(T)" argument, or None."""
+    if kind.startswith("action(") and kind.endswith(")") and kind[7:-1] in ACTION_PAYLOADS:
+        return kind[7:-1]
+    return None
+
+
+def swift_stored(kind):
+    payload = action_payload(kind)
+    if payload:
+        return f"({ACTION_PAYLOADS[payload][0]}) -> Void"
+    return {"double": "Double", "int": "Int", "bool": "Bool", "string": "String", "EdgeSet": "Int",
+            "action": "() -> Void", "content": "[NXTNode]"}.get(kind, "String")
 # A null int crosses the transport as nint.MinValue (Int.min in Swift), a null double as NaN.
 NULLABLE_SCALARS = {"double", "int"}
 CSHARP_KEYWORDS = {"in", "out", "ref", "base", "this", "params", "event", "object", "string", "default", "fixed",
@@ -739,7 +765,7 @@ def load_modifiers(schema, views, records):
                 raise ValueError(f"Invalid or duplicate argument in modifier {name}: {arg_name!r}")
             names.add(arg_name)
             kind, nullable = argument_parts(argument)
-            if kind not in SCALAR_TYPES | set(SPEC_TYPES) | set(enum_map):
+            if kind not in SCALAR_TYPES | set(SPEC_TYPES) | set(enum_map) and not action_payload(kind):
                 raise ValueError(f"{name}.{arg_name} has an unknown type: {argument.get('type')!r}")
             if nullable and kind not in NULLABLE_SCALARS | set(SPEC_TYPES) | set(enum_map):
                 raise ValueError(f"{name}.{arg_name}: {kind} cannot be nullable")
@@ -764,10 +790,13 @@ def load_modifiers(schema, views, records):
                          or kind in enum_map and default in {case["name"] for case in enum_map[kind]["cases"]})
                 if not valid:
                     raise ValueError(f"{name}.{arg_name} has an invalid default")
-            elif optional:
+            elif optional and kind != "content":
                 raise ValueError(f"{name}.{arg_name}: a required argument cannot follow an optional one")
         if dispatch > 1:
             raise ValueError(f"Modifier {name} has more than one style enum")
+        slots = [a for a in arguments if a["type"] == "content"]
+        if slots and (len(slots) > 1 or arguments[-1] is not slots[0] or "default" in slots[0]):
+            raise ValueError(f"Modifier {name}: one content argument, last, with no default")
         method = pascal(name)
         hidden = sorted(set(members.get(method, [])))
         if len(hidden) == len(views) and views:
@@ -777,7 +806,7 @@ def load_modifiers(schema, views, records):
 
 
 def escaping(argument):
-    return "@escaping " if argument["type"] == "action" else ""
+    return "@escaping " if is_action(argument["type"]) else ""
 
 
 def swift_modifier_source(enum_map, modifiers):
@@ -790,16 +819,14 @@ def swift_modifier_source(enum_map, modifiers):
             entry = f'    case {swift_string(case["name"])}: return {case["swift"]}'
             lines += ["    #if os(iOS)", entry, "    #endif"] if case.get("platform") else [entry]
         lines += [f'    default: return {enum["cases"][0]["swift"]}', "    }", "}", ""]
-    stored = {"double": "Double", "int": "Int", "bool": "Bool", "string": "String", "EdgeSet": "Int",
-              "action": "() -> Void"}
     for modifier in modifiers:
         cls = "NXTMod" + modifier_class(modifier)
         arguments = modifier["arguments"]
         lines += [f"final class {cls}: NXTModifier {{"]
         for argument in arguments:
             kind, _ = argument_parts(argument)
-            lines.append(f'    let {argument["name"]}: {stored.get(kind, "String")}')
-        params = ", ".join(f'{a["name"]}: {escaping(a)}{stored.get(argument_parts(a)[0], "String")}' for a in arguments)
+            lines.append(f'    let {argument["name"]}: {swift_stored(kind)}')
+        params = ", ".join(f'{a["name"]}: {escaping(a)}{swift_stored(argument_parts(a)[0])}' for a in arguments)
         lines.append(f"    {'override ' if not arguments else ''}init({params}) {{")
         lines += [f'        self.{a["name"]} = {a["name"]}' for a in arguments]
         lines += ["        super.init()", "    }", "", "    override func apply(_ content: AnyView) -> AnyView {"]
@@ -814,7 +841,7 @@ def swift_modifier_source(enum_map, modifiers):
                 declared = ": CGFloat?" if nullable else ""
             elif kind == "int" and nullable:
                 value, declared = f"self.{arg} == Int.min ? nil : self.{arg}", ": Int?"
-            elif kind in ("int", "bool", "string", "action"):
+            elif kind in ("int", "bool", "string", "content") or is_action(kind):
                 value, declared = f"self.{arg}", ""
             elif kind == "EdgeSet":
                 value, declared = f"nextModEdges(self.{arg})", ""
@@ -845,15 +872,13 @@ def swift_modifier_source(enum_map, modifiers):
 
 
 def swift_modifier_factories(modifiers):
-    stored = {"double": "Double", "int": "Int", "bool": "Bool", "string": "String", "EdgeSet": "Int",
-              "action": "() -> Void"}
     lines = []
     for modifier in modifiers:
         cls = modifier_class(modifier)
         arguments = modifier["arguments"]
         selector = "mod" + cls + "".join(
             ("With" + pascal(a["name"]) if i == 0 else a["name"]) + ":" for i, a in enumerate(arguments))
-        params = ", ".join(f'{a["name"]}: {escaping(a)}{stored.get(argument_parts(a)[0], "String")}' for a in arguments)
+        params = ", ".join(f'{a["name"]}: {escaping(a)}{swift_stored(argument_parts(a)[0])}' for a in arguments)
         values = ", ".join(f'{a["name"]}: {a["name"]}' for a in arguments)
         lines += [f"    @objc({selector})",
                   f"    public static func mod{cls}({params}) -> NXTModifier {{ NXTMod{cls}({values}) }}"]
@@ -862,16 +887,23 @@ def swift_modifier_factories(modifiers):
 
 def binding_modifier_factories(modifiers):
     native = {"double": "double", "int": "nint", "bool": "bool", "string": "string", "EdgeSet": "nint",
-              "action": "Action"}
+              "action": "Action", "content": "NXTNode[]"}
     lines = []
     for modifier in modifiers:
         cls = modifier_class(modifier)
         arguments = modifier["arguments"]
         selector = "mod" + cls + "".join(
             ("With" + pascal(a["name"]) if i == 0 else a["name"]) + ":" for i, a in enumerate(arguments))
-        params = ", ".join(f'{native.get(argument_parts(a)[0], "string")} {a["name"]}' for a in arguments)
+        params = ", ".join(f'{binding_type(argument_parts(a)[0], native)} {a["name"]}' for a in arguments)
         lines += [f'    [Static, Export("{selector}")]', f"    NXTModifier Mod{cls}({params});", ""]
     return lines
+
+
+def binding_type(kind, native):
+    payload = action_payload(kind)
+    if payload:
+        return f"Action<{ACTION_PAYLOADS[payload][1]}>"
+    return native.get(kind, "string")
 
 
 def xml_text(text):
@@ -916,7 +948,10 @@ def modifiers_source(enum_map, modifiers):
 
     def csharp_type(argument):
         kind, nullable = argument_parts(argument)
-        base = ("System.Action" if kind == "action"
+        payload = action_payload(kind)
+        base = (f"System.Action<{ACTION_PAYLOADS[payload][1]}>" if payload
+                else "System.Action" if kind == "action"
+                else ns + "Element[]" if kind == "content"
                 else kind if kind in ("double", "int", "bool", "string") else ns + kind)
         return base + ("?" if nullable else "")
 
@@ -928,8 +963,13 @@ def modifiers_source(enum_map, modifiers):
             return arg
         if kind == "int":
             return f"{arg} is {{ }} {arg.lower()}Value ? (nint){arg.lower()}Value : nint.MinValue" if nullable else f"(nint){arg}"
+        if kind == "content":
+            return "target.Slot()"
         if kind == "action":
             return f"target.Action<{modifier_class(modifier)}Modifier>(modifier => modifier.{arg})"
+        if action_payload(kind):
+            value = ACTION_PAYLOADS[action_payload(kind)][1]
+            return f"target.Action<{modifier_class(modifier)}Modifier, {value}>(modifier => modifier.{arg})"
         if kind == "EdgeSet":
             return f"(nint)(int){arg}"
         if kind in SPEC_TYPES:
@@ -944,11 +984,16 @@ def modifiers_source(enum_map, modifiers):
         lines += [f"internal sealed record {cls}Modifier({fields}) : Modifier",
                   "{",
                   f"    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.Mod{cls}({values});"]
-        if any(a["type"] == "action" for a in arguments):
+        slot = next((pascal(a["name"]) for a in arguments if a["type"] == "content"), None)
+        if slot:
+            lines.append(f"    internal override {ns}Element[] SlotElements => {slot};")
+        if slot or any(is_action(a["type"]) for a in arguments):
             # The actions are not compared: a new lambda on each render does not resend the chain, and
-            # the native closure finds the action of the current element when it runs.
-            values = [pascal(a["name"]) for a in arguments if a["type"] != "action"]
-            same = " && ".join(["other is not null"] + [f"other.{v} == {v}" for v in values])
+            # the native closure finds the action of the current element when it runs. View content is
+            # compared by identity (keys and element types): its values reach the mounted slot nodes.
+            values = [pascal(a["name"]) for a in arguments if not is_action(a["type"]) and a["type"] != "content"]
+            same = " && ".join(["other is not null"] + [f"other.{v} == {v}" for v in values]
+                               + ([f"SameSlot(other.{slot}, {slot})"] if slot else []))
             lines += ["", f"    public bool Equals({cls}Modifier? other) => {same};", "",
                       "    public override int GetHashCode() => "
                       + (f"System.HashCode.Combine({', '.join(values)});" if values else "0;")]
@@ -974,6 +1019,8 @@ def modifiers_source(enum_map, modifiers):
             label = "@" + label if label in CSHARP_KEYWORDS else label
             kind, nullable = argument_parts(a)
             text = f"{csharp_type(a)} {label}"
+            if kind == "content":
+                text = "params " + text
             if "default" in a:
                 default = a["default"]
                 if default is None:
@@ -996,13 +1043,31 @@ def modifiers_source(enum_map, modifiers):
                         + "; set that property there.")
         lines += ["    /// <remarks>"] + wrap_doc(remarks) + ["    /// </remarks>"]
         checks = [f"        ArgumentNullException.ThrowIfNull({a.get('label', a['name'])});"
-                  for a in arguments if a["type"] in ("string", "action")]
+                  for a in arguments if a["type"] in ("string", "content") or is_action(a["type"])]
         signature = ", ".join(["this T element"] + params)
         lines.append(f"    public static T {pascal(modifier['name'])}<T>({signature}) where T : {ns}Element")
         lines.append("    {")
         lines += checks
         lines.append(f"        return (T)element.WithModifier(new {cls}Modifier({args}));")
         lines += ["    }", ""]
+        if len(arguments) > 1 and arguments[-1]["type"] == "content" and all("default" in x for x in arguments[:-1]):
+            # C# cannot skip optional arguments before "params", so Swift's trailing-closure call
+            # (.swipeActions { ... }) is a second overload with only the content.
+            label = arguments[-1].get("label", arguments[-1]["name"])
+            lines += ["    /// <summary>"] + wrap_doc(modifier["doc"]) + ["    /// </summary>"]
+            lines += ["    /// <remarks>"] + wrap_doc(remarks + " The other arguments use their SwiftUI defaults.") + ["    /// </remarks>"]
+            lines.append(f"    public static T {pascal(modifier['name'])}<T>(this T element, params {ns}Element[] {label}) where T : {ns}Element")
+            lines += ["    {", f"        ArgumentNullException.ThrowIfNull({label});"]
+            defaults = []
+            for x in arguments[:-1]:
+                kind = argument_parts(x)[0]
+                dv = x["default"]
+                defaults.append("null" if dv is None else ("true" if dv else "false") if kind == "bool"
+                                else json.dumps(dv) if kind == "string"
+                                else (repr(float(dv)) if isinstance(dv, float) else str(dv)) if kind in ("double", "int")
+                                else f"{ns}{kind}.{pascal(dv)}")
+            lines.append(f"        return (T)element.WithModifier(new {cls}Modifier({', '.join(defaults + [label])}));")
+            lines += ["    }", ""]
     lines += ["}", ""]
     return "\n".join(lines)
 

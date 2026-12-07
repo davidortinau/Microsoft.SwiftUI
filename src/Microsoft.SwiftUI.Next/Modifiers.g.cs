@@ -337,6 +337,28 @@ public enum ListStyle
     Grouped,
 }
 
+/// <summary>
+/// A SwiftUI coordinate space for a geometry frame: the view itself (local) or the screen (global).
+/// </summary>
+public enum CoordinateSpace
+{
+    /// <summary>SwiftUI <c>.local</c>.</summary>
+    Local,
+    /// <summary>SwiftUI <c>.global</c>.</summary>
+    Global,
+}
+
+/// <summary>
+/// SwiftUI HorizontalEdge: the leading or the trailing edge.
+/// </summary>
+public enum HorizontalEdge
+{
+    /// <summary>SwiftUI <c>.trailing</c>.</summary>
+    Trailing,
+    /// <summary>SwiftUI <c>.leading</c>.</summary>
+    Leading,
+}
+
 internal static class NextEnumSpecs
 {
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.Alignment value) => value switch
@@ -532,6 +554,20 @@ internal static class NextEnumSpecs
         _ => "automatic",
     };
 
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.CoordinateSpace value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.CoordinateSpace.Local => "local",
+        global::Microsoft.SwiftUI.Next.Elements.CoordinateSpace.Global => "global",
+        _ => "local",
+    };
+
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.HorizontalEdge value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.HorizontalEdge.Trailing => "trailing",
+        global::Microsoft.SwiftUI.Next.Elements.HorizontalEdge.Leading => "leading",
+        _ => "trailing",
+    };
+
 }
 
 internal sealed record PaddingLengthModifier(double Length) : Modifier
@@ -602,6 +638,34 @@ internal sealed record ClipShapeModifier(global::Microsoft.SwiftUI.Next.Elements
 internal sealed record ContentShapeModifier(global::Microsoft.SwiftUI.Next.Elements.Shape Shape) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModContentShape(Shape.Spec);
+}
+
+internal sealed record OnGeometryChangeSizeModifier(System.Action<CoreGraphics.CGSize> Action) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOnGeometryChangeSize(target.Action<OnGeometryChangeSizeModifier, CoreGraphics.CGSize>(modifier => modifier.Action));
+
+    public bool Equals(OnGeometryChangeSizeModifier? other) => other is not null;
+
+    public override int GetHashCode() => 0;
+}
+
+internal sealed record OnGeometryChangeFrameModifier(global::Microsoft.SwiftUI.Next.Elements.CoordinateSpace Space, System.Action<CoreGraphics.CGRect> Action) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOnGeometryChangeFrame(Space.Spec(), target.Action<OnGeometryChangeFrameModifier, CoreGraphics.CGRect>(modifier => modifier.Action));
+
+    public bool Equals(OnGeometryChangeFrameModifier? other) => other is not null && other.Space == Space;
+
+    public override int GetHashCode() => System.HashCode.Combine(Space);
+}
+
+internal sealed record SwipeActionsModifier(global::Microsoft.SwiftUI.Next.Elements.HorizontalEdge Edge, bool AllowsFullSwipe, global::Microsoft.SwiftUI.Next.Elements.Element[] Actions) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModSwipeActions(Edge.Spec(), AllowsFullSwipe, target.Slot());
+    internal override global::Microsoft.SwiftUI.Next.Elements.Element[] SlotElements => Actions;
+
+    public bool Equals(SwipeActionsModifier? other) => other is not null && other.Edge == Edge && other.AllowsFullSwipe == AllowsFullSwipe && SameSlot(other.Actions, Actions);
+
+    public override int GetHashCode() => System.HashCode.Combine(Edge, AllowsFullSwipe);
 }
 
 internal sealed record OnTapGestureModifier(System.Action Perform) : Modifier
@@ -992,6 +1056,67 @@ public static class ElementModifiers
     public static T ContentShape<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.Shape shape) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
         return (T)element.WithModifier(new ContentShapeModifier(shape));
+    }
+
+    /// <summary>
+    /// Runs the action with the size of the view when the view appears and each time its size changes
+    /// (SwiftUI onGeometryChange with the transform { $0.size }). The action runs after layout, so a
+    /// state change in it renders again, as in SwiftUI.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: onGeometryChange(for: CGSize.self, of: { $0.size }, action: @escaping (CGSize) -&gt;
+    /// Void).
+    /// </remarks>
+    public static T OnGeometryChange<T>(this T element, System.Action<CoreGraphics.CGSize> action) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(action);
+        return (T)element.WithModifier(new OnGeometryChangeSizeModifier(action));
+    }
+
+    /// <summary>
+    /// Runs the action with the frame of the view in a coordinate space when the view appears and each
+    /// time the frame changes (SwiftUI onGeometryChange with the transform { $0.frame(in: space) }).
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: onGeometryChange(for: CGRect.self, of: { $0.frame(in: space) }, action: @escaping
+    /// (CGRect) -&gt; Void).
+    /// </remarks>
+    public static T OnGeometryChange<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.CoordinateSpace @in, System.Action<CoreGraphics.CGRect> action) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(action);
+        return (T)element.WithModifier(new OnGeometryChangeFrameModifier(@in, action));
+    }
+
+    /// <summary>
+    /// Adds swipe actions to a List row: Buttons that show when the user swipes the row from the edge.
+    /// Put Button elements in the content, with Role and .Tint for their look, as in SwiftUI. Write it
+    /// after the row's other modifiers, as Swift code does: for example .ButtonStyle(Plain) after
+    /// SwipeActions also styles the action buttons, and the row then shows no actions.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: swipeActions(edge: HorizontalEdge = .trailing, allowsFullSwipe: Bool = true, content:
+    /// () -&gt; some View).
+    /// </remarks>
+    public static T SwipeActions<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.HorizontalEdge edge = global::Microsoft.SwiftUI.Next.Elements.HorizontalEdge.Trailing, bool allowsFullSwipe = true, params global::Microsoft.SwiftUI.Next.Elements.Element[] content) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        return (T)element.WithModifier(new SwipeActionsModifier(edge, allowsFullSwipe, content));
+    }
+
+    /// <summary>
+    /// Adds swipe actions to a List row: Buttons that show when the user swipes the row from the edge.
+    /// Put Button elements in the content, with Role and .Tint for their look, as in SwiftUI. Write it
+    /// after the row's other modifiers, as Swift code does: for example .ButtonStyle(Plain) after
+    /// SwipeActions also styles the action buttons, and the row then shows no actions.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: swipeActions(edge: HorizontalEdge = .trailing, allowsFullSwipe: Bool = true, content:
+    /// () -&gt; some View). The other arguments use their SwiftUI defaults.
+    /// </remarks>
+    public static T SwipeActions<T>(this T element, params global::Microsoft.SwiftUI.Next.Elements.Element[] content) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        return (T)element.WithModifier(new SwipeActionsModifier(global::Microsoft.SwiftUI.Next.Elements.HorizontalEdge.Trailing, true, content));
     }
 
     /// <summary>

@@ -45,6 +45,15 @@ internal sealed class VocabScreen : Component
         Console.WriteLine($"NEXT_VOCAB {value}");
     }
 
+    private void Swiped((string Id, string Word, string Meaning, bool Known) w, string id)
+    {
+        if (id == "delete")
+            _deleted = [.. _deleted, w.Id];
+        Log($"swipe:{w.Id}:{id}");
+        _toastMessage = id == "delete" ? $"Deleted {w.Meaning}" : $"Studying {w.Meaning}";
+        _toast = true;
+    }
+
     private static SearchToken Token(string id) =>
         new() { Identifier = id, Title = id == "known" ? "Known" : "Learning", Symbol = id == "known" ? "checkmark.seal" : "book" };
 
@@ -84,26 +93,28 @@ internal sealed class VocabScreen : Component
                 {
                     AccessibilityText = $"{w.Word}, {w.Meaning}, {(w.Known ? "known" : "learning")}",
                     SpeechLanguage = "ko-KR",
-                    SwipeActions =
-                    [
-                        new SwipeAction { Identifier = "study", Title = "Study", Symbol = "graduationcap", TintLight = "#2F9E44", Edge = "leading" },
-                        new SwipeAction { Identifier = "delete", Title = "Delete", Symbol = "trash", Role = "destructive" },
-                    ],
-                    SwipeSelected = id =>
-                    {
-                        if (id == "delete")
-                            _deleted = [.. _deleted, w.Id];
-                        Log($"swipe:{w.Id}:{id}");
-                        _toastMessage = id == "delete" ? $"Deleted {w.Meaning}" : $"Studying {w.Meaning}";
-                        _toast = true;
-                    },
                     Children =
                     [
                         new Text("native.vocab.word." + w.Id) { Value = w.Word },
                         new Spacer("native.vocab.spacer." + w.Id),
                         new Text("native.vocab.meaning." + w.Id) { Value = w.Meaning }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                     ],
-                }),
+                }
+                .SwipeActions(HorizontalEdge.Leading, true,
+                    new Button("native.vocab.row." + w.Id + ".swipe.study")
+                    {
+                        Title = "Study",
+                        SystemImage = "graduationcap",
+                        Action = () => Swiped(w, "study"),
+                    }.Tint(Color.FromHex("#2F9E44")))
+                .SwipeActions(
+                    new Button("native.vocab.row." + w.Id + ".swipe.delete")
+                    {
+                        Title = "Delete",
+                        SystemImage = "trash",
+                        Role = "destructive",
+                        Action = () => Swiped(w, "delete"),
+                    })),
                 new Text("native.vocab.badges.title") { Value = "Badges" },
                 new HScroll("native.vocab.badges")
                 {

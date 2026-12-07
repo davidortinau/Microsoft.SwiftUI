@@ -264,6 +264,17 @@ final class PlainProbeTests: XCTestCase {
         for v in o5 { XCTAssertEqual(v, 12, accuracy: 1) }
     }
 
+
+    // .37 onGeometryChange G1-G3: the values that Parity37Tests compares.
+    func test13GeometryChange() {
+        let app = launch("geo")
+        XCTAssertTrue(app.staticTexts["g1.text"].waitForExistence(timeout: 15))
+        let out = GeoProbe.run(app)
+        for line in out { print("PLAIN_GEO \(line)") }
+        GeoProbe.check(out)
+        shot("plain-geo")
+    }
+
 }
 
 enum OrderProbe {
@@ -316,6 +327,7 @@ enum OrderProbe {
         out.append("ORDER o6 inner=\(f(inner.width))x\(f(inner.height)) outer=\(f(outer.width))x\(f(outer.height))")
         return out
     }
+
 }
 
 enum SpellPixels {
@@ -339,6 +351,7 @@ enum SpellPixels {
         }
         return count
     }
+
 }
 
 /// The T1-T4 tap sequence. The same code is in Parity36Tests, so both apps get the same taps.
@@ -363,5 +376,38 @@ enum TapProbe {
         t4.tap(); RunLoop.current.run(until: Date().addingTimeInterval(0.6)); out.append("T4 single tap on count 2 = \(value())")
         t4.doubleTap(); out.append("T4 double tap = \(value())")
         return out
+    }
+}
+
+/// The G1-G3 geometry checks. The same code is in PlainProbeTests and Parity37Tests.
+enum GeoProbe {
+    /// G1 the padded size, G2 the global frame against the accessibility frame, G3 the size after a change.
+    static func run(_ app: XCUIApplication) -> [String] {
+        func label(_ id: String) -> String { app.staticTexts[id].label }
+        func settle() { RunLoop.current.run(until: Date().addingTimeInterval(0.8)) }
+        settle()
+        var out = ["G1 size = \(label("g.size"))", "G1 text = \(fmt(app.staticTexts["g1.text"].frame.size))"]
+        let ax = app.staticTexts["g2.text"].frame
+        out.append("G2 frame = \(label("g.frame"))")
+        out.append("G2 ax = \(String(format: "%.1f,%.1f,%.1f,%.1f", ax.minX, ax.minY, ax.width, ax.height))")
+        app.buttons["g.grow"].tap(); settle()
+        out.append("G3 size = \(label("g.size"))")
+        out.append("G3 text = \(fmt(app.staticTexts["g1.text"].frame.size))")
+        return out
+    }
+
+    static func fmt(_ s: CGSize) -> String { String(format: "%.1fx%.1f", s.width, s.height) }
+
+    /// The padded size is the text size plus 10 on each side.
+    static func check(_ out: [String]) {
+        func value(_ prefix: String) -> String { out.first { $0.hasPrefix(prefix) }!.components(separatedBy: " = ")[1] }
+        func size(_ s: String) -> (Double, Double) { let p = s.split(separator: "x").map { Double($0)! }; return (p[0], p[1]) }
+        for g in ["G1", "G3"] {
+            let reported = size(value("\(g) size")), text = size(value("\(g) text"))
+            XCTAssertEqual(reported.0, text.0 + 20, accuracy: 1, "\(g) width"); XCTAssertEqual(reported.1, text.1 + 20, accuracy: 1, "\(g) height")
+        }
+        XCTAssertNotEqual(value("G1 size"), value("G3 size"), "G3 reports again after the change")
+        let frame = value("G2 frame").split(separator: ",").map { Double($0)! }, ax = value("G2 ax").split(separator: ",").map { Double($0)! }
+        for i in 0..<4 { XCTAssertEqual(frame[i], ax[i], accuracy: 1, "G2 \(i)") }
     }
 }

@@ -80,6 +80,8 @@ internal sealed class Mounted
     internal List<Mounted> Children { get; set; } = [];
     internal Mounted? Destination { get; set; }
     internal List<Mounted> Path { get; set; } = [];
+    /// <summary>The mounted view content of each modifier that takes a view builder, by chain index.</summary>
+    internal Dictionary<int, List<Mounted>> Slots { get; set; } = [];
 
     // Native callbacks are attached once per node and always run the current element's handler.
     // They hold the node weakly: a strong reference would make a loop (native block -> delegate ->
@@ -187,7 +189,7 @@ public abstract class Component
         var mounted = new Mounted(this, element, node);
         element.Attach(node, mounted);
         element.Apply(node, null, []);
-        ApplyModifiers(element, mounted, null, null);
+        ApplyModifiers(element, mounted, null, null, log);
         log.Created.Add(element.Key);
         mounted.Children = element.ChildElements.Select(child => Mount(child, log)).ToList();
         if (mounted.Children.Count > 0 && !element.SetChildren(node, mounted.Children.Select(child => child.Node).ToArray()))
@@ -210,12 +212,14 @@ public abstract class Component
     /// Sends the modifier chain when it differs from the previous element. Modifiers are value records,
     /// so equal arguments in the same order send nothing.
     /// </summary>
-    private static void ApplyModifiers(Element element, Mounted mounted, Element? previous, List<string>? changed)
+    private void ApplyModifiers(Element element, Mounted mounted, Element? previous, List<string>? changed, RenderLog log)
     {
         var modifiers = element.Modifiers;
-        if (previous is null ? modifiers.Count == 0 : modifiers.SequenceEqual(previous.Modifiers))
+        var slotsChanged = PatchSlots(element, mounted, previous, log);
+        if (!slotsChanged && (previous is null ? modifiers.Count == 0 : modifiers.SequenceEqual(previous.Modifiers)))
             return;
-        var native = modifiers.Select((modifier, index) => modifier.ToNative(new ModifierTarget(mounted, index))).ToArray();
+        var native = modifiers.Select((modifier, index) => modifier.ToNative(new ModifierTarget(mounted, index,
+            mounted.Slots.TryGetValue(index, out var slot) ? slot.Select(child => child.Node).ToArray() : []))).ToArray();
         if (!element.SetModifiers(mounted.Node, native))
         {
             Console.WriteLine($"NEXT_MODIFIER_ERROR key={element.Key} error=Unsupported " +
@@ -225,11 +229,37 @@ public abstract class Component
         changed?.Add("modifiers");
     }
 
+    /// <summary>
+    /// Mounts or patches the view content of each modifier that takes a view builder (for example
+    /// SwipeActions). Content at the same chain index, with the same modifier type, keeps its nodes by
+    /// key, as children do. Returns true when a slot has different native nodes, so the chain is sent again.
+    /// </summary>
+    private bool PatchSlots(Element element, Mounted mounted, Element? previous, RenderLog log)
+    {
+        var modifiers = element.Modifiers;
+        var changed = false;
+        var slots = new Dictionary<int, List<Mounted>>();
+        for (var index = 0; index < modifiers.Count; index++)
+        {
+            if (modifiers[index].SlotElements is not { } content)
+                continue;
+            var current = previous is not null && index < previous.Modifiers.Count
+                && previous.Modifiers[index].GetType() == modifiers[index].GetType()
+                && mounted.Slots.TryGetValue(index, out var kept) ? kept : [];
+            var next = ReuseKeyed(element, current, content, log);
+            changed |= !next.Select(child => child.Node).SequenceEqual(current.Select(child => child.Node));
+            slots[index] = next;
+        }
+        changed |= slots.Count != mounted.Slots.Count;
+        mounted.Slots = slots;
+        return changed;
+    }
+
     private void Patch(Mounted mounted, Element element, RenderLog log)
     {
         var changed = new List<string>();
         element.Apply(mounted.Node, mounted.Element, changed);
-        ApplyModifiers(element, mounted, mounted.Element, changed);
+        ApplyModifiers(element, mounted, mounted.Element, changed, log);
         log.Updated.AddRange(changed.Select(name => $"{element.Key}.{name}"));
         mounted.Element = element;
 

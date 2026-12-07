@@ -141,39 +141,6 @@ interface NXTScriptResult
 
 [BaseType(typeof(NSObject))]
 [DisableDefaultCtor]
-interface NXTSwipeAction
-{
-    [Export("identifier")]
-    string Identifier { get; set; }
-
-    [Export("title")]
-    string Title { get; set; }
-
-    [Export("symbol")]
-    string Symbol { get; set; }
-
-    [Export("role")]
-    string Role { get; set; }
-
-    [Export("tintLight")]
-    string TintLight { get; set; }
-
-    [Export("tintDark")]
-    string TintDark { get; set; }
-
-    [Export("edge")]
-    string Edge { get; set; }
-
-    [Export("accessibilityText")]
-    string AccessibilityText { get; set; }
-
-    [Export("automationId")]
-    string AutomationId { get; set; }
-
-}
-
-[BaseType(typeof(NSObject))]
-[DisableDefaultCtor]
 interface NXTSearchToken
 {
     [Export("identifier")]
@@ -245,12 +212,6 @@ interface NXTMap
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -277,9 +238,6 @@ interface NXTMap
 
     [Export("setCameraChanged:")]
     void SetCameraChanged(Action<NXTMapCamera> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -314,12 +272,6 @@ interface NXTText
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -340,9 +292,6 @@ interface NXTText
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -407,12 +356,6 @@ interface NXTTextField
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -442,9 +385,6 @@ interface NXTTextField
 
     [Export("setSubmitted:")]
     void SetSubmitted(Action<string> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -500,12 +440,6 @@ interface NXTSecureField
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -532,9 +466,6 @@ interface NXTSecureField
 
     [Export("setFocusChanged:")]
     void SetFocusChanged(Action<bool> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -569,12 +500,6 @@ interface NXTLabeledContent
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -595,9 +520,6 @@ interface NXTLabeledContent
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -647,12 +569,6 @@ interface NXTVStack
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -673,9 +589,6 @@ interface NXTVStack
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -725,12 +638,6 @@ interface NXTHStack
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -751,9 +658,6 @@ interface NXTHStack
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -794,12 +698,6 @@ interface NXTSpacer
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -820,9 +718,6 @@ interface NXTSpacer
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -872,12 +767,6 @@ interface NXTSymbol
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -898,9 +787,6 @@ interface NXTSymbol
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -940,12 +826,6 @@ interface NXTList
 
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
-
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -1046,9 +926,6 @@ interface NXTList
     [Export("scrollDismissesKeyboard")]
     string ScrollDismissesKeyboard { get; set; }
 
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
-
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
 
@@ -1103,12 +980,6 @@ interface NXTButton
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -1129,9 +1000,6 @@ interface NXTButton
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -1178,12 +1046,6 @@ interface NXTNavigation
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -1207,9 +1069,6 @@ interface NXTNavigation
 
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -1268,12 +1127,6 @@ interface NXTForm
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -1372,9 +1225,6 @@ interface NXTForm
 
     [Export("scrollDismissesKeyboard")]
     string ScrollDismissesKeyboard { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -1439,12 +1289,6 @@ interface NXTSection
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -1486,9 +1330,6 @@ interface NXTSection
 
     [Export("rowInsetTrailing")]
     double RowInsetTrailing { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -1547,12 +1388,6 @@ interface NXTToggle
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -1576,9 +1411,6 @@ interface NXTToggle
 
     [Export("setChanged:")]
     void SetChanged(Action<bool> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -1628,12 +1460,6 @@ interface NXTSlider
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -1657,9 +1483,6 @@ interface NXTSlider
 
     [Export("setChanged:")]
     void SetChanged(Action<double> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -1712,12 +1535,6 @@ interface NXTPicker
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -1741,9 +1558,6 @@ interface NXTPicker
 
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -1799,12 +1613,6 @@ interface NXTProgress
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -1825,9 +1633,6 @@ interface NXTProgress
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -1862,12 +1667,6 @@ interface NXTNavigationStack
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -1891,9 +1690,6 @@ interface NXTNavigationStack
 
     [Export("setPathChanged:")]
     void SetPathChanged(Action<double> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -1946,12 +1742,6 @@ interface NXTTabs
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -1975,9 +1765,6 @@ interface NXTTabs
 
     [Export("setChanged:")]
     void SetChanged(Action<string> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -2033,12 +1820,6 @@ interface NXTTab
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -2059,9 +1840,6 @@ interface NXTTab
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -2138,12 +1916,6 @@ interface NXTSplitView
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -2173,9 +1945,6 @@ interface NXTSplitView
 
     [Export("setHorizontalSizeClassChanged:")]
     void SetHorizontalSizeClassChanged(Action<string> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -2264,12 +2033,6 @@ interface NXTTheme
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -2296,9 +2059,6 @@ interface NXTTheme
 
     [Export("setWidthChanged:")]
     void SetWidthChanged(Action<double> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -2369,12 +2129,6 @@ interface NXTGauge
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -2395,9 +2149,6 @@ interface NXTGauge
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -2453,12 +2204,6 @@ interface NXTByteImage
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -2479,9 +2224,6 @@ interface NXTByteImage
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -2522,12 +2264,6 @@ interface NXTSheet
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -2551,9 +2287,6 @@ interface NXTSheet
 
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -2600,12 +2333,6 @@ interface NXTCover
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -2629,9 +2356,6 @@ interface NXTCover
 
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -2678,12 +2402,6 @@ interface NXTToolbarItem
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -2704,9 +2422,6 @@ interface NXTToolbarItem
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -2750,12 +2465,6 @@ interface NXTToolbar
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -2776,9 +2485,6 @@ interface NXTToolbar
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -2837,12 +2543,6 @@ interface NXTCircle
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -2863,9 +2563,6 @@ interface NXTCircle
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -2918,12 +2615,6 @@ interface NXTVGrid
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -2944,9 +2635,6 @@ interface NXTVGrid
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -3016,12 +2704,6 @@ interface NXTScroll
 
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
-
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
 
     [Export("systemFont")]
     bool SystemFont { get; set; }
@@ -3101,9 +2783,6 @@ interface NXTScroll
     [Export("scrollDismissesKeyboard")]
     string ScrollDismissesKeyboard { get; set; }
 
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
-
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
 
@@ -3164,12 +2843,6 @@ interface NXTConfirmationDialog
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -3196,9 +2869,6 @@ interface NXTConfirmationDialog
 
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -3251,12 +2921,6 @@ interface NXTAlert
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -3283,9 +2947,6 @@ interface NXTAlert
 
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -3338,12 +2999,6 @@ interface NXTMenu
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -3364,9 +3019,6 @@ interface NXTMenu
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -3422,12 +3074,6 @@ interface NXTPhotosPicker
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -3457,9 +3103,6 @@ interface NXTPhotosPicker
 
     [Export("setFailed:")]
     void SetFailed(Action<string> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -3503,12 +3146,6 @@ interface NXTFileImporter
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -3541,9 +3178,6 @@ interface NXTFileImporter
 
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -3611,12 +3245,6 @@ interface NXTWebView
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -3646,9 +3274,6 @@ interface NXTWebView
 
     [Export("setScriptResult:")]
     void SetScriptResult(Action<NXTScriptResult> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -3710,12 +3335,6 @@ interface NXTTextEditor
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -3742,9 +3361,6 @@ interface NXTTextEditor
 
     [Export("setFocusChanged:")]
     void SetFocusChanged(Action<bool> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -3782,12 +3398,6 @@ interface NXTHScroll
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -3808,9 +3418,6 @@ interface NXTHScroll
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -3854,12 +3461,6 @@ interface NXTFitStack
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -3880,9 +3481,6 @@ interface NXTFitStack
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -3971,12 +3569,6 @@ interface NXTToast
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -4000,9 +3592,6 @@ interface NXTToast
 
     [Export("setDismissed:")]
     void SetDismissed(Action<string> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -4058,12 +3647,6 @@ interface NXTBlockingOverlay
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -4087,9 +3670,6 @@ interface NXTBlockingOverlay
 
     [Export("setCancelled:")]
     void SetCancelled(Action<string> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -4142,12 +3722,6 @@ interface NXTBottomInset
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -4168,9 +3742,6 @@ interface NXTBottomInset
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -4250,12 +3821,6 @@ interface NXTWaveform
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -4279,9 +3844,6 @@ interface NXTWaveform
 
     [Export("setSeeked:")]
     void SetSeeked(Action<double> handler);
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -4322,12 +3884,6 @@ interface NXTFlow
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -4348,9 +3904,6 @@ interface NXTFlow
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -4397,12 +3950,6 @@ interface NXTDivider
     [Export("announcementRequest")]
     double AnnouncementRequest { get; set; }
 
-    [Export("swipeActions")]
-    NXTSwipeAction[] SwipeActions { get; set; }
-
-    [Export("swipeAllowsFullSwipe")]
-    bool SwipeAllowsFullSwipe { get; set; }
-
     [Export("systemFont")]
     bool SystemFont { get; set; }
 
@@ -4423,9 +3970,6 @@ interface NXTDivider
 
     [Export("hiddenInCompactWidth")]
     bool HiddenInCompactWidth { get; set; }
-
-    [Export("setSwipeSelected:")]
-    void SetSwipeSelected(Action<string> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -4461,9 +4005,6 @@ interface NXTFactory
 
     [Static, Export("scriptResult")]
     NXTScriptResult ScriptResult();
-
-    [Static, Export("swipeAction")]
-    NXTSwipeAction SwipeAction();
 
     [Static, Export("searchToken")]
     NXTSearchToken SearchToken();
@@ -4653,6 +4194,15 @@ interface NXTFactory
 
     [Static, Export("modContentShapeWithShape:")]
     NXTModifier ModContentShape(string shape);
+
+    [Static, Export("modOnGeometryChangeSizeWithAction:")]
+    NXTModifier ModOnGeometryChangeSize(Action<CoreGraphics.CGSize> action);
+
+    [Static, Export("modOnGeometryChangeFrameWithSpace:action:")]
+    NXTModifier ModOnGeometryChangeFrame(string space, Action<CoreGraphics.CGRect> action);
+
+    [Static, Export("modSwipeActionsWithEdge:allowsFullSwipe:actions:")]
+    NXTModifier ModSwipeActions(string edge, bool allowsFullSwipe, NXTNode[] actions);
 
     [Static, Export("modOnTapGestureWithPerform:")]
     NXTModifier ModOnTapGesture(Action perform);

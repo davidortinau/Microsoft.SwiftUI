@@ -158,6 +158,14 @@ public static class Program
             GC.KeepAlive(p36);
             return;
         }
+        // -NextScreen p37geo (and the other p37 screens) show the .37 adapter probes.
+        if (screen15 is not null && screen15.StartsWith("p37", StringComparison.Ordinal))
+        {
+            var p37 = new Parity37Screen(screen15[3..]);
+            NextApplication.Run(p37.Root);
+            GC.KeepAlive(p37);
+            return;
+        }
         // -NextScreen p29hit shows the .35 hit-test probes (no added hit shapes).
         if (screen15 is "p29hit" or "p29seg" or "p29spell")
         {

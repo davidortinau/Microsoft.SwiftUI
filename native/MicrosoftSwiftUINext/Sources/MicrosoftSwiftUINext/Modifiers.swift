@@ -30,12 +30,7 @@ struct NextModifierChain<Model: NXTModifiable>: View {
     let content: AnyView
 
     var body: some View {
-        let chained = model.modifiers.reduce(content) { view, modifier in modifier.apply(view) }
-        if let common = model as? NextCommonModel, !common.swipeActions.isEmpty {
-            chained.modifier(NextSwipeActionsModifier(model: common))
-        } else {
-            chained
-        }
+        model.modifiers.reduce(content) { view, modifier in modifier.apply(view) }
     }
 }
 

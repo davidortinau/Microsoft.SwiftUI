@@ -180,56 +180,6 @@
       ]
     },
     {
-      "name": "SwipeAction",
-      "properties": [
-        {
-          "name": "identifier",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "title",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "symbol",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "role",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "tintLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "tintDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "edge",
-          "type": "string",
-          "default": "trailing"
-        },
-        {
-          "name": "accessibilityText",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "automationId",
-          "type": "string",
-          "default": ""
-        }
-      ]
-    },
-    {
       "name": "SearchToken",
       "properties": [
         {
@@ -450,16 +400,6 @@
           "default": 0.0
         },
         {
-          "name": "swipeActions",
-          "type": "SwipeAction[]",
-          "default": []
-        },
-        {
-          "name": "swipeAllowsFullSwipe",
-          "type": "bool",
-          "default": false
-        },
-        {
           "name": "systemFont",
           "type": "bool",
           "default": false
@@ -496,10 +436,6 @@
         }
       ],
       "events": [
-        {
-          "name": "swipeSelected",
-          "type": "string"
-        },
         {
           "name": "doubleTapped",
           "type": "string"
@@ -4080,6 +4016,35 @@
           "platform": "iOS"
         }
       ]
+    },
+    {
+      "name": "CoordinateSpace",
+      "doc": "A SwiftUI coordinate space for a geometry frame: the view itself (local) or the screen (global).",
+      "cases": [
+        {
+          "name": "local",
+          "swift": ".local"
+        },
+        {
+          "name": "global",
+          "swift": ".global"
+        }
+      ]
+    },
+    {
+      "name": "HorizontalEdge",
+      "swiftType": "HorizontalEdge",
+      "doc": "SwiftUI HorizontalEdge: the leading or the trailing edge.",
+      "cases": [
+        {
+          "name": "trailing",
+          "swift": ".trailing"
+        },
+        {
+          "name": "leading",
+          "swift": ".leading"
+        }
+      ]
     }
   ],
   "modifiers": [
@@ -4344,6 +4309,60 @@
         }
       ],
       "body": "content.contentShape(shape)"
+    },
+    {
+      "name": "onGeometryChange",
+      "variant": "Size",
+      "swift": "onGeometryChange(for: CGSize.self, of: { $0.size }, action: @escaping (CGSize) -> Void)",
+      "doc": "Runs the action with the size of the view when the view appears and each time its size changes (SwiftUI onGeometryChange with the transform { $0.size }). The action runs after layout, so a state change in it renders again, as in SwiftUI.",
+      "arguments": [
+        {
+          "name": "action",
+          "type": "action(CGSize)"
+        }
+      ],
+      "body": "content.onGeometryChange(for: CGSize.self, of: { $0.size }, action: action)"
+    },
+    {
+      "name": "onGeometryChange",
+      "variant": "Frame",
+      "swift": "onGeometryChange(for: CGRect.self, of: { $0.frame(in: space) }, action: @escaping (CGRect) -> Void)",
+      "doc": "Runs the action with the frame of the view in a coordinate space when the view appears and each time the frame changes (SwiftUI onGeometryChange with the transform { $0.frame(in: space) }).",
+      "arguments": [
+        {
+          "name": "space",
+          "type": "CoordinateSpace",
+          "label": "in"
+        },
+        {
+          "name": "action",
+          "type": "action(CGRect)"
+        }
+      ],
+      "body": "content.onGeometryChange(for: CGRect.self, of: { $0.frame(in: $space) }, action: action)"
+    },
+    {
+      "name": "swipeActions",
+      "swift": "swipeActions(edge: HorizontalEdge = .trailing, allowsFullSwipe: Bool = true, content: () -> some View)",
+      "doc": "Adds swipe actions to a List row: Buttons that show when the user swipes the row from the edge. Put Button elements in the content, with Role and .Tint for their look, as in SwiftUI. Write it after the row's other modifiers, as Swift code does: for example .ButtonStyle(Plain) after SwipeActions also styles the action buttons, and the row then shows no actions.",
+      "arguments": [
+        {
+          "name": "edge",
+          "type": "HorizontalEdge",
+          "default": "trailing"
+        },
+        {
+          "name": "allowsFullSwipe",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "actions",
+          "type": "content",
+          "label": "content"
+        }
+      ],
+      "body": "content.swipeActions(edge: edge, allowsFullSwipe: allowsFullSwipe) { ForEach(actions, id: \\.key) { nextRender($0) } }"
     },
     {
       "name": "onTapGesture",

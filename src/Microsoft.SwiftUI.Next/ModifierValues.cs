@@ -14,6 +14,17 @@ public abstract record Modifier
     private protected Modifier() { }
 
     internal abstract NXTModifier ToNative(ModifierTarget target);
+
+    /// <summary>The view content of a modifier that takes a SwiftUI view builder, or null.</summary>
+    internal virtual Element[]? SlotElements => null;
+
+    /// <summary>
+    /// View content is the same when it has the same keys and element types in the same order. Its
+    /// values do not matter here: the reconciler patches them into the mounted slot nodes.
+    /// </summary>
+    private protected static bool SameSlot(Element[] left, Element[] right) =>
+        left.Length == right.Length
+        && left.Zip(right).All(pair => pair.First.Key == pair.Second.Key && pair.First.GetType() == pair.Second.GetType());
 }
 
 /// <summary>
@@ -26,12 +37,17 @@ internal readonly struct ModifierTarget
 {
     private readonly WeakReference<Mounted> _mounted;
     private readonly int _index;
+    private readonly NXTNode[] _slot;
 
-    internal ModifierTarget(Mounted mounted, int index)
+    internal ModifierTarget(Mounted mounted, int index, NXTNode[] slot)
     {
         _mounted = new WeakReference<Mounted>(mounted);
         _index = index;
+        _slot = slot;
     }
+
+    /// <summary>The mounted native nodes of the view content of this modifier.</summary>
+    internal NXTNode[] Slot() => _slot;
 
     internal Action Action<T>(Func<T, Action> select) where T : Modifier
     {
@@ -42,6 +58,19 @@ internal readonly struct ModifierTarget
             var modifiers = current.Element.Modifiers;
             if (index < modifiers.Count && modifiers[index] is T modifier)
                 select(modifier)();
+        });
+    }
+
+    /// <summary>The same as <see cref="Action{T}"/> for a SwiftUI closure that gives a value.</summary>
+    internal Action<TValue> Action<T, TValue>(Func<T, Action<TValue>> select) where T : Modifier
+    {
+        var mounted = _mounted;
+        var index = _index;
+        return value => Mounted.Invoke(mounted, current =>
+        {
+            var modifiers = current.Element.Modifiers;
+            if (index < modifiers.Count && modifiers[index] is T modifier)
+                select(modifier)(value);
         });
     }
 }
