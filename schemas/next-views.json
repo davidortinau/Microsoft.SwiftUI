@@ -3498,34 +3498,6 @@
       ]
     },
     {
-      "name": "Flow",
-      "children": true,
-      "properties": [
-        {
-          "name": "spacing",
-          "type": "double",
-          "default": 8.0
-        },
-        {
-          "name": "lineSpacing",
-          "type": "double",
-          "default": 8.0
-        },
-        {
-          "name": "alignment",
-          "type": "string",
-          "default": "leading"
-        }
-      ],
-      "body": [
-        "NextFlowLayout(spacing: model.spacing, lineSpacing: model.lineSpacing, alignment: model.alignment) {",
-        "    ForEach(model.children, id: \\.key) { child in nextRender(child) }",
-        "}",
-        ".accessibilityElement(children: .contain)",
-        ".accessibilityIdentifier(model.key)"
-      ]
-    },
-    {
       "name": "Divider",
       "properties": [
         {

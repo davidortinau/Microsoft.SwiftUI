@@ -4474,84 +4474,6 @@ private struct NXTWaveformView: View {
     }
 }
 
-@objc(NXTFlow)
-@Observable
-public final class NXTFlow: NXTNode, NextCommonModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var spacing: Double = 8.0
-    @objc public var lineSpacing: Double = 8.0
-    @objc public var alignment: String = "leading"
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-    public private(set) var children: [NXTNode] = []
-
-    @objc(addChild:)
-    public func addChild(_ child: NXTNode) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: addChild must run on the main thread")
-            return false
-        }
-        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
-            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
-            return false
-        }
-        children.append(child)
-        return true
-    }
-
-    @objc(setChildren:)
-    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: setChildren must run on the main thread")
-            return false
-        }
-        guard !newChildren.contains(where: { $0 === self }),
-              Set(newChildren.map(\.key)).count == newChildren.count else {
-            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
-            return false
-        }
-        children = newChildren
-        return true
-    }
-
-    @objc(clearChildren)
-    public func clearChildren() -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: clearChildren must run on the main thread")
-            return false
-        }
-        children.removeAll()
-        return true
-    }
-}
-
-private struct NXTFlowView: View {
-    let model: NXTFlow
-    var body: some View {
-        NextFlowLayout(spacing: model.spacing, lineSpacing: model.lineSpacing, alignment: model.alignment) {
-            ForEach(model.children, id: \.key) { child in nextRender(child) }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier(model.key)
-    }
-}
-
 @objc(NXTDivider)
 @Observable
 public final class NXTDivider: NXTNode, NextCommonModel, NXTModifiable {
@@ -4801,10 +4723,6 @@ public final class NXTFactory: NSObject {
     public static func waveform(key: String) -> NXTWaveform {
         NXTWaveform(key: key)
     }
-    @objc(flowWithKey:)
-    public static func flow(key: String) -> NXTFlow {
-        NXTFlow(key: key)
-    }
     @objc(dividerWithKey:)
     public static func divider(key: String) -> NXTDivider {
         NXTDivider(key: key)
@@ -5000,7 +4918,6 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTBlockingOverlay: return AnyView(NextModifierChain(model: model, content: AnyView(NXTBlockingOverlayView(model: model).nextCommon(model))))
     case let model as NXTBottomInset: return AnyView(NextModifierChain(model: model, content: AnyView(NXTBottomInsetView(model: model).nextCommon(model))))
     case let model as NXTWaveform: return AnyView(NextModifierChain(model: model, content: AnyView(NXTWaveformView(model: model).nextCommon(model))))
-    case let model as NXTFlow: return AnyView(NextModifierChain(model: model, content: AnyView(NXTFlowView(model: model).nextCommon(model))))
     case let model as NXTDivider: return AnyView(NextModifierChain(model: model, content: AnyView(NXTDividerView(model: model).nextCommon(model))))
     default:
         NSLog("SwiftUI Next: unsupported node type %@", String(describing: type(of: node)))

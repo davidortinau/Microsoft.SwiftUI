@@ -1330,62 +1330,6 @@ private struct NextToastAccessibility: ViewModifier {
     }
 }
 
-// MARK: Flow layout
-
-/// Places children left to right and starts a new line when the next child does not fit
-/// (the source ButtonGroup with wraps: true). Each child keeps its ideal size, up to the width.
-struct NextFlowLayout: Layout {
-    var spacing: Double
-    var lineSpacing: Double
-    var alignment: String
-
-    private struct Line { var indices: [Int] = []; var width = 0.0; var height = 0.0 }
-
-    private func lines(_ width: Double, _ subviews: Subviews) -> ([Line], [CGSize]) {
-        let sizes = subviews.map { $0.sizeThatFits(ProposedViewSize(width: width.isFinite ? width : nil, height: nil)) }
-        var result: [Line] = []
-        var line = Line()
-        for (index, size) in sizes.enumerated() {
-            let w = min(Double(size.width), width)
-            let needed = line.indices.isEmpty ? w : line.width + spacing + w
-            if !line.indices.isEmpty && needed > width {
-                result.append(line)
-                line = Line()
-            }
-            line.width = line.indices.isEmpty ? w : line.width + spacing + w
-            line.height = max(line.height, Double(size.height))
-            line.indices.append(index)
-        }
-        if !line.indices.isEmpty { result.append(line) }
-        return (result, sizes)
-    }
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let width = Double(proposal.width ?? .infinity)
-        let (rows, _) = lines(width, subviews)
-        let height = rows.map(\.height).reduce(0, +) + lineSpacing * Double(max(rows.count - 1, 0))
-        let used = rows.map(\.width).max() ?? 0
-        return CGSize(width: width.isFinite ? width : used, height: height)
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        let (rows, sizes) = lines(Double(bounds.width), subviews)
-        var y = Double(bounds.minY)
-        for row in rows {
-            let free = Double(bounds.width) - row.width
-            var x = Double(bounds.minX) + (alignment == "center" ? free / 2 : alignment == "trailing" ? free : 0)
-            for index in row.indices {
-                let w = min(Double(sizes[index].width), Double(bounds.width))
-                let h = Double(sizes[index].height)
-                subviews[index].place(at: CGPoint(x: x, y: y + (row.height - h) / 2), anchor: .topLeading,
-                                      proposal: ProposedViewSize(width: w, height: h))
-                x += w + spacing
-            }
-            y += row.height + lineSpacing
-        }
-    }
-}
-
 extension View {
     @ViewBuilder
     func nextToolbarItemIdentity(_ identifier: String?) -> some View {

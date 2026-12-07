@@ -1407,8 +1407,7 @@ public static class ElementModifiers
     /// Sets the space between the lines of text.
     /// </summary>
     /// <remarks>
-    /// SwiftUI: lineSpacing(_ lineSpacing: CGFloat). A property of the same name hides this method on
-    /// Flow; set that property there.
+    /// SwiftUI: lineSpacing(_ lineSpacing: CGFloat).
     /// </remarks>
     public static T LineSpacing<T>(this T element, double lineSpacing) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {

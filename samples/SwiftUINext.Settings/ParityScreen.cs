@@ -215,10 +215,9 @@ internal sealed class ParityScreen : Component
                 Title = "Flow",
                 Children =
                 [
-                    new Flow("native.parity.flow")
+                    new CustomLayout("native.parity.flow")
                     {
-                        Spacing = 8,
-                        LineSpacing = 8,
+                        Layout = new ProbeFlowLayout(8),
                         Children =
                         [
                             .. new[] { "나는", "학교에", "갑니다", "오늘은", "날씨가", "좋습니다", "친구와", "함께" }
