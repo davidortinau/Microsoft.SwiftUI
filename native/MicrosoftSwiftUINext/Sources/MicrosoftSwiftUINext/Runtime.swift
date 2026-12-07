@@ -1055,74 +1055,25 @@ protocol NextCommonModel: AnyObject {
     var hiddenInCompactWidth: Bool { get }
 }
 
-/// A layout modifier is conditional only on a view with no state of its own (a Spacer): there a branch
-/// change is harmless. Every other view always gets it, so a value change does not change its identity.
+/// A view's own layout modifier is conditional only on a Spacer (no state of its own): there a branch change
+/// is harmless. Every other view always gets it, so a value change does not change its identity.
 @inline(__always)
 func nextAppliesLayout(_ conditional: Bool, _ isSet: Bool) -> Bool { !conditional || isSet }
 
-/// The fixedSize and layoutPriority that one or more Groups apply to a child, from inner to outer.
-/// In SwiftUI, an outer `.fixedSize` wrapper hides the child's own priority (the wrapper has priority 0),
-/// and an outer `.layoutPriority` replaces it. `layoutPriority` nil means no Group sets one after the last
-/// fixedSize.
-struct NextGroupLayout: Equatable {
-    var fixedWidth = false
-    var layoutPriority: Double? = nil
-
-    init(fixedWidth: Bool = false, layoutPriority: Double? = nil) {
-        self.fixedWidth = fixedWidth
-        self.layoutPriority = layoutPriority
-    }
-
-    @MainActor init(_ group: NXTGroup) {
-        self.init(fixedWidth: group.fixedWidth, layoutPriority: group.layoutPriority != 0 ? group.layoutPriority : nil)
-    }
-
-    /// This (inner) layout, then `outer` around it.
-    func then(_ outer: NextGroupLayout) -> NextGroupLayout {
-        NextGroupLayout(
-            fixedWidth: fixedWidth || outer.fixedWidth,
-            layoutPriority: outer.layoutPriority ?? (outer.fixedWidth ? 0 : layoutPriority))
-    }
-
-    /// The priority that a child with its own priority `own` has after the Group wrappers.
-    func priority(own: Double) -> Double { layoutPriority ?? (fixedWidth ? 0 : own) }
-}
-
-private struct NextGroupLayoutKey: EnvironmentKey {
-    static let defaultValue = NextGroupLayout()
-}
-
-extension EnvironmentValues {
-    var nextGroupLayout: NextGroupLayout {
-        get { self[NextGroupLayoutKey.self] }
-        set { self[NextGroupLayoutKey.self] = newValue }
-    }
-}
-
 /// One child of a Group with the Group's fixedSize and layoutPriority, as SwiftUI applies a Group modifier to
-/// each child (plain PlainProbeTests.test25HStackSpacer rows t4-t6 and test28PriorityState). An inner Group
-/// gets the values through the environment, not a modifier, so a flip does not put a branch above its
-/// children. Only a Spacer (no state) gets conditional modifiers; other children always get them.
+/// each child: around the child's whole rendered view, its modifier chain included, and around an inner
+/// Group's own chain (plain PlainProbeTests.test25HStackSpacer rows t4-t7). Each is applied only when it is
+/// set, as written in plain code: an always-applied neutral value is not neutral (it stops a Spacer acting as
+/// a Spacer, and a fixedSize hides a child's own priority). Known limit: a Group value that changes between
+/// set and not set changes the branch, so that Group's children are rebuilt and lose their state.
 struct NextGroupChild: View {
     let group: NXTGroup
     let child: NXTNode
-    @Environment(\.nextGroupLayout) private var outer
 
     var body: some View {
-        let layout = NextGroupLayout(group).then(outer)
-        if child is NXTGroup {
-            nextRender(child).environment(\.nextGroupLayout, layout)
-        } else if child is NXTSpacer {
-            nextRender(child)
-                .nextIf(layout.fixedWidth) { $0.fixedSize(horizontal: true, vertical: false) }
-                .nextIf(layout.layoutPriority != nil) { $0.layoutPriority(layout.layoutPriority ?? 0) }
-        } else {
-            let own = (child as? NextCommonModel)?.layoutPriority ?? 0
-            nextRender(child)
-                .environment(\.nextGroupLayout, NextGroupLayout())
-                .fixedSize(horizontal: layout.fixedWidth, vertical: false)
-                .layoutPriority(layout.priority(own: own))
-        }
+        nextRender(child)
+            .nextIf(group.fixedWidth) { $0.fixedSize(horizontal: true, vertical: false) }
+            .nextIf(group.layoutPriority != 0) { $0.layoutPriority(group.layoutPriority) }
     }
 }
 
