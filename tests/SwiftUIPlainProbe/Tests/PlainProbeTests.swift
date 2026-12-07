@@ -345,7 +345,154 @@ final class PlainProbeTests: XCTestCase {
         XCTAssertEqual(out, SymbolProbe.expected)
         shot("plain-symbol")
     }
+
+    // H1: a tile tap in ScrollView { LazyVStack { LazyVGrid } } (the Next Scroll form) pushes the page.
+    func test20HangLazy() { hang("hanglazy") }
+    // H2: the same with a VStack (a plain ScrollView has no lazy stack).
+    func test21HangVStack() { hang("hangvstack") }
+
+    private func hang(_ mode: String) {
+        let app = launch(mode)
+        XCTAssertTrue(app.buttons["h.tile.1"].waitForExistence(timeout: 15))
+        app.buttons["See All"].tap()
+        XCTAssertTrue(app.buttons["h.tile.13"].waitForExistence(timeout: 5))
+        let tile = app.buttons["h.tile.12"]
+        for _ in 0..<6 where !(tile.isHittable && tile.frame.maxY < app.frame.maxY - 120) { app.swipeUp(velocity: .slow) }
+        let start = Date()
+        tile.tap()
+        let pushed = app.staticTexts["h.pushed"].waitForExistence(timeout: 20)
+        print("PLAIN_HANG \(mode) pushed=\(pushed) seconds=\(String(format: "%.1f", Date().timeIntervalSince(start)))")
+        shot("plain-\(mode)")
+        XCTAssertTrue(pushed)
+    }
+
+    // G1: LazyVGrid default alignment places a 40 pt cell in its flexible column.
+    func test22GridAlign() {
+        let app = launch("gridalign")
+        XCTAssertTrue(app.otherElements["g.a"].waitForExistence(timeout: 15) || app.images["g.a"].exists || true)
+        RunLoop.current.run(until: Date().addingTimeInterval(0.8))
+        let red = OrderProbe.box(CGRect(x: 0, y: 0, width: 500, height: 300)) { r, g, b in r > 200 && g < 40 && b < 40 }
+        let blue = OrderProbe.box(CGRect(x: 0, y: 0, width: 500, height: 300)) { r, g, b in r < 40 && g < 40 && b > 200 }
+        print("PLAIN_GRID red.minX=\(red.minX) blue.minX=\(blue.minX) width=\(XCUIScreen.main.screenshot().image.size.width)")
+        XCTAssertEqual(red.minX, 78.7, accuracy: 0.5)
+        XCTAssertEqual(blue.minX, 283.7, accuracy: 0.5)
+    }
+
+    // T1: after a scroll minimizes the bar, does a plain push show the expanded bar?
+    func test23TabPushKeepsMinimizedBar() {
+        let app = launch("tabpush")
+        let study = app.tabBars.buttons["Study"].firstMatch
+        XCTAssertTrue(study.waitForExistence(timeout: 15))
+        func collapsed() -> Bool { (study.value as? String ?? "").contains("Collapsed") }
+        var minimized = false
+        for _ in 0..<4 where !minimized {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)))
+            RunLoop.current.run(until: Date().addingTimeInterval(1.5))
+            minimized = collapsed()
+        }
+        XCTAssertTrue(minimized, "the bar minimizes on scroll down")
+        let open = app.buttons["t.open"]
+        for _ in 0..<6 where !(open.exists && open.isHittable) { app.swipeUp() }
+        open.tap()
+        XCTAssertTrue(app.staticTexts["t.pushed"].waitForExistence(timeout: 5))
+        RunLoop.current.run(until: Date().addingTimeInterval(3))
+        let settings = app.tabBars.buttons["Settings"].firstMatch
+        print("PLAIN_TABPUSH collapsed=\(collapsed()) settings.hittable=\(settings.exists && settings.isHittable) value=\(study.value as? String ?? "")")
+        shot("plain-tabpush")
+        XCTAssertTrue(collapsed(), "plain SwiftUI keeps the minimized bar after a push")
+    }
+
+    // B1: .brightness(0.08) on a grey and a blue square.
+    func test24Brightness() {
+        let app = launch("bright")
+        XCTAssertTrue(app.staticTexts["b.grey"].waitForExistence(timeout: 15))
+        RunLoop.current.run(until: Date().addingTimeInterval(0.8))
+        let out = PixelProbe.row(app)
+        print("PLAIN_BRIGHT \(out)")
+        shot("plain-bright")
+        XCTAssertEqual(out, BrightExpected.value)
+    }
+
+    // H3: HStack(Text, Spacer, Circle) with a long Text. Plain gives the Text its ideal width.
+    func test25HStackSpacer() {
+        let app = launch("hstack")
+        XCTAssertTrue(app.staticTexts["hs.t0"].waitForExistence(timeout: 15))
+        let out = (0..<4).map { i -> String in
+            let f = app.staticTexts["hs.t\(i)"].frame
+            return "t\(i)=\(Int(f.width.rounded()))x\(Int(f.height.rounded()))"
+        }.joined(separator: " ")
+        print("PLAIN_HSTACK \(out)")
+        XCTAssertEqual(out, "t0=219x24 t1=157x49 t2=157x49 t3=219x24")
+        shot("plain-hstack")
+    }
+
+    // S1: SF Symbol with no font and .imageScale(.large) in a plain Button.
+    func test26SymbolScale() {
+        let app = launch("symscale")
+        XCTAssertTrue(app.buttons["s.a"].waitForExistence(timeout: 15))
+        let out = ["s.a", "s.b", "s.c"].map { id -> String in
+            let f = app.buttons[id].frame
+            return String(format: "%@=%.1fx%.1f", id, f.width, f.height)
+        }.joined(separator: " ")
+        print("PLAIN_SYMBOL \(out)")
+        XCTAssertEqual(out, "s.a=16.0x18.0 s.b=13.0x14.7 s.c=19.3x16.3")
+        shot("plain-symscale")
+    }
+
+    // P1: accessibility frame and hit area of a plain Button whose label (or the Button) has a 44 pt frame.
+    func test27LabelFrame() {
+        let app = launch("labelframe")
+        XCTAssertTrue(app.buttons["p.a"].waitForExistence(timeout: 15))
+        var parts: [String] = []
+        for id in ["p.a", "p.b", "p.c", "p.d", "p.e", "p.f"] {
+            let b = app.buttons[id]
+            let f = b.frame
+            // Tap above the dot center at a larger distance each time; "reach" is the largest distance
+            // that still activates this button (the 8 pt dot is 4 pt, a 44 pt frame 22 pt, an 80 pt frame 40 pt).
+            let origin = app.coordinate(withNormalizedOffset: .zero)
+            var reach = 0
+            for d in stride(from: 6, through: 38, by: 4) {
+                let before = app.staticTexts["p.last"].label
+                origin.withOffset(CGVector(dx: f.midX, dy: f.midY - CGFloat(d))).tap()
+                let after = app.staticTexts["p.last"].label
+                if after != before && after.hasPrefix(id + " ") { reach = d }
+            }
+            parts.append(String(format: "%@=%.0fx%.0f reach=%d", id, f.width, f.height, reach))
+        }
+        let out = parts.joined(separator: " ")
+        print("PLAIN_LABELFRAME \(out)")
+        XCTAssertEqual(out, "p.a=8x8 reach=22 p.b=8x8 reach=22 p.c=8x8 reach=22 p.d=8x8 reach=22 p.e=8x8 reach=22 p.f=80x80 reach=38")
+        shot("plain-labelframe")
+    }
 }
+
+enum PixelProbe {
+    /// The RGB value of the screenshot pixel at the centre of `frame` (points).
+    static func rgb(_ frame: CGRect) -> String {
+        let image = XCUIScreen.main.screenshot().image
+        guard let cg = image.cgImage else { return "none" }
+        let scale = CGFloat(cg.width) / image.size.width
+        let w = cg.width, h = cg.height
+        var data = [UInt8](repeating: 0, count: w * h * 4)
+        CGContext(data: &data, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            .draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+        let x = Int(frame.midX * scale), y = Int(frame.midY * scale)
+        let i = (y * w + x) * 4
+        return "\(data[i]),\(data[i + 1]),\(data[i + 2])"
+    }
+
+    static func row(_ app: XCUIApplication) -> String {
+        ["b.grey", "b.grey.b", "b.blue", "b.blue.b"].map { id in
+            let e = app.staticTexts[id].firstMatch
+            _ = e.waitForExistence(timeout: 10)
+            return "\(id)=\(rgb(e.frame))"
+        }.joined(separator: " ")
+    }
+}
+
+enum BrightExpected { static let value = "b.grey=128,128,128 b.grey.b=148,148,148 b.blue=51,102,204 b.blue.b=71,122,224" }
 
 enum OrderProbe {
     /// Bounding box in points of the pixels that match `match`, inside `area`.

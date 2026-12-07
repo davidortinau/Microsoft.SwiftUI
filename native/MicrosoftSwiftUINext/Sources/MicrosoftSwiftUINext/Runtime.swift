@@ -647,7 +647,6 @@ struct NextPageModifier: ViewModifier {
         // page) keeps the system bar material and does not override the page's own settings.
         content
             .nextIf(hidesTabBar) { $0.toolbarVisibility(.hidden, for: .tabBar) }
-            .modifier(NextReportsHiddenTabBar(hides: hidesTabBar))
             .nextIf(navigation != nil) { $0.toolbarBackground(navigation ?? .clear, for: .navigationBar) }
             .nextIf(!page.navigationBarColorScheme.isEmpty) {
                 $0.toolbarColorScheme(nextScheme(page.navigationBarColorScheme), for: .navigationBar)
@@ -706,128 +705,33 @@ extension View {
     }
 }
 
-/// Expands a minimized tab bar when a page is pushed inside a tab (R3-2). SwiftUI keeps the
-/// minimized state of the previous page after a push or a compact split column change; the
-/// released 0.1.x app shows the next page with the expanded bar. The host sets the minimize
-/// behavior to `.never` for a moment, which expands the bar, and then puts it back.
-///
-/// A pushed page that hides the tab bar (R8-2, the app's word editor) does not expand it: the bar
-/// is not visible on that page, and an expand would show the expanded bar after Back, where the
-/// released app keeps the minimized bar. The expand waits a moment, so that the pushed page can
-/// report that it hides the bar first.
-@MainActor @Observable final class NextTabBarExpandState {
-    private(set) var expanding = false
-    private var generation = 0
-    @ObservationIgnored private var hidingPages = 0
-    /// True only for the scroll minimize behaviors. The state object stays in the environment for
-    /// every behavior, so the hidden-page count stays balanced when the behavior changes.
-    @ObservationIgnored var enabled = false
-    func expand() {
-        guard enabled else { return }
-        generation += 1
-        let current = generation
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(80))
-            guard current == self.generation, self.hidingPages == 0 else { return }
-            self.expanding = true
-            try? await Task.sleep(for: .milliseconds(350))
-            if current == self.generation { self.expanding = false }
-        }
-    }
-    func pageHidesBar(_ hides: Bool) {
-        hidingPages = max(0, hidingPages + (hides ? 1 : -1))
-    }
-}
-
-/// Tells the tab view's expand state while a page that hides the tab bar is on screen.
-private struct NextReportsHiddenTabBar: ViewModifier {
-    let hides: Bool
-    @Environment(\.nextTabBarExpand) private var expand
-    @State private var reported = false
-    func body(content: Content) -> some View {
-        content
-            .onAppear { set(hides) }
-            .onDisappear { set(false) }
-            .onChange(of: hides) { _, new in set(new) }
-    }
-    private func set(_ value: Bool) {
-        guard value != reported else { return }
-        reported = value
-        expand?.pageHidesBar(value)
-    }
-}
-
-private struct NextTabBarExpandKey: EnvironmentKey {
-    static let defaultValue: NextTabBarExpandState? = nil
-}
-
-extension EnvironmentValues {
-    var nextTabBarExpand: NextTabBarExpandState? {
-        get { self[NextTabBarExpandKey.self] }
-        set { self[NextTabBarExpandKey.self] = newValue }
-    }
-}
-
-private struct NextTabBarMinimizeHost: ViewModifier {
-    let name: String
-    @State private var expand = NextTabBarExpandState()
-    func body(content: Content) -> some View {
+extension View {
+    /// `.tabBarMinimizeBehavior(_:)` (iOS 26), from the behavior name. Other platforms and
+    /// earlier versions ignore it, as the SwiftUI modifier is not available there.
+    @ViewBuilder func nextTabBarMinimizeBehavior(_ name: String) -> some View {
         #if os(iOS)
         if #available(iOS 26.0, *) {
-            // One modifier with a computed value: a branch per value would replace the TabView.
-            let _ = expand.enabled = name == "onScrollDown" || name == "onScrollUp"
-            content
-                .tabBarMinimizeBehavior(expand.expanding ? .never : Self.behavior(name))
-                .environment(\.nextTabBarExpand, expand)
+            tabBarMinimizeBehavior(nextTabBarMinimizeBehaviorValue(name))
         } else {
-            content
+            self
         }
         #else
-        content
+        self
         #endif
     }
-    #if os(iOS)
-    @available(iOS 26.0, *)
-    static func behavior(_ name: String) -> TabBarMinimizeBehavior {
-        switch name {
-        case "onScrollDown": return .onScrollDown
-        case "onScrollUp": return .onScrollUp
-        case "never": return .never
-        default: return .automatic
-        }
-    }
-    #endif
 }
 
-private struct NextExpandsTabBar<Value: Equatable>: ViewModifier {
-    let value: Value
-    let isPush: (Value, Value) -> Bool
-    @Environment(\.nextTabBarExpand) private var expand
-    func body(content: Content) -> some View {
-        content.onChange(of: value) { old, new in
-            if isPush(old, new) { expand?.expand() }
-        }
+#if os(iOS)
+@available(iOS 26.0, *)
+func nextTabBarMinimizeBehaviorValue(_ name: String) -> TabBarMinimizeBehavior {
+    switch name {
+    case "onScrollDown": return .onScrollDown
+    case "onScrollUp": return .onScrollUp
+    case "never": return .never
+    default: return .automatic
     }
 }
-
-/// Compact split columns from the root: a change to a later column is a push, back to an earlier one is a pop.
-func nextCompactColumnIsPush(_ old: String, _ new: String) -> Bool {
-    let order = ["sidebar", "content", "detail"]
-    return (order.firstIndex(of: new) ?? 0) > (order.firstIndex(of: old) ?? 0)
-}
-
-extension View {
-    /// The tab view's minimize behavior, with the expand request that pages inside its tabs send.
-    func nextTabBarMinimizeHost(_ name: String) -> some View {
-        modifier(NextTabBarMinimizeHost(name: name))
-    }
-
-    /// Expands a minimized tab bar when `value` (a page count or a compact column) changes and
-    /// `isPush(old, new)` is true. A pop or Back keeps the minimized bar, as the released 0.1.x app does (R8-2).
-    func nextExpandsTabBar<Value: Equatable>(on value: Value, isPush: @escaping (Value, Value) -> Bool) -> some View {
-        modifier(NextExpandsTabBar(value: value, isPush: isPush))
-    }
-}
+#endif
 
 
 extension View {
@@ -1196,9 +1100,12 @@ private struct NextCommonModifier: ViewModifier {
         doubleTapped(combined(content
             // systemFont: the node and its labels use the system font, not the Theme font.
             .transformEnvironment(\.font) { font in if model.systemFont { font = nil } }
-            .fixedSize(horizontal: model.fixedWidth, vertical: false)))
+            // An unset value applies no modifier: a Spacer wrapped in .fixedSize(false, false) or
+            // .layoutPriority(0) stops acting as a Spacer and its HStack splits the width (measured, plain
+            // PlainProbeTests.test25HStackSpacer).
+            .nextIf(model.fixedWidth) { $0.fixedSize(horizontal: true, vertical: false) }))
             .nextIf(scrollTargets) { $0.id(model.key) }
-            .layoutPriority(model.layoutPriority)
+            .nextIf(model.layoutPriority != 0) { $0.layoutPriority(model.layoutPriority) }
             .accessibilityLabel(label, isEnabled: !spoken.isEmpty && !ownsLabel)
             .accessibilityAddTraits(model.accessibilitySelected ? .isSelected : [])
             .accessibilityHidden(model.accessibilityHidden)

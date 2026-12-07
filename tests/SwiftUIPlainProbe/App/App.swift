@@ -44,6 +44,14 @@ struct Root: View {
         case "layout": LayoutProbe()
         case "extras": ExtrasProbe()
         case "symbol": SymbolProbe()
+        case "hanglazy": HangProbe(lazy: true)
+        case "hangvstack": HangProbe(lazy: false)
+        case "gridalign": GridAlignProbe()
+        case "bright": BrightProbe()
+        case "hstack": HStackSpacerProbe()
+        case "symscale": SymbolScaleProbe()
+        case "labelframe": LabelFrameProbe()
+        case "tabpush": if #available(iOS 26.0, *) { TabPushProbe() }
         default: rowTap
         }
     }
@@ -735,5 +743,215 @@ struct SymbolProbe: View {
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(.sRGB, white: 0.9))
+    }
+}
+
+/// H1: the SentenceStudio choose-own dashboard tree (Quiz session hang). A ScrollView whose content is a
+/// LazyVStack (as the Next Scroll) or a VStack, with a toggle and a 2-column LazyVGrid of plain-style tile
+/// buttons. A tap disables every tile (busy) and then pushes a page.
+struct HangProbe: View {
+    let lazy: Bool
+    @State private var busy = false
+    @State private var showAll = false
+    @State private var path: [String] = []
+    static let titles = ["Conversation", "Describe a Scene", "Translate", "Cloze", "Writing", "Diary",
+                         "Reading", "Vocabulary Quiz", "Vocabulary Matching", "Shadowing", "How Do You Say",
+                         "Minimal Pairs", "Word Association", "Number Drill"]
+    var body: some View {
+        NavigationStack(path: $path) {
+            ScrollView {
+                if lazy {
+                    LazyVStack(alignment: .leading, spacing: 24) { content }.padding(16)
+                } else {
+                    VStack(alignment: .leading, spacing: 24) { content }.padding(16)
+                }
+            }
+            .navigationTitle("Study")
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: String.self) { name in
+                Text("Pushed \(name)").accessibilityIdentifier("h.pushed")
+            }
+        }
+    }
+    private func card<C: View>(@ViewBuilder _ c: () -> C) -> some View {
+        VStack(alignment: .leading, spacing: 8, content: c)
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 16).fill(Color(white: 0.92)))
+    }
+    @ViewBuilder var content: some View {
+        HStack(spacing: 0) {
+            Button("Today") {}.buttonStyle(.bordered).frame(maxWidth: .infinity)
+            Button("Choose my own") {}.buttonStyle(.borderedProminent).frame(maxWidth: .infinity)
+        }
+        card {
+            Button("Learning resources (2)") {}.buttonStyle(.bordered).frame(maxWidth: .infinity)
+            Text("Korean basics, Travel phrases").font(.footnote)
+            Button("Skill profile") {}.buttonStyle(.bordered).frame(maxWidth: .infinity)
+            Text("Conversation").font(.footnote)
+        }
+        Text("Activities").font(.title2.bold())
+        Button(showAll ? "Show Less" : "See All") { showAll.toggle() }.buttonStyle(.bordered)
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 2), alignment: .leading, spacing: 8) {
+            ForEach(Array((showAll ? Self.titles : Array(Self.titles.prefix(6))).enumerated()), id: \.element) { i, title in
+                Button {
+                    busy = true
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { path.append(title); busy = false }
+                } label: {
+                    card {
+                        Image(systemName: "star.fill").imageScale(.large)
+                        Text(title).font(.title3.weight(.semibold))
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                }
+                .buttonStyle(.plain)
+                .disabled(busy)
+                .accessibilityIdentifier("h.tile.\(i)")
+            }
+        }
+        Text("Vocabulary").font(.title2.bold())
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 2), spacing: 8) {
+            ForEach(0..<4) { i in card { Text("\(i * 17)").font(.title.bold()); Text("Stat \(i)").font(.footnote) } }
+        }
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
+            ForEach(0..<6) { i in card { Text("\(i * 3)").font(.title3.bold()); Text("Level \(i)").font(.caption) } }
+        }
+        card { Text("Summary").font(.headline); Text("You have 42 words due today and 7 new words.") }
+        if busy {
+            ProgressView("Loading")
+            Text("Loading").font(.footnote)
+        }
+    }
+}
+
+/// G1: LazyVGrid default alignment with one short cell in a wide flexible column.
+struct GridAlignProbe: View {
+    var body: some View {
+        VStack(spacing: 0) {
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())]) {
+                Color(red: 1, green: 0, blue: 0).frame(width: 40, height: 40).accessibilityIdentifier("g.a")
+                Color(red: 0, green: 0, blue: 1).frame(width: 40, height: 40).accessibilityIdentifier("g.b")
+            }
+            .accessibilityElement(children: .contain).accessibilityIdentifier("g.grid")
+            Spacer()
+        }
+    }
+}
+
+/// T1: a minimized tab bar (onScrollDown) and a NavigationStack push, with no added expand.
+@available(iOS 26.0, *)
+struct TabPushProbe: View {
+    var body: some View {
+        TabView {
+            Tab("Study", systemImage: "book") {
+                NavigationStack {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 12) {
+                            ForEach(1..<30) { i in Text("Row \(i)").frame(maxWidth: .infinity, minHeight: 44, alignment: .leading) }
+                            NavigationLink("Open") { Text("Pushed").accessibilityIdentifier("t.pushed") }
+                                .accessibilityIdentifier("t.open")
+                        }
+                        .padding()
+                    }
+                    .navigationTitle("Study")
+                }
+            }
+            Tab("Settings", systemImage: "gear") { Text("Settings") }
+        }
+        .tabBarMinimizeBehavior(.onScrollDown)
+    }
+}
+
+/// B1: .brightness(0.08) (the released press effect) on a grey and a blue square, next to the same squares without it.
+struct BrightProbe: View {
+    private func square(_ id: String, _ color: Color, _ amount: Double) -> some View {
+        Text(" ").accessibilityIdentifier(id).frame(width: 60, height: 60).background(color).brightness(amount)
+    }
+    var body: some View {
+        let grey = Color(red: 0.5, green: 0.5, blue: 0.5), blue = Color(red: 0.2, green: 0.4, blue: 0.8)
+        VStack(spacing: 0) {
+            HStack(spacing: 0) {
+                square("b.grey", grey, 0); square("b.grey.b", grey, 0.08); square("b.blue", blue, 0); square("b.blue.b", blue, 0.08)
+            }
+            Spacer()
+        }
+    }
+}
+
+/// H3: HStack(Text, Spacer, Circle) with a long Text (Quiz choice row). Row 0 is plain. Rows 1-3 wrap
+/// the Spacer in one modifier that the Next common wrapper applies to every node.
+struct HStackSpacerProbe: View {
+    private func row<S: View>(_ id: String, _ spacer: S) -> some View {
+        HStack(spacing: 8) {
+            Text("to be sick or hurt, or tired").font(.title3).accessibilityIdentifier(id)
+            spacer
+            Circle().frame(width: 24, height: 24)
+        }
+        .frame(width: 360)
+    }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            row("hs.t0", Spacer())
+            row("hs.t1", Spacer().fixedSize(horizontal: false, vertical: false))
+            row("hs.t2", Spacer().layoutPriority(0))
+            row("hs.t3", Spacer().accessibilityHidden(false))
+            Spacer()
+        }
+        .padding(.top, 20)
+    }
+}
+
+/// S1: an SF Symbol with no font and .imageScale(.large) in a plain Button (SentenceStudio Reading
+/// footer). s.a = released Play, s.b = the same with a 14 pt font on the Button, s.c = released Previous.
+struct SymbolScaleProbe: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Button {} label: {
+                Image(systemName: "play.fill").imageScale(.large)
+                    .padding(.vertical, 6).padding(.horizontal, 10)
+            }
+            .buttonStyle(.plain).accessibilityIdentifier("s.a")
+            Button {} label: {
+                Image(systemName: "play.fill").imageScale(.large)
+                    .padding(.vertical, 6).padding(.horizontal, 10)
+            }
+            .buttonStyle(.plain).font(.system(size: 14)).accessibilityIdentifier("s.b")
+            Button {} label: {
+                Image(systemName: "backward.end.fill").imageScale(.large).padding(6)
+            }
+            .buttonStyle(.plain).accessibilityIdentifier("s.c")
+            Spacer()
+        }
+        .padding(.top, 20)
+    }
+}
+
+/// P1: a plain Button with an 8 pt dot label (SentenceStudio Practice Log day). p.a = the label has
+/// .frame(minHeight: 44) (the Next app), p.b = the Button has .frame(minHeight: 44) (the released app),
+/// p.c = the label has .frame(width: 44, height: 44), p.d = no frame (control),
+/// p.e = the label has .frame(width: 80, height: 80) (larger than the touch tolerance),
+/// p.f = p.e with .contentShape(Rectangle()) after the frame.
+struct LabelFrameProbe: View {
+    @State private var last = "none"
+    @State private var taps = 0
+    private var dot: some View { Circle().frame(width: 8, height: 8) }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text(last).accessibilityIdentifier("p.last")
+            Button { taps += 1; last = "p.a \(taps)" } label: { dot.frame(minHeight: 44) }
+                .buttonStyle(.plain).accessibilityIdentifier("p.a")
+            Button { taps += 1; last = "p.b \(taps)" } label: { dot }
+                .buttonStyle(.plain).frame(minHeight: 44).accessibilityIdentifier("p.b")
+            Button { taps += 1; last = "p.c \(taps)" } label: { dot.frame(width: 44, height: 44) }
+                .buttonStyle(.plain).accessibilityIdentifier("p.c")
+            Button { taps += 1; last = "p.d \(taps)" } label: { dot }
+                .buttonStyle(.plain).accessibilityIdentifier("p.d")
+            Button { taps += 1; last = "p.e \(taps)" } label: { dot.frame(width: 80, height: 80) }
+                .buttonStyle(.plain).accessibilityIdentifier("p.e")
+            Button { taps += 1; last = "p.f \(taps)" } label: { dot.frame(width: 80, height: 80).contentShape(Rectangle()) }
+                .buttonStyle(.plain).accessibilityIdentifier("p.f")
+            Spacer()
+        }
+        .padding(.top, 20).padding(.leading, 40)
     }
 }

@@ -878,6 +878,11 @@ internal sealed record OpacityModifier(double Opacity) : Modifier
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOpacity(Opacity);
 }
 
+internal sealed record BrightnessModifier(double Amount) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModBrightness(Amount);
+}
+
 internal sealed record KeyboardTypeModifier(global::Microsoft.SwiftUI.Next.Elements.KeyboardType Type) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModKeyboardType(Type.Spec());
@@ -1523,6 +1528,19 @@ public static class ElementModifiers
     public static T Opacity<T>(this T element, double opacity) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
         return (T)element.WithModifier(new OpacityModifier(opacity));
+    }
+
+    /// <summary>
+    /// Brightens the view by the amount: 0 keeps the colors, 1 makes them white, a negative amount
+    /// darkens them. For example, a ButtonStyle body can use .Brightness(configuration.IsPressed ? 0.08
+    /// : 0) as a press effect.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: brightness(_ amount: Double).
+    /// </remarks>
+    public static T Brightness<T>(this T element, double amount) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new BrightnessModifier(amount));
     }
 
     /// <summary>

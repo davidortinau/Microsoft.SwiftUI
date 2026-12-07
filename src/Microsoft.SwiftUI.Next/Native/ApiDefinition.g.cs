@@ -2840,6 +2840,9 @@ interface NXTScroll
     [Export("padding")]
     double Padding { get; set; }
 
+    [Export("lazy")]
+    bool Lazy { get; set; }
+
     [Export("backgroundLight")]
     string BackgroundLight { get; set; }
 
@@ -4452,6 +4455,9 @@ interface NXTFactory
 
     [Static, Export("modOpacityWithOpacity:")]
     NXTModifier ModOpacity(double opacity);
+
+    [Static, Export("modBrightnessWithAmount:")]
+    NXTModifier ModBrightness(double amount);
 
     [Static, Export("modKeyboardTypeWithType:")]
     NXTModifier ModKeyboardType(string type);

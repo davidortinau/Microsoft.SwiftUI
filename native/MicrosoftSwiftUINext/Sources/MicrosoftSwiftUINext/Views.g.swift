@@ -1230,7 +1230,6 @@ private struct NXTNavigationView: View {
                 }
             }
         }
-        .nextExpandsTabBar(on: model.destination != nil, isPush: { !$0 && $1 })
     }
 }
 
@@ -1862,7 +1861,6 @@ private struct NXTNavigationStackView: View {
                 .navigationBarBackButtonHidden(!model.canGoBack)
             }
         }
-        .nextExpandsTabBar(on: model.path.count, isPush: { $1 > $0 })
     }
 }
 
@@ -1966,7 +1964,7 @@ private struct NXTTabsView: View {
             default: tabs.tabViewStyle(.automatic)
             }
         }
-        .nextTabBarMinimizeHost(model.minimizeBehavior)
+        .nextTabBarMinimizeBehavior(model.minimizeBehavior)
     }
 }
 
@@ -2242,7 +2240,6 @@ private struct NXTSplitViewView: View {
         .onChange(of: sizeClassName, initial: true) { _, name in
             if !name.isEmpty { model.horizontalSizeClassChanged?(name) }
         }
-        .nextExpandsTabBar(on: model.preferredCompactColumn, isPush: nextCompactColumnIsPush)
         .nextIf(!model.identifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.identifier) }
     }
 }
@@ -3099,7 +3096,7 @@ private struct NXTVGridView: View {
             : Array(repeating: GridItem(.flexible(), spacing: model.spacing), count: max(1, Int(model.columns)))
     }
     var body: some View {
-        LazyVGrid(columns: columns, alignment: .leading, spacing: model.rowSpacing) {
+        LazyVGrid(columns: columns, spacing: model.rowSpacing) {
             ForEach(model.children, id: \.key) { child in nextRender(child) }
         }
         .accessibilityElement(children: .contain)
@@ -3114,6 +3111,7 @@ public final class NXTScroll: NXTNode, NextCommonModel, NextPageModel, NXTModifi
     @objc public var title: String = ""
     @objc public var spacing: Double = 12.0
     @objc public var padding: Double = 16.0
+    @objc public var lazy: Bool = false
     @objc public var backgroundLight: String = ""
     @objc public var backgroundDark: String = ""
     @objc public var scrollTarget: String = ""
@@ -3218,8 +3216,16 @@ private struct NXTScrollView: View {
         // Nodes inside a Scroll take their key as a scroll id, so scrollTarget can name a nested node.
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: model.spacing) {
-                    ForEach(model.children, id: \.key) { child in nextRender(child) }
+                Group {
+                    if model.lazy {
+                        LazyVStack(alignment: .leading, spacing: model.spacing) {
+                            ForEach(model.children, id: \.key) { child in nextRender(child) }
+                        }
+                    } else {
+                        VStack(alignment: .leading, spacing: model.spacing) {
+                            ForEach(model.children, id: \.key) { child in nextRender(child) }
+                        }
+                    }
                 }
                 .padding(model.padding)
                 .nextIf(!model.contentIdentifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.contentIdentifier) }
@@ -4881,6 +4887,8 @@ public final class NXTFactory: NSObject {
     public static func modTextCase(textCase: String) -> NXTModifier { NXTModTextCase(textCase: textCase) }
     @objc(modOpacityWithOpacity:)
     public static func modOpacity(opacity: Double) -> NXTModifier { NXTModOpacity(opacity: opacity) }
+    @objc(modBrightnessWithAmount:)
+    public static func modBrightness(amount: Double) -> NXTModifier { NXTModBrightness(amount: amount) }
     @objc(modKeyboardTypeWithType:)
     public static func modKeyboardType(type: String) -> NXTModifier { NXTModKeyboardType(type: type) }
     @objc(modCompositingGroup)
@@ -5804,6 +5812,19 @@ final class NXTModOpacity: NXTModifier {
     override func apply(_ content: AnyView) -> AnyView {
         let opacity = self.opacity
         return AnyView(content.opacity(opacity))
+    }
+}
+
+final class NXTModBrightness: NXTModifier {
+    let amount: Double
+    init(amount: Double) {
+        self.amount = amount
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let amount = self.amount
+        return AnyView(content.brightness(amount))
     }
 }
 

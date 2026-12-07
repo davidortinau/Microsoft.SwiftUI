@@ -1,7 +1,8 @@
 import XCTest
 
-// R3-2 in the -NextScreen p25tabs sample: after a scroll minimizes the tab bar, the next page shows the
-// expanded bar (as the released 0.1.x build does), in a collapsed SplitView and on a NavigationStack push.
+// The -NextScreen p25tabs sample: after a scroll minimizes the tab bar, the next page keeps the minimized
+// bar, in a collapsed SplitView and on a NavigationStack push. This is plain SwiftUI behavior (measured:
+// PlainProbeTests.test23TabPushKeepsMinimizedBar). .38 removed the invented expand of the 0.1.x bridge (R3-2).
 final class Parity25Tests: XCTestCase {
     private func el(_ app: XCUIApplication, _ id: String) -> XCUIElement { NextShell.element(app, id) }
 
@@ -39,7 +40,7 @@ final class Parity25Tests: XCTestCase {
         return false
     }
 
-    func test1SplitPageAfterMinimizeShowsExpandedBar() {
+    func test1SplitPageAfterMinimizeKeepsMinimizedBar() {
         let app = launch()
         XCTAssertTrue(minimize(app, "Settings"), "the bar minimizes on scroll down")
         shot("p25-settings-minimized")
@@ -49,19 +50,18 @@ final class Parity25Tests: XCTestCase {
         row.tap()
         XCTAssertTrue(el(app, "native.p25.detail.status").waitForExistence(timeout: 5))
         let study = tab(app, "Study")
-        let expanded = waitFor(3) { study.exists && study.isHittable && !collapsed(app, "Settings") }
+        RunLoop.current.run(until: Date().addingTimeInterval(1.5))
         print("P25_TABS split page: study.exists=\(study.exists) settings.value=\(tab(app, "Settings").value as? String ?? "")")
         shot("p25-settings-page")
-        XCTAssertTrue(expanded, "the opened page shows the expanded tab bar")
+        XCTAssertTrue(collapsed(app, "Settings"), "the opened page keeps the minimized bar, as plain SwiftUI does")
 
-        // Back to the list, then another page: the bar is still expanded.
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(row.waitForExistence(timeout: 5))
-        XCTAssertTrue(waitFor { study.exists && study.isHittable }, "the list after Back shows the expanded bar")
+        XCTAssertTrue(collapsed(app, "Settings"), "the list after Back keeps the minimized bar")
         shot("p25-settings-back")
     }
 
-    func test2PushAfterMinimizeShowsExpandedBar() {
+    func test2PushAfterMinimizeKeepsMinimizedBar() {
         let app = launch()
         tab(app, "Study").tap()
         XCTAssertTrue(el(app, "native.p25.study.p1").waitForExistence(timeout: 5))
@@ -72,10 +72,10 @@ final class Parity25Tests: XCTestCase {
         open.tap()
         XCTAssertTrue(el(app, "native.p25.pushed.status").waitForExistence(timeout: 5))
         let settings = tab(app, "Settings")
-        let expanded = waitFor(3) { settings.exists && settings.isHittable && !collapsed(app, "Study") }
+        RunLoop.current.run(until: Date().addingTimeInterval(1.5))
         print("P25_TABS pushed page: settings.exists=\(settings.exists) study.value=\(tab(app, "Study").value as? String ?? "")")
         shot("p25-study-pushed")
-        XCTAssertTrue(expanded, "the pushed page shows the expanded tab bar")
+        XCTAssertTrue(collapsed(app, "Study"), "the pushed page keeps the minimized bar, as plain SwiftUI does")
     }
 
     // R8-2: a pop does not expand the bar. The released build keeps a bar that was minimized on the
@@ -88,8 +88,7 @@ final class Parity25Tests: XCTestCase {
         for _ in 0..<8 where !(open.exists && open.isHittable) { app.swipeUp() }
         open.tap()
         XCTAssertTrue(el(app, "native.p25.pushed.status").waitForExistence(timeout: 5))
-        XCTAssertTrue(waitFor(3) { !collapsed(app, "Study") }, "the push shows the expanded bar")
-        XCTAssertTrue(minimize(app, "Study"), "the bar minimizes on the pushed page")
+        XCTAssertTrue(collapsed(app, "Study") || minimize(app, "Study"), "the bar is minimized on the pushed page")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(waitFor(5) { !el(app, "native.p25.pushed.status").exists && el(app, "native.p25.study.p1").exists })
         RunLoop.current.run(until: Date().addingTimeInterval(1.0))

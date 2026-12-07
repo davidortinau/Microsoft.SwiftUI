@@ -158,6 +158,14 @@ public static class Program
             GC.KeepAlive(p36);
             return;
         }
+        // -NextScreen p38hang shows the choose-own dashboard tree (H1); p38grid the VGrid alignment (G1).
+        if (screen15 is "p38hang" or "p38grid" or "p38tab" or "p38bright" or "p38hstack" or "p38symbol" or "p38labelframe")
+        {
+            var p38 = new Parity38Screen(screen15[3..]);
+            NextApplication.Run(p38.Root);
+            GC.KeepAlive(p38);
+            return;
+        }
         // -NextScreen p37geo (and the other p37 screens) show the .37 adapter probes.
         if (screen15 is not null && screen15.StartsWith("p37", StringComparison.Ordinal))
         {

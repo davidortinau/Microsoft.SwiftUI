@@ -702,6 +702,7 @@ public static class NextDefaults
     public static string ScrollTitle => "";
     public static double ScrollSpacing => 12.0;
     public static double ScrollPadding => 16.0;
+    public static bool ScrollLazy => false;
     public static string ScrollBackgroundLight => "";
     public static string ScrollBackgroundDark => "";
     public static string ScrollScrollTarget => "";
@@ -6458,6 +6459,12 @@ public sealed class Scroll : Element
     public string Title { get; init; } = NextDefaults.ScrollTitle;
     public double Spacing { get; init; } = NextDefaults.ScrollSpacing;
     public double Padding { get; init; } = NextDefaults.ScrollPadding;
+    /// <summary>
+    /// Wraps the children in a LazyVStack, as ScrollView { LazyVStack { ... } } does in Swift. False
+    /// (the default) wraps them in a VStack, as ScrollView { VStack { ... } } does: SwiftUI builds and
+    /// measures every child. Set true for a long list.
+    /// </summary>
+    public bool Lazy { get; init; } = NextDefaults.ScrollLazy;
     public string BackgroundLight { get; init; } = NextDefaults.ScrollBackgroundLight;
     public string BackgroundDark { get; init; } = NextDefaults.ScrollBackgroundDark;
     public string ScrollTarget { get; init; } = NextDefaults.ScrollScrollTarget;
@@ -6545,6 +6552,11 @@ public sealed class Scroll : Element
         {
             native.Padding = Padding;
             changed.Add("padding");
+        }
+        if (old is null || old.Lazy != Lazy)
+        {
+            native.Lazy = Lazy;
+            changed.Add("lazy");
         }
         if (old is null || old.BackgroundLight != BackgroundLight)
         {

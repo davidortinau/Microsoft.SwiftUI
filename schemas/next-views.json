@@ -1094,8 +1094,7 @@
         "            nextRender(destination)",
         "        }",
         "    }",
-        "}",
-        ".nextExpandsTabBar(on: model.destination != nil, isPush: { !$0 && $1 })"
+        "}"
       ]
     },
     {
@@ -1573,8 +1572,7 @@
         "        }",
         "        .navigationBarBackButtonHidden(!model.canGoBack)",
         "    }",
-        "}",
-        ".nextExpandsTabBar(on: model.path.count, isPush: { $1 > $0 })"
+        "}"
       ]
     },
     {
@@ -1632,7 +1630,7 @@
         "    default: tabs.tabViewStyle(.automatic)",
         "    }",
         "}",
-        ".nextTabBarMinimizeHost(model.minimizeBehavior)"
+        ".nextTabBarMinimizeBehavior(model.minimizeBehavior)"
       ]
     },
     {
@@ -1857,7 +1855,6 @@
         ".onChange(of: sizeClassName, initial: true) { _, name in",
         "    if !name.isEmpty { model.horizontalSizeClassChanged?(name) }",
         "}",
-        ".nextExpandsTabBar(on: model.preferredCompactColumn, isPush: nextCompactColumnIsPush)",
         ".nextIf(!model.identifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.identifier) }"
       ]
     },
@@ -2453,7 +2450,7 @@
         "}"
       ],
       "body": [
-        "LazyVGrid(columns: columns, alignment: .leading, spacing: model.rowSpacing) {",
+        "LazyVGrid(columns: columns, spacing: model.rowSpacing) {",
         "    ForEach(model.children, id: \\.key) { child in nextRender(child) }",
         "}",
         ".accessibilityElement(children: .contain)",
@@ -2481,6 +2478,12 @@
           "name": "padding",
           "type": "double",
           "default": 16.0
+        },
+        {
+          "name": "lazy",
+          "type": "bool",
+          "default": false,
+          "doc": "Wraps the children in a LazyVStack, as ScrollView { LazyVStack { ... } } does in Swift. False (the default) wraps them in a VStack, as ScrollView { VStack { ... } } does: SwiftUI builds and measures every child. Set true for a long list."
         },
         {
           "name": "backgroundLight",
@@ -2527,8 +2530,16 @@
         "// Nodes inside a Scroll take their key as a scroll id, so scrollTarget can name a nested node.",
         "ScrollViewReader { proxy in",
         "    ScrollView {",
-        "        LazyVStack(alignment: .leading, spacing: model.spacing) {",
-        "            ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "        Group {",
+        "            if model.lazy {",
+        "                LazyVStack(alignment: .leading, spacing: model.spacing) {",
+        "                    ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "                }",
+        "            } else {",
+        "                VStack(alignment: .leading, spacing: model.spacing) {",
+        "                    ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "                }",
+        "            }",
         "        }",
         "        .padding(model.padding)",
         "        .nextIf(!model.contentIdentifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.contentIdentifier) }",
@@ -4811,6 +4822,18 @@
         }
       ],
       "body": "content.opacity(opacity)"
+    },
+    {
+      "name": "brightness",
+      "swift": "brightness(_ amount: Double)",
+      "doc": "Brightens the view by the amount: 0 keeps the colors, 1 makes them white, a negative amount darkens them. For example, a ButtonStyle body can use .Brightness(configuration.IsPressed ? 0.08 : 0) as a press effect.",
+      "arguments": [
+        {
+          "name": "amount",
+          "type": "double"
+        }
+      ],
+      "body": "content.brightness(amount)"
     },
     {
       "name": "keyboardType",
