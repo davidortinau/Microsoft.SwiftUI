@@ -344,8 +344,8 @@ internal sealed class LateReader : Component
         Children =
         [
             new Text("e8.value") { Value = _read ? "scheme=" + (EnvironmentValue(EnvironmentValues.ColorScheme) == ColorScheme.Dark ? "dark" : "light") : "none" },
-            new TextField("e8.field") { Placeholder = "Late", Value = _text, Changed = v => _text = v },
             new Button("e8.read") { Title = "Read", Action = () => _read = true },
+            new TextField("e8.field") { Placeholder = "Late", Value = _text, Changed = v => _text = v },
         ],
     };
 }

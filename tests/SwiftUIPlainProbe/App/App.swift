@@ -51,6 +51,8 @@ struct Root: View {
         case "hstack": HStackSpacerProbe()
         case "symscale": SymbolScaleProbe()
         case "labelframe": LabelFrameProbe()
+        case "lpstate": PriorityStateProbe()
+        case "symfont": SymbolFontProbe()
         case "tabpush": if #available(iOS 26.0, *) { TabPushProbe() }
         default: rowTap
         }
@@ -490,8 +492,8 @@ struct LateReader: View {
     var body: some View {
         VStack(alignment: .leading) {
             Text(read ? "scheme=\(scheme == .dark ? "dark" : "light")" : "none").accessibilityIdentifier("e8.value")
-            TextField("Late", text: $text).accessibilityIdentifier("e8.field")
             Button("Read") { read = true }.accessibilityIdentifier("e8.read")
+            TextField("Late", text: $text).accessibilityIdentifier("e8.field")
         }
     }
 }
@@ -792,7 +794,7 @@ struct HangProbe: View {
         }
         Text("Activities").font(.title2.bold())
         Button(showAll ? "Show Less" : "See All") { showAll.toggle() }.buttonStyle(.bordered)
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 2), alignment: .leading, spacing: 8) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 2), spacing: 8) {
             ForEach(Array((showAll ? Self.titles : Array(Self.titles.prefix(6))).enumerated()), id: \.element) { i, title in
                 Button {
                     busy = true
@@ -926,6 +928,23 @@ struct SymbolScaleProbe: View {
     }
 }
 
+/// S2: the font of an SF Symbol with no size. f.a = no font (body), f.b = .font(.title) on the image,
+/// f.c = .font(.system(size: 30)) on the image, f.d = HStack(Text, Image) with .font(.title) on the HStack,
+/// f.e = .imageScale(.large) with no font.
+struct SymbolFontProbe: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Button {} label: { Image(systemName: "gearshape") }.buttonStyle(.plain).accessibilityIdentifier("f.a")
+            Button {} label: { Image(systemName: "gearshape").font(.title) }.buttonStyle(.plain).accessibilityIdentifier("f.b")
+            Button {} label: { Image(systemName: "gearshape").font(.system(size: 30)) }.buttonStyle(.plain).accessibilityIdentifier("f.c")
+            Button {} label: { HStack { Text("Gear"); Image(systemName: "gearshape") }.font(.title) }.buttonStyle(.plain).accessibilityIdentifier("f.d")
+            Button {} label: { Image(systemName: "gearshape").imageScale(.large) }.buttonStyle(.plain).accessibilityIdentifier("f.e")
+            Spacer()
+        }
+        .padding(.top, 20)
+    }
+}
+
 /// P1: a plain Button with an 8 pt dot label (SentenceStudio Practice Log day). p.a = the label has
 /// .frame(minHeight: 44) (the Next app), p.b = the Button has .frame(minHeight: 44) (the released app),
 /// p.c = the label has .frame(width: 44, height: 44), p.d = no frame (control),
@@ -953,5 +972,24 @@ struct LabelFrameProbe: View {
             Spacer()
         }
         .padding(.top, 20).padding(.leading, 40)
+    }
+}
+
+/// A layoutPriority change on a scrolled ScrollView. Plain SwiftUI keeps the view, so the scroll offset stays.
+struct PriorityStateProbe: View {
+    @State private var high = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text(high ? "p=1" : "p=0").accessibilityIdentifier("lp.value")
+            Button("Toggle") { high.toggle() }.accessibilityIdentifier("lp.toggle")
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(0..<40) { i in Text("Row \(i)").frame(height: 44).accessibilityIdentifier("lp.row.\(i)") }
+                }
+            }
+            .layoutPriority(high ? 1 : 0)
+            .accessibilityIdentifier("lp.scroll")
+        }
+        .padding(20)
     }
 }

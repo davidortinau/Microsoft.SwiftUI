@@ -440,6 +440,19 @@ final class PlainProbeTests: XCTestCase {
         shot("plain-symscale")
     }
 
+    // S2: the font of an SF Symbol with no size (on the image, on a parent HStack, no font).
+    func test29SymbolFont() {
+        let app = launch("symfont")
+        XCTAssertTrue(app.buttons["f.a"].waitForExistence(timeout: 15))
+        let out = ["f.a", "f.b", "f.c", "f.d", "f.e"].map { id -> String in
+            let f = app.buttons[id].frame
+            return String(format: "%@=%.1fx%.1f", id, f.width, f.height)
+        }.joined(separator: " ")
+        print("PLAIN_SYMFONT \(out)")
+        XCTAssertEqual(out, "f.a=18.0x18.0 f.b=29.3x29.3 f.c=31.7x31.3 f.d=98.3x33.7 f.e=23.0x22.7")
+        shot("plain-symfont")
+    }
+
     // P1: accessibility frame and hit area of a plain Button whose label (or the Button) has a 44 pt frame.
     func test27LabelFrame() {
         let app = launch("labelframe")
@@ -464,6 +477,25 @@ final class PlainProbeTests: XCTestCase {
         print("PLAIN_LABELFRAME \(out)")
         XCTAssertEqual(out, "p.a=8x8 reach=22 p.b=8x8 reach=22 p.c=8x8 reach=22 p.d=8x8 reach=22 p.e=8x8 reach=22 p.f=80x80 reach=38")
         shot("plain-labelframe")
+    }
+
+    // A layoutPriority change on a scrolled ScrollView keeps the view (the scroll offset stays).
+    func test28PriorityState() {
+        let app = launch("lpstate")
+        XCTAssertTrue(app.buttons["lp.toggle"].waitForExistence(timeout: 15))
+        func settle() { RunLoop.current.run(until: Date().addingTimeInterval(0.8)) }
+        let row = app.staticTexts["lp.row.10"]
+        let start = row.frame.minY
+        app.scrollViews["lp.scroll"].swipeUp(); settle()
+        let scrolled = row.frame.minY
+        var parts = ["moved=\(scrolled < start)"]
+        for _ in 0..<2 {
+            app.buttons["lp.toggle"].tap(); settle()
+            parts.append("\(app.staticTexts["lp.value"].label) kept=\(row.frame.minY == scrolled)")
+        }
+        let out = parts.joined(separator: " ")
+        print("PLAIN_LPSTATE \(out)")
+        XCTAssertEqual(out, "moved=true p=1 kept=true p=0 kept=true")
     }
 }
 

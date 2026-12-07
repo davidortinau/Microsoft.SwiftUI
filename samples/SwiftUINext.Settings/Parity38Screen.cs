@@ -32,6 +32,8 @@ internal sealed class Parity38Screen : Component
         "hstack" => HStackSpacer(),
         "symbol" => SymbolScale(),
         "labelframe" => LabelFrame(),
+        "lpstate" => PriorityState(),
+        "symfont" => SymbolFont(),
         _ => Hang(),
     };
 
@@ -163,8 +165,8 @@ internal sealed class Parity38Screen : Component
                 [
                     Card($"h.tile.{i}.card",
                     [
-                        new Symbol($"h.tile.{i}.symbol") { Name = "star.fill" },
-                        new Text($"h.tile.{i}.title") { Value = title }.Font(Font.Title3).Bold(),
+                        new Symbol($"h.tile.{i}.symbol") { Name = "star.fill" }.ImageScale(ImageScale.Large),
+                        new Text($"h.tile.{i}.title") { Value = title }.Font(Font.Title3).FontWeight(FontWeight.Semibold),
                     ]).Frame(maxWidth: double.PositiveInfinity, minHeight: 44, alignment: Alignment.Leading),
                 ],
             }.ButtonStyle(PrimitiveButtonStyle.Plain).Disabled(_busy))],
@@ -230,6 +232,26 @@ internal sealed class Parity38Screen : Component
     private string _last = "none";
     private int _taps;
 
+    // A LayoutPriority change on a scrolled Scroll (-NextScreen p38lpstate; plain:
+    // PlainProbeTests.test28PriorityState): the view must stay, so the scroll offset stays.
+    private bool _high;
+
+    private Element PriorityState() => new VStack("native.p38.lpstate")
+    {
+        Alignment = HorizontalAlignment.Leading,
+        Spacing = 16,
+        Children =
+        [
+            new Text("lp.value") { Value = _high ? "p=1" : "p=0" },
+            new Button("lp.toggle") { Title = "Toggle", Action = () => SetState(() => _high = !_high) },
+            new Scroll("lp.scroll")
+            {
+                LayoutPriority = _high ? 1 : 0,
+                Children = [.. Enumerable.Range(0, 40).Select(i => (Element)new Text($"lp.row.{i}") { Value = $"Row {i}" }.Frame(height: 44))],
+            },
+        ],
+    }.Padding(20);
+
     private Element LabelFrame()
     {
         static Element Dot(string key) => new Circle(key) { Diameter = 8, FillLight = "#000000", FillDark = "#FFFFFF" };
@@ -282,6 +304,28 @@ internal sealed class Parity38Screen : Component
                     Children = [new Symbol("s.c.symbol") { Name = "backward.end.fill" }.ImageScale(ImageScale.Large).Padding(6)],
                 }.ButtonStyle(PrimitiveButtonStyle.Plain),
                 new Spacer("s.end"),
+            ],
+        }.Padding(EdgeSet.Top, 20);
+    }
+
+    // S2 (-NextScreen p38symfont; plain: PlainProbeTests.test29SymbolFont): the font of a Symbol with no Size.
+    private static Element SymbolFont()
+    {
+        static Element Plain(string key, Element label) =>
+            new Button(key) { Children = [label] }.ButtonStyle(PrimitiveButtonStyle.Plain);
+        static Symbol Gear(string key) => new(key) { Name = "gearshape" };
+        return new VStack("native.p38.symfont")
+        {
+            Alignment = HorizontalAlignment.Leading,
+            Spacing = 16,
+            Children =
+            [
+                Plain("f.a", Gear("f.a.symbol")),
+                Plain("f.b", Gear("f.b.symbol").Font(Font.Title)),
+                Plain("f.c", Gear("f.c.symbol").Font(Font.System(30))),
+                Plain("f.d", new HStack("f.d.stack") { Children = [new Text("f.d.text") { Value = "Gear" }, Gear("f.d.symbol")] }.Font(Font.Title)),
+                Plain("f.e", Gear("f.e.symbol").ImageScale(ImageScale.Large)),
+                new Spacer("f.end"),
             ],
         }.Padding(EdgeSet.Top, 20);
     }

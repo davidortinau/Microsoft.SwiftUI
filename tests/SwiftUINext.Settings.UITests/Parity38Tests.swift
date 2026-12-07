@@ -120,6 +120,39 @@ final class Parity38Tests: XCTestCase {
         XCTAssertEqual(out, "p.a=8x8 reach=22 p.b=8x8 reach=22 p.c=8x8 reach=22 p.d=8x8 reach=22 p.e=8x8 reach=22 p.f=80x80 reach=38")
         shot("p38-labelframe")
     }
+
+    // A LayoutPriority change on a scrolled Scroll keeps the view (the scroll offset stays), as in plain
+    // SwiftUI (-NextScreen p38lpstate; plain: PlainProbeTests.test28PriorityState).
+    func test8PriorityState() {
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p38lpstate"])
+        XCTAssertTrue(app.buttons["lp.toggle"].waitForExistence(timeout: 15))
+        func settle() { RunLoop.current.run(until: Date().addingTimeInterval(0.8)) }
+        let row = app.staticTexts["lp.row.10"]
+        let start = row.frame.minY
+        app.scrollViews["lp.scroll"].swipeUp(); settle()
+        let scrolled = row.frame.minY
+        var parts = ["moved=\(scrolled < start)"]
+        for _ in 0..<2 {
+            app.buttons["lp.toggle"].tap(); settle()
+            parts.append("\(app.staticTexts["lp.value"].label) kept=\(row.frame.minY == scrolled)")
+        }
+        let out = parts.joined(separator: " ")
+        print("NEXT_LPSTATE \(out)")
+        XCTAssertEqual(out, "moved=true p=1 kept=true p=0 kept=true")
+    }
+
+    // S2: the font of a Symbol with no Size (-NextScreen p38symfont; plain: PlainProbeTests.test29SymbolFont).
+    func test9SymbolFont() {
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p38symfont"])
+        XCTAssertTrue(app.buttons["f.a"].waitForExistence(timeout: 15))
+        let out = ["f.a", "f.b", "f.c", "f.d", "f.e"].map { id -> String in
+            let f = app.buttons[id].frame
+            return String(format: "%@=%.1fx%.1f", id, f.width, f.height)
+        }.joined(separator: " ")
+        print("NEXT_SYMFONT \(out)")
+        XCTAssertEqual(out, "f.a=18.0x18.0 f.b=29.3x29.3 f.c=31.7x31.3 f.d=98.3x33.7 f.e=23.0x22.7")
+        shot("p38-symfont")
+    }
 }
 
 enum PixelProbe {

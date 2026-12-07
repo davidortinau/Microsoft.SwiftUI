@@ -1074,6 +1074,8 @@ private struct NextCommonModifier: ViewModifier {
         #endif
     }
 
+    private var isSpacer: Bool { model is NXTSpacer }
+
     /// The spoken label. A speech language without a label uses the text of a Text node.
     private var spoken: String {
         if !model.accessibilityText.isEmpty { return model.accessibilityText }
@@ -1100,12 +1102,14 @@ private struct NextCommonModifier: ViewModifier {
         doubleTapped(combined(content
             // systemFont: the node and its labels use the system font, not the Theme font.
             .transformEnvironment(\.font) { font in if model.systemFont { font = nil } }
-            // An unset value applies no modifier: a Spacer wrapped in .fixedSize(false, false) or
-            // .layoutPriority(0) stops acting as a Spacer and its HStack splits the width (measured, plain
-            // PlainProbeTests.test25HStackSpacer).
-            .nextIf(model.fixedWidth) { $0.fixedSize(horizontal: true, vertical: false) }))
+            // A Spacer wrapped in .fixedSize(false, false) or .layoutPriority(0) stops acting as a Spacer
+            // and its HStack splits the width (measured, plain PlainProbeTests.test25HStackSpacer), so a
+            // Spacer gets these modifiers only when they are set. Other views always get them: a branch
+            // change would reset their state when the value changes, which plain SwiftUI does not do.
+            // A Spacer has no state, so its branch change is harmless.
+            .nextIf(!isSpacer || model.fixedWidth) { $0.fixedSize(horizontal: model.fixedWidth, vertical: false) }))
             .nextIf(scrollTargets) { $0.id(model.key) }
-            .nextIf(model.layoutPriority != 0) { $0.layoutPriority(model.layoutPriority) }
+            .nextIf(!isSpacer || model.layoutPriority != 0) { $0.layoutPriority(model.layoutPriority) }
             .accessibilityLabel(label, isEnabled: !spoken.isEmpty && !ownsLabel)
             .accessibilityAddTraits(model.accessibilitySelected ? .isSelected : [])
             .accessibilityHidden(model.accessibilityHidden)
