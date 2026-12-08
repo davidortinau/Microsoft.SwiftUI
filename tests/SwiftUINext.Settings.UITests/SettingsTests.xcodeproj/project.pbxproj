@@ -20,6 +20,7 @@
 		6296CE35F3526375E59B9461 /* ScopeIdentityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43FD20E5292D99AB2FADC54 /* ScopeIdentityTests.swift */; };
 		68E988F9CA487C1E30B00E35 /* Parity37Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FABA10615C2660EFEFA350AC /* Parity37Tests.swift */; };
 		6E1BBF1E3C3051484C8D05BA /* Slice1Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A163537E809FF2DE0C112A8A /* Slice1Tests.swift */; };
+		7C83DA2B533DFCEC582EBF48 /* G5DiagnosticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 224FCDFAF9C6DF8AD8D791BA /* G5DiagnosticsTests.swift */; };
 		81B7886D8255A2812C9AD74D /* Parity18Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 976C8379E97AFC8206D24161 /* Parity18Tests.swift */; };
 		8720E152DB3AE6EEC242743F /* Parity13Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74A0E8CEEDCA2D429E5D90C4 /* Parity13Tests.swift */; };
 		885BA41CFAFA0590E1E99E16 /* NextShellSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8330188BEE2CC90247C35BCF /* NextShellSupport.swift */; };
@@ -47,6 +48,7 @@
 		018E9DB47DA9D0DB3188B463 /* Parity41Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity41Tests.swift; sourceTree = "<group>"; };
 		1C721F8B9A9C96B8AA45183B /* Parity10Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity10Tests.swift; sourceTree = "<group>"; };
 		1D86C2E5EBCE6320AA3331AA /* Parity27Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity27Tests.swift; sourceTree = "<group>"; };
+		224FCDFAF9C6DF8AD8D791BA /* G5DiagnosticsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = G5DiagnosticsTests.swift; sourceTree = "<group>"; };
 		27447BCEBC78D74891A72AA2 /* VocabTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VocabTests.swift; sourceTree = "<group>"; };
 		3191E0ECF6AD9B83CE9E4615 /* Parity25Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity25Tests.swift; sourceTree = "<group>"; };
 		38794F156E33B93190F0E79A /* Parity24Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity24Tests.swift; sourceTree = "<group>"; };
@@ -96,6 +98,7 @@
 			isa = PBXGroup;
 			children = (
 				E68F3F9A689DA212397FADE5 /* ControlsTests.swift */,
+				224FCDFAF9C6DF8AD8D791BA /* G5DiagnosticsTests.swift */,
 				8330188BEE2CC90247C35BCF /* NextShellSupport.swift */,
 				1C721F8B9A9C96B8AA45183B /* Parity10Tests.swift */,
 				C4147AAE9B712062F7C72E7D /* Parity11Tests.swift */,
@@ -218,6 +221,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				99D9F901AB287B2079B7A7ED /* ControlsTests.swift in Sources */,
+				7C83DA2B533DFCEC582EBF48 /* G5DiagnosticsTests.swift in Sources */,
 				885BA41CFAFA0590E1E99E16 /* NextShellSupport.swift in Sources */,
 				1E40D29BA8947FF47C35AEA2 /* Parity10Tests.swift in Sources */,
 				E529CB16A7CDF5F07EFB6D4F /* Parity11Tests.swift in Sources */,

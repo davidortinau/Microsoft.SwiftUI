@@ -8,7 +8,7 @@ targets:
   SettingsTests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [QuizSettingsTests.swift, NextShellSupport.swift, Slice1Tests.swift, Slice2Tests.swift, StylingTests.swift, ControlsTests.swift, WebTests.swift, VocabTests.swift, ParityTests.swift, Parity10Tests.swift, Parity11Tests.swift, Parity12Tests.swift, Parity13Tests.swift, Parity14Tests.swift, Parity15Tests.swift, Parity16Tests.swift, Parity17Tests.swift, Parity18Tests.swift, Parity23Tests.swift, Parity24Tests.swift, Parity25Tests.swift, Parity26Tests.swift, Parity27Tests.swift, Parity28Tests.swift, Parity29Tests.swift, Parity36Tests.swift, Parity37Tests.swift, Parity38Tests.swift, Parity39Tests.swift, Parity40Tests.swift, Parity41Tests.swift, Parity42Tests.swift, ScopeIdentityTests.swift]
+    sources: [QuizSettingsTests.swift, NextShellSupport.swift, Slice1Tests.swift, Slice2Tests.swift, StylingTests.swift, ControlsTests.swift, WebTests.swift, VocabTests.swift, ParityTests.swift, Parity10Tests.swift, Parity11Tests.swift, Parity12Tests.swift, Parity13Tests.swift, Parity14Tests.swift, Parity15Tests.swift, Parity16Tests.swift, Parity17Tests.swift, Parity18Tests.swift, Parity23Tests.swift, Parity24Tests.swift, Parity25Tests.swift, Parity26Tests.swift, Parity27Tests.swift, Parity28Tests.swift, Parity29Tests.swift, Parity36Tests.swift, Parity37Tests.swift, Parity38Tests.swift, Parity39Tests.swift, Parity40Tests.swift, Parity41Tests.swift, Parity42Tests.swift, ScopeIdentityTests.swift, G5DiagnosticsTests.swift]
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES

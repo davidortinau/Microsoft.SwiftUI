@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- G4/G5 compile tests. A normal build compiles Positive/ (must build with 0 errors).
+       run-compile-tests.sh builds each CompileFail/*.cs case alone (-p:CompileFailCase=<name>)
+       and checks that it fails with the error id in its "// EXPECT:" line. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0-ios</TargetFramework>
+    <SupportedOSPlatformVersion>18.0</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(CompileFailCase)' == ''">
+    <Compile Include="Positive/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(CompileFailCase)' != ''">
+    <Compile Include="CompileFail/$(CompileFailCase).cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Microsoft.SwiftUI.Next/Microsoft.SwiftUI.Next.csproj" />
+  </ItemGroup>
+</Project>
