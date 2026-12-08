@@ -29,6 +29,7 @@ xcrun xcresulttool export attachments --path "$OUT/result.xcresult" --output-pat
 python3 tests/SwiftUINext.AnimationProbe/measure.py "$OUT/screenshots"
 python3 tests/SwiftUINext.AnimationProbe/measure-date.py "$OUT/screenshots"
 python3 tests/SwiftUINext.AnimationProbe/measure-toolbar.py "$OUT/screenshots"
+python3 tests/SwiftUINext.AnimationProbe/measure-trailing.py "$OUT/screenshots"
 python3 tests/SwiftUINext.AnimationProbe/measure-roles.py "$OUT/screenshots"
 python3 tests/SwiftUINext.AnimationProbe/measure-editor.py "$OUT/screenshots"
 python3 tests/SwiftUINext.AnimationProbe/measure-gradient.py "$OUT/screenshots"
@@ -48,6 +49,8 @@ On iOS 26, the toolbar test checks focus, two managed actions, and keyboard
 dismissal. It uses plain SwiftUI's measured button coordinates because XCTest
 does not expose Next's accessory buttons. The pixel check compares the accessory
 before and after the first action; this does not establish accessibility parity.
+The trailing-X variant uses a group containing Spacer then an icon-only button.
+It checks trailing placement, persistence after rerender, and dismissal.
 
 The button-role probe uses close and confirm roles in a navigation toolbar and
 checks that each action remains app-owned.
