@@ -17,6 +17,8 @@ public static class Program
             return;
         if (MacToggleProbe.TryRun())
             return;
+        if (MacPickerProbe.TryRun())
+            return;
         if (G8SelfCheck.TryRun())
             return;
         if (G1MacDriver.TryRun())
