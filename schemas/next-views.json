@@ -1152,9 +1152,9 @@
       "doc": "SwiftUI DatePicker. Selection and bounds cross the bridge as seconds since the Unix epoch; DatePickerBinding.Create adapts DateTimeOffset and its change callback.",
       "properties": [
         { "name": "title", "type": "string", "default": "" },
-        { "name": "selection", "type": "double", "default": 0.0, "controlled": true, "doc": "Selected instant, in seconds since 1970-01-01 UTC. Use DatePickerBinding.Create for DateTimeOffset values." },
-        { "name": "minimum", "type": "double", "default": null, "nullable": true, "doc": "Inclusive lower bound in Unix seconds, or null for no lower bound." },
-        { "name": "maximum", "type": "double", "default": null, "nullable": true, "doc": "Inclusive upper bound in Unix seconds, or null for no upper bound." },
+        { "name": "selection", "type": "double", "default": 0.0, "deferredControlled": true, "finite": true, "doc": "Selected instant, in finite seconds since 1970-01-01 UTC. Use DatePickerBinding.Create for DateTimeOffset values." },
+        { "name": "minimum", "type": "double", "default": null, "nullable": true, "finite": true, "upperBound": "maximum", "doc": "Inclusive lower bound in finite Unix seconds, or null for no lower bound." },
+        { "name": "maximum", "type": "double", "default": null, "nullable": true, "finite": true, "lowerBound": "minimum", "doc": "Inclusive upper bound in finite Unix seconds, or null for no upper bound." },
         { "name": "displayedComponents", "type": "string", "enum": "DatePickerComponents", "default": "dateAndTime" }
       ],
       "events": [
@@ -1163,6 +1163,7 @@
       "members": [
         "private var selection: Binding<Date> {",
         "    Binding(get: { Date(timeIntervalSince1970: model.selection) }, set: {",
+        "        model.selection = $0.timeIntervalSince1970",
         "        model.changed?($0.timeIntervalSince1970)",
         "    })",
         "}",

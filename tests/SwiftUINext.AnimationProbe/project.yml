@@ -7,7 +7,7 @@ targets:
   AnimationTests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [AnimationTests.swift]
+    sources: [AnimationTests.swift, DatePickerTests.swift]
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES

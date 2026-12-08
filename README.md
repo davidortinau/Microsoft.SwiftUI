@@ -79,7 +79,10 @@ accepts `GradientStop[]` for explicit color locations.
 displayedComponents)` adapts a `DateTimeOffset` value and change callback to
 SwiftUI's `Binding<Date>`. Bounds are optional and inclusive. Use
 `.DatePickerStyle(DatePickerStyle.Graphical)` to select a native style. The
-generated `DatePicker` also exposes the underlying Unix-second values.
+generated `DatePicker` also exposes the underlying Unix-second values. Callbacks
+use the local UTC offset. Inverted bounds throw `ArgumentException`; nonfinite
+Unix-second values throw `ArgumentOutOfRangeException`. Double precision can
+round subsecond values.
 
 The 0.1.x bridge (`Microsoft.SwiftUI`, `native/MicrosoftSwiftUIShim`) is not on
 this branch. Its released packages stay as they are.

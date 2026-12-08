@@ -667,6 +667,18 @@ def elements_source(views, records, module=None):
         lines += [f"public sealed class {name} : Element", "{", f"    public {name}(string key) : base(key) {{ }}", ""]
         for prop in props:
             lines += doc_comment(prop)
+            if prop.get("finite"):
+                member, field = pascal(prop["name"]), "_" + prop["name"]
+                check = "value is { } number && !double.IsFinite(number)" if prop.get("nullable") else "!double.IsFinite(value)"
+                lines += [f'    private {element_type(prop)} {field} = {defaults}.{name}{member};',
+                          f'    public {element_type(prop)} {member}', "    {",
+                          f"        get => {field};", "        init", "        {",
+                          f'            if ({check}) throw new ArgumentOutOfRangeException(nameof(value), "The value must be finite.");']
+                for bound, operator in (("upperBound", ">"), ("lowerBound", "<")):
+                    if prop.get(bound):
+                        lines += [f'            if (value {operator} {pascal(prop[bound])}) throw new ArgumentException("The lower bound must not exceed the upper bound.", nameof(value));']
+                lines += [f"            {field} = value;", "        }", "    }"]
+                continue
             lines.append(f'    public {element_type(prop)} {pascal(prop["name"])} {{ get; init; }} = {defaults}.{name}{pascal(prop["name"])};')
         for event in view.get("events", []):
             kind = event["type"] if event["type"] in managed else type_name(event["type"], "csharp")
@@ -764,6 +776,17 @@ def elements_source(views, records, module=None):
                       "            NextDiagnostics.CountSet(View);",
                       '            changed.Add("view");', "        }"]
         lines += ["    }", ""]
+        deferred = [prop for prop in props if prop.get("deferredControlled")]
+        if deferred:
+            lines += ["    internal override void RefreshBindings(NXTNode node)", "    {",
+                      f"        var native = (NXT{name})node;"]
+            for prop in deferred:
+                member = pascal(prop["name"])
+                lines += ["        NextDiagnostics.CountRead();",
+                          f"        if (native.{member} != {member})", "        {",
+                          f"            native.{member} = {member};",
+                          f"            NextDiagnostics.CountSet({member});", "        }"]
+            lines += ["    }", ""]
         if view.get("children"):
             lines += ["    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>",
                       f"        ((NXT{name})node).SetChildren(children);", ""]

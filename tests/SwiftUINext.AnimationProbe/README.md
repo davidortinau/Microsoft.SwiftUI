@@ -1,4 +1,4 @@
-# Animation equality regression
+# Runtime regression probes
 
 Run on an iPhone 17 Pro simulator (402-point width, 3x scale). Use a dedicated
 simulator; these probes use bundle IDs `com.next.gaps.plain` and `com.next.gaps.next`.
@@ -13,23 +13,29 @@ cp tests/SwiftUINext.AnimationProbe/Info.plist "$OUT/Plain.app/Info.plist"
 /usr/libexec/PlistBuddy -c 'Add :CFBundleIdentifier string com.next.gaps.plain' "$OUT/Plain.app/Info.plist"
 /usr/libexec/PlistBuddy -c 'Add :CFBundleExecutable string Plain' "$OUT/Plain.app/Info.plist"
 /usr/libexec/PlistBuddy -c 'Add :CFBundlePackageType string APPL' "$OUT/Plain.app/Info.plist"
-xcrun swiftc tests/SwiftUINext.AnimationProbe/Plain.swift -parse-as-library \
+xcrun swiftc tests/SwiftUINext.AnimationProbe/{Plain.swift,DatePickerPlain.swift} -parse-as-library \
   -target arm64-apple-ios18.0-simulator -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
   -o "$OUT/Plain.app/Plain"
 codesign --force --sign - "$OUT/Plain.app"
 dotnet build tests/SwiftUINext.AnimationProbe/AnimationProbe.csproj -t:Rebuild
 xcrun simctl install "$DEVICE" "$OUT/Plain.app"
 xcrun simctl install "$DEVICE" tests/SwiftUINext.AnimationProbe/bin/Debug/net11.0-ios/iossimulator-arm64/AnimationProbe.app
-cp tests/SwiftUINext.AnimationProbe/{project.yml,AnimationTests.swift} "$OUT/"
+cp tests/SwiftUINext.AnimationProbe/{project.yml,AnimationTests.swift,DatePickerTests.swift} "$OUT/"
 xcodegen generate --spec "$OUT/project.yml" --project "$OUT"
 xcodebuild test -project "$OUT/AnimationTests.xcodeproj" -scheme AnimationTests \
   -destination "platform=iOS Simulator,id=$DEVICE" -collect-test-diagnostics never \
   -resultBundlePath "$OUT/result.xcresult"
 xcrun xcresulttool export attachments --path "$OUT/result.xcresult" --output-path "$OUT/screenshots"
 python3 tests/SwiftUINext.AnimationProbe/measure.py "$OUT/screenshots"
+python3 tests/SwiftUINext.AnimationProbe/measure-date.py "$OUT/screenshots"
 ```
 
 In one main-thread callback, the app changes the offset and sets the animation
 value from 2 to 3 to 2. Both apps must jump, not animate. The C# values are distinct
 immutable objects with the same hash. A forced collection also checks that the
 native comparison retains its managed values.
+
+The DatePicker tests compare silent rejection with rejection that changes other
+state. The latter must restore the app's date. Both screenshots must match plain
+SwiftUI exactly. The managed checks cover local date and UTC offset in Tokyo,
+inverted ranges in the factory and both property orders, and nonfinite values.

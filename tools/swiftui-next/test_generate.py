@@ -11,6 +11,29 @@ GENERATOR = Path(__file__).with_name("generate.py")
 
 
 class GeneratorTests(unittest.TestCase):
+    def test_deferred_binding_and_finite_bounds(self):
+        result = self.run_generator({
+            "version": 1,
+            "views": [{
+                "name": "BoundDate",
+                "properties": [
+                    {"name": "selection", "type": "double", "default": 0.0, "finite": True, "deferredControlled": True},
+                    {"name": "minimum", "type": "double", "default": None, "nullable": True, "finite": True, "upperBound": "maximum"},
+                    {"name": "maximum", "type": "double", "default": None, "nullable": True, "finite": True, "lowerBound": "minimum"},
+                ], "body": "EmptyView()",
+            }],
+        })
+        self.assertEqual(result.returncode, 0, result.stderr)
+        managed = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
+        self.assertIn("!double.IsFinite(value)", managed)
+        self.assertIn("value is { } number && !double.IsFinite(number)", managed)
+        self.assertIn("if (value > Maximum) throw new ArgumentException", managed)
+        self.assertIn("if (value < Minimum) throw new ArgumentException", managed)
+        self.assertIn("internal override void RefreshBindings(NXTNode node)", managed)
+        apply, refresh = managed.split("internal override void RefreshBindings")
+        self.assertNotIn("if (native.Selection != Selection)", apply)
+        self.assertIn("if (native.Selection != Selection)", refresh)
+
     def test_equatable_object_modifier_keeps_native_object(self):
         result = self.run_generator({
             "version": 1,

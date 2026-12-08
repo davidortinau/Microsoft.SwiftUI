@@ -1,7 +1,15 @@
 import SwiftUI
 
 @main struct AnimationPlain: App {
-    var body: some Scene { WindowGroup { Probe() } }
+    var body: some Scene {
+        WindowGroup {
+            if ProcessInfo.processInfo.environment["GAP_MODE"] == "date" {
+                DatePickerPlain()
+            } else {
+                Probe()
+            }
+        }
+    }
 }
 
 private struct Probe: View {

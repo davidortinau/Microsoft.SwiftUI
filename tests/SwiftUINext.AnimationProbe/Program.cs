@@ -2,7 +2,12 @@ using CoreFoundation;
 using Microsoft.SwiftUI.Next;
 using Microsoft.SwiftUI.Next.Elements;
 
-NextApplication.Run(() => new AnimationProbe());
+NextApplication.Run<Component>(() => System.Environment.GetEnvironmentVariable("GAP_MODE") switch
+{
+    "date" => new DatePickerProbe(),
+    "datechecks" => new DatePickerChecks(),
+    _ => new AnimationProbe()
+});
 
 sealed class AnimationProbe : Component
 {

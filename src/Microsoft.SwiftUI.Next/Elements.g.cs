@@ -4885,18 +4885,47 @@ public sealed class DatePicker : Element
 
     public string Title { get; init; } = NextDefaults.DatePickerTitle;
     /// <summary>
-    /// Selected instant, in seconds since 1970-01-01 UTC. Use DatePickerBinding.Create for
+    /// Selected instant, in finite seconds since 1970-01-01 UTC. Use DatePickerBinding.Create for
     /// DateTimeOffset values.
     /// </summary>
-    public double Selection { get; init; } = NextDefaults.DatePickerSelection;
+    private double _selection = NextDefaults.DatePickerSelection;
+    public double Selection
+    {
+        get => _selection;
+        init
+        {
+            if (!double.IsFinite(value)) throw new ArgumentOutOfRangeException(nameof(value), "The value must be finite.");
+            _selection = value;
+        }
+    }
     /// <summary>
-    /// Inclusive lower bound in Unix seconds, or null for no lower bound.
+    /// Inclusive lower bound in finite Unix seconds, or null for no lower bound.
     /// </summary>
-    public double? Minimum { get; init; } = NextDefaults.DatePickerMinimum;
+    private double? _minimum = NextDefaults.DatePickerMinimum;
+    public double? Minimum
+    {
+        get => _minimum;
+        init
+        {
+            if (value is { } number && !double.IsFinite(number)) throw new ArgumentOutOfRangeException(nameof(value), "The value must be finite.");
+            if (value > Maximum) throw new ArgumentException("The lower bound must not exceed the upper bound.", nameof(value));
+            _minimum = value;
+        }
+    }
     /// <summary>
-    /// Inclusive upper bound in Unix seconds, or null for no upper bound.
+    /// Inclusive upper bound in finite Unix seconds, or null for no upper bound.
     /// </summary>
-    public double? Maximum { get; init; } = NextDefaults.DatePickerMaximum;
+    private double? _maximum = NextDefaults.DatePickerMaximum;
+    public double? Maximum
+    {
+        get => _maximum;
+        init
+        {
+            if (value is { } number && !double.IsFinite(number)) throw new ArgumentOutOfRangeException(nameof(value), "The value must be finite.");
+            if (value < Minimum) throw new ArgumentException("The lower bound must not exceed the upper bound.", nameof(value));
+            _maximum = value;
+        }
+    }
     public DatePickerComponents DisplayedComponents { get; init; } = NextDefaults.DatePickerDisplayedComponents;
     public string AccessibilityText { get; init; } = NextDefaults.DatePickerAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.DatePickerAccessibilitySelected;
@@ -4935,14 +4964,11 @@ public sealed class DatePicker : Element
             NextDiagnostics.CountSet(sentTitle);
             changed.Add("title");
         }
-        NextDiagnostics.CountRead();
-        if (native.Selection != Selection)
-        {
-            native.Selection = Selection;
-            NextDiagnostics.CountSet(Selection);
-        }
         if (old is null || old.Selection != Selection)
         {
+            var sentSelection = Selection;
+            native.Selection = sentSelection;
+            NextDiagnostics.CountSet(sentSelection);
             changed.Add("selection");
         }
         if (old is null || old.Minimum != Minimum)
@@ -5056,6 +5082,17 @@ public sealed class DatePicker : Element
             native.HiddenInCompactWidth = sentHiddenInCompactWidth;
             NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
+        }
+    }
+
+    internal override void RefreshBindings(NXTNode node)
+    {
+        var native = (NXTDatePicker)node;
+        NextDiagnostics.CountRead();
+        if (native.Selection != Selection)
+        {
+            native.Selection = Selection;
+            NextDiagnostics.CountSet(Selection);
         }
     }
 

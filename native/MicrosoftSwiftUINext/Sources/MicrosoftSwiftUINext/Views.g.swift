@@ -1508,6 +1508,7 @@ private struct NXTDatePickerView: View {
     let model: NXTDatePicker
     private var selection: Binding<Date> {
         Binding(get: { Date(timeIntervalSince1970: model.selection) }, set: {
+            model.selection = $0.timeIntervalSince1970
             model.changed?($0.timeIntervalSince1970)
         })
     }
