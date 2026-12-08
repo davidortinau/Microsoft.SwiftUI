@@ -43,16 +43,25 @@ internal static class G8SelfCheck
             });
         if (screen == "p41")
         {
-            // SWIFTUINEXT_G8_POOL=1: make the screen (and its NSViews) in a drained autorelease pool.
-            // Main runs before the app run loop, so its outer pool never drains (G8a retainer diagnosis).
-            MacParity41Screen p41;
-            if (Environment.GetEnvironmentVariable("SWIFTUINEXT_G8_POOL") == "1")
-                using (new NSAutoreleasePool()) p41 = new MacParity41Screen();
+            // NextApplication.Run(factory) makes and mounts the screen in a drained autorelease pool.
+            // SWIFTUINEXT_G8_NOPOOL=1 is the negative control: the screen is made in Main's outer pool,
+            // which never drains (G8a retainer diagnosis), so the NSView release check must fail.
+            if (Environment.GetEnvironmentVariable("SWIFTUINEXT_G8_NOPOOL") == "1")
+            {
+                var p41 = new MacParity41Screen();
+                Steps41(p41);
+                Microsoft.SwiftUI.Next.NextApplication.Run(p41.Root);
+                GC.KeepAlive(p41);
+            }
             else
-                p41 = new MacParity41Screen();
-            Steps41(p41);
-            Microsoft.SwiftUI.Next.NextApplication.Run(p41.Root);
-            GC.KeepAlive(p41);
+            {
+                Microsoft.SwiftUI.Next.NextApplication.Run(() =>
+                {
+                    var p41 = new MacParity41Screen();
+                    Steps41(p41);
+                    return p41;
+                });
+            }
         }
         else
         {

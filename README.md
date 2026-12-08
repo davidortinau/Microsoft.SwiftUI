@@ -36,7 +36,9 @@ dotnet build samples/SwiftUINext.Settings -f net11.0-ios -p:NuGetAudit=false
 python3 -m unittest discover -s tools/swiftui-next -q
 ```
 
-To make a package, use `bash scripts/pack-next.sh <version> <output-directory>`.
+To make the packages, use `bash scripts/pack-next.sh <version> <output-directory>`.
+It makes `Microsoft.SwiftUI.Next` and `Microsoft.SwiftUI.Next.Map` (the MapKit
+views, from `schemas/next-map.json`). The Map package needs the same core version.
 It builds the iOS device, iOS simulator and macOS slices and makes a full rebuild.
 Then it checks that each `resources.zip` has all three slices. The pack fails if
 the framework has fewer slices (for example, after a `NEXT_SKIP_DEVICE=1` build).
@@ -47,10 +49,12 @@ the framework has fewer slices (for example, after a `NEXT_SKIP_DEVICE=1` build)
 using Microsoft.SwiftUI.Next;
 using Microsoft.SwiftUI.Next.Elements;
 
-NextApplication.Run(root);
+NextApplication.Run(() => new MyScreen());
 ```
 
-`root` is a `Component` whose `Body()` returns elements. The reconciler keeps
+`MyScreen` is a `Component` whose `Body()` returns elements. `Run` makes and
+mounts the component inside an autorelease pool that drains before the app run
+loop starts, so native views made at startup are released normally. The reconciler keeps
 the native node of each keyed element and updates only changed properties.
 
 The 0.1.x bridge (`Microsoft.SwiftUI`, `native/MicrosoftSwiftUIShim`) is not on

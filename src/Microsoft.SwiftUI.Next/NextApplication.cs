@@ -1,4 +1,5 @@
 using Foundation;
+using Microsoft.SwiftUI.Next.Elements;
 using Microsoft.SwiftUI.Next.Native;
 
 namespace Microsoft.SwiftUI.Next;
@@ -28,6 +29,31 @@ public static class NextApplication
         NXTApplication.Run(root, callback!);
         GC.KeepAlive(root);
         GC.KeepAlive(callback);
+    }
+
+    /// <summary>
+    /// Makes the root component with <paramref name="create"/>, mounts it, and starts the SwiftUI app.
+    /// Use this overload in <c>Main</c>. It makes and mounts the component inside an autorelease pool
+    /// that drains before the app run loop starts. <c>Main</c> runs before the run loop, so its outer
+    /// pool never drains: native views (for example an NSView with <c>WantsLayer</c>) that are made
+    /// there stay retained after SwiftUI releases them.
+    /// </summary>
+    public static void Run<TComponent>(Func<TComponent> create, Action<NextScenePhase>? scenePhaseChanged = null)
+        where TComponent : Component
+    {
+        ArgumentNullException.ThrowIfNull(create);
+        if (!NSThread.IsMain)
+            throw new InvalidOperationException("SwiftUI must start on the main thread.");
+
+        TComponent component;
+        NXTNode root;
+        using (new NSAutoreleasePool())
+        {
+            component = create();
+            root = component.Root;
+        }
+        Run(root, scenePhaseChanged);
+        GC.KeepAlive(component);
     }
 
     internal static NextScenePhase ParseScenePhase(string name) => name switch
