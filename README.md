@@ -36,6 +36,11 @@ dotnet build samples/SwiftUINext.Settings -f net11.0-ios -p:NuGetAudit=false
 python3 -m unittest discover -s tools/swiftui-next -q
 ```
 
+To make a package, use `bash scripts/pack-next.sh <version> <output-directory>`.
+It builds the iOS device, iOS simulator and macOS slices and makes a full rebuild.
+Then it checks that each `resources.zip` has all three slices. The pack fails if
+the framework has fewer slices (for example, after a `NEXT_SKIP_DEVICE=1` build).
+
 ## Use
 
 ```csharp

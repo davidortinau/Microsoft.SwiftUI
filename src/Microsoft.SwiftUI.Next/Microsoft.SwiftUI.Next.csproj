@@ -29,4 +29,13 @@
           Condition="!Exists('$(NextNativeFramework)/Info.plist')">
     <Error Text="Build the native framework first: bash scripts/build-next-ios-simulator.sh" />
   </Target>
+  <!-- A package must run on the device, the simulator, and macOS. A NEXT_SKIP_DEVICE or NEXT_SKIP_MACOS
+       build has only some slices, and an app then fails to bundle ("No matching framework found"). -->
+  <ItemGroup>
+    <NextRequiredSlice Include="ios-arm64;ios-arm64-simulator;macos-arm64_x86_64" />
+  </ItemGroup>
+  <Target Name="RequireNextAllSlices" BeforeTargets="GenerateNuspec">
+    <Error Condition="!Exists('$(NextNativeFramework)/%(NextRequiredSlice.Identity)/MicrosoftSwiftUINext.framework')"
+           Text="The package needs the %(NextRequiredSlice.Identity) slice in $(NextNativeFramework). Use bash scripts/pack-next.sh." />
+  </Target>
 </Project>
