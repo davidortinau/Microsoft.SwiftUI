@@ -318,6 +318,7 @@ struct NextBarProgressStyle: ProgressViewStyle {
     let track: Color
 
     func makeBody(configuration: Configuration) -> some View {
+        let _ = nextCountBody("", layer: "helper.NextBarProgressStyle")
         GeometryReader { geometry in
             let fraction = CGFloat(min(1, max(0, configuration.fractionCompleted ?? 0)))
             ZStack(alignment: .leading) {
@@ -337,6 +338,7 @@ struct NextRingGaugeStyle: GaugeStyle {
     var lineWidth: Double
 
     func makeBody(configuration: Configuration) -> some View {
+        let _ = nextCountBody("", layer: "helper.NextRingGaugeStyle")
         ZStack {
             Circle().stroke(.tint.opacity(0.2), lineWidth: lineWidth)
             Circle()
@@ -1518,6 +1520,7 @@ struct NextButtonStyle: ButtonStyle {
     let bodies: [NXTNode]
 
     func makeBody(configuration: Configuration) -> some View {
+        let _ = nextCountBody("", layer: "helper.NextButtonStyle")
         let role: Int
         switch configuration.role {
         case .some(.destructive): role = 1
