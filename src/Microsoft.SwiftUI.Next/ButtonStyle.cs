@@ -79,5 +79,6 @@ public static class ButtonStyleModifiers
         || element.ChildElements.Any(ContainsComponent)
         || element.Modifiers.Any(modifier => modifier.SlotElements?.Any(ContainsComponent) == true)
         || (element.DestinationElement is { } destination && ContainsComponent(destination))
-        || element.PathElements?.Any(ContainsComponent) == true;
+        || element.PathElements?.Any(ContainsComponent) == true
+        || element.LabelElements?.Any(ContainsComponent) == true;
 }

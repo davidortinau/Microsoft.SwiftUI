@@ -2506,7 +2506,11 @@
         "        nextRender(child)",
         "    }",
         "} label: {",
-        "    if model.symbol.isEmpty {",
+        "    if !model.label.isEmpty {",
+        "        ForEach(model.label, id: \\.key) { view in",
+        "            nextRender(view)",
+        "        }",
+        "    } else if model.symbol.isEmpty {",
         "        Text(verbatim: model.title)",
         "    } else if model.iconOnly {",
         "        Label(model.title, systemImage: model.symbol).labelStyle(.iconOnly)",
@@ -2516,7 +2520,9 @@
         "}",
         ".disabled(!model.isEnabled)",
         ".accessibilityIdentifier(model.key)"
-      ]
+      ],
+      "label": true,
+      "doc": "SwiftUI Menu. Children are the menu items. Label views (the SwiftUI label: view builder) take precedence over Title and Symbol. Use .MenuStyle, .MenuIndicator, and .ButtonStyle for appearance, as in SwiftUI."
     },
     {
       "name": "PhotosPicker",
@@ -3879,6 +3885,25 @@
       ]
     },
     {
+      "name": "MenuStyle",
+      "doc": "The built-in SwiftUI menu styles (the static members of MenuStyle): .automatic, .button, and .borderlessButton (macOS only; other systems use .automatic).",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "button",
+          "swift": ".button"
+        },
+        {
+          "name": "borderlessButton",
+          "swift": ".borderlessButton",
+          "platform": "macOS"
+        }
+      ]
+    },
+    {
       "name": "TextFieldStyle",
       "doc": "The built-in SwiftUI text field styles (the static members of TextFieldStyle): .automatic, .plain, .roundedBorder.",
       "cases": [
@@ -4785,6 +4810,30 @@
         }
       ],
       "body": "content.toggleStyle($style)"
+    },
+    {
+      "name": "menuStyle",
+      "swift": "menuStyle(_ style: some MenuStyle)",
+      "doc": "Sets the style of the menus in the view to a built-in SwiftUI style.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "MenuStyle"
+        }
+      ],
+      "body": "content.menuStyle($style)"
+    },
+    {
+      "name": "menuIndicator",
+      "swift": "menuIndicator(_ visibility: Visibility)",
+      "doc": "Sets the visibility of the menu indicator of the menus in the view, as SwiftUI .menuIndicator(.hidden).",
+      "arguments": [
+        {
+          "name": "visibility",
+          "type": "Visibility"
+        }
+      ],
+      "body": "content.menuIndicator(visibility)"
     },
     {
       "name": "textFieldStyle",

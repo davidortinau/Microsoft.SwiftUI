@@ -37,6 +37,7 @@ public abstract class Element
     internal virtual Element[] ChildElements => [];
     internal virtual Element? DestinationElement => null;
     internal virtual Element[]? PathElements => null;
+    internal virtual Element[]? LabelElements => null;
     internal abstract NXTNode CreateNode();
     internal virtual void Attach(NXTNode node, Mounted mounted) { }
     internal abstract void Apply(NXTNode node, Element? previous, List<string> changed);
@@ -44,6 +45,7 @@ public abstract class Element
     internal virtual void SetDestination(NXTNode node, NXTNode? destination) { }
     internal virtual IntPtr GetDestinationHandle(NXTNode node) => IntPtr.Zero;
     internal virtual bool SetPath(NXTNode node, NXTNode[] path) => false;
+    internal virtual void SetLabel(NXTNode node, NXTNode[] label) { }
     internal virtual bool SetModifiers(NXTNode node, NXTModifier[] modifiers) => false;
     internal virtual bool CanPatch(Element previous) => true;
 }
@@ -101,6 +103,8 @@ internal sealed class Mounted
     internal List<Mounted> Children { get; set; } = [];
     internal Mounted? Destination { get; set; }
     internal List<Mounted> Path { get; set; } = [];
+    /// <summary>The mounted views of the label slot (SwiftUI label: view builder), by key.</summary>
+    internal List<Mounted> Label { get; set; } = [];
     /// <summary>The mounted view content of each modifier that takes a view builder, by chain index.</summary>
     internal Dictionary<int, List<Mounted>> Slots { get; set; } = [];
 
@@ -306,6 +310,12 @@ public abstract class Component
             NextDiagnostics.CountStructure();
             element.SetDestination(node, mounted.Destination.Node);
         }
+        if (element.LabelElements is { Length: > 0 } label)
+        {
+            mounted.Label = label.Select(view => Mount(view, log, inner)).ToList();
+            NextDiagnostics.CountStructure();
+            element.SetLabel(node, mounted.Label.Select(view => view.Node).ToArray());
+        }
         if (element.PathElements is { } path)
         {
             mounted.Path = path.Select(page => Mount(page, log, inner)).ToList();
@@ -408,6 +418,18 @@ public abstract class Component
             log.Restructured.Add(element.Key + ".destination");
         }
         mounted.Destination = destination;
+
+        if (element.LabelElements is { } label)
+        {
+            var views = ReuseKeyed(element, mounted.Label, label, log, inner);
+            if (!views.Select(view => view.Node).SequenceEqual(mounted.Label.Select(view => view.Node)))
+            {
+                NextDiagnostics.CountStructure();
+                element.SetLabel(mounted.Node, views.Select(view => view.Node).ToArray());
+                log.Restructured.Add(element.Key + ".label");
+            }
+            mounted.Label = views;
+        }
 
         if (element.PathElements is { } path)
         {

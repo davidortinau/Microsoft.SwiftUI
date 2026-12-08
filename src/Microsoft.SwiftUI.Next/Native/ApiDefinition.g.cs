@@ -3134,6 +3134,9 @@ interface NXTMenu
     [Export("clearChildren")]
     bool ClearChildren();
 
+    [Export("label", ArgumentSemantic.Copy)]
+    NXTNode[] Label { get; set; }
+
 }
 
 [BaseType(typeof(NXTNode))]
@@ -4347,6 +4350,12 @@ interface NXTFactory
 
     [Static, Export("modToggleStyleWithStyle:")]
     NXTModifier ModToggleStyle(string style);
+
+    [Static, Export("modMenuStyleWithStyle:")]
+    NXTModifier ModMenuStyle(string style);
+
+    [Static, Export("modMenuIndicatorWithVisibility:")]
+    NXTModifier ModMenuIndicator(string visibility);
 
     [Static, Export("modTextFieldStyleWithStyle:")]
     NXTModifier ModTextFieldStyle(string style);

@@ -269,6 +269,24 @@ class GeneratorTests(unittest.TestCase):
                                     capture_output=True, text=True)
             self.assertEqual(parsed.returncode, 0, parsed.stderr)
 
+    def test_label_slot_generates_native_label_and_element_label(self):
+        schema = {"version": 1, "views": [
+            {"name": "Picker", "children": True, "label": True, "body": "EmptyView()"},
+            {"name": "Badge", "properties": [{"name": "label", "type": "string", "default": ""}], "body": "EmptyView()"},
+        ]}
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text()
+        binding = (self.root / "src/Microsoft.SwiftUI.Next/Native/ApiDefinition.g.cs").read_text()
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
+        self.assertIn("@objc public var label: [NXTNode] = []", swift)
+        self.assertIn('[Export("label", ArgumentSemantic.Copy)]\n    NXTNode[] Label { get; set; }', binding)
+        self.assertIn("internal override Element[]? LabelElements => Label;", elements)
+        self.assertIn("((NXTPicker)node).Label = label;", elements)
+        clash = {"version": 1, "views": [{"name": "Picker", "label": True, "body": "EmptyView()",
+                                           "properties": [{"name": "label", "type": "string", "default": ""}]}]}
+        self.assertNotEqual(self.run_generator(clash).returncode, 0)
+
     def modifier_schema(self, modifiers, enums=None):
         schema = {
             "version": 1,

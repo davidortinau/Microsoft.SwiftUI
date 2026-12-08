@@ -49,7 +49,7 @@ def source_text(value):
 MODULE_FIELDS = ("core", "factory", "defaults", "nativeNamespace")
 MODULE_OUTPUTS = ("swift", "binding", "elements")
 # A module view is a leaf: children, navigation, layout, and platform views need core runtime internals.
-MODULE_FLAGS = ("children", "destination", "path", "layout", "nativeView")
+MODULE_FLAGS = ("children", "destination", "path", "layout", "nativeView", "label")
 
 
 def load_schema(path):
@@ -107,13 +107,16 @@ def load_schema(path):
         if not isinstance(imports, list) or any(
                 not isinstance(item, str) or not IDENTIFIER.fullmatch(item) for item in imports):
             raise ValueError(f"{name}.imports must contain module names")
-        for flag in ("children", "action", "destination", "path", "managed", "layout", "nativeView"):
+        for flag in ("children", "action", "destination", "path", "managed", "layout", "nativeView", "label"):
             if flag in view and not isinstance(view[flag], bool):
                 raise ValueError(f"{name}.{flag} must be a boolean")
         properties = view.get("properties", [])
         if not isinstance(properties, list):
             raise ValueError(f"{name}.properties must be an array")
         property_names = {"key", "children", "action", "destination", "path", "layout", "platformView", "view"}
+        # "label" is a common property name (ByteImage.Label), so it is reserved only for a view with a label slot.
+        if view.get("label"):
+            property_names.add("label")
         events = view.get("events", [])
         if not isinstance(events, list):
             raise ValueError(f"{name}.events must be an array")
@@ -325,6 +328,9 @@ def swift_source(views, records, enum_map=None, modifiers=None, module=None):
             ]
         if view.get("destination"):
             lines.append("    @objc public var destination: NXTNode?")
+        if view.get("label"):
+            # The view-builder label of a SwiftUI view that takes one (Menu { } label: { }).
+            lines.append("    @objc public var label: [NXTNode] = []")
         if view.get("layout"):
             # The C# Layout (a generic adapter for the SwiftUI Layout protocol). NextLayoutHost calls it.
             lines.append("    @objc public var layout: NXTLayoutDelegate?")
@@ -479,6 +485,8 @@ def binding_source(views, records, modifiers=None, module=None):
             lines += ['    [Export("setAction:")]', "    void SetAction(Action action);", ""]
         if view.get("destination"):
             lines += ['    [NullAllowed, Export("destination", ArgumentSemantic.Strong)]', "    NXTNode Destination { get; set; }", ""]
+        if view.get("label"):
+            lines += ['    [Export("label", ArgumentSemantic.Copy)]', "    NXTNode[] Label { get; set; }", ""]
         if view.get("layout"):
             lines += ['    [NullAllowed, Export("layout", ArgumentSemantic.Strong)]', "    INXTLayoutDelegate Layout { get; set; }", ""]
         if view.get("nativeView"):
@@ -671,6 +679,10 @@ def elements_source(views, records, module=None):
         if view.get("destination"):
             lines += ["    public Element? Destination { get; init; }",
                       "    internal override Element? DestinationElement => Destination;"]
+        if view.get("label"):
+            lines += ["    /// <summary>The views of the label, as the SwiftUI label: view builder. Empty uses the default label.</summary>",
+                      "    public Element[] Label { get; init; } = [];",
+                      "    internal override Element[]? LabelElements => Label;"]
         if view.get("layout"):
             lines += ["    /// <summary>The layout that sizes and places the children, as a SwiftUI Layout value does.</summary>",
                       "    public Layout? Layout { get; init; }"]
@@ -761,6 +773,9 @@ def elements_source(views, records, module=None):
                       "    internal override IntPtr GetDestinationHandle(NXTNode node)", "    {",
                       "        NextDiagnostics.CountRead();",
                       f"        return ((NXT{name})node).Destination?.Handle ?? IntPtr.Zero;", "    }", ""]
+        if view.get("label"):
+            lines += ["    internal override void SetLabel(NXTNode node, NXTNode[] label) =>",
+                      f"        ((NXT{name})node).Label = label;", ""]
         if view.get("path"):
             lines += ["    internal override bool SetPath(NXTNode node, NXTNode[] path) =>",
                       f"        ((NXT{name})node).SetPath(path);", ""]

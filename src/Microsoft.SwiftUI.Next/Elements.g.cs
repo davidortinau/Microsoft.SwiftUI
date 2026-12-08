@@ -8441,6 +8441,11 @@ public sealed class Alert : Element
 
 }
 
+/// <summary>
+/// SwiftUI Menu. Children are the menu items. Label views (the SwiftUI label: view builder) take
+/// precedence over Title and Symbol. Use .MenuStyle, .MenuIndicator, and .ButtonStyle for
+/// appearance, as in SwiftUI.
+/// </summary>
 public sealed class Menu : Element
 {
     public Menu(string key) : base(key) { }
@@ -8465,6 +8470,9 @@ public sealed class Menu : Element
     public System.Action<string>? DoubleTapped { get; init; }
     public Element[] Children { get; init; } = [];
     internal override Element[] ChildElements => Children;
+    /// <summary>The views of the label, as the SwiftUI label: view builder. Empty uses the default label.</summary>
+    public Element[] Label { get; init; } = [];
+    internal override Element[]? LabelElements => Label;
 
     internal override NXTNode CreateNode() => NXTFactory.Menu(Key);
 
@@ -8602,6 +8610,9 @@ public sealed class Menu : Element
 
     internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
         ((NXTMenu)node).SetChildren(children);
+
+    internal override void SetLabel(NXTNode node, NXTNode[] label) =>
+        ((NXTMenu)node).Label = label;
 
     internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
     {

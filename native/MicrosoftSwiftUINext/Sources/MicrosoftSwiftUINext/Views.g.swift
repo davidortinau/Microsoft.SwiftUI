@@ -3425,6 +3425,7 @@ public final class NXTMenu: NXTNode, NextCommonModel, NXTModifiable {
         children.removeAll()
         return true
     }
+    @objc public var label: [NXTNode] = []
 }
 
 private struct NXTMenuView: View {
@@ -3436,7 +3437,11 @@ private struct NXTMenuView: View {
                 nextRender(child)
             }
         } label: {
-            if model.symbol.isEmpty {
+            if !model.label.isEmpty {
+                ForEach(model.label, id: \.key) { view in
+                    nextRender(view)
+                }
+            } else if model.symbol.isEmpty {
                 Text(verbatim: model.title)
             } else if model.iconOnly {
                 Label(model.title, systemImage: model.symbol).labelStyle(.iconOnly)
@@ -4737,6 +4742,10 @@ public final class NXTFactory: NSObject {
     public static func modLabelStyle(style: String) -> NXTModifier { NXTModLabelStyle(style: style) }
     @objc(modToggleStyleWithStyle:)
     public static func modToggleStyle(style: String) -> NXTModifier { NXTModToggleStyle(style: style) }
+    @objc(modMenuStyleWithStyle:)
+    public static func modMenuStyle(style: String) -> NXTModifier { NXTModMenuStyle(style: style) }
+    @objc(modMenuIndicatorWithVisibility:)
+    public static func modMenuIndicator(visibility: String) -> NXTModifier { NXTModMenuIndicator(visibility: visibility) }
     @objc(modTextFieldStyleWithStyle:)
     public static func modTextFieldStyle(style: String) -> NXTModifier { NXTModTextFieldStyle(style: style) }
     @objc(modNavigationTitleWithTitle:)
@@ -5881,6 +5890,37 @@ final class NXTModToggleStyle: NXTModifier {
         #endif
         default: return AnyView(content.toggleStyle(.automatic))
         }
+    }
+}
+
+final class NXTModMenuStyle: NXTModifier {
+    let style: String
+    init(style: String) {
+        self.style = style
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        switch self.style {
+        case "button": return AnyView(content.menuStyle(.button))
+        #if os(macOS)
+        case "borderlessButton": return AnyView(content.menuStyle(.borderlessButton))
+        #endif
+        default: return AnyView(content.menuStyle(.automatic))
+        }
+    }
+}
+
+final class NXTModMenuIndicator: NXTModifier {
+    let visibility: String
+    init(visibility: String) {
+        self.visibility = visibility
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let visibility = nextEnumVisibility(self.visibility)
+        return AnyView(content.menuIndicator(visibility))
     }
 }
 

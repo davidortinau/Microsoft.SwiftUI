@@ -367,6 +367,20 @@ public enum ToggleStyle
 }
 
 /// <summary>
+/// The built-in SwiftUI menu styles (the static members of MenuStyle): .automatic, .button, and
+/// .borderlessButton (macOS only; other systems use .automatic).
+/// </summary>
+public enum MenuStyle
+{
+    /// <summary>SwiftUI <c>.automatic</c>.</summary>
+    Automatic,
+    /// <summary>SwiftUI <c>.button</c>.</summary>
+    Button,
+    /// <summary>SwiftUI <c>.borderlessButton</c>.</summary>
+    BorderlessButton,
+}
+
+/// <summary>
 /// The built-in SwiftUI text field styles (the static members of TextFieldStyle): .automatic,
 /// .plain, .roundedBorder.
 /// </summary>
@@ -642,6 +656,14 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.ToggleStyle.Switch => "switch",
         global::Microsoft.SwiftUI.Next.Elements.ToggleStyle.Button => "button",
         global::Microsoft.SwiftUI.Next.Elements.ToggleStyle.Checkbox => "checkbox",
+        _ => "automatic",
+    };
+
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.MenuStyle value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.MenuStyle.Automatic => "automatic",
+        global::Microsoft.SwiftUI.Next.Elements.MenuStyle.Button => "button",
+        global::Microsoft.SwiftUI.Next.Elements.MenuStyle.BorderlessButton => "borderlessButton",
         _ => "automatic",
     };
 
@@ -976,6 +998,16 @@ internal sealed record LabelStyleModifier(global::Microsoft.SwiftUI.Next.Element
 internal sealed record ToggleStyleModifier(global::Microsoft.SwiftUI.Next.Elements.ToggleStyle Style) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModToggleStyle(Style.Spec());
+}
+
+internal sealed record MenuStyleModifier(global::Microsoft.SwiftUI.Next.Elements.MenuStyle Style) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModMenuStyle(Style.Spec());
+}
+
+internal sealed record MenuIndicatorModifier(global::Microsoft.SwiftUI.Next.Elements.Visibility Visibility) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModMenuIndicator(Visibility.Spec());
 }
 
 internal sealed record TextFieldStyleModifier(global::Microsoft.SwiftUI.Next.Elements.TextFieldStyle Style) : Modifier
@@ -1730,6 +1762,29 @@ public static class ElementModifiers
     public static T ToggleStyle<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.ToggleStyle style) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
         return (T)element.WithModifier(new ToggleStyleModifier(style));
+    }
+
+    /// <summary>
+    /// Sets the style of the menus in the view to a built-in SwiftUI style.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: menuStyle(_ style: some MenuStyle).
+    /// </remarks>
+    public static T MenuStyle<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.MenuStyle style) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new MenuStyleModifier(style));
+    }
+
+    /// <summary>
+    /// Sets the visibility of the menu indicator of the menus in the view, as SwiftUI
+    /// .menuIndicator(.hidden).
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: menuIndicator(_ visibility: Visibility).
+    /// </remarks>
+    public static T MenuIndicator<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.Visibility visibility) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new MenuIndicatorModifier(visibility));
     }
 
     /// <summary>
