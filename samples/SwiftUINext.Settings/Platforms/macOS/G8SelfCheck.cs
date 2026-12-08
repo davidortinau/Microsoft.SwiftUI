@@ -30,7 +30,10 @@ internal static class G8SelfCheck
         Console.WriteLine($"NEXT_G8 start screen={screen} os={NSProcessInfo.ProcessInfo.OperatingSystemVersionString}");
         // The same method as the G7 macOS probe (6760114): one AX API request to this process makes
         // SwiftUI build its accessibility tree. It must run off the main thread, which answers it.
-        if (Environment.GetEnvironmentVariable("SWIFTUINEXT_G8_NOAX") != "1")
+        // SWIFTUINEXT_G8_EXTERNAL=1 only shows the screen: no in-process steps and no AX enable,
+        // so an external driver (the Ailoha Swift agent) does every UI action.
+        var external = Environment.GetEnvironmentVariable("SWIFTUINEXT_G8_EXTERNAL") == "1";
+        if (!external && Environment.GetEnvironmentVariable("SWIFTUINEXT_G8_NOAX") != "1")
             Task.Run(async () =>
             {
                 await Task.Delay(1500);
@@ -48,7 +51,10 @@ internal static class G8SelfCheck
         else
         {
             var p42 = new MacParity42Screen();
-            Steps42(p42);
+            if (external)
+                Console.WriteLine($"NEXT_G8 external p42 registration={p42.Registration}");
+            else
+                Steps42(p42);
             Microsoft.SwiftUI.Next.NextApplication.Run(p42.Root);
             GC.KeepAlive(p42);
         }
