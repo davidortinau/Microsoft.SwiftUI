@@ -552,6 +552,32 @@ class GeneratorTests(unittest.TestCase):
             schema["views"][1]["properties"] = [bad]
             self.assertNotEqual(self.run_generator(schema).returncode, 0, bad)
 
+    def test_unknown_enum_and_string_values_give_a_diagnostic(self):
+        # G5: a value outside the schema gives a C# diagnostic line; the native body uses its default.
+        enums = [{"name": "HorizontalAlignment", "swiftType": "HorizontalAlignment", "doc": "Alignment.",
+                  "cases": [{"name": "center", "swift": ".center"}, {"name": "leading", "swift": ".leading"}]}]
+        schema = self.modifier_schema([], enums)
+        schema["views"][1] = {"name": "Picker", "properties": [
+            {"name": "style", "type": "string", "default": "menu", "values": ["menu", "inline"]}],
+            "body": "EmptyView()"}
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text(encoding="utf-8")
+        modifiers = (self.root / "src/Microsoft.SwiftUI.Next/Modifiers.g.cs").read_text(encoding="utf-8")
+        self.assertIn('            NextDiagnostics.CountSet(sentStyle);\n'
+                      '            if (sentStyle is not ("menu" or "inline")) NextDiagnostics.UnknownValue('
+                      'Key, "Picker.Style", sentStyle, "menu, inline", "menu");\n', elements)
+        self.assertIn('        _ => NextDiagnostics.UnknownEnum("HorizontalAlignment", (int)value, "center"),\n', modifiers)
+        self.assertNotIn('_ => "center"', modifiers)
+        for bad in ({"name": "style", "type": "string", "default": "wheel", "values": ["menu"]},
+                    {"name": "style", "type": "string", "default": "menu", "values": []},
+                    {"name": "style", "type": "string", "default": "menu", "values": ["menu", "menu"]},
+                    {"name": "style", "type": "bool", "default": False, "values": [False]},
+                    {"name": "style", "type": "string", "enum": "HorizontalAlignment", "default": "center",
+                     "values": ["center"]}):
+            schema["views"][1]["properties"] = [bad]
+            self.assertNotEqual(self.run_generator(schema).returncode, 0, bad)
+
     def test_layout_flag_adds_a_delegate_that_changes_only_when_the_layout_is_not_equal(self):
         schema = {"version": 1, "views": [
             {"name": "Flow", "children": True, "layout": True, "body": "NextLayoutHost(delegate: model.layout) { EmptyView() }"}]}

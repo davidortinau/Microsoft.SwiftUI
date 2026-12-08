@@ -10,7 +10,8 @@ namespace SwiftUINext.Settings;
 //   - an unregistered ExtensionView kind (the kind changes on each bump),
 //   - unknown string values for Tabs.Style and Picker.Style (they change on each bump),
 //   - an out-of-range ListStyle enum value (it changes on each bump),
-//   - a native modifier on a ComponentHost (the argument changes on each bump).
+//   - a native modifier on a ComponentHost (the argument changes on each bump). Since 2153b22 the
+//     modifier is applied to the component, so it gives no diagnostic; the test checks that.
 // The screen copies the runtime's Console lines that start with "NEXT_" and shows them, so the UI test
 // can read the C# diagnostics. Swift NSLog diagnostics are read from the simulator log by the run script.
 internal sealed class G5DiagnosticsScreen : Component

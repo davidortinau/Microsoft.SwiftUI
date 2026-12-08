@@ -836,6 +836,12 @@ def elements_source(views, records, module=None, enum_map=None):
                           f"            var sent{member} = {value};",
                           f"            native.{member} = sent{member};",
                           f"            NextDiagnostics.CountSet(sent{member});"]
+                if "values" in prop:
+                    # The native body uses its default branch for another value; C# names the value.
+                    accepted = " or ".join(json.dumps(value) for value in prop["values"])
+                    lines.append(f"            if (sent{member} is not ({accepted})) "
+                                 f"NextDiagnostics.UnknownValue(Key, {json.dumps(name + '.' + member)}, sent{member}, "
+                                 f"{json.dumps(', '.join(prop['values']))}, {json.dumps(prop['default'])});")
             if prop["type"] == "data" or prop["type"].endswith("[]"):
                 lines.append(f"            NextDiagnostics.CountSet({member});")
             lines += [f'            changed.Add("{prop["name"]}");', "        }"]
@@ -973,6 +979,14 @@ def load_modifiers(schema, views, records):
         enum_map[name] = enum
     for view in views:
         for prop in view.get("properties", []):
+            if "values" in prop:
+                # A string with a fixed set of accepted values (the native body has a default branch).
+                values = prop["values"]
+                if (prop["type"] != "string" or "enum" in prop or prop.get("controlled") or prop.get("controlledBy")
+                        or not isinstance(values, list) or not values
+                        or not all(isinstance(value, str) for value in values)
+                        or len(set(values)) != len(values) or prop["default"] not in values):
+                    raise ValueError(f"{view['name']}.{prop['name']}: values is a list of strings that holds the default")
             if "enum" not in prop:
                 continue
             enum = enum_map.get(prop["enum"])
@@ -1204,7 +1218,9 @@ def enum_source(enum_map, specs):
         lines.append(f"    internal static string Spec(this {ns}{name} value) => value switch")
         lines.append("    {")
         lines += [f'        {ns}{name}.{pascal(case["name"])} => {json.dumps(case["name"])},' for case in enum["cases"]]
-        lines += [f'        _ => {json.dumps(enum["cases"][0]["name"])},', "    };", ""]
+        # A value that is not a defined case (a cast int) gives a diagnostic and sends the first case.
+        lines += [f'        _ => NextDiagnostics.UnknownEnum({json.dumps(name)}, (int)value, {json.dumps(enum["cases"][0]["name"])}),',
+                  "    };", ""]
     lines += ["}", ""]
     return lines
 

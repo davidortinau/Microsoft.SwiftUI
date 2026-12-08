@@ -66,7 +66,7 @@ internal static class NextMapEnumSpecs
     {
         global::Microsoft.SwiftUI.Next.Elements.MapCameraUpdateFrequency.OnEnd => "onEnd",
         global::Microsoft.SwiftUI.Next.Elements.MapCameraUpdateFrequency.Continuous => "continuous",
-        _ => "onEnd",
+        _ => NextDiagnostics.UnknownEnum("MapCameraUpdateFrequency", (int)value, "onEnd"),
     };
 
 }

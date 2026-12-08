@@ -1159,7 +1159,8 @@
         {
           "name": "style",
           "type": "string",
-          "default": "menu"
+          "default": "menu",
+          "values": ["menu", "segmented", "inline"]
         },
         {
           "name": "isEnabled",
@@ -1363,7 +1364,8 @@
         {
           "name": "style",
           "type": "string",
-          "default": "automatic"
+          "default": "automatic",
+          "values": ["automatic", "tabBarOnly", "sidebarAdaptable"]
         },
         {
           "name": "minimizeBehavior",

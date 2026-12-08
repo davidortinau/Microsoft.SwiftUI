@@ -216,6 +216,19 @@ public static class NextDiagnostics
     /// <summary>The bytes of one string modifier argument (the PropertyBytes size).</summary>
     internal static long Bytes(string? text) => (text?.Length ?? 0) * 2L;
 
+    // G5: an unknown property value gives a diagnostic line and the native side does not trap.
+    // These lines are always written (they do not depend on CountersEnabled), as NEXT_MODIFIER_ERROR is.
+    internal static void UnknownValue(string key, string property, string? value, string accepted, string fallback) =>
+        Console.WriteLine($"NEXT_PROPERTY_ERROR key={key} property={property} value={value} error=Unknown " +
+            $"fix=Use one of: {accepted}. The native view uses {fallback}.");
+
+    internal static string UnknownEnum(string type, int value, string fallback)
+    {
+        Console.WriteLine($"NEXT_PROPERTY_ERROR property={type} value={value} error=Unknown " +
+            $"fix=Use a defined {type} case. The native view uses {fallback}.");
+        return fallback;
+    }
+
     internal static void CountRead()
     {
         if (s_enabled && IsSupported)

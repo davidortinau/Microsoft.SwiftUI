@@ -4790,6 +4790,7 @@ public sealed class Picker : Element
             var sentStyle = Style;
             native.Style = sentStyle;
             NextDiagnostics.CountSet(sentStyle);
+            if (sentStyle is not ("menu" or "segmented" or "inline")) NextDiagnostics.UnknownValue(Key, "Picker.Style", sentStyle, "menu, segmented, inline", "menu");
             changed.Add("style");
         }
         if (old is null || old.IsEnabled != IsEnabled)
@@ -5330,6 +5331,7 @@ public sealed class Tabs : Element
             var sentStyle = Style;
             native.Style = sentStyle;
             NextDiagnostics.CountSet(sentStyle);
+            if (sentStyle is not ("automatic" or "tabBarOnly" or "sidebarAdaptable")) NextDiagnostics.UnknownValue(Key, "Tabs.Style", sentStyle, "automatic, tabBarOnly, sidebarAdaptable", "automatic");
             changed.Add("style");
         }
         if (old is null || old.MinimizeBehavior != MinimizeBehavior)

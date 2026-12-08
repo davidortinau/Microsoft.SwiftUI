@@ -465,7 +465,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.Alignment.TopTrailing => "topTrailing",
         global::Microsoft.SwiftUI.Next.Elements.Alignment.BottomLeading => "bottomLeading",
         global::Microsoft.SwiftUI.Next.Elements.Alignment.BottomTrailing => "bottomTrailing",
-        _ => "center",
+        _ => NextDiagnostics.UnknownEnum("Alignment", (int)value, "center"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.HorizontalAlignment value) => value switch
@@ -473,7 +473,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.HorizontalAlignment.Center => "center",
         global::Microsoft.SwiftUI.Next.Elements.HorizontalAlignment.Leading => "leading",
         global::Microsoft.SwiftUI.Next.Elements.HorizontalAlignment.Trailing => "trailing",
-        _ => "center",
+        _ => NextDiagnostics.UnknownEnum("HorizontalAlignment", (int)value, "center"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.VerticalAlignment value) => value switch
@@ -483,7 +483,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.VerticalAlignment.Bottom => "bottom",
         global::Microsoft.SwiftUI.Next.Elements.VerticalAlignment.FirstTextBaseline => "firstTextBaseline",
         global::Microsoft.SwiftUI.Next.Elements.VerticalAlignment.LastTextBaseline => "lastTextBaseline",
-        _ => "center",
+        _ => NextDiagnostics.UnknownEnum("VerticalAlignment", (int)value, "center"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.TextAlignment value) => value switch
@@ -491,7 +491,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.TextAlignment.Leading => "leading",
         global::Microsoft.SwiftUI.Next.Elements.TextAlignment.Center => "center",
         global::Microsoft.SwiftUI.Next.Elements.TextAlignment.Trailing => "trailing",
-        _ => "leading",
+        _ => NextDiagnostics.UnknownEnum("TextAlignment", (int)value, "leading"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.FontWeight value) => value switch
@@ -505,7 +505,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.FontWeight.Bold => "bold",
         global::Microsoft.SwiftUI.Next.Elements.FontWeight.Heavy => "heavy",
         global::Microsoft.SwiftUI.Next.Elements.FontWeight.Black => "black",
-        _ => "regular",
+        _ => NextDiagnostics.UnknownEnum("FontWeight", (int)value, "regular"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.LinePattern value) => value switch
@@ -515,14 +515,14 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.LinePattern.Dash => "dash",
         global::Microsoft.SwiftUI.Next.Elements.LinePattern.DashDot => "dashDot",
         global::Microsoft.SwiftUI.Next.Elements.LinePattern.DashDotDot => "dashDotDot",
-        _ => "solid",
+        _ => NextDiagnostics.UnknownEnum("LinePattern", (int)value, "solid"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.TextCase value) => value switch
     {
         global::Microsoft.SwiftUI.Next.Elements.TextCase.Uppercase => "uppercase",
         global::Microsoft.SwiftUI.Next.Elements.TextCase.Lowercase => "lowercase",
-        _ => "uppercase",
+        _ => NextDiagnostics.UnknownEnum("TextCase", (int)value, "uppercase"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.AccessibilityChildBehavior value) => value switch
@@ -530,7 +530,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.AccessibilityChildBehavior.Ignore => "ignore",
         global::Microsoft.SwiftUI.Next.Elements.AccessibilityChildBehavior.Contain => "contain",
         global::Microsoft.SwiftUI.Next.Elements.AccessibilityChildBehavior.Combine => "combine",
-        _ => "ignore",
+        _ => NextDiagnostics.UnknownEnum("AccessibilityChildBehavior", (int)value, "ignore"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.ButtonBorderShape value) => value switch
@@ -539,7 +539,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.ButtonBorderShape.Capsule => "capsule",
         global::Microsoft.SwiftUI.Next.Elements.ButtonBorderShape.RoundedRectangle => "roundedRectangle",
         global::Microsoft.SwiftUI.Next.Elements.ButtonBorderShape.Circle => "circle",
-        _ => "automatic",
+        _ => NextDiagnostics.UnknownEnum("ButtonBorderShape", (int)value, "automatic"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.ControlSize value) => value switch
@@ -549,7 +549,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.ControlSize.Small => "small",
         global::Microsoft.SwiftUI.Next.Elements.ControlSize.Large => "large",
         global::Microsoft.SwiftUI.Next.Elements.ControlSize.ExtraLarge => "extraLarge",
-        _ => "regular",
+        _ => NextDiagnostics.UnknownEnum("ControlSize", (int)value, "regular"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.ImageScale value) => value switch
@@ -557,7 +557,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.ImageScale.Small => "small",
         global::Microsoft.SwiftUI.Next.Elements.ImageScale.Medium => "medium",
         global::Microsoft.SwiftUI.Next.Elements.ImageScale.Large => "large",
-        _ => "small",
+        _ => NextDiagnostics.UnknownEnum("ImageScale", (int)value, "small"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.Visibility value) => value switch
@@ -565,7 +565,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.Visibility.Automatic => "automatic",
         global::Microsoft.SwiftUI.Next.Elements.Visibility.Visible => "visible",
         global::Microsoft.SwiftUI.Next.Elements.Visibility.Hidden => "hidden",
-        _ => "automatic",
+        _ => NextDiagnostics.UnknownEnum("Visibility", (int)value, "automatic"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.KeyboardType value) => value switch
@@ -582,7 +582,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.KeyboardType.Twitter => "twitter",
         global::Microsoft.SwiftUI.Next.Elements.KeyboardType.WebSearch => "webSearch",
         global::Microsoft.SwiftUI.Next.Elements.KeyboardType.AsciiCapableNumberPad => "asciiCapableNumberPad",
-        _ => "default",
+        _ => NextDiagnostics.UnknownEnum("KeyboardType", (int)value, "default"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement value) => value switch
@@ -591,7 +591,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement.NavigationBar => "navigationBar",
         global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement.TabBar => "tabBar",
         global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement.BottomBar => "bottomBar",
-        _ => "automatic",
+        _ => NextDiagnostics.UnknownEnum("ToolbarPlacement", (int)value, "automatic"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.ToolbarTitleDisplayMode value) => value switch
@@ -600,14 +600,14 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.ToolbarTitleDisplayMode.Inline => "inline",
         global::Microsoft.SwiftUI.Next.Elements.ToolbarTitleDisplayMode.Large => "large",
         global::Microsoft.SwiftUI.Next.Elements.ToolbarTitleDisplayMode.InlineLarge => "inlineLarge",
-        _ => "automatic",
+        _ => NextDiagnostics.UnknownEnum("ToolbarTitleDisplayMode", (int)value, "automatic"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.ColorScheme value) => value switch
     {
         global::Microsoft.SwiftUI.Next.Elements.ColorScheme.Light => "light",
         global::Microsoft.SwiftUI.Next.Elements.ColorScheme.Dark => "dark",
-        _ => "light",
+        _ => NextDiagnostics.UnknownEnum("ColorScheme", (int)value, "light"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.SafeAreaRegions value) => value switch
@@ -615,7 +615,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.SafeAreaRegions.All => "all",
         global::Microsoft.SwiftUI.Next.Elements.SafeAreaRegions.Container => "container",
         global::Microsoft.SwiftUI.Next.Elements.SafeAreaRegions.Keyboard => "keyboard",
-        _ => "all",
+        _ => NextDiagnostics.UnknownEnum("SafeAreaRegions", (int)value, "all"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.DynamicTypeSize value) => value switch
@@ -632,7 +632,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.DynamicTypeSize.Accessibility3 => "accessibility3",
         global::Microsoft.SwiftUI.Next.Elements.DynamicTypeSize.Accessibility4 => "accessibility4",
         global::Microsoft.SwiftUI.Next.Elements.DynamicTypeSize.Accessibility5 => "accessibility5",
-        _ => "large",
+        _ => NextDiagnostics.UnknownEnum("DynamicTypeSize", (int)value, "large"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.PrimitiveButtonStyle value) => value switch
@@ -642,7 +642,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.PrimitiveButtonStyle.Bordered => "bordered",
         global::Microsoft.SwiftUI.Next.Elements.PrimitiveButtonStyle.BorderedProminent => "borderedProminent",
         global::Microsoft.SwiftUI.Next.Elements.PrimitiveButtonStyle.Borderless => "borderless",
-        _ => "automatic",
+        _ => NextDiagnostics.UnknownEnum("PrimitiveButtonStyle", (int)value, "automatic"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.LabelStyle value) => value switch
@@ -651,7 +651,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.LabelStyle.IconOnly => "iconOnly",
         global::Microsoft.SwiftUI.Next.Elements.LabelStyle.TitleOnly => "titleOnly",
         global::Microsoft.SwiftUI.Next.Elements.LabelStyle.TitleAndIcon => "titleAndIcon",
-        _ => "automatic",
+        _ => NextDiagnostics.UnknownEnum("LabelStyle", (int)value, "automatic"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.ToggleStyle value) => value switch
@@ -660,7 +660,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.ToggleStyle.Switch => "switch",
         global::Microsoft.SwiftUI.Next.Elements.ToggleStyle.Button => "button",
         global::Microsoft.SwiftUI.Next.Elements.ToggleStyle.Checkbox => "checkbox",
-        _ => "automatic",
+        _ => NextDiagnostics.UnknownEnum("ToggleStyle", (int)value, "automatic"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.MenuStyle value) => value switch
@@ -668,7 +668,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.MenuStyle.Automatic => "automatic",
         global::Microsoft.SwiftUI.Next.Elements.MenuStyle.Button => "button",
         global::Microsoft.SwiftUI.Next.Elements.MenuStyle.BorderlessButton => "borderlessButton",
-        _ => "automatic",
+        _ => NextDiagnostics.UnknownEnum("MenuStyle", (int)value, "automatic"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.TextFieldStyle value) => value switch
@@ -676,7 +676,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.TextFieldStyle.Automatic => "automatic",
         global::Microsoft.SwiftUI.Next.Elements.TextFieldStyle.Plain => "plain",
         global::Microsoft.SwiftUI.Next.Elements.TextFieldStyle.RoundedBorder => "roundedBorder",
-        _ => "automatic",
+        _ => NextDiagnostics.UnknownEnum("TextFieldStyle", (int)value, "automatic"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.ListStyle value) => value switch
@@ -687,28 +687,28 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.ListStyle.Sidebar => "sidebar",
         global::Microsoft.SwiftUI.Next.Elements.ListStyle.InsetGrouped => "insetGrouped",
         global::Microsoft.SwiftUI.Next.Elements.ListStyle.Grouped => "grouped",
-        _ => "automatic",
+        _ => NextDiagnostics.UnknownEnum("ListStyle", (int)value, "automatic"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.CoordinateSpace value) => value switch
     {
         global::Microsoft.SwiftUI.Next.Elements.CoordinateSpace.Local => "local",
         global::Microsoft.SwiftUI.Next.Elements.CoordinateSpace.Global => "global",
-        _ => "local",
+        _ => NextDiagnostics.UnknownEnum("CoordinateSpace", (int)value, "local"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.HorizontalEdge value) => value switch
     {
         global::Microsoft.SwiftUI.Next.Elements.HorizontalEdge.Trailing => "trailing",
         global::Microsoft.SwiftUI.Next.Elements.HorizontalEdge.Leading => "leading",
-        _ => "trailing",
+        _ => NextDiagnostics.UnknownEnum("HorizontalEdge", (int)value, "trailing"),
     };
 
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.LayoutDirection value) => value switch
     {
         global::Microsoft.SwiftUI.Next.Elements.LayoutDirection.LeftToRight => "leftToRight",
         global::Microsoft.SwiftUI.Next.Elements.LayoutDirection.RightToLeft => "rightToLeft",
-        _ => "leftToRight",
+        _ => NextDiagnostics.UnknownEnum("LayoutDirection", (int)value, "leftToRight"),
     };
 
 }
