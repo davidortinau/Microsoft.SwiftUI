@@ -35,6 +35,22 @@ archive() {
         echo "Missing $1 framework in $run/$2.xcarchive" >&2
         exit 1
     fi
+    # An SPM archive leaves the Swift module out of the framework. Add the stable text interfaces so
+    # that a Swift extension can import MicrosoftSwiftUINext from the shipped framework (G8b).
+    local module
+    module="$(find "$run/DerivedData-$2" -path "*BuildProductsPath*" -type d \
+        -name MicrosoftSwiftUINext.swiftmodule -print -quit)"
+    if [[ -z "$module" ]]; then
+        echo "Missing $1 Swift module in $run/DerivedData-$2" >&2
+        exit 1
+    fi
+    local modules="$framework/Modules"
+    if [[ -d "$framework/Versions/A" ]]; then
+        modules="$framework/Versions/A/Modules"
+        ln -sfn Versions/Current/Modules "$framework/Modules"
+    fi
+    mkdir -p "$modules/MicrosoftSwiftUINext.swiftmodule"
+    cp "$module"/*.swiftinterface "$module"/*.swiftdoc "$modules/MicrosoftSwiftUINext.swiftmodule/"
     frameworks+=(-framework "$framework")
 }
 

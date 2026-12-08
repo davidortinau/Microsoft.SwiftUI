@@ -950,6 +950,32 @@
       ]
     },
     {
+      "name": "ExtensionView",
+      "doc": "A view kind that a Swift extension registers with NXTExtensionRegistry. Kind selects the registered renderer. Payload is extension-defined data, and the extension sends messages back through the message event. An unregistered kind shows a diagnostic view.",
+      "children": true,
+      "properties": [
+        {
+          "name": "kind",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "payload",
+          "type": "data",
+          "default": null
+        }
+      ],
+      "events": [
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "body": [
+        "NXTExtensionRegistry.render(NXTExtensionContext(model: model))"
+      ]
+    },
+    {
       "name": "Spacer",
       "body": [
         "Spacer()"

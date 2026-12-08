@@ -174,6 +174,14 @@ public static class Program
             GC.KeepAlive(p41);
             return;
         }
+        // -NextScreen p42: G8b Swift extension ABI (a kind registered by a separate Swift framework).
+        if (screen15 is "p42")
+        {
+            var p42 = new Parity42Screen();
+            NextApplication.Run(p42.Root);
+            GC.KeepAlive(p42);
+            return;
+        }
         // -NextScreen p40: the BaristaNotes .40 gaps (navigation titles, tab and map accessibility, map camera).
         if (screen15 is "p40")
         {

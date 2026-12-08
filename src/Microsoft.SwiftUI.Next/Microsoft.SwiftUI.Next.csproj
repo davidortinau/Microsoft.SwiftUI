@@ -20,6 +20,7 @@
   <ItemGroup>
     <ObjcBindingApiDefinition Include="Native/ApiDefinition.g.cs" />
     <ObjcBindingApiDefinition Include="Native/Layout.cs" />
+    <ObjcBindingApiDefinition Include="Native/Extensions.cs" />
     <NativeReference Include="$(NextNativeFramework)">
       <Kind>Framework</Kind>
       <Frameworks>SwiftUI MapKit</Frameworks>

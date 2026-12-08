@@ -909,6 +909,75 @@ interface NXTNativeView
 
 [BaseType(typeof(NXTNode))]
 [DisableDefaultCtor]
+interface NXTExtensionView
+{
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
+    [Export("kind")]
+    string Kind { get; set; }
+
+    [Export("payload")]
+    NSData Payload { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
+    [Export("setMessage:")]
+    void SetMessage(Action<string> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
 interface NXTSpacer
 {
     [Export("modifiers", ArgumentSemantic.Copy)]
@@ -4212,6 +4281,9 @@ interface NXTFactory
 
     [Static, Export("nativeViewWithKey:")]
     NXTNativeView NativeView(string key);
+
+    [Static, Export("extensionViewWithKey:")]
+    NXTExtensionView ExtensionView(string key);
 
     [Static, Export("spacerWithKey:")]
     NXTSpacer Spacer(string key);

@@ -1653,3 +1653,79 @@ func nextPlatformView(_ object: NSObject?) -> some View {
     if let view = object as? UIView { NextPlatformViewHost(view: view).id(ObjectIdentifier(view)) }
     #endif
 }
+
+// MARK: Swift extension ABI (G8b)
+
+/// A Swift extension provides its view kinds through this protocol. The app registers the
+/// provider by its Objective-C class name (C# `NextExtensions.Register`).
+@objc(NXTExtensionProvider)
+public protocol NXTExtensionProvider: NSObjectProtocol {
+    /// The `NXTExtensionRegistry.abiVersion` that the extension was built for, as a literal.
+    static var nextABIVersion: Int { get }
+    /// Registers the kinds with `NXTExtensionRegistry.register(kind:abiVersion:render:)`.
+    @MainActor static func registerKinds()
+}
+
+/// What an extension renderer receives for one `ExtensionView` node.
+@MainActor
+public struct NXTExtensionContext {
+    let model: NXTExtensionView
+
+    public init(model: NXTExtensionView) { self.model = model }
+
+    /// The node key. Use it as the accessibility identifier where one applies.
+    public var key: String { model.key }
+    public var kind: String { model.kind }
+    /// The extension-defined data that the app set.
+    public var payload: Data { model.payload }
+    public var children: [NXTNode] { model.children }
+    /// Renders a child node as the core renders it.
+    public func render(_ child: NXTNode) -> AnyView { nextRender(child) }
+    /// Sends a message to the app (the C# `Message` event).
+    public func send(_ message: String) { model.message?(message) }
+}
+
+/// The registry of extension view kinds. All members run on the main thread.
+@MainActor
+@objc(NXTExtensionRegistry)
+public final class NXTExtensionRegistry: NSObject {
+    /// Increase this when NXTExtensionContext or the provider protocol changes incompatibly.
+    /// An extension states the version it was built for as a literal, not by reading this value.
+    @objc nonisolated public static let abiVersion = 1
+
+    public typealias Renderer = @MainActor (NXTExtensionContext) -> AnyView
+    private static var renderers: [String: Renderer] = [:]
+
+    /// Registers a renderer for a kind. Returns false, and registers nothing, if the ABI version
+    /// is not `abiVersion`, the kind is empty, or the kind is already registered.
+    @discardableResult
+    public static func register(kind: String, abiVersion: Int, render: @escaping Renderer) -> Bool {
+        guard abiVersion == Self.abiVersion, !kind.isEmpty, renderers[kind] == nil else {
+            NSLog("SwiftUI Next: extension kind '%@' rejected (ABI %ld, core ABI %ld)", kind, abiVersion, Self.abiVersion)
+            return false
+        }
+        renderers[kind] = render
+        return true
+    }
+
+    /// Registers the kinds of the provider class with this Objective-C name.
+    /// Returns 0 on success, 1 if no provider class has the name, 2 if its ABI version is not `abiVersion`.
+    @objc(registerProviderNamed:)
+    public static func registerProvider(named name: String) -> Int {
+        guard let type = NSClassFromString(name), let provider = type as? NXTExtensionProvider.Type else { return 1 }
+        guard provider.nextABIVersion == abiVersion else { return 2 }
+        provider.registerKinds()
+        return 0
+    }
+
+    @objc(isRegisteredKind:)
+    public static func isRegistered(kind: String) -> Bool { renderers[kind] != nil }
+
+    static func render(_ context: NXTExtensionContext) -> AnyView {
+        if let renderer = renderers[context.kind] { return renderer(context) }
+        NSLog("SwiftUI Next: unregistered extension kind '%@'", context.kind)
+        return AnyView(Text(verbatim: "Unregistered extension kind: \(context.kind)")
+            .foregroundStyle(.red)
+            .accessibilityIdentifier(context.key))
+    }
+}

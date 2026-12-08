@@ -24,4 +24,15 @@
     <BundleResource Include="Resources/Fonts/*.ttf" LogicalName="Fonts/%(Filename)%(Extension)" Condition="'$(TargetFramework)' == 'net11.0-ios'" />
     <ProjectReference Include="../../src/Microsoft.SwiftUI.Next/Microsoft.SwiftUI.Next.csproj" />
   </ItemGroup>
+  <!-- G8b: the sample Swift extension (bash scripts/build-next-sample-extension.sh). The app links it
+       as a separate framework; it registers its kinds at run time (-NextScreen p42). -->
+  <PropertyGroup>
+    <NextSampleExtension>$(MSBuildProjectDirectory)/../../.build/swiftui-next/NextSampleExtension.xcframework</NextSampleExtension>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-ios' And Exists('$(NextSampleExtension)/Info.plist')">
+    <NativeReference Include="$(NextSampleExtension)">
+      <Kind>Framework</Kind>
+      <Frameworks>SwiftUI</Frameworks>
+    </NativeReference>
+  </ItemGroup>
 </Project>

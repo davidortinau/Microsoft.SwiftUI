@@ -220,6 +220,21 @@ public static class NextDefaults
     public static bool NativeViewDoubleTapEnabled => false;
     public static string NativeViewDoubleTapActionName => "";
     public static bool NativeViewHiddenInCompactWidth => false;
+    public static string ExtensionViewKind => "";
+    public static byte[] ExtensionViewPayload => System.Array.Empty<byte>();
+    public static string ExtensionViewAccessibilityText => "";
+    public static bool ExtensionViewAccessibilitySelected => false;
+    public static bool ExtensionViewAccessibilityHidden => false;
+    public static string ExtensionViewSpeechLanguage => "";
+    public static string ExtensionViewAnnouncement => "";
+    public static double ExtensionViewAnnouncementRequest => 0.0;
+    public static bool ExtensionViewSystemFont => false;
+    public static double ExtensionViewLayoutPriority => 0.0;
+    public static bool ExtensionViewFixedWidth => false;
+    public static bool ExtensionViewRowBackgroundHidden => false;
+    public static bool ExtensionViewDoubleTapEnabled => false;
+    public static string ExtensionViewDoubleTapActionName => "";
+    public static bool ExtensionViewHiddenInCompactWidth => false;
     public static string SpacerAccessibilityText => "";
     public static bool SpacerAccessibilitySelected => false;
     public static bool SpacerAccessibilityHidden => false;
@@ -3073,6 +3088,166 @@ public sealed class NativeView : Element
     internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
     {
         ((NXTNativeView)node).Modifiers = modifiers;
+        return true;
+    }
+
+}
+
+/// <summary>
+/// A view kind that a Swift extension registers with NXTExtensionRegistry. Kind selects the
+/// registered renderer. Payload is extension-defined data, and the extension sends messages back
+/// through the message event. An unregistered kind shows a diagnostic view.
+/// </summary>
+public sealed class ExtensionView : Element
+{
+    public ExtensionView(string key) : base(key) { }
+
+    public string Kind { get; init; } = NextDefaults.ExtensionViewKind;
+    public byte[] Payload { get; init; } = NextDefaults.ExtensionViewPayload;
+    public string AccessibilityText { get; init; } = NextDefaults.ExtensionViewAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ExtensionViewAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ExtensionViewAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ExtensionViewSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ExtensionViewAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ExtensionViewAnnouncementRequest;
+    public bool SystemFont { get; init; } = NextDefaults.ExtensionViewSystemFont;
+    public double LayoutPriority { get; init; } = NextDefaults.ExtensionViewLayoutPriority;
+    public bool FixedWidth { get; init; } = NextDefaults.ExtensionViewFixedWidth;
+    public bool RowBackgroundHidden { get; init; } = NextDefaults.ExtensionViewRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ExtensionViewDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ExtensionViewDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ExtensionViewHiddenInCompactWidth;
+    public System.Action<string>? Message { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.ExtensionView(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTExtensionView)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetMessage(value => Mounted.Invoke(target, current => ((ExtensionView)current.Element).Message?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((ExtensionView)current.Element).DoubleTapped?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTExtensionView)node;
+        var old = previous as ExtensionView;
+        if (old is null || old.Kind != Kind)
+        {
+            var sentKind = Kind;
+            native.Kind = sentKind;
+            NextDiagnostics.CountSet(sentKind);
+            changed.Add("kind");
+        }
+        if (old is null || !ReferenceEquals(old.Payload, Payload))
+        {
+            native.Payload = NSData.FromArray(Payload);
+            NextDiagnostics.CountSet(Payload);
+            changed.Add("payload");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
+            changed.Add("announcementRequest");
+        }
+        if (old is null || old.SystemFont != SystemFont)
+        {
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
+            changed.Add("systemFont");
+        }
+        if (old is null || old.LayoutPriority != LayoutPriority)
+        {
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
+            changed.Add("layoutPriority");
+        }
+        if (old is null || old.FixedWidth != FixedWidth)
+        {
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
+            changed.Add("fixedWidth");
+        }
+        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
+        {
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
+            changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
+            changed.Add("doubleTapActionName");
+        }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
+            changed.Add("hiddenInCompactWidth");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTExtensionView)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTExtensionView)node).Modifiers = modifiers;
         return true;
     }
 
