@@ -167,9 +167,28 @@ def load_schema(path):
                      # A record can hold another record (for example MapCameraUpdateContext.camera) or an Apple
                      # value type. The default is a new record or the zero value.
                      or view in records and default is None
-                     and (kind in STRUCTS or kind in record_names and kind != name))
+                     and (kind in STRUCTS or kind in record_names))
             if not valid:
                 raise ValueError(f"{name}.{prop_name} has an invalid type or default")
+    # A nested record default is a new instance, so a record cycle (A holds B, B holds A) never ends.
+    nested = {record["name"]: [prop["type"] for prop in record.get("properties", []) if prop["type"] in record_names]
+              for record in records}
+    done, path = set(), []
+
+    def visit(record_name):
+        if record_name in path:
+            cycle = path[path.index(record_name):] + [record_name]
+            raise ValueError("Record cycle: " + " -> ".join(cycle))
+        if record_name in done:
+            return
+        path.append(record_name)
+        for child in nested[record_name]:
+            visit(child)
+        path.pop()
+        done.add(record_name)
+
+    for record_name in sorted(nested):
+        visit(record_name)
     # Each view also makes a Swift struct NXT<name>View, so a view named <name>View would collide with it.
     view_names = {view["name"] for view in schema["views"]}
     for name in sorted(view_names):

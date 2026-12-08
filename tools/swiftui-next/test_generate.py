@@ -251,6 +251,13 @@ class GeneratorTests(unittest.TestCase):
         # A record cannot hold itself, and value types and records are for records only.
         schema["records"][0]["properties"].append({"name": "self", "type": "Cam", "default": None})
         self.assertNotEqual(self.run_generator(schema).returncode, 0)
+        result = self.run_generator(schema)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Record cycle: Cam -> Cam", result.stderr)
+        schema["records"][0]["properties"][-1] = {"name": "back", "type": "Context", "default": None}
+        result = self.run_generator(schema)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Record cycle: Cam -> Context -> Cam", result.stderr)
         schema["records"][0]["properties"].pop()
         schema["views"][0]["properties"] = [{"name": "rect", "type": "MKMapRect", "default": None}]
         self.assertNotEqual(self.run_generator(schema).returncode, 0)
