@@ -22,10 +22,8 @@ public sealed class NextTypingAnalyzer : DiagnosticAnalyzer
         "'.{0}' styles {1}; '{2}' is not one of them and cannot contain one",
         Category, DiagnosticSeverity.Error, isEnabledByDefault: true);
 
-    public static readonly DiagnosticDescriptor ModifierOnComponentHost = new(
-        "NEXT1002", "A ComponentHost has no native modifiers",
-        "'.{0}' on a ComponentHost is not applied; apply it to a view inside the component",
-        Category, DiagnosticSeverity.Error, isEnabledByDefault: true);
+    // NEXT1002 (native modifier on a ComponentHost) is retired: the runtime applies the modifiers to the
+    // component (Microsoft.SwiftUI 2153b22), as SwiftUI does for a custom View.
 
     public static readonly DiagnosticDescriptor WrongChildKind = new(
         "NEXT1003", "Child of the wrong kind",
@@ -42,9 +40,22 @@ public sealed class NextTypingAnalyzer : DiagnosticAnalyzer
     {
         ["ListStyle"] = ["List", "Form"],
         ["TextFieldStyle"] = ["TextField", "SecureField"],
+        // Native views that are a SwiftUI Button: NXTButtonView, NXTMenuView, NXTPhotosPickerView (its
+        // nextButtonStyle default keeps the environment style), and NXTToggleView with toggleStyle(.button).
+        ["ButtonStyle"] = ["Button", "Menu", "PhotosPicker", "Toggle"],
+        // Native views that draw a SwiftUI Label: NXTButtonView (SystemImage), NXTMenuView, NXTPhotosPickerView.
+        // Toggle and Picker draw a Text label, so a label style has no effect on them.
+        ["LabelStyle"] = ["Button", "Menu", "PhotosPicker"],
     };
 
-    // Native modifier classes. EnvironmentModifiers are C#-only and are valid on a ComponentHost.
+    // Kinds whose content the analyzer cannot see: a component body, the label views of a custom button
+    // style, and a native view. Any style can reach a view inside them.
+    private static readonly HashSet<string> OpaqueKinds = ["ComponentHost", "ButtonStyleLabel", "NativeView"];
+
+    // (style, kind) pairs with no diagnostic because an effect is not ruled out: a menu Picker presents
+    // through a system button, and Map content is owned by the Map package.
+    private static readonly HashSet<(string, string)> NotRuledOut = [("ButtonStyle", "Picker"), ("ButtonStyle", "Map")];
+
     private static readonly HashSet<string> NativeModifierClasses = ["ElementModifiers", "ButtonStyleModifiers"];
 
     // Container -> (child kind, leading children of any kind). Schema: Tabs keeps
@@ -75,7 +86,7 @@ public sealed class NextTypingAnalyzer : DiagnosticAnalyzer
     };
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } =
-        [StyleOnLeaf, ModifierOnComponentHost, WrongChildKind, UnknownValue];
+        [StyleOnLeaf, WrongChildKind, UnknownValue];
 
     public override void Initialize(AnalysisContext context)
     {
@@ -103,17 +114,13 @@ public sealed class NextTypingAnalyzer : DiagnosticAnalyzer
         if (StaticType(invocation.Arguments[0].Value) is not INamedTypeSymbol receiver || !IsNextElement(receiver, element))
             return;
 
-        if (receiver.Name == "ComponentHost")
-        {
-            context.ReportDiagnostic(Diagnostic.Create(ModifierOnComponentHost, invocation.Syntax.GetLocation(), method.Name));
-            return;
-        }
         // An abstract static type (for example Element from a helper or a ternary) does not tell the kind.
         if (StyleTargets.TryGetValue(method.Name, out var targets) && !receiver.IsAbstract && !targets.Contains(receiver.Name)
+            && !OpaqueKinds.Contains(receiver.Name) && !NotRuledOut.Contains((method.Name, receiver.Name))
             && !CanContainElements(receiver, element))
         {
             context.ReportDiagnostic(Diagnostic.Create(StyleOnLeaf, invocation.Syntax.GetLocation(),
-                method.Name, string.Join(" and ", targets), receiver.Name));
+                method.Name, string.Join(", ", targets), receiver.Name));
         }
     }
 
@@ -144,12 +151,32 @@ public sealed class NextTypingAnalyzer : DiagnosticAnalyzer
             return;
         }
 
-        if (ClosedValues.TryGetValue((type.Name, property.Name), out var values)
-            && assignment.Value.ConstantValue is { HasValue: true, Value: string text } && !values.Contains(text))
+        if (ClosedValues.TryGetValue((type.Name, property.Name), out var values))
         {
-            context.ReportDiagnostic(Diagnostic.Create(UnknownValue, assignment.Value.Syntax.GetLocation(), text,
-                type.Name, property.Name, string.Join(", ", values.Select(v => v.Length == 0 ? "\"\"" : v))));
+            foreach (var (text, at) in ConstantStrings(assignment.Value))
+            {
+                if (!values.Contains(text))
+                    context.ReportDiagnostic(Diagnostic.Create(UnknownValue, at.Syntax.GetLocation(), text,
+                        type.Name, property.Name, string.Join(", ", values.Select(v => v.Length == 0 ? "\"\"" : v))));
+            }
         }
+    }
+
+    // The constant strings that a value can take: the value itself, or each constant branch of a
+    // conditional, a ?? or a switch expression. Other values are not known at compile time.
+    private static IEnumerable<(string Text, IOperation At)> ConstantStrings(IOperation value)
+    {
+        value = Unwrap(value);
+        if (value.ConstantValue is { HasValue: true, Value: string text })
+            return [(text, value)];
+        return value switch
+        {
+            IConditionalOperation { WhenFalse: { } whenFalse } conditional =>
+                ConstantStrings(conditional.WhenTrue).Concat(ConstantStrings(whenFalse)),
+            ICoalesceOperation coalesce => ConstantStrings(coalesce.Value).Concat(ConstantStrings(coalesce.WhenNull)),
+            ISwitchExpressionOperation switchExpression => switchExpression.Arms.SelectMany(arm => ConstantStrings(arm.Value)),
+            _ => [],
+        };
     }
 
     // The elements of an array or collection expression; null for a spread or a non-literal value.
