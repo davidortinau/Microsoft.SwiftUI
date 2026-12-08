@@ -9,8 +9,10 @@ NextApplication.Run<Component>(() => System.Environment.GetEnvironmentVariable("
     "toolbar" => new ToolbarProbe(),
     "trailing" => new TrailingToolbarProbe(),
     "roles" => new ButtonRoleProbe(),
+    "rolestyle" => new ButtonRoleProbe(),
     "editor" => new EditorProbe(),
     "gradient" => new GradientProbe(),
+    "press" or "sheet" or "transition" => new RuntimeApiProbe(),
     _ => new AnimationProbe()
 });
 

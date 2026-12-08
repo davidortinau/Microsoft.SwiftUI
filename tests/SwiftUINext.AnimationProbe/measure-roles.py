@@ -8,7 +8,7 @@ attachments = [
     a for test in json.loads((root / "manifest.json").read_text())
     for a in test["attachments"]
 ]
-for state in ("initial", "Close", "Confirm"):
+for state in ("initial", "Close", "Confirm", "style"):
     images = []
     for kind in ("plain", "next"):
         attachment, = [

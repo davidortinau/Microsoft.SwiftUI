@@ -94,6 +94,7 @@ The existing `Toolbar` container retains its item-only API.
 `Button.Role` also accepts `"close"` and `"confirm"` on iOS/macOS 26 or later.
 These map to SwiftUI's roles; actions remain app-owned. Use on an older OS
 fails immediately, rather than silently dropping the role.
+Custom `ButtonStyle` configurations preserve both roles.
 
 `TextEditor` applies its accessibility label and identifier to the editable
 control before its hidden placeholder overlay. An empty editor exposes one

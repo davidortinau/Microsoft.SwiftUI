@@ -1565,7 +1565,7 @@ struct NextButtonStyleLabel: View {
 
 /// The host of a C# ButtonStyle. C# builds the body for each state before the render, so no C# code runs
 /// in makeBody. SwiftUI calls makeBody, and the host shows the body for configuration.role, isPressed and
-/// isEnabled: for each role (none, destructive, cancel) [normal, pressed, disabled, disabled and pressed].
+/// isEnabled: for each role (none, destructive, cancel, close, confirm) [normal, pressed, disabled, disabled and pressed].
 struct NextButtonStyle: ButtonStyle {
     let bodies: [NXTNode]
 
@@ -1575,7 +1575,12 @@ struct NextButtonStyle: ButtonStyle {
         switch configuration.role {
         case .some(.destructive): role = 1
         case .some(.cancel): role = 2
-        default: role = 0
+        default:
+            if #available(iOS 26.0, macOS 26.0, *) {
+                role = configuration.role == .close ? 3 : configuration.role == .confirm ? 4 : 0
+            } else {
+                role = 0
+            }
         }
         return NextButtonStyleBody(label: AnyView(configuration.label), isPressed: configuration.isPressed, role: role, bodies: bodies)
     }

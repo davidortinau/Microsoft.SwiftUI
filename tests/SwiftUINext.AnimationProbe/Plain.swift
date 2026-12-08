@@ -11,10 +11,15 @@ import SwiftUI
                 TrailingToolbarPlain()
             } else if ProcessInfo.processInfo.environment["GAP_MODE"] == "roles" {
                 if #available(iOS 26.0, *) { ButtonRolePlain() }
+            } else if ProcessInfo.processInfo.environment["GAP_MODE"] == "rolestyle" {
+                if #available(iOS 26.0, *) { ButtonRolePlain.RoleStylePlain() }
             } else if ProcessInfo.processInfo.environment["GAP_MODE"] == "editor" {
                 EditorPlain()
             } else if ProcessInfo.processInfo.environment["GAP_MODE"] == "gradient" {
                 GradientPlain()
+            } else if let mode = ProcessInfo.processInfo.environment["GAP_MODE"],
+                      ["press", "sheet", "transition"].contains(mode) {
+                RuntimeApiPlain(mode: mode)
             } else {
                 Probe()
             }
