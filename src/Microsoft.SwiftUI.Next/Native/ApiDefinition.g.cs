@@ -4345,6 +4345,9 @@ interface NXTFactory
     [Static, Export("modLabelStyleWithStyle:")]
     NXTModifier ModLabelStyle(string style);
 
+    [Static, Export("modToggleStyleWithStyle:")]
+    NXTModifier ModToggleStyle(string style);
+
     [Static, Export("modTextFieldStyleWithStyle:")]
     NXTModifier ModTextFieldStyle(string style);
 

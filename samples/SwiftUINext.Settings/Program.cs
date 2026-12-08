@@ -15,6 +15,8 @@ public static class Program
 #if __MACOS__
         if (MacSplitProbe.TryRun())
             return;
+        if (MacToggleProbe.TryRun())
+            return;
         if (G8SelfCheck.TryRun())
             return;
         if (G1MacDriver.TryRun())

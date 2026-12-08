@@ -3856,6 +3856,29 @@
       ]
     },
     {
+      "name": "ToggleStyle",
+      "doc": "The built-in SwiftUI toggle styles (the static members of ToggleStyle): .automatic, .switch, .button, and .checkbox (macOS only; other systems use .automatic).",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "switch",
+          "swift": ".switch"
+        },
+        {
+          "name": "button",
+          "swift": ".button"
+        },
+        {
+          "name": "checkbox",
+          "swift": ".checkbox",
+          "platform": "macOS"
+        }
+      ]
+    },
+    {
       "name": "TextFieldStyle",
       "doc": "The built-in SwiftUI text field styles (the static members of TextFieldStyle): .automatic, .plain, .roundedBorder.",
       "cases": [
@@ -4750,6 +4773,18 @@
         }
       ],
       "body": "content.labelStyle($style)"
+    },
+    {
+      "name": "toggleStyle",
+      "swift": "toggleStyle(_ style: some ToggleStyle)",
+      "doc": "Sets the style of the toggles in the view to a built-in SwiftUI style.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "ToggleStyle"
+        }
+      ],
+      "body": "content.toggleStyle($style)"
     },
     {
       "name": "textFieldStyle",

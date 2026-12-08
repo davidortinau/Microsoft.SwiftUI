@@ -287,7 +287,8 @@ class GeneratorTests(unittest.TestCase):
                   "cases": [{"name": "center", "swift": ".center"}, {"name": "leading", "swift": ".leading"}]},
                  {"name": "PrimitiveButtonStyle", "doc": "Styles.",
                   "cases": [{"name": "automatic", "swift": ".automatic"}, {"name": "plain", "swift": ".plain"},
-                            {"name": "insetGrouped", "swift": ".insetGrouped", "platform": "iOS"}]}]
+                            {"name": "insetGrouped", "swift": ".insetGrouped", "platform": "iOS"},
+                            {"name": "checkbox", "swift": ".checkbox", "platform": "macOS"}]}]
         modifiers = [
             {"name": "padding", "variant": "Length", "swift": "padding(_ length: CGFloat)", "doc": "Pads.",
              "arguments": [{"name": "length", "type": "double"}], "body": "content.padding(length)"},
@@ -318,6 +319,7 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn("default: return AnyView(content.buttonStyle(.automatic))", swift)
         # An iOS-only style case compiles only on iOS; macOS uses the default case.
         self.assertIn('#if os(iOS)\n        case "insetGrouped": return AnyView(content.buttonStyle(.insetGrouped))\n        #endif', swift)
+        self.assertIn('#if os(macOS)\n        case "checkbox": return AnyView(content.buttonStyle(.checkbox))\n        #endif', swift)
         self.assertIn("    override init() {", swift)
         self.assertIn("@objc(modBackgroundWithStyle:shape:)", swift)
         self.assertIn("@objc(modHidden)", swift)

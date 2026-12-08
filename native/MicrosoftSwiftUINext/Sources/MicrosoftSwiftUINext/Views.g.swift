@@ -4735,6 +4735,8 @@ public final class NXTFactory: NSObject {
     public static func modControlSize(controlSize: String) -> NXTModifier { NXTModControlSize(controlSize: controlSize) }
     @objc(modLabelStyleWithStyle:)
     public static func modLabelStyle(style: String) -> NXTModifier { NXTModLabelStyle(style: style) }
+    @objc(modToggleStyleWithStyle:)
+    public static func modToggleStyle(style: String) -> NXTModifier { NXTModToggleStyle(style: style) }
     @objc(modTextFieldStyleWithStyle:)
     public static func modTextFieldStyle(style: String) -> NXTModifier { NXTModTextFieldStyle(style: style) }
     @objc(modNavigationTitleWithTitle:)
@@ -5859,6 +5861,25 @@ final class NXTModLabelStyle: NXTModifier {
         case "titleOnly": return AnyView(content.labelStyle(.titleOnly))
         case "titleAndIcon": return AnyView(content.labelStyle(.titleAndIcon))
         default: return AnyView(content.labelStyle(.automatic))
+        }
+    }
+}
+
+final class NXTModToggleStyle: NXTModifier {
+    let style: String
+    init(style: String) {
+        self.style = style
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        switch self.style {
+        case "switch": return AnyView(content.toggleStyle(.switch))
+        case "button": return AnyView(content.toggleStyle(.button))
+        #if os(macOS)
+        case "checkbox": return AnyView(content.toggleStyle(.checkbox))
+        #endif
+        default: return AnyView(content.toggleStyle(.automatic))
         }
     }
 }

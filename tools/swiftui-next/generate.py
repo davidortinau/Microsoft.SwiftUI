@@ -860,10 +860,11 @@ def load_modifiers(schema, views, records):
                     or not IDENTIFIER.fullmatch(case["name"]) or not case["name"][0].islower()
                     or case["name"] in seen or not isinstance(case.get("swift"), str) or not case["swift"].strip()):
                 raise ValueError(f"Invalid or duplicate case in enum {name}")
-            # A case that exists only on iOS (for example ToolbarTitleDisplayMode.large) is compiled
-            # only for iOS. On other systems the value uses the first case, which must be portable.
-            if case.get("platform", "iOS") != "iOS" or ("platform" in case and case is cases[0]):
-                raise ValueError(f"Enum {name}.{case['name']}: platform must be \"iOS\" and not on the first case")
+            # A case that exists on one system only (for example ToolbarTitleDisplayMode.large on iOS or
+            # ToggleStyle.checkbox on macOS) is compiled only for that system. On other systems the value
+            # uses the first case, which must be portable.
+            if case.get("platform", "iOS") not in ("iOS", "macOS") or ("platform" in case and case is cases[0]):
+                raise ValueError(f"Enum {name}.{case['name']}: platform must be \"iOS\" or \"macOS\" and not on the first case")
             seen.add(case["name"])
         enum_map[name] = enum
     for view in views:
@@ -962,7 +963,7 @@ def swift_modifier_source(enum_map, modifiers):
         lines += [f"func nextEnum{name}(_ value: String) -> {enum['swiftType']} {{", "    switch value {"]
         for case in enum["cases"]:
             entry = f'    case {swift_string(case["name"])}: return {case["swift"]}'
-            lines += ["    #if os(iOS)", entry, "    #endif"] if case.get("platform") else [entry]
+            lines += [f"    #if os({case['platform']})", entry, "    #endif"] if case.get("platform") else [entry]
         lines += [f'    default: return {enum["cases"][0]["swift"]}', "    }", "}", ""]
     for modifier in modifiers:
         cls = "NXTMod" + modifier_class(modifier)
@@ -1006,8 +1007,8 @@ def swift_modifier_source(enum_map, modifiers):
             lines.append(f"        switch self.{arg} {{")
             for case in enum["cases"][1:]:
                 entry = f'        case {swift_string(case["name"])}: return AnyView({body.replace("$" + arg, case["swift"])})'
-                # An iOS-only style (for example ListStyle.insetGrouped) uses the first case on macOS.
-                lines += ["        #if os(iOS)", entry, "        #endif"] if case.get("platform") else [entry]
+                # A style for one system only (for example ListStyle.insetGrouped) uses the first case elsewhere.
+                lines += [f"        #if os({case['platform']})", entry, "        #endif"] if case.get("platform") else [entry]
             lines.append(f'        default: return AnyView({body.replace("$" + arg, enum["cases"][0]["swift"])})')
             lines.append("        }")
         else:

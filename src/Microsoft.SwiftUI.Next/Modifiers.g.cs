@@ -351,6 +351,22 @@ public enum LabelStyle
 }
 
 /// <summary>
+/// The built-in SwiftUI toggle styles (the static members of ToggleStyle): .automatic, .switch,
+/// .button, and .checkbox (macOS only; other systems use .automatic).
+/// </summary>
+public enum ToggleStyle
+{
+    /// <summary>SwiftUI <c>.automatic</c>.</summary>
+    Automatic,
+    /// <summary>SwiftUI <c>.switch</c>.</summary>
+    Switch,
+    /// <summary>SwiftUI <c>.button</c>.</summary>
+    Button,
+    /// <summary>SwiftUI <c>.checkbox</c>.</summary>
+    Checkbox,
+}
+
+/// <summary>
 /// The built-in SwiftUI text field styles (the static members of TextFieldStyle): .automatic,
 /// .plain, .roundedBorder.
 /// </summary>
@@ -617,6 +633,15 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.LabelStyle.IconOnly => "iconOnly",
         global::Microsoft.SwiftUI.Next.Elements.LabelStyle.TitleOnly => "titleOnly",
         global::Microsoft.SwiftUI.Next.Elements.LabelStyle.TitleAndIcon => "titleAndIcon",
+        _ => "automatic",
+    };
+
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.ToggleStyle value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.ToggleStyle.Automatic => "automatic",
+        global::Microsoft.SwiftUI.Next.Elements.ToggleStyle.Switch => "switch",
+        global::Microsoft.SwiftUI.Next.Elements.ToggleStyle.Button => "button",
+        global::Microsoft.SwiftUI.Next.Elements.ToggleStyle.Checkbox => "checkbox",
         _ => "automatic",
     };
 
@@ -946,6 +971,11 @@ internal sealed record ControlSizeModifier(global::Microsoft.SwiftUI.Next.Elemen
 internal sealed record LabelStyleModifier(global::Microsoft.SwiftUI.Next.Elements.LabelStyle Style) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModLabelStyle(Style.Spec());
+}
+
+internal sealed record ToggleStyleModifier(global::Microsoft.SwiftUI.Next.Elements.ToggleStyle Style) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModToggleStyle(Style.Spec());
 }
 
 internal sealed record TextFieldStyleModifier(global::Microsoft.SwiftUI.Next.Elements.TextFieldStyle Style) : Modifier
@@ -1689,6 +1719,17 @@ public static class ElementModifiers
     public static T LabelStyle<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.LabelStyle style) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
         return (T)element.WithModifier(new LabelStyleModifier(style));
+    }
+
+    /// <summary>
+    /// Sets the style of the toggles in the view to a built-in SwiftUI style.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: toggleStyle(_ style: some ToggleStyle).
+    /// </remarks>
+    public static T ToggleStyle<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.ToggleStyle style) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new ToggleStyleModifier(style));
     }
 
     /// <summary>
