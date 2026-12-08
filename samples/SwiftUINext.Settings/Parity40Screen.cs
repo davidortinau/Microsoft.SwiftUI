@@ -13,6 +13,8 @@ internal sealed class Parity40Screen : Component
     private int _pinSet;
     private string _position = "automatic";
     private string _camera = "none";
+    private bool _ignorePosition;
+    private string _formTitle = "";
 
     private static readonly MapPin[][] PinSets =
     [
@@ -61,6 +63,7 @@ internal sealed class Parity40Screen : Component
                                     new Button("p40.pins") { Title = "Other pins", Action = () => _pinSet = 1 - _pinSet },
                                     new Button("p40.region") { Title = "Region", Action = () => _position = "region" },
                                     new Button("p40.auto") { Title = "Auto", Action = () => _position = "automatic" },
+                                    new Button("p40.ignore") { Title = "Ignore", Action = () => _ignorePosition = true },
                                 ],
                             },
                             new Text("p40.cam") { Value = _camera },
@@ -69,7 +72,7 @@ internal sealed class Parity40Screen : Component
                             {
                                 Pins = PinSets[_pinSet],
                                 Position = _position,
-                                PositionChanged = value => _position = value,
+                                PositionChanged = value => { if (!_ignorePosition) _position = value; },
                                 CenterLatitude = 51.5, CenterLongitude = -0.12, LatitudeSpan = 2, LongitudeSpan = 2,
                                 CameraChanged = c => _camera = $"{c.Latitude:0.0},{c.Longitude:0.0}",
                                 Height = 400,
@@ -87,7 +90,11 @@ internal sealed class Parity40Screen : Component
         [
             new Section("p40.s0") { Children = [new Text("p40.body") { Value = "root" }] },
             new Section("p40.s1") { Children = [new Button("p40.push") { Title = "Push", Action = () => _pushed = true }] },
+            // A title change must keep the Form's scroll position (one structural identity).
+            new Section("p40.s2") { Children = [.. Enumerable.Range(0, 30).Select(i => (Element)new Text("p40.row" + i) { Value = "row " + i })] },
+            new Section("p40.s3") { Children = [new Button("p40.title") { Title = "Toggle title", Action = () => _formTitle = _formTitle.Length == 0 ? "Renamed" : "" }] },
         ],
+        Title = _formTitle,
     }.NavigationTitle("Beans");
 
     private static Element Detail() => new Form("native.p40.detail")

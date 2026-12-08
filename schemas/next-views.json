@@ -470,7 +470,7 @@
           "type": "string",
           "default": "region",
           "controlled": true,
-          "doc": "The camera position kind, like a SwiftUI Binding<MapCameraPosition>: \"automatic\" fits the pins and refits when they change; \"region\" shows the center and span. A user pan or zoom sets \"user\" and sends PositionChanged. Set \"automatic\" or \"region\" again to move the camera back."
+          "doc": "The camera position kind, like a SwiftUI Binding<MapCameraPosition>: \"automatic\" fits the pins and refits when they change; \"region\" shows the center and span. A user pan or zoom sets \"user\" and sends PositionChanged. Set \"automatic\" or \"region\" again to move the camera back. If the app ignores PositionChanged, the value stays \"automatic\" and new pins refit the camera, as with a Binding that ignores writes. With \"region\", a change of the center or span moves the camera only when Position or ResetToken changes."
         },
         {
           "name": "centerLatitude",
@@ -619,7 +619,11 @@
         "        }",
         "        .clipped()",
         "        .onAppear { project(proxy) }",
-        "        .onChange(of: model.pins) { project(proxy) }",
+        "        .onChange(of: model.pins) {",
+        "            project(proxy)",
+        "            // A Binding that ignores writes keeps .automatic, so SwiftUI refits new content after a user pan.",
+        "            if model.position == \"automatic\" && position.positionedByUser { position = .automatic }",
+        "        }",
         "        .onChange(of: geometry.size) { project(proxy) }",
         "        .onChange(of: model.resetToken) { position = Self.cameraPosition(for: model) ?? .region(Self.initialRegion(for: model)) }",
         "        .onChange(of: model.position) { if let value = Self.cameraPosition(for: model) { position = value } }",
@@ -1119,7 +1123,7 @@
         "            Text(\"Navigation has no root\")",
         "        }",
         "    }",
-        "    .nextIf(!model.title.isEmpty) { $0.navigationTitle(model.title) }",
+        "    .nextNavigationTitle(model.title)",
         "    .navigationDestination(isPresented: Binding(",
         "        get: { model.destination != nil },",
         "        set: { if !$0 && model.destination != nil { model.destination = nil; model.dismissed?(\"back\") } }",
@@ -1173,7 +1177,7 @@
         "    }",
         "    .environment(\\.nextScrollTo, NextScrollAction { id in proxy.scrollTo(id, anchor: .bottom) })",
         "}",
-        ".nextIf(!model.title.isEmpty) { $0.navigationTitle(model.title) }",
+        ".nextNavigationTitle(model.title)",
         ".accessibilityIdentifier(model.key)",
         ".nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))",
         ".environment(\\.nextRowBackground, rowColor)",
@@ -2582,7 +2586,7 @@
         "    .nextScrollTarget(model.scrollTarget, request: model.scrollRequest, anchor: model.scrollAnchor, animated: model.scrollAnimated, proxy: proxy)",
         "}",
         ".background(palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .clear)",
-        ".nextIf(!model.title.isEmpty) { $0.navigationTitle(model.title) }",
+        ".nextNavigationTitle(model.title)",
         ".accessibilityIdentifier(model.key)",
         ".nextPage(model, title: model.title)"
       ]

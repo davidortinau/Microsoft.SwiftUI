@@ -56,6 +56,7 @@ struct Root: View {
         case "tabpush": if #available(iOS 26.0, *) { TabPushProbe() }
         case let m where m.hasPrefix("formtap-"): FormTapProbe(variant: String(m.dropFirst(8)))
         case "mapauto": MapAutoProbe()
+        case "mapauto-ignore": MapAutoProbe(ignoreWrites: true)
         case let m where m.hasPrefix("navtitle-"): NavTitleProbe(variant: String(m.dropFirst(9)))
         default: rowTap
         }
@@ -1083,7 +1084,15 @@ struct NavTitleProbe: View {
     }
     private func inner(_ name: String, title: String) -> some View {
         let empty = variant == "nested" || variant == "innerempty"
-        return form(name).nextProbeIf(empty) { $0.navigationTitle("") }.navigationTitle(title)
+        // bg: the title only on a clear background view. bgouter: "Model" on the background and the
+        // title outside, as Next applies Form.Title under the app's modifiers.
+        if variant == "bg" {
+            return AnyView(form(name).background { Color.clear.navigationTitle(title) })
+        }
+        if variant == "bgouter" {
+            return AnyView(form(name).background { Color.clear.navigationTitle("Model") }.navigationTitle(title))
+        }
+        return AnyView(form(name).nextProbeIf(empty) { $0.navigationTitle("") }.navigationTitle(title))
     }
     var body: some View {
         let outer = variant == "nested" || variant == "outerempty"

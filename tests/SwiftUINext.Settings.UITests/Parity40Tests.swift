@@ -93,4 +93,52 @@ final class Parity40Tests: XCTestCase {
         XCTAssertEqual(center(userPins).0, center(user).0, accuracy: 0.2, userPins)
         XCTAssertEqual(center(userPins).1, center(user).1, accuracy: 0.2, userPins)
     }
+
+    // The app ignores PositionChanged (PlainProbeTests.test33MapAutoIgnoredWrites): the user pan stays,
+    // the model stays "automatic", and new pins refit the camera.
+    func test4MapIgnoredPositionChanged() {
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p40"])
+        XCTAssertTrue(app.staticTexts["p40.body"].waitForExistence(timeout: 15))
+        app.tabBars.buttons["Map"].tap()
+        XCTAssertTrue(app.buttons["p40.ignore"].waitForExistence(timeout: 10))
+        let start = cam(app, after: "none")
+        app.buttons["p40.ignore"].tap()
+        var last = app.staticTexts["p40.cam"].label
+        app.otherElements["p40.map"].firstMatch.swipeLeft()
+        let user = cam(app, after: last)
+        Thread.sleep(forTimeInterval: 3)
+        let later = app.staticTexts["p40.cam"].label + " " + app.staticTexts["p40.pos"].label
+        last = app.staticTexts["p40.cam"].label
+        app.buttons["p40.pins"].tap()
+        let pins = cam(app, after: last)
+        print("NEXT_IGN start=\(start) user=\(user) later=\(later) pins=\(pins)")
+        XCTAssertNotEqual(user.split(separator: " ")[0], start.split(separator: " ")[0], user)
+        XCTAssertEqual(later.split(separator: " ")[0], user.split(separator: " ")[0], "snapped back: \(later)")
+        XCTAssertTrue(later.hasSuffix("position=automatic"), later)
+        XCTAssertTrue(pins.hasPrefix("5.0,39.2") || pins.hasPrefix("4."), "no refit: \(pins)")
+    }
+
+    // A Form.Title change keeps the Form's identity: the scroll position stays (plain test34: a background title).
+    func test5TitleChangeKeepsScroll() {
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p40"])
+        XCTAssertTrue(app.staticTexts["p40.body"].waitForExistence(timeout: 15))
+        let button = app.buttons["p40.title"]
+        for _ in 0..<8 where !button.isHittable { app.swipeUp() }
+        XCTAssertTrue(button.isHittable)
+        Thread.sleep(forTimeInterval: 1)
+        let before = button.frame
+        button.tap()
+        Thread.sleep(forTimeInterval: 1.5)
+        let bars1 = app.navigationBars.allElementsBoundByIndex.map(\.identifier)
+        let after = button.frame
+        button.tap()
+        Thread.sleep(forTimeInterval: 1.5)
+        let bars2 = app.navigationBars.allElementsBoundByIndex.map(\.identifier)
+        let after2 = button.frame
+        print("NEXT_TITLE before=\(before) after=\(after) bars=\(bars1) after2=\(after2) bars2=\(bars2)")
+        shot("next-p40-title")
+        XCTAssertEqual(bars1, ["Renamed"]); XCTAssertEqual(bars2, ["Beans"])
+        XCTAssertTrue(button.isHittable, "scroll reset: \(after2)")
+        XCTAssertEqual(after.minY, before.minY, accuracy: 60)
+    }
 }

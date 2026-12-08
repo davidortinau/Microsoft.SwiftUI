@@ -240,7 +240,11 @@ private struct NXTMapView: View {
                 }
                 .clipped()
                 .onAppear { project(proxy) }
-                .onChange(of: model.pins) { project(proxy) }
+                .onChange(of: model.pins) {
+                    project(proxy)
+                    // A Binding that ignores writes keeps .automatic, so SwiftUI refits new content after a user pan.
+                    if model.position == "automatic" && position.positionedByUser { position = .automatic }
+                }
                 .onChange(of: geometry.size) { project(proxy) }
                 .onChange(of: model.resetToken) { position = Self.cameraPosition(for: model) ?? .region(Self.initialRegion(for: model)) }
                 .onChange(of: model.position) { if let value = Self.cameraPosition(for: model) { position = value } }
@@ -1264,7 +1268,7 @@ private struct NXTNavigationView: View {
                     Text("Navigation has no root")
                 }
             }
-            .nextIf(!model.title.isEmpty) { $0.navigationTitle(model.title) }
+            .nextNavigationTitle(model.title)
             .navigationDestination(isPresented: Binding(
                 get: { model.destination != nil },
                 set: { if !$0 && model.destination != nil { model.destination = nil; model.dismissed?("back") } }
@@ -1406,7 +1410,7 @@ private struct NXTFormView: View {
             }
             .environment(\.nextScrollTo, NextScrollAction { id in proxy.scrollTo(id, anchor: .bottom) })
         }
-        .nextIf(!model.title.isEmpty) { $0.navigationTitle(model.title) }
+        .nextNavigationTitle(model.title)
         .accessibilityIdentifier(model.key)
         .nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))
         .environment(\.nextRowBackground, rowColor)
@@ -3298,7 +3302,7 @@ private struct NXTScrollView: View {
             .nextScrollTarget(model.scrollTarget, request: model.scrollRequest, anchor: model.scrollAnchor, animated: model.scrollAnimated, proxy: proxy)
         }
         .background(palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .clear)
-        .nextIf(!model.title.isEmpty) { $0.navigationTitle(model.title) }
+        .nextNavigationTitle(model.title)
         .accessibilityIdentifier(model.key)
         .nextPage(model, title: model.title)
     }

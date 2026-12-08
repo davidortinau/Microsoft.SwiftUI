@@ -1058,4 +1058,35 @@ extension PlainProbeTests {
         last = app.staticTexts["m.cam"].label
         app.buttons["m.pins"].tap(); c = cam(app, after: last); print("PLAIN_MAP user+pins \(c)")
     }
+
+    // A binding that ignores writes: does a user pan stay, and do new markers refit the camera?
+    func test33MapAutoIgnoredWrites() {
+        let app = launch("mapauto-ignore")
+        XCTAssertTrue(app.staticTexts["m.beans"].waitForExistence(timeout: 15))
+        app.buttons["Map"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["m.pins"].waitForExistence(timeout: 10))
+        var c = cam(app, after: "none"); print("PLAIN_IGN start \(c)")
+        var last = app.staticTexts["m.cam"].label
+        app.otherElements["m.map"].firstMatch.swipeLeft(); c = cam(app, after: last); print("PLAIN_IGN user \(c)")
+        Thread.sleep(forTimeInterval: 3)
+        print("PLAIN_IGN user+3s \(app.staticTexts["m.cam"].label) \(app.staticTexts["m.pos"].label)")
+        last = app.staticTexts["m.cam"].label
+        app.buttons["m.pins"].tap(); c = cam(app, after: last); print("PLAIN_IGN user+pins \(c)")
+        last = app.staticTexts["m.cam"].label
+        app.buttons["m.pins"].tap(); c = cam(app, after: last); print("PLAIN_IGN user+pins2 \(c)")
+    }
+
+    func test34NavTitleBackground() {
+        for variant in ["bg", "bgouter"] {
+            let app = launch("navtitle-" + variant)
+            XCTAssertTrue(app.staticTexts["t.body"].waitForExistence(timeout: 15))
+            Thread.sleep(forTimeInterval: 1)
+            let root = app.navigationBars.allElementsBoundByIndex.map(\.identifier)
+            app.buttons["t.push"].tap()
+            Thread.sleep(forTimeInterval: 1.5)
+            let detail = app.navigationBars.allElementsBoundByIndex.map(\.identifier)
+            print("PLAIN_NAVBG \(variant) root=\(root) detail=\(detail)")
+            app.terminate()
+        }
+    }
 }

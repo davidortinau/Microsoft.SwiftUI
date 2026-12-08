@@ -1197,7 +1197,10 @@ public sealed class Map : Element
     /// <summary>
     /// The camera position kind, like a SwiftUI Binding&lt;MapCameraPosition&gt;: "automatic" fits the
     /// pins and refits when they change; "region" shows the center and span. A user pan or zoom sets
-    /// "user" and sends PositionChanged. Set "automatic" or "region" again to move the camera back.
+    /// "user" and sends PositionChanged. Set "automatic" or "region" again to move the camera back. If
+    /// the app ignores PositionChanged, the value stays "automatic" and new pins refit the camera, as
+    /// with a Binding that ignores writes. With "region", a change of the center or span moves the
+    /// camera only when Position or ResetToken changes.
     /// </summary>
     public string Position { get; init; } = NextDefaults.MapPosition;
     public double CenterLatitude { get; init; } = NextDefaults.MapCenterLatitude;

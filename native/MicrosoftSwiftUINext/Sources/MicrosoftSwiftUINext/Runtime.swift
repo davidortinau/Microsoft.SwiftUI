@@ -1616,3 +1616,14 @@ struct NextLayoutHost: Layout {
         delegate.placeSubviews(bounds: bounds, width: proposal.width ?? .nan, height: proposal.height ?? .nan, subviews: proxy)
     }
 }
+
+extension View {
+    // The title is on a clear background view, so an empty title adds no navigationTitle and a title
+    // change does not change the content's structural identity (PlainProbeTests.test34NavTitleBackground:
+    // a background title counts as the innermost title, as a direct .navigationTitle does).
+    func nextNavigationTitle(_ title: String) -> some View {
+        background {
+            if !title.isEmpty { Color.clear.navigationTitle(title) }
+        }
+    }
+}

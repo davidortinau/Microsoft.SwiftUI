@@ -13,6 +13,12 @@ struct MapAutoProbe: View {
     @State private var position: MapCameraPosition = .automatic
     @State private var cam = "none"
     @State private var tab = "beans"
+    // mapauto-ignore: the binding ignores writes (an app that ignores PositionChanged).
+    var ignoreWrites = false
+    @State private var writes = 0
+    private var binding: Binding<MapCameraPosition> {
+        ignoreWrites ? Binding(get: { position }, set: { _ in writes += 1 }) : $position
+    }
 
     var body: some View {
         TabView(selection: $tab) {
@@ -31,8 +37,8 @@ struct MapAutoProbe: View {
                 Button("Auto") { position = .automatic }.accessibilityIdentifier("m.auto")
             }
             Text(cam).accessibilityIdentifier("m.cam")
-            Text("auto=\(position == .automatic) user=\(position.positionedByUser)").accessibilityIdentifier("m.pos")
-            Map(position: $position) {
+            Text("auto=\(position == .automatic) user=\(position.positionedByUser) writes=\(writes)").accessibilityIdentifier("m.pos")
+            Map(position: binding) {
                 ForEach(Self.sets[set]) { pin in
                     Marker(pin.title, coordinate: .init(latitude: pin.lat, longitude: pin.lon))
                 }
