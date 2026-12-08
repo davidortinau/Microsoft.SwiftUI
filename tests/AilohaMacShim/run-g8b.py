@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """G8b macOS tap/read steps (Parity42) driven only through the Ailoha CLI.
 
-Usage: run-g8b.py <out-dir> [--port 9234] [--no-launch]
+Usage: run-g8b.py <out-dir> [--port 9262] [--no-launch]
 Launches the Debug Quiz Settings app (SWIFTUINEXT_G8_EXTERNAL=1, Ailoha agent injected
 through libAilohaMacShim.dylib), runs the same checks as Steps42 in G8SelfCheck.cs, and
 writes every command, exit code and output to <out-dir>/ailoha-g8b.log. Exit 0 = all PASS.
@@ -14,12 +14,13 @@ APP = os.path.join(ROOT, "samples/SwiftUINext.Settings/bin/Debug/net11.0-macos/o
 EXPECTED_REG = "abi=1 rating=Registered future=AbiMismatch missing=ProviderNotFound again=Registered colliding=KindRejected known=True futureKnown=False extraKnown=False"
 
 out = os.path.abspath(sys.argv[1]); os.makedirs(out, exist_ok=True)
-port = sys.argv[sys.argv.index("--port") + 1] if "--port" in sys.argv else "9234"
+port = sys.argv[sys.argv.index("--port") + 1] if "--port" in sys.argv else "9262"
 log = open(os.path.join(out, "ailoha-g8b.log"), "w")
 results = []
+CLI = os.environ.get("AILOHA_CLI", os.path.expanduser("~/.ailoha/bin/ailoha"))
 
 def ail(*args):
-    cmd = [os.path.expanduser("~/.ailoha/bin/ailoha"), "--agent-port", port, "--json", *args]
+    cmd = [CLI, "--agent-port", port, "--json", *args]
     p = subprocess.run(cmd, capture_output=True, text=True)
     log.write(f"$ {' '.join(cmd)}\nexit={p.returncode}\n{p.stdout}{p.stderr}\n"); log.flush()
     try: data = json.loads(p.stdout)
@@ -51,7 +52,7 @@ def tap(aid):
 
 proc = None
 if "--no-launch" not in sys.argv:
-    env = dict(os.environ, SWIFTUINEXT_G8=out, SWIFTUINEXT_G8_SCREEN="p42", SWIFTUINEXT_G8_EXTERNAL="1",
+    env = dict(os.environ, SWIFTUINEXT_G8=out, SWIFTUINEXT_G8_SCREEN="p42", SWIFTUINEXT_G8_EXTERNAL="1", AILOHA_AGENT_PORT=port,
                DYLD_LIBRARY_PATH=SHIM, DYLD_INSERT_LIBRARIES=os.path.join(SHIM, "libAilohaMacShim.dylib"))
     proc = subprocess.Popen([APP], env=env, stdout=open(os.path.join(out, "app.log"), "w"), stderr=subprocess.STDOUT)
     log.write(f"launched pid={proc.pid} app={APP}\n")
