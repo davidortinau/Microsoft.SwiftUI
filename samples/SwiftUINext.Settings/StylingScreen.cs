@@ -253,13 +253,13 @@ internal sealed class StylingScreen : Component
                             Columns = 3,
                             Spacing = 12,
                             RowSpacing = 12,
-                            Children = Presets.Select((p, i) => (Element)new Circle($"native.styling.swatch.{p.Id}")
+                            Children = Presets.Select((p, i) => (Element)new SampleCircle($"native.styling.swatch.{p.Id}")
                             {
                                 Diameter = 40,
                                 FillLight = SwatchColor(p),
                                 FillDark = SwatchColor(p),
-                                BorderLight = i == _preset ? "@accent" : "",
-                                BorderDark = i == _preset ? "@accent" : "",
+                                BorderLight = i == _preset ? Palette.Light("accent") : "",
+                                BorderDark = i == _preset ? Palette.Dark("accent") : "",
                                 BorderWidth = i == _preset ? 3 : 0,
                             }).ToArray(),
                         }),
@@ -333,6 +333,10 @@ internal sealed class StylingScreen : Component
     private readonly record struct NextPaletteReader(string Palette)
     {
         public string Primary => Hexes("primary")[0];
+
+        public string Light(string role) => Hexes(role)[0];
+
+        public string Dark(string role) => Hexes(role)[^1];
 
         public Color Role(string role)
         {

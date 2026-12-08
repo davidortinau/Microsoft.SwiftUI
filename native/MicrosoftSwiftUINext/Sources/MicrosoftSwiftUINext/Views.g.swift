@@ -2825,93 +2825,6 @@ private struct NXTToolbarView: View {
     }
 }
 
-@objc(NXTCircle)
-@Observable
-public final class NXTCircle: NXTNode, NextCommonModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var diameter: Double = 24.0
-    @objc public var fillLight: String = ""
-    @objc public var fillDark: String = ""
-    @objc public var borderLight: String = ""
-    @objc public var borderDark: String = ""
-    @objc public var borderWidth: Double = 0.0
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-    public private(set) var children: [NXTNode] = []
-
-    @objc(addChild:)
-    public func addChild(_ child: NXTNode) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: addChild must run on the main thread")
-            return false
-        }
-        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
-            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
-            return false
-        }
-        children.append(child)
-        return true
-    }
-
-    @objc(setChildren:)
-    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: setChildren must run on the main thread")
-            return false
-        }
-        guard !newChildren.contains(where: { $0 === self }),
-              Set(newChildren.map(\.key)).count == newChildren.count else {
-            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
-            return false
-        }
-        children = newChildren
-        return true
-    }
-
-    @objc(clearChildren)
-    public func clearChildren() -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: clearChildren must run on the main thread")
-            return false
-        }
-        children.removeAll()
-        return true
-    }
-}
-
-private struct NXTCircleView: View {
-    let model: NXTCircle
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.nextPalette) private var palette
-    var body: some View {
-        let _ = nextCountBody(model.key)
-        ZStack {
-            ForEach(model.children, id: \.key) { child in nextRender(child) }
-        }
-        .frame(width: model.diameter, height: model.diameter)
-        .background(Circle().fill(palette.color(model.fillLight, model.fillDark, scheme) ?? .clear))
-        .overlay(Circle().strokeBorder(palette.color(model.borderLight, model.borderDark, scheme) ?? .clear, lineWidth: max(0, model.borderWidth)))
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier(model.key)
-    }
-}
-
 @objc(NXTVGrid)
 @Observable
 public final class NXTVGrid: NXTNode, NextCommonModel, NXTModifiable {
@@ -4567,10 +4480,6 @@ public final class NXTFactory: NSObject {
     public static func toolbar(key: String) -> NXTToolbar {
         NXTToolbar(key: key)
     }
-    @objc(circleWithKey:)
-    public static func circle(key: String) -> NXTCircle {
-        NXTCircle(key: key)
-    }
     @objc(vGridWithKey:)
     public static func vGrid(key: String) -> NXTVGrid {
         NXTVGrid(key: key)
@@ -4816,7 +4725,6 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTCover: return AnyView(NextModifierChain(model: model, content: AnyView(NXTCoverView(model: model).nextCommon(model))))
     case let model as NXTToolbarItem: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToolbarItemView(model: model).nextCommon(model))))
     case let model as NXTToolbar: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToolbarView(model: model).nextCommon(model))))
-    case let model as NXTCircle: return AnyView(NextModifierChain(model: model, content: AnyView(NXTCircleView(model: model).nextCommon(model))))
     case let model as NXTVGrid: return AnyView(NextModifierChain(model: model, content: AnyView(NXTVGridView(model: model).nextCommon(model))))
     case let model as NXTScroll: return AnyView(NextModifierChain(model: model, content: AnyView(NXTScrollView(model: model).nextCommon(model))))
     case let model as NXTConfirmationDialog: return AnyView(NextModifierChain(model: model, content: AnyView(NXTConfirmationDialogView(model: model).nextCommon(model))))

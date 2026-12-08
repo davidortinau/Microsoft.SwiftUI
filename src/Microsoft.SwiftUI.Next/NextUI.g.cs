@@ -1307,47 +1307,6 @@ public static class NextUI
         return node;
     }
 
-    public static NXTCircle Circle(string key, double diameter, string fillLight, string fillDark, string borderLight, string borderDark, double borderWidth, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(key);
-        ArgumentNullException.ThrowIfNull(fillLight);
-        ArgumentNullException.ThrowIfNull(fillDark);
-        ArgumentNullException.ThrowIfNull(borderLight);
-        ArgumentNullException.ThrowIfNull(borderDark);
-        ArgumentNullException.ThrowIfNull(accessibilityText);
-        ArgumentNullException.ThrowIfNull(speechLanguage);
-        ArgumentNullException.ThrowIfNull(announcement);
-        ArgumentNullException.ThrowIfNull(doubleTapActionName);
-        var node = NXTFactory.Circle(key);
-        node.Diameter = diameter;
-        node.FillLight = fillLight;
-        node.FillDark = fillDark;
-        node.BorderLight = borderLight;
-        node.BorderDark = borderDark;
-        node.BorderWidth = borderWidth;
-        node.AccessibilityText = accessibilityText;
-        node.AccessibilitySelected = accessibilitySelected;
-        node.AccessibilityHidden = accessibilityHidden;
-        node.SpeechLanguage = speechLanguage;
-        node.Announcement = announcement;
-        node.AnnouncementRequest = announcementRequest;
-        node.SystemFont = systemFont;
-        node.LayoutPriority = layoutPriority;
-        node.FixedWidth = fixedWidth;
-        node.RowBackgroundHidden = rowBackgroundHidden;
-        node.DoubleTapEnabled = doubleTapEnabled;
-        node.DoubleTapActionName = doubleTapActionName;
-        node.HiddenInCompactWidth = hiddenInCompactWidth;
-        ArgumentNullException.ThrowIfNull(children);
-        foreach (var child in children)
-        {
-            ArgumentNullException.ThrowIfNull(child);
-            if (!node.AddChild(child))
-                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
-        }
-        return node;
-    }
-
     public static NXTVGrid VGrid(string key, double columns, double minimumWidth, double spacing, double rowSpacing, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);

@@ -13,7 +13,7 @@ internal static class RepeatedModifiers
         new VStack("repeat.b") { Children = [new Spacer("repeat.b.s")] }.Frame(width: 100).Frame(maxWidth: double.PositiveInfinity);
 
     internal static Element ThreeOverlaysAndOpacities() =>
-        new Circle("repeat.c")
+        new VStack("repeat.c")
             .Overlay(Color.Red).Opacity(0.9)
             .Overlay(Color.Blue).Opacity(0.8)
             .Overlay(Color.Red, Shape.Rectangle).Opacity(0.7);

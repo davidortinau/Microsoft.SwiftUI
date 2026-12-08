@@ -2157,56 +2157,6 @@
       ]
     },
     {
-      "name": "Circle",
-      "children": true,
-      "properties": [
-        {
-          "name": "diameter",
-          "type": "double",
-          "default": 24.0
-        },
-        {
-          "name": "fillLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "fillDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "borderLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "borderDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "borderWidth",
-          "type": "double",
-          "default": 0.0
-        }
-      ],
-      "members": [
-        "@Environment(\\.colorScheme) private var scheme",
-        "@Environment(\\.nextPalette) private var palette"
-      ],
-      "body": [
-        "ZStack {",
-        "    ForEach(model.children, id: \\.key) { child in nextRender(child) }",
-        "}",
-        ".frame(width: model.diameter, height: model.diameter)",
-        ".background(Circle().fill(palette.color(model.fillLight, model.fillDark, scheme) ?? .clear))",
-        ".overlay(Circle().strokeBorder(palette.color(model.borderLight, model.borderDark, scheme) ?? .clear, lineWidth: max(0, model.borderWidth)))",
-        ".accessibilityElement(children: .contain)",
-        ".accessibilityIdentifier(model.key)"
-      ]
-    },
-    {
       "name": "VGrid",
       "children": true,
       "properties": [
