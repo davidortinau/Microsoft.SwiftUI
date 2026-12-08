@@ -55,6 +55,8 @@ struct Root: View {
         case "symfont": SymbolFontProbe()
         case "tabpush": if #available(iOS 26.0, *) { TabPushProbe() }
         case let m where m.hasPrefix("formtap-"): FormTapProbe(variant: String(m.dropFirst(8)))
+        case "mapauto": MapAutoProbe()
+        case let m where m.hasPrefix("navtitle-"): NavTitleProbe(variant: String(m.dropFirst(9)))
         default: rowTap
         }
     }
@@ -1066,5 +1068,35 @@ struct FormTapProbe: View {
             .background { Color(.systemGroupedBackground).ignoresSafeArea().onTapGesture { focused = false } }
         default: form
         }
+    }
+}
+
+// .navigationTitle on a stack root and on a pushed view. "plain" is idiomatic SwiftUI. "nested" is the
+// modifier nesting that SwiftUI Next .39 makes: each Form has an inner .navigationTitle("") (its
+// empty Title), the app title is outside it, and the stack root Group has .navigationTitle("").
+// "innerempty" has only the inner empty title; "outerempty" has only the empty title on the Group.
+struct NavTitleProbe: View {
+    let variant: String
+    @State private var pushed = false
+    private func form(_ name: String) -> some View {
+        Form { Section { Text(name).accessibilityIdentifier("t.body") } ; Section { Button("Push") { pushed = true }.accessibilityIdentifier("t.push") } }
+    }
+    private func inner(_ name: String, title: String) -> some View {
+        let empty = variant == "nested" || variant == "innerempty"
+        return form(name).nextProbeIf(empty) { $0.navigationTitle("") }.navigationTitle(title)
+    }
+    var body: some View {
+        let outer = variant == "nested" || variant == "outerempty"
+        NavigationStack {
+            Group { inner("root", title: "Beans") }
+                .nextProbeIf(outer) { $0.navigationTitle("") }
+                .navigationDestination(isPresented: $pushed) { inner("detail", title: "Edit bean") }
+        }
+    }
+}
+
+extension View {
+    @ViewBuilder func nextProbeIf<V: View>(_ on: Bool, _ change: (Self) -> V) -> some View {
+        if on { change(self) } else { self }
     }
 }

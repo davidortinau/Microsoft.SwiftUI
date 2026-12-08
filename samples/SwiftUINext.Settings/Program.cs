@@ -166,6 +166,14 @@ public static class Program
             GC.KeepAlive(p39);
             return;
         }
+        // -NextScreen p40: the BaristaNotes .40 gaps (navigation titles, tab and map accessibility, map camera).
+        if (screen15 is "p40")
+        {
+            var p40 = new Parity40Screen();
+            NextApplication.Run(p40.Root);
+            GC.KeepAlive(p40);
+            return;
+        }
         // -NextScreen p38hang shows the choose-own dashboard tree (H1); p38grid the VGrid alignment (G1).
         // -NextScreen p38formtap-<variant>: a tap gesture on a Sign In shaped Form (plain: PlainProbeTests.test30FormTap).
         if (screen15 is not null && screen15.StartsWith("p38formtap-", StringComparison.Ordinal))

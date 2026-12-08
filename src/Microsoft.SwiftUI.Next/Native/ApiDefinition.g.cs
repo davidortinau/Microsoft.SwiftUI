@@ -179,6 +179,9 @@ interface NXTMap
     [Export("resetToken")]
     string ResetToken { get; set; }
 
+    [Export("position")]
+    string Position { get; set; }
+
     [Export("centerLatitude")]
     double CenterLatitude { get; set; }
 
@@ -235,6 +238,9 @@ interface NXTMap
 
     [Export("setPinTapped:")]
     void SetPinTapped(Action<string> handler);
+
+    [Export("setPositionChanged:")]
+    void SetPositionChanged(Action<string> handler);
 
     [Export("setCameraChanged:")]
     void SetCameraChanged(Action<NXTMapCamera> handler);

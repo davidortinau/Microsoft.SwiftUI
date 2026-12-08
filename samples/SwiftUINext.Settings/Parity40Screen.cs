@@ -1,0 +1,97 @@
+using Microsoft.SwiftUI.Next;
+using Microsoft.SwiftUI.Next.Elements;
+
+namespace SwiftUINext.Settings;
+
+// -NextScreen p40: the BaristaNotes Phase 1 shape (Tabs > Tab > Navigation > Form) for the .40 gaps.
+// The root Form and the pushed Form get only .NavigationTitle (no Form.Title), as in plain SwiftUI
+// (PlainProbeTests.test31NavTitle). The Map tab has pins that the test changes.
+internal sealed class Parity40Screen : Component
+{
+    private string _tab = "native.p40.tab.beans";
+    private bool _pushed;
+    private int _pinSet;
+    private string _position = "automatic";
+    private string _camera = "none";
+
+    private static readonly MapPin[][] PinSets =
+    [
+        [
+            new MapPin { Identifier = "sea", Title = "Seattle", Latitude = 47.61, Longitude = -122.33 },
+            new MapPin { Identifier = "por", Title = "Portland", Latitude = 45.52, Longitude = -122.68 },
+        ],
+        [
+            new MapPin { Identifier = "eth", Title = "Ethiopia", Latitude = 9.15, Longitude = 40.49 },
+            new MapPin { Identifier = "ken", Title = "Kenya", Latitude = -0.02, Longitude = 37.91 },
+        ],
+    ];
+
+    protected override Element Body() => new Tabs("native.p40.tabs")
+    {
+        Selection = _tab,
+        Changed = value => _tab = value,
+        Children =
+        [
+            new Tab("native.p40.tab.beans")
+            {
+                Title = "Beans", Symbol = "cup.and.saucer",
+                Children =
+                [
+                    new Navigation("native.p40.nav")
+                    {
+                        Destination = _pushed ? Detail() : null,
+                        Dismissed = _ => _pushed = false,
+                        Children = [Root()],
+                    },
+                ],
+            },
+            new Tab("native.p40.tab.map")
+            {
+                Title = "Map", Symbol = "map",
+                Children =
+                [
+                    new VStack("native.p40.map.stack")
+                    {
+                        Children =
+                        [
+                            new HStack("p40.map.buttons")
+                            {
+                                Children =
+                                [
+                                    new Button("p40.pins") { Title = "Other pins", Action = () => _pinSet = 1 - _pinSet },
+                                    new Button("p40.region") { Title = "Region", Action = () => _position = "region" },
+                                    new Button("p40.auto") { Title = "Auto", Action = () => _position = "automatic" },
+                                ],
+                            },
+                            new Text("p40.cam") { Value = _camera },
+                            new Text("p40.pos") { Value = "position=" + _position },
+                            new Map("p40.map")
+                            {
+                                Pins = PinSets[_pinSet],
+                                Position = _position,
+                                PositionChanged = value => _position = value,
+                                CenterLatitude = 51.5, CenterLongitude = -0.12, LatitudeSpan = 2, LongitudeSpan = 2,
+                                CameraChanged = c => _camera = $"{c.Latitude:0.0},{c.Longitude:0.0}",
+                                Height = 400,
+                            },
+                        ],
+                    },
+                ],
+            },
+        ],
+    };
+
+    private Element Root() => new Form("native.p40.root")
+    {
+        Children =
+        [
+            new Section("p40.s0") { Children = [new Text("p40.body") { Value = "root" }] },
+            new Section("p40.s1") { Children = [new Button("p40.push") { Title = "Push", Action = () => _pushed = true }] },
+        ],
+    }.NavigationTitle("Beans");
+
+    private static Element Detail() => new Form("native.p40.detail")
+    {
+        Children = [new Section("p40.d0") { Children = [new Text("p40.detailbody") { Value = "detail" }] }],
+    }.NavigationTitle("Edit bean");
+}

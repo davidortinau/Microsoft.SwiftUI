@@ -111,12 +111,13 @@ public static class NextUI
         return node;
     }
 
-    public static NXTMap Map(string key, NXTMapPin[] pins, string selectedId, string resetToken, double centerLatitude, double centerLongitude, double latitudeSpan, double longitudeSpan, double height, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
+    public static NXTMap Map(string key, NXTMapPin[] pins, string selectedId, string resetToken, string position, double centerLatitude, double centerLongitude, double latitudeSpan, double longitudeSpan, double height, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(pins);
         ArgumentNullException.ThrowIfNull(selectedId);
         ArgumentNullException.ThrowIfNull(resetToken);
+        ArgumentNullException.ThrowIfNull(position);
         ArgumentNullException.ThrowIfNull(accessibilityText);
         ArgumentNullException.ThrowIfNull(speechLanguage);
         ArgumentNullException.ThrowIfNull(announcement);
@@ -125,6 +126,7 @@ public static class NextUI
         node.Pins = pins;
         node.SelectedId = selectedId;
         node.ResetToken = resetToken;
+        node.Position = position;
         node.CenterLatitude = centerLatitude;
         node.CenterLongitude = centerLongitude;
         node.LatitudeSpan = latitudeSpan;

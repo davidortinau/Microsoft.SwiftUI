@@ -91,6 +91,7 @@ public final class NXTMap: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var pins: [NXTMapPin] = []
     @objc public var selectedId: String = ""
     @objc public var resetToken: String = ""
+    @objc public var position: String = "region"
     @objc public var centerLatitude: Double = 0.0
     @objc public var centerLongitude: Double = 0.0
     @objc public var latitudeSpan: Double = 1.0
@@ -114,6 +115,11 @@ public final class NXTMap: NXTNode, NextCommonModel, NXTModifiable {
     public func setPinTapped(_ handler: @escaping (String) -> Void) {
         self.pinTapped = handler
     }
+    @ObservationIgnored var positionChanged: ((String) -> Void)?
+    @objc(setPositionChanged:)
+    public func setPositionChanged(_ handler: @escaping (String) -> Void) {
+        self.positionChanged = handler
+    }
     @ObservationIgnored var cameraChanged: ((NXTMapCamera) -> Void)?
     @objc(setCameraChanged:)
     public func setCameraChanged(_ handler: @escaping (NXTMapCamera) -> Void) {
@@ -133,7 +139,27 @@ private struct NXTMapView: View {
     @State private var lastCamera: NXTMapCamera?
     init(model: NXTMap) {
         self.model = model
-        _position = State(initialValue: .region(Self.initialRegion(for: model)))
+        _position = State(initialValue: Self.cameraPosition(for: model) ?? .region(Self.initialRegion(for: model)))
+    }
+    private static func cameraPosition(for model: NXTMap) -> MapCameraPosition? {
+        switch model.position {
+        case "automatic": return .automatic
+        case "region": return .region(initialRegion(for: model))
+        default: return nil
+        }
+    }
+    @MapContentBuilder private var fitContent: some MapContent {
+        ForEach(model.pins, id: \.identifier) { pin in
+            Annotation("", coordinate: CLLocationCoordinate2D(latitude: pin.latitude, longitude: pin.longitude), anchor: .center) {
+                Color.clear.frame(width: 96, height: 44).allowsHitTesting(false).accessibilityHidden(true)
+            }
+            .annotationTitles(.hidden)
+        }
+    }
+    private func positionMoved(_ value: MapCameraPosition) {
+        guard value.positionedByUser, model.position != "user" else { return }
+        model.position = "user"
+        model.positionChanged?("user")
     }
     private struct ProjectedPin {
         let pin: NXTMapPin
@@ -199,7 +225,8 @@ private struct NXTMapView: View {
         MapReader { proxy in
             GeometryReader { geometry in
                 ZStack(alignment: .topLeading) {
-                    Map(position: $position)
+                    // The clear annotations are the map content that .automatic fits; the pin buttons are drawn above.
+                    Map(position: $position) { fitContent }
                         .mapStyle(.standard(pointsOfInterest: .excludingAll))
                         .accessibilityIdentifier(model.key)
                         .onTapGesture { model.pinTapped?("") }
@@ -215,7 +242,9 @@ private struct NXTMapView: View {
                 .onAppear { project(proxy) }
                 .onChange(of: model.pins) { project(proxy) }
                 .onChange(of: geometry.size) { project(proxy) }
-                .onChange(of: model.resetToken) { position = .region(Self.initialRegion(for: model)) }
+                .onChange(of: model.resetToken) { position = Self.cameraPosition(for: model) ?? .region(Self.initialRegion(for: model)) }
+                .onChange(of: model.position) { if let value = Self.cameraPosition(for: model) { position = value } }
+                .onChange(of: position) { positionMoved(position) }
             }
         }
         .frame(height: model.height)
@@ -1235,7 +1264,7 @@ private struct NXTNavigationView: View {
                     Text("Navigation has no root")
                 }
             }
-            .navigationTitle(model.title)
+            .nextIf(!model.title.isEmpty) { $0.navigationTitle(model.title) }
             .navigationDestination(isPresented: Binding(
                 get: { model.destination != nil },
                 set: { if !$0 && model.destination != nil { model.destination = nil; model.dismissed?("back") } }
@@ -1377,7 +1406,7 @@ private struct NXTFormView: View {
             }
             .environment(\.nextScrollTo, NextScrollAction { id in proxy.scrollTo(id, anchor: .bottom) })
         }
-        .navigationTitle(model.title)
+        .nextIf(!model.title.isEmpty) { $0.navigationTitle(model.title) }
         .accessibilityIdentifier(model.key)
         .nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))
         .environment(\.nextRowBackground, rowColor)
@@ -3269,7 +3298,7 @@ private struct NXTScrollView: View {
             .nextScrollTarget(model.scrollTarget, request: model.scrollRequest, anchor: model.scrollAnchor, animated: model.scrollAnimated, proxy: proxy)
         }
         .background(palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .clear)
-        .navigationTitle(model.title)
+        .nextIf(!model.title.isEmpty) { $0.navigationTitle(model.title) }
         .accessibilityIdentifier(model.key)
         .nextPage(model, title: model.title)
     }

@@ -997,3 +997,65 @@ extension PlainProbeTests {
         for l in lines { print("PLAIN_FORMTAP \(l)") }
     }
 }
+
+extension PlainProbeTests {
+    // .navigationTitle on the stack root and on a pushed view, for each NavTitleProbe variant.
+    func test31NavTitle() {
+        var lines: [String] = []
+        for v in ["plain", "nested", "innerempty", "outerempty"] {
+            let app = launch("navtitle-" + v)
+            XCTAssertTrue(app.staticTexts["t.body"].waitForExistence(timeout: 15))
+            RunLoop.current.run(until: Date().addingTimeInterval(0.8))
+            let root = app.navigationBars.staticTexts.allElementsBoundByIndex.map(\.label)
+            let rootBar = app.navigationBars.allElementsBoundByIndex.map(\.identifier)
+            shot("plain-navtitle-\(v)-root")
+            app.buttons["t.push"].tap()
+            RunLoop.current.run(until: Date().addingTimeInterval(1.2))
+            let detail = app.navigationBars.staticTexts.allElementsBoundByIndex.map(\.label)
+            let detailBar = app.navigationBars.allElementsBoundByIndex.map(\.identifier)
+            shot("plain-navtitle-\(v)-detail")
+            lines.append("\(v): rootBar=\(rootBar) root=\(root) detailBar=\(detailBar) detail=\(detail)")
+            app.terminate()
+        }
+        for l in lines { print("PLAIN_NAVTITLE \(l)") }
+    }
+}
+
+extension PlainProbeTests {
+    private func cam(_ app: XCUIApplication, after: String) -> String {
+        let e = app.staticTexts["m.cam"]
+        let changed = NSPredicate { _, _ in e.label != after }
+        _ = XCTWaiter.wait(for: [expectation(for: changed, evaluatedWith: nil)], timeout: 6)
+        RunLoop.current.run(until: Date().addingTimeInterval(1.5))
+        return e.label + " " + app.staticTexts["m.pos"].label
+    }
+    // Tab item and Marker accessibility, and the .automatic camera after content and position changes.
+    func test32MapAuto() {
+        let app = launch("mapauto")
+        XCTAssertTrue(app.staticTexts["m.beans"].waitForExistence(timeout: 15))
+        let tabs = app.tabBars.buttons.allElementsBoundByIndex.map { "\($0.identifier)|\($0.label)" }
+        let buttons = app.buttons.allElementsBoundByIndex.map { "\($0.identifier)|\($0.label)" }
+        print("PLAIN_MAP tabs=\(tabs) buttons=\(buttons)")
+        app.buttons["Map"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["m.pins"].waitForExistence(timeout: 10))
+        var c = cam(app, after: "none"); print("PLAIN_MAP start \(c)")
+        let pins = app.descendants(matching: .any).allElementsBoundByIndex
+            .filter { ["Seattle", "Portland"].contains($0.label) || $0.identifier == "m.map" }
+            .map { "\($0.elementType.rawValue):\($0.identifier)|\($0.label)" }
+        print("PLAIN_MAP markers \(pins)")
+        shot("plain-mapauto-start")
+        var last = app.staticTexts["m.cam"].label
+        app.buttons["m.pins"].tap(); c = cam(app, after: last); print("PLAIN_MAP otherpins \(c)")
+        shot("plain-mapauto-otherpins")
+        last = app.staticTexts["m.cam"].label
+        app.buttons["m.region"].tap(); c = cam(app, after: last); print("PLAIN_MAP region \(c)")
+        last = app.staticTexts["m.cam"].label
+        app.buttons["m.pins"].tap(); c = cam(app, after: last); print("PLAIN_MAP region+pins \(c)")
+        last = app.staticTexts["m.cam"].label
+        app.buttons["m.auto"].tap(); c = cam(app, after: last); print("PLAIN_MAP auto \(c)")
+        last = app.staticTexts["m.cam"].label
+        app.otherElements["m.map"].firstMatch.swipeLeft(); c = cam(app, after: last); print("PLAIN_MAP user \(c)")
+        last = app.staticTexts["m.cam"].label
+        app.buttons["m.pins"].tap(); c = cam(app, after: last); print("PLAIN_MAP user+pins \(c)")
+    }
+}

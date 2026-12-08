@@ -44,6 +44,7 @@ public static class NextDefaults
     public static MapPin[] MapPins => System.Array.Empty<MapPin>();
     public static string MapSelectedId => "";
     public static string MapResetToken => "";
+    public static string MapPosition => "region";
     public static double MapCenterLatitude => 0.0;
     public static double MapCenterLongitude => 0.0;
     public static double MapLatitudeSpan => 1.0;
@@ -1193,6 +1194,12 @@ public sealed class Map : Element
     public MapPin[] Pins { get; init; } = NextDefaults.MapPins;
     public string SelectedId { get; init; } = NextDefaults.MapSelectedId;
     public string ResetToken { get; init; } = NextDefaults.MapResetToken;
+    /// <summary>
+    /// The camera position kind, like a SwiftUI Binding&lt;MapCameraPosition&gt;: "automatic" fits the
+    /// pins and refits when they change; "region" shows the center and span. A user pan or zoom sets
+    /// "user" and sends PositionChanged. Set "automatic" or "region" again to move the camera back.
+    /// </summary>
+    public string Position { get; init; } = NextDefaults.MapPosition;
     public double CenterLatitude { get; init; } = NextDefaults.MapCenterLatitude;
     public double CenterLongitude { get; init; } = NextDefaults.MapCenterLongitude;
     public double LatitudeSpan { get; init; } = NextDefaults.MapLatitudeSpan;
@@ -1212,6 +1219,7 @@ public sealed class Map : Element
     public string DoubleTapActionName { get; init; } = NextDefaults.MapDoubleTapActionName;
     public bool HiddenInCompactWidth { get; init; } = NextDefaults.MapHiddenInCompactWidth;
     public System.Action<string>? PinTapped { get; init; }
+    public System.Action<string>? PositionChanged { get; init; }
     public System.Action<NXTMapCamera>? CameraChanged { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
@@ -1222,6 +1230,7 @@ public sealed class Map : Element
         var native = (NXTMap)node;
         var target = new WeakReference<Mounted>(mounted);
         native.SetPinTapped(value => Mounted.Invoke(target, current => ((Map)current.Element).PinTapped?.Invoke(value)));
+        native.SetPositionChanged(value => Mounted.Invoke(target, current => ((Map)current.Element).PositionChanged?.Invoke(value)));
         native.SetCameraChanged(value => Mounted.Invoke(target, current => ((Map)current.Element).CameraChanged?.Invoke(value)));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Map)current.Element).DoubleTapped?.Invoke(value)));
     }
@@ -1249,6 +1258,16 @@ public sealed class Map : Element
             native.ResetToken = sentResetToken;
             NextDiagnostics.CountSet(sentResetToken);
             changed.Add("resetToken");
+        }
+        NextDiagnostics.CountRead();
+        if (native.Position != Position)
+        {
+            native.Position = Position;
+            NextDiagnostics.CountSet(Position);
+        }
+        if (old is null || old.Position != Position)
+        {
+            changed.Add("position");
         }
         if (old is null || old.CenterLatitude != CenterLatitude)
         {
