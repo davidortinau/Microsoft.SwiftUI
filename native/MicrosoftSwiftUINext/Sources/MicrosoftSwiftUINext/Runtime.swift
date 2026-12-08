@@ -34,9 +34,10 @@ public final class NXTDiagnostics: NSObject {
 }
 
 @inline(__always)
-func nextCountBody(_ key: String) {
+func nextCountBody(_ key: String, layer: String = "") {
     if NXTDiagnostics.enabled {
-        NXTDiagnostics.bodies[key, default: 0] += 1
+        // Keys: "<key>" for the generated view, "<layer>:<key>" for a wrapper layer.
+        NXTDiagnostics.bodies[layer.isEmpty ? key : layer + ":" + key, default: 0] += 1
     }
 }
 
@@ -1141,6 +1142,7 @@ private struct NextCommonModifier: ViewModifier {
 
     @ViewBuilder
     func body(content: Content) -> some View {
+        let _ = nextCountBody(model.key, layer: "common")
         if isLeftOut {
             EmptyView()
         } else {

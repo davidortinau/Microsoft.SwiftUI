@@ -631,16 +631,20 @@ def elements_source(views, records):
                 # so the C# value is compared with the native value every time, not only when the
                 # element changes. An equal value is not written again: a write during text input
                 # would reset the field and end IME composition.
-                lines += [f"        if (native.{member} != {member})", "        {",
+                lines += ["        NextDiagnostics.CountRead();",
+                          f"        if (native.{member} != {member})", "        {",
                           f"            native.{member} = {member};",
                           f"            NextDiagnostics.CountSet({member});", "        }",
                           f"        if (old is null || old.{member} != {member})", "        {"]
             else:
                 value = (f"{member}.Spec()" if "enum" in prop else f"{member} ?? double.NaN" if prop.get("nullable")
                          else member)
+                # The counter gets the value that is sent (an enum spec string, NaN for null).
                 lines += [f"        if (old is null || old.{member} != {member})", "        {",
-                          f"            native.{member} = {value};"]
-            if not prop.get("controlled"):
+                          f"            var sent{member} = {value};",
+                          f"            native.{member} = sent{member};",
+                          f"            NextDiagnostics.CountSet(sent{member});"]
+            if prop["type"] == "data" or prop["type"].endswith("[]"):
                 lines.append(f"            NextDiagnostics.CountSet({member});")
             lines += [f'            changed.Add("{prop["name"]}");', "        }"]
         if view.get("layout"):
@@ -656,8 +660,9 @@ def elements_source(views, records):
         if view.get("destination"):
             lines += ["    internal override void SetDestination(NXTNode node, NXTNode? destination) =>",
                       f"        ((NXT{name})node).Destination = destination!;", "",
-                      "    internal override IntPtr GetDestinationHandle(NXTNode node) =>",
-                      f"        ((NXT{name})node).Destination?.Handle ?? IntPtr.Zero;", ""]
+                      "    internal override IntPtr GetDestinationHandle(NXTNode node)", "    {",
+                      "        NextDiagnostics.CountRead();",
+                      f"        return ((NXT{name})node).Destination?.Handle ?? IntPtr.Zero;", "    }", ""]
         if view.get("path"):
             lines += ["    internal override bool SetPath(NXTNode node, NXTNode[] path) =>",
                       f"        ((NXT{name})node).SetPath(path);", ""]

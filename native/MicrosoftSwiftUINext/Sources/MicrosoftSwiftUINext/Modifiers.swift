@@ -30,7 +30,8 @@ struct NextModifierChain<Model: NXTModifiable>: View {
     let content: AnyView
 
     var body: some View {
-        model.modifiers.reduce(content) { view, modifier in modifier.apply(view) }
+        let _ = nextCountBody((model as? NXTNode)?.key ?? "", layer: "chain")
+        return model.modifiers.reduce(content) { view, modifier in modifier.apply(view) }
     }
 }
 

@@ -238,12 +238,13 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
         # Compared with the native value on every apply; an equal value is not written (IME-safe).
-        # Each native write is counted once (NextDiagnostics), only when it is written.
-        self.assertIn("        if (native.Value != Value)\n        {\n            native.Value = Value;\n"
+        # Each native write is counted once (NextDiagnostics), only when it is written; each native read too.
+        self.assertIn("        NextDiagnostics.CountRead();\n"
+                      "        if (native.Value != Value)\n        {\n            native.Value = Value;\n"
                       "            NextDiagnostics.CountSet(Value);\n        }\n"
                       "        if (old is null || old.Value != Value)\n        {\n            changed.Add(\"value\");", elements)
-        self.assertIn("        if (old is null || old.Title != Title)\n        {\n            native.Title = Title;\n"
-                      "            NextDiagnostics.CountSet(Title);", elements)
+        self.assertIn("        if (old is null || old.Title != Title)\n        {\n            var sentTitle = Title;\n"
+                      "            native.Title = sentTitle;\n            NextDiagnostics.CountSet(sentTitle);", elements)
         views = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text()
         self.assertIn("    var body: some View {\n        let _ = nextCountBody(model.key)\n", views)
 
@@ -411,8 +412,11 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn("@objc public var spacing: Double = .nan", swift)
         self.assertIn("public static HorizontalAlignment ColumnAlignment => HorizontalAlignment.Center;", elements)
         self.assertIn("public static double? ColumnSpacing => null;", elements)
-        self.assertIn("native.Alignment = Alignment.Spec();", elements)
-        self.assertIn("native.Spacing = Spacing ?? double.NaN;", elements)
+        # The counter gets the sent value: the spec string, and NaN for null.
+        self.assertIn("var sentAlignment = Alignment.Spec();\n            native.Alignment = sentAlignment;\n"
+                      "            NextDiagnostics.CountSet(sentAlignment);", elements)
+        self.assertIn("var sentSpacing = Spacing ?? double.NaN;\n            native.Spacing = sentSpacing;\n"
+                      "            NextDiagnostics.CountSet(sentSpacing);", elements)
         for bad in ({"name": "alignment", "type": "string", "enum": "HorizontalAlignment", "default": "top"},
                     {"name": "alignment", "type": "string", "enum": "Missing", "default": "center"},
                     {"name": "spacing", "type": "string", "nullable": True, "default": None},

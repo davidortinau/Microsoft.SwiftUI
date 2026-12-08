@@ -1238,122 +1238,142 @@ public sealed class Map : Element
         }
         if (old is null || old.SelectedId != SelectedId)
         {
-            native.SelectedId = SelectedId;
-            NextDiagnostics.CountSet(SelectedId);
+            var sentSelectedId = SelectedId;
+            native.SelectedId = sentSelectedId;
+            NextDiagnostics.CountSet(sentSelectedId);
             changed.Add("selectedId");
         }
         if (old is null || old.ResetToken != ResetToken)
         {
-            native.ResetToken = ResetToken;
-            NextDiagnostics.CountSet(ResetToken);
+            var sentResetToken = ResetToken;
+            native.ResetToken = sentResetToken;
+            NextDiagnostics.CountSet(sentResetToken);
             changed.Add("resetToken");
         }
         if (old is null || old.CenterLatitude != CenterLatitude)
         {
-            native.CenterLatitude = CenterLatitude;
-            NextDiagnostics.CountSet(CenterLatitude);
+            var sentCenterLatitude = CenterLatitude;
+            native.CenterLatitude = sentCenterLatitude;
+            NextDiagnostics.CountSet(sentCenterLatitude);
             changed.Add("centerLatitude");
         }
         if (old is null || old.CenterLongitude != CenterLongitude)
         {
-            native.CenterLongitude = CenterLongitude;
-            NextDiagnostics.CountSet(CenterLongitude);
+            var sentCenterLongitude = CenterLongitude;
+            native.CenterLongitude = sentCenterLongitude;
+            NextDiagnostics.CountSet(sentCenterLongitude);
             changed.Add("centerLongitude");
         }
         if (old is null || old.LatitudeSpan != LatitudeSpan)
         {
-            native.LatitudeSpan = LatitudeSpan;
-            NextDiagnostics.CountSet(LatitudeSpan);
+            var sentLatitudeSpan = LatitudeSpan;
+            native.LatitudeSpan = sentLatitudeSpan;
+            NextDiagnostics.CountSet(sentLatitudeSpan);
             changed.Add("latitudeSpan");
         }
         if (old is null || old.LongitudeSpan != LongitudeSpan)
         {
-            native.LongitudeSpan = LongitudeSpan;
-            NextDiagnostics.CountSet(LongitudeSpan);
+            var sentLongitudeSpan = LongitudeSpan;
+            native.LongitudeSpan = sentLongitudeSpan;
+            NextDiagnostics.CountSet(sentLongitudeSpan);
             changed.Add("longitudeSpan");
         }
         if (old is null || old.Height != Height)
         {
-            native.Height = Height;
-            NextDiagnostics.CountSet(Height);
+            var sentHeight = Height;
+            native.Height = sentHeight;
+            NextDiagnostics.CountSet(sentHeight);
             changed.Add("height");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -1401,86 +1421,100 @@ public sealed class Text : Element
         var old = previous as Text;
         if (old is null || old.Value != Value)
         {
-            native.Value = Value;
-            NextDiagnostics.CountSet(Value);
+            var sentValue = Value;
+            native.Value = sentValue;
+            NextDiagnostics.CountSet(sentValue);
             changed.Add("value");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -1548,10 +1582,12 @@ public sealed class TextField : Element
         var old = previous as TextField;
         if (old is null || old.Placeholder != Placeholder)
         {
-            native.Placeholder = Placeholder;
-            NextDiagnostics.CountSet(Placeholder);
+            var sentPlaceholder = Placeholder;
+            native.Placeholder = sentPlaceholder;
+            NextDiagnostics.CountSet(sentPlaceholder);
             changed.Add("placeholder");
         }
+        NextDiagnostics.CountRead();
         if (native.Value != Value)
         {
             native.Value = Value;
@@ -1563,134 +1599,156 @@ public sealed class TextField : Element
         }
         if (old is null || old.IsEnabled != IsEnabled)
         {
-            native.IsEnabled = IsEnabled;
-            NextDiagnostics.CountSet(IsEnabled);
+            var sentIsEnabled = IsEnabled;
+            native.IsEnabled = sentIsEnabled;
+            NextDiagnostics.CountSet(sentIsEnabled);
             changed.Add("isEnabled");
         }
         if (old is null || old.PlaceholderColorLight != PlaceholderColorLight)
         {
-            native.PlaceholderColorLight = PlaceholderColorLight;
-            NextDiagnostics.CountSet(PlaceholderColorLight);
+            var sentPlaceholderColorLight = PlaceholderColorLight;
+            native.PlaceholderColorLight = sentPlaceholderColorLight;
+            NextDiagnostics.CountSet(sentPlaceholderColorLight);
             changed.Add("placeholderColorLight");
         }
         if (old is null || old.PlaceholderColorDark != PlaceholderColorDark)
         {
-            native.PlaceholderColorDark = PlaceholderColorDark;
-            NextDiagnostics.CountSet(PlaceholderColorDark);
+            var sentPlaceholderColorDark = PlaceholderColorDark;
+            native.PlaceholderColorDark = sentPlaceholderColorDark;
+            NextDiagnostics.CountSet(sentPlaceholderColorDark);
             changed.Add("placeholderColorDark");
         }
         if (old is null || old.Multiline != Multiline)
         {
-            native.Multiline = Multiline;
-            NextDiagnostics.CountSet(Multiline);
+            var sentMultiline = Multiline;
+            native.Multiline = sentMultiline;
+            NextDiagnostics.CountSet(sentMultiline);
             changed.Add("multiline");
         }
         if (old is null || old.MinHeight != MinHeight)
         {
-            native.MinHeight = MinHeight;
-            NextDiagnostics.CountSet(MinHeight);
+            var sentMinHeight = MinHeight;
+            native.MinHeight = sentMinHeight;
+            NextDiagnostics.CountSet(sentMinHeight);
             changed.Add("minHeight");
         }
         if (old is null || old.Focused != Focused)
         {
-            native.Focused = Focused;
-            NextDiagnostics.CountSet(Focused);
+            var sentFocused = Focused;
+            native.Focused = sentFocused;
+            NextDiagnostics.CountSet(sentFocused);
             changed.Add("focused");
         }
         if (old is null || old.SubmitBehavior != SubmitBehavior)
         {
-            native.SubmitBehavior = SubmitBehavior;
-            NextDiagnostics.CountSet(SubmitBehavior);
+            var sentSubmitBehavior = SubmitBehavior;
+            native.SubmitBehavior = sentSubmitBehavior;
+            NextDiagnostics.CountSet(sentSubmitBehavior);
             changed.Add("submitBehavior");
         }
         if (old is null || old.TextAlignment != TextAlignment)
         {
-            native.TextAlignment = TextAlignment;
-            NextDiagnostics.CountSet(TextAlignment);
+            var sentTextAlignment = TextAlignment;
+            native.TextAlignment = sentTextAlignment;
+            NextDiagnostics.CountSet(sentTextAlignment);
             changed.Add("textAlignment");
         }
         if (old is null || old.LineHeight != LineHeight)
         {
-            native.LineHeight = LineHeight;
-            NextDiagnostics.CountSet(LineHeight);
+            var sentLineHeight = LineHeight;
+            native.LineHeight = sentLineHeight;
+            NextDiagnostics.CountSet(sentLineHeight);
             changed.Add("lineHeight");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -1753,10 +1811,12 @@ public sealed class SecureField : Element
         var old = previous as SecureField;
         if (old is null || old.Placeholder != Placeholder)
         {
-            native.Placeholder = Placeholder;
-            NextDiagnostics.CountSet(Placeholder);
+            var sentPlaceholder = Placeholder;
+            native.Placeholder = sentPlaceholder;
+            NextDiagnostics.CountSet(sentPlaceholder);
             changed.Add("placeholder");
         }
+        NextDiagnostics.CountRead();
         if (native.Value != Value)
         {
             native.Value = Value;
@@ -1768,116 +1828,135 @@ public sealed class SecureField : Element
         }
         if (old is null || old.IsEnabled != IsEnabled)
         {
-            native.IsEnabled = IsEnabled;
-            NextDiagnostics.CountSet(IsEnabled);
+            var sentIsEnabled = IsEnabled;
+            native.IsEnabled = sentIsEnabled;
+            NextDiagnostics.CountSet(sentIsEnabled);
             changed.Add("isEnabled");
         }
         if (old is null || old.Revealed != Revealed)
         {
-            native.Revealed = Revealed;
-            NextDiagnostics.CountSet(Revealed);
+            var sentRevealed = Revealed;
+            native.Revealed = sentRevealed;
+            NextDiagnostics.CountSet(sentRevealed);
             changed.Add("revealed");
         }
         if (old is null || old.ContentType != ContentType)
         {
-            native.ContentType = ContentType;
-            NextDiagnostics.CountSet(ContentType);
+            var sentContentType = ContentType;
+            native.ContentType = sentContentType;
+            NextDiagnostics.CountSet(sentContentType);
             changed.Add("contentType");
         }
         if (old is null || old.Focused != Focused)
         {
-            native.Focused = Focused;
-            NextDiagnostics.CountSet(Focused);
+            var sentFocused = Focused;
+            native.Focused = sentFocused;
+            NextDiagnostics.CountSet(sentFocused);
             changed.Add("focused");
         }
         if (old is null || old.TextAlignment != TextAlignment)
         {
-            native.TextAlignment = TextAlignment;
-            NextDiagnostics.CountSet(TextAlignment);
+            var sentTextAlignment = TextAlignment;
+            native.TextAlignment = sentTextAlignment;
+            NextDiagnostics.CountSet(sentTextAlignment);
             changed.Add("textAlignment");
         }
         if (old is null || old.LineHeight != LineHeight)
         {
-            native.LineHeight = LineHeight;
-            NextDiagnostics.CountSet(LineHeight);
+            var sentLineHeight = LineHeight;
+            native.LineHeight = sentLineHeight;
+            NextDiagnostics.CountSet(sentLineHeight);
             changed.Add("lineHeight");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -1927,86 +2006,100 @@ public sealed class LabeledContent : Element
         var old = previous as LabeledContent;
         if (old is null || old.Title != Title)
         {
-            native.Title = Title;
-            NextDiagnostics.CountSet(Title);
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            NextDiagnostics.CountSet(sentTitle);
             changed.Add("title");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -2072,98 +2165,114 @@ public sealed class VStack : Element
         var old = previous as VStack;
         if (old is null || old.Alignment != Alignment)
         {
-            native.Alignment = Alignment.Spec();
-            NextDiagnostics.CountSet(Alignment);
+            var sentAlignment = Alignment.Spec();
+            native.Alignment = sentAlignment;
+            NextDiagnostics.CountSet(sentAlignment);
             changed.Add("alignment");
         }
         if (old is null || old.Spacing != Spacing)
         {
-            native.Spacing = Spacing ?? double.NaN;
-            NextDiagnostics.CountSet(Spacing);
+            var sentSpacing = Spacing ?? double.NaN;
+            native.Spacing = sentSpacing;
+            NextDiagnostics.CountSet(sentSpacing);
             changed.Add("spacing");
         }
         if (old is null || old.Identifier != Identifier)
         {
-            native.Identifier = Identifier;
-            NextDiagnostics.CountSet(Identifier);
+            var sentIdentifier = Identifier;
+            native.Identifier = sentIdentifier;
+            NextDiagnostics.CountSet(sentIdentifier);
             changed.Add("identifier");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -2215,80 +2324,93 @@ public sealed class Group : Element
         var old = previous as Group;
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -2338,80 +2460,93 @@ public sealed class ButtonStyleLabel : Element
         var old = previous as ButtonStyleLabel;
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -2462,80 +2597,93 @@ public sealed class CustomLayout : Element
         var old = previous as CustomLayout;
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
         if (previous is not CustomLayout before || !Equals(before.Layout, Layout))
@@ -2607,98 +2755,114 @@ public sealed class HStack : Element
         var old = previous as HStack;
         if (old is null || old.Alignment != Alignment)
         {
-            native.Alignment = Alignment.Spec();
-            NextDiagnostics.CountSet(Alignment);
+            var sentAlignment = Alignment.Spec();
+            native.Alignment = sentAlignment;
+            NextDiagnostics.CountSet(sentAlignment);
             changed.Add("alignment");
         }
         if (old is null || old.Spacing != Spacing)
         {
-            native.Spacing = Spacing ?? double.NaN;
-            NextDiagnostics.CountSet(Spacing);
+            var sentSpacing = Spacing ?? double.NaN;
+            native.Spacing = sentSpacing;
+            NextDiagnostics.CountSet(sentSpacing);
             changed.Add("spacing");
         }
         if (old is null || old.Identifier != Identifier)
         {
-            native.Identifier = Identifier;
-            NextDiagnostics.CountSet(Identifier);
+            var sentIdentifier = Identifier;
+            native.Identifier = sentIdentifier;
+            NextDiagnostics.CountSet(sentIdentifier);
             changed.Add("identifier");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -2748,80 +2912,93 @@ public sealed class Spacer : Element
         var old = previous as Spacer;
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -2874,116 +3051,135 @@ public sealed class Symbol : Element
         var old = previous as Symbol;
         if (old is null || old.Name != Name)
         {
-            native.Name = Name;
-            NextDiagnostics.CountSet(Name);
+            var sentName = Name;
+            native.Name = sentName;
+            NextDiagnostics.CountSet(sentName);
             changed.Add("name");
         }
         if (old is null || old.ColorLight != ColorLight)
         {
-            native.ColorLight = ColorLight;
-            NextDiagnostics.CountSet(ColorLight);
+            var sentColorLight = ColorLight;
+            native.ColorLight = sentColorLight;
+            NextDiagnostics.CountSet(sentColorLight);
             changed.Add("colorLight");
         }
         if (old is null || old.ColorDark != ColorDark)
         {
-            native.ColorDark = ColorDark;
-            NextDiagnostics.CountSet(ColorDark);
+            var sentColorDark = ColorDark;
+            native.ColorDark = sentColorDark;
+            NextDiagnostics.CountSet(sentColorDark);
             changed.Add("colorDark");
         }
         if (old is null || old.Size != Size)
         {
-            native.Size = Size;
-            NextDiagnostics.CountSet(Size);
+            var sentSize = Size;
+            native.Size = sentSize;
+            NextDiagnostics.CountSet(sentSize);
             changed.Add("size");
         }
         if (old is null || old.Weight != Weight)
         {
-            native.Weight = Weight;
-            NextDiagnostics.CountSet(Weight);
+            var sentWeight = Weight;
+            native.Weight = sentWeight;
+            NextDiagnostics.CountSet(sentWeight);
             changed.Add("weight");
         }
         if (old is null || old.RenderingMode != RenderingMode)
         {
-            native.RenderingMode = RenderingMode;
-            NextDiagnostics.CountSet(RenderingMode);
+            var sentRenderingMode = RenderingMode;
+            native.RenderingMode = sentRenderingMode;
+            NextDiagnostics.CountSet(sentRenderingMode);
             changed.Add("renderingMode");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -3073,202 +3269,236 @@ public sealed class List : Element
         var old = previous as List;
         if (old is null || old.BackgroundLight != BackgroundLight)
         {
-            native.BackgroundLight = BackgroundLight;
-            NextDiagnostics.CountSet(BackgroundLight);
+            var sentBackgroundLight = BackgroundLight;
+            native.BackgroundLight = sentBackgroundLight;
+            NextDiagnostics.CountSet(sentBackgroundLight);
             changed.Add("backgroundLight");
         }
         if (old is null || old.BackgroundDark != BackgroundDark)
         {
-            native.BackgroundDark = BackgroundDark;
-            NextDiagnostics.CountSet(BackgroundDark);
+            var sentBackgroundDark = BackgroundDark;
+            native.BackgroundDark = sentBackgroundDark;
+            NextDiagnostics.CountSet(sentBackgroundDark);
             changed.Add("backgroundDark");
         }
         if (old is null || old.SectionSpacing != SectionSpacing)
         {
-            native.SectionSpacing = SectionSpacing;
-            NextDiagnostics.CountSet(SectionSpacing);
+            var sentSectionSpacing = SectionSpacing;
+            native.SectionSpacing = sentSectionSpacing;
+            NextDiagnostics.CountSet(sentSectionSpacing);
             changed.Add("sectionSpacing");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
         if (old is null || old.RowBackgroundLight != RowBackgroundLight)
         {
-            native.RowBackgroundLight = RowBackgroundLight;
-            NextDiagnostics.CountSet(RowBackgroundLight);
+            var sentRowBackgroundLight = RowBackgroundLight;
+            native.RowBackgroundLight = sentRowBackgroundLight;
+            NextDiagnostics.CountSet(sentRowBackgroundLight);
             changed.Add("rowBackgroundLight");
         }
         if (old is null || old.RowBackgroundDark != RowBackgroundDark)
         {
-            native.RowBackgroundDark = RowBackgroundDark;
-            NextDiagnostics.CountSet(RowBackgroundDark);
+            var sentRowBackgroundDark = RowBackgroundDark;
+            native.RowBackgroundDark = sentRowBackgroundDark;
+            NextDiagnostics.CountSet(sentRowBackgroundDark);
             changed.Add("rowBackgroundDark");
         }
         if (old is null || old.RowSeparator != RowSeparator)
         {
-            native.RowSeparator = RowSeparator;
-            NextDiagnostics.CountSet(RowSeparator);
+            var sentRowSeparator = RowSeparator;
+            native.RowSeparator = sentRowSeparator;
+            NextDiagnostics.CountSet(sentRowSeparator);
             changed.Add("rowSeparator");
         }
         if (old is null || old.RowInsetTop != RowInsetTop)
         {
-            native.RowInsetTop = RowInsetTop;
-            NextDiagnostics.CountSet(RowInsetTop);
+            var sentRowInsetTop = RowInsetTop;
+            native.RowInsetTop = sentRowInsetTop;
+            NextDiagnostics.CountSet(sentRowInsetTop);
             changed.Add("rowInsetTop");
         }
         if (old is null || old.RowInsetLeading != RowInsetLeading)
         {
-            native.RowInsetLeading = RowInsetLeading;
-            NextDiagnostics.CountSet(RowInsetLeading);
+            var sentRowInsetLeading = RowInsetLeading;
+            native.RowInsetLeading = sentRowInsetLeading;
+            NextDiagnostics.CountSet(sentRowInsetLeading);
             changed.Add("rowInsetLeading");
         }
         if (old is null || old.RowInsetBottom != RowInsetBottom)
         {
-            native.RowInsetBottom = RowInsetBottom;
-            NextDiagnostics.CountSet(RowInsetBottom);
+            var sentRowInsetBottom = RowInsetBottom;
+            native.RowInsetBottom = sentRowInsetBottom;
+            NextDiagnostics.CountSet(sentRowInsetBottom);
             changed.Add("rowInsetBottom");
         }
         if (old is null || old.RowInsetTrailing != RowInsetTrailing)
         {
-            native.RowInsetTrailing = RowInsetTrailing;
-            NextDiagnostics.CountSet(RowInsetTrailing);
+            var sentRowInsetTrailing = RowInsetTrailing;
+            native.RowInsetTrailing = sentRowInsetTrailing;
+            NextDiagnostics.CountSet(sentRowInsetTrailing);
             changed.Add("rowInsetTrailing");
         }
         if (old is null || old.TabBarHidden != TabBarHidden)
         {
-            native.TabBarHidden = TabBarHidden;
-            NextDiagnostics.CountSet(TabBarHidden);
+            var sentTabBarHidden = TabBarHidden;
+            native.TabBarHidden = sentTabBarHidden;
+            NextDiagnostics.CountSet(sentTabBarHidden);
             changed.Add("tabBarHidden");
         }
         if (old is null || old.TabBarHiddenOnlyInCompactWidth != TabBarHiddenOnlyInCompactWidth)
         {
-            native.TabBarHiddenOnlyInCompactWidth = TabBarHiddenOnlyInCompactWidth;
-            NextDiagnostics.CountSet(TabBarHiddenOnlyInCompactWidth);
+            var sentTabBarHiddenOnlyInCompactWidth = TabBarHiddenOnlyInCompactWidth;
+            native.TabBarHiddenOnlyInCompactWidth = sentTabBarHiddenOnlyInCompactWidth;
+            NextDiagnostics.CountSet(sentTabBarHiddenOnlyInCompactWidth);
             changed.Add("tabBarHiddenOnlyInCompactWidth");
         }
         if (old is null || old.NavigationBarBackgroundLight != NavigationBarBackgroundLight)
         {
-            native.NavigationBarBackgroundLight = NavigationBarBackgroundLight;
-            NextDiagnostics.CountSet(NavigationBarBackgroundLight);
+            var sentNavigationBarBackgroundLight = NavigationBarBackgroundLight;
+            native.NavigationBarBackgroundLight = sentNavigationBarBackgroundLight;
+            NextDiagnostics.CountSet(sentNavigationBarBackgroundLight);
             changed.Add("navigationBarBackgroundLight");
         }
         if (old is null || old.NavigationBarBackgroundDark != NavigationBarBackgroundDark)
         {
-            native.NavigationBarBackgroundDark = NavigationBarBackgroundDark;
-            NextDiagnostics.CountSet(NavigationBarBackgroundDark);
+            var sentNavigationBarBackgroundDark = NavigationBarBackgroundDark;
+            native.NavigationBarBackgroundDark = sentNavigationBarBackgroundDark;
+            NextDiagnostics.CountSet(sentNavigationBarBackgroundDark);
             changed.Add("navigationBarBackgroundDark");
         }
         if (old is null || old.NavigationBarColorScheme != NavigationBarColorScheme)
         {
-            native.NavigationBarColorScheme = NavigationBarColorScheme;
-            NextDiagnostics.CountSet(NavigationBarColorScheme);
+            var sentNavigationBarColorScheme = NavigationBarColorScheme;
+            native.NavigationBarColorScheme = sentNavigationBarColorScheme;
+            NextDiagnostics.CountSet(sentNavigationBarColorScheme);
             changed.Add("navigationBarColorScheme");
         }
         if (old is null || old.TabBarBackgroundLight != TabBarBackgroundLight)
         {
-            native.TabBarBackgroundLight = TabBarBackgroundLight;
-            NextDiagnostics.CountSet(TabBarBackgroundLight);
+            var sentTabBarBackgroundLight = TabBarBackgroundLight;
+            native.TabBarBackgroundLight = sentTabBarBackgroundLight;
+            NextDiagnostics.CountSet(sentTabBarBackgroundLight);
             changed.Add("tabBarBackgroundLight");
         }
         if (old is null || old.TabBarBackgroundDark != TabBarBackgroundDark)
         {
-            native.TabBarBackgroundDark = TabBarBackgroundDark;
-            NextDiagnostics.CountSet(TabBarBackgroundDark);
+            var sentTabBarBackgroundDark = TabBarBackgroundDark;
+            native.TabBarBackgroundDark = sentTabBarBackgroundDark;
+            NextDiagnostics.CountSet(sentTabBarBackgroundDark);
             changed.Add("tabBarBackgroundDark");
         }
         if (old is null || old.TabBarColorScheme != TabBarColorScheme)
         {
-            native.TabBarColorScheme = TabBarColorScheme;
-            NextDiagnostics.CountSet(TabBarColorScheme);
+            var sentTabBarColorScheme = TabBarColorScheme;
+            native.TabBarColorScheme = sentTabBarColorScheme;
+            NextDiagnostics.CountSet(sentTabBarColorScheme);
             changed.Add("tabBarColorScheme");
         }
         if (old is null || old.NavigationSubtitle != NavigationSubtitle)
         {
-            native.NavigationSubtitle = NavigationSubtitle;
-            NextDiagnostics.CountSet(NavigationSubtitle);
+            var sentNavigationSubtitle = NavigationSubtitle;
+            native.NavigationSubtitle = sentNavigationSubtitle;
+            NextDiagnostics.CountSet(sentNavigationSubtitle);
             changed.Add("navigationSubtitle");
         }
         if (old is null || old.SearchEnabled != SearchEnabled)
         {
-            native.SearchEnabled = SearchEnabled;
-            NextDiagnostics.CountSet(SearchEnabled);
+            var sentSearchEnabled = SearchEnabled;
+            native.SearchEnabled = sentSearchEnabled;
+            NextDiagnostics.CountSet(sentSearchEnabled);
             changed.Add("searchEnabled");
         }
+        NextDiagnostics.CountRead();
         if (native.SearchText != SearchText)
         {
             native.SearchText = SearchText;
@@ -3280,8 +3510,9 @@ public sealed class List : Element
         }
         if (old is null || old.SearchPrompt != SearchPrompt)
         {
-            native.SearchPrompt = SearchPrompt;
-            NextDiagnostics.CountSet(SearchPrompt);
+            var sentSearchPrompt = SearchPrompt;
+            native.SearchPrompt = sentSearchPrompt;
+            NextDiagnostics.CountSet(sentSearchPrompt);
             changed.Add("searchPrompt");
         }
         if (old is null || !old.SearchTokens.SequenceEqual(SearchTokens))
@@ -3298,32 +3529,37 @@ public sealed class List : Element
         }
         if (old is null || old.TitleDisplayMode != TitleDisplayMode)
         {
-            native.TitleDisplayMode = TitleDisplayMode;
-            NextDiagnostics.CountSet(TitleDisplayMode);
+            var sentTitleDisplayMode = TitleDisplayMode;
+            native.TitleDisplayMode = sentTitleDisplayMode;
+            NextDiagnostics.CountSet(sentTitleDisplayMode);
             changed.Add("titleDisplayMode");
         }
         if (old is null || old.ThemedTitle != ThemedTitle)
         {
-            native.ThemedTitle = ThemedTitle;
-            NextDiagnostics.CountSet(ThemedTitle);
+            var sentThemedTitle = ThemedTitle;
+            native.ThemedTitle = sentThemedTitle;
+            NextDiagnostics.CountSet(sentThemedTitle);
             changed.Add("themedTitle");
         }
         if (old is null || old.SearchPlacement != SearchPlacement)
         {
-            native.SearchPlacement = SearchPlacement;
-            NextDiagnostics.CountSet(SearchPlacement);
+            var sentSearchPlacement = SearchPlacement;
+            native.SearchPlacement = sentSearchPlacement;
+            NextDiagnostics.CountSet(sentSearchPlacement);
             changed.Add("searchPlacement");
         }
         if (old is null || old.SearchKeepsToolbar != SearchKeepsToolbar)
         {
-            native.SearchKeepsToolbar = SearchKeepsToolbar;
-            NextDiagnostics.CountSet(SearchKeepsToolbar);
+            var sentSearchKeepsToolbar = SearchKeepsToolbar;
+            native.SearchKeepsToolbar = sentSearchKeepsToolbar;
+            NextDiagnostics.CountSet(sentSearchKeepsToolbar);
             changed.Add("searchKeepsToolbar");
         }
         if (old is null || old.ScrollDismissesKeyboard != ScrollDismissesKeyboard)
         {
-            native.ScrollDismissesKeyboard = ScrollDismissesKeyboard;
-            NextDiagnostics.CountSet(ScrollDismissesKeyboard);
+            var sentScrollDismissesKeyboard = ScrollDismissesKeyboard;
+            native.ScrollDismissesKeyboard = sentScrollDismissesKeyboard;
+            NextDiagnostics.CountSet(sentScrollDismissesKeyboard);
             changed.Add("scrollDismissesKeyboard");
         }
     }
@@ -3394,98 +3630,114 @@ public sealed class Button : Element
         var old = previous as Button;
         if (old is null || old.Title != Title)
         {
-            native.Title = Title;
-            NextDiagnostics.CountSet(Title);
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            NextDiagnostics.CountSet(sentTitle);
             changed.Add("title");
         }
         if (old is null || old.SystemImage != SystemImage)
         {
-            native.SystemImage = SystemImage;
-            NextDiagnostics.CountSet(SystemImage);
+            var sentSystemImage = SystemImage;
+            native.SystemImage = sentSystemImage;
+            NextDiagnostics.CountSet(sentSystemImage);
             changed.Add("systemImage");
         }
         if (old is null || old.Role != Role)
         {
-            native.Role = Role;
-            NextDiagnostics.CountSet(Role);
+            var sentRole = Role;
+            native.Role = sentRole;
+            NextDiagnostics.CountSet(sentRole);
             changed.Add("role");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -3542,86 +3794,100 @@ public sealed class Navigation : Element
         var old = previous as Navigation;
         if (old is null || old.Title != Title)
         {
-            native.Title = Title;
-            NextDiagnostics.CountSet(Title);
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            NextDiagnostics.CountSet(sentTitle);
             changed.Add("title");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -3632,8 +3898,11 @@ public sealed class Navigation : Element
     internal override void SetDestination(NXTNode node, NXTNode? destination) =>
         ((NXTNavigation)node).Destination = destination!;
 
-    internal override IntPtr GetDestinationHandle(NXTNode node) =>
-        ((NXTNavigation)node).Destination?.Handle ?? IntPtr.Zero;
+    internal override IntPtr GetDestinationHandle(NXTNode node)
+    {
+        NextDiagnostics.CountRead();
+        return ((NXTNavigation)node).Destination?.Handle ?? IntPtr.Zero;
+    }
 
     internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
     {
@@ -3722,214 +3991,250 @@ public sealed class Form : Element
         var old = previous as Form;
         if (old is null || old.Title != Title)
         {
-            native.Title = Title;
-            NextDiagnostics.CountSet(Title);
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            NextDiagnostics.CountSet(sentTitle);
             changed.Add("title");
         }
         if (old is null || old.BackgroundLight != BackgroundLight)
         {
-            native.BackgroundLight = BackgroundLight;
-            NextDiagnostics.CountSet(BackgroundLight);
+            var sentBackgroundLight = BackgroundLight;
+            native.BackgroundLight = sentBackgroundLight;
+            NextDiagnostics.CountSet(sentBackgroundLight);
             changed.Add("backgroundLight");
         }
         if (old is null || old.BackgroundDark != BackgroundDark)
         {
-            native.BackgroundDark = BackgroundDark;
-            NextDiagnostics.CountSet(BackgroundDark);
+            var sentBackgroundDark = BackgroundDark;
+            native.BackgroundDark = sentBackgroundDark;
+            NextDiagnostics.CountSet(sentBackgroundDark);
             changed.Add("backgroundDark");
         }
         if (old is null || old.ListStyle != ListStyle)
         {
-            native.ListStyle = ListStyle;
-            NextDiagnostics.CountSet(ListStyle);
+            var sentListStyle = ListStyle;
+            native.ListStyle = sentListStyle;
+            NextDiagnostics.CountSet(sentListStyle);
             changed.Add("listStyle");
         }
         if (old is null || old.SectionSpacing != SectionSpacing)
         {
-            native.SectionSpacing = SectionSpacing;
-            NextDiagnostics.CountSet(SectionSpacing);
+            var sentSectionSpacing = SectionSpacing;
+            native.SectionSpacing = sentSectionSpacing;
+            NextDiagnostics.CountSet(sentSectionSpacing);
             changed.Add("sectionSpacing");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
         if (old is null || old.RowBackgroundLight != RowBackgroundLight)
         {
-            native.RowBackgroundLight = RowBackgroundLight;
-            NextDiagnostics.CountSet(RowBackgroundLight);
+            var sentRowBackgroundLight = RowBackgroundLight;
+            native.RowBackgroundLight = sentRowBackgroundLight;
+            NextDiagnostics.CountSet(sentRowBackgroundLight);
             changed.Add("rowBackgroundLight");
         }
         if (old is null || old.RowBackgroundDark != RowBackgroundDark)
         {
-            native.RowBackgroundDark = RowBackgroundDark;
-            NextDiagnostics.CountSet(RowBackgroundDark);
+            var sentRowBackgroundDark = RowBackgroundDark;
+            native.RowBackgroundDark = sentRowBackgroundDark;
+            NextDiagnostics.CountSet(sentRowBackgroundDark);
             changed.Add("rowBackgroundDark");
         }
         if (old is null || old.RowSeparator != RowSeparator)
         {
-            native.RowSeparator = RowSeparator;
-            NextDiagnostics.CountSet(RowSeparator);
+            var sentRowSeparator = RowSeparator;
+            native.RowSeparator = sentRowSeparator;
+            NextDiagnostics.CountSet(sentRowSeparator);
             changed.Add("rowSeparator");
         }
         if (old is null || old.RowInsetTop != RowInsetTop)
         {
-            native.RowInsetTop = RowInsetTop;
-            NextDiagnostics.CountSet(RowInsetTop);
+            var sentRowInsetTop = RowInsetTop;
+            native.RowInsetTop = sentRowInsetTop;
+            NextDiagnostics.CountSet(sentRowInsetTop);
             changed.Add("rowInsetTop");
         }
         if (old is null || old.RowInsetLeading != RowInsetLeading)
         {
-            native.RowInsetLeading = RowInsetLeading;
-            NextDiagnostics.CountSet(RowInsetLeading);
+            var sentRowInsetLeading = RowInsetLeading;
+            native.RowInsetLeading = sentRowInsetLeading;
+            NextDiagnostics.CountSet(sentRowInsetLeading);
             changed.Add("rowInsetLeading");
         }
         if (old is null || old.RowInsetBottom != RowInsetBottom)
         {
-            native.RowInsetBottom = RowInsetBottom;
-            NextDiagnostics.CountSet(RowInsetBottom);
+            var sentRowInsetBottom = RowInsetBottom;
+            native.RowInsetBottom = sentRowInsetBottom;
+            NextDiagnostics.CountSet(sentRowInsetBottom);
             changed.Add("rowInsetBottom");
         }
         if (old is null || old.RowInsetTrailing != RowInsetTrailing)
         {
-            native.RowInsetTrailing = RowInsetTrailing;
-            NextDiagnostics.CountSet(RowInsetTrailing);
+            var sentRowInsetTrailing = RowInsetTrailing;
+            native.RowInsetTrailing = sentRowInsetTrailing;
+            NextDiagnostics.CountSet(sentRowInsetTrailing);
             changed.Add("rowInsetTrailing");
         }
         if (old is null || old.TabBarHidden != TabBarHidden)
         {
-            native.TabBarHidden = TabBarHidden;
-            NextDiagnostics.CountSet(TabBarHidden);
+            var sentTabBarHidden = TabBarHidden;
+            native.TabBarHidden = sentTabBarHidden;
+            NextDiagnostics.CountSet(sentTabBarHidden);
             changed.Add("tabBarHidden");
         }
         if (old is null || old.TabBarHiddenOnlyInCompactWidth != TabBarHiddenOnlyInCompactWidth)
         {
-            native.TabBarHiddenOnlyInCompactWidth = TabBarHiddenOnlyInCompactWidth;
-            NextDiagnostics.CountSet(TabBarHiddenOnlyInCompactWidth);
+            var sentTabBarHiddenOnlyInCompactWidth = TabBarHiddenOnlyInCompactWidth;
+            native.TabBarHiddenOnlyInCompactWidth = sentTabBarHiddenOnlyInCompactWidth;
+            NextDiagnostics.CountSet(sentTabBarHiddenOnlyInCompactWidth);
             changed.Add("tabBarHiddenOnlyInCompactWidth");
         }
         if (old is null || old.NavigationBarBackgroundLight != NavigationBarBackgroundLight)
         {
-            native.NavigationBarBackgroundLight = NavigationBarBackgroundLight;
-            NextDiagnostics.CountSet(NavigationBarBackgroundLight);
+            var sentNavigationBarBackgroundLight = NavigationBarBackgroundLight;
+            native.NavigationBarBackgroundLight = sentNavigationBarBackgroundLight;
+            NextDiagnostics.CountSet(sentNavigationBarBackgroundLight);
             changed.Add("navigationBarBackgroundLight");
         }
         if (old is null || old.NavigationBarBackgroundDark != NavigationBarBackgroundDark)
         {
-            native.NavigationBarBackgroundDark = NavigationBarBackgroundDark;
-            NextDiagnostics.CountSet(NavigationBarBackgroundDark);
+            var sentNavigationBarBackgroundDark = NavigationBarBackgroundDark;
+            native.NavigationBarBackgroundDark = sentNavigationBarBackgroundDark;
+            NextDiagnostics.CountSet(sentNavigationBarBackgroundDark);
             changed.Add("navigationBarBackgroundDark");
         }
         if (old is null || old.NavigationBarColorScheme != NavigationBarColorScheme)
         {
-            native.NavigationBarColorScheme = NavigationBarColorScheme;
-            NextDiagnostics.CountSet(NavigationBarColorScheme);
+            var sentNavigationBarColorScheme = NavigationBarColorScheme;
+            native.NavigationBarColorScheme = sentNavigationBarColorScheme;
+            NextDiagnostics.CountSet(sentNavigationBarColorScheme);
             changed.Add("navigationBarColorScheme");
         }
         if (old is null || old.TabBarBackgroundLight != TabBarBackgroundLight)
         {
-            native.TabBarBackgroundLight = TabBarBackgroundLight;
-            NextDiagnostics.CountSet(TabBarBackgroundLight);
+            var sentTabBarBackgroundLight = TabBarBackgroundLight;
+            native.TabBarBackgroundLight = sentTabBarBackgroundLight;
+            NextDiagnostics.CountSet(sentTabBarBackgroundLight);
             changed.Add("tabBarBackgroundLight");
         }
         if (old is null || old.TabBarBackgroundDark != TabBarBackgroundDark)
         {
-            native.TabBarBackgroundDark = TabBarBackgroundDark;
-            NextDiagnostics.CountSet(TabBarBackgroundDark);
+            var sentTabBarBackgroundDark = TabBarBackgroundDark;
+            native.TabBarBackgroundDark = sentTabBarBackgroundDark;
+            NextDiagnostics.CountSet(sentTabBarBackgroundDark);
             changed.Add("tabBarBackgroundDark");
         }
         if (old is null || old.TabBarColorScheme != TabBarColorScheme)
         {
-            native.TabBarColorScheme = TabBarColorScheme;
-            NextDiagnostics.CountSet(TabBarColorScheme);
+            var sentTabBarColorScheme = TabBarColorScheme;
+            native.TabBarColorScheme = sentTabBarColorScheme;
+            NextDiagnostics.CountSet(sentTabBarColorScheme);
             changed.Add("tabBarColorScheme");
         }
         if (old is null || old.NavigationSubtitle != NavigationSubtitle)
         {
-            native.NavigationSubtitle = NavigationSubtitle;
-            NextDiagnostics.CountSet(NavigationSubtitle);
+            var sentNavigationSubtitle = NavigationSubtitle;
+            native.NavigationSubtitle = sentNavigationSubtitle;
+            NextDiagnostics.CountSet(sentNavigationSubtitle);
             changed.Add("navigationSubtitle");
         }
         if (old is null || old.SearchEnabled != SearchEnabled)
         {
-            native.SearchEnabled = SearchEnabled;
-            NextDiagnostics.CountSet(SearchEnabled);
+            var sentSearchEnabled = SearchEnabled;
+            native.SearchEnabled = sentSearchEnabled;
+            NextDiagnostics.CountSet(sentSearchEnabled);
             changed.Add("searchEnabled");
         }
+        NextDiagnostics.CountRead();
         if (native.SearchText != SearchText)
         {
             native.SearchText = SearchText;
@@ -3941,8 +4246,9 @@ public sealed class Form : Element
         }
         if (old is null || old.SearchPrompt != SearchPrompt)
         {
-            native.SearchPrompt = SearchPrompt;
-            NextDiagnostics.CountSet(SearchPrompt);
+            var sentSearchPrompt = SearchPrompt;
+            native.SearchPrompt = sentSearchPrompt;
+            NextDiagnostics.CountSet(sentSearchPrompt);
             changed.Add("searchPrompt");
         }
         if (old is null || !old.SearchTokens.SequenceEqual(SearchTokens))
@@ -3959,32 +4265,37 @@ public sealed class Form : Element
         }
         if (old is null || old.TitleDisplayMode != TitleDisplayMode)
         {
-            native.TitleDisplayMode = TitleDisplayMode;
-            NextDiagnostics.CountSet(TitleDisplayMode);
+            var sentTitleDisplayMode = TitleDisplayMode;
+            native.TitleDisplayMode = sentTitleDisplayMode;
+            NextDiagnostics.CountSet(sentTitleDisplayMode);
             changed.Add("titleDisplayMode");
         }
         if (old is null || old.ThemedTitle != ThemedTitle)
         {
-            native.ThemedTitle = ThemedTitle;
-            NextDiagnostics.CountSet(ThemedTitle);
+            var sentThemedTitle = ThemedTitle;
+            native.ThemedTitle = sentThemedTitle;
+            NextDiagnostics.CountSet(sentThemedTitle);
             changed.Add("themedTitle");
         }
         if (old is null || old.SearchPlacement != SearchPlacement)
         {
-            native.SearchPlacement = SearchPlacement;
-            NextDiagnostics.CountSet(SearchPlacement);
+            var sentSearchPlacement = SearchPlacement;
+            native.SearchPlacement = sentSearchPlacement;
+            NextDiagnostics.CountSet(sentSearchPlacement);
             changed.Add("searchPlacement");
         }
         if (old is null || old.SearchKeepsToolbar != SearchKeepsToolbar)
         {
-            native.SearchKeepsToolbar = SearchKeepsToolbar;
-            NextDiagnostics.CountSet(SearchKeepsToolbar);
+            var sentSearchKeepsToolbar = SearchKeepsToolbar;
+            native.SearchKeepsToolbar = sentSearchKeepsToolbar;
+            NextDiagnostics.CountSet(sentSearchKeepsToolbar);
             changed.Add("searchKeepsToolbar");
         }
         if (old is null || old.ScrollDismissesKeyboard != ScrollDismissesKeyboard)
         {
-            native.ScrollDismissesKeyboard = ScrollDismissesKeyboard;
-            NextDiagnostics.CountSet(ScrollDismissesKeyboard);
+            var sentScrollDismissesKeyboard = ScrollDismissesKeyboard;
+            native.ScrollDismissesKeyboard = sentScrollDismissesKeyboard;
+            NextDiagnostics.CountSet(sentScrollDismissesKeyboard);
             changed.Add("scrollDismissesKeyboard");
         }
     }
@@ -4057,158 +4368,184 @@ public sealed class Section : Element
         var old = previous as Section;
         if (old is null || old.Title != Title)
         {
-            native.Title = Title;
-            NextDiagnostics.CountSet(Title);
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            NextDiagnostics.CountSet(sentTitle);
             changed.Add("title");
         }
         if (old is null || old.HeaderSize != HeaderSize)
         {
-            native.HeaderSize = HeaderSize;
-            NextDiagnostics.CountSet(HeaderSize);
+            var sentHeaderSize = HeaderSize;
+            native.HeaderSize = sentHeaderSize;
+            NextDiagnostics.CountSet(sentHeaderSize);
             changed.Add("headerSize");
         }
         if (old is null || old.HeaderWeight != HeaderWeight)
         {
-            native.HeaderWeight = HeaderWeight;
-            NextDiagnostics.CountSet(HeaderWeight);
+            var sentHeaderWeight = HeaderWeight;
+            native.HeaderWeight = sentHeaderWeight;
+            NextDiagnostics.CountSet(sentHeaderWeight);
             changed.Add("headerWeight");
         }
         if (old is null || old.HeaderHeading != HeaderHeading)
         {
-            native.HeaderHeading = HeaderHeading;
-            NextDiagnostics.CountSet(HeaderHeading);
+            var sentHeaderHeading = HeaderHeading;
+            native.HeaderHeading = sentHeaderHeading;
+            NextDiagnostics.CountSet(sentHeaderHeading);
             changed.Add("headerHeading");
         }
         if (old is null || old.HeaderColorLight != HeaderColorLight)
         {
-            native.HeaderColorLight = HeaderColorLight;
-            NextDiagnostics.CountSet(HeaderColorLight);
+            var sentHeaderColorLight = HeaderColorLight;
+            native.HeaderColorLight = sentHeaderColorLight;
+            NextDiagnostics.CountSet(sentHeaderColorLight);
             changed.Add("headerColorLight");
         }
         if (old is null || old.HeaderColorDark != HeaderColorDark)
         {
-            native.HeaderColorDark = HeaderColorDark;
-            NextDiagnostics.CountSet(HeaderColorDark);
+            var sentHeaderColorDark = HeaderColorDark;
+            native.HeaderColorDark = sentHeaderColorDark;
+            NextDiagnostics.CountSet(sentHeaderColorDark);
             changed.Add("headerColorDark");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
         if (old is null || old.RowBackgroundLight != RowBackgroundLight)
         {
-            native.RowBackgroundLight = RowBackgroundLight;
-            NextDiagnostics.CountSet(RowBackgroundLight);
+            var sentRowBackgroundLight = RowBackgroundLight;
+            native.RowBackgroundLight = sentRowBackgroundLight;
+            NextDiagnostics.CountSet(sentRowBackgroundLight);
             changed.Add("rowBackgroundLight");
         }
         if (old is null || old.RowBackgroundDark != RowBackgroundDark)
         {
-            native.RowBackgroundDark = RowBackgroundDark;
-            NextDiagnostics.CountSet(RowBackgroundDark);
+            var sentRowBackgroundDark = RowBackgroundDark;
+            native.RowBackgroundDark = sentRowBackgroundDark;
+            NextDiagnostics.CountSet(sentRowBackgroundDark);
             changed.Add("rowBackgroundDark");
         }
         if (old is null || old.RowSeparator != RowSeparator)
         {
-            native.RowSeparator = RowSeparator;
-            NextDiagnostics.CountSet(RowSeparator);
+            var sentRowSeparator = RowSeparator;
+            native.RowSeparator = sentRowSeparator;
+            NextDiagnostics.CountSet(sentRowSeparator);
             changed.Add("rowSeparator");
         }
         if (old is null || old.RowInsetTop != RowInsetTop)
         {
-            native.RowInsetTop = RowInsetTop;
-            NextDiagnostics.CountSet(RowInsetTop);
+            var sentRowInsetTop = RowInsetTop;
+            native.RowInsetTop = sentRowInsetTop;
+            NextDiagnostics.CountSet(sentRowInsetTop);
             changed.Add("rowInsetTop");
         }
         if (old is null || old.RowInsetLeading != RowInsetLeading)
         {
-            native.RowInsetLeading = RowInsetLeading;
-            NextDiagnostics.CountSet(RowInsetLeading);
+            var sentRowInsetLeading = RowInsetLeading;
+            native.RowInsetLeading = sentRowInsetLeading;
+            NextDiagnostics.CountSet(sentRowInsetLeading);
             changed.Add("rowInsetLeading");
         }
         if (old is null || old.RowInsetBottom != RowInsetBottom)
         {
-            native.RowInsetBottom = RowInsetBottom;
-            NextDiagnostics.CountSet(RowInsetBottom);
+            var sentRowInsetBottom = RowInsetBottom;
+            native.RowInsetBottom = sentRowInsetBottom;
+            NextDiagnostics.CountSet(sentRowInsetBottom);
             changed.Add("rowInsetBottom");
         }
         if (old is null || old.RowInsetTrailing != RowInsetTrailing)
         {
-            native.RowInsetTrailing = RowInsetTrailing;
-            NextDiagnostics.CountSet(RowInsetTrailing);
+            var sentRowInsetTrailing = RowInsetTrailing;
+            native.RowInsetTrailing = sentRowInsetTrailing;
+            NextDiagnostics.CountSet(sentRowInsetTrailing);
             changed.Add("rowInsetTrailing");
         }
     }
@@ -4272,10 +4609,12 @@ public sealed class Toggle : Element
         var old = previous as Toggle;
         if (old is null || old.Title != Title)
         {
-            native.Title = Title;
-            NextDiagnostics.CountSet(Title);
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            NextDiagnostics.CountSet(sentTitle);
             changed.Add("title");
         }
+        NextDiagnostics.CountRead();
         if (native.IsOn != IsOn)
         {
             native.IsOn = IsOn;
@@ -4287,104 +4626,121 @@ public sealed class Toggle : Element
         }
         if (old is null || old.IsEnabled != IsEnabled)
         {
-            native.IsEnabled = IsEnabled;
-            NextDiagnostics.CountSet(IsEnabled);
+            var sentIsEnabled = IsEnabled;
+            native.IsEnabled = sentIsEnabled;
+            NextDiagnostics.CountSet(sentIsEnabled);
             changed.Add("isEnabled");
         }
         if (old is null || old.LabelsHidden != LabelsHidden)
         {
-            native.LabelsHidden = LabelsHidden;
-            NextDiagnostics.CountSet(LabelsHidden);
+            var sentLabelsHidden = LabelsHidden;
+            native.LabelsHidden = sentLabelsHidden;
+            NextDiagnostics.CountSet(sentLabelsHidden);
             changed.Add("labelsHidden");
         }
         if (old is null || old.TintLight != TintLight)
         {
-            native.TintLight = TintLight;
-            NextDiagnostics.CountSet(TintLight);
+            var sentTintLight = TintLight;
+            native.TintLight = sentTintLight;
+            NextDiagnostics.CountSet(sentTintLight);
             changed.Add("tintLight");
         }
         if (old is null || old.TintDark != TintDark)
         {
-            native.TintDark = TintDark;
-            NextDiagnostics.CountSet(TintDark);
+            var sentTintDark = TintDark;
+            native.TintDark = sentTintDark;
+            NextDiagnostics.CountSet(sentTintDark);
             changed.Add("tintDark");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -4439,10 +4795,12 @@ public sealed class Slider : Element
         var old = previous as Slider;
         if (old is null || old.Title != Title)
         {
-            native.Title = Title;
-            NextDiagnostics.CountSet(Title);
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            NextDiagnostics.CountSet(sentTitle);
             changed.Add("title");
         }
+        NextDiagnostics.CountRead();
         if (native.Value != Value)
         {
             native.Value = Value;
@@ -4454,104 +4812,121 @@ public sealed class Slider : Element
         }
         if (old is null || old.Minimum != Minimum)
         {
-            native.Minimum = Minimum;
-            NextDiagnostics.CountSet(Minimum);
+            var sentMinimum = Minimum;
+            native.Minimum = sentMinimum;
+            NextDiagnostics.CountSet(sentMinimum);
             changed.Add("minimum");
         }
         if (old is null || old.Maximum != Maximum)
         {
-            native.Maximum = Maximum;
-            NextDiagnostics.CountSet(Maximum);
+            var sentMaximum = Maximum;
+            native.Maximum = sentMaximum;
+            NextDiagnostics.CountSet(sentMaximum);
             changed.Add("maximum");
         }
         if (old is null || old.Step != Step)
         {
-            native.Step = Step;
-            NextDiagnostics.CountSet(Step);
+            var sentStep = Step;
+            native.Step = sentStep;
+            NextDiagnostics.CountSet(sentStep);
             changed.Add("step");
         }
         if (old is null || old.IsEnabled != IsEnabled)
         {
-            native.IsEnabled = IsEnabled;
-            NextDiagnostics.CountSet(IsEnabled);
+            var sentIsEnabled = IsEnabled;
+            native.IsEnabled = sentIsEnabled;
+            NextDiagnostics.CountSet(sentIsEnabled);
             changed.Add("isEnabled");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -4617,8 +4992,9 @@ public sealed class Picker : Element
         var old = previous as Picker;
         if (old is null || old.Title != Title)
         {
-            native.Title = Title;
-            NextDiagnostics.CountSet(Title);
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            NextDiagnostics.CountSet(sentTitle);
             changed.Add("title");
         }
         if (old is null || !old.Options.SequenceEqual(Options))
@@ -4627,6 +5003,7 @@ public sealed class Picker : Element
             NextDiagnostics.CountSet(Options);
             changed.Add("options");
         }
+        NextDiagnostics.CountRead();
         if (native.Selection != Selection)
         {
             native.Selection = Selection;
@@ -4638,104 +5015,121 @@ public sealed class Picker : Element
         }
         if (old is null || old.Style != Style)
         {
-            native.Style = Style;
-            NextDiagnostics.CountSet(Style);
+            var sentStyle = Style;
+            native.Style = sentStyle;
+            NextDiagnostics.CountSet(sentStyle);
             changed.Add("style");
         }
         if (old is null || old.IsEnabled != IsEnabled)
         {
-            native.IsEnabled = IsEnabled;
-            NextDiagnostics.CountSet(IsEnabled);
+            var sentIsEnabled = IsEnabled;
+            native.IsEnabled = sentIsEnabled;
+            NextDiagnostics.CountSet(sentIsEnabled);
             changed.Add("isEnabled");
         }
         if (old is null || old.TintLight != TintLight)
         {
-            native.TintLight = TintLight;
-            NextDiagnostics.CountSet(TintLight);
+            var sentTintLight = TintLight;
+            native.TintLight = sentTintLight;
+            NextDiagnostics.CountSet(sentTintLight);
             changed.Add("tintLight");
         }
         if (old is null || old.TintDark != TintDark)
         {
-            native.TintDark = TintDark;
-            NextDiagnostics.CountSet(TintDark);
+            var sentTintDark = TintDark;
+            native.TintDark = sentTintDark;
+            NextDiagnostics.CountSet(sentTintDark);
             changed.Add("tintDark");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -4802,128 +5196,149 @@ public sealed class Progress : Element
         var old = previous as Progress;
         if (old is null || old.Title != Title)
         {
-            native.Title = Title;
-            NextDiagnostics.CountSet(Title);
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            NextDiagnostics.CountSet(sentTitle);
             changed.Add("title");
         }
         if (old is null || old.Value != Value)
         {
-            native.Value = Value;
-            NextDiagnostics.CountSet(Value);
+            var sentValue = Value;
+            native.Value = sentValue;
+            NextDiagnostics.CountSet(sentValue);
             changed.Add("value");
         }
         if (old is null || old.Total != Total)
         {
-            native.Total = Total;
-            NextDiagnostics.CountSet(Total);
+            var sentTotal = Total;
+            native.Total = sentTotal;
+            NextDiagnostics.CountSet(sentTotal);
             changed.Add("total");
         }
         if (old is null || old.TintLight != TintLight)
         {
-            native.TintLight = TintLight;
-            NextDiagnostics.CountSet(TintLight);
+            var sentTintLight = TintLight;
+            native.TintLight = sentTintLight;
+            NextDiagnostics.CountSet(sentTintLight);
             changed.Add("tintLight");
         }
         if (old is null || old.TintDark != TintDark)
         {
-            native.TintDark = TintDark;
-            NextDiagnostics.CountSet(TintDark);
+            var sentTintDark = TintDark;
+            native.TintDark = sentTintDark;
+            NextDiagnostics.CountSet(sentTintDark);
             changed.Add("tintDark");
         }
         if (old is null || old.TrackLight != TrackLight)
         {
-            native.TrackLight = TrackLight;
-            NextDiagnostics.CountSet(TrackLight);
+            var sentTrackLight = TrackLight;
+            native.TrackLight = sentTrackLight;
+            NextDiagnostics.CountSet(sentTrackLight);
             changed.Add("trackLight");
         }
         if (old is null || old.TrackDark != TrackDark)
         {
-            native.TrackDark = TrackDark;
-            NextDiagnostics.CountSet(TrackDark);
+            var sentTrackDark = TrackDark;
+            native.TrackDark = sentTrackDark;
+            NextDiagnostics.CountSet(sentTrackDark);
             changed.Add("trackDark");
         }
         if (old is null || old.Height != Height)
         {
-            native.Height = Height;
-            NextDiagnostics.CountSet(Height);
+            var sentHeight = Height;
+            native.Height = sentHeight;
+            NextDiagnostics.CountSet(sentHeight);
             changed.Add("height");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -4977,86 +5392,100 @@ public sealed class NavigationStack : Element
         var old = previous as NavigationStack;
         if (old is null || old.CanGoBack != CanGoBack)
         {
-            native.CanGoBack = CanGoBack;
-            NextDiagnostics.CountSet(CanGoBack);
+            var sentCanGoBack = CanGoBack;
+            native.CanGoBack = sentCanGoBack;
+            NextDiagnostics.CountSet(sentCanGoBack);
             changed.Add("canGoBack");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -5114,6 +5543,7 @@ public sealed class Tabs : Element
     {
         var native = (NXTTabs)node;
         var old = previous as Tabs;
+        NextDiagnostics.CountRead();
         if (native.Selection != Selection)
         {
             native.Selection = Selection;
@@ -5125,92 +5555,107 @@ public sealed class Tabs : Element
         }
         if (old is null || old.Style != Style)
         {
-            native.Style = Style;
-            NextDiagnostics.CountSet(Style);
+            var sentStyle = Style;
+            native.Style = sentStyle;
+            NextDiagnostics.CountSet(sentStyle);
             changed.Add("style");
         }
         if (old is null || old.MinimizeBehavior != MinimizeBehavior)
         {
-            native.MinimizeBehavior = MinimizeBehavior;
-            NextDiagnostics.CountSet(MinimizeBehavior);
+            var sentMinimizeBehavior = MinimizeBehavior;
+            native.MinimizeBehavior = sentMinimizeBehavior;
+            NextDiagnostics.CountSet(sentMinimizeBehavior);
             changed.Add("minimizeBehavior");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -5267,110 +5712,128 @@ public sealed class Tab : Element
         var old = previous as Tab;
         if (old is null || old.Title != Title)
         {
-            native.Title = Title;
-            NextDiagnostics.CountSet(Title);
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            NextDiagnostics.CountSet(sentTitle);
             changed.Add("title");
         }
         if (old is null || old.Symbol != Symbol)
         {
-            native.Symbol = Symbol;
-            NextDiagnostics.CountSet(Symbol);
+            var sentSymbol = Symbol;
+            native.Symbol = sentSymbol;
+            NextDiagnostics.CountSet(sentSymbol);
             changed.Add("symbol");
         }
         if (old is null || old.Role != Role)
         {
-            native.Role = Role;
-            NextDiagnostics.CountSet(Role);
+            var sentRole = Role;
+            native.Role = sentRole;
+            NextDiagnostics.CountSet(sentRole);
             changed.Add("role");
         }
         if (old is null || old.Hidden != Hidden)
         {
-            native.Hidden = Hidden;
-            NextDiagnostics.CountSet(Hidden);
+            var sentHidden = Hidden;
+            native.Hidden = sentHidden;
+            NextDiagnostics.CountSet(sentHidden);
             changed.Add("hidden");
         }
         if (old is null || old.BadgeCount != BadgeCount)
         {
-            native.BadgeCount = BadgeCount;
-            NextDiagnostics.CountSet(BadgeCount);
+            var sentBadgeCount = BadgeCount;
+            native.BadgeCount = sentBadgeCount;
+            NextDiagnostics.CountSet(sentBadgeCount);
             changed.Add("badgeCount");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -5451,6 +5914,7 @@ public sealed class SplitView : Element
     {
         var native = (NXTSplitView)node;
         var old = previous as SplitView;
+        NextDiagnostics.CountRead();
         if (native.ColumnVisibility != ColumnVisibility)
         {
             native.ColumnVisibility = ColumnVisibility;
@@ -5460,6 +5924,7 @@ public sealed class SplitView : Element
         {
             changed.Add("columnVisibility");
         }
+        NextDiagnostics.CountRead();
         if (native.PreferredCompactColumn != PreferredCompactColumn)
         {
             native.PreferredCompactColumn = PreferredCompactColumn;
@@ -5471,140 +5936,163 @@ public sealed class SplitView : Element
         }
         if (old is null || old.Style != Style)
         {
-            native.Style = Style;
-            NextDiagnostics.CountSet(Style);
+            var sentStyle = Style;
+            native.Style = sentStyle;
+            NextDiagnostics.CountSet(sentStyle);
             changed.Add("style");
         }
         if (old is null || old.SidebarToggleHidden != SidebarToggleHidden)
         {
-            native.SidebarToggleHidden = SidebarToggleHidden;
-            NextDiagnostics.CountSet(SidebarToggleHidden);
+            var sentSidebarToggleHidden = SidebarToggleHidden;
+            native.SidebarToggleHidden = sentSidebarToggleHidden;
+            NextDiagnostics.CountSet(sentSidebarToggleHidden);
             changed.Add("sidebarToggleHidden");
         }
         if (old is null || old.SidebarMinWidth != SidebarMinWidth)
         {
-            native.SidebarMinWidth = SidebarMinWidth;
-            NextDiagnostics.CountSet(SidebarMinWidth);
+            var sentSidebarMinWidth = SidebarMinWidth;
+            native.SidebarMinWidth = sentSidebarMinWidth;
+            NextDiagnostics.CountSet(sentSidebarMinWidth);
             changed.Add("sidebarMinWidth");
         }
         if (old is null || old.SidebarIdealWidth != SidebarIdealWidth)
         {
-            native.SidebarIdealWidth = SidebarIdealWidth;
-            NextDiagnostics.CountSet(SidebarIdealWidth);
+            var sentSidebarIdealWidth = SidebarIdealWidth;
+            native.SidebarIdealWidth = sentSidebarIdealWidth;
+            NextDiagnostics.CountSet(sentSidebarIdealWidth);
             changed.Add("sidebarIdealWidth");
         }
         if (old is null || old.SidebarMaxWidth != SidebarMaxWidth)
         {
-            native.SidebarMaxWidth = SidebarMaxWidth;
-            NextDiagnostics.CountSet(SidebarMaxWidth);
+            var sentSidebarMaxWidth = SidebarMaxWidth;
+            native.SidebarMaxWidth = sentSidebarMaxWidth;
+            NextDiagnostics.CountSet(sentSidebarMaxWidth);
             changed.Add("sidebarMaxWidth");
         }
         if (old is null || old.ContentMinWidth != ContentMinWidth)
         {
-            native.ContentMinWidth = ContentMinWidth;
-            NextDiagnostics.CountSet(ContentMinWidth);
+            var sentContentMinWidth = ContentMinWidth;
+            native.ContentMinWidth = sentContentMinWidth;
+            NextDiagnostics.CountSet(sentContentMinWidth);
             changed.Add("contentMinWidth");
         }
         if (old is null || old.ContentIdealWidth != ContentIdealWidth)
         {
-            native.ContentIdealWidth = ContentIdealWidth;
-            NextDiagnostics.CountSet(ContentIdealWidth);
+            var sentContentIdealWidth = ContentIdealWidth;
+            native.ContentIdealWidth = sentContentIdealWidth;
+            NextDiagnostics.CountSet(sentContentIdealWidth);
             changed.Add("contentIdealWidth");
         }
         if (old is null || old.ContentMaxWidth != ContentMaxWidth)
         {
-            native.ContentMaxWidth = ContentMaxWidth;
-            NextDiagnostics.CountSet(ContentMaxWidth);
+            var sentContentMaxWidth = ContentMaxWidth;
+            native.ContentMaxWidth = sentContentMaxWidth;
+            NextDiagnostics.CountSet(sentContentMaxWidth);
             changed.Add("contentMaxWidth");
         }
         if (old is null || old.TabBarHiddenOnlyInCompactWidth != TabBarHiddenOnlyInCompactWidth)
         {
-            native.TabBarHiddenOnlyInCompactWidth = TabBarHiddenOnlyInCompactWidth;
-            NextDiagnostics.CountSet(TabBarHiddenOnlyInCompactWidth);
+            var sentTabBarHiddenOnlyInCompactWidth = TabBarHiddenOnlyInCompactWidth;
+            native.TabBarHiddenOnlyInCompactWidth = sentTabBarHiddenOnlyInCompactWidth;
+            NextDiagnostics.CountSet(sentTabBarHiddenOnlyInCompactWidth);
             changed.Add("tabBarHiddenOnlyInCompactWidth");
         }
         if (old is null || old.Identifier != Identifier)
         {
-            native.Identifier = Identifier;
-            NextDiagnostics.CountSet(Identifier);
+            var sentIdentifier = Identifier;
+            native.Identifier = sentIdentifier;
+            NextDiagnostics.CountSet(sentIdentifier);
             changed.Add("identifier");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -5676,176 +6164,205 @@ public sealed class Theme : Element
         var old = previous as Theme;
         if (old is null || old.TintLight != TintLight)
         {
-            native.TintLight = TintLight;
-            NextDiagnostics.CountSet(TintLight);
+            var sentTintLight = TintLight;
+            native.TintLight = sentTintLight;
+            NextDiagnostics.CountSet(sentTintLight);
             changed.Add("tintLight");
         }
         if (old is null || old.TintDark != TintDark)
         {
-            native.TintDark = TintDark;
-            NextDiagnostics.CountSet(TintDark);
+            var sentTintDark = TintDark;
+            native.TintDark = sentTintDark;
+            NextDiagnostics.CountSet(sentTintDark);
             changed.Add("tintDark");
         }
         if (old is null || old.ForegroundLight != ForegroundLight)
         {
-            native.ForegroundLight = ForegroundLight;
-            NextDiagnostics.CountSet(ForegroundLight);
+            var sentForegroundLight = ForegroundLight;
+            native.ForegroundLight = sentForegroundLight;
+            NextDiagnostics.CountSet(sentForegroundLight);
             changed.Add("foregroundLight");
         }
         if (old is null || old.ForegroundDark != ForegroundDark)
         {
-            native.ForegroundDark = ForegroundDark;
-            NextDiagnostics.CountSet(ForegroundDark);
+            var sentForegroundDark = ForegroundDark;
+            native.ForegroundDark = sentForegroundDark;
+            NextDiagnostics.CountSet(sentForegroundDark);
             changed.Add("foregroundDark");
         }
         if (old is null || old.BackgroundLight != BackgroundLight)
         {
-            native.BackgroundLight = BackgroundLight;
-            NextDiagnostics.CountSet(BackgroundLight);
+            var sentBackgroundLight = BackgroundLight;
+            native.BackgroundLight = sentBackgroundLight;
+            NextDiagnostics.CountSet(sentBackgroundLight);
             changed.Add("backgroundLight");
         }
         if (old is null || old.BackgroundDark != BackgroundDark)
         {
-            native.BackgroundDark = BackgroundDark;
-            NextDiagnostics.CountSet(BackgroundDark);
+            var sentBackgroundDark = BackgroundDark;
+            native.BackgroundDark = sentBackgroundDark;
+            NextDiagnostics.CountSet(sentBackgroundDark);
             changed.Add("backgroundDark");
         }
         if (old is null || old.ColorScheme != ColorScheme)
         {
-            native.ColorScheme = ColorScheme;
-            NextDiagnostics.CountSet(ColorScheme);
+            var sentColorScheme = ColorScheme;
+            native.ColorScheme = sentColorScheme;
+            NextDiagnostics.CountSet(sentColorScheme);
             changed.Add("colorScheme");
         }
         if (old is null || old.Locale != Locale)
         {
-            native.Locale = Locale;
-            NextDiagnostics.CountSet(Locale);
+            var sentLocale = Locale;
+            native.Locale = sentLocale;
+            NextDiagnostics.CountSet(sentLocale);
             changed.Add("locale");
         }
         if (old is null || old.DynamicTypeSize != DynamicTypeSize)
         {
-            native.DynamicTypeSize = DynamicTypeSize;
-            NextDiagnostics.CountSet(DynamicTypeSize);
+            var sentDynamicTypeSize = DynamicTypeSize;
+            native.DynamicTypeSize = sentDynamicTypeSize;
+            NextDiagnostics.CountSet(sentDynamicTypeSize);
             changed.Add("dynamicTypeSize");
         }
         if (old is null || old.Palette != Palette)
         {
-            native.Palette = Palette;
-            NextDiagnostics.CountSet(Palette);
+            var sentPalette = Palette;
+            native.Palette = sentPalette;
+            NextDiagnostics.CountSet(sentPalette);
             changed.Add("palette");
         }
         if (old is null || old.FontName != FontName)
         {
-            native.FontName = FontName;
-            NextDiagnostics.CountSet(FontName);
+            var sentFontName = FontName;
+            native.FontName = sentFontName;
+            NextDiagnostics.CountSet(sentFontName);
             changed.Add("fontName");
         }
         if (old is null || old.BoldFontName != BoldFontName)
         {
-            native.BoldFontName = BoldFontName;
-            NextDiagnostics.CountSet(BoldFontName);
+            var sentBoldFontName = BoldFontName;
+            native.BoldFontName = sentBoldFontName;
+            NextDiagnostics.CountSet(sentBoldFontName);
             changed.Add("boldFontName");
         }
         if (old is null || old.HeadingFontName != HeadingFontName)
         {
-            native.HeadingFontName = HeadingFontName;
-            NextDiagnostics.CountSet(HeadingFontName);
+            var sentHeadingFontName = HeadingFontName;
+            native.HeadingFontName = sentHeadingFontName;
+            NextDiagnostics.CountSet(sentHeadingFontName);
             changed.Add("headingFontName");
         }
         if (old is null || old.HeadingBoldFontName != HeadingBoldFontName)
         {
-            native.HeadingBoldFontName = HeadingBoldFontName;
-            NextDiagnostics.CountSet(HeadingBoldFontName);
+            var sentHeadingBoldFontName = HeadingBoldFontName;
+            native.HeadingBoldFontName = sentHeadingBoldFontName;
+            NextDiagnostics.CountSet(sentHeadingBoldFontName);
             changed.Add("headingBoldFontName");
         }
         if (old is null || old.FontScale != FontScale)
         {
-            native.FontScale = FontScale;
-            NextDiagnostics.CountSet(FontScale);
+            var sentFontScale = FontScale;
+            native.FontScale = sentFontScale;
+            NextDiagnostics.CountSet(sentFontScale);
             changed.Add("fontScale");
         }
         if (old is null || old.BodySize != BodySize)
         {
-            native.BodySize = BodySize;
-            NextDiagnostics.CountSet(BodySize);
+            var sentBodySize = BodySize;
+            native.BodySize = sentBodySize;
+            NextDiagnostics.CountSet(sentBodySize);
             changed.Add("bodySize");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -5905,140 +6422,163 @@ public sealed class Gauge : Element
         var old = previous as Gauge;
         if (old is null || old.Value != Value)
         {
-            native.Value = Value;
-            NextDiagnostics.CountSet(Value);
+            var sentValue = Value;
+            native.Value = sentValue;
+            NextDiagnostics.CountSet(sentValue);
             changed.Add("value");
         }
         if (old is null || old.Minimum != Minimum)
         {
-            native.Minimum = Minimum;
-            NextDiagnostics.CountSet(Minimum);
+            var sentMinimum = Minimum;
+            native.Minimum = sentMinimum;
+            NextDiagnostics.CountSet(sentMinimum);
             changed.Add("minimum");
         }
         if (old is null || old.Maximum != Maximum)
         {
-            native.Maximum = Maximum;
-            NextDiagnostics.CountSet(Maximum);
+            var sentMaximum = Maximum;
+            native.Maximum = sentMaximum;
+            NextDiagnostics.CountSet(sentMaximum);
             changed.Add("maximum");
         }
         if (old is null || old.Title != Title)
         {
-            native.Title = Title;
-            NextDiagnostics.CountSet(Title);
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            NextDiagnostics.CountSet(sentTitle);
             changed.Add("title");
         }
         if (old is null || old.ValueLabel != ValueLabel)
         {
-            native.ValueLabel = ValueLabel;
-            NextDiagnostics.CountSet(ValueLabel);
+            var sentValueLabel = ValueLabel;
+            native.ValueLabel = sentValueLabel;
+            NextDiagnostics.CountSet(sentValueLabel);
             changed.Add("valueLabel");
         }
         if (old is null || old.Style != Style)
         {
-            native.Style = Style;
-            NextDiagnostics.CountSet(Style);
+            var sentStyle = Style;
+            native.Style = sentStyle;
+            NextDiagnostics.CountSet(sentStyle);
             changed.Add("style");
         }
         if (old is null || old.Size != Size)
         {
-            native.Size = Size;
-            NextDiagnostics.CountSet(Size);
+            var sentSize = Size;
+            native.Size = sentSize;
+            NextDiagnostics.CountSet(sentSize);
             changed.Add("size");
         }
         if (old is null || old.LineWidth != LineWidth)
         {
-            native.LineWidth = LineWidth;
-            NextDiagnostics.CountSet(LineWidth);
+            var sentLineWidth = LineWidth;
+            native.LineWidth = sentLineWidth;
+            NextDiagnostics.CountSet(sentLineWidth);
             changed.Add("lineWidth");
         }
         if (old is null || old.TintLight != TintLight)
         {
-            native.TintLight = TintLight;
-            NextDiagnostics.CountSet(TintLight);
+            var sentTintLight = TintLight;
+            native.TintLight = sentTintLight;
+            NextDiagnostics.CountSet(sentTintLight);
             changed.Add("tintLight");
         }
         if (old is null || old.TintDark != TintDark)
         {
-            native.TintDark = TintDark;
-            NextDiagnostics.CountSet(TintDark);
+            var sentTintDark = TintDark;
+            native.TintDark = sentTintDark;
+            NextDiagnostics.CountSet(sentTintDark);
             changed.Add("tintDark");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -6099,122 +6639,142 @@ public sealed class ByteImage : Element
         }
         if (old is null || old.ContentMode != ContentMode)
         {
-            native.ContentMode = ContentMode;
-            NextDiagnostics.CountSet(ContentMode);
+            var sentContentMode = ContentMode;
+            native.ContentMode = sentContentMode;
+            NextDiagnostics.CountSet(sentContentMode);
             changed.Add("contentMode");
         }
         if (old is null || old.Width != Width)
         {
-            native.Width = Width;
-            NextDiagnostics.CountSet(Width);
+            var sentWidth = Width;
+            native.Width = sentWidth;
+            NextDiagnostics.CountSet(sentWidth);
             changed.Add("width");
         }
         if (old is null || old.Height != Height)
         {
-            native.Height = Height;
-            NextDiagnostics.CountSet(Height);
+            var sentHeight = Height;
+            native.Height = sentHeight;
+            NextDiagnostics.CountSet(sentHeight);
             changed.Add("height");
         }
         if (old is null || old.CornerRadius != CornerRadius)
         {
-            native.CornerRadius = CornerRadius;
-            NextDiagnostics.CountSet(CornerRadius);
+            var sentCornerRadius = CornerRadius;
+            native.CornerRadius = sentCornerRadius;
+            NextDiagnostics.CountSet(sentCornerRadius);
             changed.Add("cornerRadius");
         }
         if (old is null || old.PlaceholderSymbol != PlaceholderSymbol)
         {
-            native.PlaceholderSymbol = PlaceholderSymbol;
-            NextDiagnostics.CountSet(PlaceholderSymbol);
+            var sentPlaceholderSymbol = PlaceholderSymbol;
+            native.PlaceholderSymbol = sentPlaceholderSymbol;
+            NextDiagnostics.CountSet(sentPlaceholderSymbol);
             changed.Add("placeholderSymbol");
         }
         if (old is null || old.Zoomable != Zoomable)
         {
-            native.Zoomable = Zoomable;
-            NextDiagnostics.CountSet(Zoomable);
+            var sentZoomable = Zoomable;
+            native.Zoomable = sentZoomable;
+            NextDiagnostics.CountSet(sentZoomable);
             changed.Add("zoomable");
         }
         if (old is null || old.Label != Label)
         {
-            native.Label = Label;
-            NextDiagnostics.CountSet(Label);
+            var sentLabel = Label;
+            native.Label = sentLabel;
+            NextDiagnostics.CountSet(sentLabel);
             changed.Add("label");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -6270,98 +6830,114 @@ public sealed class Sheet : Element
         var old = previous as Sheet;
         if (old is null || old.Detents != Detents)
         {
-            native.Detents = Detents;
-            NextDiagnostics.CountSet(Detents);
+            var sentDetents = Detents;
+            native.Detents = sentDetents;
+            NextDiagnostics.CountSet(sentDetents);
             changed.Add("detents");
         }
         if (old is null || old.DragIndicator != DragIndicator)
         {
-            native.DragIndicator = DragIndicator;
-            NextDiagnostics.CountSet(DragIndicator);
+            var sentDragIndicator = DragIndicator;
+            native.DragIndicator = sentDragIndicator;
+            NextDiagnostics.CountSet(sentDragIndicator);
             changed.Add("dragIndicator");
         }
         if (old is null || old.DismissDisabled != DismissDisabled)
         {
-            native.DismissDisabled = DismissDisabled;
-            NextDiagnostics.CountSet(DismissDisabled);
+            var sentDismissDisabled = DismissDisabled;
+            native.DismissDisabled = sentDismissDisabled;
+            NextDiagnostics.CountSet(sentDismissDisabled);
             changed.Add("dismissDisabled");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -6372,8 +6948,11 @@ public sealed class Sheet : Element
     internal override void SetDestination(NXTNode node, NXTNode? destination) =>
         ((NXTSheet)node).Destination = destination!;
 
-    internal override IntPtr GetDestinationHandle(NXTNode node) =>
-        ((NXTSheet)node).Destination?.Handle ?? IntPtr.Zero;
+    internal override IntPtr GetDestinationHandle(NXTNode node)
+    {
+        NextDiagnostics.CountRead();
+        return ((NXTSheet)node).Destination?.Handle ?? IntPtr.Zero;
+    }
 
     internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
     {
@@ -6424,86 +7003,100 @@ public sealed class Cover : Element
         var old = previous as Cover;
         if (old is null || old.DismissDisabled != DismissDisabled)
         {
-            native.DismissDisabled = DismissDisabled;
-            NextDiagnostics.CountSet(DismissDisabled);
+            var sentDismissDisabled = DismissDisabled;
+            native.DismissDisabled = sentDismissDisabled;
+            NextDiagnostics.CountSet(sentDismissDisabled);
             changed.Add("dismissDisabled");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -6514,8 +7107,11 @@ public sealed class Cover : Element
     internal override void SetDestination(NXTNode node, NXTNode? destination) =>
         ((NXTCover)node).Destination = destination!;
 
-    internal override IntPtr GetDestinationHandle(NXTNode node) =>
-        ((NXTCover)node).Destination?.Handle ?? IntPtr.Zero;
+    internal override IntPtr GetDestinationHandle(NXTNode node)
+    {
+        NextDiagnostics.CountRead();
+        return ((NXTCover)node).Destination?.Handle ?? IntPtr.Zero;
+    }
 
     internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
     {
@@ -6562,86 +7158,100 @@ public sealed class ToolbarItem : Element
         var old = previous as ToolbarItem;
         if (old is null || old.Placement != Placement)
         {
-            native.Placement = Placement;
-            NextDiagnostics.CountSet(Placement);
+            var sentPlacement = Placement;
+            native.Placement = sentPlacement;
+            NextDiagnostics.CountSet(sentPlacement);
             changed.Add("placement");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -6700,86 +7310,100 @@ public sealed class Toolbar : Element
         var old = previous as Toolbar;
         if (old is null || old.ItemsFollowContent != ItemsFollowContent)
         {
-            native.ItemsFollowContent = ItemsFollowContent;
-            NextDiagnostics.CountSet(ItemsFollowContent);
+            var sentItemsFollowContent = ItemsFollowContent;
+            native.ItemsFollowContent = sentItemsFollowContent;
+            NextDiagnostics.CountSet(sentItemsFollowContent);
             changed.Add("itemsFollowContent");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -6837,116 +7461,135 @@ public sealed class Circle : Element
         var old = previous as Circle;
         if (old is null || old.Diameter != Diameter)
         {
-            native.Diameter = Diameter;
-            NextDiagnostics.CountSet(Diameter);
+            var sentDiameter = Diameter;
+            native.Diameter = sentDiameter;
+            NextDiagnostics.CountSet(sentDiameter);
             changed.Add("diameter");
         }
         if (old is null || old.FillLight != FillLight)
         {
-            native.FillLight = FillLight;
-            NextDiagnostics.CountSet(FillLight);
+            var sentFillLight = FillLight;
+            native.FillLight = sentFillLight;
+            NextDiagnostics.CountSet(sentFillLight);
             changed.Add("fillLight");
         }
         if (old is null || old.FillDark != FillDark)
         {
-            native.FillDark = FillDark;
-            NextDiagnostics.CountSet(FillDark);
+            var sentFillDark = FillDark;
+            native.FillDark = sentFillDark;
+            NextDiagnostics.CountSet(sentFillDark);
             changed.Add("fillDark");
         }
         if (old is null || old.BorderLight != BorderLight)
         {
-            native.BorderLight = BorderLight;
-            NextDiagnostics.CountSet(BorderLight);
+            var sentBorderLight = BorderLight;
+            native.BorderLight = sentBorderLight;
+            NextDiagnostics.CountSet(sentBorderLight);
             changed.Add("borderLight");
         }
         if (old is null || old.BorderDark != BorderDark)
         {
-            native.BorderDark = BorderDark;
-            NextDiagnostics.CountSet(BorderDark);
+            var sentBorderDark = BorderDark;
+            native.BorderDark = sentBorderDark;
+            NextDiagnostics.CountSet(sentBorderDark);
             changed.Add("borderDark");
         }
         if (old is null || old.BorderWidth != BorderWidth)
         {
-            native.BorderWidth = BorderWidth;
-            NextDiagnostics.CountSet(BorderWidth);
+            var sentBorderWidth = BorderWidth;
+            native.BorderWidth = sentBorderWidth;
+            NextDiagnostics.CountSet(sentBorderWidth);
             changed.Add("borderWidth");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -7002,104 +7645,121 @@ public sealed class VGrid : Element
         var old = previous as VGrid;
         if (old is null || old.Columns != Columns)
         {
-            native.Columns = Columns;
-            NextDiagnostics.CountSet(Columns);
+            var sentColumns = Columns;
+            native.Columns = sentColumns;
+            NextDiagnostics.CountSet(sentColumns);
             changed.Add("columns");
         }
         if (old is null || old.MinimumWidth != MinimumWidth)
         {
-            native.MinimumWidth = MinimumWidth;
-            NextDiagnostics.CountSet(MinimumWidth);
+            var sentMinimumWidth = MinimumWidth;
+            native.MinimumWidth = sentMinimumWidth;
+            NextDiagnostics.CountSet(sentMinimumWidth);
             changed.Add("minimumWidth");
         }
         if (old is null || old.Spacing != Spacing)
         {
-            native.Spacing = Spacing;
-            NextDiagnostics.CountSet(Spacing);
+            var sentSpacing = Spacing;
+            native.Spacing = sentSpacing;
+            NextDiagnostics.CountSet(sentSpacing);
             changed.Add("spacing");
         }
         if (old is null || old.RowSpacing != RowSpacing)
         {
-            native.RowSpacing = RowSpacing;
-            NextDiagnostics.CountSet(RowSpacing);
+            var sentRowSpacing = RowSpacing;
+            native.RowSpacing = sentRowSpacing;
+            NextDiagnostics.CountSet(sentRowSpacing);
             changed.Add("rowSpacing");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -7203,208 +7863,243 @@ public sealed class Scroll : Element
         var old = previous as Scroll;
         if (old is null || old.Title != Title)
         {
-            native.Title = Title;
-            NextDiagnostics.CountSet(Title);
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            NextDiagnostics.CountSet(sentTitle);
             changed.Add("title");
         }
         if (old is null || old.Spacing != Spacing)
         {
-            native.Spacing = Spacing;
-            NextDiagnostics.CountSet(Spacing);
+            var sentSpacing = Spacing;
+            native.Spacing = sentSpacing;
+            NextDiagnostics.CountSet(sentSpacing);
             changed.Add("spacing");
         }
         if (old is null || old.Padding != Padding)
         {
-            native.Padding = Padding;
-            NextDiagnostics.CountSet(Padding);
+            var sentPadding = Padding;
+            native.Padding = sentPadding;
+            NextDiagnostics.CountSet(sentPadding);
             changed.Add("padding");
         }
         if (old is null || old.Lazy != Lazy)
         {
-            native.Lazy = Lazy;
-            NextDiagnostics.CountSet(Lazy);
+            var sentLazy = Lazy;
+            native.Lazy = sentLazy;
+            NextDiagnostics.CountSet(sentLazy);
             changed.Add("lazy");
         }
         if (old is null || old.BackgroundLight != BackgroundLight)
         {
-            native.BackgroundLight = BackgroundLight;
-            NextDiagnostics.CountSet(BackgroundLight);
+            var sentBackgroundLight = BackgroundLight;
+            native.BackgroundLight = sentBackgroundLight;
+            NextDiagnostics.CountSet(sentBackgroundLight);
             changed.Add("backgroundLight");
         }
         if (old is null || old.BackgroundDark != BackgroundDark)
         {
-            native.BackgroundDark = BackgroundDark;
-            NextDiagnostics.CountSet(BackgroundDark);
+            var sentBackgroundDark = BackgroundDark;
+            native.BackgroundDark = sentBackgroundDark;
+            NextDiagnostics.CountSet(sentBackgroundDark);
             changed.Add("backgroundDark");
         }
         if (old is null || old.ScrollTarget != ScrollTarget)
         {
-            native.ScrollTarget = ScrollTarget;
-            NextDiagnostics.CountSet(ScrollTarget);
+            var sentScrollTarget = ScrollTarget;
+            native.ScrollTarget = sentScrollTarget;
+            NextDiagnostics.CountSet(sentScrollTarget);
             changed.Add("scrollTarget");
         }
         if (old is null || old.ScrollAnchor != ScrollAnchor)
         {
-            native.ScrollAnchor = ScrollAnchor;
-            NextDiagnostics.CountSet(ScrollAnchor);
+            var sentScrollAnchor = ScrollAnchor;
+            native.ScrollAnchor = sentScrollAnchor;
+            NextDiagnostics.CountSet(sentScrollAnchor);
             changed.Add("scrollAnchor");
         }
         if (old is null || old.ScrollRequest != ScrollRequest)
         {
-            native.ScrollRequest = ScrollRequest;
-            NextDiagnostics.CountSet(ScrollRequest);
+            var sentScrollRequest = ScrollRequest;
+            native.ScrollRequest = sentScrollRequest;
+            NextDiagnostics.CountSet(sentScrollRequest);
             changed.Add("scrollRequest");
         }
         if (old is null || old.ScrollAnimated != ScrollAnimated)
         {
-            native.ScrollAnimated = ScrollAnimated;
-            NextDiagnostics.CountSet(ScrollAnimated);
+            var sentScrollAnimated = ScrollAnimated;
+            native.ScrollAnimated = sentScrollAnimated;
+            NextDiagnostics.CountSet(sentScrollAnimated);
             changed.Add("scrollAnimated");
         }
         if (old is null || old.ContentIdentifier != ContentIdentifier)
         {
-            native.ContentIdentifier = ContentIdentifier;
-            NextDiagnostics.CountSet(ContentIdentifier);
+            var sentContentIdentifier = ContentIdentifier;
+            native.ContentIdentifier = sentContentIdentifier;
+            NextDiagnostics.CountSet(sentContentIdentifier);
             changed.Add("contentIdentifier");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
         if (old is null || old.TabBarHidden != TabBarHidden)
         {
-            native.TabBarHidden = TabBarHidden;
-            NextDiagnostics.CountSet(TabBarHidden);
+            var sentTabBarHidden = TabBarHidden;
+            native.TabBarHidden = sentTabBarHidden;
+            NextDiagnostics.CountSet(sentTabBarHidden);
             changed.Add("tabBarHidden");
         }
         if (old is null || old.TabBarHiddenOnlyInCompactWidth != TabBarHiddenOnlyInCompactWidth)
         {
-            native.TabBarHiddenOnlyInCompactWidth = TabBarHiddenOnlyInCompactWidth;
-            NextDiagnostics.CountSet(TabBarHiddenOnlyInCompactWidth);
+            var sentTabBarHiddenOnlyInCompactWidth = TabBarHiddenOnlyInCompactWidth;
+            native.TabBarHiddenOnlyInCompactWidth = sentTabBarHiddenOnlyInCompactWidth;
+            NextDiagnostics.CountSet(sentTabBarHiddenOnlyInCompactWidth);
             changed.Add("tabBarHiddenOnlyInCompactWidth");
         }
         if (old is null || old.NavigationBarBackgroundLight != NavigationBarBackgroundLight)
         {
-            native.NavigationBarBackgroundLight = NavigationBarBackgroundLight;
-            NextDiagnostics.CountSet(NavigationBarBackgroundLight);
+            var sentNavigationBarBackgroundLight = NavigationBarBackgroundLight;
+            native.NavigationBarBackgroundLight = sentNavigationBarBackgroundLight;
+            NextDiagnostics.CountSet(sentNavigationBarBackgroundLight);
             changed.Add("navigationBarBackgroundLight");
         }
         if (old is null || old.NavigationBarBackgroundDark != NavigationBarBackgroundDark)
         {
-            native.NavigationBarBackgroundDark = NavigationBarBackgroundDark;
-            NextDiagnostics.CountSet(NavigationBarBackgroundDark);
+            var sentNavigationBarBackgroundDark = NavigationBarBackgroundDark;
+            native.NavigationBarBackgroundDark = sentNavigationBarBackgroundDark;
+            NextDiagnostics.CountSet(sentNavigationBarBackgroundDark);
             changed.Add("navigationBarBackgroundDark");
         }
         if (old is null || old.NavigationBarColorScheme != NavigationBarColorScheme)
         {
-            native.NavigationBarColorScheme = NavigationBarColorScheme;
-            NextDiagnostics.CountSet(NavigationBarColorScheme);
+            var sentNavigationBarColorScheme = NavigationBarColorScheme;
+            native.NavigationBarColorScheme = sentNavigationBarColorScheme;
+            NextDiagnostics.CountSet(sentNavigationBarColorScheme);
             changed.Add("navigationBarColorScheme");
         }
         if (old is null || old.TabBarBackgroundLight != TabBarBackgroundLight)
         {
-            native.TabBarBackgroundLight = TabBarBackgroundLight;
-            NextDiagnostics.CountSet(TabBarBackgroundLight);
+            var sentTabBarBackgroundLight = TabBarBackgroundLight;
+            native.TabBarBackgroundLight = sentTabBarBackgroundLight;
+            NextDiagnostics.CountSet(sentTabBarBackgroundLight);
             changed.Add("tabBarBackgroundLight");
         }
         if (old is null || old.TabBarBackgroundDark != TabBarBackgroundDark)
         {
-            native.TabBarBackgroundDark = TabBarBackgroundDark;
-            NextDiagnostics.CountSet(TabBarBackgroundDark);
+            var sentTabBarBackgroundDark = TabBarBackgroundDark;
+            native.TabBarBackgroundDark = sentTabBarBackgroundDark;
+            NextDiagnostics.CountSet(sentTabBarBackgroundDark);
             changed.Add("tabBarBackgroundDark");
         }
         if (old is null || old.TabBarColorScheme != TabBarColorScheme)
         {
-            native.TabBarColorScheme = TabBarColorScheme;
-            NextDiagnostics.CountSet(TabBarColorScheme);
+            var sentTabBarColorScheme = TabBarColorScheme;
+            native.TabBarColorScheme = sentTabBarColorScheme;
+            NextDiagnostics.CountSet(sentTabBarColorScheme);
             changed.Add("tabBarColorScheme");
         }
         if (old is null || old.NavigationSubtitle != NavigationSubtitle)
         {
-            native.NavigationSubtitle = NavigationSubtitle;
-            NextDiagnostics.CountSet(NavigationSubtitle);
+            var sentNavigationSubtitle = NavigationSubtitle;
+            native.NavigationSubtitle = sentNavigationSubtitle;
+            NextDiagnostics.CountSet(sentNavigationSubtitle);
             changed.Add("navigationSubtitle");
         }
         if (old is null || old.SearchEnabled != SearchEnabled)
         {
-            native.SearchEnabled = SearchEnabled;
-            NextDiagnostics.CountSet(SearchEnabled);
+            var sentSearchEnabled = SearchEnabled;
+            native.SearchEnabled = sentSearchEnabled;
+            NextDiagnostics.CountSet(sentSearchEnabled);
             changed.Add("searchEnabled");
         }
+        NextDiagnostics.CountRead();
         if (native.SearchText != SearchText)
         {
             native.SearchText = SearchText;
@@ -7416,8 +8111,9 @@ public sealed class Scroll : Element
         }
         if (old is null || old.SearchPrompt != SearchPrompt)
         {
-            native.SearchPrompt = SearchPrompt;
-            NextDiagnostics.CountSet(SearchPrompt);
+            var sentSearchPrompt = SearchPrompt;
+            native.SearchPrompt = sentSearchPrompt;
+            NextDiagnostics.CountSet(sentSearchPrompt);
             changed.Add("searchPrompt");
         }
         if (old is null || !old.SearchTokens.SequenceEqual(SearchTokens))
@@ -7434,32 +8130,37 @@ public sealed class Scroll : Element
         }
         if (old is null || old.TitleDisplayMode != TitleDisplayMode)
         {
-            native.TitleDisplayMode = TitleDisplayMode;
-            NextDiagnostics.CountSet(TitleDisplayMode);
+            var sentTitleDisplayMode = TitleDisplayMode;
+            native.TitleDisplayMode = sentTitleDisplayMode;
+            NextDiagnostics.CountSet(sentTitleDisplayMode);
             changed.Add("titleDisplayMode");
         }
         if (old is null || old.ThemedTitle != ThemedTitle)
         {
-            native.ThemedTitle = ThemedTitle;
-            NextDiagnostics.CountSet(ThemedTitle);
+            var sentThemedTitle = ThemedTitle;
+            native.ThemedTitle = sentThemedTitle;
+            NextDiagnostics.CountSet(sentThemedTitle);
             changed.Add("themedTitle");
         }
         if (old is null || old.SearchPlacement != SearchPlacement)
         {
-            native.SearchPlacement = SearchPlacement;
-            NextDiagnostics.CountSet(SearchPlacement);
+            var sentSearchPlacement = SearchPlacement;
+            native.SearchPlacement = sentSearchPlacement;
+            NextDiagnostics.CountSet(sentSearchPlacement);
             changed.Add("searchPlacement");
         }
         if (old is null || old.SearchKeepsToolbar != SearchKeepsToolbar)
         {
-            native.SearchKeepsToolbar = SearchKeepsToolbar;
-            NextDiagnostics.CountSet(SearchKeepsToolbar);
+            var sentSearchKeepsToolbar = SearchKeepsToolbar;
+            native.SearchKeepsToolbar = sentSearchKeepsToolbar;
+            NextDiagnostics.CountSet(sentSearchKeepsToolbar);
             changed.Add("searchKeepsToolbar");
         }
         if (old is null || old.ScrollDismissesKeyboard != ScrollDismissesKeyboard)
         {
-            native.ScrollDismissesKeyboard = ScrollDismissesKeyboard;
-            NextDiagnostics.CountSet(ScrollDismissesKeyboard);
+            var sentScrollDismissesKeyboard = ScrollDismissesKeyboard;
+            native.ScrollDismissesKeyboard = sentScrollDismissesKeyboard;
+            NextDiagnostics.CountSet(sentScrollDismissesKeyboard);
             changed.Add("scrollDismissesKeyboard");
         }
     }
@@ -7520,16 +8221,19 @@ public sealed class ConfirmationDialog : Element
         var old = previous as ConfirmationDialog;
         if (old is null || old.Title != Title)
         {
-            native.Title = Title;
-            NextDiagnostics.CountSet(Title);
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            NextDiagnostics.CountSet(sentTitle);
             changed.Add("title");
         }
         if (old is null || old.Message != Message)
         {
-            native.Message = Message;
-            NextDiagnostics.CountSet(Message);
+            var sentMessage = Message;
+            native.Message = sentMessage;
+            NextDiagnostics.CountSet(sentMessage);
             changed.Add("message");
         }
+        NextDiagnostics.CountRead();
         if (native.IsPresented != IsPresented)
         {
             native.IsPresented = IsPresented;
@@ -7547,86 +8251,100 @@ public sealed class ConfirmationDialog : Element
         }
         if (old is null || old.TitleVisible != TitleVisible)
         {
-            native.TitleVisible = TitleVisible;
-            NextDiagnostics.CountSet(TitleVisible);
+            var sentTitleVisible = TitleVisible;
+            native.TitleVisible = sentTitleVisible;
+            NextDiagnostics.CountSet(sentTitleVisible);
             changed.Add("titleVisible");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -7686,16 +8404,19 @@ public sealed class Alert : Element
         var old = previous as Alert;
         if (old is null || old.Title != Title)
         {
-            native.Title = Title;
-            NextDiagnostics.CountSet(Title);
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            NextDiagnostics.CountSet(sentTitle);
             changed.Add("title");
         }
         if (old is null || old.Message != Message)
         {
-            native.Message = Message;
-            NextDiagnostics.CountSet(Message);
+            var sentMessage = Message;
+            native.Message = sentMessage;
+            NextDiagnostics.CountSet(sentMessage);
             changed.Add("message");
         }
+        NextDiagnostics.CountRead();
         if (native.IsPresented != IsPresented)
         {
             native.IsPresented = IsPresented;
@@ -7713,80 +8434,93 @@ public sealed class Alert : Element
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -7842,104 +8576,121 @@ public sealed class Menu : Element
         var old = previous as Menu;
         if (old is null || old.Title != Title)
         {
-            native.Title = Title;
-            NextDiagnostics.CountSet(Title);
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            NextDiagnostics.CountSet(sentTitle);
             changed.Add("title");
         }
         if (old is null || old.Symbol != Symbol)
         {
-            native.Symbol = Symbol;
-            NextDiagnostics.CountSet(Symbol);
+            var sentSymbol = Symbol;
+            native.Symbol = sentSymbol;
+            NextDiagnostics.CountSet(sentSymbol);
             changed.Add("symbol");
         }
         if (old is null || old.IconOnly != IconOnly)
         {
-            native.IconOnly = IconOnly;
-            NextDiagnostics.CountSet(IconOnly);
+            var sentIconOnly = IconOnly;
+            native.IconOnly = sentIconOnly;
+            NextDiagnostics.CountSet(sentIconOnly);
             changed.Add("iconOnly");
         }
         if (old is null || old.IsEnabled != IsEnabled)
         {
-            native.IsEnabled = IsEnabled;
-            NextDiagnostics.CountSet(IsEnabled);
+            var sentIsEnabled = IsEnabled;
+            native.IsEnabled = sentIsEnabled;
+            NextDiagnostics.CountSet(sentIsEnabled);
             changed.Add("isEnabled");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -8000,110 +8751,128 @@ public sealed class PhotosPicker : Element
         var old = previous as PhotosPicker;
         if (old is null || old.Title != Title)
         {
-            native.Title = Title;
-            NextDiagnostics.CountSet(Title);
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            NextDiagnostics.CountSet(sentTitle);
             changed.Add("title");
         }
         if (old is null || old.Symbol != Symbol)
         {
-            native.Symbol = Symbol;
-            NextDiagnostics.CountSet(Symbol);
+            var sentSymbol = Symbol;
+            native.Symbol = sentSymbol;
+            NextDiagnostics.CountSet(sentSymbol);
             changed.Add("symbol");
         }
         if (old is null || old.IsEnabled != IsEnabled)
         {
-            native.IsEnabled = IsEnabled;
-            NextDiagnostics.CountSet(IsEnabled);
+            var sentIsEnabled = IsEnabled;
+            native.IsEnabled = sentIsEnabled;
+            NextDiagnostics.CountSet(sentIsEnabled);
             changed.Add("isEnabled");
         }
         if (old is null || old.Style != Style)
         {
-            native.Style = Style;
-            NextDiagnostics.CountSet(Style);
+            var sentStyle = Style;
+            native.Style = sentStyle;
+            NextDiagnostics.CountSet(sentStyle);
             changed.Add("style");
         }
         if (old is null || old.BorderRadius != BorderRadius)
         {
-            native.BorderRadius = BorderRadius;
-            NextDiagnostics.CountSet(BorderRadius);
+            var sentBorderRadius = BorderRadius;
+            native.BorderRadius = sentBorderRadius;
+            NextDiagnostics.CountSet(sentBorderRadius);
             changed.Add("borderRadius");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -8162,6 +8931,7 @@ public sealed class FileImporter : Element
     {
         var native = (NXTFileImporter)node;
         var old = previous as FileImporter;
+        NextDiagnostics.CountRead();
         if (native.IsPresented != IsPresented)
         {
             native.IsPresented = IsPresented;
@@ -8173,98 +8943,114 @@ public sealed class FileImporter : Element
         }
         if (old is null || old.ContentTypes != ContentTypes)
         {
-            native.ContentTypes = ContentTypes;
-            NextDiagnostics.CountSet(ContentTypes);
+            var sentContentTypes = ContentTypes;
+            native.ContentTypes = sentContentTypes;
+            NextDiagnostics.CountSet(sentContentTypes);
             changed.Add("contentTypes");
         }
         if (old is null || old.AllowsMultiple != AllowsMultiple)
         {
-            native.AllowsMultiple = AllowsMultiple;
-            NextDiagnostics.CountSet(AllowsMultiple);
+            var sentAllowsMultiple = AllowsMultiple;
+            native.AllowsMultiple = sentAllowsMultiple;
+            NextDiagnostics.CountSet(sentAllowsMultiple);
             changed.Add("allowsMultiple");
         }
         if (old is null || old.MaxBytes != MaxBytes)
         {
-            native.MaxBytes = MaxBytes;
-            NextDiagnostics.CountSet(MaxBytes);
+            var sentMaxBytes = MaxBytes;
+            native.MaxBytes = sentMaxBytes;
+            NextDiagnostics.CountSet(sentMaxBytes);
             changed.Add("maxBytes");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -8329,134 +9115,156 @@ public sealed class WebView : Element
         var old = previous as WebView;
         if (old is null || old.Url != Url)
         {
-            native.Url = Url;
-            NextDiagnostics.CountSet(Url);
+            var sentUrl = Url;
+            native.Url = sentUrl;
+            NextDiagnostics.CountSet(sentUrl);
             changed.Add("url");
         }
         if (old is null || old.Html != Html)
         {
-            native.Html = Html;
-            NextDiagnostics.CountSet(Html);
+            var sentHtml = Html;
+            native.Html = sentHtml;
+            NextDiagnostics.CountSet(sentHtml);
             changed.Add("html");
         }
         if (old is null || old.BaseUrl != BaseUrl)
         {
-            native.BaseUrl = BaseUrl;
-            NextDiagnostics.CountSet(BaseUrl);
+            var sentBaseUrl = BaseUrl;
+            native.BaseUrl = sentBaseUrl;
+            NextDiagnostics.CountSet(sentBaseUrl);
             changed.Add("baseUrl");
         }
         if (old is null || old.Referer != Referer)
         {
-            native.Referer = Referer;
-            NextDiagnostics.CountSet(Referer);
+            var sentReferer = Referer;
+            native.Referer = sentReferer;
+            NextDiagnostics.CountSet(sentReferer);
             changed.Add("referer");
         }
         if (old is null || old.AllowedHosts != AllowedHosts)
         {
-            native.AllowedHosts = AllowedHosts;
-            NextDiagnostics.CountSet(AllowedHosts);
+            var sentAllowedHosts = AllowedHosts;
+            native.AllowedHosts = sentAllowedHosts;
+            NextDiagnostics.CountSet(sentAllowedHosts);
             changed.Add("allowedHosts");
         }
         if (old is null || old.InlineMedia != InlineMedia)
         {
-            native.InlineMedia = InlineMedia;
-            NextDiagnostics.CountSet(InlineMedia);
+            var sentInlineMedia = InlineMedia;
+            native.InlineMedia = sentInlineMedia;
+            NextDiagnostics.CountSet(sentInlineMedia);
             changed.Add("inlineMedia");
         }
         if (old is null || old.Height != Height)
         {
-            native.Height = Height;
-            NextDiagnostics.CountSet(Height);
+            var sentHeight = Height;
+            native.Height = sentHeight;
+            NextDiagnostics.CountSet(sentHeight);
             changed.Add("height");
         }
         if (old is null || old.Script != Script)
         {
-            native.Script = Script;
-            NextDiagnostics.CountSet(Script);
+            var sentScript = Script;
+            native.Script = sentScript;
+            NextDiagnostics.CountSet(sentScript);
             changed.Add("script");
         }
         if (old is null || old.ScriptRequest != ScriptRequest)
         {
-            native.ScriptRequest = ScriptRequest;
-            NextDiagnostics.CountSet(ScriptRequest);
+            var sentScriptRequest = ScriptRequest;
+            native.ScriptRequest = sentScriptRequest;
+            NextDiagnostics.CountSet(sentScriptRequest);
             changed.Add("scriptRequest");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -8521,10 +9329,12 @@ public sealed class TextEditor : Element
         var old = previous as TextEditor;
         if (old is null || old.Placeholder != Placeholder)
         {
-            native.Placeholder = Placeholder;
-            NextDiagnostics.CountSet(Placeholder);
+            var sentPlaceholder = Placeholder;
+            native.Placeholder = sentPlaceholder;
+            NextDiagnostics.CountSet(sentPlaceholder);
             changed.Add("placeholder");
         }
+        NextDiagnostics.CountRead();
         if (native.Value != Value)
         {
             native.Value = Value;
@@ -8536,128 +9346,149 @@ public sealed class TextEditor : Element
         }
         if (old is null || old.IsEnabled != IsEnabled)
         {
-            native.IsEnabled = IsEnabled;
-            NextDiagnostics.CountSet(IsEnabled);
+            var sentIsEnabled = IsEnabled;
+            native.IsEnabled = sentIsEnabled;
+            NextDiagnostics.CountSet(sentIsEnabled);
             changed.Add("isEnabled");
         }
         if (old is null || old.PlaceholderColorLight != PlaceholderColorLight)
         {
-            native.PlaceholderColorLight = PlaceholderColorLight;
-            NextDiagnostics.CountSet(PlaceholderColorLight);
+            var sentPlaceholderColorLight = PlaceholderColorLight;
+            native.PlaceholderColorLight = sentPlaceholderColorLight;
+            NextDiagnostics.CountSet(sentPlaceholderColorLight);
             changed.Add("placeholderColorLight");
         }
         if (old is null || old.PlaceholderColorDark != PlaceholderColorDark)
         {
-            native.PlaceholderColorDark = PlaceholderColorDark;
-            NextDiagnostics.CountSet(PlaceholderColorDark);
+            var sentPlaceholderColorDark = PlaceholderColorDark;
+            native.PlaceholderColorDark = sentPlaceholderColorDark;
+            NextDiagnostics.CountSet(sentPlaceholderColorDark);
             changed.Add("placeholderColorDark");
         }
         if (old is null || old.MinHeight != MinHeight)
         {
-            native.MinHeight = MinHeight;
-            NextDiagnostics.CountSet(MinHeight);
+            var sentMinHeight = MinHeight;
+            native.MinHeight = sentMinHeight;
+            NextDiagnostics.CountSet(sentMinHeight);
             changed.Add("minHeight");
         }
         if (old is null || old.Focused != Focused)
         {
-            native.Focused = Focused;
-            NextDiagnostics.CountSet(Focused);
+            var sentFocused = Focused;
+            native.Focused = sentFocused;
+            NextDiagnostics.CountSet(sentFocused);
             changed.Add("focused");
         }
         if (old is null || old.HidesBackground != HidesBackground)
         {
-            native.HidesBackground = HidesBackground;
-            NextDiagnostics.CountSet(HidesBackground);
+            var sentHidesBackground = HidesBackground;
+            native.HidesBackground = sentHidesBackground;
+            NextDiagnostics.CountSet(sentHidesBackground);
             changed.Add("hidesBackground");
         }
         if (old is null || old.ScrollsIntoView != ScrollsIntoView)
         {
-            native.ScrollsIntoView = ScrollsIntoView;
-            NextDiagnostics.CountSet(ScrollsIntoView);
+            var sentScrollsIntoView = ScrollsIntoView;
+            native.ScrollsIntoView = sentScrollsIntoView;
+            NextDiagnostics.CountSet(sentScrollsIntoView);
             changed.Add("scrollsIntoView");
         }
         if (old is null || old.LineHeight != LineHeight)
         {
-            native.LineHeight = LineHeight;
-            NextDiagnostics.CountSet(LineHeight);
+            var sentLineHeight = LineHeight;
+            native.LineHeight = sentLineHeight;
+            NextDiagnostics.CountSet(sentLineHeight);
             changed.Add("lineHeight");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -8708,92 +9539,107 @@ public sealed class HScroll : Element
         var old = previous as HScroll;
         if (old is null || old.Spacing != Spacing)
         {
-            native.Spacing = Spacing;
-            NextDiagnostics.CountSet(Spacing);
+            var sentSpacing = Spacing;
+            native.Spacing = sentSpacing;
+            NextDiagnostics.CountSet(sentSpacing);
             changed.Add("spacing");
         }
         if (old is null || old.ShowsIndicators != ShowsIndicators)
         {
-            native.ShowsIndicators = ShowsIndicators;
-            NextDiagnostics.CountSet(ShowsIndicators);
+            var sentShowsIndicators = ShowsIndicators;
+            native.ShowsIndicators = sentShowsIndicators;
+            NextDiagnostics.CountSet(sentShowsIndicators);
             changed.Add("showsIndicators");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -8846,86 +9692,100 @@ public sealed class FitStack : Element
         var old = previous as FitStack;
         if (old is null || old.Spacing != Spacing)
         {
-            native.Spacing = Spacing;
-            NextDiagnostics.CountSet(Spacing);
+            var sentSpacing = Spacing;
+            native.Spacing = sentSpacing;
+            NextDiagnostics.CountSet(sentSpacing);
             changed.Add("spacing");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -8995,16 +9855,19 @@ public sealed class Toast : Element
         var old = previous as Toast;
         if (old is null || old.Message != Message)
         {
-            native.Message = Message;
-            NextDiagnostics.CountSet(Message);
+            var sentMessage = Message;
+            native.Message = sentMessage;
+            NextDiagnostics.CountSet(sentMessage);
             changed.Add("message");
         }
         if (old is null || old.Symbol != Symbol)
         {
-            native.Symbol = Symbol;
-            NextDiagnostics.CountSet(Symbol);
+            var sentSymbol = Symbol;
+            native.Symbol = sentSymbol;
+            NextDiagnostics.CountSet(sentSymbol);
             changed.Add("symbol");
         }
+        NextDiagnostics.CountRead();
         if (native.IsPresented != IsPresented)
         {
             native.IsPresented = IsPresented;
@@ -9016,158 +9879,184 @@ public sealed class Toast : Element
         }
         if (old is null || old.Duration != Duration)
         {
-            native.Duration = Duration;
-            NextDiagnostics.CountSet(Duration);
+            var sentDuration = Duration;
+            native.Duration = sentDuration;
+            NextDiagnostics.CountSet(sentDuration);
             changed.Add("duration");
         }
         if (old is null || old.Edge != Edge)
         {
-            native.Edge = Edge;
-            NextDiagnostics.CountSet(Edge);
+            var sentEdge = Edge;
+            native.Edge = sentEdge;
+            NextDiagnostics.CountSet(sentEdge);
             changed.Add("edge");
         }
         if (old is null || old.BackgroundLight != BackgroundLight)
         {
-            native.BackgroundLight = BackgroundLight;
-            NextDiagnostics.CountSet(BackgroundLight);
+            var sentBackgroundLight = BackgroundLight;
+            native.BackgroundLight = sentBackgroundLight;
+            NextDiagnostics.CountSet(sentBackgroundLight);
             changed.Add("backgroundLight");
         }
         if (old is null || old.BackgroundDark != BackgroundDark)
         {
-            native.BackgroundDark = BackgroundDark;
-            NextDiagnostics.CountSet(BackgroundDark);
+            var sentBackgroundDark = BackgroundDark;
+            native.BackgroundDark = sentBackgroundDark;
+            NextDiagnostics.CountSet(sentBackgroundDark);
             changed.Add("backgroundDark");
         }
         if (old is null || old.ForegroundLight != ForegroundLight)
         {
-            native.ForegroundLight = ForegroundLight;
-            NextDiagnostics.CountSet(ForegroundLight);
+            var sentForegroundLight = ForegroundLight;
+            native.ForegroundLight = sentForegroundLight;
+            NextDiagnostics.CountSet(sentForegroundLight);
             changed.Add("foregroundLight");
         }
         if (old is null || old.ForegroundDark != ForegroundDark)
         {
-            native.ForegroundDark = ForegroundDark;
-            NextDiagnostics.CountSet(ForegroundDark);
+            var sentForegroundDark = ForegroundDark;
+            native.ForegroundDark = sentForegroundDark;
+            NextDiagnostics.CountSet(sentForegroundDark);
             changed.Add("foregroundDark");
         }
         if (old is null || old.KindLabel != KindLabel)
         {
-            native.KindLabel = KindLabel;
-            NextDiagnostics.CountSet(KindLabel);
+            var sentKindLabel = KindLabel;
+            native.KindLabel = sentKindLabel;
+            NextDiagnostics.CountSet(sentKindLabel);
             changed.Add("kindLabel");
         }
         if (old is null || old.CloseLabel != CloseLabel)
         {
-            native.CloseLabel = CloseLabel;
-            NextDiagnostics.CountSet(CloseLabel);
+            var sentCloseLabel = CloseLabel;
+            native.CloseLabel = sentCloseLabel;
+            NextDiagnostics.CountSet(sentCloseLabel);
             changed.Add("closeLabel");
         }
         if (old is null || old.CloseIdentifier != CloseIdentifier)
         {
-            native.CloseIdentifier = CloseIdentifier;
-            NextDiagnostics.CountSet(CloseIdentifier);
+            var sentCloseIdentifier = CloseIdentifier;
+            native.CloseIdentifier = sentCloseIdentifier;
+            NextDiagnostics.CountSet(sentCloseIdentifier);
             changed.Add("closeIdentifier");
         }
         if (old is null || old.Identifier != Identifier)
         {
-            native.Identifier = Identifier;
-            NextDiagnostics.CountSet(Identifier);
+            var sentIdentifier = Identifier;
+            native.Identifier = sentIdentifier;
+            NextDiagnostics.CountSet(sentIdentifier);
             changed.Add("identifier");
         }
         if (old is null || old.CornerRadius != CornerRadius)
         {
-            native.CornerRadius = CornerRadius;
-            NextDiagnostics.CountSet(CornerRadius);
+            var sentCornerRadius = CornerRadius;
+            native.CornerRadius = sentCornerRadius;
+            NextDiagnostics.CountSet(sentCornerRadius);
             changed.Add("cornerRadius");
         }
         if (old is null || old.Placement != Placement)
         {
-            native.Placement = Placement;
-            NextDiagnostics.CountSet(Placement);
+            var sentPlacement = Placement;
+            native.Placement = sentPlacement;
+            NextDiagnostics.CountSet(sentPlacement);
             changed.Add("placement");
         }
         if (old is null || old.HorizontalPadding != HorizontalPadding)
         {
-            native.HorizontalPadding = HorizontalPadding;
-            NextDiagnostics.CountSet(HorizontalPadding);
+            var sentHorizontalPadding = HorizontalPadding;
+            native.HorizontalPadding = sentHorizontalPadding;
+            NextDiagnostics.CountSet(sentHorizontalPadding);
             changed.Add("horizontalPadding");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -9230,110 +10119,128 @@ public sealed class BlockingOverlay : Element
         var old = previous as BlockingOverlay;
         if (old is null || old.IsPresented != IsPresented)
         {
-            native.IsPresented = IsPresented;
-            NextDiagnostics.CountSet(IsPresented);
+            var sentIsPresented = IsPresented;
+            native.IsPresented = sentIsPresented;
+            NextDiagnostics.CountSet(sentIsPresented);
             changed.Add("isPresented");
         }
         if (old is null || old.Status != Status)
         {
-            native.Status = Status;
-            NextDiagnostics.CountSet(Status);
+            var sentStatus = Status;
+            native.Status = sentStatus;
+            NextDiagnostics.CountSet(sentStatus);
             changed.Add("status");
         }
         if (old is null || old.CancelTitle != CancelTitle)
         {
-            native.CancelTitle = CancelTitle;
-            NextDiagnostics.CountSet(CancelTitle);
+            var sentCancelTitle = CancelTitle;
+            native.CancelTitle = sentCancelTitle;
+            NextDiagnostics.CountSet(sentCancelTitle);
             changed.Add("cancelTitle");
         }
         if (old is null || old.CancelIdentifier != CancelIdentifier)
         {
-            native.CancelIdentifier = CancelIdentifier;
-            NextDiagnostics.CountSet(CancelIdentifier);
+            var sentCancelIdentifier = CancelIdentifier;
+            native.CancelIdentifier = sentCancelIdentifier;
+            NextDiagnostics.CountSet(sentCancelIdentifier);
             changed.Add("cancelIdentifier");
         }
         if (old is null || old.ScrimOpacity != ScrimOpacity)
         {
-            native.ScrimOpacity = ScrimOpacity;
-            NextDiagnostics.CountSet(ScrimOpacity);
+            var sentScrimOpacity = ScrimOpacity;
+            native.ScrimOpacity = sentScrimOpacity;
+            NextDiagnostics.CountSet(sentScrimOpacity);
             changed.Add("scrimOpacity");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -9393,104 +10300,121 @@ public sealed class BottomInset : Element
         var old = previous as BottomInset;
         if (old is null || old.Spacing != Spacing)
         {
-            native.Spacing = Spacing;
-            NextDiagnostics.CountSet(Spacing);
+            var sentSpacing = Spacing;
+            native.Spacing = sentSpacing;
+            NextDiagnostics.CountSet(sentSpacing);
             changed.Add("spacing");
         }
         if (old is null || old.BackgroundLight != BackgroundLight)
         {
-            native.BackgroundLight = BackgroundLight;
-            NextDiagnostics.CountSet(BackgroundLight);
+            var sentBackgroundLight = BackgroundLight;
+            native.BackgroundLight = sentBackgroundLight;
+            NextDiagnostics.CountSet(sentBackgroundLight);
             changed.Add("backgroundLight");
         }
         if (old is null || old.BackgroundDark != BackgroundDark)
         {
-            native.BackgroundDark = BackgroundDark;
-            NextDiagnostics.CountSet(BackgroundDark);
+            var sentBackgroundDark = BackgroundDark;
+            native.BackgroundDark = sentBackgroundDark;
+            NextDiagnostics.CountSet(sentBackgroundDark);
             changed.Add("backgroundDark");
         }
         if (old is null || old.Identifier != Identifier)
         {
-            native.Identifier = Identifier;
-            NextDiagnostics.CountSet(Identifier);
+            var sentIdentifier = Identifier;
+            native.Identifier = sentIdentifier;
+            NextDiagnostics.CountSet(sentIdentifier);
             changed.Add("identifier");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -9559,6 +10483,7 @@ public sealed class Waveform : Element
             NextDiagnostics.CountSet(Bars);
             changed.Add("bars");
         }
+        NextDiagnostics.CountRead();
         if (native.Position != Position)
         {
             native.Position = Position;
@@ -9570,146 +10495,170 @@ public sealed class Waveform : Element
         }
         if (old is null || old.PlayedLight != PlayedLight)
         {
-            native.PlayedLight = PlayedLight;
-            NextDiagnostics.CountSet(PlayedLight);
+            var sentPlayedLight = PlayedLight;
+            native.PlayedLight = sentPlayedLight;
+            NextDiagnostics.CountSet(sentPlayedLight);
             changed.Add("playedLight");
         }
         if (old is null || old.PlayedDark != PlayedDark)
         {
-            native.PlayedDark = PlayedDark;
-            NextDiagnostics.CountSet(PlayedDark);
+            var sentPlayedDark = PlayedDark;
+            native.PlayedDark = sentPlayedDark;
+            NextDiagnostics.CountSet(sentPlayedDark);
             changed.Add("playedDark");
         }
         if (old is null || old.UnplayedLight != UnplayedLight)
         {
-            native.UnplayedLight = UnplayedLight;
-            NextDiagnostics.CountSet(UnplayedLight);
+            var sentUnplayedLight = UnplayedLight;
+            native.UnplayedLight = sentUnplayedLight;
+            NextDiagnostics.CountSet(sentUnplayedLight);
             changed.Add("unplayedLight");
         }
         if (old is null || old.UnplayedDark != UnplayedDark)
         {
-            native.UnplayedDark = UnplayedDark;
-            NextDiagnostics.CountSet(UnplayedDark);
+            var sentUnplayedDark = UnplayedDark;
+            native.UnplayedDark = sentUnplayedDark;
+            NextDiagnostics.CountSet(sentUnplayedDark);
             changed.Add("unplayedDark");
         }
         if (old is null || old.Height != Height)
         {
-            native.Height = Height;
-            NextDiagnostics.CountSet(Height);
+            var sentHeight = Height;
+            native.Height = sentHeight;
+            NextDiagnostics.CountSet(sentHeight);
             changed.Add("height");
         }
         if (old is null || old.Spacing != Spacing)
         {
-            native.Spacing = Spacing;
-            NextDiagnostics.CountSet(Spacing);
+            var sentSpacing = Spacing;
+            native.Spacing = sentSpacing;
+            NextDiagnostics.CountSet(sentSpacing);
             changed.Add("spacing");
         }
         if (old is null || old.BarRadius != BarRadius)
         {
-            native.BarRadius = BarRadius;
-            NextDiagnostics.CountSet(BarRadius);
+            var sentBarRadius = BarRadius;
+            native.BarRadius = sentBarRadius;
+            NextDiagnostics.CountSet(sentBarRadius);
             changed.Add("barRadius");
         }
         if (old is null || old.MinimumBar != MinimumBar)
         {
-            native.MinimumBar = MinimumBar;
-            NextDiagnostics.CountSet(MinimumBar);
+            var sentMinimumBar = MinimumBar;
+            native.MinimumBar = sentMinimumBar;
+            NextDiagnostics.CountSet(sentMinimumBar);
             changed.Add("minimumBar");
         }
         if (old is null || old.Step != Step)
         {
-            native.Step = Step;
-            NextDiagnostics.CountSet(Step);
+            var sentStep = Step;
+            native.Step = sentStep;
+            NextDiagnostics.CountSet(sentStep);
             changed.Add("step");
         }
         if (old is null || old.Label != Label)
         {
-            native.Label = Label;
-            NextDiagnostics.CountSet(Label);
+            var sentLabel = Label;
+            native.Label = sentLabel;
+            NextDiagnostics.CountSet(sentLabel);
             changed.Add("label");
         }
         if (old is null || old.ValueText != ValueText)
         {
-            native.ValueText = ValueText;
-            NextDiagnostics.CountSet(ValueText);
+            var sentValueText = ValueText;
+            native.ValueText = sentValueText;
+            NextDiagnostics.CountSet(sentValueText);
             changed.Add("valueText");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }
@@ -9758,92 +10707,107 @@ public sealed class Divider : Element
         var old = previous as Divider;
         if (old is null || old.ColorLight != ColorLight)
         {
-            native.ColorLight = ColorLight;
-            NextDiagnostics.CountSet(ColorLight);
+            var sentColorLight = ColorLight;
+            native.ColorLight = sentColorLight;
+            NextDiagnostics.CountSet(sentColorLight);
             changed.Add("colorLight");
         }
         if (old is null || old.ColorDark != ColorDark)
         {
-            native.ColorDark = ColorDark;
-            NextDiagnostics.CountSet(ColorDark);
+            var sentColorDark = ColorDark;
+            native.ColorDark = sentColorDark;
+            NextDiagnostics.CountSet(sentColorDark);
             changed.Add("colorDark");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
-            native.AccessibilityText = AccessibilityText;
-            NextDiagnostics.CountSet(AccessibilityText);
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
             changed.Add("accessibilityText");
         }
         if (old is null || old.AccessibilitySelected != AccessibilitySelected)
         {
-            native.AccessibilitySelected = AccessibilitySelected;
-            NextDiagnostics.CountSet(AccessibilitySelected);
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
             changed.Add("accessibilitySelected");
         }
         if (old is null || old.AccessibilityHidden != AccessibilityHidden)
         {
-            native.AccessibilityHidden = AccessibilityHidden;
-            NextDiagnostics.CountSet(AccessibilityHidden);
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
             changed.Add("accessibilityHidden");
         }
         if (old is null || old.SpeechLanguage != SpeechLanguage)
         {
-            native.SpeechLanguage = SpeechLanguage;
-            NextDiagnostics.CountSet(SpeechLanguage);
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
             changed.Add("speechLanguage");
         }
         if (old is null || old.Announcement != Announcement)
         {
-            native.Announcement = Announcement;
-            NextDiagnostics.CountSet(Announcement);
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
             changed.Add("announcement");
         }
         if (old is null || old.AnnouncementRequest != AnnouncementRequest)
         {
-            native.AnnouncementRequest = AnnouncementRequest;
-            NextDiagnostics.CountSet(AnnouncementRequest);
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
             changed.Add("announcementRequest");
         }
         if (old is null || old.SystemFont != SystemFont)
         {
-            native.SystemFont = SystemFont;
-            NextDiagnostics.CountSet(SystemFont);
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
             changed.Add("systemFont");
         }
         if (old is null || old.LayoutPriority != LayoutPriority)
         {
-            native.LayoutPriority = LayoutPriority;
-            NextDiagnostics.CountSet(LayoutPriority);
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
             changed.Add("layoutPriority");
         }
         if (old is null || old.FixedWidth != FixedWidth)
         {
-            native.FixedWidth = FixedWidth;
-            NextDiagnostics.CountSet(FixedWidth);
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
             changed.Add("fixedWidth");
         }
         if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
         {
-            native.RowBackgroundHidden = RowBackgroundHidden;
-            NextDiagnostics.CountSet(RowBackgroundHidden);
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
             changed.Add("rowBackgroundHidden");
         }
         if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
         {
-            native.DoubleTapEnabled = DoubleTapEnabled;
-            NextDiagnostics.CountSet(DoubleTapEnabled);
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
             changed.Add("doubleTapEnabled");
         }
         if (old is null || old.DoubleTapActionName != DoubleTapActionName)
         {
-            native.DoubleTapActionName = DoubleTapActionName;
-            NextDiagnostics.CountSet(DoubleTapActionName);
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
             changed.Add("doubleTapActionName");
         }
         if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
         {
-            native.HiddenInCompactWidth = HiddenInCompactWidth;
-            NextDiagnostics.CountSet(HiddenInCompactWidth);
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
             changed.Add("hiddenInCompactWidth");
         }
     }

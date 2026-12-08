@@ -1,7 +1,8 @@
 import XCTest
 
 // G1/G2 update scope and interop cost (-NextScreen p39counters). One leaf state change must evaluate
-// only the leaf body and send only the leaf value; nothing is created or restructured.
+// only the leaf body and send only the leaf value; nothing is created or restructured. A modifier-only
+// change must evaluate only the leaf modifier chain. Bodies are "view/common/chain" per node key.
 final class Parity39Tests: XCTestCase {
     private func label(_ app: XCUIApplication, _ id: String) -> String { app.staticTexts[id].label }
 
@@ -28,8 +29,17 @@ final class Parity39Tests: XCTestCase {
         // Between the two reads: the first read's render (the readout value) and the bump render (the
         // leaf value). Bytes are 2 for each UTF-16 unit of the two strings that were sent.
         let bytes = 2 * first.utf16.count + 2 * "count 1".utf16.count
+        // One native read per render: the controlled TextField value.
         XCTAssertEqual(second,
-            "renders=2 nodes=0 sets=2 bytes=\(bytes) modifiers=0 structure=0 " +
-            "bodies c.leaf=1 c.sibling=0 c.bump=0 c.readout=1")
+            "renders=2 nodes=0 sets=2 bytes=\(bytes) modifiers=0 structure=0 reads=2 " +
+            "bodies native.p39.counters=0/0/0 c.leaf=1/0/0 c.sibling=0/0/0 c.field=0/0/0 c.readout=1/0/0")
+        app.buttons["c.dim"].tap()
+        Thread.sleep(forTimeInterval: 1)
+        let third = read(app)
+        print("NEXT_COUNTERS modifier \(third)")
+        // Bytes are only the readout string: PropertyBytes does not count modifier payloads (shallow).
+        XCTAssertEqual(third,
+            "renders=2 nodes=0 sets=1 bytes=\(2 * second.utf16.count) modifiers=1 structure=0 reads=2 " +
+            "bodies native.p39.counters=0/0/0 c.leaf=0/0/1 c.sibling=0/0/0 c.field=0/0/0 c.readout=1/0/0")
     }
 }
