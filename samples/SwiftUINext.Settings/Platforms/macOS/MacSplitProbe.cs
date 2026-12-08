@@ -12,15 +12,21 @@ namespace SwiftUINext.Settings;
 internal sealed class MacSplitProbe : Component
 {
     private readonly string _root;
+    private readonly double _min, _ideal, _max;
 
-    public MacSplitProbe(string root) => _root = root;
+    // SWIFTUINEXT_MACSPLIT_WIDTH=<w> sets min = ideal = max = w (the 62661a98 app uses 260).
+    public MacSplitProbe(string root, double? width)
+    {
+        _root = root;
+        (_min, _ideal, _max) = width is { } w ? (w, w, w) : (280, 320, 400);
+    }
 
     protected override Element Body() => new SplitView("native.macsplit")
     {
         ColumnVisibility = "all",
-        SidebarMinWidth = 280,
-        SidebarIdealWidth = 320,
-        SidebarMaxWidth = 400,
+        SidebarMinWidth = _min,
+        SidebarIdealWidth = _ideal,
+        SidebarMaxWidth = _max,
         Children = [Sidebar(), new Text("native.macsplit.detail") { Value = "Detail" }],
     };
 
@@ -43,7 +49,9 @@ internal sealed class MacSplitProbe : Component
         if (Environment.GetEnvironmentVariable("SWIFTUINEXT_MACSPLIT") is not { Length: > 0 } value)
             return false;
         var parts = value.Split(':', 2);
-        var probe = new MacSplitProbe(parts[0]);
+        double? width = double.TryParse(Environment.GetEnvironmentVariable("SWIFTUINEXT_MACSPLIT_WIDTH"),
+            System.Globalization.CultureInfo.InvariantCulture, out var w) ? w : null;
+        var probe = new MacSplitProbe(parts[0], width);
         DispatchQueue.MainQueue.DispatchAfter(new DispatchTime(DispatchTime.Now, TimeSpan.FromSeconds(3)), () =>
         {
             var windows = NSApplication.SharedApplication.DangerousWindows;
