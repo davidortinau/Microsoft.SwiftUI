@@ -4388,6 +4388,27 @@
       "body": "content.presentationBackground(style)"
     },
     {
+      "name": "transition",
+      "swift": "transition(_ t: AnyTransition) -> some View",
+      "doc": "Sets the SwiftUI insertion and removal transition. An enclosing animation or transaction must animate the change.",
+      "arguments": [
+        { "name": "transition", "type": "AnyTransition" }
+      ],
+      "body": "content.transition(transition)"
+    },
+    {
+      "name": "animation",
+      "variant": "Value",
+      "internal": true,
+      "swift": "animation<V>(_ animation: Animation?, value: V) -> some View where V: Equatable",
+      "doc": "The generic C# adapter sends an equality token for the app value. A null animation disables animation for changes of this value.",
+      "arguments": [
+        { "name": "animation", "type": "Animation?" },
+        { "name": "value", "type": "string" }
+      ],
+      "body": "content.animation(animation, value: value)"
+    },
+    {
       "name": "shadow",
       "swift": "shadow(color: Color = Color(.sRGBLinear, white: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0)",
       "doc": "Adds a shadow. The radius comes first in C# because it has no default value. A null color uses the SwiftUI default color.",

@@ -52,6 +52,19 @@ internal readonly struct ModifierTarget
     /// <summary>The mounted native nodes of the view content of this modifier.</summary>
     internal NXTNode[] Slot() => _slot;
 
+    internal string AnimationToken<T>(T value)
+    {
+        if (!_mounted.TryGetTarget(out var mounted))
+            throw new InvalidOperationException("The animation target is no longer mounted.");
+        if (mounted.AnimationValues.TryGetValue(_index, out var stored)
+            && stored is AnimationValueState<T> previous
+            && EqualityComparer<T>.Default.Equals(previous.Value, value))
+            return previous.Token;
+        var state = new AnimationValueState<T>(value, Guid.NewGuid().ToString("N"));
+        mounted.AnimationValues[_index] = state;
+        return state.Token;
+    }
+
     internal Action Action<T>(Func<T, Action> select) where T : Modifier
     {
         var mounted = _mounted;

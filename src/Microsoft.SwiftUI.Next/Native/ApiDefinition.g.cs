@@ -4258,6 +4258,12 @@ interface NXTFactory
     [Static, Export("modPresentationBackgroundWithStyle:")]
     NXTModifier ModPresentationBackground(string style);
 
+    [Static, Export("modTransitionWithTransition:")]
+    NXTModifier ModTransition(string transition);
+
+    [Static, Export("modAnimationValueWithAnimation:value:")]
+    NXTModifier ModAnimationValue(string animation, string value);
+
     [Static, Export("modShadowWithRadius:color:x:y:")]
     NXTModifier ModShadow(double radius, string color, double x, double y);
 

@@ -794,6 +794,8 @@ def elements_source(views, records, module=None):
 # Value types that cross to Swift as a string spec. Each has a hand-written C# type
 # (ModifierValues.cs) and a Swift parser (Runtime.swift).
 SPEC_TYPES = {
+    "Animation": ("Animation", "nextModAnimation"),
+    "AnyTransition": ("AnyTransition", "nextModTransition"),
     "Color": ("Color", "nextModColor"),
     "ShapeStyle": ("AnyShapeStyle", "nextModShapeStyle"),
     "Font": ("Font", "nextModFont"),

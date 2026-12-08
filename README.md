@@ -65,5 +65,11 @@ An overload without `onPressingChanged` uses SwiftUI's nil press callback.
 Apply `.PresentationBackground(ShapeStyle)` to a `Sheet` destination to set
 the native sheet background. A child `.Background(...)` is a different modifier.
 
+Use `.Transition(AnyTransition.Move(TransitionEdge.Bottom).Combined(AnyTransition.Opacity))`
+on app-owned conditional content and `.Animation(Animation.Linear(0.3), value)`
+on its container. The generic value adapter uses C# equality, not hash codes or
+string representations. Use immutable values. Pass a null animation to disable
+animation for that value. Animation values also support delay, speed, and repetition.
+
 The 0.1.x bridge (`Microsoft.SwiftUI`, `native/MicrosoftSwiftUIShim`) is not on
 this branch. Its released packages stay as they are.

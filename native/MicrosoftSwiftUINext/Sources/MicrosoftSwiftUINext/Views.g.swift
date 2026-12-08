@@ -4679,6 +4679,10 @@ public final class NXTFactory: NSObject {
     public static func modOnLongPressGesturePressing(perform: @escaping () -> Void, onPressingChanged: @escaping (Bool) -> Void, minimumDuration: Double, maximumDistance: Double) -> NXTModifier { NXTModOnLongPressGesturePressing(perform: perform, onPressingChanged: onPressingChanged, minimumDuration: minimumDuration, maximumDistance: maximumDistance) }
     @objc(modPresentationBackgroundWithStyle:)
     public static func modPresentationBackground(style: String) -> NXTModifier { NXTModPresentationBackground(style: style) }
+    @objc(modTransitionWithTransition:)
+    public static func modTransition(transition: String) -> NXTModifier { NXTModTransition(transition: transition) }
+    @objc(modAnimationValueWithAnimation:value:)
+    public static func modAnimationValue(animation: String, value: String) -> NXTModifier { NXTModAnimationValue(animation: animation, value: value) }
     @objc(modShadowWithRadius:color:x:y:)
     public static func modShadow(radius: Double, color: String, x: Double, y: Double) -> NXTModifier { NXTModShadow(radius: radius, color: color, x: x, y: y) }
     @objc(modForegroundStyleWithStyle:)
@@ -5413,6 +5417,35 @@ final class NXTModPresentationBackground: NXTModifier {
     override func apply(_ content: AnyView) -> AnyView {
         let style = nextModShapeStyle(self.style)
         return AnyView(content.presentationBackground(style))
+    }
+}
+
+final class NXTModTransition: NXTModifier {
+    let transition: String
+    init(transition: String) {
+        self.transition = transition
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let transition = nextModTransition(self.transition)
+        return AnyView(content.transition(transition))
+    }
+}
+
+final class NXTModAnimationValue: NXTModifier {
+    let animation: String
+    let value: String
+    init(animation: String, value: String) {
+        self.animation = animation
+        self.value = value
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let animation: Animation? = self.animation.isEmpty ? nil : nextModAnimation(self.animation)
+        let value = self.value
+        return AnyView(content.animation(animation, value: value))
     }
 }
 

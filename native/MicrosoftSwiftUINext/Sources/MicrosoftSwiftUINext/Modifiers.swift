@@ -44,6 +44,50 @@ public struct NextModifierChain<Model: NXTModifiable>: View {
 
 // MARK: Spec parsers. The C# value types (ModifierValues.cs) write these strings.
 
+func nextModAnimation(_ spec: String) -> Animation {
+    let segments = spec.split(separator: ";").map { $0.split(separator: ":").map(String.init) }
+    guard let head = segments.first, let kind = head.first else { preconditionFailure("Empty animation spec") }
+    var animation: Animation
+    switch kind {
+    case "default": animation = .default
+    case "linear": animation = .linear(duration: Double(head[1])!)
+    case "easeIn": animation = .easeIn(duration: Double(head[1])!)
+    case "easeOut": animation = .easeOut(duration: Double(head[1])!)
+    case "easeInOut": animation = .easeInOut(duration: Double(head[1])!)
+    case "spring":
+        animation = .spring(response: Double(head[1])!, dampingFraction: Double(head[2])!, blendDuration: Double(head[3])!)
+    default: preconditionFailure("Unknown animation spec: \(spec)")
+    }
+    for operation in segments.dropFirst() {
+        switch operation[0] {
+        case "delay": animation = animation.delay(Double(operation[1])!)
+        case "speed": animation = animation.speed(Double(operation[1])!)
+        case "forever": animation = animation.repeatForever(autoreverses: operation[1] == "1")
+        case "repeat": animation = animation.repeatCount(Int(operation[1])!, autoreverses: operation[2] == "1")
+        default: preconditionFailure("Unknown animation operation: \(operation)")
+        }
+    }
+    return animation
+}
+
+func nextModTransition(_ spec: String) -> AnyTransition {
+    let transitions = spec.split(separator: "|").map { part -> AnyTransition in
+        switch part {
+        case "identity": return .identity
+        case "opacity": return .opacity
+        case "slide": return .slide
+        case "scale": return .scale
+        case "move:top": return .move(edge: .top)
+        case "move:leading": return .move(edge: .leading)
+        case "move:bottom": return .move(edge: .bottom)
+        case "move:trailing": return .move(edge: .trailing)
+        default: preconditionFailure("Unknown transition spec: \(part)")
+        }
+    }
+    guard let first = transitions.first else { preconditionFailure("Empty transition spec") }
+    return transitions.dropFirst().reduce(first) { $0.combined(with: $1) }
+}
+
 private let nextNamedColors: [String: Color] = [
     "red": .red, "orange": .orange, "yellow": .yellow, "green": .green, "mint": .mint, "teal": .teal,
     "cyan": .cyan, "blue": .blue, "indigo": .indigo, "purple": .purple, "pink": .pink, "brown": .brown,

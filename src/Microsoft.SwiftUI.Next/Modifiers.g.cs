@@ -852,6 +852,16 @@ internal sealed record PresentationBackgroundModifier(global::Microsoft.SwiftUI.
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModPresentationBackground(Style.Spec);
 }
 
+internal sealed record TransitionModifier(global::Microsoft.SwiftUI.Next.Elements.AnyTransition Transition) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModTransition(Transition.Spec);
+}
+
+internal sealed record AnimationValueModifier(global::Microsoft.SwiftUI.Next.Elements.Animation? Animation, string Value) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAnimationValue(Animation?.Spec ?? "", Value);
+}
+
 internal sealed record ShadowModifier(double Radius, global::Microsoft.SwiftUI.Next.Elements.Color? Color, double X, double Y) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModShadow(Radius, Color?.Spec ?? "", X, Y);
@@ -1428,6 +1438,18 @@ public static class ElementModifiers
     public static T PresentationBackground<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.ShapeStyle style) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
         return (T)element.WithModifier(new PresentationBackgroundModifier(style));
+    }
+
+    /// <summary>
+    /// Sets the SwiftUI insertion and removal transition. An enclosing animation or transaction must
+    /// animate the change.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: transition(_ t: AnyTransition) -&gt; some View.
+    /// </remarks>
+    public static T Transition<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.AnyTransition transition) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new TransitionModifier(transition));
     }
 
     /// <summary>
