@@ -3936,6 +3936,8 @@ private struct NXTTextEditorView: View {
         ))
         .nextControlLineHeight(model.lineHeight)
         .frame(minHeight: model.minHeight > 0 ? model.minHeight : nil)
+        .accessibilityLabel(Text(verbatim: model.accessibilityText.isEmpty ? model.placeholder : model.accessibilityText))
+        .accessibilityIdentifier(model.key)
         .overlay(alignment: .topLeading) {
             if model.value.isEmpty && !model.placeholder.isEmpty {
                 Text(verbatim: model.placeholder)
@@ -3948,8 +3950,6 @@ private struct NXTTextEditorView: View {
         .nextIf(model.hidesBackground) { $0.scrollContentBackground(.hidden) }
         .disabled(!model.isEnabled)
         .nextFocus(model.focused) { model.focused = $0; model.focusChanged?($0) }
-        .accessibilityLabel(Text(verbatim: model.accessibilityText.isEmpty ? model.placeholder : model.accessibilityText))
-        .accessibilityIdentifier(model.key)
         .id(model.key)
         .nextScrollIntoView(model.focused && model.scrollsIntoView, id: model.key, action: scrollTo)
     }

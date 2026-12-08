@@ -95,5 +95,9 @@ The existing `Toolbar` container retains its item-only API.
 These map to SwiftUI's roles; actions remain app-owned. Use on an older OS
 fails immediately, rather than silently dropping the role.
 
+`TextEditor` applies its accessibility label and identifier to the editable
+control before its hidden placeholder overlay. An empty editor exposes one
+editable accessibility element, not an extra text element with the same ID.
+
 The 0.1.x bridge (`Microsoft.SwiftUI`, `native/MicrosoftSwiftUIShim`) is not on
 this branch. Its released packages stay as they are.

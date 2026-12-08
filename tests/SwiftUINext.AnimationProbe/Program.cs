@@ -8,6 +8,7 @@ NextApplication.Run<Component>(() => System.Environment.GetEnvironmentVariable("
     "datechecks" => new DatePickerChecks(),
     "toolbar" => new ToolbarProbe(),
     "roles" => new ButtonRoleProbe(),
+    "editor" => new EditorProbe(),
     _ => new AnimationProbe()
 });
 

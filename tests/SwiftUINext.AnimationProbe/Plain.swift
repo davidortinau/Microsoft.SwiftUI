@@ -9,6 +9,8 @@ import SwiftUI
                 if #available(iOS 26.0, *) { ToolbarPlain() }
             } else if ProcessInfo.processInfo.environment["GAP_MODE"] == "roles" {
                 if #available(iOS 26.0, *) { ButtonRolePlain() }
+            } else if ProcessInfo.processInfo.environment["GAP_MODE"] == "editor" {
+                EditorPlain()
             } else {
                 Probe()
             }

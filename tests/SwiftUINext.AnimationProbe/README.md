@@ -13,14 +13,14 @@ cp tests/SwiftUINext.AnimationProbe/Info.plist "$OUT/Plain.app/Info.plist"
 /usr/libexec/PlistBuddy -c 'Add :CFBundleIdentifier string com.next.gaps.plain' "$OUT/Plain.app/Info.plist"
 /usr/libexec/PlistBuddy -c 'Add :CFBundleExecutable string Plain' "$OUT/Plain.app/Info.plist"
 /usr/libexec/PlistBuddy -c 'Add :CFBundlePackageType string APPL' "$OUT/Plain.app/Info.plist"
-xcrun swiftc tests/SwiftUINext.AnimationProbe/{Plain.swift,DatePickerPlain.swift,ToolbarPlain.swift,ButtonRolePlain.swift} -parse-as-library \
+xcrun swiftc tests/SwiftUINext.AnimationProbe/{Plain.swift,DatePickerPlain.swift,ToolbarPlain.swift,ButtonRolePlain.swift,EditorPlain.swift} -parse-as-library \
   -target arm64-apple-ios18.0-simulator -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
   -o "$OUT/Plain.app/Plain"
 codesign --force --sign - "$OUT/Plain.app"
 dotnet build tests/SwiftUINext.AnimationProbe/AnimationProbe.csproj -t:Rebuild
 xcrun simctl install "$DEVICE" "$OUT/Plain.app"
 xcrun simctl install "$DEVICE" tests/SwiftUINext.AnimationProbe/bin/Debug/net11.0-ios/iossimulator-arm64/AnimationProbe.app
-cp tests/SwiftUINext.AnimationProbe/{project.yml,AnimationTests.swift,DatePickerTests.swift,ToolbarTests.swift,ButtonRoleTests.swift} "$OUT/"
+cp tests/SwiftUINext.AnimationProbe/{project.yml,AnimationTests.swift,DatePickerTests.swift,ToolbarTests.swift,ButtonRoleTests.swift,EditorTests.swift} "$OUT/"
 xcodegen generate --spec "$OUT/project.yml" --project "$OUT"
 xcodebuild test -project "$OUT/AnimationTests.xcodeproj" -scheme AnimationTests \
   -destination "platform=iOS Simulator,id=$DEVICE" -collect-test-diagnostics never \
@@ -30,6 +30,7 @@ python3 tests/SwiftUINext.AnimationProbe/measure.py "$OUT/screenshots"
 python3 tests/SwiftUINext.AnimationProbe/measure-date.py "$OUT/screenshots"
 python3 tests/SwiftUINext.AnimationProbe/measure-toolbar.py "$OUT/screenshots"
 python3 tests/SwiftUINext.AnimationProbe/measure-roles.py "$OUT/screenshots"
+python3 tests/SwiftUINext.AnimationProbe/measure-editor.py "$OUT/screenshots"
 ```
 
 In one main-thread callback, the app changes the offset and sets the animation
@@ -49,3 +50,7 @@ before and after the first action; this does not establish accessibility parity.
 
 The button-role probe uses close and confirm roles in a navigation toolbar and
 checks that each action remains app-owned.
+
+The editor probes check placeholder and explicit labels while empty, filled,
+and cleared, followed by real typing. Only the editable TextView can carry the
+editor identifier; the hidden placeholder cannot add a StaticText with that ID.

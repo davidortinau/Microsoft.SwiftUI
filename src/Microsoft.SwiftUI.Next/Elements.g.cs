@@ -9787,6 +9787,10 @@ public sealed class WebView : Element
 
 }
 
+/// <summary>
+/// SwiftUI TextEditor with a hidden placeholder overlay. AccessibilityText and the key label and
+/// identify only the editable control, not the overlay.
+/// </summary>
 public sealed class TextEditor : Element
 {
     public TextEditor(string key) : base(key) { }
