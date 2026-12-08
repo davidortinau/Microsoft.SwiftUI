@@ -250,7 +250,6 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn("internal static Cam FromNative(NXTCam native)", elements)
         # A record cannot hold itself, and value types and records are for records only.
         schema["records"][0]["properties"].append({"name": "self", "type": "Cam", "default": None})
-        self.assertNotEqual(self.run_generator(schema).returncode, 0)
         result = self.run_generator(schema)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Record cycle: Cam -> Cam", result.stderr)
