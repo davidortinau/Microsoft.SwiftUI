@@ -13,6 +13,8 @@ public static class Program
         Console.WriteLine($"SwiftUI Next settings: RuntimeFeature.IsDynamicCodeSupported={RuntimeFeature.IsDynamicCodeSupported}");
         var store = new QuizSettingsStore();
 #if __MACOS__
+        if (MacSplitProbe.TryRun())
+            return;
         var screen = new SettingsScreen(store, embedded: false);
         screen.StartSelfCheck();
         NextApplication.Run(screen.Root);
