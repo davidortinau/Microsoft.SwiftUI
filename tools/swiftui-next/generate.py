@@ -724,13 +724,15 @@ def elements_source(views, records, module=None, enum_map=None):
         name = record["name"]
         if record.get("doc"):
             lines += ["/// <summary>"] + wrap_doc(record["doc"], "") + ["/// </summary>"]
-        lines += [f"public sealed record {name}", "{"]
+        lines += [f"public sealed record {name} : IRecordPayload", "{"]
         for prop in record.get("properties", []):
             lines += doc_comment(prop)
             lines.append(f'    public {element_type(prop["type"])} {pascal(prop["name"])} {{ get; init; }} = {defaults}.{name}{pascal(prop["name"])};')
         lines += ["", f"    internal NXT{name} ToNative()", "    {", f"        var native = {factory}.{name}();"]
         lines += [f'        native.{pascal(prop["name"])} = {to_native(prop)};' for prop in record.get("properties", [])]
         lines += ["        return native;", "    }"]
+        fields = " + ".join(f'NextDiagnostics.Bytes({pascal(prop["name"])})' for prop in record.get("properties", [])) or "0"
+        lines += ["", f"    long IRecordPayload.PayloadBytes() => {fields};"]
         if name in managed:
             # A managed record reaches event handlers as this C# record, not as the native object.
             lines += ["", f"    internal static {name} FromNative(NXT{name} native) => new()", "    {"]
@@ -1231,14 +1233,34 @@ def modifier_lines(lines, enum_map, modifiers, ns):
             return f"{arg}?.Spec ?? \"\"" if nullable else f"{arg}.Spec"
         return f"{arg}?.Spec() ?? \"\"" if nullable else f"{arg}.Spec()"
 
+    def payload(argument):
+        # Estimated bytes of one argument of the native factory call (G2 diagnostics). View content
+        # is 0 here: the reconciler counts one handle for each slot node.
+        arg, (kind, nullable) = pascal(argument["name"]), argument_parts(argument)
+        if kind in ("double", "int") or kind == "EdgeSet":
+            return "8"
+        if kind == "bool":
+            return "1"
+        if kind == "string":
+            return f"NextDiagnostics.Bytes({arg})"
+        if kind == "content":
+            return "0"
+        if kind == "action" or action_payload(kind):
+            return "System.IntPtr.Size"
+        if kind in SPEC_TYPES:
+            return f"NextDiagnostics.Bytes({arg}?.Spec)" if nullable else f"NextDiagnostics.Bytes({arg}.Spec)"
+        return f"NextDiagnostics.Bytes({arg}?.Spec())" if nullable else f"NextDiagnostics.Bytes({arg}.Spec())"
+
     for modifier in modifiers:
         cls = modifier_class(modifier)
         arguments = modifier["arguments"]
         fields = ", ".join(f"{csharp_type(a)} {pascal(a['name'])}" for a in arguments)
         values = ", ".join(to_native(a, modifier) for a in arguments)
+        bytes_ = " + ".join(payload(a) for a in arguments) or "0"
         lines += [f"internal sealed record {cls}Modifier({fields}) : Modifier",
                   "{",
-                  f"    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.Mod{cls}({values});"]
+                  f"    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.Mod{cls}({values});",
+                  f"    internal override long PayloadBytes => {bytes_};"]
         slot = next((pascal(a["name"]) for a in arguments if a["type"] == "content"), None)
         if slot:
             lines.append(f"    internal override {ns}Element[] SlotElements => {slot};")

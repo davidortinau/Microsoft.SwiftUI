@@ -300,14 +300,14 @@ public abstract class Component
         mounted.Children = element.ChildElements.Select(child => Mount(child, log, inner)).ToList();
         if (mounted.Children.Count > 0)
         {
-            NextDiagnostics.CountStructure();
+            NextDiagnostics.CountStructure(mounted.Children.Count);
             if (!element.SetChildren(node, mounted.Children.Select(child => child.Node).ToArray()))
                 throw new InvalidOperationException($"Could not set the children of {element.Key}.");
         }
         if (element.DestinationElement is { } destination)
         {
             mounted.Destination = Mount(destination, log, inner);
-            NextDiagnostics.CountStructure();
+            NextDiagnostics.CountStructure(1);
             element.SetDestination(node, mounted.Destination.Node);
         }
         if (element.LabelElements is { Length: > 0 } label)
@@ -320,7 +320,7 @@ public abstract class Component
         if (element.PathElements is { } path)
         {
             mounted.Path = path.Select(page => Mount(page, log, inner)).ToList();
-            NextDiagnostics.CountStructure();
+            NextDiagnostics.CountStructure(mounted.Path.Count);
             if (!element.SetPath(node, mounted.Path.Select(page => page.Node).ToArray()))
                 throw new InvalidOperationException($"Could not set the path of {element.Key}.");
         }
@@ -346,7 +346,10 @@ public abstract class Component
         var native = modifiers.Select((modifier, index) => (modifier, index)).Where(pair => pair.modifier.IsNative)
             .Select(pair => pair.modifier.ToNative(new ModifierTarget(mounted, pair.index,
                 mounted.Slots.TryGetValue(pair.index, out var slot) ? slot.Select(child => child.Node).ToArray() : []))).ToArray();
-        NextDiagnostics.CountModifiers(native.Length);
+        if (NextDiagnostics.CountersEnabled)
+            NextDiagnostics.CountModifiers(native.Length, modifiers.Where(modifier => modifier.IsNative)
+                .Sum(modifier => modifier.PayloadBytes)
+                + mounted.Slots.Values.Sum(slot => slot.Count) * (long)IntPtr.Size);
         if (!element.SetModifiers(mounted.Node, native))
         {
             Console.WriteLine($"NEXT_MODIFIER_ERROR key={element.Key} error=Unsupported " +
@@ -400,7 +403,7 @@ public abstract class Component
         {
             // One native assignment applies all inserts, deletes, and moves. Kept children are the same
             // native objects, and SwiftUI's ForEach(id: \.key) keeps their view identity.
-            NextDiagnostics.CountStructure();
+            NextDiagnostics.CountStructure(next.Count);
             if (!element.SetChildren(mounted.Node, next.Select(child => child.Node).ToArray()))
                 throw new InvalidOperationException($"Could not set the children of {element.Key}.");
             log.Restructured.Add(element.Key);
@@ -414,7 +417,7 @@ public abstract class Component
         if (!ReferenceEquals(destination?.Node, mounted.Destination?.Node)
             || element.GetDestinationHandle(mounted.Node) != (destination?.Node.Handle ?? IntPtr.Zero))
         {
-            NextDiagnostics.CountStructure();
+            NextDiagnostics.CountStructure(1);
             element.SetDestination(mounted.Node, destination?.Node);
             log.Restructured.Add(element.Key + ".destination");
         }
@@ -437,7 +440,7 @@ public abstract class Component
             var pages = ReuseKeyed(element, mounted.Path, path, log, inner);
             // Sent on every render: the native stack pops before C# decides, so a rejected Back
             // (the same path) must put the page back. The native side skips an unchanged path.
-            NextDiagnostics.CountStructure();
+            NextDiagnostics.CountStructure(pages.Count);
             if (!element.SetPath(mounted.Node, pages.Select(page => page.Node).ToArray()))
                 throw new InvalidOperationException($"Could not set the path of {element.Key}.");
             if (!pages.Select(page => page.Node).SequenceEqual(mounted.Path.Select(page => page.Node)))

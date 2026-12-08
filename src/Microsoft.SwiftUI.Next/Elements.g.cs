@@ -992,7 +992,7 @@ public static class NextDefaults
     public static bool DividerHiddenInCompactWidth => false;
 }
 
-public sealed record PickerOption
+public sealed record PickerOption : IRecordPayload
 {
     public string Value { get; init; } = NextDefaults.PickerOptionValue;
     public string Title { get; init; } = NextDefaults.PickerOptionTitle;
@@ -1004,9 +1004,11 @@ public sealed record PickerOption
         native.Title = Title;
         return native;
     }
+
+    long IRecordPayload.PayloadBytes() => NextDiagnostics.Bytes(Value) + NextDiagnostics.Bytes(Title);
 }
 
-public sealed record DialogAction
+public sealed record DialogAction : IRecordPayload
 {
     public string Identifier { get; init; } = NextDefaults.DialogActionIdentifier;
     public string Title { get; init; } = NextDefaults.DialogActionTitle;
@@ -1022,9 +1024,11 @@ public sealed record DialogAction
         native.IsEnabled = IsEnabled;
         return native;
     }
+
+    long IRecordPayload.PayloadBytes() => NextDiagnostics.Bytes(Identifier) + NextDiagnostics.Bytes(Title) + NextDiagnostics.Bytes(Role) + NextDiagnostics.Bytes(IsEnabled);
 }
 
-public sealed record PhotoPick
+public sealed record PhotoPick : IRecordPayload
 {
     public byte[] Bytes { get; init; } = NextDefaults.PhotoPickBytes;
     public string ContentType { get; init; } = NextDefaults.PhotoPickContentType;
@@ -1039,6 +1043,8 @@ public sealed record PhotoPick
         return native;
     }
 
+    long IRecordPayload.PayloadBytes() => NextDiagnostics.Bytes(Bytes) + NextDiagnostics.Bytes(ContentType) + NextDiagnostics.Bytes(MimeType);
+
     internal static PhotoPick FromNative(NXTPhotoPick native) => new()
     {
         Bytes = native.Bytes.ToArray(),
@@ -1047,7 +1053,7 @@ public sealed record PhotoPick
     };
 }
 
-public sealed record ImportedFile
+public sealed record ImportedFile : IRecordPayload
 {
     public byte[] Bytes { get; init; } = NextDefaults.ImportedFileBytes;
     public string Name { get; init; } = NextDefaults.ImportedFileName;
@@ -1064,6 +1070,8 @@ public sealed record ImportedFile
         return native;
     }
 
+    long IRecordPayload.PayloadBytes() => NextDiagnostics.Bytes(Bytes) + NextDiagnostics.Bytes(Name) + NextDiagnostics.Bytes(ContentType) + NextDiagnostics.Bytes(MimeType);
+
     internal static ImportedFile FromNative(NXTImportedFile native) => new()
     {
         Bytes = native.Bytes.ToArray(),
@@ -1073,7 +1081,7 @@ public sealed record ImportedFile
     };
 }
 
-public sealed record ScriptResult
+public sealed record ScriptResult : IRecordPayload
 {
     public double Request { get; init; } = NextDefaults.ScriptResultRequest;
     public string Value { get; init; } = NextDefaults.ScriptResultValue;
@@ -1088,6 +1096,8 @@ public sealed record ScriptResult
         return native;
     }
 
+    long IRecordPayload.PayloadBytes() => NextDiagnostics.Bytes(Request) + NextDiagnostics.Bytes(Value) + NextDiagnostics.Bytes(Error);
+
     internal static ScriptResult FromNative(NXTScriptResult native) => new()
     {
         Request = native.Request,
@@ -1096,7 +1106,7 @@ public sealed record ScriptResult
     };
 }
 
-public sealed record SearchToken
+public sealed record SearchToken : IRecordPayload
 {
     public string Identifier { get; init; } = NextDefaults.SearchTokenIdentifier;
     public string Title { get; init; } = NextDefaults.SearchTokenTitle;
@@ -1110,9 +1120,11 @@ public sealed record SearchToken
         native.Symbol = Symbol;
         return native;
     }
+
+    long IRecordPayload.PayloadBytes() => NextDiagnostics.Bytes(Identifier) + NextDiagnostics.Bytes(Title) + NextDiagnostics.Bytes(Symbol);
 }
 
-public sealed record WaveformBar
+public sealed record WaveformBar : IRecordPayload
 {
     public double Height { get; init; } = NextDefaults.WaveformBarHeight;
 
@@ -1122,6 +1134,8 @@ public sealed record WaveformBar
         native.Height = Height;
         return native;
     }
+
+    long IRecordPayload.PayloadBytes() => NextDiagnostics.Bytes(Height);
 }
 
 public sealed class Text : Element

@@ -26,15 +26,30 @@ namespace Microsoft.SwiftUI.Next;
 /// Native property reads during a patch (one interop call each): each controlled value (for example, a
 /// TextField value) on each patch, and the destination handle of each element that has a destination.
 /// </param>
+/// <param name="RecordBytes">
+/// The fields of the records in the record values that were sent (for example, the options of a Picker),
+/// with the same sizes as <paramref name="PropertyBytes"/>. <paramref name="PropertyBytes"/> counts only
+/// one pointer for each of these records.
+/// </param>
+/// <param name="ModifierBytes">
+/// The arguments of the native modifier objects that were sent: a number is 8, a bool is 1, a string or a
+/// spec string is 2 bytes for each UTF-16 unit, an action is one pointer, and view content is one handle
+/// for each slot node.
+/// </param>
+/// <param name="ChildBytes">
+/// The node handles of the children, destination, and path assignments that were sent (one pointer each).
+/// </param>
 public readonly record struct NextCounters(
     long Renders, long NodesCreated, long PropertySets, long PropertyBytes, long ModifierSets, long StructureSets,
-    long NativeReads, long ModifierObjects)
+    long NativeReads, long ModifierObjects, long RecordBytes = 0, long ModifierBytes = 0, long ChildBytes = 0)
 {
     public static NextCounters operator -(NextCounters after, NextCounters before) => new(
         after.Renders - before.Renders, after.NodesCreated - before.NodesCreated,
         after.PropertySets - before.PropertySets, after.PropertyBytes - before.PropertyBytes,
         after.ModifierSets - before.ModifierSets, after.StructureSets - before.StructureSets,
-        after.NativeReads - before.NativeReads, after.ModifierObjects - before.ModifierObjects);
+        after.NativeReads - before.NativeReads, after.ModifierObjects - before.ModifierObjects,
+        after.RecordBytes - before.RecordBytes, after.ModifierBytes - before.ModifierBytes,
+        after.ChildBytes - before.ChildBytes);
 }
 
 /// <summary>
@@ -93,20 +108,25 @@ public static class NextDiagnostics
             s_counters = s_counters with { NodesCreated = s_counters.NodesCreated + 1 };
     }
 
-    internal static void CountModifiers(int objects)
+    internal static void CountModifiers(int objects, long bytes)
     {
         if (s_enabled)
             s_counters = s_counters with
             {
                 ModifierSets = s_counters.ModifierSets + 1,
                 ModifierObjects = s_counters.ModifierObjects + objects,
+                ModifierBytes = s_counters.ModifierBytes + bytes,
             };
     }
 
-    internal static void CountStructure()
+    internal static void CountStructure(int handles)
     {
         if (s_enabled)
-            s_counters = s_counters with { StructureSets = s_counters.StructureSets + 1 };
+            s_counters = s_counters with
+            {
+                StructureSets = s_counters.StructureSets + 1,
+                ChildBytes = s_counters.ChildBytes + handles * (long)IntPtr.Size,
+            };
     }
 
     internal static void CountRead()
@@ -128,10 +148,46 @@ public static class NextDiagnostics
             System.Array items => items.Length * (long)IntPtr.Size,
             _ => 8,
         };
+        long records = value switch
+        {
+            System.Array items => items.OfType<IRecordPayload>().Sum(item => item.PayloadBytes()),
+            IRecordPayload record => record.PayloadBytes(),
+            _ => 0,
+        };
         s_counters = s_counters with
         {
             PropertySets = s_counters.PropertySets + 1,
             PropertyBytes = s_counters.PropertyBytes + bytes,
+            RecordBytes = s_counters.RecordBytes + records,
         };
     }
+
+    /// <summary>The estimated bytes of one record field or modifier argument (the PropertyBytes sizes).</summary>
+    internal static long Bytes(string? text) => (text?.Length ?? 0) * 2L;
+
+    internal static long Bytes(byte[]? data) => data?.Length ?? 0;
+
+    internal static long Bytes(bool value) => 1;
+
+    internal static long Bytes(double value) => 8;
+
+    internal static long Bytes(long value) => 8;
+
+    internal static long Bytes(object? value) => value switch
+    {
+        null => 0,
+        string text => Bytes(text),
+        byte[] data => Bytes(data),
+        bool => 1,
+        System.Array items => items.Length * (long)IntPtr.Size
+            + items.OfType<IRecordPayload>().Sum(item => item.PayloadBytes()),
+        IRecordPayload record => IntPtr.Size + record.PayloadBytes(),
+        _ => 8,
+    };
+}
+
+/// <summary>A generated record: the estimated bytes of its fields when it is sent (G2 diagnostics).</summary>
+internal interface IRecordPayload
+{
+    long PayloadBytes();
 }

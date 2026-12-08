@@ -716,76 +716,91 @@ internal static class NextEnumSpecs
 internal sealed record PaddingLengthModifier(double Length) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModPaddingLength(Length);
+    internal override long PayloadBytes => 8;
 }
 
 internal sealed record PaddingEdgesModifier(global::Microsoft.SwiftUI.Next.Elements.EdgeSet Edges, double? Length) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModPaddingEdges((nint)(int)Edges, Length ?? double.NaN);
+    internal override long PayloadBytes => 8 + 8;
 }
 
 internal sealed record PaddingInsetsModifier(global::Microsoft.SwiftUI.Next.Elements.EdgeInsets Insets) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModPaddingInsets(Insets.Spec);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Insets.Spec);
 }
 
 internal sealed record FrameFixedModifier(double? Width, double? Height, global::Microsoft.SwiftUI.Next.Elements.Alignment Alignment) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModFrameFixed(Width ?? double.NaN, Height ?? double.NaN, Alignment.Spec());
+    internal override long PayloadBytes => 8 + 8 + NextDiagnostics.Bytes(Alignment.Spec());
 }
 
 internal sealed record FrameFlexibleModifier(double? MinWidth, double? IdealWidth, double? MaxWidth, double? MinHeight, double? IdealHeight, double? MaxHeight, global::Microsoft.SwiftUI.Next.Elements.Alignment Alignment) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModFrameFlexible(MinWidth ?? double.NaN, IdealWidth ?? double.NaN, MaxWidth ?? double.NaN, MinHeight ?? double.NaN, IdealHeight ?? double.NaN, MaxHeight ?? double.NaN, Alignment.Spec());
+    internal override long PayloadBytes => 8 + 8 + 8 + 8 + 8 + 8 + NextDiagnostics.Bytes(Alignment.Spec());
 }
 
 internal sealed record BackgroundStyleModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeStyle Style, global::Microsoft.SwiftUI.Next.Elements.EdgeSet IgnoresSafeAreaEdges) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModBackgroundStyle(Style.Spec, (nint)(int)IgnoresSafeAreaEdges);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Style.Spec) + 8;
 }
 
 internal sealed record BackgroundInShapeModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeStyle Style, global::Microsoft.SwiftUI.Next.Elements.Shape Shape) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModBackgroundInShape(Style.Spec, Shape.Spec);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Style.Spec) + NextDiagnostics.Bytes(Shape.Spec);
 }
 
 internal sealed record BackgroundViewModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeView View, global::Microsoft.SwiftUI.Next.Elements.Alignment Alignment) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModBackgroundView(View.Spec, Alignment.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(View.Spec) + NextDiagnostics.Bytes(Alignment.Spec());
 }
 
 internal sealed record OverlayStyleModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeStyle Style, global::Microsoft.SwiftUI.Next.Elements.EdgeSet IgnoresSafeAreaEdges) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOverlayStyle(Style.Spec, (nint)(int)IgnoresSafeAreaEdges);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Style.Spec) + 8;
 }
 
 internal sealed record OverlayInShapeModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeStyle Style, global::Microsoft.SwiftUI.Next.Elements.Shape Shape) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOverlayInShape(Style.Spec, Shape.Spec);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Style.Spec) + NextDiagnostics.Bytes(Shape.Spec);
 }
 
 internal sealed record OverlayViewModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeView View, global::Microsoft.SwiftUI.Next.Elements.Alignment Alignment) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOverlayView(View.Spec, Alignment.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(View.Spec) + NextDiagnostics.Bytes(Alignment.Spec());
 }
 
 internal sealed record BorderModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeStyle Style, double Width) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModBorder(Style.Spec, Width);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Style.Spec) + 8;
 }
 
 internal sealed record ClipShapeModifier(global::Microsoft.SwiftUI.Next.Elements.Shape Shape) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModClipShape(Shape.Spec);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Shape.Spec);
 }
 
 internal sealed record ContentShapeModifier(global::Microsoft.SwiftUI.Next.Elements.Shape Shape) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModContentShape(Shape.Spec);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Shape.Spec);
 }
 
 internal sealed record OnGeometryChangeSizeModifier(System.Action<CoreGraphics.CGSize> Action) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOnGeometryChangeSize(target.Action<OnGeometryChangeSizeModifier, CoreGraphics.CGSize>(modifier => modifier.Action));
+    internal override long PayloadBytes => System.IntPtr.Size;
 
     public bool Equals(OnGeometryChangeSizeModifier? other) => other is not null;
 
@@ -795,6 +810,7 @@ internal sealed record OnGeometryChangeSizeModifier(System.Action<CoreGraphics.C
 internal sealed record OnGeometryChangeFrameModifier(global::Microsoft.SwiftUI.Next.Elements.CoordinateSpace Space, System.Action<CoreGraphics.CGRect> Action) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOnGeometryChangeFrame(Space.Spec(), target.Action<OnGeometryChangeFrameModifier, CoreGraphics.CGRect>(modifier => modifier.Action));
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Space.Spec()) + System.IntPtr.Size;
 
     public bool Equals(OnGeometryChangeFrameModifier? other) => other is not null && other.Space == Space;
 
@@ -804,6 +820,7 @@ internal sealed record OnGeometryChangeFrameModifier(global::Microsoft.SwiftUI.N
 internal sealed record SwipeActionsModifier(global::Microsoft.SwiftUI.Next.Elements.HorizontalEdge Edge, bool AllowsFullSwipe, global::Microsoft.SwiftUI.Next.Elements.Element[] Actions) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModSwipeActions(Edge.Spec(), AllowsFullSwipe, target.Slot());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Edge.Spec()) + 1 + 0;
     internal override global::Microsoft.SwiftUI.Next.Elements.Element[] SlotElements => Actions;
 
     public bool Equals(SwipeActionsModifier? other) => other is not null && other.Edge == Edge && other.AllowsFullSwipe == AllowsFullSwipe && SameSlot(other.Actions, Actions);
@@ -814,6 +831,7 @@ internal sealed record SwipeActionsModifier(global::Microsoft.SwiftUI.Next.Eleme
 internal sealed record OnTapGestureModifier(System.Action Perform) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOnTapGesture(target.Action<OnTapGestureModifier>(modifier => modifier.Perform));
+    internal override long PayloadBytes => System.IntPtr.Size;
 
     public bool Equals(OnTapGestureModifier? other) => other is not null;
 
@@ -823,6 +841,7 @@ internal sealed record OnTapGestureModifier(System.Action Perform) : Modifier
 internal sealed record OnTapGestureCountModifier(int Count, System.Action Perform) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOnTapGestureCount((nint)Count, target.Action<OnTapGestureCountModifier>(modifier => modifier.Perform));
+    internal override long PayloadBytes => 8 + System.IntPtr.Size;
 
     public bool Equals(OnTapGestureCountModifier? other) => other is not null && other.Count == Count;
 
@@ -832,261 +851,313 @@ internal sealed record OnTapGestureCountModifier(int Count, System.Action Perfor
 internal sealed record ShadowModifier(double Radius, global::Microsoft.SwiftUI.Next.Elements.Color? Color, double X, double Y) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModShadow(Radius, Color?.Spec ?? "", X, Y);
+    internal override long PayloadBytes => 8 + NextDiagnostics.Bytes(Color?.Spec) + 8 + 8;
 }
 
 internal sealed record ForegroundStyleModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeStyle Style) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModForegroundStyle(Style.Spec);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Style.Spec);
 }
 
 internal sealed record TintModifier(global::Microsoft.SwiftUI.Next.Elements.Color? Tint) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModTint(Tint?.Spec ?? "");
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Tint?.Spec);
 }
 
 internal sealed record FontModifier(global::Microsoft.SwiftUI.Next.Elements.Font? Font) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModFont(Font?.Spec ?? "");
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Font?.Spec);
 }
 
 internal sealed record FontWeightModifier(global::Microsoft.SwiftUI.Next.Elements.FontWeight? Weight) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModFontWeight(Weight?.Spec() ?? "");
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Weight?.Spec());
 }
 
 internal sealed record BoldModifier(bool IsActive) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModBold(IsActive);
+    internal override long PayloadBytes => 1;
 }
 
 internal sealed record ItalicModifier(bool IsActive) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModItalic(IsActive);
+    internal override long PayloadBytes => 1;
 }
 
 internal sealed record UnderlineModifier(bool IsActive, global::Microsoft.SwiftUI.Next.Elements.LinePattern Pattern, global::Microsoft.SwiftUI.Next.Elements.Color? Color) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModUnderline(IsActive, Pattern.Spec(), Color?.Spec ?? "");
+    internal override long PayloadBytes => 1 + NextDiagnostics.Bytes(Pattern.Spec()) + NextDiagnostics.Bytes(Color?.Spec);
 }
 
 internal sealed record StrikethroughModifier(bool IsActive, global::Microsoft.SwiftUI.Next.Elements.LinePattern Pattern, global::Microsoft.SwiftUI.Next.Elements.Color? Color) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModStrikethrough(IsActive, Pattern.Spec(), Color?.Spec ?? "");
+    internal override long PayloadBytes => 1 + NextDiagnostics.Bytes(Pattern.Spec()) + NextDiagnostics.Bytes(Color?.Spec);
 }
 
 internal sealed record LineSpacingModifier(double LineSpacing) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModLineSpacing(LineSpacing);
+    internal override long PayloadBytes => 8;
 }
 
 internal sealed record LineHeightModifier(global::Microsoft.SwiftUI.Next.Elements.LineHeight? LineHeight) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModLineHeight(LineHeight?.Spec ?? "");
+    internal override long PayloadBytes => NextDiagnostics.Bytes(LineHeight?.Spec);
 }
 
 internal sealed record LineLimitModifier(int? Number) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModLineLimit(Number is { } numberValue ? (nint)numberValue : nint.MinValue);
+    internal override long PayloadBytes => 8;
 }
 
 internal sealed record ImageScaleModifier(global::Microsoft.SwiftUI.Next.Elements.ImageScale Scale) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModImageScale(Scale.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Scale.Spec());
 }
 
 internal sealed record BadgeModifier(int Count) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModBadge((nint)Count);
+    internal override long PayloadBytes => 8;
 }
 
 internal sealed record ListStyleModifier(global::Microsoft.SwiftUI.Next.Elements.ListStyle Style) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModListStyle(Style.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Style.Spec());
 }
 
 internal sealed record MultilineTextAlignmentModifier(global::Microsoft.SwiftUI.Next.Elements.TextAlignment Alignment) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModMultilineTextAlignment(Alignment.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Alignment.Spec());
 }
 
 internal sealed record TrackingModifier(double Tracking) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModTracking(Tracking);
+    internal override long PayloadBytes => 8;
 }
 
 internal sealed record KerningModifier(double Kerning) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModKerning(Kerning);
+    internal override long PayloadBytes => 8;
 }
 
 internal sealed record TextCaseModifier(global::Microsoft.SwiftUI.Next.Elements.TextCase? TextCase) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModTextCase(TextCase?.Spec() ?? "");
+    internal override long PayloadBytes => NextDiagnostics.Bytes(TextCase?.Spec());
 }
 
 internal sealed record OpacityModifier(double Opacity) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOpacity(Opacity);
+    internal override long PayloadBytes => 8;
 }
 
 internal sealed record BrightnessModifier(double Amount) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModBrightness(Amount);
+    internal override long PayloadBytes => 8;
 }
 
 internal sealed record KeyboardTypeModifier(global::Microsoft.SwiftUI.Next.Elements.KeyboardType Type) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModKeyboardType(Type.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Type.Spec());
 }
 
 internal sealed record CompositingGroupModifier() : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModCompositingGroup();
+    internal override long PayloadBytes => 0;
 }
 
 internal sealed record OffsetModifier(double X, double Y) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOffset(X, Y);
+    internal override long PayloadBytes => 8 + 8;
 }
 
 internal sealed record ZIndexModifier(double Value) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModZIndex(Value);
+    internal override long PayloadBytes => 8;
 }
 
 internal sealed record FixedSizeModifier(bool Horizontal, bool Vertical) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModFixedSize(Horizontal, Vertical);
+    internal override long PayloadBytes => 1 + 1;
 }
 
 internal sealed record AccessibilityIdentifierModifier(string Identifier) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAccessibilityIdentifier(Identifier);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Identifier);
 }
 
 internal sealed record AccessibilityLabelModifier(string Label) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAccessibilityLabel(Label);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Label);
 }
 
 internal sealed record AccessibilityElementModifier(global::Microsoft.SwiftUI.Next.Elements.AccessibilityChildBehavior Children) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAccessibilityElement(Children.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Children.Spec());
 }
 
 internal sealed record DisabledModifier(bool Disabled) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModDisabled(Disabled);
+    internal override long PayloadBytes => 1;
 }
 
 internal sealed record ButtonStyleModifier(global::Microsoft.SwiftUI.Next.Elements.PrimitiveButtonStyle Style) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModButtonStyle(Style.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Style.Spec());
 }
 
 internal sealed record ButtonBorderShapeModifier(global::Microsoft.SwiftUI.Next.Elements.ButtonBorderShape Shape) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModButtonBorderShape(Shape.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Shape.Spec());
 }
 
 internal sealed record ControlSizeModifier(global::Microsoft.SwiftUI.Next.Elements.ControlSize ControlSize) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModControlSize(ControlSize.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(ControlSize.Spec());
 }
 
 internal sealed record LabelStyleModifier(global::Microsoft.SwiftUI.Next.Elements.LabelStyle Style) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModLabelStyle(Style.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Style.Spec());
 }
 
 internal sealed record ToggleStyleModifier(global::Microsoft.SwiftUI.Next.Elements.ToggleStyle Style) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModToggleStyle(Style.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Style.Spec());
 }
 
 internal sealed record MenuStyleModifier(global::Microsoft.SwiftUI.Next.Elements.MenuStyle Style) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModMenuStyle(Style.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Style.Spec());
 }
 
 internal sealed record MenuIndicatorModifier(global::Microsoft.SwiftUI.Next.Elements.Visibility Visibility) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModMenuIndicator(Visibility.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Visibility.Spec());
 }
 
 internal sealed record TextFieldStyleModifier(global::Microsoft.SwiftUI.Next.Elements.TextFieldStyle Style) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModTextFieldStyle(Style.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Style.Spec());
 }
 
 internal sealed record NavigationTitleModifier(string Title) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModNavigationTitle(Title);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Title);
 }
 
 internal sealed record ToolbarTitleDisplayModeModifier(global::Microsoft.SwiftUI.Next.Elements.ToolbarTitleDisplayMode Mode) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModToolbarTitleDisplayMode(Mode.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Mode.Spec());
 }
 
 internal sealed record ToolbarVisibilityModifier(global::Microsoft.SwiftUI.Next.Elements.Visibility Visibility, global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement Bars) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModToolbarVisibility(Visibility.Spec(), Bars.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Visibility.Spec()) + NextDiagnostics.Bytes(Bars.Spec());
 }
 
 internal sealed record ScrollContentBackgroundModifier(global::Microsoft.SwiftUI.Next.Elements.Visibility Visibility) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModScrollContentBackground(Visibility.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Visibility.Spec());
 }
 
 internal sealed record ListRowBackgroundModifier(global::Microsoft.SwiftUI.Next.Elements.Color? Color) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModListRowBackground(Color?.Spec ?? "");
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Color?.Spec);
 }
 
 internal sealed record PreferredColorSchemeModifier(global::Microsoft.SwiftUI.Next.Elements.ColorScheme? ColorScheme) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModPreferredColorScheme(ColorScheme?.Spec() ?? "");
+    internal override long PayloadBytes => NextDiagnostics.Bytes(ColorScheme?.Spec());
 }
 
 internal sealed record IgnoresSafeAreaModifier(global::Microsoft.SwiftUI.Next.Elements.SafeAreaRegions Regions, global::Microsoft.SwiftUI.Next.Elements.EdgeSet Edges) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModIgnoresSafeArea(Regions.Spec(), (nint)(int)Edges);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Regions.Spec()) + 8;
 }
 
 internal sealed record HiddenModifier() : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModHidden();
+    internal override long PayloadBytes => 0;
 }
 
 internal sealed record DynamicTypeSizeModifier(global::Microsoft.SwiftUI.Next.Elements.DynamicTypeSize Size) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModDynamicTypeSize(Size.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Size.Spec());
 }
 
 internal sealed record EnvironmentColorSchemeModifier(global::Microsoft.SwiftUI.Next.Elements.ColorScheme Value) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModEnvironmentColorScheme(Value.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Value.Spec());
 }
 
 internal sealed record EnvironmentDynamicTypeSizeModifier(global::Microsoft.SwiftUI.Next.Elements.DynamicTypeSize Value) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModEnvironmentDynamicTypeSize(Value.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Value.Spec());
 }
 
 internal sealed record EnvironmentLayoutDirectionModifier(global::Microsoft.SwiftUI.Next.Elements.LayoutDirection Value) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModEnvironmentLayoutDirection(Value.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Value.Spec());
 }
 
 internal sealed record EnvironmentLocaleModifier(string Value) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModEnvironmentLocale(Value);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Value);
 }
 
 internal sealed record EnvironmentReaderModifier(System.Action<string> Action) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModEnvironmentReader(target.Callback<EnvironmentReaderModifier, string>(modifier => modifier.Action));
+    internal override long PayloadBytes => System.IntPtr.Size;
 
     public bool Equals(EnvironmentReaderModifier? other) => other is not null;
 
@@ -1096,6 +1167,7 @@ internal sealed record EnvironmentReaderModifier(System.Action<string> Action) :
 internal sealed record ButtonStyleBodiesModifier(global::Microsoft.SwiftUI.Next.Elements.Element[] Bodies) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModButtonStyleBodies(target.Slot());
+    internal override long PayloadBytes => 0;
     internal override global::Microsoft.SwiftUI.Next.Elements.Element[] SlotElements => Bodies;
 
     public bool Equals(ButtonStyleBodiesModifier? other) => other is not null && SameSlot(other.Bodies, Bodies);

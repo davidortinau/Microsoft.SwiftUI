@@ -71,7 +71,7 @@ internal static class NextMapEnumSpecs
 
 }
 
-public sealed record MapPin
+public sealed record MapPin : IRecordPayload
 {
     public string Identifier { get; init; } = NextMapDefaults.MapPinIdentifier;
     public string Title { get; init; } = NextMapDefaults.MapPinTitle;
@@ -87,12 +87,14 @@ public sealed record MapPin
         native.Longitude = Longitude;
         return native;
     }
+
+    long IRecordPayload.PayloadBytes() => NextDiagnostics.Bytes(Identifier) + NextDiagnostics.Bytes(Title) + NextDiagnostics.Bytes(Latitude) + NextDiagnostics.Bytes(Longitude);
 }
 
 /// <summary>
 /// MapKit for SwiftUI MapCamera.
 /// </summary>
-public sealed record MapCamera
+public sealed record MapCamera : IRecordPayload
 {
     /// <summary>
     /// MapCamera.centerCoordinate: the point that the camera looks at.
@@ -121,6 +123,8 @@ public sealed record MapCamera
         return native;
     }
 
+    long IRecordPayload.PayloadBytes() => NextDiagnostics.Bytes(CenterCoordinate) + NextDiagnostics.Bytes(Distance) + NextDiagnostics.Bytes(Heading) + NextDiagnostics.Bytes(Pitch);
+
     internal static MapCamera FromNative(NXTMapCamera native) => new()
     {
         CenterCoordinate = native.CenterCoordinate,
@@ -133,7 +137,7 @@ public sealed record MapCamera
 /// <summary>
 /// MapKit for SwiftUI MapCameraUpdateContext: the value that onMapCameraChange gives.
 /// </summary>
-public sealed record MapCameraUpdateContext
+public sealed record MapCameraUpdateContext : IRecordPayload
 {
     /// <summary>
     /// MapCameraUpdateContext.camera.
@@ -172,6 +176,8 @@ public sealed record MapCameraUpdateContext
         native.Height = Height;
         return native;
     }
+
+    long IRecordPayload.PayloadBytes() => NextDiagnostics.Bytes(Camera) + NextDiagnostics.Bytes(Region) + NextDiagnostics.Bytes(Rect) + NextDiagnostics.Bytes(Reason) + NextDiagnostics.Bytes(Width) + NextDiagnostics.Bytes(Height);
 
     internal static MapCameraUpdateContext FromNative(NXTMapCameraUpdateContext native) => new()
     {
