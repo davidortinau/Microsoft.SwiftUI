@@ -4477,6 +4477,19 @@ interface NXTFactory
 }
 
 [BaseType(typeof(NSObject))]
+interface NXTDiagnostics
+{
+    [Static, Export("countersEnabled")]
+    bool CountersEnabled { get; set; }
+
+    [Static, Export("bodyEvaluationsForKey:")]
+    nint BodyEvaluations(string key);
+
+    [Static, Export("resetCounters")]
+    void ResetCounters();
+}
+
+[BaseType(typeof(NSObject))]
 interface NXTApplication
 {
     [Static, Export("runWithRoot:scenePhaseChanged:")]

@@ -15,6 +15,31 @@ public class NXTNode: NSObject {
     }
 }
 
+/// Opt-in counters (C# NextDiagnostics). Body evaluations of the generated views, by node key.
+/// Main thread only, as SwiftUI body evaluation is.
+@objc(NXTDiagnostics)
+public final class NXTDiagnostics: NSObject {
+    nonisolated(unsafe) static var enabled = false
+    nonisolated(unsafe) static var bodies: [String: Int] = [:]
+
+    @objc public static var countersEnabled: Bool {
+        get { enabled }
+        set { enabled = newValue }
+    }
+
+    @objc(bodyEvaluationsForKey:)
+    public static func bodyEvaluations(key: String) -> Int { bodies[key] ?? 0 }
+
+    @objc public static func resetCounters() { bodies.removeAll() }
+}
+
+@inline(__always)
+func nextCountBody(_ key: String) {
+    if NXTDiagnostics.enabled {
+        NXTDiagnostics.bodies[key, default: 0] += 1
+    }
+}
+
 private enum ApplicationState {
     nonisolated(unsafe) static var root: NXTNode?
     nonisolated(unsafe) static var scenePhaseChanged: ((String) -> Void)?

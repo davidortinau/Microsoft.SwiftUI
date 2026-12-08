@@ -195,6 +195,7 @@ private struct NXTMapView: View {
         .position(item.point)
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         MapReader { proxy in
             GeometryReader { geometry in
                 ZStack(alignment: .topLeading) {
@@ -249,6 +250,7 @@ public final class NXTText: NXTNode, NextCommonModel, NXTModifiable {
 private struct NXTTextView: View {
     let model: NXTText
     var body: some View {
+        let _ = nextCountBody(model.key)
         Text(verbatim: model.value)
             .accessibilityIdentifier(model.key)
     }
@@ -312,6 +314,7 @@ private struct NXTTextFieldView: View {
         palette.color(model.placeholderColorLight, model.placeholderColorDark, scheme).map { Text(verbatim: model.placeholder).foregroundStyle($0) }
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         TextField(text: Binding(
             get: { model.value },
             set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }
@@ -387,6 +390,7 @@ private struct NXTSecureFieldView: View {
         model.focusChanged?(focused)
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         // One field is in the tree: a TextField while the text is shown, otherwise a SecureField.
         ZStack {
             if model.revealed {
@@ -478,6 +482,7 @@ public final class NXTLabeledContent: NXTNode, NextCommonModel, NXTModifiable {
 private struct NXTLabeledContentView: View {
     let model: NXTLabeledContent
     var body: some View {
+        let _ = nextCountBody(model.key)
         LabeledContent {
             HStack {
                 ForEach(model.children, id: \.key) { child in
@@ -560,6 +565,7 @@ public final class NXTVStack: NXTNode, NextCommonModel, NXTModifiable {
 private struct NXTVStackView: View {
     let model: NXTVStack
     var body: some View {
+        let _ = nextCountBody(model.key)
         VStack(alignment: nextEnumHorizontalAlignment(model.alignment), spacing: model.spacing.isNaN ? nil : model.spacing) {
             ForEach(model.children, id: \.key) { child in
                 nextRender(child)
@@ -636,6 +642,7 @@ public final class NXTGroup: NXTNode, NextCommonModel, NXTModifiable {
 private struct NXTGroupView: View {
     let model: NXTGroup
     var body: some View {
+        let _ = nextCountBody(model.key)
         Group {
             ForEach(model.children, id: \.key) { child in
                 NextGroupChild(group: model, child: child)
@@ -671,6 +678,7 @@ public final class NXTButtonStyleLabel: NXTNode, NextCommonModel, NXTModifiable 
 private struct NXTButtonStyleLabelView: View {
     let model: NXTButtonStyleLabel
     var body: some View {
+        let _ = nextCountBody(model.key)
         NextButtonStyleLabel()
     }
 }
@@ -743,6 +751,7 @@ public final class NXTCustomLayout: NXTNode, NextCommonModel, NXTModifiable {
 private struct NXTCustomLayoutView: View {
     let model: NXTCustomLayout
     var body: some View {
+        let _ = nextCountBody(model.key)
         NextLayoutHost(delegate: model.layout) {
             ForEach(model.children, id: \.key) { child in
                 nextRender(child)
@@ -821,6 +830,7 @@ public final class NXTHStack: NXTNode, NextCommonModel, NXTModifiable {
 private struct NXTHStackView: View {
     let model: NXTHStack
     var body: some View {
+        let _ = nextCountBody(model.key)
         HStack(alignment: nextEnumVerticalAlignment(model.alignment), spacing: model.spacing.isNaN ? nil : model.spacing) {
             ForEach(model.children, id: \.key) { child in
                 nextRender(child)
@@ -857,6 +867,7 @@ public final class NXTSpacer: NXTNode, NextCommonModel, NXTModifiable {
 private struct NXTSpacerView: View {
     let model: NXTSpacer
     var body: some View {
+        let _ = nextCountBody(model.key)
         Spacer()
     }
 }
@@ -905,6 +916,7 @@ private struct NXTSymbolView: View {
         }
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         Image(systemName: model.name)
             // An unset value applies no modifier, so the symbol inherits the parent font, foreground style and
             // rendering mode, as a plain Image(systemName:) does (measured, Parity37 test7Symbol).
@@ -1024,6 +1036,7 @@ private struct NXTListView: View {
     private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) }
     private var rowInsets: EdgeInsets? { nextRowInsets(model) }
     var body: some View {
+        let _ = nextCountBody(model.key)
         ScrollViewReader { proxy in
             List {
                 ForEach(model.children, id: \.key) { child in
@@ -1133,6 +1146,7 @@ private struct NXTButtonView: View {
         }
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         button
         .accessibilityIdentifier(model.key)
     }
@@ -1212,6 +1226,7 @@ public final class NXTNavigation: NXTNode, NextCommonModel, NXTModifiable {
 private struct NXTNavigationView: View {
     let model: NXTNavigation
     var body: some View {
+        let _ = nextCountBody(model.key)
         NavigationStack {
             Group {
                 if let root = model.children.first {
@@ -1350,6 +1365,7 @@ private struct NXTFormView: View {
     }
     private var rowInsets: EdgeInsets? { nextRowInsets(model) }
     var body: some View {
+        let _ = nextCountBody(model.key)
         ScrollViewReader { proxy in
             Group {
                 // "plain" is the source plain list (no inset cards; circle swipe buttons with captions).
@@ -1463,6 +1479,7 @@ private struct NXTSectionView: View {
     @Environment(\.nextRowInsets) private var inheritedInsets
     private var rowInsets: EdgeInsets? { nextRowInsets(model) ?? inheritedInsets }
     var body: some View {
+        let _ = nextCountBody(model.key)
         Section {
             ForEach(model.children, id: \.key) { child in
                 nextRender(child).nextRow(rowColor, separator: separator, insets: rowInsets, child: child)
@@ -1518,6 +1535,7 @@ private struct NXTToggleView: View {
     @Environment(\.nextPalette) private var palette
     @Environment(\.colorScheme) private var scheme
     var body: some View {
+        let _ = nextCountBody(model.key)
         Toggle(isOn: Binding(
             get: { model.isOn },
             set: { model.isOn = $0; model.changed?($0) }
@@ -1583,6 +1601,7 @@ private struct NXTSliderView: View {
         #endif
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         Group {
             if model.step > 0 {
                 Slider(value: value, in: range, step: model.step) { Text(verbatim: name) }
@@ -1658,6 +1677,7 @@ private struct NXTPickerView: View {
         #endif
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         Group {
             if model.style == "segmented" {
                 segmented
@@ -1712,6 +1732,7 @@ private struct NXTProgressView: View {
     private var total: Double { model.total > 0 ? model.total : 1 }
     private var drawn: Bool { model.height > 0 || !model.trackLight.isEmpty || !model.trackDark.isEmpty }
     var body: some View {
+        let _ = nextCountBody(model.key)
         Group {
             // A negative value is indeterminate.
             if model.value >= 0 {
@@ -1846,6 +1867,7 @@ private struct NXTNavigationStackView: View {
         })
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         NavigationStack(path: keys) {
             Group {
                 if let root = model.children.first {
@@ -1957,6 +1979,7 @@ private struct NXTTabsView: View {
         }
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         Group {
             switch model.style {
             case "tabBarOnly": tabs.tabViewStyle(.tabBarOnly)
@@ -2040,6 +2063,7 @@ public final class NXTTab: NXTNode, NextCommonModel, NXTModifiable {
 private struct NXTTabView: View {
     let model: NXTTab
     var body: some View {
+        let _ = nextCountBody(model.key)
         // A Tab is drawn by its Tabs parent. Alone it shows its content.
         VStack(spacing: 0) {
             ForEach(model.children, id: \.key) { child in
@@ -2230,6 +2254,7 @@ private struct NXTSplitViewView: View {
         }
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         Group {
             switch model.style {
             case "balanced": split.navigationSplitViewStyle(.balanced)
@@ -2356,6 +2381,7 @@ private struct NXTThemeView: View {
     }
     private var dynamicType: DynamicTypeSize { nextDynamicTypeSize(model.dynamicTypeSize) ?? systemDynamicType }
     var body: some View {
+        let _ = nextCountBody(model.key)
         VStack(spacing: 0) {
             ForEach(model.children, id: \.key) { child in
                 nextRender(child)
@@ -2426,6 +2452,7 @@ private struct NXTGaugeView: View {
         }
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         Group {
             switch model.style {
             case "circular": gauge.gaugeStyle(.accessoryCircular)
@@ -2493,6 +2520,7 @@ private struct NXTByteImageView: View {
         if model.contentMode == "fill" { image.resizable().scaledToFill() } else { image.resizable().scaledToFit() }
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         Group {
             if let image = nextImage(model.data) {
                 fitted(image)
@@ -2617,6 +2645,7 @@ private struct NXTSheetView: View {
         echoPossible = model.destination != nil
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         Group {
             if let root = model.children.first {
                 nextRender(root)
@@ -2733,6 +2762,7 @@ private struct NXTCoverView: View {
         echoPossible = model.destination != nil
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         Group {
             if let root = model.children.first {
                 nextRender(root)
@@ -2819,6 +2849,7 @@ public final class NXTToolbarItem: NXTNode, NextCommonModel, NXTModifiable {
 private struct NXTToolbarItemView: View {
     let model: NXTToolbarItem
     var body: some View {
+        let _ = nextCountBody(model.key)
         HStack {
             // Node identity, not the key: a bar button keeps its action closure, so a child that is
             // removed and added again with the same key must get a new button for the new node.
@@ -2922,6 +2953,7 @@ private struct NXTToolbarView: View {
         }
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         Group {
             if let root = model.children.first {
                 nextRender(root)
@@ -3010,6 +3042,7 @@ private struct NXTCircleView: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.nextPalette) private var palette
     var body: some View {
+        let _ = nextCountBody(model.key)
         ZStack {
             ForEach(model.children, id: \.key) { child in nextRender(child) }
         }
@@ -3096,6 +3129,7 @@ private struct NXTVGridView: View {
             : Array(repeating: GridItem(.flexible(), spacing: model.spacing), count: max(1, Int(model.columns)))
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         LazyVGrid(columns: columns, spacing: model.rowSpacing) {
             ForEach(model.children, id: \.key) { child in nextRender(child) }
         }
@@ -3213,6 +3247,7 @@ private struct NXTScrollView: View {
     @Environment(\.nextPalette) private var palette
     @Environment(\.colorScheme) private var scheme
     var body: some View {
+        let _ = nextCountBody(model.key)
         // Nodes inside a Scroll take their key as a scroll id, so scrollTarget can name a nested node.
         ScrollViewReader { proxy in
             ScrollView {
@@ -3332,6 +3367,7 @@ private struct NXTConfirmationDialogView: View {
         model.selected?(action.identifier)
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         Group {
             if let root = model.children.first {
                 nextRender(root)
@@ -3444,6 +3480,7 @@ private struct NXTAlertView: View {
         model.selected?(action.identifier)
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         Group {
             if let root = model.children.first {
                 nextRender(root)
@@ -3536,6 +3573,7 @@ public final class NXTMenu: NXTNode, NextCommonModel, NXTModifiable {
 private struct NXTMenuView: View {
     let model: NXTMenu
     var body: some View {
+        let _ = nextCountBody(model.key)
         Menu {
             ForEach(model.children, id: \.key) { child in
                 nextRender(child)
@@ -3603,6 +3641,7 @@ private struct NXTPhotosPickerView: View {
     @State private var presented = false
     @State private var item: PhotosPickerItem?
     var body: some View {
+        let _ = nextCountBody(model.key)
         Button {
             item = nil
             presented = true
@@ -3730,6 +3769,7 @@ private struct NXTFileImporterView: View {
         )
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         Group {
             if let root = model.children.first {
                 nextRender(root)
@@ -3796,6 +3836,7 @@ public final class NXTWebView: NXTNode, NextCommonModel, NXTModifiable {
 private struct NXTWebViewView: View {
     let model: NXTWebView
     var body: some View {
+        let _ = nextCountBody(model.key)
         Group {
             if #available(iOS 26.0, macOS 26.0, *) {
                 NextWebViewHost(model: model)
@@ -3858,6 +3899,7 @@ private struct NXTTextEditorView: View {
     @Environment(\.nextPalette) private var palette
     @Environment(\.nextScrollTo) private var scrollTo
     var body: some View {
+        let _ = nextCountBody(model.key)
         TextEditor(text: Binding(
             get: { model.value },
             set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }
@@ -3952,6 +3994,7 @@ public final class NXTHScroll: NXTNode, NextCommonModel, NXTModifiable {
 private struct NXTHScrollView: View {
     let model: NXTHScroll
     var body: some View {
+        let _ = nextCountBody(model.key)
         ScrollView(.horizontal) {
             HStack(spacing: model.spacing) {
                 ForEach(model.children, id: \.key) { child in nextRender(child) }
@@ -4031,6 +4074,7 @@ public final class NXTFitStack: NXTNode, NextCommonModel, NXTModifiable {
 private struct NXTFitStackView: View {
     let model: NXTFitStack
     var body: some View {
+        let _ = nextCountBody(model.key)
         ViewThatFits(in: .horizontal) {
             HStack(alignment: .top, spacing: model.spacing) {
                 ForEach(model.children, id: \.key) { child in nextRender(child) }
@@ -4159,6 +4203,7 @@ private struct NXTToastView: View {
         }
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         ZStack {
             ForEach(model.children, id: \.key) { child in nextRender(child) }
         }
@@ -4284,6 +4329,7 @@ private struct NXTBlockingOverlayView: View {
         }
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         ZStack {
             ZStack {
                 ForEach(model.children, id: \.key) { child in nextRender(child) }
@@ -4371,6 +4417,7 @@ private struct NXTBottomInsetView: View {
     @Environment(\.colorScheme) private var scheme
     // The first child is the content; the other children are pinned above the bottom safe area.
     var body: some View {
+        let _ = nextCountBody(model.key)
         Group {
             if let root = model.children.first {
                 nextRender(root)
@@ -4446,6 +4493,7 @@ private struct NXTWaveformView: View {
         model.seeked?(value)
     }
     var body: some View {
+        let _ = nextCountBody(model.key)
         HStack(alignment: .center, spacing: model.spacing) {
             ForEach(Array(model.bars.enumerated()), id: \.offset) { index, bar in
                 RoundedRectangle(cornerRadius: model.barRadius)
@@ -4505,6 +4553,7 @@ private struct NXTDividerView: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.nextPalette) private var palette
     var body: some View {
+        let _ = nextCountBody(model.key)
         Divider()
             .nextIf(palette.color(model.colorLight, model.colorDark, scheme) != nil) { $0.overlay(palette.color(model.colorLight, model.colorDark, scheme)) }
             .accessibilityIdentifier(model.key)

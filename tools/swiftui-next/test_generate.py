@@ -238,9 +238,14 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
         # Compared with the native value on every apply; an equal value is not written (IME-safe).
-        self.assertIn("        if (native.Value != Value)\n            native.Value = Value;\n"
-                      "        if (old is null || old.Value != Value)", elements)
-        self.assertIn("        if (old is null || old.Title != Title)\n        {\n            native.Title = Title;", elements)
+        # Each native write is counted once (NextDiagnostics), only when it is written.
+        self.assertIn("        if (native.Value != Value)\n        {\n            native.Value = Value;\n"
+                      "            NextDiagnostics.CountSet(Value);\n        }\n"
+                      "        if (old is null || old.Value != Value)\n        {\n            changed.Add(\"value\");", elements)
+        self.assertIn("        if (old is null || old.Title != Title)\n        {\n            native.Title = Title;\n"
+                      "            NextDiagnostics.CountSet(Title);", elements)
+        views = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text()
+        self.assertIn("    var body: some View {\n        let _ = nextCountBody(model.key)\n", views)
 
     def test_path_views_generate_native_setter_and_element_path(self):
         schema = {"version": 1, "views": [{

@@ -329,6 +329,8 @@ def swift_source(views, records, enum_map=None, modifiers=None):
         ]
         lines.extend("    " + line for line in source_text(view.get("members", "")).splitlines())
         lines.append("    var body: some View {")
+        # Opt-in body-evaluation counter (NXTDiagnostics). A flag check only when it is off.
+        lines.append("        let _ = nextCountBody(model.key)")
         lines.extend("        " + line for line in source_text(view["body"]).splitlines())
         lines += ["    }", "}", ""]
     lines += ["@objc(NXTFactory)", "public final class NXTFactory: NSObject {"]
@@ -434,6 +436,19 @@ def binding_source(views, records, modifiers=None):
         lines += [f'    [Static, Export("{method}WithKey:")]', f"    NXT{name} {name}(string key);", ""]
     lines += binding_modifier_factories(modifiers or [])
     lines += [
+        "}",
+        "",
+        "[BaseType(typeof(NSObject))]",
+        "interface NXTDiagnostics",
+        "{",
+        '    [Static, Export("countersEnabled")]',
+        "    bool CountersEnabled { get; set; }",
+        "",
+        '    [Static, Export("bodyEvaluationsForKey:")]',
+        "    nint BodyEvaluations(string key);",
+        "",
+        '    [Static, Export("resetCounters")]',
+        "    void ResetCounters();",
         "}",
         "",
         "[BaseType(typeof(NSObject))]",
@@ -616,19 +631,23 @@ def elements_source(views, records):
                 # so the C# value is compared with the native value every time, not only when the
                 # element changes. An equal value is not written again: a write during text input
                 # would reset the field and end IME composition.
-                lines += [f"        if (native.{member} != {member})",
+                lines += [f"        if (native.{member} != {member})", "        {",
                           f"            native.{member} = {member};",
+                          f"            NextDiagnostics.CountSet({member});", "        }",
                           f"        if (old is null || old.{member} != {member})", "        {"]
             else:
                 value = (f"{member}.Spec()" if "enum" in prop else f"{member} ?? double.NaN" if prop.get("nullable")
                          else member)
                 lines += [f"        if (old is null || old.{member} != {member})", "        {",
                           f"            native.{member} = {value};"]
+            if not prop.get("controlled"):
+                lines.append(f"            NextDiagnostics.CountSet({member});")
             lines += [f'            changed.Add("{prop["name"]}");', "        }"]
         if view.get("layout"):
             # A layout that is not equal (record equality, or a different object) invalidates the layout.
             lines += ["        if (previous is not " + name + " before || !Equals(before.Layout, Layout))", "        {",
                       f"            (({'NXT' + name})node).Layout = Layout is null ? null : new LayoutBridge(Layout);",
+                      "            NextDiagnostics.CountSet(Layout);",
                       '            changed.Add("layout");', "        }"]
         lines += ["    }", ""]
         if view.get("children"):

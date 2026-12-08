@@ -223,6 +223,7 @@ public abstract class Component
         {
             Patch(_root, element, log, _inherited);
         }
+        NextDiagnostics.CountRender();
         Console.WriteLine(
             $"NEXT_RENDER component={GetType().Name} reason={reason} n={++_renders} ms={watch.Elapsed.TotalMilliseconds:F2} " +
             $"created=[{string.Join(",", log.Created)}] updated=[{string.Join(",", log.Updated)}] children=[{string.Join(",", log.Restructured)}]");
@@ -259,22 +260,29 @@ public abstract class Component
         if (element is ComponentHost host)
             host.Component.SetInherited(inner);
         var node = element.CreateNode();
+        NextDiagnostics.CountNode();
         var mounted = new Mounted(this, element, node);
         element.Attach(node, mounted);
         element.Apply(node, null, []);
         ApplyModifiers(element, mounted, null, null, log, environment);
         log.Created.Add(element.Key);
         mounted.Children = element.ChildElements.Select(child => Mount(child, log, inner)).ToList();
-        if (mounted.Children.Count > 0 && !element.SetChildren(node, mounted.Children.Select(child => child.Node).ToArray()))
-            throw new InvalidOperationException($"Could not set the children of {element.Key}.");
+        if (mounted.Children.Count > 0)
+        {
+            NextDiagnostics.CountStructure();
+            if (!element.SetChildren(node, mounted.Children.Select(child => child.Node).ToArray()))
+                throw new InvalidOperationException($"Could not set the children of {element.Key}.");
+        }
         if (element.DestinationElement is { } destination)
         {
             mounted.Destination = Mount(destination, log, inner);
+            NextDiagnostics.CountStructure();
             element.SetDestination(node, mounted.Destination.Node);
         }
         if (element.PathElements is { } path)
         {
             mounted.Path = path.Select(page => Mount(page, log, inner)).ToList();
+            NextDiagnostics.CountStructure();
             if (!element.SetPath(node, mounted.Path.Select(page => page.Node).ToArray()))
                 throw new InvalidOperationException($"Could not set the path of {element.Key}.");
         }
@@ -300,6 +308,7 @@ public abstract class Component
         var native = modifiers.Select((modifier, index) => (modifier, index)).Where(pair => pair.modifier.IsNative)
             .Select(pair => pair.modifier.ToNative(new ModifierTarget(mounted, pair.index,
                 mounted.Slots.TryGetValue(pair.index, out var slot) ? slot.Select(child => child.Node).ToArray() : []))).ToArray();
+        NextDiagnostics.CountModifiers();
         if (!element.SetModifiers(mounted.Node, native))
         {
             Console.WriteLine($"NEXT_MODIFIER_ERROR key={element.Key} error=Unsupported " +
@@ -353,6 +362,7 @@ public abstract class Component
         {
             // One native assignment applies all inserts, deletes, and moves. Kept children are the same
             // native objects, and SwiftUI's ForEach(id: \.key) keeps their view identity.
+            NextDiagnostics.CountStructure();
             if (!element.SetChildren(mounted.Node, next.Select(child => child.Node).ToArray()))
                 throw new InvalidOperationException($"Could not set the children of {element.Key}.");
             log.Restructured.Add(element.Key);
@@ -366,6 +376,7 @@ public abstract class Component
         if (!ReferenceEquals(destination?.Node, mounted.Destination?.Node)
             || element.GetDestinationHandle(mounted.Node) != (destination?.Node.Handle ?? IntPtr.Zero))
         {
+            NextDiagnostics.CountStructure();
             element.SetDestination(mounted.Node, destination?.Node);
             log.Restructured.Add(element.Key + ".destination");
         }
@@ -376,6 +387,7 @@ public abstract class Component
             var pages = ReuseKeyed(element, mounted.Path, path, log, inner);
             // Sent on every render: the native stack pops before C# decides, so a rejected Back
             // (the same path) must put the page back. The native side skips an unchanged path.
+            NextDiagnostics.CountStructure();
             if (!element.SetPath(mounted.Node, pages.Select(page => page.Node).ToArray()))
                 throw new InvalidOperationException($"Could not set the path of {element.Key}.");
             if (!pages.Select(page => page.Node).SequenceEqual(mounted.Path.Select(page => page.Node)))

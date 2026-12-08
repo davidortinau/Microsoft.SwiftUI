@@ -158,6 +158,14 @@ public static class Program
             GC.KeepAlive(p36);
             return;
         }
+        // -NextScreen p39counters: the G1/G2 update-scope and interop counters probe.
+        if (screen15 is "p39counters")
+        {
+            var p39 = new Parity39Screen();
+            NextApplication.Run(p39.Root);
+            GC.KeepAlive(p39);
+            return;
+        }
         // -NextScreen p38hang shows the choose-own dashboard tree (H1); p38grid the VGrid alignment (G1).
         // -NextScreen p38formtap-<variant>: a tap gesture on a Sign In shaped Form (plain: PlainProbeTests.test30FormTap).
         if (screen15 is not null && screen15.StartsWith("p38formtap-", StringComparison.Ordinal))
