@@ -29,7 +29,33 @@ internal sealed class MacMenuProbe : Component
         ],
     };
 
-    protected override Element Body() => new VStack("native.macmenu")
+    // SWIFTUINEXT_MACMENU_ONLY=<variant> shows only a row D variant, to isolate AX nodes.
+    private static readonly string? Only = Environment.GetEnvironmentVariable("SWIFTUINEXT_MACMENU_ONLY");
+
+    private Element OnlyD()
+    {
+        var menu = new Menu("native.macmenu.d")
+        {
+            Children = [new Button("d.korean") { Title = "Korean" }],
+            // "dupkeys": two label views with one key. The first mount must reject them (Duplicate key).
+            Label = Only == "dupkeys" ? [new Text("d.text") { Value = "Korean" }, new Text("d.text") { Value = "English" }]
+                : Only == "text" ? [new Text("d.text") { Value = "Korean" }]
+                : Only == "hstack" ? [ChevronLabel("d")]
+                : [ChevronLabel("d").Padding(8).Frame(maxWidth: double.PositiveInfinity).ContentShape(Shape.Rectangle)],
+        };
+        Element row = Only switch
+        {
+            "nostyle" => menu,
+            "menustyle" => menu.MenuStyle(MenuStyle.Button),
+            "buttonstyle" => menu.ButtonStyle(PrimitiveButtonStyle.Plain),
+            _ => menu.MenuStyle(MenuStyle.Button).ButtonStyle(PrimitiveButtonStyle.Plain).MenuIndicator(Visibility.Hidden),
+        };
+        if (Only == "geometry")
+            row = Row("D", row);
+        return new VStack("native.macmenu") { Alignment = HorizontalAlignment.Leading, Children = [row] }.Padding().Frame(width: 600);
+    }
+
+    protected override Element Body() => Only is { Length: > 0 } ? OnlyD() : new VStack("native.macmenu")
     {
         Alignment = HorizontalAlignment.Leading,
         Children =

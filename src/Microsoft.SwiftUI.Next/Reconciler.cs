@@ -312,7 +312,8 @@ public abstract class Component
         }
         if (element.LabelElements is { Length: > 0 } label)
         {
-            mounted.Label = label.Select(view => Mount(view, log, inner)).ToList();
+            // ReuseKeyed rejects duplicate keys before SwiftUI ForEach gets them, as on a patch.
+            mounted.Label = ReuseKeyed(element, [], label, log, inner);
             NextDiagnostics.CountStructure();
             element.SetLabel(node, mounted.Label.Select(view => view.Node).ToArray());
         }

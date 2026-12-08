@@ -873,7 +873,8 @@ def load_modifiers(schema, views, records):
         for case in cases:
             if (not isinstance(case, dict) or not isinstance(case.get("name"), str)
                     or not IDENTIFIER.fullmatch(case["name"]) or not case["name"][0].islower()
-                    or case["name"] in seen or not isinstance(case.get("swift"), str) or not case["swift"].strip()):
+                    or case["name"] in seen or not isinstance(case.get("swift"), str) or not case["swift"].strip()
+                    or not isinstance(case.get("doc", ""), str)):
                 raise ValueError(f"Invalid or duplicate case in enum {name}")
             # A case that exists on one system only (for example ToolbarTitleDisplayMode.large on iOS or
             # ToggleStyle.checkbox on macOS) is compiled only for that system. On other systems the value
@@ -1096,8 +1097,12 @@ def modifiers_source(enum_map, modifiers):
     ]
     for name, enum in enum_map.items():
         lines += ["/// <summary>"] + wrap_doc(enum["doc"], "") + ["/// </summary>", f"public enum {name}", "{"]
-        lines += [f'    /// <summary>SwiftUI <c>{xml_text(case["swift"])}</c>.</summary>\n    {pascal(case["name"])},'
-                  for case in enum["cases"]]
+        for case in enum["cases"]:
+            lines.append(f'    /// <summary>SwiftUI <c>{xml_text(case["swift"])}</c>.</summary>')
+            # A case doc is a remark, for example the SDK replacement text of a case that the SDK will deprecate.
+            if case.get("doc"):
+                lines += ["    /// <remarks>"] + wrap_doc(case["doc"], "    ") + ["    /// </remarks>"]
+            lines.append(f'    {pascal(case["name"])},')
         lines += ["}", ""]
     lines += ["internal static class NextEnumSpecs", "{"]
     for name, enum in enum_map.items():

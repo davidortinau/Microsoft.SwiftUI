@@ -1192,7 +1192,9 @@ private struct NextCommonModifier: ViewModifier {
             .nextIf(!isGroup && nextAppliesLayout(isSpacer, model.layoutPriority != 0)) { $0.layoutPriority(model.layoutPriority) }
             .accessibilityLabel(label, isEnabled: !spoken.isEmpty && !ownsLabel)
             .accessibilityAddTraits(model.accessibilitySelected ? .isSelected : [])
-            .accessibilityHidden(model.accessibilityHidden)
+            // Plain .accessibilityHidden(false) makes a Spacer an empty accessibility element (an extra
+            // empty AXMenuButton in a plain-style Menu label, measured). isEnabled keeps the identity.
+            .accessibilityHidden(true, isEnabled: model.accessibilityHidden)
             .transformEnvironment(\.locale) { locale in
                 if !model.speechLanguage.isEmpty { locale = Locale(identifier: model.speechLanguage) }
             }

@@ -377,6 +377,10 @@ public enum MenuStyle
     /// <summary>SwiftUI <c>.button</c>.</summary>
     Button,
     /// <summary>SwiftUI <c>.borderlessButton</c>.</summary>
+    /// <remarks>
+    /// The SDK marks this style to be deprecated (API_TO_BE_DEPRECATED, version 100000), with no
+    /// compiler warning. SDK replacement text: "Use .menuStyle(.button) and .buttonStyle(.borderless)."
+    /// </remarks>
     BorderlessButton,
 }
 

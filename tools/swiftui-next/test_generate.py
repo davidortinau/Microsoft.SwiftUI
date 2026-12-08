@@ -418,7 +418,8 @@ class GeneratorTests(unittest.TestCase):
 
     def test_enum_and_nullable_view_properties_map_to_swiftui_values(self):
         enums = [{"name": "HorizontalAlignment", "swiftType": "HorizontalAlignment", "doc": "Alignment.",
-                  "cases": [{"name": "center", "swift": ".center"}, {"name": "leading", "swift": ".leading"}]}]
+                  "cases": [{"name": "center", "swift": ".center"},
+                            {"name": "leading", "swift": ".leading", "doc": "Use .center <soon>."}]}]
         schema = self.modifier_schema([], enums)
         schema["views"][1] = {"name": "Column", "children": True, "properties": [
             {"name": "alignment", "type": "string", "enum": "HorizontalAlignment", "default": "center"},
@@ -432,6 +433,10 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn("@objc public var spacing: Double = .nan", swift)
         self.assertIn("public static HorizontalAlignment ColumnAlignment => HorizontalAlignment.Center;", elements)
         self.assertIn("public static double? ColumnSpacing => null;", elements)
+        modifiers = (self.root / "src/Microsoft.SwiftUI.Next/Modifiers.g.cs").read_text(encoding="utf-8")
+        # A case doc becomes an XML remark; the case has no [Obsolete].
+        self.assertIn("    /// <summary>SwiftUI <c>.leading</c>.</summary>\n    /// <remarks>\n"
+                      "    /// Use .center &lt;soon&gt;.\n    /// </remarks>\n    Leading,", modifiers)
         # The counter gets the sent value: the spec string, and NaN for null.
         self.assertIn("var sentAlignment = Alignment.Spec();\n            native.Alignment = sentAlignment;\n"
                       "            NextDiagnostics.CountSet(sentAlignment);", elements)
