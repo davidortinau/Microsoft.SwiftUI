@@ -63,7 +63,7 @@ internal sealed class VocabScreen : Component
         Symbol = "checkmark.circle.fill",
         IsPresented = _toast,
         Duration = 3,
-        Dismissed = reason => { _toast = false; Log("toast-dismissed:" + reason); },
+        Dismissed = reason => SetState(() => { _toast = false; Log("toast-dismissed:" + reason); }),
         Children =
         [
             new NavigationStack("native.vocab.stack") { Children = [ListPage()] },

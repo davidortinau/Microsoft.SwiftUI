@@ -166,6 +166,9 @@ internal sealed class SampleBottomInset(string key) : SampleContainer(key)
 /// The released app's message toast: the page with a banner over its top (the banner moves the page
 /// down, as safeAreaInset(edge: .top)). The banner closes after Duration ("timeout"), on its close
 /// button ("tap") or, when MessageTappable, on a tap on the message ("tapped", source OpenNoticesFromToast).
+/// Without a CloseLabel there is no close button: the whole banner is one button that closes it ("tap"),
+/// as the released NextToastBanner. The timeout runs outside a runtime event, so Dismissed must change
+/// the state with SetState.
 /// </summary>
 internal sealed class SampleToast(string key) : SampleContainer(key)
 {
@@ -239,11 +242,15 @@ internal sealed class SampleToast(string key) : SampleContainer(key)
                 AccessibilityText = KindLabel,
                 AccessibilityHidden = KindLabel.Length == 0,
             });
-        messageParts.Add(new Text(Key + ".message") { Value = Message }
-            .MultilineTextAlignment(TextAlignment.Leading)
-            .Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading));
+        Element text = new Text(Key + ".message") { Value = Message }
+            .MultilineTextAlignment(TextAlignment.Leading);
+        if (CloseLabel.Length > 0)
+            text = text.Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading);
+        messageParts.Add(text);
         Element message = new HStack(Key + ".content") { Spacing = 8, Children = [.. messageParts] };
         message = message.AccessibilityElement(AccessibilityChildBehavior.Combine);
+        if (CloseLabel.Length == 0)
+            return TappableBanner(message, ink, fill, shape, dismissed, spoken);
         if (MessageTappable)
             message = message.ContentShape(Shape.Rectangle).OnTapGesture(() => Close(dismissed, "tapped"));
         Element close = new Button(CloseIdentifier.Length > 0 ? CloseIdentifier : Key + ".dismiss")
@@ -262,6 +269,20 @@ internal sealed class SampleToast(string key) : SampleContainer(key)
             .AccessibilityElement(AccessibilityChildBehavior.Contain)
             .AccessibilityLabel(spoken)
             .AccessibilityIdentifier(Identifier.Length > 0 ? Identifier : Key + ".toast");
+    }
+
+    private Element TappableBanner(Element message, Color ink, Color fill, Shape shape, Action<string>? dismissed, string spoken)
+    {
+        var id = Identifier.Length > 0 ? Identifier : Key + ".toast";
+        Element surface = new HStack(Key + ".banner") { Spacing = 8, Children = [message] };
+        surface = surface.ForegroundStyle(ink)
+            .Padding(new EdgeInsets(12, 16, 12, 16))
+            .Background(shape.Fill(fill).Shadow(12, Color.Black.Opacity(0.18), 0, 4));
+        Element button = new Button(id) { Action = () => Close(dismissed, "tap"), Children = [surface] };
+        return button.ButtonStyle(PrimitiveButtonStyle.Plain)
+            .AccessibilityLabel(spoken)
+            .AccessibilityIdentifier(id)
+            .Padding(new EdgeInsets(8, HorizontalPadding, 8, HorizontalPadding));
     }
 
     private void Close(Action<string>? dismissed, string reason)
