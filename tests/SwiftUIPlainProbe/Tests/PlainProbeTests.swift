@@ -1076,6 +1076,28 @@ extension PlainProbeTests {
         app.buttons["m.pins"].tap(); c = cam(app, after: last); print("PLAIN_IGN user+pins2 \(c)")
     }
 
+    // BaristaNotes .43 gap 1: does a pop back to a Map page move the region camera?
+    func test35MapPop() {
+        let app = launch("mappop")
+        XCTAssertTrue(app.buttons["m.push"].waitForExistence(timeout: 15))
+        func state(_ label: String) {
+            Thread.sleep(forTimeInterval: 2.5)
+            shot("plain-mappop-\(label)")
+            let f = ["m.pin.sea", "m.pin.por"].map { app.buttons[$0].exists ? app.buttons[$0].frame : .null }
+            print("PLAIN_MAPPOP \(label) cam=\(app.staticTexts["m.cam"].label) sea=\(f[0]) por=\(f[1])")
+        }
+        state("start")
+        app.buttons["m.push"].tap()
+        XCTAssertTrue(app.buttons["m.cancel"].waitForExistence(timeout: 5))
+        app.textFields["m.note"].tap(); app.textFields["m.note"].typeText("x")
+        app.buttons["m.cancel"].tap()
+        state("pop-keyboard")
+        app.buttons["m.push"].tap()
+        XCTAssertTrue(app.buttons["m.cancel"].waitForExistence(timeout: 5))
+        app.buttons["m.cancel"].tap()
+        state("pop")
+    }
+
     func test34NavTitleBackground() {
         for variant in ["bg", "bgouter"] {
             let app = launch("navtitle-" + variant)

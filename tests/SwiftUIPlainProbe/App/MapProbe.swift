@@ -51,3 +51,54 @@ struct MapAutoProbe: View {
         }
     }
 }
+
+// BaristaNotes .43 gap 1: a Map with a region camera on the root of a NavigationStack in a tab.
+// Push a Form and pop back (Cancel, with or without the keyboard): does the camera center move?
+struct MapPopProbe: View {
+    @State private var position: MapCameraPosition = .region(MKCoordinateRegion(
+        center: .init(latitude: 46.5, longitude: -122.5), span: .init(latitudeDelta: 4, longitudeDelta: 4)))
+    @State private var cam = "none"
+    @State private var pushed = false
+    @State private var note = ""
+    @State private var tab = "map"
+
+    var body: some View {
+        TabView(selection: $tab) {
+            Tab("Beans", systemImage: "cup.and.saucer", value: "beans") { Text("beans") }
+            Tab("Map", systemImage: "map", value: "map") {
+                NavigationStack {
+                    VStack {
+                        HStack { Button("Other pins") {}; Button("Region") {}; Button("Auto") {} }
+                        HStack {
+                            Button("Edit") { pushed = true }.accessibilityIdentifier("m.push")
+                        }
+                        Text(cam).accessibilityIdentifier("m.cam")
+                        Text("position=region")
+                        Map(position: $position) {
+                            Annotation("", coordinate: .init(latitude: 47.61, longitude: -122.33), anchor: .center) {
+                                Button("Seattle") {}.frame(width: 96, height: 44).background(Color.brown, in: Capsule())
+                                    .accessibilityIdentifier("m.pin.sea")
+                            }.annotationTitles(.hidden)
+                            Annotation("", coordinate: .init(latitude: 45.52, longitude: -122.68), anchor: .center) {
+                                Button("Portland") {}.frame(width: 96, height: 44).background(Color.brown, in: Capsule())
+                                    .accessibilityIdentifier("m.pin.por")
+                            }.annotationTitles(.hidden)
+                        }
+                        .onMapCameraChange(frequency: .onEnd) { c in
+                            cam = String(format: "%.2f,%.2f", c.region.center.latitude, c.region.center.longitude)
+                        }
+                        .frame(height: 400)
+                    }
+                    .navigationTitle("Map")
+                    .navigationDestination(isPresented: $pushed) {
+                        Form {
+                            TextField("Note", text: $note).accessibilityIdentifier("m.note")
+                            Button("Cancel") { pushed = false }.accessibilityIdentifier("m.cancel")
+                        }
+                        .navigationTitle("Edit pin")
+                    }
+                }
+            }
+        }
+    }
+}

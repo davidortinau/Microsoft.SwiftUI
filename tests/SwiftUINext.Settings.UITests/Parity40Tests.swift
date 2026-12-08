@@ -118,6 +118,66 @@ final class Parity40Tests: XCTestCase {
         XCTAssertTrue(pins.hasPrefix("5.0,39.2") || pins.hasPrefix("4."), "no refit: \(pins)")
     }
 
+    // BaristaNotes .43: with the same pins, a region or ResetToken change and a pop back to the map page
+    // (keyboard open or not) must keep each pin visible, over its coordinate, and in the accessibility tree.
+    func test6PinsFollowCameraAndPop() {
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p40"])
+        XCTAssertTrue(app.staticTexts["p40.body"].waitForExistence(timeout: 15))
+        app.tabBars.buttons["Map"].tap()
+        XCTAssertTrue(app.buttons["p40.near"].waitForExistence(timeout: 10))
+        let sea = app.buttons["p40.map.pin.sea"], por = app.buttons["p40.map.pin.por"]
+        func frames(_ label: String) -> [CGRect] {
+            Thread.sleep(forTimeInterval: 2.5)
+            shot("next-p40-pins-\(label)")
+            let f = [sea, por].map { $0.exists ? $0.frame : .null }
+            print("NEXT_PINFRAME \(label) sea=\(f[0]) por=\(f[1]) hittable=\(sea.exists && sea.isHittable),\(por.exists && por.isHittable)")
+            return f
+        }
+        func same(_ a: [CGRect], _ b: [CGRect], _ label: String) {
+            for (x, y) in zip(a, b) {
+                XCTAssertFalse(y.isNull, "\(label): pin is missing")
+                XCTAssertEqual(x.midX, y.midX, accuracy: 3, label)
+                XCTAssertEqual(x.midY, y.midY, accuracy: 3, label)
+            }
+        }
+        app.buttons["p40.near"].tap()
+        let near = frames("near")
+        XCTAssertTrue(sea.exists && por.exists, "pins are not in the accessibility tree after a region change")
+        XCTAssertTrue(sea.isHittable && por.isHittable, "pins are not hittable after a region change")
+        XCTAssertEqual(sea.label, "Seattle")
+        app.buttons["p40.reset"].tap()
+        same(near, frames("reset"), "reset")
+        // Plain SwiftUI (PlainProbeTests.test35MapPop) moves a region camera south after a pop back to the
+        // Map page (46.50 -> 44.95), so a pin may leave the map. Each visible pin must stay over its
+        // coordinate for the camera MapKit reports: its y moves by the camera's Mercator shift.
+        func merc(_ lat: Double) -> Double { log(tan(.pi / 4 + lat * .pi / 360)) }
+        let perMerc = (near[1].midY - near[0].midY) / (merc(47.61) - merc(45.52))
+        func overCoordinate(_ label: String) {
+            let f = frames(label)
+            let lat = Double(app.staticTexts["p40.cam"].label.split(separator: ",")[0]) ?? .nan
+            let expected = near[1].midY + (merc(lat) - merc(46.5)) * perMerc
+            XCTAssertTrue(por.exists && por.isHittable, "\(label): Portland pin is missing")
+            XCTAssertEqual(f[1].midX, near[1].midX, accuracy: 3, label)
+            XCTAssertEqual(f[1].midY, expected, accuracy: 8, "\(label): pin is not over its coordinate (camera \(lat))")
+            if !f[0].isNull && sea.isHittable {
+                XCTAssertEqual(f[0].midY, expected - (near[1].midY - near[0].midY), accuracy: 8, label)
+            }
+        }
+        app.buttons["p40.mappush"].tap()
+        let note = app.textFields["p40.note"]
+        XCTAssertTrue(note.waitForExistence(timeout: 10))
+        note.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5), "no keyboard")
+        app.buttons["p40.cancel"].tap()
+        XCTAssertTrue(app.buttons["p40.near"].waitForExistence(timeout: 10))
+        overCoordinate("pop-keyboard")
+        app.buttons["p40.mappush"].tap()
+        XCTAssertTrue(app.buttons["p40.cancel"].waitForExistence(timeout: 10))
+        app.buttons["p40.cancel"].tap()
+        XCTAssertTrue(app.buttons["p40.near"].waitForExistence(timeout: 10))
+        overCoordinate("pop")
+    }
+
     // A Form.Title change keeps the Form's identity: the scroll position stays (plain test34: a background title).
     func test5TitleChangeKeepsScroll() {
         let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p40"])

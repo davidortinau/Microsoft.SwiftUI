@@ -15,6 +15,10 @@ internal sealed class Parity40Screen : Component
     private string _camera = "none";
     private bool _ignorePosition;
     private string _formTitle = "";
+    private bool _near;
+    private int _reset;
+    private bool _mapPushed;
+    private string _note = "";
 
     private static readonly MapPin[][] PinSets =
     [
@@ -52,7 +56,20 @@ internal sealed class Parity40Screen : Component
                 Title = "Map", Symbol = "map",
                 Children =
                 [
-                    new VStack("native.p40.map.stack")
+                    new NavigationStack("native.p40.map.nav")
+                    {
+                        Path = _mapPushed ? [MapDetail()] : [],
+                        PathChanged = count => { if (count == 0) _mapPushed = false; },
+                        Children = [MapRoot()],
+                    },
+                ],
+            },
+        ],
+    };
+
+    // Pins must follow the camera and the layout: a region or ResetToken change with the same pins,
+    // and a pop back to the map page (with the keyboard open or not), keep each pin over its coordinate.
+    private Element MapRoot() => new VStack("native.p40.map.stack")
                     {
                         Children =
                         [
@@ -66,6 +83,15 @@ internal sealed class Parity40Screen : Component
                                     new Button("p40.ignore") { Title = "Ignore", Action = () => _ignorePosition = true },
                                 ],
                             },
+                            new HStack("p40.map.buttons2")
+                            {
+                                Children =
+                                [
+                                    new Button("p40.near") { Title = "Near", Action = () => { _near = true; _position = "region"; } },
+                                    new Button("p40.reset") { Title = "Reset", Action = () => _reset++ },
+                                    new Button("p40.mappush") { Title = "Edit", Action = () => _mapPushed = true },
+                                ],
+                            },
                             new Text("p40.cam") { Value = _camera },
                             new Text("p40.pos") { Value = "position=" + _position },
                             new Map("p40.map")
@@ -73,16 +99,29 @@ internal sealed class Parity40Screen : Component
                                 Pins = PinSets[_pinSet],
                                 Position = _position,
                                 PositionChanged = value => { if (!_ignorePosition) _position = value; },
-                                CenterLatitude = 51.5, CenterLongitude = -0.12, LatitudeSpan = 2, LongitudeSpan = 2,
+                                CenterLatitude = _near ? 46.5 : 51.5, CenterLongitude = _near ? -122.5 : -0.12,
+                                LatitudeSpan = _near ? 4 : 2, LongitudeSpan = _near ? 4 : 2,
+                                ResetToken = _reset.ToString(),
                                 CameraChanged = c => _camera = $"{c.Latitude:0.0},{c.Longitude:0.0}",
                                 Height = 400,
                             },
                         ],
-                    },
+                    }.NavigationTitle("Map");
+
+    private Element MapDetail() => new Form("native.p40.mapdetail")
+    {
+        Children =
+        [
+            new Section("p40.md0")
+            {
+                Children =
+                [
+                    new TextField("p40.note") { Placeholder = "Note", Value = _note, Changed = v => _note = v },
+                    new Button("p40.cancel") { Title = "Cancel", Action = () => _mapPushed = false },
                 ],
             },
         ],
-    };
+    }.NavigationTitle("Edit pin");
 
     private Element Root() => new Form("native.p40.root")
     {
