@@ -61,5 +61,10 @@ Do not make the component in `Main` and pass `component.Root` to `Run`: the
 references autoreleased in `Main` are never drained. The reconciler keeps
 the native node of each keyed element and updates only changed properties.
 
+On macOS, build one RID per app (`-r osx-arm64`, or set `RuntimeIdentifier` in the
+project, as the sample does). In a universal Release build the SDK signs only the
+merged app. The per-RID apps under `osx-arm64/` and `osx-x64/` are unsigned
+intermediates, and the OS stops them with SIGKILL.
+
 The 0.1.x bridge (`Microsoft.SwiftUI`, `native/MicrosoftSwiftUIShim`) is not on
 this branch. Its released packages stay as they are.

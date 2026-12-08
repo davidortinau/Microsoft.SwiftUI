@@ -1,7 +1,8 @@
 #!/bin/sh
-# Not needed for the normal Release run. Run the final universal app:
-#   samples/SwiftUINext.Settings/bin/Release/net11.0-macos/Quiz Settings.app
-# The SDK signs only that app. The per-RID apps in bin/Release/net11.0-macos/osx-arm64/ and osx-x64/
+# Not needed for the normal run. The sample builds a single-RID osx-arm64 app (see the G8a note in
+# SwiftUINext.Settings.csproj), and the SDK signs it:
+#   samples/SwiftUINext.Settings/bin/<Configuration>/net11.0-macos/osx-arm64/Quiz Settings.app
+# In a universal build (RuntimeIdentifiers set), the SDK signs only the merged app. The per-RID apps
 # are intermediate outputs: their MonoBundle dylibs were changed by install_name_tool and are not
 # re-signed, so the OS kills them with SIGKILL (cs_invalid_page). This script ad hoc re-signs such an
 # intermediate app, only for diagnosis.
