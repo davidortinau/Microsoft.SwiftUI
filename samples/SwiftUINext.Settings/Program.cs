@@ -192,7 +192,7 @@ public static class Program
             GC.KeepAlive(p40);
             return;
         }
-        // -NextScreen g1list/g1form/g1stack: G1 update scope in containers; g3identity: G3 identity across updates.
+        // -NextScreen g1list/g1form/g1stack: G1 update scope in containers; g3identity/g3selection: G3 identity across updates.
         if (screen15 is "g1list" or "g1form" or "g1stack")
         {
             var g1 = new ScopeIdentity1Screen(screen15[2..]);
@@ -205,6 +205,13 @@ public static class Program
             var g3 = new ScopeIdentity3Screen();
             NextApplication.Run(g3.Root);
             GC.KeepAlive(g3);
+            return;
+        }
+        if (screen15 is "g3selection")
+        {
+            var g3s = new ScopeIdentitySelectionScreen();
+            NextApplication.Run(g3s.Root);
+            GC.KeepAlive(g3s);
             return;
         }
         // -NextScreen p38hang shows the choose-own dashboard tree (H1); p38grid the VGrid alignment (G1).

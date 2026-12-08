@@ -1,7 +1,7 @@
 import XCTest
 
 // G1 update scope inside containers (-NextScreen g1list/g1form/g1stack) and G3 identity
-// (-NextScreen g3identity). Bodies are "view/common/chain" per node key, as in Parity39Tests.
+// (-NextScreen g3identity, g3selection). Bodies are "view/common/chain" per node key, as in Parity39Tests.
 final class ScopeIdentityTests: XCTestCase {
     private func label(_ app: XCUIApplication, _ id: String) -> String { app.staticTexts[id].label }
 
@@ -112,5 +112,56 @@ final class ScopeIdentityTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["21 count 0"].exists, "row 21 count changed after keyed move")
         XCTAssertEqual(field.value as? String, "abc", "row 20 draft lost after keyed move")
         XCTAssertTrue(hasFocus(field), "field 20 lost focus after keyed move")
+    }
+
+    // A selected List row stays selected (by key) across a parent update and a keyed move; the
+    // scroll position stays. The selection is app-owned C# state shown with the .isSelected trait.
+    func test5SelectionAcrossParentUpdateAndKeyedMove() {
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "g3selection"])
+        XCTAssertTrue(app.staticTexts["s.gen"].waitForExistence(timeout: 15))
+        let row20 = app.buttons["s.row.20"]
+        let row21 = app.buttons["s.row.21"]
+        let row19 = app.buttons["s.row.19"]
+        let list = app.collectionViews.firstMatch.exists ? app.collectionViews.firstMatch : app.scrollViews.firstMatch
+        for _ in 0..<12 where !(row21.exists && row21.isHittable && row19.exists && row19.isHittable) {
+            list.swipeUp(velocity: .slow)
+        }
+        XCTAssertTrue(row20.isHittable, "row 20 is not visible")
+        row20.tap()
+        XCTAssertTrue(app.staticTexts["gen 0 selected 20"].waitForExistence(timeout: 10))
+        let selected = NSPredicate { _, _ in row20.isSelected }
+        XCTAssertEqual(XCTWaiter.wait(for: [expectation(for: selected, evaluatedWith: nil)], timeout: 10), .completed,
+                       "row 20 is not selected after the tap")
+        Thread.sleep(forTimeInterval: 1)
+        let y19 = row19.frame.minY
+        let y20 = row20.frame.minY
+        let y21 = row21.frame.minY
+        print("NEXT_SELECTION before y19=\(y19) y20=\(y20) y21=\(y21) sel20=\(row20.isSelected) sel21=\(row21.isSelected) label20=\(row20.label)")
+
+        app.buttons["s.parent"].tap()
+        XCTAssertTrue(app.staticTexts["gen 1 selected 20"].waitForExistence(timeout: 10))
+        Thread.sleep(forTimeInterval: 1)
+        print("NEXT_SELECTION parent y19=\(row19.frame.minY) sel20=\(row20.isSelected) sel21=\(row21.isSelected) label20=\(row20.label)")
+        XCTAssertEqual(row19.frame.minY, y19, accuracy: 1, "scroll position changed after parent update")
+        XCTAssertTrue(row20.isSelected, "row 20 lost selection after parent update")
+        XCTAssertFalse(row21.isSelected, "row 21 is selected after parent update")
+        XCTAssertEqual(row20.label, "row 20 ✓")
+
+        app.buttons["s.move"].tap()
+        let moved = NSPredicate { _, _ in row20.frame.minY > y20 + 1 }
+        XCTAssertEqual(XCTWaiter.wait(for: [expectation(for: moved, evaluatedWith: nil)], timeout: 10), .completed)
+        Thread.sleep(forTimeInterval: 1)
+        let after20 = row20.frame.minY
+        let after21 = row21.frame.minY
+        print("NEXT_SELECTION move y19=\(row19.frame.minY) y20=\(after20) y21=\(after21) sel20=\(row20.isSelected) sel21=\(row21.isSelected) label20=\(row20.label) label21=\(row21.label)")
+        XCTAssertEqual(row19.frame.minY, y19, accuracy: 1, "scroll position changed after keyed move")
+        XCTAssertEqual(after20, y21, accuracy: 1, "row 20 did not move to row 21's place")
+        XCTAssertEqual(after21, y20, accuracy: 1, "row 21 did not move to row 20's place")
+        XCTAssertTrue(row20.isSelected, "row 20 lost selection after keyed move")
+        XCTAssertFalse(row21.isSelected, "row 21 took the selection after keyed move")
+        XCTAssertEqual(row20.label, "row 20 ✓")
+        XCTAssertEqual(row21.label, "row 21")
+        let selectedRows = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 's.row.' AND selected == true")).count
+        XCTAssertEqual(selectedRows, 1, "more than one row is selected")
     }
 }
