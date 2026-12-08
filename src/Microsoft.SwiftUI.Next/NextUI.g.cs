@@ -1715,45 +1715,6 @@ public static class NextUI
         return node;
     }
 
-    public static NXTBlockingOverlay BlockingOverlay(string key, bool isPresented, string status, string cancelTitle, string cancelIdentifier, double scrimOpacity, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(key);
-        ArgumentNullException.ThrowIfNull(status);
-        ArgumentNullException.ThrowIfNull(cancelTitle);
-        ArgumentNullException.ThrowIfNull(cancelIdentifier);
-        ArgumentNullException.ThrowIfNull(accessibilityText);
-        ArgumentNullException.ThrowIfNull(speechLanguage);
-        ArgumentNullException.ThrowIfNull(announcement);
-        ArgumentNullException.ThrowIfNull(doubleTapActionName);
-        var node = NXTFactory.BlockingOverlay(key);
-        node.IsPresented = isPresented;
-        node.Status = status;
-        node.CancelTitle = cancelTitle;
-        node.CancelIdentifier = cancelIdentifier;
-        node.ScrimOpacity = scrimOpacity;
-        node.AccessibilityText = accessibilityText;
-        node.AccessibilitySelected = accessibilitySelected;
-        node.AccessibilityHidden = accessibilityHidden;
-        node.SpeechLanguage = speechLanguage;
-        node.Announcement = announcement;
-        node.AnnouncementRequest = announcementRequest;
-        node.SystemFont = systemFont;
-        node.LayoutPriority = layoutPriority;
-        node.FixedWidth = fixedWidth;
-        node.RowBackgroundHidden = rowBackgroundHidden;
-        node.DoubleTapEnabled = doubleTapEnabled;
-        node.DoubleTapActionName = doubleTapActionName;
-        node.HiddenInCompactWidth = hiddenInCompactWidth;
-        ArgumentNullException.ThrowIfNull(children);
-        foreach (var child in children)
-        {
-            ArgumentNullException.ThrowIfNull(child);
-            if (!node.AddChild(child))
-                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
-        }
-        return node;
-    }
-
     public static NXTWaveform Waveform(string key, NXTWaveformBar[] bars, double position, string playedLight, string playedDark, string unplayedLight, string unplayedDark, double height, double spacing, double barRadius, double minimumBar, double step, string label, string valueText, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);

@@ -3782,132 +3782,6 @@ private struct NXTHScrollView: View {
     }
 }
 
-@objc(NXTBlockingOverlay)
-@Observable
-public final class NXTBlockingOverlay: NXTNode, NextCommonModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var isPresented: Bool = false
-    @objc public var status: String = ""
-    @objc public var cancelTitle: String = ""
-    @objc public var cancelIdentifier: String = ""
-    @objc public var scrimOpacity: Double = 0.6
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored public var cancelled: ((String) -> Void)?
-    @objc(setCancelled:)
-    public func setCancelled(_ handler: @escaping (String) -> Void) {
-        self.cancelled = handler
-    }
-    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-    public private(set) var children: [NXTNode] = []
-
-    @objc(addChild:)
-    public func addChild(_ child: NXTNode) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: addChild must run on the main thread")
-            return false
-        }
-        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
-            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
-            return false
-        }
-        children.append(child)
-        return true
-    }
-
-    @objc(setChildren:)
-    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: setChildren must run on the main thread")
-            return false
-        }
-        guard !newChildren.contains(where: { $0 === self }),
-              Set(newChildren.map(\.key)).count == newChildren.count else {
-            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
-            return false
-        }
-        children = newChildren
-        return true
-    }
-
-    @objc(clearChildren)
-    public func clearChildren() -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: clearChildren must run on the main thread")
-            return false
-        }
-        children.removeAll()
-        return true
-    }
-}
-
-private struct NXTBlockingOverlayView: View {
-    let model: NXTBlockingOverlay
-    // The content stays in place but takes no touches and is hidden from VoiceOver while the
-    // overlay shows (allowsHitTesting). A tap on a visible scrim does nothing: only C# (or the Cancel button) ends the wait. The scrim adds no tap layer (.35), so with ScrimOpacity 0 a tap goes through to views outside this overlay, as for any clear SwiftUI view.
-    @ViewBuilder private var card: some View {
-        if model.isPresented {
-            ZStack {
-                Color.black.opacity(min(max(model.scrimOpacity, 0), 1))
-                    .ignoresSafeArea()
-                    .accessibilityHidden(true)
-                VStack(spacing: 12) {
-                    ProgressView()
-                        .progressViewStyle(.circular)
-                        .tint(.white)
-                        .accessibilityLabel(model.status)
-                        .accessibilityIdentifier(model.key + ".spinner")
-                    if !model.status.isEmpty {
-                        Text(model.status)
-                            .foregroundStyle(.white)
-                            .multilineTextAlignment(.center)
-                            .accessibilityIdentifier(model.key + ".status")
-                    }
-                    if !model.cancelTitle.isEmpty {
-                        Button(model.cancelTitle) { model.cancelled?("cancel") }
-                            .buttonStyle(.bordered)
-                            .tint(.white)
-                            .accessibilityIdentifier(model.cancelIdentifier.isEmpty ? model.key + ".cancel" : model.cancelIdentifier)
-                    }
-                }
-                .padding(24)
-                .accessibilityElement(children: .contain)
-                .accessibilityAddTraits(.isModal)
-                .accessibilityIdentifier(model.key)
-            }
-            .transition(.opacity)
-        }
-    }
-    var body: some View {
-        let _ = nextCountBody(model.key)
-        ZStack {
-            ZStack {
-                ForEach(model.children, id: \.key) { child in nextRender(child) }
-            }
-            .allowsHitTesting(!model.isPresented)
-            .accessibilityHidden(model.isPresented)
-            card
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .animation(.easeInOut(duration: 0.2), value: model.isPresented)
-    }
-}
-
 @objc(NXTWaveform)
 @Observable
 public final class NXTWaveform: NXTNode, NextCommonModel, NXTModifiable {
@@ -4214,10 +4088,6 @@ public final class NXTFactory: NSObject {
     public static func hScroll(key: String) -> NXTHScroll {
         NXTHScroll(key: key)
     }
-    @objc(blockingOverlayWithKey:)
-    public static func blockingOverlay(key: String) -> NXTBlockingOverlay {
-        NXTBlockingOverlay(key: key)
-    }
     @objc(waveformWithKey:)
     public static func waveform(key: String) -> NXTWaveform {
         NXTWaveform(key: key)
@@ -4417,7 +4287,6 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTWebView: return AnyView(NextModifierChain(model: model, content: AnyView(NXTWebViewView(model: model).nextCommon(model))))
     case let model as NXTTextEditor: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTextEditorView(model: model).nextCommon(model))))
     case let model as NXTHScroll: return AnyView(NextModifierChain(model: model, content: AnyView(NXTHScrollView(model: model).nextCommon(model))))
-    case let model as NXTBlockingOverlay: return AnyView(NextModifierChain(model: model, content: AnyView(NXTBlockingOverlayView(model: model).nextCommon(model))))
     case let model as NXTWaveform: return AnyView(NextModifierChain(model: model, content: AnyView(NXTWaveformView(model: model).nextCommon(model))))
     case let model as NXTDivider: return AnyView(NextModifierChain(model: model, content: AnyView(NXTDividerView(model: model).nextCommon(model))))
     case let model as NXTRenderableNode: return model.nextBody()
