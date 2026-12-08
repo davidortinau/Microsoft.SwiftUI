@@ -215,6 +215,9 @@ public readonly record struct ShapeStyle
     /// <summary>A color as a shape style.</summary>
     public static implicit operator ShapeStyle(Color color) => new(color.Spec);
 
+    /// <summary>A SwiftUI linear gradient as a shape style.</summary>
+    public static implicit operator ShapeStyle(LinearGradient gradient) => new(gradient.Spec);
+
     /// <summary>SwiftUI <c>HierarchicalShapeStyle.primary</c>.</summary>
     public static ShapeStyle Primary => new("style:primary");
     /// <summary>SwiftUI <c>HierarchicalShapeStyle.secondary</c>.</summary>

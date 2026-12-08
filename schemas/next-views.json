@@ -4409,6 +4409,17 @@
       "body": "content.animation(animation, value: value)"
     },
     {
+      "name": "background",
+      "variant": "LinearGradient",
+      "swift": "background<S>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View where S: ShapeStyle",
+      "doc": "Uses a linear gradient as the SwiftUI background. LinearGradient also converts to ShapeStyle for fill and foregroundStyle.",
+      "arguments": [
+        { "name": "style", "type": "LinearGradient" },
+        { "name": "ignoresSafeAreaEdges", "type": "EdgeSet", "default": "All" }
+      ],
+      "body": "content.background(style, ignoresSafeAreaEdges: ignoresSafeAreaEdges)"
+    },
+    {
       "name": "shadow",
       "swift": "shadow(color: Color = Color(.sRGBLinear, white: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0)",
       "doc": "Adds a shadow. The radius comes first in C# because it has no default value. A null color uses the SwiftUI default color.",

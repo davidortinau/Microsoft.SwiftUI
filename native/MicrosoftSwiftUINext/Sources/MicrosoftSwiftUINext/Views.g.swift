@@ -4683,6 +4683,8 @@ public final class NXTFactory: NSObject {
     public static func modTransition(transition: String) -> NXTModifier { NXTModTransition(transition: transition) }
     @objc(modAnimationValueWithAnimation:value:)
     public static func modAnimationValue(animation: String, value: String) -> NXTModifier { NXTModAnimationValue(animation: animation, value: value) }
+    @objc(modBackgroundLinearGradientWithStyle:ignoresSafeAreaEdges:)
+    public static func modBackgroundLinearGradient(style: String, ignoresSafeAreaEdges: Int) -> NXTModifier { NXTModBackgroundLinearGradient(style: style, ignoresSafeAreaEdges: ignoresSafeAreaEdges) }
     @objc(modShadowWithRadius:color:x:y:)
     public static func modShadow(radius: Double, color: String, x: Double, y: Double) -> NXTModifier { NXTModShadow(radius: radius, color: color, x: x, y: y) }
     @objc(modForegroundStyleWithStyle:)
@@ -5446,6 +5448,22 @@ final class NXTModAnimationValue: NXTModifier {
         let animation: Animation? = self.animation.isEmpty ? nil : nextModAnimation(self.animation)
         let value = self.value
         return AnyView(content.animation(animation, value: value))
+    }
+}
+
+final class NXTModBackgroundLinearGradient: NXTModifier {
+    let style: String
+    let ignoresSafeAreaEdges: Int
+    init(style: String, ignoresSafeAreaEdges: Int) {
+        self.style = style
+        self.ignoresSafeAreaEdges = ignoresSafeAreaEdges
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let style = nextModLinearGradient(self.style)
+        let ignoresSafeAreaEdges = nextModEdges(self.ignoresSafeAreaEdges)
+        return AnyView(content.background(style, ignoresSafeAreaEdges: ignoresSafeAreaEdges))
     }
 }
 

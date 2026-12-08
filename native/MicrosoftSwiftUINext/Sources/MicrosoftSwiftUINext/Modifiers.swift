@@ -132,6 +132,7 @@ func nextModColor(_ spec: String) -> Color {
 /// A shape style spec: a color spec, "style:<name>" (the hierarchical and semantic styles) or
 /// "material:<name>".
 func nextModShapeStyle(_ spec: String) -> AnyShapeStyle {
+    if spec.hasPrefix("linear:") { return AnyShapeStyle(nextModLinearGradient(spec)) }
     if spec.hasPrefix("style:") {
         switch spec.dropFirst(6) {
         case "primary": return AnyShapeStyle(.primary)
@@ -157,6 +158,34 @@ func nextModShapeStyle(_ spec: String) -> AnyShapeStyle {
         }
     }
     return AnyShapeStyle(nextModColor(spec))
+}
+
+private struct NextLinearGradientSpec: Decodable {
+    struct Stop: Decodable { let color: String; let location: Double }
+    let colors: [String]?
+    let stops: [Stop]?
+    let start: [Double]
+    let end: [Double]
+}
+
+func nextModLinearGradient(_ spec: String) -> LinearGradient {
+    do {
+        let value = try JSONDecoder().decode(NextLinearGradientSpec.self, from: Data(spec.dropFirst(7).utf8))
+        precondition(value.start.count == 2 && value.end.count == 2, "Invalid gradient endpoints")
+        let gradient: Gradient
+        if let stops = value.stops {
+            gradient = Gradient(stops: stops.map { .init(color: nextModColor($0.color), location: $0.location) })
+        } else if let colors = value.colors {
+            gradient = Gradient(colors: colors.map(nextModColor))
+        } else {
+            preconditionFailure("Gradient has neither colors nor stops")
+        }
+        return LinearGradient(gradient: gradient,
+                              startPoint: UnitPoint(x: value.start[0], y: value.start[1]),
+                              endPoint: UnitPoint(x: value.end[0], y: value.end[1]))
+    } catch {
+        preconditionFailure("Invalid linear gradient spec: \(error)")
+    }
 }
 
 private func nextModDesign(_ name: Substring?) -> Font.Design? {

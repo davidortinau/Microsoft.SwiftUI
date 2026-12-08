@@ -862,6 +862,11 @@ internal sealed record AnimationValueModifier(global::Microsoft.SwiftUI.Next.Ele
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAnimationValue(Animation?.Spec ?? "", Value);
 }
 
+internal sealed record BackgroundLinearGradientModifier(global::Microsoft.SwiftUI.Next.Elements.LinearGradient Style, global::Microsoft.SwiftUI.Next.Elements.EdgeSet IgnoresSafeAreaEdges) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModBackgroundLinearGradient(Style.Spec, (nint)(int)IgnoresSafeAreaEdges);
+}
+
 internal sealed record ShadowModifier(double Radius, global::Microsoft.SwiftUI.Next.Elements.Color? Color, double X, double Y) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModShadow(Radius, Color?.Spec ?? "", X, Y);
@@ -1450,6 +1455,19 @@ public static class ElementModifiers
     public static T Transition<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.AnyTransition transition) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
         return (T)element.WithModifier(new TransitionModifier(transition));
+    }
+
+    /// <summary>
+    /// Uses a linear gradient as the SwiftUI background. LinearGradient also converts to ShapeStyle for
+    /// fill and foregroundStyle.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: background&lt;S&gt;(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -&gt; some
+    /// View where S: ShapeStyle.
+    /// </remarks>
+    public static T Background<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.LinearGradient style, global::Microsoft.SwiftUI.Next.Elements.EdgeSet ignoresSafeAreaEdges = global::Microsoft.SwiftUI.Next.Elements.EdgeSet.All) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new BackgroundLinearGradientModifier(style, ignoresSafeAreaEdges));
     }
 
     /// <summary>

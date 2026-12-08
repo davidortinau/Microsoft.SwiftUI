@@ -4264,6 +4264,9 @@ interface NXTFactory
     [Static, Export("modAnimationValueWithAnimation:value:")]
     NXTModifier ModAnimationValue(string animation, string value);
 
+    [Static, Export("modBackgroundLinearGradientWithStyle:ignoresSafeAreaEdges:")]
+    NXTModifier ModBackgroundLinearGradient(string style, nint ignoresSafeAreaEdges);
+
     [Static, Export("modShadowWithRadius:color:x:y:")]
     NXTModifier ModShadow(double radius, string color, double x, double y);
 

@@ -71,5 +71,9 @@ on its container. The generic value adapter uses C# equality, not hash codes or
 string representations. Use immutable values. Pass a null animation to disable
 animation for that value. Animation values also support delay, speed, and repetition.
 
+`new LinearGradient(colors, UnitPoint.Leading, UnitPoint.Trailing)` converts to
+`ShapeStyle` for `Shape.Fill`, `Background`, and `ForegroundStyle`. An overload
+accepts `GradientStop[]` for explicit color locations.
+
 The 0.1.x bridge (`Microsoft.SwiftUI`, `native/MicrosoftSwiftUIShim`) is not on
 this branch. Its released packages stay as they are.
