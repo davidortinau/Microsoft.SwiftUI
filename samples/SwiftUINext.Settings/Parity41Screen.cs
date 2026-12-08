@@ -9,7 +9,7 @@ namespace SwiftUINext.Settings;
 // -NextScreen p41: G8a NativeView. The same views as PlainProbeTests.test35NativeView: a box with
 // default hugging (flexible), the same with .frame(200, 60), a UIView with no intrinsic size, and a box
 // with required hugging (intrinsic size). Grow changes the intrinsic size from C# directly, Swap gives
-// a new instance, Remove takes the views out of the tree, Check reports if the first box is still alive.
+// a new instance, Remove takes the views out of the tree, Check reports if the first and the replacement box are still alive.
 internal sealed class Parity41Screen : Component
 {
     private sealed class ProbeBox : UIView
@@ -36,6 +36,7 @@ internal sealed class Parity41Screen : Component
     private readonly UIView _none = new() { BackgroundColor = UIColor.SystemGreen, IsAccessibilityElement = true, AccessibilityIdentifier = "n.none" };
     private readonly ProbeBox _hug = new("n.hug", new CGSize(120, 40), UIColor.SystemRed, hug: true);
     private readonly WeakReference<UIView> _first;
+    private WeakReference<UIView>? _second;
     private bool _shown = true;
     private string _status = "alive=?";
 
@@ -51,7 +52,7 @@ internal sealed class Parity41Screen : Component
                 Children =
                 [
                     new Button("n.grow") { Title = "Grow", Action = () => { _fixed!.Size = new CGSize(160, 50); _hug.Size = new CGSize(160, 50); } },
-                    new Button("n.swap") { Title = "Swap", Action = () => _fixed = new ProbeBox("n.fixed", new CGSize(80, 30), UIColor.SystemPurple) },
+                    new Button("n.swap") { Title = "Swap", Action = () => { _fixed = new ProbeBox("n.fixed", new CGSize(80, 30), UIColor.SystemPurple); _second = new WeakReference<UIView>(_fixed); } },
                     // The screen also drops its own reference, so only the runtime can keep the view alive.
                     new Button("n.remove") { Title = "Remove", Action = () => { _shown = false; _fixed = null; } },
                     new Button("n.check") { Title = "Check", Action = Check },
@@ -77,7 +78,8 @@ internal sealed class Parity41Screen : Component
             GC.Collect();
             GC.WaitForPendingFinalizers();
         }
-        _status = _first.TryGetTarget(out _) ? "alive=true" : "alive=false";
+        static string Alive(WeakReference<UIView>? r) => r is null ? "none" : r.TryGetTarget(out _) ? "true" : "false";
+        _status = $"first={Alive(_first)} second={Alive(_second)}";
     }
 }
 #endif

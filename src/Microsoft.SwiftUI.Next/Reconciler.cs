@@ -193,6 +193,10 @@ public abstract class Component
     {
         if (!NSThread.IsMain)
             throw new InvalidOperationException("Render must run on the main thread.");
+        // The first render usually runs in Main, before the app run loop starts. Its autoreleased native
+        // objects (new nodes, child arrays) would stay in the outer pool, which never drains, so removed
+        // nodes would never be released. A pool per render releases them when the render ends.
+        using var pool = new NSAutoreleasePool();
         var watch = Stopwatch.StartNew();
         var log = new RenderLog();
         _reads.Clear();

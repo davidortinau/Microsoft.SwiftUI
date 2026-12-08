@@ -21,7 +21,7 @@ struct ProbeHost: UIViewRepresentable {
     func updateUIView(_ uiView: UIView, context: Context) {}
 }
 
-enum ProbeWeak { static weak var fixed: UIView? }
+enum ProbeWeak { static weak var fixed: UIView?; static weak var second: UIView? }
 
 struct NativeViewProbe: View {
     @State private var fixed: UIView = ProbeBox(id: "n.fixed", size: CGSize(width: 120, height: 40), color: .systemOrange)
@@ -45,9 +45,10 @@ struct NativeViewProbe: View {
                 Button("Swap") {
                     swaps += 1
                     fixed = ProbeBox(id: "n.fixed", size: CGSize(width: 80, height: 30), color: .systemPurple)
+                    ProbeWeak.second = fixed
                 }.accessibilityIdentifier("n.swap")
                 Button("Remove") { shown = false }.accessibilityIdentifier("n.remove")
-                Button("Check") { status = "alive=\(ProbeWeak.fixed != nil)" }.accessibilityIdentifier("n.check")
+                Button("Check") { status = "first=\(ProbeWeak.fixed != nil) second=\(ProbeWeak.second.map { _ in "true" } ?? (swaps > 0 ? "false" : "none"))" }.accessibilityIdentifier("n.check")
             }
             Text(status).accessibilityIdentifier("n.status")
             if shown {
@@ -64,3 +65,4 @@ struct NativeViewProbe: View {
         }
     }
 }
+

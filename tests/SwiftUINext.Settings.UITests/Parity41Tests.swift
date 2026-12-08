@@ -16,6 +16,7 @@ final class Parity41Tests: XCTestCase {
         // Default hugging: the representable fills the proposed width. Required hugging: intrinsic size.
         XCTAssertEqual(start.0.width, width, accuracy: 1)
         XCTAssertEqual(start.2.width, width, accuracy: 1)
+        XCTAssertGreaterThan(start.0.height, 100)
         XCTAssertEqual(start.0.height, start.2.height, accuracy: 1)
         XCTAssertEqual(start.1, CGSize(width: 200, height: 60))
         XCTAssertEqual(start.3, CGSize(width: 120, height: 40))
@@ -23,6 +24,9 @@ final class Parity41Tests: XCTestCase {
         print("NEXT_NV grow hug=\(size("n.hug")) fixed=\(size("n.fixed"))")
         XCTAssertEqual(size("n.hug"), CGSize(width: 160, height: 50))
         app.buttons["n.swap"].tap(); Thread.sleep(forTimeInterval: 1)
+        // The replacement is shown (new instance, default hugging: fills the width).
+        XCTAssertTrue(app.otherElements["n.fixed"].exists)
+        XCTAssertEqual(size("n.fixed").width, width, accuracy: 1)
         app.buttons["n.check"].tap(); Thread.sleep(forTimeInterval: 0.5)
         let afterSwap = app.staticTexts["n.status"].label
         app.buttons["n.remove"].tap(); Thread.sleep(forTimeInterval: 1)
@@ -31,8 +35,8 @@ final class Parity41Tests: XCTestCase {
         let afterRemove = app.staticTexts["n.status"].label
         print("NEXT_NV afterswap=\(afterSwap) afterremove=\(afterRemove) exists=\(app.otherElements["n.fixed"].exists)")
         let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = "next-p41"; a.lifetime = .keepAlways; add(a)
-        XCTAssertEqual(afterSwap, "alive=false")
+        XCTAssertEqual(afterSwap, "first=false second=true")
         XCTAssertFalse(app.otherElements["n.fixed"].exists)
-        XCTAssertEqual(afterRemove, "alive=false")
+        XCTAssertEqual(afterRemove, "first=false second=false")
     }
 }

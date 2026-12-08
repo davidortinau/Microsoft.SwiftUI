@@ -1096,16 +1096,31 @@ extension PlainProbeTests {
         let fixed = app.otherElements["n.fixed"]
         XCTAssertTrue(fixed.waitForExistence(timeout: 15))
         Thread.sleep(forTimeInterval: 1)
-        func f(_ id: String) -> String { let r = app.otherElements[id].firstMatch.frame; return "\(Int(r.width))x\(Int(r.height))" }
+        func size(_ id: String) -> CGSize { app.otherElements[id].firstMatch.frame.size }
+        func f(_ id: String) -> String { let r = size(id); return "\(Int(r.width))x\(Int(r.height))" }
+        let width = app.windows.firstMatch.frame.width
         print("PLAIN_NV start fixed=\(f("n.fixed")) framed=\(f("n.framed")) none=\(f("n.none")) hug=\(f("n.hug"))")
+        XCTAssertEqual(size("n.fixed").width, width, accuracy: 1)
+        XCTAssertEqual(size("n.none").width, width, accuracy: 1)
+        XCTAssertGreaterThan(size("n.fixed").height, 100)
+        XCTAssertEqual(size("n.fixed").height, size("n.none").height, accuracy: 1)
+        XCTAssertEqual(size("n.framed"), CGSize(width: 200, height: 60))
+        XCTAssertEqual(size("n.hug"), CGSize(width: 120, height: 40))
         app.buttons["n.grow"].tap(); Thread.sleep(forTimeInterval: 1)
         print("PLAIN_NV grow fixed=\(f("n.fixed")) none=\(f("n.none")) hug=\(f("n.hug"))")
+        XCTAssertEqual(size("n.hug"), CGSize(width: 160, height: 50))
         app.buttons["n.swap"].tap(); Thread.sleep(forTimeInterval: 1)
         print("PLAIN_NV swap fixed=\(f("n.fixed"))")
+        XCTAssertTrue(fixed.exists)
+        XCTAssertEqual(size("n.fixed").width, width, accuracy: 1)
         app.buttons["n.check"].tap(); Thread.sleep(forTimeInterval: 0.5)
-        print("PLAIN_NV afterswap \(app.staticTexts["n.status"].label)")
+        let afterSwap = app.staticTexts["n.status"].label
         app.buttons["n.remove"].tap(); Thread.sleep(forTimeInterval: 1)
         app.buttons["n.check"].tap(); Thread.sleep(forTimeInterval: 0.5)
-        print("PLAIN_NV afterremove \(app.staticTexts["n.status"].label) exists=\(app.otherElements["n.fixed"].exists)")
+        let afterRemove = app.staticTexts["n.status"].label
+        print("PLAIN_NV afterswap \(afterSwap) afterremove \(afterRemove) exists=\(fixed.exists)")
+        XCTAssertEqual(afterSwap, "first=false second=true")
+        XCTAssertFalse(fixed.exists)
+        XCTAssertEqual(afterRemove, "first=false second=false")
     }
 }
