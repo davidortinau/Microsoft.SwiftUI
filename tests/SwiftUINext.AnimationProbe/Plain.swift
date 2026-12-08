@@ -5,6 +5,8 @@ import SwiftUI
         WindowGroup {
             if ProcessInfo.processInfo.environment["GAP_MODE"] == "date" {
                 DatePickerPlain()
+            } else if ProcessInfo.processInfo.environment["GAP_MODE"] == "toolbar" {
+                if #available(iOS 26.0, *) { ToolbarPlain() }
             } else {
                 Probe()
             }

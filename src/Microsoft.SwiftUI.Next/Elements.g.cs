@@ -649,6 +649,35 @@ public static class NextDefaults
     public static bool ToolbarItemDoubleTapEnabled => false;
     public static string ToolbarItemDoubleTapActionName => "";
     public static bool ToolbarItemHiddenInCompactWidth => false;
+    public static string ToolbarItemGroupPlacement => "automatic";
+    public static string ToolbarItemGroupAccessibilityText => "";
+    public static bool ToolbarItemGroupAccessibilitySelected => false;
+    public static bool ToolbarItemGroupAccessibilityHidden => false;
+    public static string ToolbarItemGroupSpeechLanguage => "";
+    public static string ToolbarItemGroupAnnouncement => "";
+    public static double ToolbarItemGroupAnnouncementRequest => 0.0;
+    public static bool ToolbarItemGroupSystemFont => false;
+    public static double ToolbarItemGroupLayoutPriority => 0.0;
+    public static bool ToolbarItemGroupFixedWidth => false;
+    public static bool ToolbarItemGroupRowBackgroundHidden => false;
+    public static bool ToolbarItemGroupDoubleTapEnabled => false;
+    public static string ToolbarItemGroupDoubleTapActionName => "";
+    public static bool ToolbarItemGroupHiddenInCompactWidth => false;
+    public static string ToolbarSpacerSizing => "flexible";
+    public static string ToolbarSpacerPlacement => "automatic";
+    public static string ToolbarSpacerAccessibilityText => "";
+    public static bool ToolbarSpacerAccessibilitySelected => false;
+    public static bool ToolbarSpacerAccessibilityHidden => false;
+    public static string ToolbarSpacerSpeechLanguage => "";
+    public static string ToolbarSpacerAnnouncement => "";
+    public static double ToolbarSpacerAnnouncementRequest => 0.0;
+    public static bool ToolbarSpacerSystemFont => false;
+    public static double ToolbarSpacerLayoutPriority => 0.0;
+    public static bool ToolbarSpacerFixedWidth => false;
+    public static bool ToolbarSpacerRowBackgroundHidden => false;
+    public static bool ToolbarSpacerDoubleTapEnabled => false;
+    public static string ToolbarSpacerDoubleTapActionName => "";
+    public static bool ToolbarSpacerHiddenInCompactWidth => false;
     public static bool ToolbarItemsFollowContent => false;
     public static string ToolbarAccessibilityText => "";
     public static bool ToolbarAccessibilitySelected => false;
@@ -7427,6 +7456,308 @@ public sealed class ToolbarItem : Element
     internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
     {
         ((NXTToolbarItem)node).Modifiers = modifiers;
+        return true;
+    }
+
+}
+
+/// <summary>
+/// SwiftUI ToolbarItemGroup. Pass it to the Toolbar modifier with its placement and child views.
+/// </summary>
+public sealed class ToolbarItemGroup : Element
+{
+    public ToolbarItemGroup(string key) : base(key) { }
+
+    public string Placement { get; init; } = NextDefaults.ToolbarItemGroupPlacement;
+    public string AccessibilityText { get; init; } = NextDefaults.ToolbarItemGroupAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ToolbarItemGroupAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ToolbarItemGroupAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ToolbarItemGroupSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ToolbarItemGroupAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ToolbarItemGroupAnnouncementRequest;
+    public bool SystemFont { get; init; } = NextDefaults.ToolbarItemGroupSystemFont;
+    public double LayoutPriority { get; init; } = NextDefaults.ToolbarItemGroupLayoutPriority;
+    public bool FixedWidth { get; init; } = NextDefaults.ToolbarItemGroupFixedWidth;
+    public bool RowBackgroundHidden { get; init; } = NextDefaults.ToolbarItemGroupRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ToolbarItemGroupDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ToolbarItemGroupDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ToolbarItemGroupHiddenInCompactWidth;
+    public System.Action<string>? DoubleTapped { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.ToolbarItemGroup(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTToolbarItemGroup)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((ToolbarItemGroup)current.Element).DoubleTapped?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTToolbarItemGroup)node;
+        var old = previous as ToolbarItemGroup;
+        if (old is null || old.Placement != Placement)
+        {
+            var sentPlacement = Placement;
+            native.Placement = sentPlacement;
+            NextDiagnostics.CountSet(sentPlacement);
+            changed.Add("placement");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
+            changed.Add("announcementRequest");
+        }
+        if (old is null || old.SystemFont != SystemFont)
+        {
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
+            changed.Add("systemFont");
+        }
+        if (old is null || old.LayoutPriority != LayoutPriority)
+        {
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
+            changed.Add("layoutPriority");
+        }
+        if (old is null || old.FixedWidth != FixedWidth)
+        {
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
+            changed.Add("fixedWidth");
+        }
+        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
+        {
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
+            changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
+            changed.Add("doubleTapActionName");
+        }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
+            changed.Add("hiddenInCompactWidth");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTToolbarItemGroup)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTToolbarItemGroup)node).Modifiers = modifiers;
+        return true;
+    }
+
+}
+
+/// <summary>
+/// SwiftUI ToolbarSpacer (iOS/macOS 26+). Pass it to the Toolbar modifier. Sizing is flexible or
+/// fixed; placement is a SwiftUI ToolbarItemPlacement name.
+/// </summary>
+public sealed class ToolbarSpacer : Element
+{
+    public ToolbarSpacer(string key) : base(key) { }
+
+    public string Sizing { get; init; } = NextDefaults.ToolbarSpacerSizing;
+    public string Placement { get; init; } = NextDefaults.ToolbarSpacerPlacement;
+    public string AccessibilityText { get; init; } = NextDefaults.ToolbarSpacerAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ToolbarSpacerAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ToolbarSpacerAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ToolbarSpacerSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ToolbarSpacerAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ToolbarSpacerAnnouncementRequest;
+    public bool SystemFont { get; init; } = NextDefaults.ToolbarSpacerSystemFont;
+    public double LayoutPriority { get; init; } = NextDefaults.ToolbarSpacerLayoutPriority;
+    public bool FixedWidth { get; init; } = NextDefaults.ToolbarSpacerFixedWidth;
+    public bool RowBackgroundHidden { get; init; } = NextDefaults.ToolbarSpacerRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ToolbarSpacerDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ToolbarSpacerDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ToolbarSpacerHiddenInCompactWidth;
+    public System.Action<string>? DoubleTapped { get; init; }
+
+    internal override NXTNode CreateNode() => NXTFactory.ToolbarSpacer(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTToolbarSpacer)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((ToolbarSpacer)current.Element).DoubleTapped?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTToolbarSpacer)node;
+        var old = previous as ToolbarSpacer;
+        if (old is null || old.Sizing != Sizing)
+        {
+            var sentSizing = Sizing;
+            native.Sizing = sentSizing;
+            NextDiagnostics.CountSet(sentSizing);
+            changed.Add("sizing");
+        }
+        if (old is null || old.Placement != Placement)
+        {
+            var sentPlacement = Placement;
+            native.Placement = sentPlacement;
+            NextDiagnostics.CountSet(sentPlacement);
+            changed.Add("placement");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
+            changed.Add("announcementRequest");
+        }
+        if (old is null || old.SystemFont != SystemFont)
+        {
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
+            changed.Add("systemFont");
+        }
+        if (old is null || old.LayoutPriority != LayoutPriority)
+        {
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
+            changed.Add("layoutPriority");
+        }
+        if (old is null || old.FixedWidth != FixedWidth)
+        {
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
+            changed.Add("fixedWidth");
+        }
+        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
+        {
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
+            changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
+            changed.Add("doubleTapActionName");
+        }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
+            changed.Add("hiddenInCompactWidth");
+        }
+    }
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTToolbarSpacer)node).Modifiers = modifiers;
         return true;
     }
 

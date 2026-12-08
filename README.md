@@ -68,7 +68,8 @@ the native sheet background. A child `.Background(...)` is a different modifier.
 Use `.Transition(AnyTransition.Move(TransitionEdge.Bottom).Combined(AnyTransition.Opacity))`
 on app-owned conditional content and `.Animation(Animation.Linear(0.3), value)`
 on its container. The generic value adapter uses C# equality, not hash codes or
-string representations. Use immutable values. Pass a null animation to disable
+string representations. Use immutable values. SwiftUI calls `Equals` during its
+update; the comparison must be pure and must not throw. Pass a null animation to disable
 animation for that value. Animation values also support delay, speed, and repetition.
 
 `new LinearGradient(colors, UnitPoint.Leading, UnitPoint.Trailing)` converts to
@@ -83,6 +84,12 @@ generated `DatePicker` also exposes the underlying Unix-second values. Callbacks
 use the local UTC offset. Inverted bounds throw `ArgumentException`; nonfinite
 Unix-second values throw `ArgumentOutOfRangeException`. Double precision can
 round subsecond values.
+
+The `.Toolbar(...)` modifier accepts ordered `ToolbarItem`, `ToolbarItemGroup`,
+and `ToolbarSpacer` elements. For a keyboard accessory, set `Placement = "keyboard"`.
+Group children are views, so a `Spacer` can separate buttons inside a group.
+`ToolbarSpacer` is toolbar content, not a view, and requires iOS or macOS 26.
+The existing `Toolbar` container retains its item-only API.
 
 The 0.1.x bridge (`Microsoft.SwiftUI`, `native/MicrosoftSwiftUIShim`) is not on
 this branch. Its released packages stay as they are.

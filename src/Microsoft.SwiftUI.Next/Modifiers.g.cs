@@ -917,6 +917,16 @@ internal sealed record BackgroundLinearGradientModifier(global::Microsoft.SwiftU
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModBackgroundLinearGradient(Style.Spec, (nint)(int)IgnoresSafeAreaEdges);
 }
 
+internal sealed record ToolbarModifier(global::Microsoft.SwiftUI.Next.Elements.Element[] Items) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModToolbar(target.Slot());
+    internal override global::Microsoft.SwiftUI.Next.Elements.Element[] SlotElements => Items;
+
+    public bool Equals(ToolbarModifier? other) => other is not null && SameSlot(other.Items, Items);
+
+    public override int GetHashCode() => 0;
+}
+
 internal sealed record ShadowModifier(double Radius, global::Microsoft.SwiftUI.Next.Elements.Color? Color, double X, double Y) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModShadow(Radius, Color?.Spec ?? "", X, Y);
@@ -1529,6 +1539,20 @@ public static class ElementModifiers
     public static T Background<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.LinearGradient style, global::Microsoft.SwiftUI.Next.Elements.EdgeSet ignoresSafeAreaEdges = global::Microsoft.SwiftUI.Next.Elements.EdgeSet.All) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
         return (T)element.WithModifier(new BackgroundLinearGradientModifier(style, ignoresSafeAreaEdges));
+    }
+
+    /// <summary>
+    /// Adds ordered ToolbarItem, ToolbarItemGroup and ToolbarSpacer content. ToolbarSpacer requires iOS
+    /// or macOS 26. Group children are views, including Spacer, as in SwiftUI.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: toolbar&lt;Content&gt;(@ToolbarContentBuilder content: () -&gt; Content) -&gt; some
+    /// View where Content: ToolbarContent.
+    /// </remarks>
+    public static T Toolbar<T>(this T element, params global::Microsoft.SwiftUI.Next.Elements.Element[] content) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        return (T)element.WithModifier(new ToolbarModifier(content));
     }
 
     /// <summary>

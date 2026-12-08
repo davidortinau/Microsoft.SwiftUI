@@ -2610,6 +2610,126 @@ interface NXTToolbarItem
 
 [BaseType(typeof(NXTNode))]
 [DisableDefaultCtor]
+interface NXTToolbarItemGroup
+{
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
+    [Export("placement")]
+    string Placement { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
+
+    [Export("addChild:")]
+    bool AddChild(NXTNode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(NXTNode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
+interface NXTToolbarSpacer
+{
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
+    [Export("sizing")]
+    string Sizing { get; set; }
+
+    [Export("placement")]
+    string Placement { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
 interface NXTToolbar
 {
     [Export("modifiers", ArgumentSemantic.Copy)]
@@ -4210,6 +4330,12 @@ interface NXTFactory
     [Static, Export("toolbarItemWithKey:")]
     NXTToolbarItem ToolbarItem(string key);
 
+    [Static, Export("toolbarItemGroupWithKey:")]
+    NXTToolbarItemGroup ToolbarItemGroup(string key);
+
+    [Static, Export("toolbarSpacerWithKey:")]
+    NXTToolbarSpacer ToolbarSpacer(string key);
+
     [Static, Export("toolbarWithKey:")]
     NXTToolbar Toolbar(string key);
 
@@ -4341,6 +4467,9 @@ interface NXTFactory
 
     [Static, Export("modBackgroundLinearGradientWithStyle:ignoresSafeAreaEdges:")]
     NXTModifier ModBackgroundLinearGradient(string style, nint ignoresSafeAreaEdges);
+
+    [Static, Export("modToolbarWithItems:")]
+    NXTModifier ModToolbar(NXTNode[] items);
 
     [Static, Export("modShadowWithRadius:color:x:y:")]
     NXTModifier ModShadow(double radius, string color, double x, double y);

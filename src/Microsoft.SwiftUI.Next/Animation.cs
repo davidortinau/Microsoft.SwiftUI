@@ -72,7 +72,8 @@ public static class AnimationModifiers
 {
     /// <summary>
     /// SwiftUI animation(_:value:). Values use EqualityComparer&lt;TValue&gt;.Default, not hashes
-    /// or text. Use immutable values. Null animation disables animation for this value's changes.
+    /// or text. Use immutable values. Equality runs during the SwiftUI update; Equals must be pure
+    /// and must not throw. Null animation disables animation for this value's changes.
     /// </summary>
     public static TElement Animation<TElement, TValue>(this TElement element, Animation? animation, TValue value)
         where TElement : Element =>

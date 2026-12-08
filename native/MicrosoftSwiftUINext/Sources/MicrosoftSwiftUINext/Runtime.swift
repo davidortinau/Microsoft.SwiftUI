@@ -258,6 +258,38 @@ extension View {
     }
 }
 
+struct NextToolbarContent: ToolbarContent {
+    let items: [NXTNode]
+
+    init(items: [NXTNode]) {
+        precondition(items.allSatisfy { $0 is NXTToolbarItem || $0 is NXTToolbarItemGroup || $0 is NXTToolbarSpacer },
+                     "Toolbar content must be ToolbarItem, ToolbarItemGroup or ToolbarSpacer")
+        if items.contains(where: { $0 is NXTToolbarSpacer }) {
+            guard #available(iOS 26.0, macOS 26.0, *) else {
+                preconditionFailure("ToolbarSpacer requires iOS or macOS 26")
+            }
+        }
+        self.items = items
+    }
+
+    @ToolbarContentBuilder var body: some ToolbarContent {
+        ForEach(items, id: \.self) { node in
+            if let item = node as? NXTToolbarItem {
+                ToolbarItem(placement: nextToolbarPlacement(item.placement)) { nextRender(item) }
+            } else if let group = node as? NXTToolbarItemGroup {
+                ToolbarItemGroup(placement: nextToolbarPlacement(group.placement)) {
+                    ForEach(group.children, id: \.self) { nextRender($0) }
+                }
+            } else if let spacer = node as? NXTToolbarSpacer {
+                if #available(iOS 26.0, macOS 26.0, *) {
+                    ToolbarSpacer(spacer.sizing == "fixed" ? .fixed : .flexible,
+                                  placement: nextToolbarPlacement(spacer.placement))
+                }
+            }
+        }
+    }
+}
+
 func nextToolbarPlacement(_ name: String) -> ToolbarItemPlacement {
     switch name {
     case "primaryAction": return .primaryAction

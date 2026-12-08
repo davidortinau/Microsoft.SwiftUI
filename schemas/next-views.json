@@ -2146,6 +2146,24 @@
       ]
     },
     {
+      "name": "ToolbarItemGroup",
+      "doc": "SwiftUI ToolbarItemGroup. Pass it to the Toolbar modifier with its placement and child views.",
+      "properties": [
+        { "name": "placement", "type": "string", "default": "automatic" }
+      ],
+      "children": true,
+      "body": "EmptyView()"
+    },
+    {
+      "name": "ToolbarSpacer",
+      "doc": "SwiftUI ToolbarSpacer (iOS/macOS 26+). Pass it to the Toolbar modifier. Sizing is flexible or fixed; placement is a SwiftUI ToolbarItemPlacement name.",
+      "properties": [
+        { "name": "sizing", "type": "string", "default": "flexible" },
+        { "name": "placement", "type": "string", "default": "automatic" }
+      ],
+      "body": "EmptyView()"
+    },
+    {
       "name": "Toolbar",
       "children": true,
       "properties": [
@@ -4484,6 +4502,15 @@
         { "name": "ignoresSafeAreaEdges", "type": "EdgeSet", "default": "All" }
       ],
       "body": "content.background(style, ignoresSafeAreaEdges: ignoresSafeAreaEdges)"
+    },
+    {
+      "name": "toolbar",
+      "swift": "toolbar<Content>(@ToolbarContentBuilder content: () -> Content) -> some View where Content: ToolbarContent",
+      "doc": "Adds ordered ToolbarItem, ToolbarItemGroup and ToolbarSpacer content. ToolbarSpacer requires iOS or macOS 26. Group children are views, including Spacer, as in SwiftUI.",
+      "arguments": [
+        { "name": "items", "type": "content", "label": "content" }
+      ],
+      "body": "content.toolbar { NextToolbarContent(items: items) }"
     },
     {
       "name": "shadow",

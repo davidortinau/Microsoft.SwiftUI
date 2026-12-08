@@ -2781,6 +2781,113 @@ private struct NXTToolbarItemView: View {
     }
 }
 
+@objc(NXTToolbarItemGroup)
+@Observable
+public final class NXTToolbarItemGroup: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
+    @objc public var placement: String = "automatic"
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var systemFont: Bool = false
+    @objc public var layoutPriority: Double = 0.0
+    @objc public var fixedWidth: Bool = false
+    @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTToolbarItemGroupView: View {
+    let model: NXTToolbarItemGroup
+    var body: some View {
+        let _ = nextCountBody(model.key)
+        EmptyView()
+    }
+}
+
+@objc(NXTToolbarSpacer)
+@Observable
+public final class NXTToolbarSpacer: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
+    @objc public var sizing: String = "flexible"
+    @objc public var placement: String = "automatic"
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var systemFont: Bool = false
+    @objc public var layoutPriority: Double = 0.0
+    @objc public var fixedWidth: Bool = false
+    @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
+}
+
+private struct NXTToolbarSpacerView: View {
+    let model: NXTToolbarSpacer
+    var body: some View {
+        let _ = nextCountBody(model.key)
+        EmptyView()
+    }
+}
+
 @objc(NXTToolbar)
 @Observable
 public final class NXTToolbar: NXTNode, NextCommonModel, NXTModifiable {
@@ -4627,6 +4734,14 @@ public final class NXTFactory: NSObject {
     public static func toolbarItem(key: String) -> NXTToolbarItem {
         NXTToolbarItem(key: key)
     }
+    @objc(toolbarItemGroupWithKey:)
+    public static func toolbarItemGroup(key: String) -> NXTToolbarItemGroup {
+        NXTToolbarItemGroup(key: key)
+    }
+    @objc(toolbarSpacerWithKey:)
+    public static func toolbarSpacer(key: String) -> NXTToolbarSpacer {
+        NXTToolbarSpacer(key: key)
+    }
     @objc(toolbarWithKey:)
     public static func toolbar(key: String) -> NXTToolbar {
         NXTToolbar(key: key)
@@ -4751,6 +4866,8 @@ public final class NXTFactory: NSObject {
     public static func modAnimationValue(animation: String, value: NSObject) -> NXTModifier { NXTModAnimationValue(animation: animation, value: value) }
     @objc(modBackgroundLinearGradientWithStyle:ignoresSafeAreaEdges:)
     public static func modBackgroundLinearGradient(style: String, ignoresSafeAreaEdges: Int) -> NXTModifier { NXTModBackgroundLinearGradient(style: style, ignoresSafeAreaEdges: ignoresSafeAreaEdges) }
+    @objc(modToolbarWithItems:)
+    public static func modToolbar(items: [NXTNode]) -> NXTModifier { NXTModToolbar(items: items) }
     @objc(modShadowWithRadius:color:x:y:)
     public static func modShadow(radius: Double, color: String, x: Double, y: Double) -> NXTModifier { NXTModShadow(radius: radius, color: color, x: x, y: y) }
     @objc(modForegroundStyleWithStyle:)
@@ -4894,6 +5011,8 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTSheet: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSheetView(model: model).nextCommon(model))))
     case let model as NXTCover: return AnyView(NextModifierChain(model: model, content: AnyView(NXTCoverView(model: model).nextCommon(model))))
     case let model as NXTToolbarItem: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToolbarItemView(model: model).nextCommon(model))))
+    case let model as NXTToolbarItemGroup: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToolbarItemGroupView(model: model).nextCommon(model))))
+    case let model as NXTToolbarSpacer: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToolbarSpacerView(model: model).nextCommon(model))))
     case let model as NXTToolbar: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToolbarView(model: model).nextCommon(model))))
     case let model as NXTCircle: return AnyView(NextModifierChain(model: model, content: AnyView(NXTCircleView(model: model).nextCommon(model))))
     case let model as NXTVGrid: return AnyView(NextModifierChain(model: model, content: AnyView(NXTVGridView(model: model).nextCommon(model))))
@@ -5559,6 +5678,19 @@ final class NXTModBackgroundLinearGradient: NXTModifier {
         let style = nextModLinearGradient(self.style)
         let ignoresSafeAreaEdges = nextModEdges(self.ignoresSafeAreaEdges)
         return AnyView(content.background(style, ignoresSafeAreaEdges: ignoresSafeAreaEdges))
+    }
+}
+
+final class NXTModToolbar: NXTModifier {
+    let items: [NXTNode]
+    init(items: [NXTNode]) {
+        self.items = items
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let items = self.items
+        return AnyView(content.toolbar { NextToolbarContent(items: items) })
     }
 }
 
