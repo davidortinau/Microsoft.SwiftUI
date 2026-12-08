@@ -15,8 +15,6 @@ public static class Program
 #if __MACOS__
         if (G8SelfCheck.TryRun())
             return;
-        if (G1MacDriver.TryRun())
-            return;
         var screen = new SettingsScreen(store, embedded: false);
         screen.StartSelfCheck();
         NextApplication.Run(screen.Root);
