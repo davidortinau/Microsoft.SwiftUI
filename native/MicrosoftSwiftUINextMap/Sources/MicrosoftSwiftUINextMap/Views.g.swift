@@ -18,18 +18,21 @@ public final class NXTMapPin: NSObject {
 @objc(NXTMapCamera)
 @Observable
 public final class NXTMapCamera: NSObject {
-    @objc public var reason: String = ""
-    @objc public var latitude: Double = 0.0
-    @objc public var longitude: Double = 0.0
+    @objc public var centerCoordinate: CLLocationCoordinate2D = CLLocationCoordinate2D()
     @objc public var distance: Double = 0.0
     @objc public var heading: Double = 0.0
     @objc public var pitch: Double = 0.0
+}
+
+@objc(NXTMapCameraUpdateContext)
+@Observable
+public final class NXTMapCameraUpdateContext: NSObject {
+    @objc public var camera: NXTMapCamera = NXTMapCamera()
+    @objc public var region: MKCoordinateRegion = MKCoordinateRegion()
+    @objc public var rect: MKMapRect = MKMapRect()
+    @objc public var reason: String = ""
     @objc public var width: Double = 0.0
     @objc public var height: Double = 0.0
-    @objc public var regionLatitude: Double = 0.0
-    @objc public var regionLongitude: Double = 0.0
-    @objc public var regionLatitudeSpan: Double = 0.0
-    @objc public var regionLongitudeSpan: Double = 0.0
 }
 
 @objc(NXTMap)
@@ -69,9 +72,9 @@ public final class NXTMap: NXTNode, NextCommonModel, NXTModifiable, NXTRenderabl
     public func setPositionChanged(_ handler: @escaping (String) -> Void) {
         self.positionChanged = handler
     }
-    @ObservationIgnored public var cameraChanged: ((NXTMapCamera) -> Void)?
+    @ObservationIgnored public var cameraChanged: ((NXTMapCameraUpdateContext) -> Void)?
     @objc(setCameraChanged:)
-    public func setCameraChanged(_ handler: @escaping (NXTMapCamera) -> Void) {
+    public func setCameraChanged(_ handler: @escaping (NXTMapCameraUpdateContext) -> Void) {
         self.cameraChanged = handler
     }
     @ObservationIgnored public var doubleTapped: ((String) -> Void)?
@@ -88,7 +91,7 @@ public final class NXTMap: NXTNode, NextCommonModel, NXTModifiable, NXTRenderabl
 private struct NXTMapView: View {
     let model: NXTMap
     @State private var position: MapCameraPosition
-    @State private var lastCamera: NXTMapCamera?
+    @State private var lastUpdate: NXTMapCameraUpdateContext?
     init(model: NXTMap) {
         self.model = model
         _position = State(initialValue: Self.cameraPosition(for: model) ?? .region(Self.initialRegion(for: model)))
@@ -121,35 +124,36 @@ private struct NXTMapView: View {
             span: MKCoordinateSpan(latitudeDelta: model.latitudeSpan, longitudeDelta: model.longitudeSpan))
     }
     private func cameraChanged(_ context: MapCameraUpdateContext, size: CGSize) {
-        let camera = NXTMapCamera()
-        camera.latitude = context.camera.centerCoordinate.latitude
-        camera.longitude = context.camera.centerCoordinate.longitude
-        camera.distance = context.camera.distance
-        camera.heading = context.camera.heading
-        camera.pitch = context.camera.pitch
-        camera.width = size.width
-        camera.height = size.height
-        camera.regionLatitude = context.region.center.latitude
-        camera.regionLongitude = context.region.center.longitude
-        camera.regionLatitudeSpan = context.region.span.latitudeDelta
-        camera.regionLongitudeSpan = context.region.span.longitudeDelta
-        if let previous = lastCamera {
-            if abs(previous.width - camera.width) > 0.5 || abs(previous.height - camera.height) > 0.5 {
-                camera.reason = "layout"
+        let update = NXTMapCameraUpdateContext()
+        update.camera.centerCoordinate = context.camera.centerCoordinate
+        update.camera.distance = context.camera.distance
+        update.camera.heading = context.camera.heading
+        update.camera.pitch = context.camera.pitch
+        update.region = context.region
+        update.rect = context.rect
+        update.width = size.width
+        update.height = size.height
+        // Every SwiftUI callback is sent, as plain SwiftUI does (it sends 2 equal events at launch).
+        // The Next-only reason does not change when the camera is the same as in the previous event.
+        if let previous = lastUpdate {
+            let a = previous.camera, b = update.camera
+            let moved = abs(a.centerCoordinate.latitude - b.centerCoordinate.latitude) > 0.0000001
+                || abs(a.centerCoordinate.longitude - b.centerCoordinate.longitude) > 0.0000001
+                || abs(a.distance - b.distance) > max(0.01, a.distance * 0.000001)
+                || abs(a.heading - b.heading) > 0.00001
+                || abs(a.pitch - b.pitch) > 0.00001
+            if abs(previous.width - update.width) > 0.5 || abs(previous.height - update.height) > 0.5 {
+                update.reason = "layout"
+            } else if moved {
+                update.reason = position.positionedByUser ? "user" : "programmatic"
             } else {
-                let moved = abs(previous.latitude - camera.latitude) > 0.0000001
-                    || abs(previous.longitude - camera.longitude) > 0.0000001
-                    || abs(previous.distance - camera.distance) > max(0.01, previous.distance * 0.000001)
-                    || abs(previous.heading - camera.heading) > 0.00001
-                    || abs(previous.pitch - camera.pitch) > 0.00001
-                guard moved else { return }
-                camera.reason = position.positionedByUser ? "user" : "programmatic"
+                update.reason = previous.reason
             }
         } else {
-            camera.reason = "initial"
+            update.reason = "initial"
         }
-        lastCamera = camera
-        model.cameraChanged?(camera)
+        lastUpdate = update
+        model.cameraChanged?(update)
     }
     // MapKit hosts each Annotation's content apart from this body, and SwiftUI compares its inputs. The model is
     // a mutable class, so the pin takes its selection and title as values; otherwise a selection is not redrawn.
@@ -210,6 +214,8 @@ public final class NXTMapFactory: NSObject {
     public static func mapPin() -> NXTMapPin { NXTMapPin() }
     @objc(mapCamera)
     public static func mapCamera() -> NXTMapCamera { NXTMapCamera() }
+    @objc(mapCameraUpdateContext)
+    public static func mapCameraUpdateContext() -> NXTMapCameraUpdateContext { NXTMapCameraUpdateContext() }
     @objc(mapWithKey:)
     public static func map(key: String) -> NXTMap {
         NXTMap(key: key)

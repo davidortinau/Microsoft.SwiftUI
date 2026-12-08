@@ -226,6 +226,35 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn("Bytes = native.Bytes.ToArray(),", elements)
         self.assertIn("native.Bytes = NSData.FromArray(Bytes);", elements)
 
+    def test_records_can_hold_records_and_apple_value_types(self):
+        schema = {"version": 1, "records": [
+            {"name": "Cam", "properties": [{"name": "center", "type": "CLLocationCoordinate2D", "default": None}]},
+            {"name": "Context", "properties": [
+                {"name": "camera", "type": "Cam", "default": None},
+                {"name": "region", "type": "MKCoordinateRegion", "default": None},
+                {"name": "rect", "type": "MKMapRect", "default": None}]}],
+            "views": [{"name": "Globe2", "events": [{"name": "changed", "type": "Context"}], "body": "EmptyView()"}]}
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text()
+        binding = (self.root / "src/Microsoft.SwiftUI.Next/Native/ApiDefinition.g.cs").read_text()
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
+        self.assertIn("@objc public var camera: NXTCam = NXTCam()", swift)
+        self.assertIn("@objc public var rect: MKMapRect = MKMapRect()", swift)
+        self.assertIn('[Export("camera", ArgumentSemantic.Strong)]', binding)
+        self.assertIn("global::MapKit.MKCoordinateRegion Region { get; set; }", binding)
+        self.assertIn("public static global::CoreLocation.CLLocationCoordinate2D CamCenter => default;", elements)
+        # The nested record is managed with its container, so the event value converts as a whole.
+        self.assertIn("native.Camera = Camera.ToNative();", elements)
+        self.assertIn("Camera = Cam.FromNative(native.Camera),", elements)
+        self.assertIn("internal static Cam FromNative(NXTCam native)", elements)
+        # A record cannot hold itself, and value types and records are for records only.
+        schema["records"][0]["properties"].append({"name": "self", "type": "Cam", "default": None})
+        self.assertNotEqual(self.run_generator(schema).returncode, 0)
+        schema["records"][0]["properties"].pop()
+        schema["views"][0]["properties"] = [{"name": "rect", "type": "MKMapRect", "default": None}]
+        self.assertNotEqual(self.run_generator(schema).returncode, 0)
+
     def test_module_enums_and_event_records_reach_csharp_as_public_types(self):
         core = {"version": 1, "enums": [{"name": "Edge", "doc": "Edge.", "swiftType": "Edge.Set",
                                           "cases": [{"name": "top", "swift": ".top"}]}],
@@ -248,7 +277,8 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn("func nextEnumSpeed(_ value: String) -> Speed {", swift)
         self.assertNotIn("nextEnumEdge", swift)
         self.assertIn("public enum Speed", elements)
-        self.assertIn("internal static class NextModuleEnumSpecs", elements)
+        # The enum spec class is named for the module, so two modules cannot collide.
+        self.assertIn("internal static class NextGeoEnumSpecs", elements)
         self.assertNotIn("public enum Edge", elements)
         self.assertIn("native.Speed = sentSpeed;", elements)
         # The event gets the public record, not the native NXTSpot object.

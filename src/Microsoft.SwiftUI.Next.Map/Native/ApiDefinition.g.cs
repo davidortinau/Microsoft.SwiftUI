@@ -28,14 +28,8 @@ interface NXTMapPin
 [DisableDefaultCtor]
 interface NXTMapCamera
 {
-    [Export("reason")]
-    string Reason { get; set; }
-
-    [Export("latitude")]
-    double Latitude { get; set; }
-
-    [Export("longitude")]
-    double Longitude { get; set; }
+    [Export("centerCoordinate")]
+    global::CoreLocation.CLLocationCoordinate2D CenterCoordinate { get; set; }
 
     [Export("distance")]
     double Distance { get; set; }
@@ -46,23 +40,29 @@ interface NXTMapCamera
     [Export("pitch")]
     double Pitch { get; set; }
 
+}
+
+[BaseType(typeof(NSObject))]
+[DisableDefaultCtor]
+interface NXTMapCameraUpdateContext
+{
+    [Export("camera", ArgumentSemantic.Strong)]
+    NXTMapCamera Camera { get; set; }
+
+    [Export("region")]
+    global::MapKit.MKCoordinateRegion Region { get; set; }
+
+    [Export("rect")]
+    global::MapKit.MKMapRect Rect { get; set; }
+
+    [Export("reason")]
+    string Reason { get; set; }
+
     [Export("width")]
     double Width { get; set; }
 
     [Export("height")]
     double Height { get; set; }
-
-    [Export("regionLatitude")]
-    double RegionLatitude { get; set; }
-
-    [Export("regionLongitude")]
-    double RegionLongitude { get; set; }
-
-    [Export("regionLatitudeSpan")]
-    double RegionLatitudeSpan { get; set; }
-
-    [Export("regionLongitudeSpan")]
-    double RegionLongitudeSpan { get; set; }
 
 }
 
@@ -149,7 +149,7 @@ interface NXTMap
     void SetPositionChanged(Action<string> handler);
 
     [Export("setCameraChanged:")]
-    void SetCameraChanged(Action<NXTMapCamera> handler);
+    void SetCameraChanged(Action<NXTMapCameraUpdateContext> handler);
 
     [Export("setDoubleTapped:")]
     void SetDoubleTapped(Action<string> handler);
@@ -164,6 +164,9 @@ interface NXTMapFactory
 
     [Static, Export("mapCamera")]
     NXTMapCamera MapCamera();
+
+    [Static, Export("mapCameraUpdateContext")]
+    NXTMapCameraUpdateContext MapCameraUpdateContext();
 
     [Static, Export("mapWithKey:")]
     NXTMap Map(string key);

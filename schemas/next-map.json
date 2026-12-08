@@ -56,78 +56,73 @@
     },
     {
       "name": "MapCamera",
+      "doc": "MapKit for SwiftUI MapCamera.",
       "properties": [
         {
-          "name": "reason",
-          "type": "string",
-          "default": "",
-          "doc": "Not in SwiftUI: why the camera changed (\"initial\", \"layout\", \"user\" or \"programmatic\")."
-        },
-        {
-          "name": "latitude",
-          "type": "double",
-          "default": 0.0,
-          "doc": "MapCameraUpdateContext.camera.centerCoordinate.latitude."
-        },
-        {
-          "name": "longitude",
-          "type": "double",
-          "default": 0.0,
-          "doc": "MapCameraUpdateContext.camera.centerCoordinate.longitude."
+          "name": "centerCoordinate",
+          "type": "CLLocationCoordinate2D",
+          "default": null,
+          "doc": "MapCamera.centerCoordinate: the point that the camera looks at."
         },
         {
           "name": "distance",
           "type": "double",
           "default": 0.0,
-          "doc": "MapCameraUpdateContext.camera.distance in meters."
+          "doc": "MapCamera.distance: the distance from the center coordinate, in meters."
         },
         {
           "name": "heading",
           "type": "double",
           "default": 0.0,
-          "doc": "MapCameraUpdateContext.camera.heading in degrees."
+          "doc": "MapCamera.heading in degrees."
         },
         {
           "name": "pitch",
           "type": "double",
           "default": 0.0,
-          "doc": "MapCameraUpdateContext.camera.pitch in degrees."
+          "doc": "MapCamera.pitch in degrees."
+        }
+      ]
+    },
+    {
+      "name": "MapCameraUpdateContext",
+      "doc": "MapKit for SwiftUI MapCameraUpdateContext: the value that onMapCameraChange gives.",
+      "properties": [
+        {
+          "name": "camera",
+          "type": "MapCamera",
+          "default": null,
+          "doc": "MapCameraUpdateContext.camera."
+        },
+        {
+          "name": "region",
+          "type": "MKCoordinateRegion",
+          "default": null,
+          "doc": "MapCameraUpdateContext.region: the visible region."
+        },
+        {
+          "name": "rect",
+          "type": "MKMapRect",
+          "default": null,
+          "doc": "MapCameraUpdateContext.rect: the visible map rect."
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "default": "",
+          "doc": "Not in SwiftUI (Next only): why the camera changed (\"initial\", \"layout\", \"user\" or \"programmatic\"). An event with the same camera as the previous event keeps the previous reason."
         },
         {
           "name": "width",
           "type": "double",
           "default": 0.0,
-          "doc": "The width of the map view in points."
+          "doc": "Not in SwiftUI (Next only): the width of the map view in points."
         },
         {
           "name": "height",
           "type": "double",
           "default": 0.0,
-          "doc": "The height of the map view in points."
-        },
-        {
-          "name": "regionLatitude",
-          "type": "double",
-          "default": 0.0,
-          "doc": "MapCameraUpdateContext.region.center.latitude: the center of the visible region."
-        },
-        {
-          "name": "regionLongitude",
-          "type": "double",
-          "default": 0.0,
-          "doc": "MapCameraUpdateContext.region.center.longitude."
-        },
-        {
-          "name": "regionLatitudeSpan",
-          "type": "double",
-          "default": 0.0,
-          "doc": "MapCameraUpdateContext.region.span.latitudeDelta: the height of the visible region in degrees."
-        },
-        {
-          "name": "regionLongitudeSpan",
-          "type": "double",
-          "default": 0.0,
-          "doc": "MapCameraUpdateContext.region.span.longitudeDelta: the width of the visible region in degrees."
+          "doc": "Not in SwiftUI (Next only): the height of the map view in points."
         }
       ]
     }
@@ -205,12 +200,12 @@
         },
         {
           "name": "cameraChanged",
-          "type": "MapCamera"
+          "type": "MapCameraUpdateContext"
         }
       ],
       "members": [
         "@State private var position: MapCameraPosition",
-        "@State private var lastCamera: NXTMapCamera?",
+        "@State private var lastUpdate: NXTMapCameraUpdateContext?",
         "init(model: NXTMap) {",
         "    self.model = model",
         "    _position = State(initialValue: Self.cameraPosition(for: model) ?? .region(Self.initialRegion(for: model)))",
@@ -243,35 +238,36 @@
         "        span: MKCoordinateSpan(latitudeDelta: model.latitudeSpan, longitudeDelta: model.longitudeSpan))",
         "}",
         "private func cameraChanged(_ context: MapCameraUpdateContext, size: CGSize) {",
-        "    let camera = NXTMapCamera()",
-        "    camera.latitude = context.camera.centerCoordinate.latitude",
-        "    camera.longitude = context.camera.centerCoordinate.longitude",
-        "    camera.distance = context.camera.distance",
-        "    camera.heading = context.camera.heading",
-        "    camera.pitch = context.camera.pitch",
-        "    camera.width = size.width",
-        "    camera.height = size.height",
-        "    camera.regionLatitude = context.region.center.latitude",
-        "    camera.regionLongitude = context.region.center.longitude",
-        "    camera.regionLatitudeSpan = context.region.span.latitudeDelta",
-        "    camera.regionLongitudeSpan = context.region.span.longitudeDelta",
-        "    if let previous = lastCamera {",
-        "        if abs(previous.width - camera.width) > 0.5 || abs(previous.height - camera.height) > 0.5 {",
-        "            camera.reason = \"layout\"",
+        "    let update = NXTMapCameraUpdateContext()",
+        "    update.camera.centerCoordinate = context.camera.centerCoordinate",
+        "    update.camera.distance = context.camera.distance",
+        "    update.camera.heading = context.camera.heading",
+        "    update.camera.pitch = context.camera.pitch",
+        "    update.region = context.region",
+        "    update.rect = context.rect",
+        "    update.width = size.width",
+        "    update.height = size.height",
+        "    // Every SwiftUI callback is sent, as plain SwiftUI does (it sends 2 equal events at launch).",
+        "    // The Next-only reason does not change when the camera is the same as in the previous event.",
+        "    if let previous = lastUpdate {",
+        "        let a = previous.camera, b = update.camera",
+        "        let moved = abs(a.centerCoordinate.latitude - b.centerCoordinate.latitude) > 0.0000001",
+        "            || abs(a.centerCoordinate.longitude - b.centerCoordinate.longitude) > 0.0000001",
+        "            || abs(a.distance - b.distance) > max(0.01, a.distance * 0.000001)",
+        "            || abs(a.heading - b.heading) > 0.00001",
+        "            || abs(a.pitch - b.pitch) > 0.00001",
+        "        if abs(previous.width - update.width) > 0.5 || abs(previous.height - update.height) > 0.5 {",
+        "            update.reason = \"layout\"",
+        "        } else if moved {",
+        "            update.reason = position.positionedByUser ? \"user\" : \"programmatic\"",
         "        } else {",
-        "            let moved = abs(previous.latitude - camera.latitude) > 0.0000001",
-        "                || abs(previous.longitude - camera.longitude) > 0.0000001",
-        "                || abs(previous.distance - camera.distance) > max(0.01, previous.distance * 0.000001)",
-        "                || abs(previous.heading - camera.heading) > 0.00001",
-        "                || abs(previous.pitch - camera.pitch) > 0.00001",
-        "            guard moved else { return }",
-        "            camera.reason = position.positionedByUser ? \"user\" : \"programmatic\"",
+        "            update.reason = previous.reason",
         "        }",
         "    } else {",
-        "        camera.reason = \"initial\"",
+        "        update.reason = \"initial\"",
         "    }",
-        "    lastCamera = camera",
-        "    model.cameraChanged?(camera)",
+        "    lastUpdate = update",
+        "    model.cameraChanged?(update)",
         "}",
         "// MapKit hosts each Annotation's content apart from this body, and SwiftUI compares its inputs. The model is",
         "// a mutable class, so the pin takes its selection and title as values; otherwise a selection is not redrawn.",

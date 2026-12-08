@@ -231,6 +231,8 @@ final class MapTests: XCTestCase {
             return delta
         }
 
+        // Plain SwiftUI sends 2 equal events at first layout (review-e2bbeba L3 probe).
+        XCTAssertEqual(settledEvents(), 2, camera.label)
         let onEnd = slowPan("11-pan-on-end")
         XCTAssertEqual(onEnd, 1, camera.label)
         frequency.tap()

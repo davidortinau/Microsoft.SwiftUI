@@ -18,6 +18,13 @@ OUTPUTS = {
     "modifiers": "src/Microsoft.SwiftUI.Next/Modifiers.g.cs",
 }
 PRIMITIVES = {"string": ("String", "string"), "double": ("Double", "double"), "bool": ("Bool", "bool"), "data": ("Data", "NSData")}
+# Apple value types that a record property can have (the same type as the SwiftUI API). Each is an Objective-C
+# struct, so it crosses the binding as a value: (Swift type, C# type). The default is the zero value.
+STRUCTS = {
+    "CLLocationCoordinate2D": ("CLLocationCoordinate2D", "global::CoreLocation.CLLocationCoordinate2D"),
+    "MKCoordinateRegion": ("MKCoordinateRegion", "global::MapKit.MKCoordinateRegion"),
+    "MKMapRect": ("MKMapRect", "global::MapKit.MKMapRect"),
+}
 
 
 
@@ -156,7 +163,11 @@ def load_schema(path):
                      or kind == "bool" and isinstance(default, bool)
                      or kind == "data" and default is None and (view not in records or view.get("managed"))
                      or isinstance(kind, str) and kind.endswith("[]")
-                     and kind[:-2] in record_names and default == [])
+                     and kind[:-2] in record_names and default == []
+                     # A record can hold another record (for example MapCameraUpdateContext.camera) or an Apple
+                     # value type. The default is a new record or the zero value.
+                     or view in records and default is None
+                     and (kind in STRUCTS or kind in record_names and kind != name))
             if not valid:
                 raise ValueError(f"{name}.{prop_name} has an invalid type or default")
     # Each view also makes a Swift struct NXT<name>View, so a view named <name>View would collide with it.
@@ -222,6 +233,8 @@ def expand_property_groups(schema):
 def type_name(kind, language):
     if kind in PRIMITIVES:
         return PRIMITIVES[kind][0 if language == "swift" else 1]
+    if kind in STRUCTS:
+        return STRUCTS[kind][0 if language == "swift" else 1]
     if kind.endswith("[]"):
         element = "NXT" + kind[:-2]
         return f"[{element}]" if language == "swift" else element + "[]"
@@ -267,6 +280,7 @@ def swift_source(views, records, enum_map=None, modifiers=None, module=None):
         for prop in view.get("properties", []):
             default = (swift_string(prop["default"]) if prop["type"] == "string"
                        else "Data()" if prop["type"] == "data" else ".nan" if prop.get("nullable")
+                       else f'{type_name(prop["type"], "swift")}()' if prop.get("default", 0) is None
                        else json.dumps(prop["default"]))
             lines.append(f'    @objc public var {prop["name"]}: {type_name(prop["type"], "swift")} = {default}')
         for event in view.get("events", []):
@@ -459,6 +473,7 @@ def binding_source(views, records, modifiers=None, module=None):
             "",
         ]
     factory = module["factory"] if module else "NXTFactory"
+    record_names = {record["name"] for record in records}
     for view in records + views:
         name = view["name"]
         base = "NSObject" if view in records else "NXTNode"
@@ -470,7 +485,8 @@ def binding_source(views, records, modifiers=None, module=None):
             lines += ['    [Export("modifiers", ArgumentSemantic.Copy)]', "    NXTModifier[] Modifiers { get; set; }", ""]
         for prop in view.get("properties", []):
             prop_name = prop["name"]
-            lines += [f'    [Export("{prop_name}")]', f'    {type_name(prop["type"], "csharp")} {prop_name[0].upper() + prop_name[1:]} {{ get; set; }}', ""]
+            semantic = ", ArgumentSemantic.Strong" if prop["type"] in record_names else ""
+            lines += [f'    [Export("{prop_name}"{semantic})]', f'    {type_name(prop["type"], "csharp")} {prop_name[0].upper() + prop_name[1:]} {{ get; set; }}', ""]
         for event in view.get("events", []):
             setter = event["name"][0].upper() + event["name"][1:]
             lines += [
@@ -597,6 +613,10 @@ def pascal(name):
 
 
 def csharp_default(prop):
+    if prop["type"] in STRUCTS:
+        return "default"
+    if prop.get("default", 0) is None and prop["type"] not in PRIMITIVES:
+        return "new()"
     if "enum" in prop:
         return f'{prop["enum"]}.{pascal(prop["default"])}'
     if prop.get("nullable"):
@@ -622,7 +642,14 @@ def element_type(kind):
         return "byte[]"
     if kind in PRIMITIVES:
         return PRIMITIVES[kind][1]
-    return kind[:-2] + "[]"
+    if kind in STRUCTS:
+        return STRUCTS[kind][1]
+    return kind[:-2] + "[]" if kind.endswith("[]") else kind
+
+
+def module_enum_specs(module):
+    prefix = module["defaults"].removesuffix("Defaults")
+    return prefix + "EnumSpecs"
 
 
 def elements_source(views, records, module=None, enum_map=None):
@@ -651,25 +678,44 @@ def elements_source(views, records, module=None, enum_map=None):
             lines.append(f'    public static {element_type(prop)} {view["name"]}{pascal(prop["name"])} => {csharp_default(prop)};')
     lines += ["}", ""]
     if enum_map:
-        lines += enum_source(enum_map, "NextModuleEnumSpecs")
+        # One name per module (NextMapDefaults -> NextMapEnumSpecs), so two modules cannot collide.
+        lines += enum_source(enum_map, module_enum_specs(module))
     # A record that is an event type reaches the handler as this C# record, never as the native object.
     event_types = {event["type"] for view in views for event in view.get("events", [])}
     managed = {record["name"] for record in records if record.get("managed") or record["name"] in event_types}
+    # A record inside a managed record is managed too: FromNative converts the whole value.
+    record_by_name = {record["name"]: record for record in records}
+    pending = list(managed)
+    while pending:
+        for prop in record_by_name[pending.pop()].get("properties", []):
+            if prop["type"] in record_by_name and prop["type"] not in managed:
+                managed.add(prop["type"])
+                pending.append(prop["type"])
+    def to_native(prop):
+        member = pascal(prop["name"])
+        if prop["type"] == "data":
+            return f"NSData.FromArray({member})"
+        return f"{member}.ToNative()" if prop["type"] in record_by_name else member
+    def from_native(prop):
+        member = pascal(prop["name"])
+        if prop["type"] == "data":
+            return f"native.{member}.ToArray()"
+        return f"{prop['type']}.FromNative(native.{member})" if prop["type"] in record_by_name else f"native.{member}"
     for record in records:
         name = record["name"]
+        if record.get("doc"):
+            lines += ["/// <summary>"] + wrap_doc(record["doc"], "") + ["/// </summary>"]
         lines += [f"public sealed record {name}", "{"]
         for prop in record.get("properties", []):
             lines += doc_comment(prop)
             lines.append(f'    public {element_type(prop["type"])} {pascal(prop["name"])} {{ get; init; }} = {defaults}.{name}{pascal(prop["name"])};')
         lines += ["", f"    internal NXT{name} ToNative()", "    {", f"        var native = {factory}.{name}();"]
-        lines += [f'        native.{pascal(prop["name"])} = NSData.FromArray({pascal(prop["name"])});' if prop["type"] == "data"
-                  else f'        native.{pascal(prop["name"])} = {pascal(prop["name"])};' for prop in record.get("properties", [])]
+        lines += [f'        native.{pascal(prop["name"])} = {to_native(prop)};' for prop in record.get("properties", [])]
         lines += ["        return native;", "    }"]
         if name in managed:
             # A managed record reaches event handlers as this C# record, not as the native object.
             lines += ["", f"    internal static {name} FromNative(NXT{name} native) => new()", "    {"]
-            lines += [f'        {pascal(prop["name"])} = native.{pascal(prop["name"])}.ToArray(),' if prop["type"] == "data"
-                      else f'        {pascal(prop["name"])} = native.{pascal(prop["name"])},' for prop in record.get("properties", [])]
+            lines += [f'        {pascal(prop["name"])} = {from_native(prop)},' for prop in record.get("properties", [])]
             lines += ["    };"]
         lines += ["}", ""]
     for view in views:

@@ -70,11 +70,14 @@ internal sealed class ShopMapScreen : Component
         Console.WriteLine($"MAP_PIN id={id} selected={_selectedId} events={_tapCount} main={Foundation.NSThread.IsMain}");
     }
 
-    private void OnCameraChanged(MapCamera camera)
+    private void OnCameraChanged(MapCameraUpdateContext context)
     {
         _cameraCount++;
-        _cameraReason = camera.Reason;
+        _cameraReason = context.Reason;
+        var camera = context.Camera;
+        var region = context.Region;
+        var rect = context.Rect;
         Console.WriteLine(FormattableString.Invariant(
-            $"MAP_CAMERA reason={camera.Reason} events={_cameraCount} lat={camera.Latitude:F7} lon={camera.Longitude:F7} distance={camera.Distance:F2} heading={camera.Heading:F3} pitch={camera.Pitch:F3} size={camera.Width}x{camera.Height} region={camera.RegionLatitude:F7},{camera.RegionLongitude:F7} span={camera.RegionLatitudeSpan:F7}x{camera.RegionLongitudeSpan:F7} frequency={(_continuous ? "continuous" : "onEnd")}"));
+            $"MAP_CAMERA reason={context.Reason} events={_cameraCount} lat={camera.CenterCoordinate.Latitude:F7} lon={camera.CenterCoordinate.Longitude:F7} distance={camera.Distance:F2} heading={camera.Heading:F3} pitch={camera.Pitch:F3} size={context.Width}x{context.Height} region={region.Center.Latitude:F7},{region.Center.Longitude:F7} span={region.Span.LatitudeDelta:F7}x{region.Span.LongitudeDelta:F7} rect={rect.Origin.X:F1},{rect.Origin.Y:F1},{rect.Size.Width:F1}x{rect.Size.Height:F1} frequency={(_continuous ? "continuous" : "onEnd")}"));
     }
 }
