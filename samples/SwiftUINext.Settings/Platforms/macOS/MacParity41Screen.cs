@@ -55,7 +55,7 @@ internal sealed class MacParity41Screen : Component
     // Diagnostic only: why the first view is still alive (native retain count and where it is).
     internal string DescribeFirst() =>
         _first.TryGetTarget(out var v)
-            ? $"retain={v.RetainCount} superview={v.Superview?.Class.Name ?? "null"} inWindow={v.Window is not null}"
+            ? $"handle=0x{v.Handle.Handle:x} retain={v.RetainCount} superview={v.Superview?.Class.Name ?? "null"} inWindow={v.Window is not null}"
             : "released";
 
     internal void Grow() { _fixed!.Size = new CGSize(160, 50); _hug.Size = new CGSize(160, 50); }

@@ -43,7 +43,13 @@ internal static class G8SelfCheck
             });
         if (screen == "p41")
         {
-            var p41 = new MacParity41Screen();
+            // SWIFTUINEXT_G8_POOL=1: make the screen (and its NSViews) in a drained autorelease pool.
+            // Main runs before the app run loop, so its outer pool never drains (G8a retainer diagnosis).
+            MacParity41Screen p41;
+            if (Environment.GetEnvironmentVariable("SWIFTUINEXT_G8_POOL") == "1")
+                using (new NSAutoreleasePool()) p41 = new MacParity41Screen();
+            else
+                p41 = new MacParity41Screen();
             Steps41(p41);
             Microsoft.SwiftUI.Next.NextApplication.Run(p41.Root);
             GC.KeepAlive(p41);
@@ -161,6 +167,8 @@ internal static class G8SelfCheck
     private static void Finish()
     {
         Console.WriteLine($"NEXT_G8 result={(s_failures == 0 ? "PASS" : "FAIL")} failures={s_failures}");
+        // SWIFTUINEXT_G8_HOLD=1 keeps the app alive for leaks/lldb inspection (G8a retainer diagnosis).
+        if (Environment.GetEnvironmentVariable("SWIFTUINEXT_G8_HOLD") == "1") { Console.WriteLine("NEXT_G8 hold"); return; }
         NSApplication.SharedApplication.Terminate(null);
     }
 
@@ -261,8 +269,12 @@ internal static class G8SelfCheck
         return false;
     }
 
+    // SWIFTUINEXT_G8_TIMESCALE stretches the step timers for slow runs (for example under an lldb retain trace).
+    private static readonly double TimeScale =
+        double.TryParse(Environment.GetEnvironmentVariable("SWIFTUINEXT_G8_TIMESCALE"), System.Globalization.CultureInfo.InvariantCulture, out var k) && k > 0 ? k : 1;
+
     private static void After(double seconds, Action action) =>
-        DispatchQueue.MainQueue.DispatchAfter(new DispatchTime(DispatchTime.Now, TimeSpan.FromSeconds(seconds)), action);
+        DispatchQueue.MainQueue.DispatchAfter(new DispatchTime(DispatchTime.Now, TimeSpan.FromSeconds(seconds * TimeScale)), action);
 
     private static void Capture(string name)
     {
