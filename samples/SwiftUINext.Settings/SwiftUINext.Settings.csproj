@@ -19,12 +19,14 @@
   <!-- G8a: without a RID, a macOS Release build is universal. The SDK signs only the merged app; the
        inner osx-arm64/osx-x64 apps are unsigned intermediates (Xamarin.Shared.Sdk.targets: the inner
        multi-RID build has no Codesign step), and the OS kills them with SIGKILL (cs_invalid_page).
-       A single-RID build runs Codesign, so bin/<Configuration>/net11.0-macos/osx-arm64 is a signed app
-       in Debug and Release. For a universal build, set RuntimeIdentifiers in this file (a global
+       A single-RID build runs Codesign, so bin/<Configuration>/net11.0-macos/<rid> is a signed app
+       in Debug and Release. The default RID is the host .NET SDK RID (NETCoreSdkRuntimeIdentifier,
+       osx-arm64 on Apple silicon, osx-x64 on Intel), so the app runs on the build host. For a universal build, set RuntimeIdentifiers in this file (a global
        -p:RuntimeIdentifiers also reaches the referenced iOS projects and fails with NETSDK1083).
        After a RID change, delete obj/ too: stale codesign stamps in obj/ make the SDK skip the dylibs. -->
   <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-macos' And '$(RuntimeIdentifier)' == '' And '$(RuntimeIdentifiers)' == ''">
-    <RuntimeIdentifier>osx-arm64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(NETCoreSdkRuntimeIdentifier)' == 'osx-x64'">osx-x64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">osx-arm64</RuntimeIdentifier>
   </PropertyGroup>
   <ItemGroup>
     <None Remove="Platforms/**" />

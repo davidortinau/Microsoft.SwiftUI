@@ -56,13 +56,12 @@ NextApplication.Run(() => new MyScreen());
 mounts the component inside an autorelease pool that drains before the app run
 loop starts, so native views made at startup are released normally. AppKit drains
 an autorelease pool only once per event-loop iteration, and `Main` runs before the
-first iteration. A plain SwiftUI `@main App` makes its views inside the run loop.
-Do not make the component in `Main` and pass `component.Root` to `Run`: the
+first iteration. Do not make the component in `Main` and pass `component.Root` to `Run`: the
 references autoreleased in `Main` are never drained. The reconciler keeps
 the native node of each keyed element and updates only changed properties.
 
 On macOS, build one RID per app (`-r osx-arm64`, or set `RuntimeIdentifier` in the
-project, as the sample does). In a universal Release build the SDK signs only the
+project; the sample uses the RID of the host .NET SDK, `osx-arm64` or `osx-x64`). In a universal Release build the SDK signs only the
 merged app. The per-RID apps under `osx-arm64/` and `osx-x64/` are unsigned
 intermediates, and the OS stops them with SIGKILL.
 
