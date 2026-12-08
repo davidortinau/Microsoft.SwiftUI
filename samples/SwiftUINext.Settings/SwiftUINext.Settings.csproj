@@ -29,7 +29,7 @@
   <PropertyGroup>
     <NextSampleExtension>$(MSBuildProjectDirectory)/../../.build/swiftui-next/NextSampleExtension.xcframework</NextSampleExtension>
   </PropertyGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-ios' And Exists('$(NextSampleExtension)/Info.plist')">
+  <ItemGroup Condition="('$(TargetFramework)' == 'net11.0-ios' Or '$(TargetFramework)' == 'net11.0-macos') And Exists('$(NextSampleExtension)/Info.plist')">
     <NativeReference Include="$(NextSampleExtension)">
       <Kind>Framework</Kind>
       <Frameworks>SwiftUI</Frameworks>
