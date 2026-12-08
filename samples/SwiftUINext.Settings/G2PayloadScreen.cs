@@ -21,7 +21,8 @@ internal sealed class G2PayloadScreen : Component
 
     private readonly bool _exitWhenDone;
     private readonly bool _inflate = System.Environment.GetEnvironmentVariable("SWIFTUINEXT_G2_INFLATE") == "1"
-        || System.Environment.GetCommandLineArgs().Contains("-G2Inflate");
+        // Environment.GetCommandLineArgs does not get the iOS launch arguments; NSProcessInfo does.
+        || Foundation.NSProcessInfo.ProcessInfo.Arguments.Contains("-G2Inflate");
     private readonly List<string> _tags = ["swift", "csharp", "maui"];
     private readonly List<string> _failures = [];
     private readonly Dictionary<string, string> _checks = Steps.ToDictionary(step => step, _ => "running");
