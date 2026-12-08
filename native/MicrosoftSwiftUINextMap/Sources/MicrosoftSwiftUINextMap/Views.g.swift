@@ -26,6 +26,10 @@ public final class NXTMapCamera: NSObject {
     @objc public var pitch: Double = 0.0
     @objc public var width: Double = 0.0
     @objc public var height: Double = 0.0
+    @objc public var regionLatitude: Double = 0.0
+    @objc public var regionLongitude: Double = 0.0
+    @objc public var regionLatitudeSpan: Double = 0.0
+    @objc public var regionLongitudeSpan: Double = 0.0
 }
 
 @objc(NXTMap)
@@ -40,6 +44,7 @@ public final class NXTMap: NXTNode, NextCommonModel, NXTModifiable, NXTRenderabl
     @objc public var centerLongitude: Double = 0.0
     @objc public var latitudeSpan: Double = 1.0
     @objc public var longitudeSpan: Double = 1.0
+    @objc public var cameraChangeFrequency: String = "onEnd"
     @objc public var height: Double = 320.0
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
@@ -115,7 +120,7 @@ private struct NXTMapView: View {
             latitude: model.centerLatitude, longitude: model.centerLongitude),
             span: MKCoordinateSpan(latitudeDelta: model.latitudeSpan, longitudeDelta: model.longitudeSpan))
     }
-    private func cameraEnded(_ context: MapCameraUpdateContext, size: CGSize) {
+    private func cameraChanged(_ context: MapCameraUpdateContext, size: CGSize) {
         let camera = NXTMapCamera()
         camera.latitude = context.camera.centerCoordinate.latitude
         camera.longitude = context.camera.centerCoordinate.longitude
@@ -124,6 +129,10 @@ private struct NXTMapView: View {
         camera.pitch = context.camera.pitch
         camera.width = size.width
         camera.height = size.height
+        camera.regionLatitude = context.region.center.latitude
+        camera.regionLongitude = context.region.center.longitude
+        camera.regionLatitudeSpan = context.region.span.latitudeDelta
+        camera.regionLongitudeSpan = context.region.span.longitudeDelta
         if let previous = lastCamera {
             if abs(previous.width - camera.width) > 0.5 || abs(previous.height - camera.height) > 0.5 {
                 camera.reason = "layout"
@@ -179,8 +188,8 @@ private struct NXTMapView: View {
                 .mapStyle(.standard(pointsOfInterest: .excludingAll))
                 .accessibilityIdentifier(model.key)
                 .onTapGesture { model.pinTapped?("") }
-                .onMapCameraChange(frequency: .onEnd) { context in
-                    cameraEnded(context, size: geometry.size)
+                .onMapCameraChange(frequency: nextEnumMapCameraUpdateFrequency(model.cameraChangeFrequency)) { context in
+                    cameraChanged(context, size: geometry.size)
                 }
                 .clipped()
                 .onChange(of: model.pins) {
@@ -204,5 +213,15 @@ public final class NXTMapFactory: NSObject {
     @objc(mapWithKey:)
     public static func map(key: String) -> NXTMap {
         NXTMap(key: key)
+    }
+}
+
+// MARK: SwiftUI enumerations and modifiers (schema "enums" and "modifiers")
+
+func nextEnumMapCameraUpdateFrequency(_ value: String) -> MapCameraUpdateFrequency {
+    switch value {
+    case "onEnd": return .onEnd
+    case "continuous": return .continuous
+    default: return .onEnd
     }
 }

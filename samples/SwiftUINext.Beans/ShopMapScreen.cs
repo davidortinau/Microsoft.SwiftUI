@@ -14,6 +14,7 @@ internal sealed class ShopMapScreen : Component
     private int _resetCount;
     private bool _separated;
     private bool _small;
+    private bool _continuous;
     private string _cameraReason = "waiting";
 
     protected override Element Body()
@@ -36,6 +37,7 @@ internal sealed class ShopMapScreen : Component
                     LongitudeSpan = 0.12,
                     Height = _small ? 240 : NextMapDefaults.MapHeight,
                     PinTapped = id => OnPinTapped(pins, id),
+                    CameraChangeFrequency = _continuous ? MapCameraUpdateFrequency.Continuous : MapCameraUpdateFrequency.OnEnd,
                     CameraChanged = OnCameraChanged,
                 },
                 new Text("shops.selection") { Value = $"Selection: {title}; events: {_tapCount}" },
@@ -43,6 +45,7 @@ internal sealed class ShopMapScreen : Component
                 Button("shops.reset", "Reset camera", () => _resetCount++),
                 Button("shops.separate", "Separate / overlap pins", () => _separated = !_separated),
                 Button("shops.resize", "Change map height", () => _small = !_small),
+                Button("shops.frequency", _continuous ? "Camera events: continuous" : "Camera events: on end", () => _continuous = !_continuous),
                 new Text("shops.help") { Value = "Tap a pin twice to clear. Tap the map to clear. The last pin is on top at an overlap." }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
             ],
         }.NavigationTitle("Shop map");
@@ -67,11 +70,11 @@ internal sealed class ShopMapScreen : Component
         Console.WriteLine($"MAP_PIN id={id} selected={_selectedId} events={_tapCount} main={Foundation.NSThread.IsMain}");
     }
 
-    private void OnCameraChanged(NXTMapCamera camera)
+    private void OnCameraChanged(MapCamera camera)
     {
         _cameraCount++;
         _cameraReason = camera.Reason;
         Console.WriteLine(FormattableString.Invariant(
-            $"MAP_CAMERA reason={camera.Reason} events={_cameraCount} lat={camera.Latitude:F7} lon={camera.Longitude:F7} distance={camera.Distance:F2} heading={camera.Heading:F3} pitch={camera.Pitch:F3} size={camera.Width}x{camera.Height}"));
+            $"MAP_CAMERA reason={camera.Reason} events={_cameraCount} lat={camera.Latitude:F7} lon={camera.Longitude:F7} distance={camera.Distance:F2} heading={camera.Heading:F3} pitch={camera.Pitch:F3} size={camera.Width}x{camera.Height} region={camera.RegionLatitude:F7},{camera.RegionLongitude:F7} span={camera.RegionLatitudeSpan:F7}x{camera.RegionLongitudeSpan:F7} frequency={(_continuous ? "continuous" : "onEnd")}"));
     }
 }

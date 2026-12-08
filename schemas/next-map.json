@@ -11,6 +11,23 @@
       "elements": "src/Microsoft.SwiftUI.Next.Map/Elements.g.cs"
     }
   },
+  "enums": [
+    {
+      "name": "MapCameraUpdateFrequency",
+      "doc": "MapKit for SwiftUI MapCameraUpdateFrequency: how often onMapCameraChange sends the camera.",
+      "swiftType": "MapCameraUpdateFrequency",
+      "cases": [
+        {
+          "name": "onEnd",
+          "swift": ".onEnd"
+        },
+        {
+          "name": "continuous",
+          "swift": ".continuous"
+        }
+      ]
+    }
+  ],
   "records": [
     {
       "name": "MapPin",
@@ -43,42 +60,74 @@
         {
           "name": "reason",
           "type": "string",
-          "default": ""
+          "default": "",
+          "doc": "Not in SwiftUI: why the camera changed (\"initial\", \"layout\", \"user\" or \"programmatic\")."
         },
         {
           "name": "latitude",
           "type": "double",
-          "default": 0.0
+          "default": 0.0,
+          "doc": "MapCameraUpdateContext.camera.centerCoordinate.latitude."
         },
         {
           "name": "longitude",
           "type": "double",
-          "default": 0.0
+          "default": 0.0,
+          "doc": "MapCameraUpdateContext.camera.centerCoordinate.longitude."
         },
         {
           "name": "distance",
           "type": "double",
-          "default": 0.0
+          "default": 0.0,
+          "doc": "MapCameraUpdateContext.camera.distance in meters."
         },
         {
           "name": "heading",
           "type": "double",
-          "default": 0.0
+          "default": 0.0,
+          "doc": "MapCameraUpdateContext.camera.heading in degrees."
         },
         {
           "name": "pitch",
           "type": "double",
-          "default": 0.0
+          "default": 0.0,
+          "doc": "MapCameraUpdateContext.camera.pitch in degrees."
         },
         {
           "name": "width",
           "type": "double",
-          "default": 0.0
+          "default": 0.0,
+          "doc": "The width of the map view in points."
         },
         {
           "name": "height",
           "type": "double",
-          "default": 0.0
+          "default": 0.0,
+          "doc": "The height of the map view in points."
+        },
+        {
+          "name": "regionLatitude",
+          "type": "double",
+          "default": 0.0,
+          "doc": "MapCameraUpdateContext.region.center.latitude: the center of the visible region."
+        },
+        {
+          "name": "regionLongitude",
+          "type": "double",
+          "default": 0.0,
+          "doc": "MapCameraUpdateContext.region.center.longitude."
+        },
+        {
+          "name": "regionLatitudeSpan",
+          "type": "double",
+          "default": 0.0,
+          "doc": "MapCameraUpdateContext.region.span.latitudeDelta: the height of the visible region in degrees."
+        },
+        {
+          "name": "regionLongitudeSpan",
+          "type": "double",
+          "default": 0.0,
+          "doc": "MapCameraUpdateContext.region.span.longitudeDelta: the width of the visible region in degrees."
         }
       ]
     }
@@ -131,6 +180,13 @@
           "name": "longitudeSpan",
           "type": "double",
           "default": 1.0
+        },
+        {
+          "name": "cameraChangeFrequency",
+          "type": "string",
+          "enum": "MapCameraUpdateFrequency",
+          "default": "onEnd",
+          "doc": "The frequency of onMapCameraChange(frequency:), which sends CameraChanged. The default is .onEnd, as in SwiftUI: one event when a gesture or an animation ends. .continuous sends events while the camera moves."
         },
         {
           "name": "height",
@@ -186,7 +242,7 @@
         "        latitude: model.centerLatitude, longitude: model.centerLongitude),",
         "        span: MKCoordinateSpan(latitudeDelta: model.latitudeSpan, longitudeDelta: model.longitudeSpan))",
         "}",
-        "private func cameraEnded(_ context: MapCameraUpdateContext, size: CGSize) {",
+        "private func cameraChanged(_ context: MapCameraUpdateContext, size: CGSize) {",
         "    let camera = NXTMapCamera()",
         "    camera.latitude = context.camera.centerCoordinate.latitude",
         "    camera.longitude = context.camera.centerCoordinate.longitude",
@@ -195,6 +251,10 @@
         "    camera.pitch = context.camera.pitch",
         "    camera.width = size.width",
         "    camera.height = size.height",
+        "    camera.regionLatitude = context.region.center.latitude",
+        "    camera.regionLongitude = context.region.center.longitude",
+        "    camera.regionLatitudeSpan = context.region.span.latitudeDelta",
+        "    camera.regionLongitudeSpan = context.region.span.longitudeDelta",
         "    if let previous = lastCamera {",
         "        if abs(previous.width - camera.width) > 0.5 || abs(previous.height - camera.height) > 0.5 {",
         "            camera.reason = \"layout\"",
@@ -250,8 +310,8 @@
         "        .mapStyle(.standard(pointsOfInterest: .excludingAll))",
         "        .accessibilityIdentifier(model.key)",
         "        .onTapGesture { model.pinTapped?(\"\") }",
-        "        .onMapCameraChange(frequency: .onEnd) { context in",
-        "            cameraEnded(context, size: geometry.size)",
+        "        .onMapCameraChange(frequency: nextEnumMapCameraUpdateFrequency(model.cameraChangeFrequency)) { context in",
+        "            cameraChanged(context, size: geometry.size)",
         "        }",
         "        .clipped()",
         "        .onChange(of: model.pins) {",

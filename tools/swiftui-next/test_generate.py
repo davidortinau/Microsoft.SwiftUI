@@ -226,6 +226,40 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn("Bytes = native.Bytes.ToArray(),", elements)
         self.assertIn("native.Bytes = NSData.FromArray(Bytes);", elements)
 
+    def test_module_enums_and_event_records_reach_csharp_as_public_types(self):
+        core = {"version": 1, "enums": [{"name": "Edge", "doc": "Edge.", "swiftType": "Edge.Set",
+                                          "cases": [{"name": "top", "swift": ".top"}]}],
+                "views": [{"name": "Label2", "body": "EmptyView()"}]}
+        (self.root / "core.json").write_text(json.dumps(core), encoding="utf-8")
+        module = {"version": 1, "module": {
+            "core": "core.json", "factory": "NXTGeoFactory", "defaults": "NextGeoDefaults",
+            "nativeNamespace": "Geo.Native",
+            "outputs": {"swift": "geo/Views.g.swift", "binding": "geo/Api.g.cs", "elements": "geo/Elements.g.cs"}},
+            "enums": [{"name": "Speed", "doc": "Speed.", "swiftType": "Speed",
+                       "cases": [{"name": "slow", "swift": ".slow"}, {"name": "fast", "swift": ".fast"}]}],
+            "records": [{"name": "Spot", "properties": [{"name": "latitude", "type": "double", "default": 0.0}]}],
+            "views": [{"name": "Globe", "properties": [
+                {"name": "speed", "type": "string", "enum": "Speed", "default": "slow"}],
+                "events": [{"name": "moved", "type": "Spot"}], "body": "EmptyView()"}]}
+        result = self.run_generator(module)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = (self.root / "geo/Views.g.swift").read_text()
+        elements = (self.root / "geo/Elements.g.cs").read_text()
+        self.assertIn("func nextEnumSpeed(_ value: String) -> Speed {", swift)
+        self.assertNotIn("nextEnumEdge", swift)
+        self.assertIn("public enum Speed", elements)
+        self.assertIn("internal static class NextModuleEnumSpecs", elements)
+        self.assertNotIn("public enum Edge", elements)
+        self.assertIn("native.Speed = sentSpeed;", elements)
+        # The event gets the public record, not the native NXTSpot object.
+        self.assertIn("public System.Action<Spot>? Moved", elements)
+        self.assertIn("Spot.FromNative(value)", elements)
+        self.assertNotIn("Action<NXTSpot>", elements)
+        module["enums"][0]["name"] = "Edge"
+        module["views"][0]["properties"][0]["enum"] = "Edge"
+        result = self.run_generator(module)
+        self.assertNotEqual(result.returncode, 0)
+
     def test_controlled_properties_are_written_on_every_apply(self):
         schema = {"version": 1, "views": [{
             "name": "Dial",

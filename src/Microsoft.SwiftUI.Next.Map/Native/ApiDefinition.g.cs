@@ -52,6 +52,18 @@ interface NXTMapCamera
     [Export("height")]
     double Height { get; set; }
 
+    [Export("regionLatitude")]
+    double RegionLatitude { get; set; }
+
+    [Export("regionLongitude")]
+    double RegionLongitude { get; set; }
+
+    [Export("regionLatitudeSpan")]
+    double RegionLatitudeSpan { get; set; }
+
+    [Export("regionLongitudeSpan")]
+    double RegionLongitudeSpan { get; set; }
+
 }
 
 [BaseType(typeof(NXTNode), IsStubClass = true)]
@@ -84,6 +96,9 @@ interface NXTMap
 
     [Export("longitudeSpan")]
     double LongitudeSpan { get; set; }
+
+    [Export("cameraChangeFrequency")]
+    string CameraChangeFrequency { get; set; }
 
     [Export("height")]
     double Height { get; set; }

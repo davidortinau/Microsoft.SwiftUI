@@ -22,6 +22,10 @@ public static class NextMapDefaults
     public static double MapCameraPitch => 0.0;
     public static double MapCameraWidth => 0.0;
     public static double MapCameraHeight => 0.0;
+    public static double MapCameraRegionLatitude => 0.0;
+    public static double MapCameraRegionLongitude => 0.0;
+    public static double MapCameraRegionLatitudeSpan => 0.0;
+    public static double MapCameraRegionLongitudeSpan => 0.0;
     public static MapPin[] MapPins => System.Array.Empty<MapPin>();
     public static string MapSelectedId => "";
     public static string MapResetToken => "";
@@ -30,6 +34,7 @@ public static class NextMapDefaults
     public static double MapCenterLongitude => 0.0;
     public static double MapLatitudeSpan => 1.0;
     public static double MapLongitudeSpan => 1.0;
+    public static MapCameraUpdateFrequency MapCameraChangeFrequency => MapCameraUpdateFrequency.OnEnd;
     public static double MapHeight => 320.0;
     public static string MapAccessibilityText => "";
     public static bool MapAccessibilitySelected => false;
@@ -44,6 +49,28 @@ public static class NextMapDefaults
     public static bool MapDoubleTapEnabled => false;
     public static string MapDoubleTapActionName => "";
     public static bool MapHiddenInCompactWidth => false;
+}
+
+/// <summary>
+/// MapKit for SwiftUI MapCameraUpdateFrequency: how often onMapCameraChange sends the camera.
+/// </summary>
+public enum MapCameraUpdateFrequency
+{
+    /// <summary>SwiftUI <c>.onEnd</c>.</summary>
+    OnEnd,
+    /// <summary>SwiftUI <c>.continuous</c>.</summary>
+    Continuous,
+}
+
+internal static class NextModuleEnumSpecs
+{
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.MapCameraUpdateFrequency value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.MapCameraUpdateFrequency.OnEnd => "onEnd",
+        global::Microsoft.SwiftUI.Next.Elements.MapCameraUpdateFrequency.Continuous => "continuous",
+        _ => "onEnd",
+    };
+
 }
 
 public sealed record MapPin
@@ -66,14 +93,54 @@ public sealed record MapPin
 
 public sealed record MapCamera
 {
+    /// <summary>
+    /// Not in SwiftUI: why the camera changed ("initial", "layout", "user" or "programmatic").
+    /// </summary>
     public string Reason { get; init; } = NextMapDefaults.MapCameraReason;
+    /// <summary>
+    /// MapCameraUpdateContext.camera.centerCoordinate.latitude.
+    /// </summary>
     public double Latitude { get; init; } = NextMapDefaults.MapCameraLatitude;
+    /// <summary>
+    /// MapCameraUpdateContext.camera.centerCoordinate.longitude.
+    /// </summary>
     public double Longitude { get; init; } = NextMapDefaults.MapCameraLongitude;
+    /// <summary>
+    /// MapCameraUpdateContext.camera.distance in meters.
+    /// </summary>
     public double Distance { get; init; } = NextMapDefaults.MapCameraDistance;
+    /// <summary>
+    /// MapCameraUpdateContext.camera.heading in degrees.
+    /// </summary>
     public double Heading { get; init; } = NextMapDefaults.MapCameraHeading;
+    /// <summary>
+    /// MapCameraUpdateContext.camera.pitch in degrees.
+    /// </summary>
     public double Pitch { get; init; } = NextMapDefaults.MapCameraPitch;
+    /// <summary>
+    /// The width of the map view in points.
+    /// </summary>
     public double Width { get; init; } = NextMapDefaults.MapCameraWidth;
+    /// <summary>
+    /// The height of the map view in points.
+    /// </summary>
     public double Height { get; init; } = NextMapDefaults.MapCameraHeight;
+    /// <summary>
+    /// MapCameraUpdateContext.region.center.latitude: the center of the visible region.
+    /// </summary>
+    public double RegionLatitude { get; init; } = NextMapDefaults.MapCameraRegionLatitude;
+    /// <summary>
+    /// MapCameraUpdateContext.region.center.longitude.
+    /// </summary>
+    public double RegionLongitude { get; init; } = NextMapDefaults.MapCameraRegionLongitude;
+    /// <summary>
+    /// MapCameraUpdateContext.region.span.latitudeDelta: the height of the visible region in degrees.
+    /// </summary>
+    public double RegionLatitudeSpan { get; init; } = NextMapDefaults.MapCameraRegionLatitudeSpan;
+    /// <summary>
+    /// MapCameraUpdateContext.region.span.longitudeDelta: the width of the visible region in degrees.
+    /// </summary>
+    public double RegionLongitudeSpan { get; init; } = NextMapDefaults.MapCameraRegionLongitudeSpan;
 
     internal NXTMapCamera ToNative()
     {
@@ -86,8 +153,28 @@ public sealed record MapCamera
         native.Pitch = Pitch;
         native.Width = Width;
         native.Height = Height;
+        native.RegionLatitude = RegionLatitude;
+        native.RegionLongitude = RegionLongitude;
+        native.RegionLatitudeSpan = RegionLatitudeSpan;
+        native.RegionLongitudeSpan = RegionLongitudeSpan;
         return native;
     }
+
+    internal static MapCamera FromNative(NXTMapCamera native) => new()
+    {
+        Reason = native.Reason,
+        Latitude = native.Latitude,
+        Longitude = native.Longitude,
+        Distance = native.Distance,
+        Heading = native.Heading,
+        Pitch = native.Pitch,
+        Width = native.Width,
+        Height = native.Height,
+        RegionLatitude = native.RegionLatitude,
+        RegionLongitude = native.RegionLongitude,
+        RegionLatitudeSpan = native.RegionLatitudeSpan,
+        RegionLongitudeSpan = native.RegionLongitudeSpan,
+    };
 }
 
 public sealed class Map : Element
@@ -110,6 +197,12 @@ public sealed class Map : Element
     public double CenterLongitude { get; init; } = NextMapDefaults.MapCenterLongitude;
     public double LatitudeSpan { get; init; } = NextMapDefaults.MapLatitudeSpan;
     public double LongitudeSpan { get; init; } = NextMapDefaults.MapLongitudeSpan;
+    /// <summary>
+    /// The frequency of onMapCameraChange(frequency:), which sends CameraChanged. The default is
+    /// .onEnd, as in SwiftUI: one event when a gesture or an animation ends. .continuous sends events
+    /// while the camera moves.
+    /// </summary>
+    public MapCameraUpdateFrequency CameraChangeFrequency { get; init; } = NextMapDefaults.MapCameraChangeFrequency;
     public double Height { get; init; } = NextMapDefaults.MapHeight;
     public string AccessibilityText { get; init; } = NextMapDefaults.MapAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextMapDefaults.MapAccessibilitySelected;
@@ -126,7 +219,7 @@ public sealed class Map : Element
     public bool HiddenInCompactWidth { get; init; } = NextMapDefaults.MapHiddenInCompactWidth;
     public System.Action<string>? PinTapped { get; init; }
     public System.Action<string>? PositionChanged { get; init; }
-    public System.Action<NXTMapCamera>? CameraChanged { get; init; }
+    public System.Action<MapCamera>? CameraChanged { get; init; }
     public System.Action<string>? DoubleTapped { get; init; }
 
     internal override NXTNode CreateNode() => NXTMapFactory.Map(Key);
@@ -137,7 +230,7 @@ public sealed class Map : Element
         var target = new WeakReference<Mounted>(mounted);
         native.SetPinTapped(value => Mounted.Invoke(target, current => ((Map)current.Element).PinTapped?.Invoke(value)));
         native.SetPositionChanged(value => Mounted.Invoke(target, current => ((Map)current.Element).PositionChanged?.Invoke(value)));
-        native.SetCameraChanged(value => Mounted.Invoke(target, current => ((Map)current.Element).CameraChanged?.Invoke(value)));
+        native.SetCameraChanged(value => Mounted.Invoke(target, current => ((Map)current.Element).CameraChanged?.Invoke(global::Microsoft.SwiftUI.Next.Elements.MapCamera.FromNative(value))));
         native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Map)current.Element).DoubleTapped?.Invoke(value)));
     }
 
@@ -202,6 +295,13 @@ public sealed class Map : Element
             native.LongitudeSpan = sentLongitudeSpan;
             NextDiagnostics.CountSet(sentLongitudeSpan);
             changed.Add("longitudeSpan");
+        }
+        if (old is null || old.CameraChangeFrequency != CameraChangeFrequency)
+        {
+            var sentCameraChangeFrequency = CameraChangeFrequency.Spec();
+            native.CameraChangeFrequency = sentCameraChangeFrequency;
+            NextDiagnostics.CountSet(sentCameraChangeFrequency);
+            changed.Add("cameraChangeFrequency");
         }
         if (old is null || old.Height != Height)
         {

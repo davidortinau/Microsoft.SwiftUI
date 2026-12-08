@@ -190,6 +190,55 @@ final class MapTests: XCTestCase {
         XCTAssertEqual(selection.label, selectedLabel)
     }
 
+    // onMapCameraChange(frequency:): .onEnd sends one event for a pan, .continuous sends events while it moves.
+    func testCameraChangeFrequency() {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: beansBundleID)
+        app.terminate()
+        app.launch()
+        let open = app.buttons["beans.shops"]
+        XCTAssertTrue(open.waitForExistence(timeout: 20), app.debugDescription)
+        open.tap()
+        let map = app.maps.firstMatch
+        let camera = app.staticTexts["shops.camera"]
+        let frequency = app.buttons["shops.frequency"]
+        XCTAssertTrue(app.buttons["shops.map.pin.market"].waitForExistence(timeout: 10), app.debugDescription)
+
+        func events() -> Int {
+            Int(camera.label.components(separatedBy: "events: ").last ?? "") ?? -1
+        }
+        func settledEvents() -> Int {
+            var last = events()
+            for _ in 0..<10 {
+                Thread.sleep(forTimeInterval: 0.5)
+                let now = events()
+                if now == last { return now }
+                last = now
+            }
+            return last
+        }
+        func slowPan(_ name: String) -> Int {
+            let before = settledEvents()
+            map.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)).press(
+                forDuration: 0.2, thenDragTo: map.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)),
+                withVelocity: .slow, thenHoldForDuration: 0.2)
+            let delta = settledEvents() - before
+            let shot = XCTAttachment(screenshot: app.screenshot())
+            shot.name = name
+            shot.lifetime = .keepAlways
+            add(shot)
+            print("MAP_TEST \(name) delta=\(delta) \(camera.label)")
+            return delta
+        }
+
+        let onEnd = slowPan("11-pan-on-end")
+        XCTAssertEqual(onEnd, 1, camera.label)
+        frequency.tap()
+        XCTAssertTrue(frequency.label.contains("continuous"), frequency.label)
+        let continuous = slowPan("12-pan-continuous")
+        XCTAssertGreaterThan(continuous, 1, camera.label)
+    }
+
     // iOS 27 on device shows the back button outside a navigation-bar element.
     private func goBack(_ app: XCUIApplication) {
         let barButton = app.navigationBars.buttons.firstMatch
