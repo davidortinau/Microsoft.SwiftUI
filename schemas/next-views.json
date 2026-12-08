@@ -2832,29 +2832,6 @@
       ]
     },
     {
-      "name": "FitStack",
-      "children": true,
-      "properties": [
-        {
-          "name": "spacing",
-          "type": "double",
-          "default": 8.0
-        }
-      ],
-      "body": [
-        "ViewThatFits(in: .horizontal) {",
-        "    HStack(alignment: .top, spacing: model.spacing) {",
-        "        ForEach(model.children, id: \\.key) { child in nextRender(child) }",
-        "    }",
-        "    VStack(alignment: .leading, spacing: model.spacing) {",
-        "        ForEach(model.children, id: \\.key) { child in nextRender(child) }",
-        "    }",
-        "}",
-        ".accessibilityElement(children: .contain)",
-        ".accessibilityIdentifier(model.key)"
-      ]
-    },
-    {
       "name": "Toast",
       "children": true,
       "properties": [

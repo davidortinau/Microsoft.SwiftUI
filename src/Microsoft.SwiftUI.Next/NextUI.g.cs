@@ -1715,38 +1715,6 @@ public static class NextUI
         return node;
     }
 
-    public static NXTFitStack FitStack(string key, double spacing, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(key);
-        ArgumentNullException.ThrowIfNull(accessibilityText);
-        ArgumentNullException.ThrowIfNull(speechLanguage);
-        ArgumentNullException.ThrowIfNull(announcement);
-        ArgumentNullException.ThrowIfNull(doubleTapActionName);
-        var node = NXTFactory.FitStack(key);
-        node.Spacing = spacing;
-        node.AccessibilityText = accessibilityText;
-        node.AccessibilitySelected = accessibilitySelected;
-        node.AccessibilityHidden = accessibilityHidden;
-        node.SpeechLanguage = speechLanguage;
-        node.Announcement = announcement;
-        node.AnnouncementRequest = announcementRequest;
-        node.SystemFont = systemFont;
-        node.LayoutPriority = layoutPriority;
-        node.FixedWidth = fixedWidth;
-        node.RowBackgroundHidden = rowBackgroundHidden;
-        node.DoubleTapEnabled = doubleTapEnabled;
-        node.DoubleTapActionName = doubleTapActionName;
-        node.HiddenInCompactWidth = hiddenInCompactWidth;
-        ArgumentNullException.ThrowIfNull(children);
-        foreach (var child in children)
-        {
-            ArgumentNullException.ThrowIfNull(child);
-            if (!node.AddChild(child))
-                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
-        }
-        return node;
-    }
-
     public static NXTToast Toast(string key, string message, string symbol, bool isPresented, double duration, string edge, string backgroundLight, string backgroundDark, string foregroundLight, string foregroundDark, string kindLabel, string closeLabel, string closeIdentifier, string identifier, double cornerRadius, string placement, double horizontalPadding, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
