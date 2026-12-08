@@ -1,0 +1,22 @@
+import SwiftUI
+
+@main struct AnimationPlain: App {
+    var body: some Scene { WindowGroup { Probe() } }
+}
+
+private struct Probe: View {
+    @State private var value = 2
+    @State private var offset = 80.0
+    var body: some View {
+        VStack {
+            Button("Coalesce 2 to 3 to 2") {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                    value = 3
+                    offset = -80
+                    value = 2
+                }
+            }
+            Text("Motion").frame(width: 120, height: 60).background(.red).offset(x: offset)
+        }.animation(.linear(duration: 4), value: value)
+    }
+}

@@ -1,0 +1,35 @@
+# Animation equality regression
+
+Run on an iPhone 17 Pro simulator (402-point width, 3x scale). Use a dedicated
+simulator; these probes use bundle IDs `com.next.gaps.plain` and `com.next.gaps.next`.
+Build the native framework first. The pixel check requires Python Pillow.
+
+From the repository root, set `DEVICE` to the simulator UDID and `OUT` to a new
+absolute scratch directory. Then run:
+
+```bash
+mkdir -p "$OUT/Plain.app"
+cp tests/SwiftUINext.AnimationProbe/Info.plist "$OUT/Plain.app/Info.plist"
+/usr/libexec/PlistBuddy -c 'Add :CFBundleIdentifier string com.next.gaps.plain' "$OUT/Plain.app/Info.plist"
+/usr/libexec/PlistBuddy -c 'Add :CFBundleExecutable string Plain' "$OUT/Plain.app/Info.plist"
+/usr/libexec/PlistBuddy -c 'Add :CFBundlePackageType string APPL' "$OUT/Plain.app/Info.plist"
+xcrun swiftc tests/SwiftUINext.AnimationProbe/Plain.swift -parse-as-library \
+  -target arm64-apple-ios18.0-simulator -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
+  -o "$OUT/Plain.app/Plain"
+codesign --force --sign - "$OUT/Plain.app"
+dotnet build tests/SwiftUINext.AnimationProbe/AnimationProbe.csproj -t:Rebuild
+xcrun simctl install "$DEVICE" "$OUT/Plain.app"
+xcrun simctl install "$DEVICE" tests/SwiftUINext.AnimationProbe/bin/Debug/net11.0-ios/iossimulator-arm64/AnimationProbe.app
+cp tests/SwiftUINext.AnimationProbe/{project.yml,AnimationTests.swift} "$OUT/"
+xcodegen generate --spec "$OUT/project.yml" --project "$OUT"
+xcodebuild test -project "$OUT/AnimationTests.xcodeproj" -scheme AnimationTests \
+  -destination "platform=iOS Simulator,id=$DEVICE" -collect-test-diagnostics never \
+  -resultBundlePath "$OUT/result.xcresult"
+xcrun xcresulttool export attachments --path "$OUT/result.xcresult" --output-path "$OUT/screenshots"
+python3 tests/SwiftUINext.AnimationProbe/measure.py "$OUT/screenshots"
+```
+
+In one main-thread callback, the app changes the offset and sets the animation
+value from 2 to 3 to 2. Both apps must jump, not animate. The C# values are distinct
+immutable objects with the same hash. A forced collection also checks that the
+native comparison retains its managed values.

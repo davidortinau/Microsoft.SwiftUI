@@ -4337,7 +4337,7 @@ interface NXTFactory
     NXTModifier ModTransition(string transition);
 
     [Static, Export("modAnimationValueWithAnimation:value:")]
-    NXTModifier ModAnimationValue(string animation, string value);
+    NXTModifier ModAnimationValue(string animation, NSObject value);
 
     [Static, Export("modBackgroundLinearGradientWithStyle:ignoresSafeAreaEdges:")]
     NXTModifier ModBackgroundLinearGradient(string style, nint ignoresSafeAreaEdges);

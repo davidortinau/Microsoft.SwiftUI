@@ -107,7 +107,6 @@ internal sealed class Mounted
     internal List<Mounted> Label { get; set; } = [];
     /// <summary>The mounted view content of each modifier that takes a view builder, by chain index.</summary>
     internal Dictionary<int, List<Mounted>> Slots { get; set; } = [];
-    internal Dictionary<int, object> AnimationValues { get; } = [];
 
     // Native callbacks are attached once per node and always run the current element's handler.
     // They hold the node weakly: a strong reference would make a loop (native block -> delegate ->

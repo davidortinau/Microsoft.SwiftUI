@@ -4747,7 +4747,7 @@ public final class NXTFactory: NSObject {
     @objc(modTransitionWithTransition:)
     public static func modTransition(transition: String) -> NXTModifier { NXTModTransition(transition: transition) }
     @objc(modAnimationValueWithAnimation:value:)
-    public static func modAnimationValue(animation: String, value: String) -> NXTModifier { NXTModAnimationValue(animation: animation, value: value) }
+    public static func modAnimationValue(animation: String, value: NSObject) -> NXTModifier { NXTModAnimationValue(animation: animation, value: value) }
     @objc(modBackgroundLinearGradientWithStyle:ignoresSafeAreaEdges:)
     public static func modBackgroundLinearGradient(style: String, ignoresSafeAreaEdges: Int) -> NXTModifier { NXTModBackgroundLinearGradient(style: style, ignoresSafeAreaEdges: ignoresSafeAreaEdges) }
     @objc(modShadowWithRadius:color:x:y:)
@@ -5531,8 +5531,8 @@ final class NXTModTransition: NXTModifier {
 
 final class NXTModAnimationValue: NXTModifier {
     let animation: String
-    let value: String
-    init(animation: String, value: String) {
+    let value: NSObject
+    init(animation: String, value: NSObject) {
         self.animation = animation
         self.value = value
         super.init()

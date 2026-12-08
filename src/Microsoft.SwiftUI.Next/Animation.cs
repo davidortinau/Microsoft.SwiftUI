@@ -1,3 +1,5 @@
+using Foundation;
+
 namespace Microsoft.SwiftUI.Next.Elements;
 
 /// <summary>SwiftUI Animation, with timing and repetition modifiers.</summary>
@@ -39,12 +41,31 @@ public readonly record struct AnyTransition
 /// <summary>SwiftUI Edge for a move transition.</summary>
 public enum TransitionEdge { Top, Leading, Bottom, Trailing }
 
-internal sealed record AnimationValueState<T>(T Value, string Token);
+internal abstract record AnimationValue
+{
+    internal abstract bool SameValue(AnimationValue other);
+}
+
+internal sealed record AnimationValue<T>(T Value) : AnimationValue
+{
+    internal override bool SameValue(AnimationValue other) =>
+        other is AnimationValue<T> typed && EqualityComparer<T>.Default.Equals(Value, typed.Value);
+}
+
+// SwiftUI retains the old and new values and decides when to compare them. Do not compare
+// against the last managed patch: several patches can precede one SwiftUI update.
+internal sealed class AnimationEqualityValue(AnimationValue value) : NSObject
+{
+    internal AnimationValue Value { get; } = value;
+    public override bool IsEqual(NSObject? other) =>
+        other is AnimationEqualityValue typed && Value.SameValue(typed.Value);
+    public override nuint GetNativeHash() => 0;
+}
 
 internal sealed record EquatableAnimationModifier<T>(Animation? Animation, T Value) : Modifier
 {
     internal override Native.NXTModifier ToNative(ModifierTarget target) =>
-        new AnimationValueModifier(Animation, target.AnimationToken(Value)).ToNative(target);
+        new AnimationValueModifier(Animation, new AnimationEqualityValue(new AnimationValue<T>(Value))).ToNative(target);
 }
 
 public static class AnimationModifiers

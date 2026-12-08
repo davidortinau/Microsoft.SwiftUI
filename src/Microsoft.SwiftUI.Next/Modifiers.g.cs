@@ -907,7 +907,7 @@ internal sealed record TransitionModifier(global::Microsoft.SwiftUI.Next.Element
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModTransition(Transition.Spec);
 }
 
-internal sealed record AnimationValueModifier(global::Microsoft.SwiftUI.Next.Elements.Animation? Animation, string Value) : Modifier
+internal sealed record AnimationValueModifier(global::Microsoft.SwiftUI.Next.Elements.Animation? Animation, global::Foundation.NSObject Value) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAnimationValue(Animation?.Spec ?? "", Value);
 }

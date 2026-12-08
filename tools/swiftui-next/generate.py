@@ -809,6 +809,7 @@ SPEC_TYPES = {
 # "action" is a C# System.Action. The native closure calls the action of the current element, so a new
 # lambda on each render is the same modifier (see ModifierTarget in ModifierValues.cs).
 SCALAR_TYPES = {"double", "int", "bool", "string", "EdgeSet", "action", "content"}
+SCALAR_TYPES.add("NSObject")
 # "content" is view content (a SwiftUI @ViewBuilder closure): C# "params Element[]". The reconciler
 # mounts the elements as a keyed modifier slot and patches them on each render, as it does children.
 # Swift gets [NXTNode]; the body renders them with ForEach(name, id: \.key) { nextRender($0) }.
@@ -830,6 +831,8 @@ def action_payload(kind):
 
 
 def swift_stored(kind):
+    if kind == "NSObject":
+        return "NSObject"
     payload = action_payload(kind)
     if payload:
         return f"({ACTION_PAYLOADS[payload][0]}) -> Void"
@@ -1006,6 +1009,8 @@ def swift_modifier_source(enum_map, modifiers):
                 declared = ": CGFloat?" if nullable else ""
             elif kind == "int" and nullable:
                 value, declared = f"self.{arg} == Int.min ? nil : self.{arg}", ": Int?"
+            elif kind == "NSObject":
+                value, declared = f"self.{arg}", ""
             elif kind in ("int", "bool", "string", "content") or is_action(kind):
                 value, declared = f"self.{arg}", ""
             elif kind == "EdgeSet":
@@ -1065,6 +1070,8 @@ def binding_modifier_factories(modifiers):
 
 
 def binding_type(kind, native):
+    if kind == "NSObject":
+        return "NSObject"
     payload = action_payload(kind)
     if payload:
         return f"Action<{ACTION_PAYLOADS[payload][1]}>"
@@ -1121,11 +1128,14 @@ def modifiers_source(enum_map, modifiers):
         base = (f"System.Action<{ACTION_PAYLOADS[payload][1]}>" if payload
                 else "System.Action" if kind == "action"
                 else ns + "Element[]" if kind == "content"
+                else "global::Foundation.NSObject" if kind == "NSObject"
                 else kind if kind in ("double", "int", "bool", "string") else ns + kind)
         return base + ("?" if nullable else "")
 
     def to_native(argument, modifier):
         arg, (kind, nullable) = pascal(argument["name"]), argument_parts(argument)
+        if kind == "NSObject":
+            return arg
         if kind == "double":
             return f"{arg} ?? double.NaN" if nullable else arg
         if kind in ("bool", "string"):

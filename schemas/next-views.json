@@ -4466,10 +4466,10 @@
       "variant": "Value",
       "internal": true,
       "swift": "animation<V>(_ animation: Animation?, value: V) -> some View where V: Equatable",
-      "doc": "The generic C# adapter sends an equality token for the app value. A null animation disables animation for changes of this value.",
+      "doc": "The generic C# adapter supplies value equality when SwiftUI compares the app values. A null animation disables animation for changes of this value.",
       "arguments": [
         { "name": "animation", "type": "Animation?" },
-        { "name": "value", "type": "string" }
+        { "name": "value", "type": "NSObject" }
       ],
       "body": "content.animation(animation, value: value)"
     },

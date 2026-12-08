@@ -11,6 +11,27 @@ GENERATOR = Path(__file__).with_name("generate.py")
 
 
 class GeneratorTests(unittest.TestCase):
+    def test_equatable_object_modifier_keeps_native_object(self):
+        result = self.run_generator({
+            "version": 1,
+            "views": [{"name": "Greeting", "body": "Text(\"hello\")"}],
+            "modifiers": [{
+                "name": "animation", "variant": "Value", "internal": True,
+                "swift": "animation(_:value:)", "doc": "Native value equality.",
+                "arguments": [{"name": "value", "type": "NSObject"}],
+                "body": "content.animation(nil, value: value)",
+            }],
+        })
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text()
+        managed = (self.root / "src/Microsoft.SwiftUI.Next/Modifiers.g.cs").read_text()
+        binding = (self.root / "src/Microsoft.SwiftUI.Next/Native/ApiDefinition.g.cs").read_text()
+        self.assertIn("let value: NSObject", swift)
+        self.assertIn("content.animation(nil, value: value)", swift)
+        self.assertIn("global::Foundation.NSObject Value", managed)
+        self.assertIn("NXTFactory.ModAnimationValue(Value)", managed)
+        self.assertIn("ModAnimationValue(NSObject value)", binding)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
