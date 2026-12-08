@@ -1,4 +1,4 @@
-// EXPECT: CS-REJECT
+// EXPECT: NEXT1001
 // CONTRACT (G5 invalid element/modifier combination): .ListStyle applies to a List or Form, not to a Text.
 using Microsoft.SwiftUI.Next;
 using Microsoft.SwiftUI.Next.Elements;

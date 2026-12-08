@@ -1,4 +1,4 @@
-// EXPECT: CS-REJECT
+// EXPECT: NEXT1001
 // CONTRACT (G5 invalid element/modifier combination): .TextFieldStyle applies to a TextField, not to a Toggle.
 using Microsoft.SwiftUI.Next;
 using Microsoft.SwiftUI.Next.Elements;

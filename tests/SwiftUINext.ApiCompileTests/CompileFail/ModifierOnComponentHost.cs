@@ -1,4 +1,4 @@
-// EXPECT: CS-REJECT
+// EXPECT: NEXT1002
 // CONTRACT (G5 invalid element/modifier combination): a ComponentHost has no native modifiers
 // (Reconciler.cs NEXT_MODIFIER_ERROR "Apply the modifiers to a view inside the component").
 using Microsoft.SwiftUI.Next;

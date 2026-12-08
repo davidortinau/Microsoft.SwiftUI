@@ -1,4 +1,4 @@
-// EXPECT: CS-REJECT
+// EXPECT: NEXT1003
 // CONTRACT (G5 invalid element combination): a TabView (Tabs) contains Tab children only.
 using Microsoft.SwiftUI.Next;
 using Microsoft.SwiftUI.Next.Elements;

@@ -19,5 +19,8 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/Microsoft.SwiftUI.Next/Microsoft.SwiftUI.Next.csproj" />
+    <!-- A ProjectReference does not flow the package's analyzer, so the test adds it as the package does. -->
+    <ProjectReference Include="../../src/Microsoft.SwiftUI.Next.Analyzers/Microsoft.SwiftUI.Next.Analyzers.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
 </Project>
