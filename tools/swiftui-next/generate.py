@@ -70,17 +70,19 @@ def load_schema(path):
         for field in ("members",):
             if field in view:
                 source_text(view[field])
+        if "doc" in view and not isinstance(view["doc"], str):
+            raise ValueError(f"{name}.doc must be a string")
         imports = view.get("imports", [])
         if not isinstance(imports, list) or any(
                 not isinstance(item, str) or not IDENTIFIER.fullmatch(item) for item in imports):
             raise ValueError(f"{name}.imports must contain module names")
-        for flag in ("children", "action", "destination", "path", "managed", "layout"):
+        for flag in ("children", "action", "destination", "path", "managed", "layout", "nativeView"):
             if flag in view and not isinstance(view[flag], bool):
                 raise ValueError(f"{name}.{flag} must be a boolean")
         properties = view.get("properties", [])
         if not isinstance(properties, list):
             raise ValueError(f"{name}.properties must be an array")
-        property_names = {"key", "children", "action", "destination", "path", "layout"}
+        property_names = {"key", "children", "action", "destination", "path", "layout", "platformView", "view"}
         events = view.get("events", [])
         if not isinstance(events, list):
             raise ValueError(f"{name}.events must be an array")
@@ -97,7 +99,7 @@ def load_schema(path):
             prop_name = prop.get("name")
             if (not isinstance(prop_name, str) or not IDENTIFIER.fullmatch(prop_name)
                     or not prop_name[0].islower()
-                    or prop_name in {"key", "children", "action", "destination", "path", "layout"}
+                    or prop_name in {"key", "children", "action", "destination", "path", "layout", "platformView", "view"}
                     or prop_name in property_names):
                 raise ValueError(f"Invalid or duplicate property in {name}: {prop_name!r}")
             property_names.add(prop_name)
@@ -289,6 +291,9 @@ def swift_source(views, records, enum_map=None, modifiers=None):
         if view.get("layout"):
             # The C# Layout (a generic adapter for the SwiftUI Layout protocol). NextLayoutHost calls it.
             lines.append("    @objc public var layout: NXTLayoutDelegate?")
+        if view.get("nativeView"):
+            # A UIView (iOS) or NSView (macOS) that C# made. NSObject keeps one binding for both platforms.
+            lines.append("    @objc public var platformView: NSObject?")
         if view.get("path"):
             lines += [
                 "    public private(set) var path: [NXTNode] = []",
@@ -421,6 +426,8 @@ def binding_source(views, records, modifiers=None):
             lines += ['    [NullAllowed, Export("destination", ArgumentSemantic.Strong)]', "    NXTNode Destination { get; set; }", ""]
         if view.get("layout"):
             lines += ['    [NullAllowed, Export("layout", ArgumentSemantic.Strong)]', "    INXTLayoutDelegate Layout { get; set; }", ""]
+        if view.get("nativeView"):
+            lines += ['    [NullAllowed, Export("platformView", ArgumentSemantic.Strong)]', "    NSObject PlatformView { get; set; }", ""]
         if view.get("path"):
             lines += ['    [Export("setPath:")]', "    bool SetPath(NXTNode[] path);", ""]
         lines += ["}", ""]
@@ -583,6 +590,8 @@ def elements_source(views, records):
     for view in views:
         name = view["name"]
         props = view.get("properties", [])
+        if view.get("doc"):
+            lines += ["/// <summary>"] + wrap_doc(view["doc"], "") + ["/// </summary>"]
         lines += [f"public sealed class {name} : Element", "{", f"    public {name}(string key) : base(key) {{ }}", ""]
         for prop in props:
             lines += doc_comment(prop)
@@ -601,6 +610,12 @@ def elements_source(views, records):
         if view.get("layout"):
             lines += ["    /// <summary>The layout that sizes and places the children, as a SwiftUI Layout value does.</summary>",
                       "    public Layout? Layout { get; init; }"]
+        if view.get("nativeView"):
+            lines += ["    /// <summary>The UIKit or AppKit view to show, as the view that a SwiftUI UIViewRepresentable or",
+                      "    /// NSViewRepresentable makes. The app owns it and can change it directly. A different instance replaces",
+                      "    /// the shown view. The runtime releases its reference when the element leaves the tree.</summary>",
+                      "#if __MACOS__", "    public AppKit.NSView? View { get; init; }",
+                      "#else", "    public UIKit.UIView? View { get; init; }", "#endif"]
         if view.get("path"):
             lines += ["    public Element[] Path { get; init; } = [];",
                       "    internal override Element[]? PathElements => Path;"]
@@ -656,6 +671,12 @@ def elements_source(views, records):
                       f"            (({'NXT' + name})node).Layout = Layout is null ? null : new LayoutBridge(Layout);",
                       "            NextDiagnostics.CountSet(Layout);",
                       '            changed.Add("layout");', "        }"]
+        if view.get("nativeView"):
+            # Compared by reference: the same instance is not sent again.
+            lines += ["        if (previous is not " + name + " last || !ReferenceEquals(last.View, View))", "        {",
+                      f"            (({'NXT' + name})node).PlatformView = View;",
+                      "            NextDiagnostics.CountSet(View);",
+                      '            changed.Add("view");', "        }"]
         lines += ["    }", ""]
         if view.get("children"):
             lines += ["    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>",

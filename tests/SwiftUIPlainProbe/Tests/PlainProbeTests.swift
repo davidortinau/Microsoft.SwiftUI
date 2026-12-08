@@ -1089,4 +1089,23 @@ extension PlainProbeTests {
             app.terminate()
         }
     }
+
+    // G8a spec: UIViewRepresentable sizing, update and release.
+    func test35NativeView() {
+        let app = launch("nativeview")
+        let fixed = app.otherElements["n.fixed"]
+        XCTAssertTrue(fixed.waitForExistence(timeout: 15))
+        Thread.sleep(forTimeInterval: 1)
+        func f(_ id: String) -> String { let r = app.otherElements[id].firstMatch.frame; return "\(Int(r.width))x\(Int(r.height))" }
+        print("PLAIN_NV start fixed=\(f("n.fixed")) framed=\(f("n.framed")) none=\(f("n.none")) hug=\(f("n.hug"))")
+        app.buttons["n.grow"].tap(); Thread.sleep(forTimeInterval: 1)
+        print("PLAIN_NV grow fixed=\(f("n.fixed")) none=\(f("n.none")) hug=\(f("n.hug"))")
+        app.buttons["n.swap"].tap(); Thread.sleep(forTimeInterval: 1)
+        print("PLAIN_NV swap fixed=\(f("n.fixed"))")
+        app.buttons["n.check"].tap(); Thread.sleep(forTimeInterval: 0.5)
+        print("PLAIN_NV afterswap \(app.staticTexts["n.status"].label)")
+        app.buttons["n.remove"].tap(); Thread.sleep(forTimeInterval: 1)
+        app.buttons["n.check"].tap(); Thread.sleep(forTimeInterval: 0.5)
+        print("PLAIN_NV afterremove \(app.staticTexts["n.status"].label) exists=\(app.otherElements["n.fixed"].exists)")
+    }
 }

@@ -166,6 +166,14 @@ public static class Program
             GC.KeepAlive(p39);
             return;
         }
+        // -NextScreen p41: G8a NativeView (size, update and release of an app-made UIView).
+        if (screen15 is "p41")
+        {
+            var p41 = new Parity41Screen();
+            NextApplication.Run(p41.Root);
+            GC.KeepAlive(p41);
+            return;
+        }
         // -NextScreen p40: the BaristaNotes .40 gaps (navigation titles, tab and map accessibility, map camera).
         if (screen15 is "p40")
         {

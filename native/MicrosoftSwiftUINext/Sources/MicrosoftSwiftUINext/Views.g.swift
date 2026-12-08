@@ -873,6 +873,39 @@ private struct NXTHStackView: View {
     }
 }
 
+@objc(NXTNativeView)
+@Observable
+public final class NXTNativeView: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var systemFont: Bool = false
+    @objc public var layoutPriority: Double = 0.0
+    @objc public var fixedWidth: Bool = false
+    @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
+    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
+    @objc public var platformView: NSObject?
+}
+
+private struct NXTNativeViewView: View {
+    let model: NXTNativeView
+    var body: some View {
+        let _ = nextCountBody(model.key)
+        nextPlatformView(model.platformView)
+    }
+}
+
 @objc(NXTSpacer)
 @Observable
 public final class NXTSpacer: NXTNode, NextCommonModel, NXTModifiable {
@@ -4653,6 +4686,10 @@ public final class NXTFactory: NSObject {
     public static func hStack(key: String) -> NXTHStack {
         NXTHStack(key: key)
     }
+    @objc(nativeViewWithKey:)
+    public static func nativeView(key: String) -> NXTNativeView {
+        NXTNativeView(key: key)
+    }
     @objc(spacerWithKey:)
     public static func spacer(key: String) -> NXTSpacer {
         NXTSpacer(key: key)
@@ -4962,6 +4999,7 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTButtonStyleLabel: return AnyView(NextModifierChain(model: model, content: AnyView(NXTButtonStyleLabelView(model: model).nextCommon(model))))
     case let model as NXTCustomLayout: return AnyView(NextModifierChain(model: model, content: AnyView(NXTCustomLayoutView(model: model).nextCommon(model))))
     case let model as NXTHStack: return AnyView(NextModifierChain(model: model, content: AnyView(NXTHStackView(model: model).nextCommon(model))))
+    case let model as NXTNativeView: return AnyView(NextModifierChain(model: model, content: AnyView(NXTNativeViewView(model: model).nextCommon(model))))
     case let model as NXTSpacer: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSpacerView(model: model).nextCommon(model))))
     case let model as NXTSymbol: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSymbolView(model: model).nextCommon(model))))
     case let model as NXTList: return AnyView(NextModifierChain(model: model, content: AnyView(NXTListView(model: model).nextCommon(model))))

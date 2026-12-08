@@ -942,6 +942,14 @@
       ]
     },
     {
+      "name": "NativeView",
+      "doc": "A UIKit or AppKit view that the app makes, shown as SwiftUI shows a UIViewRepresentable or NSViewRepresentable whose make method returns that view. The view sizes as a representable does: it fills the proposed size unless its content hugging priority is required, then it uses its intrinsic content size.",
+      "nativeView": true,
+      "body": [
+        "nextPlatformView(model.platformView)"
+      ]
+    },
+    {
       "name": "Spacer",
       "body": [
         "Spacer()"

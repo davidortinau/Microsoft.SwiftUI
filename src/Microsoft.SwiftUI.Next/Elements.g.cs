@@ -207,6 +207,19 @@ public static class NextDefaults
     public static bool HStackDoubleTapEnabled => false;
     public static string HStackDoubleTapActionName => "";
     public static bool HStackHiddenInCompactWidth => false;
+    public static string NativeViewAccessibilityText => "";
+    public static bool NativeViewAccessibilitySelected => false;
+    public static bool NativeViewAccessibilityHidden => false;
+    public static string NativeViewSpeechLanguage => "";
+    public static string NativeViewAnnouncement => "";
+    public static double NativeViewAnnouncementRequest => 0.0;
+    public static bool NativeViewSystemFont => false;
+    public static double NativeViewLayoutPriority => 0.0;
+    public static bool NativeViewFixedWidth => false;
+    public static bool NativeViewRowBackgroundHidden => false;
+    public static bool NativeViewDoubleTapEnabled => false;
+    public static string NativeViewDoubleTapActionName => "";
+    public static bool NativeViewHiddenInCompactWidth => false;
     public static string SpacerAccessibilityText => "";
     public static bool SpacerAccessibilitySelected => false;
     public static bool SpacerAccessibilityHidden => false;
@@ -2310,6 +2323,10 @@ public sealed class VStack : Element
 
 }
 
+/// <summary>
+/// SwiftUI Group: the children with no layout of their own. Modifiers on the group apply to each
+/// child, as in SwiftUI.
+/// </summary>
 public sealed class Group : Element
 {
     public Group(string key) : base(key) { }
@@ -2448,6 +2465,10 @@ public sealed class Group : Element
 
 }
 
+/// <summary>
+/// SwiftUI ButtonStyle.Configuration.label: the label of the button that the style draws. Use it
+/// only in a ButtonStyle.MakeBody result; elsewhere it shows nothing.
+/// </summary>
 public sealed class ButtonStyleLabel : Element
 {
     public ButtonStyleLabel(string key) : base(key) { }
@@ -2581,6 +2602,10 @@ public sealed class ButtonStyleLabel : Element
 
 }
 
+/// <summary>
+/// A view that sizes and places its children with a C# Layout, as a SwiftUI value of a type that
+/// conforms to the Layout protocol does (FlowLayout { ... } in Swift).
+/// </summary>
 public sealed class CustomLayout : Element
 {
     public CustomLayout(string key) : base(key) { }
@@ -2895,6 +2920,159 @@ public sealed class HStack : Element
     internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
     {
         ((NXTHStack)node).Modifiers = modifiers;
+        return true;
+    }
+
+}
+
+/// <summary>
+/// A UIKit or AppKit view that the app makes, shown as SwiftUI shows a UIViewRepresentable or
+/// NSViewRepresentable whose make method returns that view. The view sizes as a representable does:
+/// it fills the proposed size unless its content hugging priority is required, then it uses its
+/// intrinsic content size.
+/// </summary>
+public sealed class NativeView : Element
+{
+    public NativeView(string key) : base(key) { }
+
+    public string AccessibilityText { get; init; } = NextDefaults.NativeViewAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.NativeViewAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.NativeViewAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.NativeViewSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.NativeViewAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.NativeViewAnnouncementRequest;
+    public bool SystemFont { get; init; } = NextDefaults.NativeViewSystemFont;
+    public double LayoutPriority { get; init; } = NextDefaults.NativeViewLayoutPriority;
+    public bool FixedWidth { get; init; } = NextDefaults.NativeViewFixedWidth;
+    public bool RowBackgroundHidden { get; init; } = NextDefaults.NativeViewRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.NativeViewDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.NativeViewDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.NativeViewHiddenInCompactWidth;
+    public System.Action<string>? DoubleTapped { get; init; }
+    /// <summary>The UIKit or AppKit view to show, as the view that a SwiftUI UIViewRepresentable or
+    /// NSViewRepresentable makes. The app owns it and can change it directly. A different instance replaces
+    /// the shown view. The runtime releases its reference when the element leaves the tree.</summary>
+#if __MACOS__
+    public AppKit.NSView? View { get; init; }
+#else
+    public UIKit.UIView? View { get; init; }
+#endif
+
+    internal override NXTNode CreateNode() => NXTFactory.NativeView(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTNativeView)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((NativeView)current.Element).DoubleTapped?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTNativeView)node;
+        var old = previous as NativeView;
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
+            changed.Add("announcementRequest");
+        }
+        if (old is null || old.SystemFont != SystemFont)
+        {
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
+            changed.Add("systemFont");
+        }
+        if (old is null || old.LayoutPriority != LayoutPriority)
+        {
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
+            changed.Add("layoutPriority");
+        }
+        if (old is null || old.FixedWidth != FixedWidth)
+        {
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
+            changed.Add("fixedWidth");
+        }
+        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
+        {
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
+            changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
+            changed.Add("doubleTapActionName");
+        }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
+            changed.Add("hiddenInCompactWidth");
+        }
+        if (previous is not NativeView last || !ReferenceEquals(last.View, View))
+        {
+            ((NXTNativeView)node).PlatformView = View;
+            NextDiagnostics.CountSet(View);
+            changed.Add("view");
+        }
+    }
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTNativeView)node).Modifiers = modifiers;
         return true;
     }
 

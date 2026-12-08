@@ -56,6 +56,7 @@ struct Root: View {
         case "tabpush": if #available(iOS 26.0, *) { TabPushProbe() }
         case let m where m.hasPrefix("formtap-"): FormTapProbe(variant: String(m.dropFirst(8)))
         case "mapauto": MapAutoProbe()
+        case "nativeview": NativeViewProbe()
         case "mapauto-ignore": MapAutoProbe(ignoreWrites: true)
         case let m where m.hasPrefix("navtitle-"): NavTitleProbe(variant: String(m.dropFirst(9)))
         default: rowTap

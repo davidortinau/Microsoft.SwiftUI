@@ -855,6 +855,60 @@ interface NXTHStack
 
 [BaseType(typeof(NXTNode))]
 [DisableDefaultCtor]
+interface NXTNativeView
+{
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
+
+    [NullAllowed, Export("platformView", ArgumentSemantic.Strong)]
+    NSObject PlatformView { get; set; }
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
 interface NXTSpacer
 {
     [Export("modifiers", ArgumentSemantic.Copy)]
@@ -4155,6 +4209,9 @@ interface NXTFactory
 
     [Static, Export("hStackWithKey:")]
     NXTHStack HStack(string key);
+
+    [Static, Export("nativeViewWithKey:")]
+    NXTNativeView NativeView(string key);
 
     [Static, Export("spacerWithKey:")]
     NXTSpacer Spacer(string key);

@@ -1627,3 +1627,29 @@ extension View {
         }
     }
 }
+
+// NativeView: the app's UIView or NSView, shown as a representable whose make method returns it. The
+// update method is empty: the app changes the view directly. A different instance gets a new identity,
+// so SwiftUI dismantles the old host and releases its view (PlainProbeTests.test35NativeView).
+#if os(macOS)
+struct NextPlatformViewHost: NSViewRepresentable {
+    let view: NSView
+    func makeNSView(context: Context) -> NSView { view }
+    func updateNSView(_ nsView: NSView, context: Context) {}
+}
+#else
+struct NextPlatformViewHost: UIViewRepresentable {
+    let view: UIView
+    func makeUIView(context: Context) -> UIView { view }
+    func updateUIView(_ uiView: UIView, context: Context) {}
+}
+#endif
+
+@ViewBuilder
+func nextPlatformView(_ object: NSObject?) -> some View {
+    #if os(macOS)
+    if let view = object as? NSView { NextPlatformViewHost(view: view).id(ObjectIdentifier(view)) }
+    #else
+    if let view = object as? UIView { NextPlatformViewHost(view: view).id(ObjectIdentifier(view)) }
+    #endif
+}
