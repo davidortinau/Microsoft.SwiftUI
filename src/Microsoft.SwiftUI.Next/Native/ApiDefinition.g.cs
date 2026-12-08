@@ -4255,6 +4255,9 @@ interface NXTFactory
     [Static, Export("modOnLongPressGesturePressingWithPerform:onPressingChanged:minimumDuration:maximumDistance:")]
     NXTModifier ModOnLongPressGesturePressing(Action perform, Action<bool> onPressingChanged, double minimumDuration, double maximumDistance);
 
+    [Static, Export("modPresentationBackgroundWithStyle:")]
+    NXTModifier ModPresentationBackground(string style);
+
     [Static, Export("modShadowWithRadius:color:x:y:")]
     NXTModifier ModShadow(double radius, string color, double x, double y);
 

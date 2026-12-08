@@ -4677,6 +4677,8 @@ public final class NXTFactory: NSObject {
     public static func modOnLongPressGesture(perform: @escaping () -> Void, minimumDuration: Double, maximumDistance: Double) -> NXTModifier { NXTModOnLongPressGesture(perform: perform, minimumDuration: minimumDuration, maximumDistance: maximumDistance) }
     @objc(modOnLongPressGesturePressingWithPerform:onPressingChanged:minimumDuration:maximumDistance:)
     public static func modOnLongPressGesturePressing(perform: @escaping () -> Void, onPressingChanged: @escaping (Bool) -> Void, minimumDuration: Double, maximumDistance: Double) -> NXTModifier { NXTModOnLongPressGesturePressing(perform: perform, onPressingChanged: onPressingChanged, minimumDuration: minimumDuration, maximumDistance: maximumDistance) }
+    @objc(modPresentationBackgroundWithStyle:)
+    public static func modPresentationBackground(style: String) -> NXTModifier { NXTModPresentationBackground(style: style) }
     @objc(modShadowWithRadius:color:x:y:)
     public static func modShadow(radius: Double, color: String, x: Double, y: Double) -> NXTModifier { NXTModShadow(radius: radius, color: color, x: x, y: y) }
     @objc(modForegroundStyleWithStyle:)
@@ -5398,6 +5400,19 @@ final class NXTModOnLongPressGesturePressing: NXTModifier {
         let minimumDuration = self.minimumDuration
         let maximumDistance = self.maximumDistance
         return AnyView(content.onLongPressGesture(minimumDuration: minimumDuration, maximumDistance: maximumDistance, perform: perform, onPressingChanged: onPressingChanged))
+    }
+}
+
+final class NXTModPresentationBackground: NXTModifier {
+    let style: String
+    init(style: String) {
+        self.style = style
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let style = nextModShapeStyle(self.style)
+        return AnyView(content.presentationBackground(style))
     }
 }
 

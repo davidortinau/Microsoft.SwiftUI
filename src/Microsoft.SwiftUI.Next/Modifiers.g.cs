@@ -847,6 +847,11 @@ internal sealed record OnLongPressGesturePressingModifier(System.Action Perform,
     public override int GetHashCode() => System.HashCode.Combine(MinimumDuration, MaximumDistance);
 }
 
+internal sealed record PresentationBackgroundModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeStyle Style) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModPresentationBackground(Style.Spec);
+}
+
 internal sealed record ShadowModifier(double Radius, global::Microsoft.SwiftUI.Next.Elements.Color? Color, double X, double Y) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModShadow(Radius, Color?.Spec ?? "", X, Y);
@@ -1411,6 +1416,18 @@ public static class ElementModifiers
         ArgumentNullException.ThrowIfNull(perform);
         ArgumentNullException.ThrowIfNull(onPressingChanged);
         return (T)element.WithModifier(new OnLongPressGesturePressingModifier(perform, onPressingChanged, minimumDuration, maximumDistance));
+    }
+
+    /// <summary>
+    /// Sets the background of the enclosing sheet. Apply this to the sheet destination, as in SwiftUI,
+    /// not to the view that presents it.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: presentationBackground&lt;S&gt;(_ style: S) -&gt; some View where S: ShapeStyle.
+    /// </remarks>
+    public static T PresentationBackground<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.ShapeStyle style) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new PresentationBackgroundModifier(style));
     }
 
     /// <summary>

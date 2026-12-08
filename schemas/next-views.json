@@ -4379,6 +4379,15 @@
       "body": "content.onLongPressGesture(minimumDuration: minimumDuration, maximumDistance: maximumDistance, perform: perform, onPressingChanged: onPressingChanged)"
     },
     {
+      "name": "presentationBackground",
+      "swift": "presentationBackground<S>(_ style: S) -> some View where S: ShapeStyle",
+      "doc": "Sets the background of the enclosing sheet. Apply this to the sheet destination, as in SwiftUI, not to the view that presents it.",
+      "arguments": [
+        { "name": "style", "type": "ShapeStyle" }
+      ],
+      "body": "content.presentationBackground(style)"
+    },
+    {
       "name": "shadow",
       "swift": "shadow(color: Color = Color(.sRGBLinear, white: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0)",
       "doc": "Adds a shadow. The radius comes first in C# because it has no default value. A null color uses the SwiftUI default color.",
