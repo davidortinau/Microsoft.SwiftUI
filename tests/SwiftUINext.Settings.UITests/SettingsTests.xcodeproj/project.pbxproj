@@ -17,6 +17,7 @@
 		459DB8DFE3ED74BD8283D8E8 /* Parity27Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D86C2E5EBCE6320AA3331AA /* Parity27Tests.swift */; };
 		472F71137F2C19B5F1F3ECAB /* Parity41Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 018E9DB47DA9D0DB3188B463 /* Parity41Tests.swift */; };
 		4FAC6D00A489CE624FAD287D /* VocabTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27447BCEBC78D74891A72AA2 /* VocabTests.swift */; };
+		6296CE35F3526375E59B9461 /* ScopeIdentityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43FD20E5292D99AB2FADC54 /* ScopeIdentityTests.swift */; };
 		68E988F9CA487C1E30B00E35 /* Parity37Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FABA10615C2660EFEFA350AC /* Parity37Tests.swift */; };
 		6E1BBF1E3C3051484C8D05BA /* Slice1Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A163537E809FF2DE0C112A8A /* Slice1Tests.swift */; };
 		81B7886D8255A2812C9AD74D /* Parity18Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 976C8379E97AFC8206D24161 /* Parity18Tests.swift */; };
@@ -67,6 +68,7 @@
 		A42470D7E47C3FFCEB83A4E2 /* QuizSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizSettingsTests.swift; sourceTree = "<group>"; };
 		AD63CAB8743317E687B915A1 /* Parity42Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity42Tests.swift; sourceTree = "<group>"; };
 		AF3F89937925FDF023D2324C /* Parity38Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity38Tests.swift; sourceTree = "<group>"; };
+		B43FD20E5292D99AB2FADC54 /* ScopeIdentityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScopeIdentityTests.swift; sourceTree = "<group>"; };
 		B8BB3533120DBF8B222D9D1B /* Parity14Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity14Tests.swift; sourceTree = "<group>"; };
 		BC1AC6EE91547DC93DCF1462 /* Parity28Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity28Tests.swift; sourceTree = "<group>"; };
 		BEBE1875C9BFE9CC986CAAEF /* StylingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StylingTests.swift; sourceTree = "<group>"; };
@@ -121,6 +123,7 @@
 				DFF5E8D6DCA9236010BD8C1F /* ParityTests.swift */,
 				65FA7FA5E8EF9722791FFD8C /* QuizSettingsMacTests.swift */,
 				A42470D7E47C3FFCEB83A4E2 /* QuizSettingsTests.swift */,
+				B43FD20E5292D99AB2FADC54 /* ScopeIdentityTests.swift */,
 				A163537E809FF2DE0C112A8A /* Slice1Tests.swift */,
 				57F85B0D7432455F52223408 /* Slice2Tests.swift */,
 				BEBE1875C9BFE9CC986CAAEF /* StylingTests.swift */,
@@ -241,6 +244,7 @@
 				1C30BAD2392E3B73F66D3C0C /* Parity42Tests.swift in Sources */,
 				DC0F3C5135B966B468BFB3C8 /* ParityTests.swift in Sources */,
 				8E35BB649EE1045E2FA20AEB /* QuizSettingsTests.swift in Sources */,
+				6296CE35F3526375E59B9461 /* ScopeIdentityTests.swift in Sources */,
 				6E1BBF1E3C3051484C8D05BA /* Slice1Tests.swift in Sources */,
 				3F990D520758A034A0BD1582 /* Slice2Tests.swift in Sources */,
 				E669CE00E76C25BBB6D80FEC /* StylingTests.swift in Sources */,

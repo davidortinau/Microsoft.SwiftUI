@@ -190,6 +190,21 @@ public static class Program
             GC.KeepAlive(p40);
             return;
         }
+        // -NextScreen g1list/g1form/g1stack: G1 update scope in containers; g3identity: G3 identity across updates.
+        if (screen15 is "g1list" or "g1form" or "g1stack")
+        {
+            var g1 = new ScopeIdentity1Screen(screen15[2..]);
+            NextApplication.Run(g1.Root);
+            GC.KeepAlive(g1);
+            return;
+        }
+        if (screen15 is "g3identity")
+        {
+            var g3 = new ScopeIdentity3Screen();
+            NextApplication.Run(g3.Root);
+            GC.KeepAlive(g3);
+            return;
+        }
         // -NextScreen p38hang shows the choose-own dashboard tree (H1); p38grid the VGrid alignment (G1).
         // -NextScreen p38formtap-<variant>: a tap gesture on a Sign In shaped Form (plain: PlainProbeTests.test30FormTap).
         if (screen15 is not null && screen15.StartsWith("p38formtap-", StringComparison.Ordinal))
