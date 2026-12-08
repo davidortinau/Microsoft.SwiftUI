@@ -261,6 +261,39 @@ class GeneratorTests(unittest.TestCase):
         schema["views"][0]["properties"] = [{"name": "rect", "type": "MKMapRect", "default": None}]
         self.assertNotEqual(self.run_generator(schema).returncode, 0)
 
+    def test_record_fields_count_structs_by_size_and_nested_records_once(self):
+        schema = {"version": 1, "records": [
+            {"name": "Cam", "properties": [
+                {"name": "center", "type": "CLLocationCoordinate2D", "default": None},
+                {"name": "title", "type": "string", "default": ""}]},
+            {"name": "Context", "properties": [
+                {"name": "camera", "type": "Cam", "default": None},
+                {"name": "region", "type": "MKCoordinateRegion", "default": None},
+                {"name": "rect", "type": "MKMapRect", "default": None}]}],
+            "views": [{"name": "Globe3", "events": [{"name": "changed", "type": "Context"}], "body": "EmptyView()"}]}
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
+
+        def to_native_body(record):
+            start = elements.index(f"internal NXT{record} ToNative()")
+            return [line.strip() for line in elements[start:elements.index("return native;", start)].splitlines()]
+
+        # G2: a struct field is counted by its unmanaged size, directly after its setter.
+        context = to_native_body("Context")
+        for field in ("Region", "Rect"):
+            setter = context.index(f"native.{field} = {field};")
+            self.assertEqual(context[setter + 1], f"NextDiagnostics.CountRecordStruct({field});")
+        cam = to_native_body("Cam")
+        setter = cam.index("native.Center = Center;")
+        self.assertEqual(cam[setter + 1], "NextDiagnostics.CountRecordStruct(Center);")
+        setter = cam.index("native.Title = Title;")
+        self.assertEqual(cam[setter + 1], "NextDiagnostics.CountRecordField(Title);")
+        # A nested record is counted by its own ToNative, so the container does not count it again.
+        self.assertIn("native.Camera = Camera.ToNative();", context)
+        self.assertFalse([line for line in context if "Count" in line and "Camera" in line])
+        self.assertEqual(sum("Count" in line for line in context), 2)
+
     def test_module_enums_and_event_records_reach_csharp_as_public_types(self):
         core = {"version": 1, "enums": [{"name": "Edge", "doc": "Edge.", "swiftType": "Edge.Set",
                                           "cases": [{"name": "top", "swift": ".top"}]}],
