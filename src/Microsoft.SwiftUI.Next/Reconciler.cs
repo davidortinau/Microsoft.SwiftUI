@@ -71,6 +71,7 @@ public sealed class ComponentHost : Element
         if (!Wrapped)
             return Component.Root;
         var group = NXTFactory.Group(Key);
+        NextDiagnostics.CountStructure(1);
         group.SetChildren([Component.Root]);
         return group;
     }
@@ -201,6 +202,7 @@ public abstract class Component
 
     private void OnEnvironmentReport(string report)
     {
+        NextDiagnostics.CountEnvironmentReport(report);
         _nativeEnvironment = EnvironmentChain.ParseReport(report);
         if (ReadValuesChanged())
             Render("environment");
@@ -314,7 +316,7 @@ public abstract class Component
         {
             // ReuseKeyed rejects duplicate keys before SwiftUI ForEach gets them, as on a patch.
             mounted.Label = ReuseKeyed(element, [], label, log, inner);
-            NextDiagnostics.CountStructure();
+            NextDiagnostics.CountStructure(mounted.Label.Count);
             element.SetLabel(node, mounted.Label.Select(view => view.Node).ToArray());
         }
         if (element.PathElements is { } path)
@@ -344,12 +346,14 @@ public abstract class Component
                 : Native(modifiers).SequenceEqual(Native(previous.Modifiers))))
             return;
         var native = modifiers.Select((modifier, index) => (modifier, index)).Where(pair => pair.modifier.IsNative)
-            .Select(pair => pair.modifier.ToNative(new ModifierTarget(mounted, pair.index,
-                mounted.Slots.TryGetValue(pair.index, out var slot) ? slot.Select(child => child.Node).ToArray() : []))).ToArray();
-        if (NextDiagnostics.CountersEnabled)
-            NextDiagnostics.CountModifiers(native.Length, modifiers.Where(modifier => modifier.IsNative)
-                .Sum(modifier => modifier.PayloadBytes)
-                + mounted.Slots.Values.Sum(slot => slot.Count) * (long)IntPtr.Size);
+            .Select(pair =>
+            {
+                NXTNode[] slot = mounted.Slots.TryGetValue(pair.index, out var nodes) ? nodes.Select(child => child.Node).ToArray() : [];
+                var made = pair.modifier.ToNative(new ModifierTarget(mounted, pair.index, slot));
+                NextDiagnostics.CountModifierCall(pair.modifier, slot.Length);
+                return made;
+            }).ToArray();
+        NextDiagnostics.CountModifiers(native.Length);
         if (!element.SetModifiers(mounted.Node, native))
         {
             Console.WriteLine($"NEXT_MODIFIER_ERROR key={element.Key} error=Unsupported " +
@@ -428,7 +432,7 @@ public abstract class Component
             var views = ReuseKeyed(element, mounted.Label, label, log, inner);
             if (!views.Select(view => view.Node).SequenceEqual(mounted.Label.Select(view => view.Node)))
             {
-                NextDiagnostics.CountStructure();
+                NextDiagnostics.CountStructure(views.Count);
                 element.SetLabel(mounted.Node, views.Select(view => view.Node).ToArray());
                 log.Restructured.Add(element.Key + ".label");
             }

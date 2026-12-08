@@ -71,7 +71,7 @@ internal static class NextMapEnumSpecs
 
 }
 
-public sealed record MapPin : IRecordPayload
+public sealed record MapPin
 {
     public string Identifier { get; init; } = NextMapDefaults.MapPinIdentifier;
     public string Title { get; init; } = NextMapDefaults.MapPinTitle;
@@ -82,19 +82,21 @@ public sealed record MapPin : IRecordPayload
     {
         var native = NXTMapFactory.MapPin();
         native.Identifier = Identifier;
+        NextDiagnostics.CountRecordField(Identifier);
         native.Title = Title;
+        NextDiagnostics.CountRecordField(Title);
         native.Latitude = Latitude;
+        NextDiagnostics.CountRecordField(Latitude);
         native.Longitude = Longitude;
+        NextDiagnostics.CountRecordField(Longitude);
         return native;
     }
-
-    long IRecordPayload.PayloadBytes() => NextDiagnostics.Bytes(Identifier) + NextDiagnostics.Bytes(Title) + NextDiagnostics.Bytes(Latitude) + NextDiagnostics.Bytes(Longitude);
 }
 
 /// <summary>
 /// MapKit for SwiftUI MapCamera.
 /// </summary>
-public sealed record MapCamera : IRecordPayload
+public sealed record MapCamera
 {
     /// <summary>
     /// MapCamera.centerCoordinate: the point that the camera looks at.
@@ -117,13 +119,15 @@ public sealed record MapCamera : IRecordPayload
     {
         var native = NXTMapFactory.MapCamera();
         native.CenterCoordinate = CenterCoordinate;
+        NextDiagnostics.CountRecordStruct(CenterCoordinate);
         native.Distance = Distance;
+        NextDiagnostics.CountRecordField(Distance);
         native.Heading = Heading;
+        NextDiagnostics.CountRecordField(Heading);
         native.Pitch = Pitch;
+        NextDiagnostics.CountRecordField(Pitch);
         return native;
     }
-
-    long IRecordPayload.PayloadBytes() => NextDiagnostics.Bytes(CenterCoordinate) + NextDiagnostics.Bytes(Distance) + NextDiagnostics.Bytes(Heading) + NextDiagnostics.Bytes(Pitch);
 
     internal static MapCamera FromNative(NXTMapCamera native) => new()
     {
@@ -137,7 +141,7 @@ public sealed record MapCamera : IRecordPayload
 /// <summary>
 /// MapKit for SwiftUI MapCameraUpdateContext: the value that onMapCameraChange gives.
 /// </summary>
-public sealed record MapCameraUpdateContext : IRecordPayload
+public sealed record MapCameraUpdateContext
 {
     /// <summary>
     /// MapCameraUpdateContext.camera.
@@ -170,14 +174,17 @@ public sealed record MapCameraUpdateContext : IRecordPayload
         var native = NXTMapFactory.MapCameraUpdateContext();
         native.Camera = Camera.ToNative();
         native.Region = Region;
+        NextDiagnostics.CountRecordStruct(Region);
         native.Rect = Rect;
+        NextDiagnostics.CountRecordStruct(Rect);
         native.Reason = Reason;
+        NextDiagnostics.CountRecordField(Reason);
         native.Width = Width;
+        NextDiagnostics.CountRecordField(Width);
         native.Height = Height;
+        NextDiagnostics.CountRecordField(Height);
         return native;
     }
-
-    long IRecordPayload.PayloadBytes() => NextDiagnostics.Bytes(Camera) + NextDiagnostics.Bytes(Region) + NextDiagnostics.Bytes(Rect) + NextDiagnostics.Bytes(Reason) + NextDiagnostics.Bytes(Width) + NextDiagnostics.Bytes(Height);
 
     internal static MapCameraUpdateContext FromNative(NXTMapCameraUpdateContext native) => new()
     {

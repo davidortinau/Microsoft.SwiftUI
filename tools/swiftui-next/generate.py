@@ -724,15 +724,23 @@ def elements_source(views, records, module=None, enum_map=None):
         name = record["name"]
         if record.get("doc"):
             lines += ["/// <summary>"] + wrap_doc(record["doc"], "") + ["/// </summary>"]
-        lines += [f"public sealed record {name} : IRecordPayload", "{"]
+        lines += [f"public sealed record {name}", "{"]
         for prop in record.get("properties", []):
             lines += doc_comment(prop)
             lines.append(f'    public {element_type(prop["type"])} {pascal(prop["name"])} {{ get; init; }} = {defaults}.{name}{pascal(prop["name"])};')
         lines += ["", f"    internal NXT{name} ToNative()", "    {", f"        var native = {factory}.{name}();"]
-        lines += [f'        native.{pascal(prop["name"])} = {to_native(prop)};' for prop in record.get("properties", [])]
+        for prop in record.get("properties", []):
+            field = pascal(prop["name"])
+            # G2: each record field is counted beside its native setter, so a second conversion or a
+            # new setter is counted too (NextPayloadCounters.RecordBytes). A nested record field is
+            # counted by its own ToNative (called by to_native), so it is not counted again here; a
+            # struct field (STRUCTS) is counted by its unmanaged size.
+            lines.append(f'        native.{field} = {to_native(prop)};')
+            if prop["type"] in STRUCTS:
+                lines.append(f'        NextDiagnostics.CountRecordStruct({field});')
+            elif prop["type"] not in record_by_name:
+                lines.append(f'        NextDiagnostics.CountRecordField({field});')
         lines += ["        return native;", "    }"]
-        fields = " + ".join(f'NextDiagnostics.Bytes({pascal(prop["name"])})' for prop in record.get("properties", [])) or "0"
-        lines += ["", f"    long IRecordPayload.PayloadBytes() => {fields};"]
         if name in managed:
             # A managed record reaches event handlers as this C# record, not as the native object.
             lines += ["", f"    internal static {name} FromNative(NXT{name} native) => new()", "    {"]

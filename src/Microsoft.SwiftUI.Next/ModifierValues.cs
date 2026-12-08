@@ -15,7 +15,7 @@ public abstract record Modifier
 
     internal abstract NXTModifier ToNative(ModifierTarget target);
 
-    /// <summary>The estimated bytes of the native factory arguments (see <see cref="NextCounters.ModifierBytes"/>).</summary>
+    /// <summary>The estimated bytes of the native factory arguments (see <see cref="NextPayloadCounters.ModifierBytes"/>).</summary>
     internal abstract long PayloadBytes { get; }
 
     /// <summary>The view content of a modifier that takes a SwiftUI view builder, or null.</summary>

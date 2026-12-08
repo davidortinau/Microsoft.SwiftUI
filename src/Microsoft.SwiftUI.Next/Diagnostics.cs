@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 using Microsoft.SwiftUI.Next.Native;
 
 namespace Microsoft.SwiftUI.Next;
@@ -26,47 +28,74 @@ namespace Microsoft.SwiftUI.Next;
 /// Native property reads during a patch (one interop call each): each controlled value (for example, a
 /// TextField value) on each patch, and the destination handle of each element that has a destination.
 /// </param>
-/// <param name="RecordBytes">
-/// The fields of the records in the record values that were sent (for example, the options of a Picker),
-/// with the same sizes as <paramref name="PropertyBytes"/>. <paramref name="PropertyBytes"/> counts only
-/// one pointer for each of these records.
-/// </param>
-/// <param name="ModifierBytes">
-/// The arguments of the native modifier objects that were sent: a number is 8, a bool is 1, a string or a
-/// spec string is 2 bytes for each UTF-16 unit, an action is one pointer, and view content is one handle
-/// for each slot node.
-/// </param>
-/// <param name="ChildBytes">
-/// The node handles of the children, destination, and path assignments that were sent (one pointer each).
-/// </param>
 public readonly record struct NextCounters(
     long Renders, long NodesCreated, long PropertySets, long PropertyBytes, long ModifierSets, long StructureSets,
-    long NativeReads, long ModifierObjects, long RecordBytes = 0, long ModifierBytes = 0, long ChildBytes = 0)
+    long NativeReads, long ModifierObjects)
 {
     public static NextCounters operator -(NextCounters after, NextCounters before) => new(
         after.Renders - before.Renders, after.NodesCreated - before.NodesCreated,
         after.PropertySets - before.PropertySets, after.PropertyBytes - before.PropertyBytes,
         after.ModifierSets - before.ModifierSets, after.StructureSets - before.StructureSets,
-        after.NativeReads - before.NativeReads, after.ModifierObjects - before.ModifierObjects,
+        after.NativeReads - before.NativeReads, after.ModifierObjects - before.ModifierObjects);
+}
+
+/// <summary>
+/// G2 payload totals since the start (or since <see cref="NextDiagnostics.Reset"/>), counted where the data
+/// crosses the boundary. Subtract two snapshots to get the payload of one change. The sizes are the
+/// <see cref="NextCounters.PropertyBytes"/> sizes: a string is 2 bytes for each UTF-16 unit, data is its
+/// length, a bool is 1, a number is 8, and a native handle or callback is one pointer.
+/// </summary>
+/// <param name="RecordBytes">
+/// The record fields sent by the native setters inside each record conversion (for example, the options of a
+/// Picker). Each setter counts its field, so a second conversion is counted again.
+/// </param>
+/// <param name="ModifierBytes">
+/// The arguments of the native modifier factory calls that were made: the values, one pointer for each
+/// action, and one handle for each slot node (view content).
+/// </param>
+/// <param name="ModifierHandleBytes">The native modifier objects in the modifier arrays that were sent (one handle each).</param>
+/// <param name="ChildBytes">The node handles of the children, destination, label, and path assignments (one handle each).</param>
+/// <param name="EnvironmentReports">Environment reports received from SwiftUI (native to C#).</param>
+/// <param name="EnvironmentReportBytes">The text of the received environment reports.</param>
+public readonly record struct NextPayloadCounters(
+    long RecordBytes, long ModifierBytes, long ModifierHandleBytes, long ChildBytes, long EnvironmentReports,
+    long EnvironmentReportBytes)
+{
+    public static NextPayloadCounters operator -(NextPayloadCounters after, NextPayloadCounters before) => new(
         after.RecordBytes - before.RecordBytes, after.ModifierBytes - before.ModifierBytes,
-        after.ChildBytes - before.ChildBytes);
+        after.ModifierHandleBytes - before.ModifierHandleBytes, after.ChildBytes - before.ChildBytes,
+        after.EnvironmentReports - before.EnvironmentReports,
+        after.EnvironmentReportBytes - before.EnvironmentReportBytes);
 }
 
 /// <summary>
 /// Opt-in counters for the update scope (which SwiftUI bodies run) and the interop cost (native calls
 /// and argument bytes). Off by default; when off, each count is one flag check. Main thread only.
+/// An app can remove all counting code from a trimmed or NativeAOT build with the feature switch
+/// <c>&lt;RuntimeHostConfigurationOption Include="Microsoft.SwiftUI.Next.NextDiagnostics.IsSupported" Value="false" Trim="true" /&gt;</c>.
 /// </summary>
 public static class NextDiagnostics
 {
+    private const string SupportSwitch = "Microsoft.SwiftUI.Next.NextDiagnostics.IsSupported";
     private static bool s_enabled;
     private static NextCounters s_counters;
+    private static NextPayloadCounters s_payload;
 
-    /// <summary>Turns the C# and the native counters on or off.</summary>
+    /// <summary>
+    /// False when the app sets the feature switch <c>Microsoft.SwiftUI.Next.NextDiagnostics.IsSupported</c>
+    /// to false. The trimmer then removes the counting code, and <see cref="CountersEnabled"/> stays false.
+    /// </summary>
+    [FeatureSwitchDefinition(SupportSwitch)]
+    public static bool IsSupported => !AppContext.TryGetSwitch(SupportSwitch, out var supported) || supported;
+
+    /// <summary>Turns the C# and the native counters on or off. It stays false when <see cref="IsSupported"/> is false.</summary>
     public static bool CountersEnabled
     {
-        get => s_enabled;
+        get => s_enabled && IsSupported;
         set
         {
+            if (!IsSupported)
+                return;
             s_enabled = value;
             NXTDiagnostics.CountersEnabled = value;
         }
@@ -74,6 +103,9 @@ public static class NextDiagnostics
 
     /// <summary>The C# counters now.</summary>
     public static NextCounters Snapshot() => s_counters;
+
+    /// <summary>The G2 payload counters now.</summary>
+    public static NextPayloadCounters PayloadSnapshot() => s_payload;
 
     /// <summary>
     /// How many times SwiftUI evaluated a body for the node with this key. Each node has three layers:
@@ -93,51 +125,106 @@ public static class NextDiagnostics
     public static void Reset()
     {
         s_counters = default;
+        s_payload = default;
         NXTDiagnostics.ResetCounters();
     }
 
     internal static void CountRender()
     {
-        if (s_enabled)
+        if (s_enabled && IsSupported)
             s_counters = s_counters with { Renders = s_counters.Renders + 1 };
     }
 
     internal static void CountNode()
     {
-        if (s_enabled)
+        if (s_enabled && IsSupported)
             s_counters = s_counters with { NodesCreated = s_counters.NodesCreated + 1 };
     }
 
-    internal static void CountModifiers(int objects, long bytes)
+    // Counted beside the SetModifiers send: one handle for each native modifier object in the array.
+    internal static void CountModifiers(int objects)
     {
-        if (s_enabled)
-            s_counters = s_counters with
-            {
-                ModifierSets = s_counters.ModifierSets + 1,
-                ModifierObjects = s_counters.ModifierObjects + objects,
-                ModifierBytes = s_counters.ModifierBytes + bytes,
-            };
+        if (!s_enabled || !IsSupported)
+            return;
+        s_counters = s_counters with
+        {
+            ModifierSets = s_counters.ModifierSets + 1,
+            ModifierObjects = s_counters.ModifierObjects + objects,
+        };
+        s_payload = s_payload with { ModifierHandleBytes = s_payload.ModifierHandleBytes + objects * (long)IntPtr.Size };
     }
 
+    // Counted beside one native modifier factory call: its argument bytes and its slot node handles.
+    internal static void CountModifierCall(Elements.Modifier modifier, int slotNodes)
+    {
+        if (!s_enabled || !IsSupported)
+            return;
+        s_payload = s_payload with
+        {
+            ModifierBytes = s_payload.ModifierBytes + modifier.PayloadBytes + slotNodes * (long)IntPtr.Size,
+        };
+    }
+
+    // Counted beside a children, destination, label, or path send: one handle for each node in it.
     internal static void CountStructure(int handles)
     {
-        if (s_enabled)
-            s_counters = s_counters with
-            {
-                StructureSets = s_counters.StructureSets + 1,
-                ChildBytes = s_counters.ChildBytes + handles * (long)IntPtr.Size,
-            };
+        if (!s_enabled || !IsSupported)
+            return;
+        s_counters = s_counters with { StructureSets = s_counters.StructureSets + 1 };
+        s_payload = s_payload with { ChildBytes = s_payload.ChildBytes + handles * (long)IntPtr.Size };
     }
+
+    // Counted where SwiftUI calls C# with an environment report (native to C#).
+    internal static void CountEnvironmentReport(string report)
+    {
+        if (!s_enabled || !IsSupported)
+            return;
+        s_payload = s_payload with
+        {
+            EnvironmentReports = s_payload.EnvironmentReports + 1,
+            EnvironmentReportBytes = s_payload.EnvironmentReportBytes + Bytes(report),
+        };
+    }
+
+    // Counted beside each native setter of a generated record conversion (ToNative).
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static void CountRecordField(string? value) => CountRecordBytes(Bytes(value));
+
+    // A struct record field (for example a MapKit region) is sent by value: count its size.
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static void CountRecordStruct<T>(T value) where T : unmanaged => CountRecordBytes(Unsafe.SizeOf<T>());
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static void CountRecordField(byte[]? value) => CountRecordBytes(value?.Length ?? 0);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static void CountRecordField(bool value) => CountRecordBytes(1);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static void CountRecordField(double value) => CountRecordBytes(8);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static void CountRecordField(long value) => CountRecordBytes(8);
+
+    private static void CountRecordBytes(long bytes)
+    {
+        if (!s_enabled || !IsSupported)
+            return;
+        s_payload = s_payload with { RecordBytes = s_payload.RecordBytes + bytes };
+    }
+
+    /// <summary>The bytes of one string modifier argument (the PropertyBytes size).</summary>
+    internal static long Bytes(string? text) => (text?.Length ?? 0) * 2L;
 
     internal static void CountRead()
     {
-        if (s_enabled)
+        if (s_enabled && IsSupported)
             s_counters = s_counters with { NativeReads = s_counters.NativeReads + 1 };
     }
 
     internal static void CountSet<T>(T value)
     {
-        if (!s_enabled)
+        if (!s_enabled || !IsSupported)
             return;
         long bytes = value switch
         {
@@ -148,46 +235,10 @@ public static class NextDiagnostics
             System.Array items => items.Length * (long)IntPtr.Size,
             _ => 8,
         };
-        long records = value switch
-        {
-            System.Array items => items.OfType<IRecordPayload>().Sum(item => item.PayloadBytes()),
-            IRecordPayload record => record.PayloadBytes(),
-            _ => 0,
-        };
         s_counters = s_counters with
         {
             PropertySets = s_counters.PropertySets + 1,
             PropertyBytes = s_counters.PropertyBytes + bytes,
-            RecordBytes = s_counters.RecordBytes + records,
         };
     }
-
-    /// <summary>The estimated bytes of one record field or modifier argument (the PropertyBytes sizes).</summary>
-    internal static long Bytes(string? text) => (text?.Length ?? 0) * 2L;
-
-    internal static long Bytes(byte[]? data) => data?.Length ?? 0;
-
-    internal static long Bytes(bool value) => 1;
-
-    internal static long Bytes(double value) => 8;
-
-    internal static long Bytes(long value) => 8;
-
-    internal static long Bytes(object? value) => value switch
-    {
-        null => 0,
-        string text => Bytes(text),
-        byte[] data => Bytes(data),
-        bool => 1,
-        System.Array items => items.Length * (long)IntPtr.Size
-            + items.OfType<IRecordPayload>().Sum(item => item.PayloadBytes()),
-        IRecordPayload record => IntPtr.Size + record.PayloadBytes(),
-        _ => 8,
-    };
-}
-
-/// <summary>A generated record: the estimated bytes of its fields when it is sent (G2 diagnostics).</summary>
-internal interface IRecordPayload
-{
-    long PayloadBytes();
 }
