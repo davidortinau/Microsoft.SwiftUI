@@ -23,6 +23,7 @@
     <!-- OFL fonts from SentenceStudio (see Resources/Fonts/Licenses and font-provenance.json). -->
     <BundleResource Include="Resources/Fonts/*.ttf" LogicalName="Fonts/%(Filename)%(Extension)" Condition="'$(TargetFramework)' == 'net11.0-ios'" />
     <ProjectReference Include="../../src/Microsoft.SwiftUI.Next/Microsoft.SwiftUI.Next.csproj" />
+    <ProjectReference Include="../../src/Microsoft.SwiftUI.Next.Map/Microsoft.SwiftUI.Next.Map.csproj" />
   </ItemGroup>
   <!-- G8b: the sample Swift extension (bash scripts/build-next-sample-extension.sh). The app links it
        as a separate framework; it registers its kinds at run time (-NextScreen p42). -->

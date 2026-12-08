@@ -3,31 +3,8 @@ import Foundation
 import Observation
 import SwiftUI
 
-import MapKit
 import PhotosUI
 import WebKit
-
-@objc(NXTMapPin)
-@Observable
-public final class NXTMapPin: NSObject {
-    @objc public var identifier: String = ""
-    @objc public var title: String = ""
-    @objc public var latitude: Double = 0.0
-    @objc public var longitude: Double = 0.0
-}
-
-@objc(NXTMapCamera)
-@Observable
-public final class NXTMapCamera: NSObject {
-    @objc public var reason: String = ""
-    @objc public var latitude: Double = 0.0
-    @objc public var longitude: Double = 0.0
-    @objc public var distance: Double = 0.0
-    @objc public var heading: Double = 0.0
-    @objc public var pitch: Double = 0.0
-    @objc public var width: Double = 0.0
-    @objc public var height: Double = 0.0
-}
 
 @objc(NXTPickerOption)
 @Observable
@@ -84,169 +61,6 @@ public final class NXTWaveformBar: NSObject {
     @objc public var height: Double = 0.0
 }
 
-@objc(NXTMap)
-@Observable
-public final class NXTMap: NXTNode, NextCommonModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var pins: [NXTMapPin] = []
-    @objc public var selectedId: String = ""
-    @objc public var resetToken: String = ""
-    @objc public var position: String = "region"
-    @objc public var centerLatitude: Double = 0.0
-    @objc public var centerLongitude: Double = 0.0
-    @objc public var latitudeSpan: Double = 1.0
-    @objc public var longitudeSpan: Double = 1.0
-    @objc public var height: Double = 320.0
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var pinTapped: ((String) -> Void)?
-    @objc(setPinTapped:)
-    public func setPinTapped(_ handler: @escaping (String) -> Void) {
-        self.pinTapped = handler
-    }
-    @ObservationIgnored var positionChanged: ((String) -> Void)?
-    @objc(setPositionChanged:)
-    public func setPositionChanged(_ handler: @escaping (String) -> Void) {
-        self.positionChanged = handler
-    }
-    @ObservationIgnored var cameraChanged: ((NXTMapCamera) -> Void)?
-    @objc(setCameraChanged:)
-    public func setCameraChanged(_ handler: @escaping (NXTMapCamera) -> Void) {
-        self.cameraChanged = handler
-    }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-}
-
-private struct NXTMapView: View {
-    let model: NXTMap
-    @State private var position: MapCameraPosition
-    @State private var lastCamera: NXTMapCamera?
-    init(model: NXTMap) {
-        self.model = model
-        _position = State(initialValue: Self.cameraPosition(for: model) ?? .region(Self.initialRegion(for: model)))
-    }
-    private static func cameraPosition(for model: NXTMap) -> MapCameraPosition? {
-        switch model.position {
-        case "automatic": return .automatic
-        case "region": return .region(initialRegion(for: model))
-        default: return nil
-        }
-    }
-    // Each pin is an Annotation, so MapKit keeps it over its coordinate through every camera and layout
-    // change (a projected overlay went stale after a pop), and .automatic fits the pins.
-    @MapContentBuilder private func pinContent(_ pins: [NXTMapPin], selectedId: String) -> some MapContent {
-        ForEach(pins, id: \.identifier) { pin in
-            Annotation("", coordinate: CLLocationCoordinate2D(latitude: pin.latitude, longitude: pin.longitude), anchor: .center) {
-                pinButton(pin, selected: selectedId == pin.identifier)
-            }
-            .annotationTitles(.hidden)
-        }
-    }
-    private func positionMoved(_ value: MapCameraPosition) {
-        guard value.positionedByUser, model.position != "user" else { return }
-        model.position = "user"
-        model.positionChanged?("user")
-    }
-    private static func initialRegion(for model: NXTMap) -> MKCoordinateRegion {
-        MKCoordinateRegion(center: CLLocationCoordinate2D(
-            latitude: model.centerLatitude, longitude: model.centerLongitude),
-            span: MKCoordinateSpan(latitudeDelta: model.latitudeSpan, longitudeDelta: model.longitudeSpan))
-    }
-    private func cameraEnded(_ context: MapCameraUpdateContext, size: CGSize) {
-        let camera = NXTMapCamera()
-        camera.latitude = context.camera.centerCoordinate.latitude
-        camera.longitude = context.camera.centerCoordinate.longitude
-        camera.distance = context.camera.distance
-        camera.heading = context.camera.heading
-        camera.pitch = context.camera.pitch
-        camera.width = size.width
-        camera.height = size.height
-        if let previous = lastCamera {
-            if abs(previous.width - camera.width) > 0.5 || abs(previous.height - camera.height) > 0.5 {
-                camera.reason = "layout"
-            } else {
-                let moved = abs(previous.latitude - camera.latitude) > 0.0000001
-                    || abs(previous.longitude - camera.longitude) > 0.0000001
-                    || abs(previous.distance - camera.distance) > max(0.01, previous.distance * 0.000001)
-                    || abs(previous.heading - camera.heading) > 0.00001
-                    || abs(previous.pitch - camera.pitch) > 0.00001
-                guard moved else { return }
-                camera.reason = position.positionedByUser ? "user" : "programmatic"
-            }
-        } else {
-            camera.reason = "initial"
-        }
-        lastCamera = camera
-        model.cameraChanged?(camera)
-    }
-    // MapKit hosts each Annotation's content apart from this body, and SwiftUI compares its inputs. The model is
-    // a mutable class, so the pin takes its selection and title as values; otherwise a selection is not redrawn.
-    private func pinButton(_ pin: NXTMapPin, selected: Bool) -> some View {
-        NXTMapPinButton(key: model.key, identifier: pin.identifier, title: pin.title,
-            selected: selected, tapped: model.pinTapped)
-    }
-    private struct NXTMapPinButton: View {
-        let key: String
-        let identifier: String
-        let title: String
-        let selected: Bool
-        let tapped: ((String) -> Void)?
-        var body: some View {
-            Button {
-                tapped?(identifier)
-            } label: {
-                Text(verbatim: title)
-                    .font(.caption.bold())
-                    .lineLimit(2)
-                    .frame(width: 96, height: 44)
-                    .foregroundStyle(.white)
-                    .background(selected ? Color.red : Color.brown, in: Capsule())
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier(key + ".pin." + identifier)
-            .accessibilityValue(selected ? "Selected" : "Not selected")
-        }
-    }
-    var body: some View {
-        let _ = nextCountBody(model.key)
-        GeometryReader { geometry in
-            // Read the pins and the selection here, so this body observes them (the content closures run later).
-            let pins = model.pins, selectedId = model.selectedId
-            Map(position: $position) { pinContent(pins, selectedId: selectedId) }
-                .mapStyle(.standard(pointsOfInterest: .excludingAll))
-                .accessibilityIdentifier(model.key)
-                .onTapGesture { model.pinTapped?("") }
-                .onMapCameraChange(frequency: .onEnd) { context in
-                    cameraEnded(context, size: geometry.size)
-                }
-                .clipped()
-                .onChange(of: model.pins) {
-                    // A Binding that ignores writes keeps .automatic, so SwiftUI refits new content after a user pan.
-                    if model.position == "automatic" && position.positionedByUser { position = .automatic }
-                }
-                .onChange(of: model.resetToken) { position = Self.cameraPosition(for: model) ?? .region(Self.initialRegion(for: model)) }
-                .onChange(of: model.position) { if let value = Self.cameraPosition(for: model) { position = value } }
-                .onChange(of: position) { positionMoved(position) }
-        }
-        .frame(height: model.height)
-    }
-}
-
 @objc(NXTText)
 @Observable
 public final class NXTText: NXTNode, NextCommonModel, NXTModifiable {
@@ -265,7 +79,7 @@ public final class NXTText: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -309,22 +123,22 @@ public final class NXTTextField: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var changed: ((String) -> Void)?
+    @ObservationIgnored public var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
         self.changed = handler
     }
-    @ObservationIgnored var focusChanged: ((Bool) -> Void)?
+    @ObservationIgnored public var focusChanged: ((Bool) -> Void)?
     @objc(setFocusChanged:)
     public func setFocusChanged(_ handler: @escaping (Bool) -> Void) {
         self.focusChanged = handler
     }
-    @ObservationIgnored var submitted: ((String) -> Void)?
+    @ObservationIgnored public var submitted: ((String) -> Void)?
     @objc(setSubmitted:)
     public func setSubmitted(_ handler: @escaping (String) -> Void) {
         self.submitted = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -384,17 +198,17 @@ public final class NXTSecureField: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var changed: ((String) -> Void)?
+    @ObservationIgnored public var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
         self.changed = handler
     }
-    @ObservationIgnored var focusChanged: ((Bool) -> Void)?
+    @ObservationIgnored public var focusChanged: ((Bool) -> Void)?
     @objc(setFocusChanged:)
     public func setFocusChanged(_ handler: @escaping (Bool) -> Void) {
         self.focusChanged = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -457,7 +271,7 @@ public final class NXTLabeledContent: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -540,7 +354,7 @@ public final class NXTVStack: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -617,7 +431,7 @@ public final class NXTGroup: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -693,7 +507,7 @@ public final class NXTButtonStyleLabel: NXTNode, NextCommonModel, NXTModifiable 
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -725,7 +539,7 @@ public final class NXTCustomLayout: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -805,7 +619,7 @@ public final class NXTHStack: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -882,7 +696,7 @@ public final class NXTNativeView: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -917,12 +731,12 @@ public final class NXTExtensionView: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var message: ((String) -> Void)?
+    @ObservationIgnored public var message: ((String) -> Void)?
     @objc(setMessage:)
     public func setMessage(_ handler: @escaping (String) -> Void) {
         self.message = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -994,7 +808,7 @@ public final class NXTSpacer: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -1032,7 +846,7 @@ public final class NXTSymbol: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -1109,17 +923,17 @@ public final class NXTList: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var searchPlacement: String = ""
     @objc public var searchKeepsToolbar: Bool = false
     @objc public var scrollDismissesKeyboard: String = ""
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
     }
-    @ObservationIgnored var searchChanged: ((String) -> Void)?
+    @ObservationIgnored public var searchChanged: ((String) -> Void)?
     @objc(setSearchChanged:)
     public func setSearchChanged(_ handler: @escaping (String) -> Void) {
         self.searchChanged = handler
     }
-    @ObservationIgnored var searchTokensChanged: ((String) -> Void)?
+    @ObservationIgnored public var searchTokensChanged: ((String) -> Void)?
     @objc(setSearchTokensChanged:)
     public func setSearchTokensChanged(_ handler: @escaping (String) -> Void) {
         self.searchTokensChanged = handler
@@ -1212,7 +1026,7 @@ public final class NXTButton: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -1337,17 +1151,17 @@ public final class NXTForm: NXTNode, NextCommonModel, NextRowsModel, NextPageMod
     @objc public var searchPlacement: String = ""
     @objc public var searchKeepsToolbar: Bool = false
     @objc public var scrollDismissesKeyboard: String = ""
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
     }
-    @ObservationIgnored var searchChanged: ((String) -> Void)?
+    @ObservationIgnored public var searchChanged: ((String) -> Void)?
     @objc(setSearchChanged:)
     public func setSearchChanged(_ handler: @escaping (String) -> Void) {
         self.searchChanged = handler
     }
-    @ObservationIgnored var searchTokensChanged: ((String) -> Void)?
+    @ObservationIgnored public var searchTokensChanged: ((String) -> Void)?
     @objc(setSearchTokensChanged:)
     public func setSearchTokensChanged(_ handler: @escaping (String) -> Void) {
         self.searchTokensChanged = handler
@@ -1459,7 +1273,7 @@ public final class NXTSection: NXTNode, NextCommonModel, NextRowsModel, NXTModif
     @objc public var rowInsetLeading: Double = -1.0
     @objc public var rowInsetBottom: Double = -1.0
     @objc public var rowInsetTrailing: Double = -1.0
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -1559,12 +1373,12 @@ public final class NXTToggle: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var changed: ((Bool) -> Void)?
+    @ObservationIgnored public var changed: ((Bool) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (Bool) -> Void) {
         self.changed = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -1613,12 +1427,12 @@ public final class NXTSlider: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var changed: ((Double) -> Void)?
+    @ObservationIgnored public var changed: ((Double) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (Double) -> Void) {
         self.changed = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -1679,12 +1493,12 @@ public final class NXTPicker: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var changed: ((String) -> Void)?
+    @ObservationIgnored public var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
         self.changed = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -1759,7 +1573,7 @@ public final class NXTProgress: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -1818,12 +1632,12 @@ public final class NXTNavigationStack: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var pathChanged: ((Double) -> Void)?
+    @ObservationIgnored public var pathChanged: ((Double) -> Void)?
     @objc(setPathChanged:)
     public func setPathChanged(_ handler: @escaping (Double) -> Void) {
         self.pathChanged = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -1947,12 +1761,12 @@ public final class NXTTabs: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var changed: ((String) -> Void)?
+    @ObservationIgnored public var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
         self.changed = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -2054,7 +1868,7 @@ public final class NXTTab: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -2143,22 +1957,22 @@ public final class NXTSplitView: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var visibilityChanged: ((String) -> Void)?
+    @ObservationIgnored public var visibilityChanged: ((String) -> Void)?
     @objc(setVisibilityChanged:)
     public func setVisibilityChanged(_ handler: @escaping (String) -> Void) {
         self.visibilityChanged = handler
     }
-    @ObservationIgnored var compactColumnChanged: ((String) -> Void)?
+    @ObservationIgnored public var compactColumnChanged: ((String) -> Void)?
     @objc(setCompactColumnChanged:)
     public func setCompactColumnChanged(_ handler: @escaping (String) -> Void) {
         self.compactColumnChanged = handler
     }
-    @ObservationIgnored var horizontalSizeClassChanged: ((String) -> Void)?
+    @ObservationIgnored public var horizontalSizeClassChanged: ((String) -> Void)?
     @objc(setHorizontalSizeClassChanged:)
     public func setHorizontalSizeClassChanged(_ handler: @escaping (String) -> Void) {
         self.horizontalSizeClassChanged = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -2345,17 +2159,17 @@ public final class NXTTheme: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var dynamicTypeChanged: ((String) -> Void)?
+    @ObservationIgnored public var dynamicTypeChanged: ((String) -> Void)?
     @objc(setDynamicTypeChanged:)
     public func setDynamicTypeChanged(_ handler: @escaping (String) -> Void) {
         self.dynamicTypeChanged = handler
     }
-    @ObservationIgnored var widthChanged: ((Double) -> Void)?
+    @ObservationIgnored public var widthChanged: ((Double) -> Void)?
     @objc(setWidthChanged:)
     public func setWidthChanged(_ handler: @escaping (Double) -> Void) {
         self.widthChanged = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -2474,7 +2288,7 @@ public final class NXTGauge: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -2537,7 +2351,7 @@ public final class NXTByteImage: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -2610,12 +2424,12 @@ public final class NXTSheet: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var dismissed: ((String) -> Void)?
+    @ObservationIgnored public var dismissed: ((String) -> Void)?
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
         self.dismissed = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -2727,12 +2541,12 @@ public final class NXTCover: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var dismissed: ((String) -> Void)?
+    @ObservationIgnored public var dismissed: ((String) -> Void)?
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
         self.dismissed = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -2842,7 +2656,7 @@ public final class NXTToolbarItem: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -2924,7 +2738,7 @@ public final class NXTToolbar: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -3033,7 +2847,7 @@ public final class NXTCircle: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -3118,7 +2932,7 @@ public final class NXTVGrid: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -3228,17 +3042,17 @@ public final class NXTScroll: NXTNode, NextCommonModel, NextPageModel, NXTModifi
     @objc public var searchPlacement: String = ""
     @objc public var searchKeepsToolbar: Bool = false
     @objc public var scrollDismissesKeyboard: String = ""
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
     }
-    @ObservationIgnored var searchChanged: ((String) -> Void)?
+    @ObservationIgnored public var searchChanged: ((String) -> Void)?
     @objc(setSearchChanged:)
     public func setSearchChanged(_ handler: @escaping (String) -> Void) {
         self.searchChanged = handler
     }
-    @ObservationIgnored var searchTokensChanged: ((String) -> Void)?
+    @ObservationIgnored public var searchTokensChanged: ((String) -> Void)?
     @objc(setSearchTokensChanged:)
     public func setSearchTokensChanged(_ handler: @escaping (String) -> Void) {
         self.searchTokensChanged = handler
@@ -3340,17 +3154,17 @@ public final class NXTConfirmationDialog: NXTNode, NextCommonModel, NXTModifiabl
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var selected: ((String) -> Void)?
+    @ObservationIgnored public var selected: ((String) -> Void)?
     @objc(setSelected:)
     public func setSelected(_ handler: @escaping (String) -> Void) {
         self.selected = handler
     }
-    @ObservationIgnored var dismissed: ((String) -> Void)?
+    @ObservationIgnored public var dismissed: ((String) -> Void)?
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
         self.dismissed = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -3453,17 +3267,17 @@ public final class NXTAlert: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var selected: ((String) -> Void)?
+    @ObservationIgnored public var selected: ((String) -> Void)?
     @objc(setSelected:)
     public func setSelected(_ handler: @escaping (String) -> Void) {
         self.selected = handler
     }
-    @ObservationIgnored var dismissed: ((String) -> Void)?
+    @ObservationIgnored public var dismissed: ((String) -> Void)?
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
         self.dismissed = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -3566,7 +3380,7 @@ public final class NXTMenu: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -3657,22 +3471,22 @@ public final class NXTPhotosPicker: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var picked: ((NXTPhotoPick) -> Void)?
+    @ObservationIgnored public var picked: ((NXTPhotoPick) -> Void)?
     @objc(setPicked:)
     public func setPicked(_ handler: @escaping (NXTPhotoPick) -> Void) {
         self.picked = handler
     }
-    @ObservationIgnored var cancelled: ((String) -> Void)?
+    @ObservationIgnored public var cancelled: ((String) -> Void)?
     @objc(setCancelled:)
     public func setCancelled(_ handler: @escaping (String) -> Void) {
         self.cancelled = handler
     }
-    @ObservationIgnored var failed: ((String) -> Void)?
+    @ObservationIgnored public var failed: ((String) -> Void)?
     @objc(setFailed:)
     public func setFailed(_ handler: @escaping (String) -> Void) {
         self.failed = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -3736,27 +3550,27 @@ public final class NXTFileImporter: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var imported: ((NXTImportedFile) -> Void)?
+    @ObservationIgnored public var imported: ((NXTImportedFile) -> Void)?
     @objc(setImported:)
     public func setImported(_ handler: @escaping (NXTImportedFile) -> Void) {
         self.imported = handler
     }
-    @ObservationIgnored var cancelled: ((String) -> Void)?
+    @ObservationIgnored public var cancelled: ((String) -> Void)?
     @objc(setCancelled:)
     public func setCancelled(_ handler: @escaping (String) -> Void) {
         self.cancelled = handler
     }
-    @ObservationIgnored var failed: ((String) -> Void)?
+    @ObservationIgnored public var failed: ((String) -> Void)?
     @objc(setFailed:)
     public func setFailed(_ handler: @escaping (String) -> Void) {
         self.failed = handler
     }
-    @ObservationIgnored var dismissed: ((String) -> Void)?
+    @ObservationIgnored public var dismissed: ((String) -> Void)?
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
         self.dismissed = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -3854,22 +3668,22 @@ public final class NXTWebView: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var loaded: ((String) -> Void)?
+    @ObservationIgnored public var loaded: ((String) -> Void)?
     @objc(setLoaded:)
     public func setLoaded(_ handler: @escaping (String) -> Void) {
         self.loaded = handler
     }
-    @ObservationIgnored var failed: ((String) -> Void)?
+    @ObservationIgnored public var failed: ((String) -> Void)?
     @objc(setFailed:)
     public func setFailed(_ handler: @escaping (String) -> Void) {
         self.failed = handler
     }
-    @ObservationIgnored var scriptResult: ((NXTScriptResult) -> Void)?
+    @ObservationIgnored public var scriptResult: ((NXTScriptResult) -> Void)?
     @objc(setScriptResult:)
     public func setScriptResult(_ handler: @escaping (NXTScriptResult) -> Void) {
         self.scriptResult = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -3919,17 +3733,17 @@ public final class NXTTextEditor: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var changed: ((String) -> Void)?
+    @ObservationIgnored public var changed: ((String) -> Void)?
     @objc(setChanged:)
     public func setChanged(_ handler: @escaping (String) -> Void) {
         self.changed = handler
     }
-    @ObservationIgnored var focusChanged: ((Bool) -> Void)?
+    @ObservationIgnored public var focusChanged: ((Bool) -> Void)?
     @objc(setFocusChanged:)
     public func setFocusChanged(_ handler: @escaping (Bool) -> Void) {
         self.focusChanged = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -3987,7 +3801,7 @@ public final class NXTHScroll: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -4067,7 +3881,7 @@ public final class NXTFitStack: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -4164,12 +3978,12 @@ public final class NXTToast: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var dismissed: ((String) -> Void)?
+    @ObservationIgnored public var dismissed: ((String) -> Void)?
     @objc(setDismissed:)
     public func setDismissed(_ handler: @escaping (String) -> Void) {
         self.dismissed = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -4282,12 +4096,12 @@ public final class NXTBlockingOverlay: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var cancelled: ((String) -> Void)?
+    @ObservationIgnored public var cancelled: ((String) -> Void)?
     @objc(setCancelled:)
     public func setCancelled(_ handler: @escaping (String) -> Void) {
         self.cancelled = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -4407,7 +4221,7 @@ public final class NXTBottomInset: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -4511,12 +4325,12 @@ public final class NXTWaveform: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var seeked: ((Double) -> Void)?
+    @ObservationIgnored public var seeked: ((Double) -> Void)?
     @objc(setSeeked:)
     public func setSeeked(_ handler: @escaping (Double) -> Void) {
         self.seeked = handler
     }
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -4584,7 +4398,7 @@ public final class NXTDivider: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var doubleTapEnabled: Bool = false
     @objc public var doubleTapActionName: String = ""
     @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored var doubleTapped: ((String) -> Void)?
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
     @objc(setDoubleTapped:)
     public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
         self.doubleTapped = handler
@@ -4605,10 +4419,6 @@ private struct NXTDividerView: View {
 
 @objc(NXTFactory)
 public final class NXTFactory: NSObject {
-    @objc(mapPin)
-    public static func mapPin() -> NXTMapPin { NXTMapPin() }
-    @objc(mapCamera)
-    public static func mapCamera() -> NXTMapCamera { NXTMapCamera() }
     @objc(pickerOption)
     public static func pickerOption() -> NXTPickerOption { NXTPickerOption() }
     @objc(dialogAction)
@@ -4623,10 +4433,6 @@ public final class NXTFactory: NSObject {
     public static func searchToken() -> NXTSearchToken { NXTSearchToken() }
     @objc(waveformBar)
     public static func waveformBar() -> NXTWaveformBar { NXTWaveformBar() }
-    @objc(mapWithKey:)
-    public static func map(key: String) -> NXTMap {
-        NXTMap(key: key)
-    }
     @objc(textWithKey:)
     public static func text(key: String) -> NXTText {
         NXTText(key: key)
@@ -4966,7 +4772,6 @@ public final class NXTFactory: NSObject {
 @MainActor
 func nextRender(_ node: NXTNode) -> AnyView {
     switch node {
-    case let model as NXTMap: return AnyView(NextModifierChain(model: model, content: AnyView(NXTMapView(model: model).nextCommon(model))))
     case let model as NXTText: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTextView(model: model).nextCommon(model))))
     case let model as NXTTextField: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTextFieldView(model: model).nextCommon(model))))
     case let model as NXTSecureField: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSecureFieldView(model: model).nextCommon(model))))
@@ -5016,6 +4821,7 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTBottomInset: return AnyView(NextModifierChain(model: model, content: AnyView(NXTBottomInsetView(model: model).nextCommon(model))))
     case let model as NXTWaveform: return AnyView(NextModifierChain(model: model, content: AnyView(NXTWaveformView(model: model).nextCommon(model))))
     case let model as NXTDivider: return AnyView(NextModifierChain(model: model, content: AnyView(NXTDividerView(model: model).nextCommon(model))))
+    case let model as NXTRenderableNode: return model.nextBody()
     default:
         NSLog("SwiftUI Next: unsupported node type %@", String(describing: type(of: node)))
         return AnyView(Text("Unsupported SwiftUI Next node").foregroundStyle(.red))

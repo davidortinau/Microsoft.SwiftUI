@@ -17,6 +17,7 @@ export BARISTA_NOTES_SOURCE=/path/to/BaristaNotes
 python3 -B -m unittest discover -s tools/swiftui-next -p 'test_*.py'
 python3 tools/swiftui-next/generate.py --check
 bash scripts/build-next-ios-simulator.sh
+bash scripts/build-next-map.sh
 dotnet build samples/SwiftUINext.Beans/SwiftUINext.Beans.csproj \
   -c Debug -r iossimulator-arm64
 ```
@@ -37,11 +38,14 @@ writes it back to SwiftUI. A repeated tap or an empty-map tap clears the
 selection. **Separate / overlap pins** changes the sample data; the last pin
 in the array is on top at an overlap.
 
-The `Map`, `MapPin`, and `MapCamera` definitions are in
-`schemas/next-views.json`. Run `python3 tools/swiftui-next/generate.py` after
-editing the schema. It generates typed Objective-C records, array properties,
-callbacks, C# factories, and the rendering dispatch. Neither `Runtime.swift`
-nor the old bridge needs a new view-kind entry.
+The `Map`, `MapPin`, and `MapCamera` definitions are in the module schema
+`schemas/next-map.json`. They ship in the separate `Microsoft.SwiftUI.Next.Map`
+package (`src/Microsoft.SwiftUI.Next.Map`, native framework
+`MicrosoftSwiftUINextMap`), so the core package does not link MapKit. Run
+`python3 tools/swiftui-next/generate.py` after editing a schema. It generates
+typed Objective-C records, array properties, callbacks and C# elements. A
+module view draws itself through `NXTRenderableNode`, so neither
+`Runtime.swift` nor the core dispatch needs a new view-kind entry.
 
 The map uses `MapReader` to place SwiftUI buttons above a SwiftUI `Map`.
 Each pin has a 96 by 44 point rectangular hit target. This avoids a guessed

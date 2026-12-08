@@ -15,54 +15,6 @@ interface NXTNode
 
 [BaseType(typeof(NSObject))]
 [DisableDefaultCtor]
-interface NXTMapPin
-{
-    [Export("identifier")]
-    string Identifier { get; set; }
-
-    [Export("title")]
-    string Title { get; set; }
-
-    [Export("latitude")]
-    double Latitude { get; set; }
-
-    [Export("longitude")]
-    double Longitude { get; set; }
-
-}
-
-[BaseType(typeof(NSObject))]
-[DisableDefaultCtor]
-interface NXTMapCamera
-{
-    [Export("reason")]
-    string Reason { get; set; }
-
-    [Export("latitude")]
-    double Latitude { get; set; }
-
-    [Export("longitude")]
-    double Longitude { get; set; }
-
-    [Export("distance")]
-    double Distance { get; set; }
-
-    [Export("heading")]
-    double Heading { get; set; }
-
-    [Export("pitch")]
-    double Pitch { get; set; }
-
-    [Export("width")]
-    double Width { get; set; }
-
-    [Export("height")]
-    double Height { get; set; }
-
-}
-
-[BaseType(typeof(NSObject))]
-[DisableDefaultCtor]
 interface NXTPickerOption
 {
     [Export("value")]
@@ -160,93 +112,6 @@ interface NXTWaveformBar
 {
     [Export("height")]
     double Height { get; set; }
-
-}
-
-[BaseType(typeof(NXTNode))]
-[DisableDefaultCtor]
-interface NXTMap
-{
-    [Export("modifiers", ArgumentSemantic.Copy)]
-    NXTModifier[] Modifiers { get; set; }
-
-    [Export("pins")]
-    NXTMapPin[] Pins { get; set; }
-
-    [Export("selectedId")]
-    string SelectedId { get; set; }
-
-    [Export("resetToken")]
-    string ResetToken { get; set; }
-
-    [Export("position")]
-    string Position { get; set; }
-
-    [Export("centerLatitude")]
-    double CenterLatitude { get; set; }
-
-    [Export("centerLongitude")]
-    double CenterLongitude { get; set; }
-
-    [Export("latitudeSpan")]
-    double LatitudeSpan { get; set; }
-
-    [Export("longitudeSpan")]
-    double LongitudeSpan { get; set; }
-
-    [Export("height")]
-    double Height { get; set; }
-
-    [Export("accessibilityText")]
-    string AccessibilityText { get; set; }
-
-    [Export("accessibilitySelected")]
-    bool AccessibilitySelected { get; set; }
-
-    [Export("accessibilityHidden")]
-    bool AccessibilityHidden { get; set; }
-
-    [Export("speechLanguage")]
-    string SpeechLanguage { get; set; }
-
-    [Export("announcement")]
-    string Announcement { get; set; }
-
-    [Export("announcementRequest")]
-    double AnnouncementRequest { get; set; }
-
-    [Export("systemFont")]
-    bool SystemFont { get; set; }
-
-    [Export("layoutPriority")]
-    double LayoutPriority { get; set; }
-
-    [Export("fixedWidth")]
-    bool FixedWidth { get; set; }
-
-    [Export("rowBackgroundHidden")]
-    bool RowBackgroundHidden { get; set; }
-
-    [Export("doubleTapEnabled")]
-    bool DoubleTapEnabled { get; set; }
-
-    [Export("doubleTapActionName")]
-    string DoubleTapActionName { get; set; }
-
-    [Export("hiddenInCompactWidth")]
-    bool HiddenInCompactWidth { get; set; }
-
-    [Export("setPinTapped:")]
-    void SetPinTapped(Action<string> handler);
-
-    [Export("setPositionChanged:")]
-    void SetPositionChanged(Action<string> handler);
-
-    [Export("setCameraChanged:")]
-    void SetCameraChanged(Action<NXTMapCamera> handler);
-
-    [Export("setDoubleTapped:")]
-    void SetDoubleTapped(Action<string> handler);
 
 }
 
@@ -4153,12 +4018,6 @@ interface NXTModifier
 [BaseType(typeof(NSObject))]
 interface NXTFactory
 {
-    [Static, Export("mapPin")]
-    NXTMapPin MapPin();
-
-    [Static, Export("mapCamera")]
-    NXTMapCamera MapCamera();
-
     [Static, Export("pickerOption")]
     NXTPickerOption PickerOption();
 
@@ -4179,9 +4038,6 @@ interface NXTFactory
 
     [Static, Export("waveformBar")]
     NXTWaveformBar WaveformBar();
-
-    [Static, Export("mapWithKey:")]
-    NXTMap Map(string key);
 
     [Static, Export("textWithKey:")]
     NXTText Text(string key);

@@ -19,17 +19,24 @@ open class NXTModifier: NSObject {
 
 /// A node that carries an ordered list of SwiftUI modifiers.
 @MainActor
-protocol NXTModifiable: AnyObject {
+/// Public because public generated models conform to it; it is for generated code only.
+public protocol NXTModifiable: AnyObject {
     var modifiers: [NXTModifier] { get }
 }
 
 /// Applies the modifiers of a node to its view, first to last. The body reads `model.modifiers`,
 /// so a new list from C# draws the view again.
-struct NextModifierChain<Model: NXTModifiable>: View {
+@_spi(NextGenerated)
+public struct NextModifierChain<Model: NXTModifiable>: View {
     let model: Model
     let content: AnyView
 
-    var body: some View {
+    public init(model: Model, content: AnyView) {
+        self.model = model
+        self.content = content
+    }
+
+    public var body: some View {
         let _ = nextCountBody((model as? NXTNode)?.key ?? "", layer: "chain")
         return model.modifiers.reduce(content) { view, modifier in modifier.apply(view) }
     }

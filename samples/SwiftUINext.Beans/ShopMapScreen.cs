@@ -1,5 +1,6 @@
 using Microsoft.SwiftUI.Next.Elements;
 using Microsoft.SwiftUI.Next.Native;
+using Microsoft.SwiftUI.Next.Native.Map;
 
 namespace SwiftUINext.Beans;
 
@@ -33,7 +34,7 @@ internal sealed class ShopMapScreen : Component
                     CenterLongitude = -122.43,
                     LatitudeSpan = 0.12,
                     LongitudeSpan = 0.12,
-                    Height = _small ? 240 : NextDefaults.MapHeight,
+                    Height = _small ? 240 : NextMapDefaults.MapHeight,
                     PinTapped = id => OnPinTapped(pins, id),
                     CameraChanged = OnCameraChanged,
                 },

@@ -5,33 +5,6 @@ namespace Microsoft.SwiftUI.Next;
 
 public static class NextUI
 {
-    public static NXTMapPin MapPin(string identifier, string title, double latitude, double longitude)
-    {
-        ArgumentNullException.ThrowIfNull(identifier);
-        ArgumentNullException.ThrowIfNull(title);
-        var node = NXTFactory.MapPin();
-        node.Identifier = identifier;
-        node.Title = title;
-        node.Latitude = latitude;
-        node.Longitude = longitude;
-        return node;
-    }
-
-    public static NXTMapCamera MapCamera(string reason, double latitude, double longitude, double distance, double heading, double pitch, double width, double height)
-    {
-        ArgumentNullException.ThrowIfNull(reason);
-        var node = NXTFactory.MapCamera();
-        node.Reason = reason;
-        node.Latitude = latitude;
-        node.Longitude = longitude;
-        node.Distance = distance;
-        node.Heading = heading;
-        node.Pitch = pitch;
-        node.Width = width;
-        node.Height = height;
-        return node;
-    }
-
     public static NXTPickerOption PickerOption(string value, string title)
     {
         ArgumentNullException.ThrowIfNull(value);
@@ -108,43 +81,6 @@ public static class NextUI
     {
         var node = NXTFactory.WaveformBar();
         node.Height = height;
-        return node;
-    }
-
-    public static NXTMap Map(string key, NXTMapPin[] pins, string selectedId, string resetToken, string position, double centerLatitude, double centerLongitude, double latitudeSpan, double longitudeSpan, double height, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(key);
-        ArgumentNullException.ThrowIfNull(pins);
-        ArgumentNullException.ThrowIfNull(selectedId);
-        ArgumentNullException.ThrowIfNull(resetToken);
-        ArgumentNullException.ThrowIfNull(position);
-        ArgumentNullException.ThrowIfNull(accessibilityText);
-        ArgumentNullException.ThrowIfNull(speechLanguage);
-        ArgumentNullException.ThrowIfNull(announcement);
-        ArgumentNullException.ThrowIfNull(doubleTapActionName);
-        var node = NXTFactory.Map(key);
-        node.Pins = pins;
-        node.SelectedId = selectedId;
-        node.ResetToken = resetToken;
-        node.Position = position;
-        node.CenterLatitude = centerLatitude;
-        node.CenterLongitude = centerLongitude;
-        node.LatitudeSpan = latitudeSpan;
-        node.LongitudeSpan = longitudeSpan;
-        node.Height = height;
-        node.AccessibilityText = accessibilityText;
-        node.AccessibilitySelected = accessibilitySelected;
-        node.AccessibilityHidden = accessibilityHidden;
-        node.SpeechLanguage = speechLanguage;
-        node.Announcement = announcement;
-        node.AnnouncementRequest = announcementRequest;
-        node.SystemFont = systemFont;
-        node.LayoutPriority = layoutPriority;
-        node.FixedWidth = fixedWidth;
-        node.RowBackgroundHidden = rowBackgroundHidden;
-        node.DoubleTapEnabled = doubleTapEnabled;
-        node.DoubleTapActionName = doubleTapActionName;
-        node.HiddenInCompactWidth = hiddenInCompactWidth;
         return node;
     }
 

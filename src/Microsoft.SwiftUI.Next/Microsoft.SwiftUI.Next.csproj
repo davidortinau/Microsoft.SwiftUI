@@ -23,8 +23,12 @@
     <ObjcBindingApiDefinition Include="Native/Extensions.cs" />
     <NativeReference Include="$(NextNativeFramework)">
       <Kind>Framework</Kind>
-      <Frameworks>SwiftUI MapKit</Frameworks>
+      <Frameworks>SwiftUI</Frameworks>
     </NativeReference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Generated module packages (schemas/next-map.json) build on the internal element APIs. -->
+    <InternalsVisibleTo Include="Microsoft.SwiftUI.Next.Map" />
   </ItemGroup>
   <Target Name="RequireNextNativeFramework" BeforeTargets="PrepareForBuild"
           Condition="!Exists('$(NextNativeFramework)/Info.plist')">

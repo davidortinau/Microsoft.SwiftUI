@@ -6,7 +6,7 @@ import UniformTypeIdentifiers
 import WebKit
 
 @objc(NXTNode)
-public class NXTNode: NSObject {
+open class NXTNode: NSObject {
     @objc public let key: String
 
     @objc public init(key: String) {
@@ -40,8 +40,8 @@ public final class NXTDiagnostics: NSObject {
     }
 }
 
-@inline(__always)
-func nextCountBody(_ key: String, layer: String = "") {
+@_spi(NextGenerated)
+public func nextCountBody(_ key: String, layer: String = "") {
     if NXTDiagnostics.enabled {
         // Keys: "<key>" for the generated view, "<layer>:<key>" for a wrapper layer or a helper view
         // ("helper.<Type>:<key>"; the key is empty when the helper has no node).
@@ -1077,11 +1077,20 @@ extension View {
     }
 }
 
+// MARK: Module views
+
+/// A view model from a module package (for example MicrosoftSwiftUINextMap). The generated core
+/// nextRender cannot name module types, so a module model draws itself.
+public protocol NXTRenderableNode: NXTNode {
+    @MainActor func nextBody() -> AnyView
+}
+
 // MARK: Common accessibility
 
 /// Properties that every view has (the schema "common" group). Each modifier has a neutral value,
 /// so a change applies in place and does not replace the view (a replaced view loses its state).
-protocol NextCommonModel: AnyObject {
+/// Public because public generated models conform to it; it is for generated code only.
+public protocol NextCommonModel: AnyObject {
     var key: String { get }
     var accessibilityText: String { get }
     var accessibilitySelected: Bool { get }
@@ -1303,7 +1312,8 @@ func nextTextAlignment(_ name: String) -> TextAlignment {
 }
 
 extension View {
-    func nextCommon(_ model: NextCommonModel) -> some View {
+    @_spi(NextGenerated)
+    public func nextCommon(_ model: NextCommonModel) -> some View {
         modifier(NextCommonModifier(model: model))
     }
 }

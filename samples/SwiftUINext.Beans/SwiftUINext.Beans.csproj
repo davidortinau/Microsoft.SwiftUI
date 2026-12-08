@@ -22,6 +22,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/Microsoft.SwiftUI.Next/Microsoft.SwiftUI.Next.csproj" />
+    <ProjectReference Include="../../src/Microsoft.SwiftUI.Next.Map/Microsoft.SwiftUI.Next.Map.csproj" />
     <ProjectReference Include="../SwiftUINext.BaristaCore/SwiftUINext.BaristaCore.csproj" />
   </ItemGroup>
   <Target Name="RequireBaristaNotesSource" BeforeTargets="PrepareForBuild"
