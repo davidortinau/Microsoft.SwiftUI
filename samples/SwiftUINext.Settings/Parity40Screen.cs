@@ -39,10 +39,10 @@ internal sealed class Parity40Screen : Component
                 Title = "Beans", Symbol = "cup.and.saucer",
                 Children =
                 [
-                    new Navigation("native.p40.nav")
+                    new NavigationStack("native.p40.nav")
                     {
-                        Destination = _pushed ? Detail() : null,
-                        Dismissed = _ => _pushed = false,
+                        Path = _pushed ? [Detail()] : [],
+                        PathChanged = count => { if (count == 0) _pushed = false; },
                         Children = [Root()],
                     },
                 ],

@@ -40,12 +40,11 @@ internal sealed class BeansScreen : Component
         beans => SetState(() => { _beans = beans; _listError = null; }),
         error => SetState(() => _listError = error.Message));
 
-    protected override Element Body() => new Navigation("beans.navigation")
+    protected override Element Body() => new NavigationStack("beans.navigation")
     {
-        Title = "Beans",
-        Children = [new List("beans.list") { Children = ListRows() }.ListStyle(ListStyle.Plain)],
-        Destination = _shopMap is { } map ? new ComponentHost("shops.host", map) : _detail is { } detail ? DetailPage(detail) : null,
-        Dismissed = _ => CloseDestination(),
+        Children = [new List("beans.list") { Children = ListRows() }.ListStyle(ListStyle.Plain).NavigationTitle("Beans")],
+        Path = _shopMap is { } map ? [new ComponentHost("shops.host", map)] : _detail is { } detail ? [DetailPage(detail)] : [],
+        PathChanged = count => { if (count == 0) CloseDestination(); },
     };
 
     private Element[] ListRows()

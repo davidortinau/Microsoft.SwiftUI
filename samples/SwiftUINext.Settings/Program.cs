@@ -300,9 +300,8 @@ internal sealed partial class SettingsScreen : Component
 
     protected override Element Body() => _embedded ? QuizForm(_draft ?? _store.Read()) : Standalone();
 
-    private Element Standalone() => new Navigation("native.settings.navigation")
+    private Element Standalone() => new NavigationStack("native.settings.navigation")
     {
-        Title = "Settings",
         Children =
         [
             new List("native.settings.list")
@@ -317,10 +316,10 @@ internal sealed partial class SettingsScreen : Component
                     },
                     new Text("native.settings.quiz.summary") { Value = Summary(_store.Read()) }.Font(Font.Caption).ForegroundStyle(ShapeStyle.Secondary),
                 ],
-            }.ListStyle(ListStyle.Plain),
+            }.ListStyle(ListStyle.Plain).NavigationTitle("Settings"),
         ],
-        Destination = _draft is { } draft ? QuizForm(draft) : null,
-        Dismissed = _ => Close(),
+        Path = _draft is { } draft ? [QuizForm(draft)] : [],
+        PathChanged = count => { if (count == 0) Close(); },
     };
 
     public void Close() => SetState(() => { _draft = null; _baseline = null; _feedback = null; ++_voiceGeneration; _voiceLoading = false; });

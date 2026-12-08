@@ -1323,75 +1323,6 @@ interface NXTButton
 
 [BaseType(typeof(NXTNode))]
 [DisableDefaultCtor]
-interface NXTNavigation
-{
-    [Export("modifiers", ArgumentSemantic.Copy)]
-    NXTModifier[] Modifiers { get; set; }
-
-    [Export("title")]
-    string Title { get; set; }
-
-    [Export("accessibilityText")]
-    string AccessibilityText { get; set; }
-
-    [Export("accessibilitySelected")]
-    bool AccessibilitySelected { get; set; }
-
-    [Export("accessibilityHidden")]
-    bool AccessibilityHidden { get; set; }
-
-    [Export("speechLanguage")]
-    string SpeechLanguage { get; set; }
-
-    [Export("announcement")]
-    string Announcement { get; set; }
-
-    [Export("announcementRequest")]
-    double AnnouncementRequest { get; set; }
-
-    [Export("systemFont")]
-    bool SystemFont { get; set; }
-
-    [Export("layoutPriority")]
-    double LayoutPriority { get; set; }
-
-    [Export("fixedWidth")]
-    bool FixedWidth { get; set; }
-
-    [Export("rowBackgroundHidden")]
-    bool RowBackgroundHidden { get; set; }
-
-    [Export("doubleTapEnabled")]
-    bool DoubleTapEnabled { get; set; }
-
-    [Export("doubleTapActionName")]
-    string DoubleTapActionName { get; set; }
-
-    [Export("hiddenInCompactWidth")]
-    bool HiddenInCompactWidth { get; set; }
-
-    [Export("setDismissed:")]
-    void SetDismissed(Action<string> handler);
-
-    [Export("setDoubleTapped:")]
-    void SetDoubleTapped(Action<string> handler);
-
-    [Export("addChild:")]
-    bool AddChild(NXTNode child);
-
-    [Export("setChildren:")]
-    bool SetChildren(NXTNode[] children);
-
-    [Export("clearChildren")]
-    bool ClearChildren();
-
-    [NullAllowed, Export("destination", ArgumentSemantic.Strong)]
-    NXTNode Destination { get; set; }
-
-}
-
-[BaseType(typeof(NXTNode))]
-[DisableDefaultCtor]
 interface NXTForm
 {
     [Export("modifiers", ArgumentSemantic.Copy)]
@@ -4296,9 +4227,6 @@ interface NXTFactory
 
     [Static, Export("buttonWithKey:")]
     NXTButton Button(string key);
-
-    [Static, Export("navigationWithKey:")]
-    NXTNavigation Navigation(string key);
 
     [Static, Export("formWithKey:")]
     NXTForm Form(string key);

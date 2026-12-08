@@ -1132,44 +1132,6 @@
       ]
     },
     {
-      "name": "Navigation",
-      "properties": [
-        {
-          "name": "title",
-          "type": "string",
-          "default": ""
-        }
-      ],
-      "children": true,
-      "destination": true,
-      "events": [
-        {
-          "name": "dismissed",
-          "type": "string"
-        }
-      ],
-      "body": [
-        "NavigationStack {",
-        "    Group {",
-        "        if let root = model.children.first {",
-        "            nextRender(root)",
-        "        } else {",
-        "            Text(\"Navigation has no root\")",
-        "        }",
-        "    }",
-        "    .nextNavigationTitle(model.title)",
-        "    .navigationDestination(isPresented: Binding(",
-        "        get: { model.destination != nil },",
-        "        set: { if !$0 && model.destination != nil { model.destination = nil; model.dismissed?(\"back\") } }",
-        "    )) {",
-        "        if let destination = model.destination {",
-        "            nextRender(destination)",
-        "        }",
-        "    }",
-        "}"
-      ]
-    },
-    {
       "name": "Form",
       "properties": [
         {
