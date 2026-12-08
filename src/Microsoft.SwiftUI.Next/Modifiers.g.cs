@@ -1970,8 +1970,7 @@ public static class ElementModifiers
     /// Sets the Dynamic Type size of the view and its children.
     /// </summary>
     /// <remarks>
-    /// SwiftUI: dynamicTypeSize(_ size: DynamicTypeSize). A property of the same name hides this method
-    /// on Theme; set that property there.
+    /// SwiftUI: dynamicTypeSize(_ size: DynamicTypeSize).
     /// </remarks>
     public static T DynamicTypeSize<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.DynamicTypeSize size) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {

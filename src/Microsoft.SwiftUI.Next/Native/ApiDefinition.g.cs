@@ -2055,120 +2055,6 @@ interface NXTSplitView
 
 [BaseType(typeof(NXTNode))]
 [DisableDefaultCtor]
-interface NXTTheme
-{
-    [Export("modifiers", ArgumentSemantic.Copy)]
-    NXTModifier[] Modifiers { get; set; }
-
-    [Export("tintLight")]
-    string TintLight { get; set; }
-
-    [Export("tintDark")]
-    string TintDark { get; set; }
-
-    [Export("foregroundLight")]
-    string ForegroundLight { get; set; }
-
-    [Export("foregroundDark")]
-    string ForegroundDark { get; set; }
-
-    [Export("backgroundLight")]
-    string BackgroundLight { get; set; }
-
-    [Export("backgroundDark")]
-    string BackgroundDark { get; set; }
-
-    [Export("colorScheme")]
-    string ColorScheme { get; set; }
-
-    [Export("locale")]
-    string Locale { get; set; }
-
-    [Export("dynamicTypeSize")]
-    string DynamicTypeSize { get; set; }
-
-    [Export("palette")]
-    string Palette { get; set; }
-
-    [Export("fontName")]
-    string FontName { get; set; }
-
-    [Export("boldFontName")]
-    string BoldFontName { get; set; }
-
-    [Export("headingFontName")]
-    string HeadingFontName { get; set; }
-
-    [Export("headingBoldFontName")]
-    string HeadingBoldFontName { get; set; }
-
-    [Export("fontScale")]
-    double FontScale { get; set; }
-
-    [Export("bodySize")]
-    double BodySize { get; set; }
-
-    [Export("accessibilityText")]
-    string AccessibilityText { get; set; }
-
-    [Export("accessibilitySelected")]
-    bool AccessibilitySelected { get; set; }
-
-    [Export("accessibilityHidden")]
-    bool AccessibilityHidden { get; set; }
-
-    [Export("speechLanguage")]
-    string SpeechLanguage { get; set; }
-
-    [Export("announcement")]
-    string Announcement { get; set; }
-
-    [Export("announcementRequest")]
-    double AnnouncementRequest { get; set; }
-
-    [Export("systemFont")]
-    bool SystemFont { get; set; }
-
-    [Export("layoutPriority")]
-    double LayoutPriority { get; set; }
-
-    [Export("fixedWidth")]
-    bool FixedWidth { get; set; }
-
-    [Export("rowBackgroundHidden")]
-    bool RowBackgroundHidden { get; set; }
-
-    [Export("doubleTapEnabled")]
-    bool DoubleTapEnabled { get; set; }
-
-    [Export("doubleTapActionName")]
-    string DoubleTapActionName { get; set; }
-
-    [Export("hiddenInCompactWidth")]
-    bool HiddenInCompactWidth { get; set; }
-
-    [Export("setDynamicTypeChanged:")]
-    void SetDynamicTypeChanged(Action<string> handler);
-
-    [Export("setWidthChanged:")]
-    void SetWidthChanged(Action<double> handler);
-
-    [Export("setDoubleTapped:")]
-    void SetDoubleTapped(Action<string> handler);
-
-    [Export("addChild:")]
-    bool AddChild(NXTNode child);
-
-    [Export("setChildren:")]
-    bool SetChildren(NXTNode[] children);
-
-    [Export("clearChildren")]
-    bool ClearChildren();
-
-}
-
-[BaseType(typeof(NXTNode))]
-[DisableDefaultCtor]
 interface NXTGauge
 {
     [Export("modifiers", ArgumentSemantic.Copy)]
@@ -3612,9 +3498,6 @@ interface NXTFactory
 
     [Static, Export("splitViewWithKey:")]
     NXTSplitView SplitView(string key);
-
-    [Static, Export("themeWithKey:")]
-    NXTTheme Theme(string key);
 
     [Static, Export("gaugeWithKey:")]
     NXTGauge Gauge(string key);

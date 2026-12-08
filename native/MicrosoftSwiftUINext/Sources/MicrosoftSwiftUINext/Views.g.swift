@@ -2121,141 +2121,6 @@ private struct NXTSplitViewView: View {
     }
 }
 
-@objc(NXTTheme)
-@Observable
-public final class NXTTheme: NXTNode, NextCommonModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var tintLight: String = ""
-    @objc public var tintDark: String = ""
-    @objc public var foregroundLight: String = ""
-    @objc public var foregroundDark: String = ""
-    @objc public var backgroundLight: String = ""
-    @objc public var backgroundDark: String = ""
-    @objc public var colorScheme: String = "system"
-    @objc public var locale: String = ""
-    @objc public var dynamicTypeSize: String = ""
-    @objc public var palette: String = ""
-    @objc public var fontName: String = ""
-    @objc public var boldFontName: String = ""
-    @objc public var headingFontName: String = ""
-    @objc public var headingBoldFontName: String = ""
-    @objc public var fontScale: Double = 1.0
-    @objc public var bodySize: Double = 17.0
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored public var dynamicTypeChanged: ((String) -> Void)?
-    @objc(setDynamicTypeChanged:)
-    public func setDynamicTypeChanged(_ handler: @escaping (String) -> Void) {
-        self.dynamicTypeChanged = handler
-    }
-    @ObservationIgnored public var widthChanged: ((Double) -> Void)?
-    @objc(setWidthChanged:)
-    public func setWidthChanged(_ handler: @escaping (Double) -> Void) {
-        self.widthChanged = handler
-    }
-    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-    public private(set) var children: [NXTNode] = []
-
-    @objc(addChild:)
-    public func addChild(_ child: NXTNode) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: addChild must run on the main thread")
-            return false
-        }
-        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
-            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
-            return false
-        }
-        children.append(child)
-        return true
-    }
-
-    @objc(setChildren:)
-    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: setChildren must run on the main thread")
-            return false
-        }
-        guard !newChildren.contains(where: { $0 === self }),
-              Set(newChildren.map(\.key)).count == newChildren.count else {
-            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
-            return false
-        }
-        children = newChildren
-        return true
-    }
-
-    @objc(clearChildren)
-    public func clearChildren() -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: clearChildren must run on the main thread")
-            return false
-        }
-        children.removeAll()
-        return true
-    }
-}
-
-private struct NXTThemeView: View {
-    let model: NXTTheme
-    // The system values below this view, before the theme's own overrides.
-    @Environment(\.colorScheme) private var systemScheme
-    @Environment(\.dynamicTypeSize) private var systemDynamicType
-    private var scheme: ColorScheme {
-        switch model.colorScheme {
-        case "light": return .light
-        case "dark": return .dark
-        default: return systemScheme
-        }
-    }
-    private var preferredScheme: ColorScheme? {
-        model.colorScheme == "light" ? .light : model.colorScheme == "dark" ? .dark : nil
-    }
-    private var ownPalette: NextPalette { NextPalette(model.palette) }
-    private var typography: NextTypography {
-        NextTypography(regular: model.fontName, bold: model.boldFontName, heading: model.headingFontName,
-                       headingBold: model.headingBoldFontName, scale: model.fontScale, bodySize: model.bodySize)
-    }
-    private var dynamicType: DynamicTypeSize { nextDynamicTypeSize(model.dynamicTypeSize) ?? systemDynamicType }
-    var body: some View {
-        let _ = nextCountBody(model.key)
-        VStack(spacing: 0) {
-            ForEach(model.children, id: \.key) { child in
-                nextRender(child)
-            }
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .font(typography.isSet ? typography.font(size: 0, dynamicType: dynamicType) : nil)
-        .environment(\.nextPalette, ownPalette)
-        .environment(\.nextTypography, typography)
-        .nextForeground(ownPalette.color(model.foregroundLight, model.foregroundDark, scheme))
-        .tint(ownPalette.color(model.tintLight, model.tintDark, scheme))
-        .nextBackground(ownPalette.color(model.backgroundLight, model.backgroundDark, scheme))
-        .preferredColorScheme(preferredScheme)
-        .environment(\.locale, model.locale.isEmpty ? Locale.current : Locale(identifier: model.locale))
-        .dynamicTypeSize(dynamicType)
-        .onGeometryChange(for: Double.self) { $0.size.width } action: { model.widthChanged?($0) }
-        .onChange(of: systemDynamicType, initial: true) { _, size in
-            model.dynamicTypeChanged?(nextDynamicTypeName(size))
-        }
-    }
-}
-
 @objc(NXTGauge)
 @Observable
 public final class NXTGauge: NXTNode, NextCommonModel, NXTModifiable {
@@ -3928,10 +3793,6 @@ public final class NXTFactory: NSObject {
     public static func splitView(key: String) -> NXTSplitView {
         NXTSplitView(key: key)
     }
-    @objc(themeWithKey:)
-    public static func theme(key: String) -> NXTTheme {
-        NXTTheme(key: key)
-    }
     @objc(gaugeWithKey:)
     public static func gauge(key: String) -> NXTGauge {
         NXTGauge(key: key)
@@ -4174,7 +4035,6 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTTabs: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTabsView(model: model).nextCommon(model))))
     case let model as NXTTab: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTabView(model: model).nextCommon(model))))
     case let model as NXTSplitView: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSplitViewView(model: model).nextCommon(model))))
-    case let model as NXTTheme: return AnyView(NextModifierChain(model: model, content: AnyView(NXTThemeView(model: model).nextCommon(model))))
     case let model as NXTGauge: return AnyView(NextModifierChain(model: model, content: AnyView(NXTGaugeView(model: model).nextCommon(model))))
     case let model as NXTByteImage: return AnyView(NextModifierChain(model: model, content: AnyView(NXTByteImageView(model: model).nextCommon(model))))
     case let model as NXTSheet: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSheetView(model: model).nextCommon(model))))

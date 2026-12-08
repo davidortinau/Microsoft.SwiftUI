@@ -1031,67 +1031,6 @@ public static class NextUI
         return node;
     }
 
-    public static NXTTheme Theme(string key, string tintLight, string tintDark, string foregroundLight, string foregroundDark, string backgroundLight, string backgroundDark, string colorScheme, string locale, string dynamicTypeSize, string palette, string fontName, string boldFontName, string headingFontName, string headingBoldFontName, double fontScale, double bodySize, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params NXTNode[] children)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(key);
-        ArgumentNullException.ThrowIfNull(tintLight);
-        ArgumentNullException.ThrowIfNull(tintDark);
-        ArgumentNullException.ThrowIfNull(foregroundLight);
-        ArgumentNullException.ThrowIfNull(foregroundDark);
-        ArgumentNullException.ThrowIfNull(backgroundLight);
-        ArgumentNullException.ThrowIfNull(backgroundDark);
-        ArgumentNullException.ThrowIfNull(colorScheme);
-        ArgumentNullException.ThrowIfNull(locale);
-        ArgumentNullException.ThrowIfNull(dynamicTypeSize);
-        ArgumentNullException.ThrowIfNull(palette);
-        ArgumentNullException.ThrowIfNull(fontName);
-        ArgumentNullException.ThrowIfNull(boldFontName);
-        ArgumentNullException.ThrowIfNull(headingFontName);
-        ArgumentNullException.ThrowIfNull(headingBoldFontName);
-        ArgumentNullException.ThrowIfNull(accessibilityText);
-        ArgumentNullException.ThrowIfNull(speechLanguage);
-        ArgumentNullException.ThrowIfNull(announcement);
-        ArgumentNullException.ThrowIfNull(doubleTapActionName);
-        var node = NXTFactory.Theme(key);
-        node.TintLight = tintLight;
-        node.TintDark = tintDark;
-        node.ForegroundLight = foregroundLight;
-        node.ForegroundDark = foregroundDark;
-        node.BackgroundLight = backgroundLight;
-        node.BackgroundDark = backgroundDark;
-        node.ColorScheme = colorScheme;
-        node.Locale = locale;
-        node.DynamicTypeSize = dynamicTypeSize;
-        node.Palette = palette;
-        node.FontName = fontName;
-        node.BoldFontName = boldFontName;
-        node.HeadingFontName = headingFontName;
-        node.HeadingBoldFontName = headingBoldFontName;
-        node.FontScale = fontScale;
-        node.BodySize = bodySize;
-        node.AccessibilityText = accessibilityText;
-        node.AccessibilitySelected = accessibilitySelected;
-        node.AccessibilityHidden = accessibilityHidden;
-        node.SpeechLanguage = speechLanguage;
-        node.Announcement = announcement;
-        node.AnnouncementRequest = announcementRequest;
-        node.SystemFont = systemFont;
-        node.LayoutPriority = layoutPriority;
-        node.FixedWidth = fixedWidth;
-        node.RowBackgroundHidden = rowBackgroundHidden;
-        node.DoubleTapEnabled = doubleTapEnabled;
-        node.DoubleTapActionName = doubleTapActionName;
-        node.HiddenInCompactWidth = hiddenInCompactWidth;
-        ArgumentNullException.ThrowIfNull(children);
-        foreach (var child in children)
-        {
-            ArgumentNullException.ThrowIfNull(child);
-            if (!node.AddChild(child))
-                throw new InvalidOperationException($"Could not add child {child.Key} to {key}.");
-        }
-        return node;
-    }
-
     public static NXTGauge Gauge(string key, double value, double minimum, double maximum, string title, string valueLabel, string style, double size, double lineWidth, string tintLight, string tintDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);

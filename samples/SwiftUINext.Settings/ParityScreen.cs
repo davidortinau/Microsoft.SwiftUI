@@ -38,15 +38,12 @@ internal sealed class ParityScreen : Component
         Console.WriteLine($"NEXT_PARITY {value}");
     }
 
-    protected override Element Body() => new Theme("native.parity.theme")
-    {
-        ColorScheme = "light",
-        FontName = "Neucha",
-        BoldFontName = "Neucha",
-        HeadingFontName = "CabinSketch-Regular",
-        HeadingBoldFontName = "CabinSketch-Bold",
-        Children = [new NavigationStack("native.parity.stack") { Children = [Root()] }],
-    };
+    // The core Theme fonts (Neucha body, CabinSketch headings) left with the Theme container (G9).
+    // The sample sets only the body face; theme-font titles and controls now use the system font.
+    protected override Element Body() =>
+        SampleTheme.Root("native.parity.theme", new NavigationStack("native.parity.stack") { Children = [Root()] })
+            .Font(Font.Custom("Neucha", 17))
+            .PreferredColorScheme(ColorScheme.Light);
 
     private Element Root() => new SampleBottomInset("native.parity.inset")
     {

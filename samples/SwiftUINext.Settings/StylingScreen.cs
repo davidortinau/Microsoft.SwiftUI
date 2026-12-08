@@ -6,7 +6,7 @@ namespace SwiftUINext.Settings;
 // The SentenceStudio theme system on SwiftUI Next: palette roles, theme fonts with a scale, grouped form colors,
 // surface cards, Bootstrap buttons, circles in a grid, symbol colors, and text field placeholders.
 // Values come from SentenceStudio NativeThemeColorTable.cs, SourceUiAppearance.cs, and SourceUiStyle.cs.
-// Launch with -NextScreen styling. A theme change sets only Theme properties, so no node is created again.
+// Launch with -NextScreen styling. A theme change sets only root modifier values, so no node is created again.
 // State is in C# fields. Do not rely on field initializers: Hot Reload does not run them on a live instance.
 internal sealed class StylingScreen : Component
 {
@@ -55,22 +55,11 @@ internal sealed class StylingScreen : Component
     private NextPaletteReader Palette => new(Current.Palette);
 
     // _breakRoot proves that a changed root key gives a diagnostic and does not end the app.
-    protected override Element Body() => new Theme(_breakRoot ? "native.styling.theme.changed" : "native.styling.theme")
+    // The app owns its theme (G9): palette roles resolve in C#, and the root applies the tint,
+    // the text and page colors, the scheme and the body face with core modifiers.
+    protected override Element Body()
     {
-        Palette = Current.Palette,
-        ColorScheme = Current.Scheme,
-        TintLight = "@primary",
-        TintDark = "@primary",
-        ForegroundLight = "@text",
-        ForegroundDark = "@text",
-        BackgroundLight = "@page",
-        BackgroundDark = "@page",
-        FontName = Current.Font,
-        BoldFontName = Current.BoldFont,
-        HeadingFontName = Current.HeadingFont,
-        HeadingBoldFontName = Current.HeadingBoldFont,
-        FontScale = _scale,
-        Children =
+        var root = SampleTheme.Root(_breakRoot ? "native.styling.theme.changed" : "native.styling.theme",
         [
             new Tabs("native.styling.tabs")
             {
@@ -84,8 +73,14 @@ internal sealed class StylingScreen : Component
                     new Tab("native.styling.tab.search") { Title = "Sam", Symbol = "magnifyingglass", Role = "search", Children = [new Text("native.styling.search.text") { Value = "Sam" }] },
                 ],
             },
-        ],
-    };
+        ])
+        .ForegroundStyle(Palette.Role("text"))
+        .Background(Palette.Role("page"))
+        .Tint(Palette.Role("primary"))
+        .PreferredColorScheme(SampleTheme.Scheme(Current.Scheme))
+        .Font(Current.Font.Length > 0 ? ThemeFont(17 * _scale, 400, false, true) : Font.Body);
+        return root;
+    }
 
     private Element ThemePicker(string key) => new Picker(key)
     {
@@ -107,15 +102,15 @@ internal sealed class StylingScreen : Component
             new Form("native.styling.form")
             {
                 Title = "Appearance",
-                BackgroundLight = "@page",
-                BackgroundDark = "@page",
-                RowBackgroundLight = "@card",
-                RowBackgroundDark = "@card",
-                NavigationBarBackgroundLight = "@page",
-                NavigationBarBackgroundDark = "@page",
+                BackgroundLight = Palette.Light("page"),
+                BackgroundDark = Palette.Dark("page"),
+                RowBackgroundLight = Palette.Light("card"),
+                RowBackgroundDark = Palette.Dark("card"),
+                NavigationBarBackgroundLight = Palette.Light("page"),
+                NavigationBarBackgroundDark = Palette.Dark("page"),
                 NavigationBarColorScheme = Current.Scheme,
-                TabBarBackgroundLight = "@surface",
-                TabBarBackgroundDark = "@surface",
+                TabBarBackgroundLight = Palette.Light("surface"),
+                TabBarBackgroundDark = Palette.Dark("surface"),
                 TabBarColorScheme = Current.Scheme,
                 Children =
                 [
@@ -124,8 +119,8 @@ internal sealed class StylingScreen : Component
                         Title = "Theme",
                         HeaderSize = 13,
                         HeaderWeight = 700,
-                        HeaderColorLight = "@secondary",
-                        HeaderColorDark = "@secondary",
+                        HeaderColorLight = Palette.Light("secondary"),
+                        HeaderColorDark = Palette.Dark("secondary"),
                         Children =
                         [
                             ThemePicker("native.styling.form.theme.picker"),
@@ -145,8 +140,8 @@ internal sealed class StylingScreen : Component
                         Title = "Study",
                         HeaderSize = 13,
                         HeaderWeight = 700,
-                        HeaderColorLight = "@secondary",
-                        HeaderColorDark = "@secondary",
+                        HeaderColorLight = Palette.Light("secondary"),
+                        HeaderColorDark = Palette.Dark("secondary"),
                         Children =
                         [
                             new Toggle("native.styling.form.reminders") { Title = "Daily reminders", IsOn = _reminders, Changed = on => SetState(() => _reminders = on) },
@@ -154,8 +149,8 @@ internal sealed class StylingScreen : Component
                             {
                                 Placeholder = "Notes for your tutor",
                                 Value = _notes,
-                                PlaceholderColorLight = "@secondary",
-                                PlaceholderColorDark = "@secondary",
+                                PlaceholderColorLight = Palette.Light("secondary"),
+                                PlaceholderColorDark = Palette.Dark("secondary"),
                                 Multiline = true,
                                 MinHeight = 88,
                                 Changed = text => SetState(() => _notes = text),
@@ -205,13 +200,13 @@ internal sealed class StylingScreen : Component
     private Element Cards() => new Scroll("native.styling.cards")
             {
                 Title = "Dashboard",
-                BackgroundLight = "@page",
-                BackgroundDark = "@page",
-                NavigationBarBackgroundLight = "@page",
-                NavigationBarBackgroundDark = "@page",
+                BackgroundLight = Palette.Light("page"),
+                BackgroundDark = Palette.Dark("page"),
+                NavigationBarBackgroundLight = Palette.Light("page"),
+                NavigationBarBackgroundDark = Palette.Dark("page"),
                 NavigationBarColorScheme = Current.Scheme,
-                TabBarBackgroundLight = "@surface",
-                TabBarBackgroundDark = "@surface",
+                TabBarBackgroundLight = Palette.Light("surface"),
+                TabBarBackgroundDark = Palette.Dark("surface"),
                 TabBarColorScheme = Current.Scheme,
                 Children =
                 [
@@ -223,8 +218,8 @@ internal sealed class StylingScreen : Component
                         {
                             Children =
                             [
-                                new Symbol("native.styling.card.symbol.flame") { Name = "flame.fill", Size = 22, ColorLight = "@accent", ColorDark = "@accent" },
-                                new Symbol("native.styling.card.symbol.star") { Name = "star.circle.fill", Size = 22, RenderingMode = "hierarchical", ColorLight = "@primary", ColorDark = "@primary" },
+                                new Symbol("native.styling.card.symbol.flame") { Name = "flame.fill", Size = 22, ColorLight = Palette.Light("accent"), ColorDark = Palette.Dark("accent") },
+                                new Symbol("native.styling.card.symbol.star") { Name = "star.circle.fill", Size = 22, RenderingMode = "hierarchical", ColorLight = Palette.Light("primary"), ColorDark = Palette.Dark("primary") },
                                 new Symbol("native.styling.card.symbol.cloud") { Name = "cloud.sun.fill", Size = 22, RenderingMode = "multicolor" },
                             ],
                         }),
