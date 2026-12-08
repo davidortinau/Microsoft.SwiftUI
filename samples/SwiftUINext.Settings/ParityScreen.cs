@@ -48,7 +48,7 @@ internal sealed class ParityScreen : Component
         Children = [new NavigationStack("native.parity.stack") { Children = [Root()] }],
     };
 
-    private Element Root() => new BottomInset("native.parity.inset")
+    private Element Root() => new SampleBottomInset("native.parity.inset")
     {
         // R8-6: one identifier for the content and the pinned bar, as the source editor ID.
         Identifier = "native.parity.screen",

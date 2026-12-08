@@ -3053,57 +3053,6 @@
       ]
     },
     {
-      "name": "BottomInset",
-      "children": true,
-      "properties": [
-        {
-          "name": "spacing",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "backgroundLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "backgroundDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "identifier",
-          "type": "string",
-          "default": "",
-          "doc": "The accessibility identifier of the whole view: the content and the pinned bar together, as one container. The key names the pinned bar only. Empty adds no container."
-        }
-      ],
-      "members": [
-        "@Environment(\\.nextPalette) private var palette",
-        "@Environment(\\.colorScheme) private var scheme",
-        "// The first child is the content; the other children are pinned above the bottom safe area."
-      ],
-      "body": [
-        "Group {",
-        "    if let root = model.children.first {",
-        "        nextRender(root)",
-        "    } else {",
-        "        Color.clear",
-        "    }",
-        "}",
-        ".safeAreaInset(edge: .bottom, spacing: model.spacing) {",
-        "    VStack(spacing: 0) {",
-        "        ForEach(model.children.dropFirst(), id: \\.key) { child in nextRender(child) }",
-        "    }",
-        "    .frame(maxWidth: .infinity)",
-        "    .background(palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .clear)",
-        "    .accessibilityElement(children: .contain)",
-        "    .accessibilityIdentifier(model.key)",
-        "}",
-        ".nextIf(!model.identifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.identifier) }"
-      ]
-    },
-    {
       "name": "Waveform",
       "properties": [
         {

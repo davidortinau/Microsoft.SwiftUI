@@ -4037,101 +4037,6 @@ private struct NXTBlockingOverlayView: View {
     }
 }
 
-@objc(NXTBottomInset)
-@Observable
-public final class NXTBottomInset: NXTNode, NextCommonModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var spacing: Double = 0.0
-    @objc public var backgroundLight: String = ""
-    @objc public var backgroundDark: String = ""
-    @objc public var identifier: String = ""
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-    public private(set) var children: [NXTNode] = []
-
-    @objc(addChild:)
-    public func addChild(_ child: NXTNode) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: addChild must run on the main thread")
-            return false
-        }
-        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
-            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
-            return false
-        }
-        children.append(child)
-        return true
-    }
-
-    @objc(setChildren:)
-    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: setChildren must run on the main thread")
-            return false
-        }
-        guard !newChildren.contains(where: { $0 === self }),
-              Set(newChildren.map(\.key)).count == newChildren.count else {
-            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
-            return false
-        }
-        children = newChildren
-        return true
-    }
-
-    @objc(clearChildren)
-    public func clearChildren() -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: clearChildren must run on the main thread")
-            return false
-        }
-        children.removeAll()
-        return true
-    }
-}
-
-private struct NXTBottomInsetView: View {
-    let model: NXTBottomInset
-    @Environment(\.nextPalette) private var palette
-    @Environment(\.colorScheme) private var scheme
-    // The first child is the content; the other children are pinned above the bottom safe area.
-    var body: some View {
-        let _ = nextCountBody(model.key)
-        Group {
-            if let root = model.children.first {
-                nextRender(root)
-            } else {
-                Color.clear
-            }
-        }
-        .safeAreaInset(edge: .bottom, spacing: model.spacing) {
-            VStack(spacing: 0) {
-                ForEach(model.children.dropFirst(), id: \.key) { child in nextRender(child) }
-            }
-            .frame(maxWidth: .infinity)
-            .background(palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .clear)
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier(model.key)
-        }
-        .nextIf(!model.identifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.identifier) }
-    }
-}
-
 @objc(NXTWaveform)
 @Observable
 public final class NXTWaveform: NXTNode, NextCommonModel, NXTModifiable {
@@ -4446,10 +4351,6 @@ public final class NXTFactory: NSObject {
     public static func blockingOverlay(key: String) -> NXTBlockingOverlay {
         NXTBlockingOverlay(key: key)
     }
-    @objc(bottomInsetWithKey:)
-    public static func bottomInset(key: String) -> NXTBottomInset {
-        NXTBottomInset(key: key)
-    }
     @objc(waveformWithKey:)
     public static func waveform(key: String) -> NXTWaveform {
         NXTWaveform(key: key)
@@ -4651,7 +4552,6 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTHScroll: return AnyView(NextModifierChain(model: model, content: AnyView(NXTHScrollView(model: model).nextCommon(model))))
     case let model as NXTToast: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToastView(model: model).nextCommon(model))))
     case let model as NXTBlockingOverlay: return AnyView(NextModifierChain(model: model, content: AnyView(NXTBlockingOverlayView(model: model).nextCommon(model))))
-    case let model as NXTBottomInset: return AnyView(NextModifierChain(model: model, content: AnyView(NXTBottomInsetView(model: model).nextCommon(model))))
     case let model as NXTWaveform: return AnyView(NextModifierChain(model: model, content: AnyView(NXTWaveformView(model: model).nextCommon(model))))
     case let model as NXTDivider: return AnyView(NextModifierChain(model: model, content: AnyView(NXTDividerView(model: model).nextCommon(model))))
     case let model as NXTRenderableNode: return model.nextBody()
