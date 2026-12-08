@@ -3955,6 +3955,10 @@ public final class NXTFactory: NSObject {
     public static func modAccessibilityIdentifier(identifier: String) -> NXTModifier { NXTModAccessibilityIdentifier(identifier: identifier) }
     @objc(modAccessibilityLabelWithLabel:)
     public static func modAccessibilityLabel(label: String) -> NXTModifier { NXTModAccessibilityLabel(label: label) }
+    @objc(modAccessibilityValueWithValue:)
+    public static func modAccessibilityValue(value: String) -> NXTModifier { NXTModAccessibilityValue(value: value) }
+    @objc(modAccessibilityAdjustableActionWithIncrement:decrement:)
+    public static func modAccessibilityAdjustableAction(increment: @escaping () -> Void, decrement: @escaping () -> Void) -> NXTModifier { NXTModAccessibilityAdjustableAction(increment: increment, decrement: decrement) }
     @objc(modAccessibilityElementWithChildren:)
     public static func modAccessibilityElement(children: String) -> NXTModifier { NXTModAccessibilityElement(children: children) }
     @objc(modDisabledWithDisabled:)
@@ -5004,6 +5008,35 @@ final class NXTModAccessibilityLabel: NXTModifier {
     override func apply(_ content: AnyView) -> AnyView {
         let label = self.label
         return AnyView(content.accessibilityLabel(Text(verbatim: label)))
+    }
+}
+
+final class NXTModAccessibilityValue: NXTModifier {
+    let value: String
+    init(value: String) {
+        self.value = value
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let value = self.value
+        return AnyView(content.accessibilityValue(Text(verbatim: value)))
+    }
+}
+
+final class NXTModAccessibilityAdjustableAction: NXTModifier {
+    let increment: () -> Void
+    let decrement: () -> Void
+    init(increment: @escaping () -> Void, decrement: @escaping () -> Void) {
+        self.increment = increment
+        self.decrement = decrement
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let increment = self.increment
+        let decrement = self.decrement
+        return AnyView(content.accessibilityAdjustableAction { direction in if direction == .increment { increment() } else if direction == .decrement { decrement() } })
     }
 }
 

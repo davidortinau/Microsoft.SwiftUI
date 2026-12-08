@@ -1016,6 +1016,22 @@ internal sealed record AccessibilityLabelModifier(string Label) : Modifier
     internal override long PayloadBytes => NextDiagnostics.Bytes(Label);
 }
 
+internal sealed record AccessibilityValueModifier(string Value) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAccessibilityValue(Value);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Value);
+}
+
+internal sealed record AccessibilityAdjustableActionModifier(System.Action Increment, System.Action Decrement) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAccessibilityAdjustableAction(target.Action<AccessibilityAdjustableActionModifier>(modifier => modifier.Increment), target.Action<AccessibilityAdjustableActionModifier>(modifier => modifier.Decrement));
+    internal override long PayloadBytes => System.IntPtr.Size + System.IntPtr.Size;
+
+    public bool Equals(AccessibilityAdjustableActionModifier? other) => other is not null;
+
+    public override int GetHashCode() => 0;
+}
+
 internal sealed record AccessibilityElementModifier(global::Microsoft.SwiftUI.Next.Elements.AccessibilityChildBehavior Children) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAccessibilityElement(Children.Spec());
@@ -1761,6 +1777,34 @@ public static class ElementModifiers
     {
         ArgumentNullException.ThrowIfNull(label);
         return (T)element.WithModifier(new AccessibilityLabelModifier(label));
+    }
+
+    /// <summary>
+    /// Sets the value that VoiceOver speaks after the label, for example "60 percent" for a slider. Use
+    /// it only when the value is not the label. The text is not localized again.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: accessibilityValue(_ valueDescription: Text).
+    /// </remarks>
+    public static T AccessibilityValue<T>(this T element, string value) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(value);
+        return (T)element.WithModifier(new AccessibilityValueModifier(value));
+    }
+
+    /// <summary>
+    /// Makes the view adjustable for assistive technologies: VoiceOver swipe up runs increment and
+    /// swipe down runs decrement (SwiftUI AccessibilityAdjustmentDirection .increment and .decrement).
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: accessibilityAdjustableAction(_ handler: @escaping (AccessibilityAdjustmentDirection)
+    /// -&gt; Void).
+    /// </remarks>
+    public static T AccessibilityAdjustableAction<T>(this T element, System.Action increment, System.Action decrement) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(increment);
+        ArgumentNullException.ThrowIfNull(decrement);
+        return (T)element.WithModifier(new AccessibilityAdjustableActionModifier(increment, decrement));
     }
 
     /// <summary>

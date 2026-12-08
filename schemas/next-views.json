@@ -4128,6 +4128,34 @@
       "body": "content.accessibilityLabel(Text(verbatim: label))"
     },
     {
+      "name": "accessibilityValue",
+      "swift": "accessibilityValue(_ valueDescription: Text)",
+      "doc": "Sets the value that VoiceOver speaks after the label, for example \"60 percent\" for a slider. Use it only when the value is not the label. The text is not localized again.",
+      "arguments": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "body": "content.accessibilityValue(Text(verbatim: value))"
+    },
+    {
+      "name": "accessibilityAdjustableAction",
+      "swift": "accessibilityAdjustableAction(_ handler: @escaping (AccessibilityAdjustmentDirection) -> Void)",
+      "doc": "Makes the view adjustable for assistive technologies: VoiceOver swipe up runs increment and swipe down runs decrement (SwiftUI AccessibilityAdjustmentDirection .increment and .decrement).",
+      "arguments": [
+        {
+          "name": "increment",
+          "type": "action"
+        },
+        {
+          "name": "decrement",
+          "type": "action"
+        }
+      ],
+      "body": "content.accessibilityAdjustableAction { direction in if direction == .increment { increment() } else if direction == .decrement { decrement() } }"
+    },
+    {
       "name": "accessibilityElement",
       "swift": "accessibilityElement(children: AccessibilityChildBehavior = .ignore)",
       "doc": "Makes the view an accessibility element.",
