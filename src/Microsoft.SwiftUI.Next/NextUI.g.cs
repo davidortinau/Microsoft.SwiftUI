@@ -809,6 +809,37 @@ public static class NextUI
         return node;
     }
 
+    public static NXTDatePicker DatePicker(string key, string title, double selection, double minimum, double maximum, string displayedComponents, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(title);
+        ArgumentNullException.ThrowIfNull(displayedComponents);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(doubleTapActionName);
+        var node = NXTFactory.DatePicker(key);
+        node.Title = title;
+        node.Selection = selection;
+        node.Minimum = minimum;
+        node.Maximum = maximum;
+        node.DisplayedComponents = displayedComponents;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SystemFont = systemFont;
+        node.LayoutPriority = layoutPriority;
+        node.FixedWidth = fixedWidth;
+        node.RowBackgroundHidden = rowBackgroundHidden;
+        node.DoubleTapEnabled = doubleTapEnabled;
+        node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
+        return node;
+    }
+
     public static NXTPicker Picker(string key, string title, NXTPickerOption[] options, string selection, string style, bool isEnabled, string tintLight, string tintDark, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);

@@ -1593,6 +1593,75 @@ interface NXTSlider
 
 [BaseType(typeof(NXTNode))]
 [DisableDefaultCtor]
+interface NXTDatePicker
+{
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    NXTModifier[] Modifiers { get; set; }
+
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("selection")]
+    double Selection { get; set; }
+
+    [Export("minimum")]
+    double Minimum { get; set; }
+
+    [Export("maximum")]
+    double Maximum { get; set; }
+
+    [Export("displayedComponents")]
+    string DisplayedComponents { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
+    [Export("setChanged:")]
+    void SetChanged(Action<double> handler);
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
+
+}
+
+[BaseType(typeof(NXTNode))]
+[DisableDefaultCtor]
 interface NXTPicker
 {
     [Export("modifiers", ArgumentSemantic.Copy)]
@@ -4102,6 +4171,9 @@ interface NXTFactory
     [Static, Export("sliderWithKey:")]
     NXTSlider Slider(string key);
 
+    [Static, Export("datePickerWithKey:")]
+    NXTDatePicker DatePicker(string key);
+
     [Static, Export("pickerWithKey:")]
     NXTPicker Picker(string key);
 
@@ -4254,6 +4326,9 @@ interface NXTFactory
 
     [Static, Export("modOnLongPressGesturePressingWithPerform:onPressingChanged:minimumDuration:maximumDistance:")]
     NXTModifier ModOnLongPressGesturePressing(Action perform, Action<bool> onPressingChanged, double minimumDuration, double maximumDistance);
+
+    [Static, Export("modDatePickerStyleWithStyle:")]
+    NXTModifier ModDatePickerStyle(string style);
 
     [Static, Export("modPresentationBackgroundWithStyle:")]
     NXTModifier ModPresentationBackground(string style);

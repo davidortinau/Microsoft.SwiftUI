@@ -1470,6 +1470,65 @@ private struct NXTSliderView: View {
     }
 }
 
+@objc(NXTDatePicker)
+@Observable
+public final class NXTDatePicker: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
+    @objc public var title: String = ""
+    @objc public var selection: Double = 0.0
+    @objc public var minimum: Double = .nan
+    @objc public var maximum: Double = .nan
+    @objc public var displayedComponents: String = "dateAndTime"
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var systemFont: Bool = false
+    @objc public var layoutPriority: Double = 0.0
+    @objc public var fixedWidth: Bool = false
+    @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
+    @ObservationIgnored public var changed: ((Double) -> Void)?
+    @objc(setChanged:)
+    public func setChanged(_ handler: @escaping (Double) -> Void) {
+        self.changed = handler
+    }
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
+}
+
+private struct NXTDatePickerView: View {
+    let model: NXTDatePicker
+    private var selection: Binding<Date> {
+        Binding(get: { Date(timeIntervalSince1970: model.selection) }, set: {
+            model.changed?($0.timeIntervalSince1970)
+        })
+    }
+    private var components: DatePickerComponents { nextEnumDatePickerComponents(model.displayedComponents) }
+    var body: some View {
+        let _ = nextCountBody(model.key)
+        Group {
+            if !model.minimum.isNaN && !model.maximum.isNaN {
+                DatePicker(model.title, selection: selection, in: Date(timeIntervalSince1970: model.minimum)...Date(timeIntervalSince1970: model.maximum), displayedComponents: components)
+            } else if !model.minimum.isNaN {
+                DatePicker(model.title, selection: selection, in: Date(timeIntervalSince1970: model.minimum)..., displayedComponents: components)
+            } else if !model.maximum.isNaN {
+                DatePicker(model.title, selection: selection, in: ...Date(timeIntervalSince1970: model.maximum), displayedComponents: components)
+            } else {
+                DatePicker(model.title, selection: selection, displayedComponents: components)
+            }
+        }
+        .accessibilityIdentifier(model.key)
+    }
+}
+
 @objc(NXTPicker)
 @Observable
 public final class NXTPicker: NXTNode, NextCommonModel, NXTModifiable {
@@ -4515,6 +4574,10 @@ public final class NXTFactory: NSObject {
     public static func slider(key: String) -> NXTSlider {
         NXTSlider(key: key)
     }
+    @objc(datePickerWithKey:)
+    public static func datePicker(key: String) -> NXTDatePicker {
+        NXTDatePicker(key: key)
+    }
     @objc(pickerWithKey:)
     public static func picker(key: String) -> NXTPicker {
         NXTPicker(key: key)
@@ -4677,6 +4740,8 @@ public final class NXTFactory: NSObject {
     public static func modOnLongPressGesture(perform: @escaping () -> Void, minimumDuration: Double, maximumDistance: Double) -> NXTModifier { NXTModOnLongPressGesture(perform: perform, minimumDuration: minimumDuration, maximumDistance: maximumDistance) }
     @objc(modOnLongPressGesturePressingWithPerform:onPressingChanged:minimumDuration:maximumDistance:)
     public static func modOnLongPressGesturePressing(perform: @escaping () -> Void, onPressingChanged: @escaping (Bool) -> Void, minimumDuration: Double, maximumDistance: Double) -> NXTModifier { NXTModOnLongPressGesturePressing(perform: perform, onPressingChanged: onPressingChanged, minimumDuration: minimumDuration, maximumDistance: maximumDistance) }
+    @objc(modDatePickerStyleWithStyle:)
+    public static func modDatePickerStyle(style: String) -> NXTModifier { NXTModDatePickerStyle(style: style) }
     @objc(modPresentationBackgroundWithStyle:)
     public static func modPresentationBackground(style: String) -> NXTModifier { NXTModPresentationBackground(style: style) }
     @objc(modTransitionWithTransition:)
@@ -4815,6 +4880,7 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTSection: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSectionView(model: model).nextCommon(model))))
     case let model as NXTToggle: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToggleView(model: model).nextCommon(model))))
     case let model as NXTSlider: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSliderView(model: model).nextCommon(model))))
+    case let model as NXTDatePicker: return AnyView(NextModifierChain(model: model, content: AnyView(NXTDatePickerView(model: model).nextCommon(model))))
     case let model as NXTPicker: return AnyView(NextModifierChain(model: model, content: AnyView(NXTPickerView(model: model).nextCommon(model))))
     case let model as NXTProgress: return AnyView(NextModifierChain(model: model, content: AnyView(NXTProgressView(model: model).nextCommon(model))))
     case let model as NXTNavigationStack: return AnyView(NextModifierChain(model: model, content: AnyView(NXTNavigationStackView(model: model).nextCommon(model))))
@@ -4853,6 +4919,15 @@ func nextRender(_ node: NXTNode) -> AnyView {
 }
 
 // MARK: SwiftUI enumerations and modifiers (schema "enums" and "modifiers")
+
+func nextEnumDatePickerComponents(_ value: String) -> DatePickerComponents {
+    switch value {
+    case "dateAndTime": return [.date, .hourAndMinute]
+    case "date": return .date
+    case "hourAndMinute": return .hourAndMinute
+    default: return [.date, .hourAndMinute]
+    }
+}
 
 func nextEnumAlignment(_ value: String) -> Alignment {
     switch value {
@@ -5406,6 +5481,25 @@ final class NXTModOnLongPressGesturePressing: NXTModifier {
         let minimumDuration = self.minimumDuration
         let maximumDistance = self.maximumDistance
         return AnyView(content.onLongPressGesture(minimumDuration: minimumDuration, maximumDistance: maximumDistance, perform: perform, onPressingChanged: onPressingChanged))
+    }
+}
+
+final class NXTModDatePickerStyle: NXTModifier {
+    let style: String
+    init(style: String) {
+        self.style = style
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        switch self.style {
+        case "compact": return AnyView(content.datePickerStyle(.compact))
+        case "graphical": return AnyView(content.datePickerStyle(.graphical))
+        #if os(iOS)
+        case "wheel": return AnyView(content.datePickerStyle(.wheel))
+        #endif
+        default: return AnyView(content.datePickerStyle(.automatic))
+        }
     }
 }
 

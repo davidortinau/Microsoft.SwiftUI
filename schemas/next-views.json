@@ -1148,6 +1148,42 @@
       ]
     },
     {
+      "name": "DatePicker",
+      "doc": "SwiftUI DatePicker. Selection and bounds cross the bridge as seconds since the Unix epoch; DatePickerBinding.Create adapts DateTimeOffset and its change callback.",
+      "properties": [
+        { "name": "title", "type": "string", "default": "" },
+        { "name": "selection", "type": "double", "default": 0.0, "controlled": true, "doc": "Selected instant, in seconds since 1970-01-01 UTC. Use DatePickerBinding.Create for DateTimeOffset values." },
+        { "name": "minimum", "type": "double", "default": null, "nullable": true, "doc": "Inclusive lower bound in Unix seconds, or null for no lower bound." },
+        { "name": "maximum", "type": "double", "default": null, "nullable": true, "doc": "Inclusive upper bound in Unix seconds, or null for no upper bound." },
+        { "name": "displayedComponents", "type": "string", "enum": "DatePickerComponents", "default": "dateAndTime" }
+      ],
+      "events": [
+        { "name": "changed", "type": "double" }
+      ],
+      "members": [
+        "private var selection: Binding<Date> {",
+        "    Binding(get: { Date(timeIntervalSince1970: model.selection) }, set: {",
+        "        model.changed?($0.timeIntervalSince1970)",
+        "    })",
+        "}",
+        "private var components: DatePickerComponents { nextEnumDatePickerComponents(model.displayedComponents) }"
+      ],
+      "body": [
+        "Group {",
+        "    if !model.minimum.isNaN && !model.maximum.isNaN {",
+        "        DatePicker(model.title, selection: selection, in: Date(timeIntervalSince1970: model.minimum)...Date(timeIntervalSince1970: model.maximum), displayedComponents: components)",
+        "    } else if !model.minimum.isNaN {",
+        "        DatePicker(model.title, selection: selection, in: Date(timeIntervalSince1970: model.minimum)..., displayedComponents: components)",
+        "    } else if !model.maximum.isNaN {",
+        "        DatePicker(model.title, selection: selection, in: ...Date(timeIntervalSince1970: model.maximum), displayedComponents: components)",
+        "    } else {",
+        "        DatePicker(model.title, selection: selection, displayedComponents: components)",
+        "    }",
+        "}",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
       "name": "Picker",
       "properties": [
         {
@@ -3319,6 +3355,26 @@
   ],
   "enums": [
     {
+      "name": "DatePickerComponents",
+      "doc": "SwiftUI DatePickerComponents: date, hourAndMinute, or their union.",
+      "swiftType": "DatePickerComponents",
+      "cases": [
+        { "name": "dateAndTime", "swift": "[.date, .hourAndMinute]" },
+        { "name": "date", "swift": ".date" },
+        { "name": "hourAndMinute", "swift": ".hourAndMinute" }
+      ]
+    },
+    {
+      "name": "DatePickerStyle",
+      "doc": "SwiftUI date picker styles.",
+      "cases": [
+        { "name": "automatic", "swift": ".automatic" },
+        { "name": "compact", "swift": ".compact" },
+        { "name": "graphical", "swift": ".graphical" },
+        { "name": "wheel", "swift": ".wheel", "platform": "iOS" }
+      ]
+    },
+    {
       "name": "Alignment",
       "doc": "SwiftUI Alignment: the position of a view inside a frame or a background.",
       "swiftType": "Alignment",
@@ -4377,6 +4433,15 @@
         { "name": "maximumDistance", "type": "double", "default": 10 }
       ],
       "body": "content.onLongPressGesture(minimumDuration: minimumDuration, maximumDistance: maximumDistance, perform: perform, onPressingChanged: onPressingChanged)"
+    },
+    {
+      "name": "datePickerStyle",
+      "swift": "datePickerStyle<S>(_ style: S) -> some View where S: DatePickerStyle",
+      "doc": "Sets the SwiftUI date picker style. Wheel is available on iOS only.",
+      "arguments": [
+        { "name": "style", "type": "DatePickerStyle" }
+      ],
+      "body": "content.datePickerStyle($style)"
     },
     {
       "name": "presentationBackground",

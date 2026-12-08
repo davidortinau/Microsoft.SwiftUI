@@ -5,6 +5,34 @@ using Microsoft.SwiftUI.Next.Native;
 namespace Microsoft.SwiftUI.Next.Elements;
 
 /// <summary>
+/// SwiftUI DatePickerComponents: date, hourAndMinute, or their union.
+/// </summary>
+public enum DatePickerComponents
+{
+    /// <summary>SwiftUI <c>[.date, .hourAndMinute]</c>.</summary>
+    DateAndTime,
+    /// <summary>SwiftUI <c>.date</c>.</summary>
+    Date,
+    /// <summary>SwiftUI <c>.hourAndMinute</c>.</summary>
+    HourAndMinute,
+}
+
+/// <summary>
+/// SwiftUI date picker styles.
+/// </summary>
+public enum DatePickerStyle
+{
+    /// <summary>SwiftUI <c>.automatic</c>.</summary>
+    Automatic,
+    /// <summary>SwiftUI <c>.compact</c>.</summary>
+    Compact,
+    /// <summary>SwiftUI <c>.graphical</c>.</summary>
+    Graphical,
+    /// <summary>SwiftUI <c>.wheel</c>.</summary>
+    Wheel,
+}
+
+/// <summary>
 /// SwiftUI Alignment: the position of a view inside a frame or a background.
 /// </summary>
 public enum Alignment
@@ -454,6 +482,23 @@ public enum LayoutDirection
 
 internal static class NextEnumSpecs
 {
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.DatePickerComponents value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.DatePickerComponents.DateAndTime => "dateAndTime",
+        global::Microsoft.SwiftUI.Next.Elements.DatePickerComponents.Date => "date",
+        global::Microsoft.SwiftUI.Next.Elements.DatePickerComponents.HourAndMinute => "hourAndMinute",
+        _ => "dateAndTime",
+    };
+
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.DatePickerStyle value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.DatePickerStyle.Automatic => "automatic",
+        global::Microsoft.SwiftUI.Next.Elements.DatePickerStyle.Compact => "compact",
+        global::Microsoft.SwiftUI.Next.Elements.DatePickerStyle.Graphical => "graphical",
+        global::Microsoft.SwiftUI.Next.Elements.DatePickerStyle.Wheel => "wheel",
+        _ => "automatic",
+    };
+
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.Alignment value) => value switch
     {
         global::Microsoft.SwiftUI.Next.Elements.Alignment.Center => "center",
@@ -845,6 +890,11 @@ internal sealed record OnLongPressGesturePressingModifier(System.Action Perform,
     public bool Equals(OnLongPressGesturePressingModifier? other) => other is not null && other.MinimumDuration == MinimumDuration && other.MaximumDistance == MaximumDistance;
 
     public override int GetHashCode() => System.HashCode.Combine(MinimumDuration, MaximumDistance);
+}
+
+internal sealed record DatePickerStyleModifier(global::Microsoft.SwiftUI.Next.Elements.DatePickerStyle Style) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModDatePickerStyle(Style.Spec());
 }
 
 internal sealed record PresentationBackgroundModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeStyle Style) : Modifier
@@ -1431,6 +1481,17 @@ public static class ElementModifiers
         ArgumentNullException.ThrowIfNull(perform);
         ArgumentNullException.ThrowIfNull(onPressingChanged);
         return (T)element.WithModifier(new OnLongPressGesturePressingModifier(perform, onPressingChanged, minimumDuration, maximumDistance));
+    }
+
+    /// <summary>
+    /// Sets the SwiftUI date picker style. Wheel is available on iOS only.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: datePickerStyle&lt;S&gt;(_ style: S) -&gt; some View where S: DatePickerStyle.
+    /// </remarks>
+    public static T DatePickerStyle<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.DatePickerStyle style) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new DatePickerStyleModifier(style));
     }
 
     /// <summary>

@@ -75,5 +75,11 @@ animation for that value. Animation values also support delay, speed, and repeti
 `ShapeStyle` for `Shape.Fill`, `Background`, and `ForegroundStyle`. An overload
 accepts `GradientStop[]` for explicit color locations.
 
+`DatePickerBinding.Create(key, title, selection, changed, minimum, maximum,
+displayedComponents)` adapts a `DateTimeOffset` value and change callback to
+SwiftUI's `Binding<Date>`. Bounds are optional and inclusive. Use
+`.DatePickerStyle(DatePickerStyle.Graphical)` to select a native style. The
+generated `DatePicker` also exposes the underlying Unix-second values.
+
 The 0.1.x bridge (`Microsoft.SwiftUI`, `native/MicrosoftSwiftUIShim`) is not on
 this branch. Its released packages stay as they are.
