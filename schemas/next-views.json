@@ -839,6 +839,7 @@
     },
     {
       "name": "Button",
+      "doc": "SwiftUI Button. Role also accepts \"close\" and \"confirm\" on iOS/macOS 26 or later.",
       "children": true,
       "action": true,
       "body": [

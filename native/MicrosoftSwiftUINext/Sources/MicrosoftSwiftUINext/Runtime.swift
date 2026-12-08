@@ -176,6 +176,12 @@ func nextButtonRole(_ name: String) -> ButtonRole? {
     switch name {
     case "destructive": return .destructive
     case "cancel": return .cancel
+    case "close":
+        if #available(iOS 26.0, macOS 26.0, *) { return .close }
+        preconditionFailure("ButtonRole.close requires iOS or macOS 26")
+    case "confirm":
+        if #available(iOS 26.0, macOS 26.0, *) { return .confirm }
+        preconditionFailure("ButtonRole.confirm requires iOS or macOS 26")
     default: return nil
     }
 }

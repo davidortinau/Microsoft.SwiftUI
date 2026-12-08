@@ -3699,6 +3699,9 @@ public sealed class List : Element
 
 }
 
+/// <summary>
+/// SwiftUI Button. Role also accepts "close" and "confirm" on iOS/macOS 26 or later.
+/// </summary>
 public sealed class Button : Element
 {
     public Button(string key) : base(key) { }

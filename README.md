@@ -91,5 +91,9 @@ Group children are views, so a `Spacer` can separate buttons inside a group.
 `ToolbarSpacer` is toolbar content, not a view, and requires iOS or macOS 26.
 The existing `Toolbar` container retains its item-only API.
 
+`Button.Role` also accepts `"close"` and `"confirm"` on iOS/macOS 26 or later.
+These map to SwiftUI's roles; actions remain app-owned. Use on an older OS
+fails immediately, rather than silently dropping the role.
+
 The 0.1.x bridge (`Microsoft.SwiftUI`, `native/MicrosoftSwiftUIShim`) is not on
 this branch. Its released packages stay as they are.

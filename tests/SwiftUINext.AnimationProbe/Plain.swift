@@ -7,6 +7,8 @@ import SwiftUI
                 DatePickerPlain()
             } else if ProcessInfo.processInfo.environment["GAP_MODE"] == "toolbar" {
                 if #available(iOS 26.0, *) { ToolbarPlain() }
+            } else if ProcessInfo.processInfo.environment["GAP_MODE"] == "roles" {
+                if #available(iOS 26.0, *) { ButtonRolePlain() }
             } else {
                 Probe()
             }
