@@ -1,0 +1,27 @@
+import json
+import sys
+from pathlib import Path
+from PIL import Image, ImageChops
+
+root = Path(sys.argv[1])
+attachments = [
+    a for test in json.loads((root / "manifest.json").read_text())
+    for a in test["attachments"]
+]
+previous = None
+for state in ("initial", "reversed"):
+    images = []
+    for kind in ("plain", "next"):
+        attachment, = [
+            a for a in attachments
+            if a["suggestedHumanReadableName"].startswith(f"{kind}-gradient-{state}_")
+        ]
+        image = Image.open(root / attachment["exportedFileName"]).convert("RGB")
+        assert image.size == (1206, 2622), "Use the documented iPhone 17 Pro simulator"
+        images.append(image.crop((0, 180, 1206, 2450)))
+    assert ImageChops.difference(*images).getbbox() is None, f"Gradient differs: {state}"
+    assert images[0].getpixel((300, 900)) != images[0].getpixel((900, 900)), "Missing gradient fill"
+    if previous is not None:
+        assert ImageChops.difference(previous, images[0]).getbbox() is not None, "Reverse action had no effect"
+    previous = images[0]
+    print(f"MEASURED {state}: gradient content, 0 differing pixels")

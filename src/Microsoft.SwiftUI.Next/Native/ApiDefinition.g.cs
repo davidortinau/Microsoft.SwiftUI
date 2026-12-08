@@ -4465,9 +4465,6 @@ interface NXTFactory
     [Static, Export("modAnimationValueWithAnimation:value:")]
     NXTModifier ModAnimationValue(string animation, NSObject value);
 
-    [Static, Export("modBackgroundLinearGradientWithStyle:ignoresSafeAreaEdges:")]
-    NXTModifier ModBackgroundLinearGradient(string style, nint ignoresSafeAreaEdges);
-
     [Static, Export("modToolbarWithItems:")]
     NXTModifier ModToolbar(NXTNode[] items);
 

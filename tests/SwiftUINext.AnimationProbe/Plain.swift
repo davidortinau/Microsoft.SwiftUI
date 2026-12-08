@@ -11,6 +11,8 @@ import SwiftUI
                 if #available(iOS 26.0, *) { ButtonRolePlain() }
             } else if ProcessInfo.processInfo.environment["GAP_MODE"] == "editor" {
                 EditorPlain()
+            } else if ProcessInfo.processInfo.environment["GAP_MODE"] == "gradient" {
+                GradientPlain()
             } else {
                 Probe()
             }

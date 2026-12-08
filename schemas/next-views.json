@@ -4495,17 +4495,6 @@
       "body": "content.animation(animation, value: value)"
     },
     {
-      "name": "background",
-      "variant": "LinearGradient",
-      "swift": "background<S>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View where S: ShapeStyle",
-      "doc": "Uses a linear gradient as the SwiftUI background. LinearGradient also converts to ShapeStyle for fill and foregroundStyle.",
-      "arguments": [
-        { "name": "style", "type": "LinearGradient" },
-        { "name": "ignoresSafeAreaEdges", "type": "EdgeSet", "default": "All" }
-      ],
-      "body": "content.background(style, ignoresSafeAreaEdges: ignoresSafeAreaEdges)"
-    },
-    {
       "name": "toolbar",
       "swift": "toolbar<Content>(@ToolbarContentBuilder content: () -> Content) -> some View where Content: ToolbarContent",
       "doc": "Adds ordered ToolbarItem, ToolbarItemGroup and ToolbarSpacer content. ToolbarSpacer requires iOS or macOS 26. Group children are views, including Spacer, as in SwiftUI.",
