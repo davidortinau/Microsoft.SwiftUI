@@ -178,7 +178,7 @@ internal sealed class Parity10Screen : Component
                 },
             ],
         };
-        return new Toast("native.p10.toast")
+        return new SampleToast("native.p10.toast")
         {
             Message = "Pair deleted.",
             Symbol = "checkmark.circle.fill",
@@ -186,8 +186,6 @@ internal sealed class Parity10Screen : Component
             CloseLabel = "Close",
             CloseIdentifier = "native.p10.toast.close",
             CornerRadius = 8,
-            Placement = "inset",
-            Edge = "top",
             Duration = 0,
             IsPresented = _toast,
             BackgroundLight = "#D1E7DD",

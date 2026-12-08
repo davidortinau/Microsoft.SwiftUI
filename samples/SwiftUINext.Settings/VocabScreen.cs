@@ -57,7 +57,7 @@ internal sealed class VocabScreen : Component
     private static SearchToken Token(string id) =>
         new() { Identifier = id, Title = id == "known" ? "Known" : "Learning", Symbol = id == "known" ? "checkmark.seal" : "book" };
 
-    protected override Element Body() => new Toast("native.vocab.toast")
+    protected override Element Body() => new SampleToast("native.vocab.toast")
     {
         Message = _toastMessage,
         Symbol = "checkmark.circle.fill",

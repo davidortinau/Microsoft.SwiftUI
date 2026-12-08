@@ -3782,135 +3782,6 @@ private struct NXTHScrollView: View {
     }
 }
 
-@objc(NXTToast)
-@Observable
-public final class NXTToast: NXTNode, NextCommonModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var message: String = ""
-    @objc public var symbol: String = ""
-    @objc public var isPresented: Bool = false
-    @objc public var duration: Double = 3.0
-    @objc public var edge: String = "bottom"
-    @objc public var backgroundLight: String = "#323232"
-    @objc public var backgroundDark: String = "#E6E6E6"
-    @objc public var foregroundLight: String = "#FFFFFF"
-    @objc public var foregroundDark: String = "#000000"
-    @objc public var kindLabel: String = ""
-    @objc public var closeLabel: String = ""
-    @objc public var closeIdentifier: String = ""
-    @objc public var identifier: String = ""
-    @objc public var cornerRadius: Double = -1.0
-    @objc public var placement: String = "overlay"
-    @objc public var horizontalPadding: Double = 16.0
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored public var dismissed: ((String) -> Void)?
-    @objc(setDismissed:)
-    public func setDismissed(_ handler: @escaping (String) -> Void) {
-        self.dismissed = handler
-    }
-    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-    public private(set) var children: [NXTNode] = []
-
-    @objc(addChild:)
-    public func addChild(_ child: NXTNode) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: addChild must run on the main thread")
-            return false
-        }
-        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
-            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
-            return false
-        }
-        children.append(child)
-        return true
-    }
-
-    @objc(setChildren:)
-    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: setChildren must run on the main thread")
-            return false
-        }
-        guard !newChildren.contains(where: { $0 === self }),
-              Set(newChildren.map(\.key)).count == newChildren.count else {
-            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
-            return false
-        }
-        children = newChildren
-        return true
-    }
-
-    @objc(clearChildren)
-    public func clearChildren() -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: clearChildren must run on the main thread")
-            return false
-        }
-        children.removeAll()
-        return true
-    }
-}
-
-private struct NXTToastView: View {
-    let model: NXTToast
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.nextPalette) private var palette
-    private var edge: VerticalEdge { model.edge == "top" ? .top : .bottom }
-    @ViewBuilder private var banner: some View {
-        if model.isPresented {
-            NextToastBanner(message: model.message, symbol: model.symbol, kindLabel: model.kindLabel,
-                            closeLabel: model.closeLabel,
-                            closeIdentifier: model.closeIdentifier.isEmpty ? model.key + ".dismiss" : model.closeIdentifier,
-                            cornerRadius: model.cornerRadius, horizontalPadding: model.horizontalPadding,
-                            background: palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .black,
-                            foreground: palette.color(model.foregroundLight, model.foregroundDark, scheme) ?? .white) {
-                model.isPresented = false
-                model.dismissed?("tap")
-            }
-            .accessibilityIdentifier(model.identifier.isEmpty ? model.key + ".toast" : model.identifier)
-            .transition(.move(edge: model.edge == "top" ? .top : .bottom).combined(with: .opacity))
-            .task(id: model.message) {
-                let spoken = model.kindLabel.isEmpty ? model.message : model.kindLabel + ": " + model.message
-                AccessibilityNotification.Announcement(spoken).post()
-                guard model.duration > 0 else { return }
-                try? await Task.sleep(for: .seconds(model.duration))
-                guard !Task.isCancelled, model.isPresented else { return }
-                model.isPresented = false
-                model.dismissed?("timeout")
-            }
-        }
-    }
-    var body: some View {
-        let _ = nextCountBody(model.key)
-        ZStack {
-            ForEach(model.children, id: \.key) { child in nextRender(child) }
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        // No identifier here: SwiftUI gives a container identifier to the wrapped page and replaces its own (R8-6).
-        // The banner has the identifier `<key>.toast`.
-        // "inset" places the toast in the safe area, so it moves the content and does not cover it.
-        .nextIf(model.placement == "inset") { $0.safeAreaInset(edge: edge, spacing: 0) { banner } }
-        .nextIf(model.placement != "inset") { $0.overlay(alignment: model.edge == "top" ? .top : .bottom) { banner } }
-        .animation(.easeInOut(duration: 0.25), value: model.isPresented)
-    }
-}
-
 @objc(NXTBlockingOverlay)
 @Observable
 public final class NXTBlockingOverlay: NXTNode, NextCommonModel, NXTModifiable {
@@ -4343,10 +4214,6 @@ public final class NXTFactory: NSObject {
     public static func hScroll(key: String) -> NXTHScroll {
         NXTHScroll(key: key)
     }
-    @objc(toastWithKey:)
-    public static func toast(key: String) -> NXTToast {
-        NXTToast(key: key)
-    }
     @objc(blockingOverlayWithKey:)
     public static func blockingOverlay(key: String) -> NXTBlockingOverlay {
         NXTBlockingOverlay(key: key)
@@ -4550,7 +4417,6 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTWebView: return AnyView(NextModifierChain(model: model, content: AnyView(NXTWebViewView(model: model).nextCommon(model))))
     case let model as NXTTextEditor: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTextEditorView(model: model).nextCommon(model))))
     case let model as NXTHScroll: return AnyView(NextModifierChain(model: model, content: AnyView(NXTHScrollView(model: model).nextCommon(model))))
-    case let model as NXTToast: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToastView(model: model).nextCommon(model))))
     case let model as NXTBlockingOverlay: return AnyView(NextModifierChain(model: model, content: AnyView(NXTBlockingOverlayView(model: model).nextCommon(model))))
     case let model as NXTWaveform: return AnyView(NextModifierChain(model: model, content: AnyView(NXTWaveformView(model: model).nextCommon(model))))
     case let model as NXTDivider: return AnyView(NextModifierChain(model: model, content: AnyView(NXTDividerView(model: model).nextCommon(model))))
