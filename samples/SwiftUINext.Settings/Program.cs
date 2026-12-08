@@ -180,6 +180,14 @@ public static class Program
             NextApplication.Run(() => new ScopeIdentitySelectionScreen());
             return;
         }
+        // -NextScreen g5diag: G5 runtime diagnostics for unknown kinds and unknown property values.
+        if (screen15 is "g5diag")
+        {
+            var g5 = new G5DiagnosticsScreen();
+            NextApplication.Run(g5.Root);
+            GC.KeepAlive(g5);
+            return;
+        }
         // -NextScreen p38hang shows the choose-own dashboard tree (H1); p38grid the VGrid alignment (G1).
         // -NextScreen p38formtap-<variant>: a tap gesture on a Sign In shaped Form (plain: PlainProbeTests.test30FormTap).
         if (screen15 is not null && screen15.StartsWith("p38formtap-", StringComparison.Ordinal))

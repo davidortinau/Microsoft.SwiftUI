@@ -30,6 +30,13 @@
     <!-- Generated module packages (schemas/next-map.json) build on the internal element APIs. -->
     <InternalsVisibleTo Include="Microsoft.SwiftUI.Next.Map" />
   </ItemGroup>
+  <!-- G5: the typing analyzer (NEXT1001-NEXT1004) ships in the package and runs in each app build. -->
+  <ItemGroup>
+    <ProjectReference Include="../Microsoft.SwiftUI.Next.Analyzers/Microsoft.SwiftUI.Next.Analyzers.csproj"
+                      ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <None Include="../Microsoft.SwiftUI.Next.Analyzers/bin/$(Configuration)/netstandard2.0/Microsoft.SwiftUI.Next.Analyzers.dll"
+          Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+  </ItemGroup>
   <Target Name="RequireNextNativeFramework" BeforeTargets="PrepareForBuild"
           Condition="!Exists('$(NextNativeFramework)/Info.plist')">
     <Error Text="Build the native framework first: bash scripts/build-next-ios-simulator.sh" />
