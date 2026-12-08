@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		01DE33C33D61C3D51A60AA43 /* G2PayloadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7079928EF2A2BD73D1B46F18 /* G2PayloadTests.swift */; };
 		1B830C6BCEF162D248DC256A /* Parity24Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38794F156E33B93190F0E79A /* Parity24Tests.swift */; };
 		1C30BAD2392E3B73F66D3C0C /* Parity42Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD63CAB8743317E687B915A1 /* Parity42Tests.swift */; };
 		1E40D29BA8947FF47C35AEA2 /* Parity10Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C721F8B9A9C96B8AA45183B /* Parity10Tests.swift */; };
@@ -58,6 +59,7 @@
 		65FA7FA5E8EF9722791FFD8C /* QuizSettingsMacTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizSettingsMacTests.swift; sourceTree = "<group>"; };
 		66774B90EADCE903BB286B89 /* Parity12Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity12Tests.swift; sourceTree = "<group>"; };
 		70422DE8F9B3F331E58264AE /* Parity40Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity40Tests.swift; sourceTree = "<group>"; };
+		7079928EF2A2BD73D1B46F18 /* G2PayloadTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = G2PayloadTests.swift; sourceTree = "<group>"; };
 		74A0E8CEEDCA2D429E5D90C4 /* Parity13Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity13Tests.swift; sourceTree = "<group>"; };
 		8330188BEE2CC90247C35BCF /* NextShellSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextShellSupport.swift; sourceTree = "<group>"; };
 		83B442FC4CDA33356CEA83E6 /* Parity36Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Parity36Tests.swift; sourceTree = "<group>"; };
@@ -98,6 +100,7 @@
 			isa = PBXGroup;
 			children = (
 				E68F3F9A689DA212397FADE5 /* ControlsTests.swift */,
+				7079928EF2A2BD73D1B46F18 /* G2PayloadTests.swift */,
 				224FCDFAF9C6DF8AD8D791BA /* G5DiagnosticsTests.swift */,
 				8330188BEE2CC90247C35BCF /* NextShellSupport.swift */,
 				1C721F8B9A9C96B8AA45183B /* Parity10Tests.swift */,
@@ -221,6 +224,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				99D9F901AB287B2079B7A7ED /* ControlsTests.swift in Sources */,
+				01DE33C33D61C3D51A60AA43 /* G2PayloadTests.swift in Sources */,
 				7C83DA2B533DFCEC582EBF48 /* G5DiagnosticsTests.swift in Sources */,
 				885BA41CFAFA0590E1E99E16 /* NextShellSupport.swift in Sources */,
 				1E40D29BA8947FF47C35AEA2 /* Parity10Tests.swift in Sources */,
