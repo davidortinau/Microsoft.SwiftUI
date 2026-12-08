@@ -4485,6 +4485,9 @@ interface NXTDiagnostics
     [Static, Export("bodyEvaluationsForKey:")]
     nint BodyEvaluations(string key);
 
+    [Static, Export("totalBodyEvaluations")]
+    nint TotalBodyEvaluations { get; }
+
     [Static, Export("resetCounters")]
     void ResetCounters();
 }

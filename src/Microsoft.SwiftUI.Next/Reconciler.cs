@@ -260,7 +260,9 @@ public abstract class Component
         if (element is ComponentHost host)
             host.Component.SetInherited(inner);
         var node = element.CreateNode();
-        NextDiagnostics.CountNode();
+        // A ComponentHost returns the root that the component's own mount created (and counted).
+        if (element is not ComponentHost)
+            NextDiagnostics.CountNode();
         var mounted = new Mounted(this, element, node);
         element.Attach(node, mounted);
         element.Apply(node, null, []);
@@ -308,7 +310,7 @@ public abstract class Component
         var native = modifiers.Select((modifier, index) => (modifier, index)).Where(pair => pair.modifier.IsNative)
             .Select(pair => pair.modifier.ToNative(new ModifierTarget(mounted, pair.index,
                 mounted.Slots.TryGetValue(pair.index, out var slot) ? slot.Select(child => child.Node).ToArray() : []))).ToArray();
-        NextDiagnostics.CountModifiers();
+        NextDiagnostics.CountModifiers(native.Length);
         if (!element.SetModifiers(mounted.Node, native))
         {
             Console.WriteLine($"NEXT_MODIFIER_ERROR key={element.Key} error=Unsupported " +

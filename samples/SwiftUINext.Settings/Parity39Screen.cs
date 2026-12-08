@@ -7,16 +7,21 @@ namespace SwiftUINext.Settings;
 // leaf body and send only the leaf value; a modifier-only change must send only the modifier chain.
 // "Read" shows the counter change since the previous read (taken before its own render), so the test
 // sees the work of the renders between two reads. Each body count is "view/common/chain" (the three
-// native layers of a node). The TextField has a controlled value, which is read on each patch.
+// native layers of a node). "unlisted" is the count of all other bodies (other keys and runtime helper
+// views), so a body that no listed key explains is seen. The TextField has a controlled value, which is
+// read on each patch. The nested component checks that a component host does not count a second node.
 internal sealed class Parity39Screen : Component
 {
     private int _count;
     private bool _dim;
     private string _readout = "none";
     private NextCounters _last;
+    private int _lastTotal;
     private readonly Dictionary<string, int> _lastBodies = new();
+    private readonly Inner _inner = new();
 
-    private static readonly string[] Keys = ["native.p39.counters", "c.leaf", "c.sibling", "c.field", "c.readout"];
+    private static readonly string[] Keys =
+        ["native.p39.counters", "c.leaf", "c.sibling", "c.field", "c.bump", "c.dim", "c.read", "c.readout", "c.inner"];
 
     public Parity39Screen() => NextDiagnostics.CountersEnabled = true;
 
@@ -33,20 +38,35 @@ internal sealed class Parity39Screen : Component
             new Button("c.dim") { Title = "Dim", Action = () => _dim = !_dim },
             new Button("c.read") { Title = "Read", Action = Read },
             new Text("c.readout") { Value = _readout },
+            new ComponentHost("c.nested", _inner),
         ],
     };
+
+    private sealed class Inner : Component
+    {
+        protected override Element Body() => new Text("c.inner") { Value = "inner" };
+    }
 
     private void Read()
     {
         var now = NextDiagnostics.Snapshot();
         var delta = now - _last;
         _last = now;
-        var bodies = Keys.Select(key => $"{key}={Change(key)}/{Change("common:" + key)}/{Change("chain:" + key)}");
+        var listed = 0;
+        var bodies = Keys.Select(key =>
+        {
+            var (view, common, chain) = (Change(key), Change("common:" + key), Change("chain:" + key));
+            listed += view + common + chain;
+            return $"{key}={view}/{common}/{chain}";
+        }).ToList();
+        var total = NextDiagnostics.TotalBodyEvaluations;
+        var unlisted = total - _lastTotal - listed;
+        _lastTotal = total;
         // A native event renders after its handler, so the handler only changes the field.
         _readout =
             $"renders={delta.Renders} nodes={delta.NodesCreated} sets={delta.PropertySets} bytes={delta.PropertyBytes} " +
-            $"modifiers={delta.ModifierSets} structure={delta.StructureSets} reads={delta.NativeReads} " +
-            $"bodies {string.Join(" ", bodies)}";
+            $"modifiers={delta.ModifierSets} objects={delta.ModifierObjects} structure={delta.StructureSets} " +
+            $"reads={delta.NativeReads} bodies {string.Join(" ", bodies)} unlisted={unlisted}";
     }
 
     private int Change(string key)

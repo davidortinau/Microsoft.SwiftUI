@@ -21,6 +21,7 @@ public class NXTNode: NSObject {
 public final class NXTDiagnostics: NSObject {
     nonisolated(unsafe) static var enabled = false
     nonisolated(unsafe) static var bodies: [String: Int] = [:]
+    nonisolated(unsafe) static var total = 0
 
     @objc public static var countersEnabled: Bool {
         get { enabled }
@@ -30,14 +31,22 @@ public final class NXTDiagnostics: NSObject {
     @objc(bodyEvaluationsForKey:)
     public static func bodyEvaluations(key: String) -> Int { bodies[key] ?? 0 }
 
-    @objc public static func resetCounters() { bodies.removeAll() }
+    /// All counted body evaluations: every node key and layer, and the runtime helper views.
+    @objc public static var totalBodyEvaluations: Int { total }
+
+    @objc public static func resetCounters() {
+        bodies.removeAll()
+        total = 0
+    }
 }
 
 @inline(__always)
 func nextCountBody(_ key: String, layer: String = "") {
     if NXTDiagnostics.enabled {
-        // Keys: "<key>" for the generated view, "<layer>:<key>" for a wrapper layer.
+        // Keys: "<key>" for the generated view, "<layer>:<key>" for a wrapper layer or a helper view
+        // ("helper.<Type>:<key>"; the key is empty when the helper has no node).
         NXTDiagnostics.bodies[layer.isEmpty ? key : layer + ":" + key, default: 0] += 1
+        NXTDiagnostics.total += 1
     }
 }
 
@@ -448,6 +457,7 @@ private struct NextScrollIntoView: ViewModifier {
     let action: NextScrollAction?
 
     func body(content: Content) -> some View {
+        let _ = nextCountBody("", layer: "helper.NextScrollIntoView")
         content.task(id: active) {
             guard active, let action else { return }
             try? await Task.sleep(for: .milliseconds(450))
@@ -535,6 +545,7 @@ private struct NextSearchModifier: ViewModifier {
     let page: NextPageModel
 
     func body(content: Content) -> some View {
+        let _ = nextCountBody("", layer: "helper.NextSearchModifier")
         searchable(content)
             .modifier(NextSearchPlacement(bottomBar: page.searchPlacement == "bottomBar", keepsToolbar: page.searchKeepsToolbar))
     }
@@ -576,6 +587,7 @@ private struct NextSearchPlacement: ViewModifier {
     let keepsToolbar: Bool
 
     func body(content: Content) -> some View {
+        let _ = nextCountBody("", layer: "helper.NextSearchPlacement")
         #if os(iOS)
         placed(content)
             .nextIf(keepsToolbar) { $0.searchPresentationToolbarBehavior(.avoidHidingContent) }
@@ -618,6 +630,7 @@ struct NextTitleModifier: ViewModifier {
 
     // An unset mode applies nothing, so a nested page or List does not replace the outer page's mode.
     func body(content: Content) -> some View {
+        let _ = nextCountBody("", layer: "helper.NextTitleModifier")
         #if os(iOS)
         if #available(iOS 26.0, *) {
             content
@@ -666,6 +679,7 @@ struct NextPageModifier: ViewModifier {
     #endif
 
     func body(content: Content) -> some View {
+        let _ = nextCountBody("", layer: "helper.NextPageModifier")
         #if os(iOS)
         let navigation = palette.color(page.navigationBarBackgroundLight, page.navigationBarBackgroundDark, scheme)
         let tabBar = palette.color(page.tabBarBackgroundLight, page.tabBarBackgroundDark, scheme)
@@ -784,6 +798,7 @@ private struct NextFocusModifier: ViewModifier {
     @FocusState private var focus: Bool
 
     func body(content: Content) -> some View {
+        let _ = nextCountBody("", layer: "helper.NextFocusModifier")
         content
             .focused($focus)
             .onAppear {
@@ -1036,6 +1051,7 @@ struct NextWebViewHost: View {
     let model: NXTWebView
 
     var body: some View {
+        let _ = nextCountBody(model.key, layer: "helper.NextWebViewHost")
         let state = NextWebState.state(for: model)
         WebView(state.page)
             .webViewElementFullscreenBehavior(.disabled)
@@ -1097,6 +1113,7 @@ struct NextGroupChild: View {
     let child: NXTNode
 
     var body: some View {
+        let _ = nextCountBody(child.key, layer: "helper.NextGroupChild")
         nextRender(child)
             .nextIf(group.fixedWidth) { $0.fixedSize(horizontal: true, vertical: false) }
             .nextIf(group.layoutPriority != 0) { $0.layoutPriority(group.layoutPriority) }
@@ -1252,6 +1269,7 @@ struct NextScrollTargetModifier: ViewModifier {
     }
 
     func body(content: Content) -> some View {
+        let _ = nextCountBody("", layer: "helper.NextScrollTargetModifier")
         content
             .onAppear {
                 guard !didInitialScroll else { return }
@@ -1304,6 +1322,7 @@ struct NextToastBanner: View {
     let dismiss: () -> Void
 
     var body: some View {
+        let _ = nextCountBody("", layer: "helper.NextToastBanner")
         HStack(spacing: 8) {
             HStack(spacing: 8) {
                 if !symbol.isEmpty {
@@ -1349,6 +1368,7 @@ private struct NextToastAccessibility: ViewModifier {
     let label: String
 
     func body(content: Content) -> some View {
+        let _ = nextCountBody("", layer: "helper.NextToastAccessibility")
         if closable {
             content.accessibilityElement(children: .contain).accessibilityLabel(Text(verbatim: label))
         } else {
@@ -1462,6 +1482,7 @@ struct NextEnvironmentReader: ViewModifier {
     }
 
     func body(content: Content) -> some View {
+        let _ = nextCountBody("", layer: "helper.NextEnvironmentReader")
         content.onChange(of: spec, initial: true) { _, value in action(value) }
     }
 }
@@ -1485,6 +1506,7 @@ struct NextButtonStyleLabel: View {
     @Environment(\.nextButtonStyleLabel) private var label
 
     var body: some View {
+        let _ = nextCountBody("", layer: "helper.NextButtonStyleLabel")
         if let label { label }
     }
 }
@@ -1515,6 +1537,7 @@ private struct NextButtonStyleBody: View {
     @Environment(\.nextScrollTargets) private var scrollTargets
 
     var body: some View {
+        let _ = nextCountBody("", layer: "helper.NextButtonStyleBody")
         let index = role * 4 + (isEnabled ? 0 : 2) + (isPressed ? 1 : 0)
         if bodies.indices.contains(index) {
             // The state bodies have different root keys. No scroll .id(key) in a body, so a press keeps

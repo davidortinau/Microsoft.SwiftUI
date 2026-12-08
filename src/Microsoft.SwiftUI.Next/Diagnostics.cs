@@ -7,7 +7,7 @@ namespace Microsoft.SwiftUI.Next;
 /// Subtract two snapshots to get the work of one change.
 /// </summary>
 /// <param name="Renders">Component renders.</param>
-/// <param name="NodesCreated">Native nodes created.</param>
+/// <param name="NodesCreated">Native nodes created (a component host reuses its component root; not counted again).</param>
 /// <param name="PropertySets">Native property assignments (one interop call each).</param>
 /// <param name="PropertyBytes">
 /// A shallow estimate of the top-level arguments of the property assignments, not a measure of all
@@ -16,6 +16,11 @@ namespace Microsoft.SwiftUI.Next;
 /// <c>ToNative</c>) are not counted. Modifier, child, and destination arguments are not counted.
 /// </param>
 /// <param name="ModifierSets">Modifier chains sent (one interop call each).</param>
+/// <param name="ModifierObjects">
+/// Native modifier objects made for the chains that were sent. A changed chain is sent again in full, so
+/// one changed modifier makes a new object for each native modifier of that node. The native setters
+/// inside each <c>ToNative</c> are not counted.
+/// </param>
 /// <param name="StructureSets">Children, destination, and path assignments (one interop call each).</param>
 /// <param name="NativeReads">
 /// Native property reads during a patch (one interop call each): each controlled value (for example, a
@@ -23,13 +28,13 @@ namespace Microsoft.SwiftUI.Next;
 /// </param>
 public readonly record struct NextCounters(
     long Renders, long NodesCreated, long PropertySets, long PropertyBytes, long ModifierSets, long StructureSets,
-    long NativeReads)
+    long NativeReads, long ModifierObjects)
 {
     public static NextCounters operator -(NextCounters after, NextCounters before) => new(
         after.Renders - before.Renders, after.NodesCreated - before.NodesCreated,
         after.PropertySets - before.PropertySets, after.PropertyBytes - before.PropertyBytes,
         after.ModifierSets - before.ModifierSets, after.StructureSets - before.StructureSets,
-        after.NativeReads - before.NativeReads);
+        after.NativeReads - before.NativeReads, after.ModifierObjects - before.ModifierObjects);
 }
 
 /// <summary>
@@ -58,9 +63,16 @@ public static class NextDiagnostics
     /// <summary>
     /// How many times SwiftUI evaluated a body for the node with this key. Each node has three layers:
     /// <c>key</c> is the generated view, <c>"common:" + key</c> is the common modifier (accessibility,
-    /// visibility, and other shared properties), and <c>"chain:" + key</c> is the modifier chain.
+    /// visibility, and other shared properties), and <c>"chain:" + key</c> is the modifier chain. A runtime
+    /// helper view is <c>"helper.&lt;Type&gt;:" + key</c>; its key is empty when the helper has no node.
     /// </summary>
     public static int BodyEvaluations(string key) => (int)NXTDiagnostics.BodyEvaluations(key);
+
+    /// <summary>
+    /// All counted body evaluations (every key and layer, and the helper views). Compare it with the sum of
+    /// the keys you expect to find evaluations that no listed key explains.
+    /// </summary>
+    public static int TotalBodyEvaluations => (int)NXTDiagnostics.TotalBodyEvaluations;
 
     /// <summary>Sets all C# and native counters to zero.</summary>
     public static void Reset()
@@ -81,10 +93,14 @@ public static class NextDiagnostics
             s_counters = s_counters with { NodesCreated = s_counters.NodesCreated + 1 };
     }
 
-    internal static void CountModifiers()
+    internal static void CountModifiers(int objects)
     {
         if (s_enabled)
-            s_counters = s_counters with { ModifierSets = s_counters.ModifierSets + 1 };
+            s_counters = s_counters with
+            {
+                ModifierSets = s_counters.ModifierSets + 1,
+                ModifierObjects = s_counters.ModifierObjects + objects,
+            };
     }
 
     internal static void CountStructure()
