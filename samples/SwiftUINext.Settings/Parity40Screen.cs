@@ -106,7 +106,7 @@ internal sealed class Parity40Screen : Component
                                 CenterLatitude = _near ? 46.5 : 51.5, CenterLongitude = _near ? -122.5 : -0.12,
                                 LatitudeSpan = _near ? 4 : 2, LongitudeSpan = _near ? 4 : 2,
                                 ResetToken = _reset.ToString(),
-                                CameraChanged = c => _camera = $"{c.Latitude:0.0},{c.Longitude:0.0}",
+                                CameraChanged = c => _camera = $"{c.Camera.CenterCoordinate.Latitude:0.0},{c.Camera.CenterCoordinate.Longitude:0.0}",
                                 Height = 400,
                             },
                         ],
