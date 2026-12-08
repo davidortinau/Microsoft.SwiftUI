@@ -44,6 +44,14 @@ public static class NextApplication
     /// pool never drains: native views (for example an NSView with <c>WantsLayer</c>) that are made
     /// there stay retained after SwiftUI releases them.
     /// </summary>
+    /// <remarks>
+    /// AppKit makes and drains an autorelease pool for each event-loop iteration (Apple, "Using
+    /// Autorelease Pool Blocks", Advanced Memory Management Programming Guide). Code in <c>Main</c> before
+    /// <c>NSApplication.Run</c> is not in an iteration, so no AppKit pool drains it. A plain SwiftUI
+    /// <c>@main App</c> does not have this case: SwiftUI evaluates the scene and view bodies inside the run
+    /// loop. This overload gives the same result for the first mount. <c>Run(NXTNode)</c>
+    /// cannot drain references that were autoreleased before it was called.
+    /// </remarks>
     public static void Run<TComponent>(Func<TComponent> create, Action<NextScenePhase>? scenePhaseChanged = null)
         where TComponent : Component
     {

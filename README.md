@@ -54,7 +54,11 @@ NextApplication.Run(() => new MyScreen());
 
 `MyScreen` is a `Component` whose `Body()` returns elements. `Run` makes and
 mounts the component inside an autorelease pool that drains before the app run
-loop starts, so native views made at startup are released normally. The reconciler keeps
+loop starts, so native views made at startup are released normally. AppKit drains
+an autorelease pool only once per event-loop iteration, and `Main` runs before the
+first iteration. A plain SwiftUI `@main App` makes its views inside the run loop.
+Do not make the component in `Main` and pass `component.Root` to `Run`: the
+references autoreleased in `Main` are never drained. The reconciler keeps
 the native node of each keyed element and updates only changed properties.
 
 The 0.1.x bridge (`Microsoft.SwiftUI`, `native/MicrosoftSwiftUIShim`) is not on
