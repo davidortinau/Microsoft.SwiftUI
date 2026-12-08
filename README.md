@@ -57,5 +57,10 @@ mounts the component inside an autorelease pool that drains before the app run
 loop starts, so native views made at startup are released normally. The reconciler keeps
 the native node of each keyed element and updates only changed properties.
 
+`OnLongPressGesture(perform, onPressingChanged, minimumDuration: 0.5,
+maximumDistance: 10)` forwards to SwiftUI's long-press modifier. C# puts the
+required callbacks before the optional duration (seconds) and distance (points).
+An overload without `onPressingChanged` uses SwiftUI's nil press callback.
+
 The 0.1.x bridge (`Microsoft.SwiftUI`, `native/MicrosoftSwiftUIShim`) is not on
 this branch. Its released packages stay as they are.

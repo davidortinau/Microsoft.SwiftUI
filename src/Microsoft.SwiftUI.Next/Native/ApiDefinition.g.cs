@@ -4249,6 +4249,12 @@ interface NXTFactory
     [Static, Export("modOnTapGestureCountWithCount:perform:")]
     NXTModifier ModOnTapGestureCount(nint count, Action perform);
 
+    [Static, Export("modOnLongPressGestureWithPerform:minimumDuration:maximumDistance:")]
+    NXTModifier ModOnLongPressGesture(Action perform, double minimumDuration, double maximumDistance);
+
+    [Static, Export("modOnLongPressGesturePressingWithPerform:onPressingChanged:minimumDuration:maximumDistance:")]
+    NXTModifier ModOnLongPressGesturePressing(Action perform, Action<bool> onPressingChanged, double minimumDuration, double maximumDistance);
+
     [Static, Export("modShadowWithRadius:color:x:y:")]
     NXTModifier ModShadow(double radius, string color, double x, double y);
 

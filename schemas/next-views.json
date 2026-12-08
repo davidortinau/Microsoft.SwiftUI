@@ -4355,6 +4355,30 @@
       "body": "content.onTapGesture(count: count, perform: perform)"
     },
     {
+      "name": "onLongPressGesture",
+      "swift": "onLongPressGesture(minimumDuration: Double = 0.5, maximumDistance: CGFloat = 10, perform: () -> Void, onPressingChanged: ((Bool) -> Void)? = nil)",
+      "doc": "Runs the action when SwiftUI recognizes a long press. Required callbacks come first in C#; duration is in seconds and distance is in points.",
+      "arguments": [
+        { "name": "perform", "type": "action" },
+        { "name": "minimumDuration", "type": "double", "default": 0.5 },
+        { "name": "maximumDistance", "type": "double", "default": 10 }
+      ],
+      "body": "content.onLongPressGesture(minimumDuration: minimumDuration, maximumDistance: maximumDistance, perform: perform)"
+    },
+    {
+      "name": "onLongPressGesture",
+      "variant": "Pressing",
+      "swift": "onLongPressGesture(minimumDuration: Double = 0.5, maximumDistance: CGFloat = 10, perform: () -> Void, onPressingChanged: ((Bool) -> Void)? = nil)",
+      "doc": "Reports SwiftUI press-state changes and performs a recognized long press. Required callbacks come first in C#; duration is in seconds and distance is in points.",
+      "arguments": [
+        { "name": "perform", "type": "action" },
+        { "name": "onPressingChanged", "type": "action(bool)" },
+        { "name": "minimumDuration", "type": "double", "default": 0.5 },
+        { "name": "maximumDistance", "type": "double", "default": 10 }
+      ],
+      "body": "content.onLongPressGesture(minimumDuration: minimumDuration, maximumDistance: maximumDistance, perform: perform, onPressingChanged: onPressingChanged)"
+    },
+    {
       "name": "shadow",
       "swift": "shadow(color: Color = Color(.sRGBLinear, white: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0)",
       "doc": "Adds a shadow. The radius comes first in C# because it has no default value. A null color uses the SwiftUI default color.",

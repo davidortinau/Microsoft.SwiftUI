@@ -4673,6 +4673,10 @@ public final class NXTFactory: NSObject {
     public static func modOnTapGesture(perform: @escaping () -> Void) -> NXTModifier { NXTModOnTapGesture(perform: perform) }
     @objc(modOnTapGestureCountWithCount:perform:)
     public static func modOnTapGestureCount(count: Int, perform: @escaping () -> Void) -> NXTModifier { NXTModOnTapGestureCount(count: count, perform: perform) }
+    @objc(modOnLongPressGestureWithPerform:minimumDuration:maximumDistance:)
+    public static func modOnLongPressGesture(perform: @escaping () -> Void, minimumDuration: Double, maximumDistance: Double) -> NXTModifier { NXTModOnLongPressGesture(perform: perform, minimumDuration: minimumDuration, maximumDistance: maximumDistance) }
+    @objc(modOnLongPressGesturePressingWithPerform:onPressingChanged:minimumDuration:maximumDistance:)
+    public static func modOnLongPressGesturePressing(perform: @escaping () -> Void, onPressingChanged: @escaping (Bool) -> Void, minimumDuration: Double, maximumDistance: Double) -> NXTModifier { NXTModOnLongPressGesturePressing(perform: perform, onPressingChanged: onPressingChanged, minimumDuration: minimumDuration, maximumDistance: maximumDistance) }
     @objc(modShadowWithRadius:color:x:y:)
     public static func modShadow(radius: Double, color: String, x: Double, y: Double) -> NXTModifier { NXTModShadow(radius: radius, color: color, x: x, y: y) }
     @objc(modForegroundStyleWithStyle:)
@@ -5353,6 +5357,47 @@ final class NXTModOnTapGestureCount: NXTModifier {
         let count = self.count
         let perform = self.perform
         return AnyView(content.onTapGesture(count: count, perform: perform))
+    }
+}
+
+final class NXTModOnLongPressGesture: NXTModifier {
+    let perform: () -> Void
+    let minimumDuration: Double
+    let maximumDistance: Double
+    init(perform: @escaping () -> Void, minimumDuration: Double, maximumDistance: Double) {
+        self.perform = perform
+        self.minimumDuration = minimumDuration
+        self.maximumDistance = maximumDistance
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let perform = self.perform
+        let minimumDuration = self.minimumDuration
+        let maximumDistance = self.maximumDistance
+        return AnyView(content.onLongPressGesture(minimumDuration: minimumDuration, maximumDistance: maximumDistance, perform: perform))
+    }
+}
+
+final class NXTModOnLongPressGesturePressing: NXTModifier {
+    let perform: () -> Void
+    let onPressingChanged: (Bool) -> Void
+    let minimumDuration: Double
+    let maximumDistance: Double
+    init(perform: @escaping () -> Void, onPressingChanged: @escaping (Bool) -> Void, minimumDuration: Double, maximumDistance: Double) {
+        self.perform = perform
+        self.onPressingChanged = onPressingChanged
+        self.minimumDuration = minimumDuration
+        self.maximumDistance = maximumDistance
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let perform = self.perform
+        let onPressingChanged = self.onPressingChanged
+        let minimumDuration = self.minimumDuration
+        let maximumDistance = self.maximumDistance
+        return AnyView(content.onLongPressGesture(minimumDuration: minimumDuration, maximumDistance: maximumDistance, perform: perform, onPressingChanged: onPressingChanged))
     }
 }
 

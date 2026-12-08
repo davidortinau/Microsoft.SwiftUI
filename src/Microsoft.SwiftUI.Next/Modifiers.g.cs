@@ -829,6 +829,24 @@ internal sealed record OnTapGestureCountModifier(int Count, System.Action Perfor
     public override int GetHashCode() => System.HashCode.Combine(Count);
 }
 
+internal sealed record OnLongPressGestureModifier(System.Action Perform, double MinimumDuration, double MaximumDistance) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOnLongPressGesture(target.Action<OnLongPressGestureModifier>(modifier => modifier.Perform), MinimumDuration, MaximumDistance);
+
+    public bool Equals(OnLongPressGestureModifier? other) => other is not null && other.MinimumDuration == MinimumDuration && other.MaximumDistance == MaximumDistance;
+
+    public override int GetHashCode() => System.HashCode.Combine(MinimumDuration, MaximumDistance);
+}
+
+internal sealed record OnLongPressGesturePressingModifier(System.Action Perform, System.Action<bool> OnPressingChanged, double MinimumDuration, double MaximumDistance) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOnLongPressGesturePressing(target.Action<OnLongPressGesturePressingModifier>(modifier => modifier.Perform), target.Action<OnLongPressGesturePressingModifier, bool>(modifier => modifier.OnPressingChanged), MinimumDuration, MaximumDistance);
+
+    public bool Equals(OnLongPressGesturePressingModifier? other) => other is not null && other.MinimumDuration == MinimumDuration && other.MaximumDistance == MaximumDistance;
+
+    public override int GetHashCode() => System.HashCode.Combine(MinimumDuration, MaximumDistance);
+}
+
 internal sealed record ShadowModifier(double Radius, global::Microsoft.SwiftUI.Next.Elements.Color? Color, double X, double Y) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModShadow(Radius, Color?.Spec ?? "", X, Y);
@@ -1364,6 +1382,35 @@ public static class ElementModifiers
     {
         ArgumentNullException.ThrowIfNull(perform);
         return (T)element.WithModifier(new OnTapGestureCountModifier(count, perform));
+    }
+
+    /// <summary>
+    /// Runs the action when SwiftUI recognizes a long press. Required callbacks come first in C#;
+    /// duration is in seconds and distance is in points.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: onLongPressGesture(minimumDuration: Double = 0.5, maximumDistance: CGFloat = 10,
+    /// perform: () -&gt; Void, onPressingChanged: ((Bool) -&gt; Void)? = nil).
+    /// </remarks>
+    public static T OnLongPressGesture<T>(this T element, System.Action perform, double minimumDuration = 0.5, double maximumDistance = 10) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(perform);
+        return (T)element.WithModifier(new OnLongPressGestureModifier(perform, minimumDuration, maximumDistance));
+    }
+
+    /// <summary>
+    /// Reports SwiftUI press-state changes and performs a recognized long press. Required callbacks
+    /// come first in C#; duration is in seconds and distance is in points.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: onLongPressGesture(minimumDuration: Double = 0.5, maximumDistance: CGFloat = 10,
+    /// perform: () -&gt; Void, onPressingChanged: ((Bool) -&gt; Void)? = nil).
+    /// </remarks>
+    public static T OnLongPressGesture<T>(this T element, System.Action perform, System.Action<bool> onPressingChanged, double minimumDuration = 0.5, double maximumDistance = 10) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(perform);
+        ArgumentNullException.ThrowIfNull(onPressingChanged);
+        return (T)element.WithModifier(new OnLongPressGesturePressingModifier(perform, onPressingChanged, minimumDuration, maximumDistance));
     }
 
     /// <summary>
