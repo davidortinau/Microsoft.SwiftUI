@@ -133,7 +133,7 @@ extension Color {
 }
 
 extension View {
-    /// Theme foreground. Unset applies no foregroundStyle, as in plain SwiftUI: an explicit
+    /// An optional foreground. Unset applies no foregroundStyle, as in plain SwiftUI: an explicit
     /// `.primary` overrides the tint of text Buttons (measured, Parity28 test3). Changing between
     /// set and unset replaces the subtree, so an app that changes its theme keeps a foreground set.
     @ViewBuilder
@@ -198,7 +198,7 @@ extension View {
         if radius >= 0 { buttonBorderShape(.roundedRectangle(radius: radius)) } else { self }
     }
 
-    /// Applies the tint only when it is set, so an unset value keeps the tint from the Theme.
+    /// Applies the tint only when it is set, so an unset value keeps the inherited tint.
     @ViewBuilder func nextTint(_ color: Color?) -> some View {
         if let color { tint(color) } else { self }
     }
@@ -352,10 +352,11 @@ struct NextRingGaugeStyle: GaugeStyle {
     }
 }
 
-// MARK: Theme palette and typography
+// MARK: Palette and typography environment
 
-/// Named color roles from the Theme. The format is "role=#light/#dark;role2=#light". A color
-/// property elsewhere can name a role as "@role", so a theme change patches only the Theme node.
+/// Named color roles in the environment. The format is "role=#light/#dark;role2=#light". A color
+/// property can name a role as "@role". No core view sets this value since
+/// G9 (app containers moved to the apps), so a role resolves to nil until the environment is set.
 struct NextPalette: Equatable {
     var light: [String: String] = [:]
     var dark: [String: String] = [:]
@@ -1180,7 +1181,7 @@ private struct NextCommonModifier: ViewModifier {
 
     private func decorated(_ content: Content) -> some View {
         doubleTapped(combined(content
-            // systemFont: the node and its labels use the system font, not the Theme font.
+            // systemFont: the node and its labels use the system font, not an inherited custom font.
             .transformEnvironment(\.font) { font in if model.systemFont { font = nil } }
             // A Spacer wrapped in .fixedSize(false, false) or .layoutPriority(0) stops acting as a Spacer
             // and its HStack splits the width (measured, plain PlainProbeTests.test25HStackSpacer), so a
