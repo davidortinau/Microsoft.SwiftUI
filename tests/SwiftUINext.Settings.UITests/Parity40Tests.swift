@@ -75,7 +75,15 @@ final class Parity40Tests: XCTestCase {
         let region = step("region") { app.buttons["p40.region"].tap() }
         let regionPins = step("regionpins") { app.buttons["p40.pins"].tap() }
         let auto = step("auto") { app.buttons["p40.auto"].tap() }
-        let user = step("user") { app.otherElements["p40.map"].firstMatch.swipeLeft() }
+        // One swipe can end before MapKit starts a pan on a loaded host; retry until the map reports a user pan.
+        let user = step("user") {
+            let map = app.otherElements["p40.map"].firstMatch
+            for _ in 0..<4 {
+                map.swipeLeft()
+                let isUser = NSPredicate { _, _ in app.staticTexts["p40.pos"].label.hasSuffix("position=user") }
+                if XCTWaiter.wait(for: [expectation(for: isUser, evaluatedWith: nil)], timeout: 4) == .completed { break }
+            }
+        }
         let userPins = step("userpins") { app.buttons["p40.pins"].tap() }
         print("NEXT_MAP \(steps)")
         func center(_ s: String) -> (Double, Double) {
