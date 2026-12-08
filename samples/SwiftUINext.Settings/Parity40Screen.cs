@@ -19,6 +19,8 @@ internal sealed class Parity40Screen : Component
     private int _reset;
     private bool _mapPushed;
     private string _note = "";
+    private string _story = "";
+    private bool _storyFocused;
 
     private static readonly MapPin[][] PinSets =
     [
@@ -117,7 +119,15 @@ internal sealed class Parity40Screen : Component
                 Children =
                 [
                     new TextField("p40.note") { Placeholder = "Note", Value = _note, Changed = v => _note = v },
-                    new Button("p40.cancel") { Title = "Cancel", Action = () => _mapPushed = false },
+                    // Focused + FocusChanged is a binding (SwiftUI @FocusState): setting false closes the keyboard.
+                    new TextEditor("p40.story")
+                    {
+                        Value = _story, Changed = v => _story = v, MinHeight = 80,
+                        Focused = _storyFocused, FocusChanged = f => _storyFocused = f,
+                    },
+                    new Text("p40.focus") { Value = "focus=" + _storyFocused },
+                    new Button("p40.done") { Title = "Done", Action = () => _storyFocused = false },
+                    new Button("p40.cancel") { Title = "Cancel", Action = () => { _storyFocused = false; _mapPushed = false; } },
                 ],
             },
         ],

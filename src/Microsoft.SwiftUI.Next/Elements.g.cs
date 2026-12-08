@@ -1668,11 +1668,12 @@ public sealed class TextField : Element
             NextDiagnostics.CountSet(sentMinHeight);
             changed.Add("minHeight");
         }
-        if (old is null || old.Focused != Focused)
+        var boundFocused = FocusChanged is not null;
+        if (boundFocused) NextDiagnostics.CountRead();
+        if (old is null || old.Focused != Focused || (boundFocused && native.Focused != Focused))
         {
-            var sentFocused = Focused;
-            native.Focused = sentFocused;
-            NextDiagnostics.CountSet(sentFocused);
+            native.Focused = Focused;
+            NextDiagnostics.CountSet(Focused);
             changed.Add("focused");
         }
         if (old is null || old.SubmitBehavior != SubmitBehavior)
@@ -1883,11 +1884,12 @@ public sealed class SecureField : Element
             NextDiagnostics.CountSet(sentContentType);
             changed.Add("contentType");
         }
-        if (old is null || old.Focused != Focused)
+        var boundFocused = FocusChanged is not null;
+        if (boundFocused) NextDiagnostics.CountRead();
+        if (old is null || old.Focused != Focused || (boundFocused && native.Focused != Focused))
         {
-            var sentFocused = Focused;
-            native.Focused = sentFocused;
-            NextDiagnostics.CountSet(sentFocused);
+            native.Focused = Focused;
+            NextDiagnostics.CountSet(Focused);
             changed.Add("focused");
         }
         if (old is null || old.TextAlignment != TextAlignment)
@@ -9574,11 +9576,12 @@ public sealed class TextEditor : Element
             NextDiagnostics.CountSet(sentMinHeight);
             changed.Add("minHeight");
         }
-        if (old is null || old.Focused != Focused)
+        var boundFocused = FocusChanged is not null;
+        if (boundFocused) NextDiagnostics.CountRead();
+        if (old is null || old.Focused != Focused || (boundFocused && native.Focused != Focused))
         {
-            var sentFocused = Focused;
-            native.Focused = sentFocused;
-            NextDiagnostics.CountSet(sentFocused);
+            native.Focused = Focused;
+            NextDiagnostics.CountSet(Focused);
             changed.Add("focused");
         }
         if (old is null || old.HidesBackground != HidesBackground)

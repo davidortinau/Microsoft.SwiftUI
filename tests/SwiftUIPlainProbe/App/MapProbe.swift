@@ -61,6 +61,8 @@ struct MapPopProbe: View {
     @State private var pushed = false
     @State private var note = ""
     @State private var tab = "map"
+    @State private var story = ""
+    @FocusState private var storyFocused: Bool
 
     var body: some View {
         TabView(selection: $tab) {
@@ -93,7 +95,9 @@ struct MapPopProbe: View {
                     .navigationDestination(isPresented: $pushed) {
                         Form {
                             TextField("Note", text: $note).accessibilityIdentifier("m.note")
-                            Button("Cancel") { pushed = false }.accessibilityIdentifier("m.cancel")
+                            TextEditor(text: $story).focused($storyFocused).frame(height: 80).accessibilityIdentifier("m.story")
+                            Button("Done") { storyFocused = false }.accessibilityIdentifier("m.done")
+                            Button("Cancel") { storyFocused = false; pushed = false }.accessibilityIdentifier("m.cancel")
                         }
                         .navigationTitle("Edit pin")
                     }

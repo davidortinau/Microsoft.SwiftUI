@@ -654,6 +654,16 @@ def elements_source(views, records):
                           f"            native.{member} = {member};",
                           f"            NextDiagnostics.CountSet({member});", "        }",
                           f"        if (old is null || old.{member} != {member})", "        {"]
+            elif prop.get("controlledBy"):
+                # A binding when its change handler is set (SwiftUI @FocusState): the C# value is
+                # compared with the native value, so a stale previous element cannot hide a write.
+                # Without a handler, only a change from the previous element is sent.
+                handler = pascal(prop["controlledBy"])
+                lines += [f"        var bound{member} = {handler} is not null;",
+                          f"        if (bound{member}) NextDiagnostics.CountRead();",
+                          f"        if (old is null || old.{member} != {member} || (bound{member} && native.{member} != {member}))", "        {",
+                          f"            native.{member} = {member};",
+                          f"            NextDiagnostics.CountSet({member});"]
             else:
                 value = (f"{member}.Spec()" if "enum" in prop else f"{member} ?? double.NaN" if prop.get("nullable")
                          else member)

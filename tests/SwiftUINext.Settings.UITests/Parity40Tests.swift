@@ -178,6 +178,35 @@ final class Parity40Tests: XCTestCase {
         overCoordinate("pop")
     }
 
+    // BaristaNotes .43 gap 2: Focused + FocusChanged on a TextEditor is a binding, like @FocusState
+    // (PlainProbeTests.test36TextEditorFocusState): false closes the keyboard (Done), also before a pop (Cancel).
+    func test7TextEditorFocusBinding() {
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p40"])
+        XCTAssertTrue(app.staticTexts["p40.body"].waitForExistence(timeout: 15))
+        app.tabBars.buttons["Map"].tap()
+        XCTAssertTrue(app.buttons["p40.mappush"].waitForExistence(timeout: 10))
+        app.buttons["p40.mappush"].tap()
+        let story = app.textViews["p40.story"]
+        XCTAssertTrue(story.waitForExistence(timeout: 10))
+        story.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5), "no keyboard")
+        XCTAssertEqual(app.staticTexts["p40.focus"].label, "focus=True", "FocusChanged did not report focus")
+        app.buttons["p40.done"].tap()
+        Thread.sleep(forTimeInterval: 1.5)
+        shot("next-p40-focus-done")
+        XCTAssertFalse(app.keyboards.firstMatch.exists, "Focused=false did not close the keyboard")
+        XCTAssertEqual(app.staticTexts["p40.focus"].label, "focus=False")
+        story.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5), "no keyboard after a second tap")
+        app.buttons["p40.cancel"].tap()
+        XCTAssertTrue(app.buttons["p40.near"].waitForExistence(timeout: 10))
+        Thread.sleep(forTimeInterval: 1.5)
+        shot("next-p40-focus-cancel")
+        XCTAssertFalse(app.keyboards.firstMatch.exists, "keyboard stays open after Cancel pops")
+        XCTAssertTrue(app.buttons["p40.map.pin.sea"].exists || app.buttons["p40.map.pin.por"].exists, "no pins after the pop")
+        print("NEXT_FOCUS ok")
+    }
+
     // A Form.Title change keeps the Form's identity: the scroll position stays (plain test34: a background title).
     func test5TitleChangeKeepsScroll() {
         let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p40"])

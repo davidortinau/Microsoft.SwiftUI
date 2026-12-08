@@ -680,6 +680,7 @@
         },
         {
           "name": "focused",
+          "controlledBy": "focusChanged",
           "type": "bool",
           "default": false
         },
@@ -771,6 +772,7 @@
         },
         {
           "name": "focused",
+          "controlledBy": "focusChanged",
           "type": "bool",
           "default": false
         },
@@ -3028,6 +3030,7 @@
         },
         {
           "name": "focused",
+          "controlledBy": "focusChanged",
           "type": "bool",
           "default": false
         },

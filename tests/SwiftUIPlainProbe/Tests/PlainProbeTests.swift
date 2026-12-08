@@ -1098,6 +1098,25 @@ extension PlainProbeTests {
         state("pop")
     }
 
+    // BaristaNotes .43 gap 2: @FocusState on a TextEditor closes the keyboard (Done), and before a pop (Cancel).
+    func test36TextEditorFocusState() {
+        let app = launch("mappop")
+        XCTAssertTrue(app.buttons["m.push"].waitForExistence(timeout: 15))
+        app.buttons["m.push"].tap()
+        let story = app.textViews["m.story"]
+        XCTAssertTrue(story.waitForExistence(timeout: 5))
+        story.tap()
+        let open1 = app.keyboards.firstMatch.waitForExistence(timeout: 5)
+        app.buttons["m.done"].tap()
+        Thread.sleep(forTimeInterval: 1.5)
+        let afterDone = app.keyboards.firstMatch.exists
+        story.tap()
+        let open2 = app.keyboards.firstMatch.waitForExistence(timeout: 5)
+        app.buttons["m.cancel"].tap()
+        Thread.sleep(forTimeInterval: 1.5)
+        print("PLAIN_FOCUS open=\(open1) afterDone=\(afterDone) open2=\(open2) afterCancel=\(app.keyboards.firstMatch.exists) onMap=\(app.buttons["m.push"].exists)")
+    }
+
     func test34NavTitleBackground() {
         for variant in ["bg", "bgouter"] {
             let app = launch("navtitle-" + variant)
