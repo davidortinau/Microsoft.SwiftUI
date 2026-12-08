@@ -6,7 +6,8 @@ using Microsoft.SwiftUI.Next.Elements;
 namespace SwiftUINext.Settings;
 
 // -NextScreen p42: G8b Swift extension ABI. The sample extension (samples/SwiftUINext.SampleExtension)
-// registers "sample.rating"; a provider built for ABI 2 and a missing provider must be rejected.
+// registers "sample.rating"; a provider built for ABI 2, a missing provider and a provider with a
+// colliding kind must be rejected (the colliding provider's other kind is rolled back).
 // The rating view gets its payload and child from C# and sends "rate:<n>" back.
 internal sealed class Parity42Screen : Component
 {
@@ -19,8 +20,11 @@ internal sealed class Parity42Screen : Component
         var rating = NextExtensions.Register("NXTSampleRatingExtension");
         var future = NextExtensions.Register("NXTSampleFutureExtension");
         var missing = NextExtensions.Register("NXTNoSuchExtension");
-        _registration = $"abi={NextExtensions.AbiVersion} rating={rating} future={future} missing={missing} " +
-            $"known={NextExtensions.IsRegistered("sample.rating")} futureKnown={NextExtensions.IsRegistered("sample.future")}";
+        var again = NextExtensions.Register("NXTSampleRatingExtension");
+        var colliding = NextExtensions.Register("NXTSampleCollidingExtension");
+        _registration = $"abi={NextExtensions.AbiVersion} rating={rating} future={future} missing={missing} again={again} colliding={colliding} " +
+            $"known={NextExtensions.IsRegistered("sample.rating")} futureKnown={NextExtensions.IsRegistered("sample.future")} " +
+            $"extraKnown={NextExtensions.IsRegistered("sample.extra")}";
     }
 
     protected override Element Body() => new VStack("p42.stack")

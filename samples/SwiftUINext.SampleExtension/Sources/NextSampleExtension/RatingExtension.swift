@@ -26,6 +26,17 @@ public final class NXTSampleFutureExtension: NSObject, NXTExtensionProvider {
     }
 }
 
+/// A provider whose second kind collides with "sample.rating". The core must register neither kind.
+@objc(NXTSampleCollidingExtension)
+public final class NXTSampleCollidingExtension: NSObject, NXTExtensionProvider {
+    public static let nextABIVersion = 1
+
+    @MainActor public static func registerKinds() {
+        NXTExtensionRegistry.register(kind: "sample.extra", abiVersion: nextABIVersion) { _ in AnyView(EmptyView()) }
+        NXTExtensionRegistry.register(kind: "sample.rating", abiVersion: nextABIVersion) { _ in AnyView(EmptyView()) }
+    }
+}
+
 private struct Rating: Decodable {
     var value: Int
     var max: Int

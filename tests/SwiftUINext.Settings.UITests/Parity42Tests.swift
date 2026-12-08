@@ -11,7 +11,8 @@ final class Parity42Tests: XCTestCase {
         let registration = app.staticTexts["x.registration"].label
         print("NEXT_EXT registration=\(registration)")
         XCTAssertEqual(registration,
-                       "abi=1 rating=Registered future=AbiMismatch missing=ProviderNotFound known=True futureKnown=False")
+                       "abi=1 rating=Registered future=AbiMismatch missing=ProviderNotFound again=Registered colliding=KindRejected "
+                       + "known=True futureKnown=False extraKnown=False")
         func stars() -> [String] { (1...5).map { app.buttons["x.rating.star\($0)"].value as? String ?? "?" } }
         // The payload from C#: value 2 of 5. The child from C# renders inside the extension view.
         XCTAssertEqual(stars(), ["filled", "filled", "empty", "empty", "empty"])

@@ -1686,6 +1686,12 @@ public struct NXTExtensionContext {
 }
 
 /// The registry of extension view kinds. All members run on the main thread.
+///
+/// ABI contract: an extension links these symbols directly, so a core keeps them for every ABI
+/// version it ships: `NXTExtensionProvider`, `NXTExtensionRegistry.register(kind:abiVersion:render:)`,
+/// and the `NXTExtensionContext` members. An incompatible change adds new symbols and increases
+/// `abiVersion`; it does not remove or change these, so an old extension still loads and is rejected
+/// by the version check instead of by the dynamic loader.
 @MainActor
 @objc(NXTExtensionRegistry)
 public final class NXTExtensionRegistry: NSObject {
@@ -1695,26 +1701,47 @@ public final class NXTExtensionRegistry: NSObject {
 
     public typealias Renderer = @MainActor (NXTExtensionContext) -> AnyView
     private static var renderers: [String: Renderer] = [:]
+    private static var providers: Set<String> = []
+    /// The kinds of the provider that is registering now. They are added only if all are accepted.
+    private static var staged: [String: Renderer]?
+    private static var stagedRejected = false
 
     /// Registers a renderer for a kind. Returns false, and registers nothing, if the ABI version
     /// is not `abiVersion`, the kind is empty, or the kind is already registered.
     @discardableResult
     public static func register(kind: String, abiVersion: Int, render: @escaping Renderer) -> Bool {
-        guard abiVersion == Self.abiVersion, !kind.isEmpty, renderers[kind] == nil else {
+        guard abiVersion == Self.abiVersion, !kind.isEmpty, renderers[kind] == nil, staged?[kind] == nil else {
             NSLog("SwiftUI Next: extension kind '%@' rejected (ABI %ld, core ABI %ld)", kind, abiVersion, Self.abiVersion)
+            if staged != nil { stagedRejected = true }
             return false
         }
-        renderers[kind] = render
+        if staged != nil { staged![kind] = render } else { renderers[kind] = render }
         return true
     }
 
-    /// Registers the kinds of the provider class with this Objective-C name.
-    /// Returns 0 on success, 1 if no provider class has the name, 2 if its ABI version is not `abiVersion`.
+    /// Registers the kinds of the provider class with this Objective-C name. The registration is
+    /// all or nothing, and a provider that is already registered is not run again.
+    /// Returns 0 on success (or if already registered), 1 if no provider class has the name,
+    /// 2 if its ABI version is not `abiVersion`, 3 if the provider registered no kind or a kind was rejected.
     @objc(registerProviderNamed:)
     public static func registerProvider(named name: String) -> Int {
+        if providers.contains(name) { return 0 }
         guard let type = NSClassFromString(name), let provider = type as? NXTExtensionProvider.Type else { return 1 }
         guard provider.nextABIVersion == abiVersion else { return 2 }
+        guard staged == nil else { return 3 }
+        staged = [:]
+        stagedRejected = false
         provider.registerKinds()
+        let kinds = staged ?? [:]
+        let rejected = stagedRejected
+        staged = nil
+        stagedRejected = false
+        guard !rejected, !kinds.isEmpty else {
+            NSLog("SwiftUI Next: extension provider '%@' rejected; no kind registered", name)
+            return 3
+        }
+        renderers.merge(kinds) { current, _ in current }
+        providers.insert(name)
         return 0
     }
 
