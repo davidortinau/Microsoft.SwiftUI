@@ -21,6 +21,8 @@ internal sealed class Parity40Screen : Component
     private string _note = "";
     private string _story = "";
     private bool _storyFocused;
+    private bool _hostPadded;
+    private readonly HostChild _hostChild = new();
 
     private static readonly MapPin[][] PinSets =
     [
@@ -139,6 +141,18 @@ internal sealed class Parity40Screen : Component
         [
             new Section("p40.s0") { Children = [new Text("p40.body") { Value = "root" }] },
             new Section("p40.s1") { Children = [new Button("p40.push") { Title = "Push", Action = () => _pushed = true }] },
+            // SwiftUI applies a modifier to any View: a modifier on a ComponentHost applies to the component.
+            new Section("p40.s4")
+            {
+                Children =
+                [
+                    new Button("p40.hostpad") { Title = "Host padding", Action = () => _hostPadded = !_hostPadded },
+                    new Text("p40.hostref") { Value = "ref" },
+                    _hostPadded
+                        ? new ComponentHost("p40.host", _hostChild).Padding(EdgeSet.Top, 40)
+                        : new ComponentHost("p40.host", _hostChild),
+                ],
+            },
             // A title change must keep the Form's scroll position (one structural identity).
             new Section("p40.s2") { Children = [.. Enumerable.Range(0, 30).Select(i => (Element)new Text("p40.row" + i) { Value = "row " + i })] },
             new Section("p40.s3") { Children = [new Button("p40.title") { Title = "Toggle title", Action = () => _formTitle = _formTitle.Length == 0 ? "Renamed" : "" }] },
@@ -150,4 +164,12 @@ internal sealed class Parity40Screen : Component
     {
         Children = [new Section("p40.d0") { Children = [new Text("p40.detailbody") { Value = "detail" }] }],
     }.NavigationTitle("Edit bean");
+}
+
+internal sealed class HostChild : Component
+{
+    private int _count;
+
+    protected override Element Body() =>
+        new Text("p40.hostcount") { Value = "count=" + _count }.OnTapGesture(() => _count++);
 }

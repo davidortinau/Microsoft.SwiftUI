@@ -207,6 +207,35 @@ final class Parity40Tests: XCTestCase {
         print("NEXT_FOCUS ok")
     }
 
+    // Gap 3: a modifier on a ComponentHost applies to the component (plain SwiftUI: any View takes a
+    // modifier). Adding or removing it keeps the component's C# state, and its events still work.
+    func test8ComponentHostModifiers() {
+        let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p40"])
+        XCTAssertTrue(app.staticTexts["p40.body"].waitForExistence(timeout: 15))
+        let count = app.staticTexts["p40.hostcount"], ref = app.staticTexts["p40.hostref"]
+        let pad = app.buttons["p40.hostpad"], inc = count
+        XCTAssertTrue(count.waitForExistence(timeout: 10))
+        // In a Form row the accessibility frame is the row, so the row height shows the top padding.
+        let x0 = count.frame.height
+        XCTAssertEqual(count.frame.minX, ref.frame.minX, accuracy: 1, "host without modifiers moved")
+        inc.tap()
+        XCTAssertEqual(count.label, "count=1")
+        pad.tap()
+        Thread.sleep(forTimeInterval: 1)
+        shot("next-p40-host-padded")
+        let x1 = count.frame.height
+        print("NEXT_HOSTPAD x0=\(x0) x1=\(x1) ref=\(ref.frame.minX)")
+        // The row minimum height absorbs part of the 40 pt (measured: +38.3 pt).
+        XCTAssertGreaterThan(x1 - x0, 30, ".padding(.top, 40) on the host was not applied")
+        XCTAssertEqual(count.label, "count=1", "component state was lost")
+        inc.tap()
+        XCTAssertEqual(count.label, "count=2", "component event does not work in a host with modifiers")
+        pad.tap()
+        Thread.sleep(forTimeInterval: 1)
+        XCTAssertEqual(count.frame.height, x0, accuracy: 1, "padding stays after it was removed")
+        XCTAssertEqual(count.label, "count=2")
+    }
+
     // A Form.Title change keeps the Form's identity: the scroll position stays (plain test34: a background title).
     func test5TitleChangeKeepsScroll() {
         let app = NextShell.launch(signedOut: false, extra: ["-NextScreen", "p40"])

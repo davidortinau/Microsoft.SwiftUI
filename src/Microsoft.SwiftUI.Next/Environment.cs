@@ -122,7 +122,7 @@ public static class EnvironmentModifiers
     /// </summary>
     /// <remarks>
     /// A built-in key (<see cref="EnvironmentValues"/>) adds the native SwiftUI modifier. An app key is C# only.
-    /// On a <see cref="ComponentHost"/>, use only app keys: a host has no native modifiers.
+    /// On a <see cref="ComponentHost"/>, a built-in key also applies to the native views of the component.
     /// </remarks>
     public static TElement Environment<TElement, T>(this TElement element, EnvironmentKey<T> key, T value)
         where TElement : Element

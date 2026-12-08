@@ -59,10 +59,30 @@ public sealed class ComponentHost : Element
 
     public Component Component { get; }
 
-    internal override NXTNode CreateNode() => Component.Root;
+    // SwiftUI applies a modifier to any View. A host with native modifiers puts the component root in a
+    // one-child Group, which has no layout of its own and applies its modifiers to the child. When the
+    // native modifiers start or stop, the host is mounted again (SwiftUI _ConditionalContent identity).
+    internal bool Wrapped => Modifiers.Any(modifier => modifier.IsNative);
+
+    internal override NXTNode CreateNode()
+    {
+        if (!Wrapped)
+            return Component.Root;
+        var group = NXTFactory.Group(Key);
+        group.SetChildren([Component.Root]);
+        return group;
+    }
+
     internal override void Apply(NXTNode node, Element? previous, List<string> changed) { }
     internal override bool CanPatch(Element previous) =>
-        previous is ComponentHost host && ReferenceEquals(host.Component, Component);
+        previous is ComponentHost host && ReferenceEquals(host.Component, Component) && host.Wrapped == Wrapped;
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        if (node is not NXTGroup group)
+            return false;
+        group.Modifiers = modifiers;
+        return true;
+    }
 }
 
 /// <summary>A live native node and the element that last described it.</summary>
@@ -264,8 +284,9 @@ public abstract class Component
         if (element is ComponentHost host)
             host.Component.SetInherited(inner);
         var node = element.CreateNode();
-        // A ComponentHost returns the root that the component's own mount created (and counted).
-        if (element is not ComponentHost)
+        // A ComponentHost returns the root that the component's own mount created (and counted),
+        // or a new Group around it when the host has native modifiers.
+        if (element is not ComponentHost host2 || host2.Wrapped)
             NextDiagnostics.CountNode();
         var mounted = new Mounted(this, element, node);
         element.Attach(node, mounted);
@@ -318,7 +339,7 @@ public abstract class Component
         if (!element.SetModifiers(mounted.Node, native))
         {
             Console.WriteLine($"NEXT_MODIFIER_ERROR key={element.Key} error=Unsupported " +
-                "fix=Apply the modifiers to a view inside the component, not to the ComponentHost.");
+                $"fix={element.GetType().Name} does not take modifiers.");
             return;
         }
         changed?.Add("modifiers");
