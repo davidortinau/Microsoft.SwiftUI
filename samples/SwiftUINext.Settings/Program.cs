@@ -158,6 +158,12 @@ public static class Program
             NextApplication.Run(() => new Parity42Screen());
             return;
         }
+        // -NextScreen p43: .accessibilityHidden(true) hides a view from VoiceOver (in-app walk).
+        if (screen15 is "p43")
+        {
+            NextApplication.Run(() => new Parity43Screen());
+            return;
+        }
         // -NextScreen p40: the BaristaNotes .40 gaps (navigation titles, tab and map accessibility, map camera).
         if (screen15 is "p40")
         {
