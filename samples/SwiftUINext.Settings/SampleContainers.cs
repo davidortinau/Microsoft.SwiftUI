@@ -350,8 +350,9 @@ internal sealed record SampleOverlayLayout : Layout
 
 /// <summary>
 /// The shadowing waveform: one rounded bar per height, played bars in the played colour, and a tap
-/// on a bar seeks to its middle. The released app took the tap location and offered an adjustable
-/// action; SwiftUI Next has neither, so a bar is the seek target and VoiceOver reads label and value.
+/// on a bar seeks to its middle. The released app took the tap location; SwiftUI Next has no tap
+/// location, so a bar is the seek target. VoiceOver reads the label and the value, and swipe up or down
+/// seeks by Step (accessibilityValue and accessibilityAdjustableAction, as the released app).
 /// </summary>
 internal sealed class SampleWaveform(string key) : SampleContainer(key)
 {
@@ -365,6 +366,7 @@ internal sealed class SampleWaveform(string key) : SampleContainer(key)
     public double Spacing { get; init; } = 2;
     public double BarRadius { get; init; } = 1;
     public double MinimumBar { get; init; } = 0.04;
+    public double Step { get; init; } = 0.1;
     public string Label { get; init; } = string.Empty;
     public string ValueText { get; init; } = string.Empty;
     public Action<double>? Seeked { get; init; }
@@ -375,6 +377,8 @@ internal sealed class SampleWaveform(string key) : SampleContainer(key)
         var unplayed = SamplePalette.Resolve(UnplayedLight, UnplayedDark) ?? Color.Secondary;
         var count = Bars.Length;
         var seeked = Seeked;
+        var position = Position;
+        var step = Step;
         var bars = new Element[count];
         for (var index = 0; index < count; index++)
         {
@@ -393,7 +397,11 @@ internal sealed class SampleWaveform(string key) : SampleContainer(key)
         Element row = new HStack(Key + ".bars") { Alignment = VerticalAlignment.Center, Spacing = Spacing, Children = bars };
         return row.Frame(maxWidth: double.PositiveInfinity, minHeight: Height, maxHeight: Height)
             .AccessibilityElement(AccessibilityChildBehavior.Ignore)
-            .AccessibilityLabel(Label.Length > 0 ? Label + ", " + value : value)
+            .AccessibilityLabel(Label)
+            .AccessibilityValue(value)
+            .AccessibilityAdjustableAction(
+                increment: () => seeked?.Invoke(Math.Clamp(position + step, 0, 1)),
+                decrement: () => seeked?.Invoke(Math.Clamp(position - step, 0, 1)))
             .AccessibilityIdentifier(Key);
     }
 }

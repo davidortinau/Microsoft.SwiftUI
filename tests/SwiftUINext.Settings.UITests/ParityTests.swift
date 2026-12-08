@@ -112,6 +112,13 @@ final class ParityTests: XCTestCase {
         XCTAssertTrue(waitFor { (wave.value as? String).map { $0.hasPrefix("8") } ?? false }, "\(wave.value ?? "")")
         shot("parity-waveform")
         XCTAssertTrue(lastLog(app).contains("seek:0.8"), status(app))
+        // The adjustable action (VoiceOver swipe up/down) seeks by the 0.1 step.
+        wave.increment()
+        XCTAssertTrue(waitFor { (wave.value as? String).map { $0.hasPrefix("9") } ?? false }, "\(wave.value ?? "")")
+        XCTAssertTrue(lastLog(app).contains("seek:0.9"), status(app))
+        wave.decrement()
+        XCTAssertTrue(waitFor { (wave.value as? String).map { $0.hasPrefix("8") } ?? false }, "\(wave.value ?? "")")
+        XCTAssertTrue(lastLog(app).contains("seek:0.8"), status(app))
     }
 
     func test4FlowAndCenteredRow() {
