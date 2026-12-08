@@ -29,6 +29,9 @@ final class EditorTests: XCTestCase {
             editor.tap()
             editor.typeText("Typed")
             XCTAssertEqual(editor.value as? String, "Typed")
+            XCTAssertEqual(app.textViews.matching(identifier: "editor").count, 1)
+            XCTAssertEqual(app.staticTexts.matching(identifier: "editor").count, 0)
+            XCTAssertEqual(editor.label, label.isEmpty ? "Write notes" : label)
             app.terminate()
         }
     }

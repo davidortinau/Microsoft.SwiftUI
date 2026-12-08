@@ -1,6 +1,26 @@
 import XCTest
 
 final class ToolbarTests: XCTestCase {
+    func testManagedValidation() {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "com.next.gaps.next")
+        app.launchEnvironment["GAP_MODE"] = "apichecks"
+        app.launch()
+        XCTAssertTrue(app.staticTexts["invalid-button=ArgumentException"].waitForExistence(timeout: 20))
+        for key in ["invalid-dialog", "invalid-toolbar", "null-toolbar-item"] {
+            XCTAssertTrue(app.staticTexts["\(key)=ArgumentException"].exists, key)
+        }
+        XCTAssertTrue(app.staticTexts["null-role=ArgumentNullException"].exists)
+        XCTAssertTrue(app.staticTexts["valid-roles=accepted"].exists)
+        let result: String
+        if #available(iOS 26.0, *) { result = "accepted" }
+        else { result = "PlatformNotSupportedException" }
+        for key in ["close", "confirm", "toolbar-spacer"] {
+            XCTAssertTrue(app.staticTexts["\(key)=\(result)"].exists, key)
+        }
+        app.terminate()
+    }
+
     func testTrailingCloseButton() {
         continueAfterFailure = false
         var closeFrame = CGRect.zero
@@ -32,6 +52,7 @@ final class ToolbarTests: XCTestCase {
                 .withOffset(CGVector(dx: closeFrame.midX, dy: closeFrame.midY)).tap()
             expectation(for: NSPredicate(format: "count == 0"), evaluatedWith: app.keyboards)
             waitForExpectations(timeout: 5)
+            XCTAssertTrue(app.staticTexts["Closed 1"].exists)
             app.terminate()
         }
     }
@@ -59,6 +80,7 @@ final class ToolbarTests: XCTestCase {
                     .withOffset(CGVector(dx: rect.midX, dy: rect.midY)).tap()
             }
             func capture(_ state: String) {
+                Thread.sleep(forTimeInterval: 0.5)
                 let shot = XCTAttachment(screenshot: app.screenshot())
                 shot.name = "\(kind)-toolbar-\(state)"
                 shot.lifetime = .keepAlways
@@ -70,9 +92,11 @@ final class ToolbarTests: XCTestCase {
             capture("after")
             tap(1)
             XCTAssertTrue(app.staticTexts["left,right"].waitForExistence(timeout: 5))
+            capture("right")
             tap(2)
             expectation(for: NSPredicate(format: "count == 0"), evaluatedWith: app.keyboards)
             waitForExpectations(timeout: 5)
+            capture("done")
             app.terminate()
         }
     }

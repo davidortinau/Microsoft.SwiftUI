@@ -32,6 +32,7 @@
         {
           "name": "role",
           "type": "string",
+          "managedValidator": "ApiValidation.ButtonRole",
           "default": ""
         },
         {
@@ -863,7 +864,8 @@
           "name": "role",
           "type": "string",
           "default": "",
-          "doc": "The SwiftUI ButtonRole: \"destructive\", \"cancel\", or empty for none. Use the .ButtonStyle, .Tint, .Disabled, and .ButtonBorderShape modifiers for appearance and state, as in SwiftUI."
+          "managedValidator": "ApiValidation.ButtonRole",
+          "doc": "The SwiftUI ButtonRole: \"destructive\", \"cancel\", or empty for none; \"close\" and \"confirm\" require iOS or macOS 26. Unknown or null roles throw ArgumentException. Unsupported roles throw PlatformNotSupportedException. Use the .ButtonStyle, .Tint, .Disabled, and .ButtonBorderShape modifiers for appearance and state, as in SwiftUI."
         }
       ],
       "members": [
@@ -4496,6 +4498,7 @@
     },
     {
       "name": "toolbar",
+      "managedValidator": "ApiValidation.Toolbar",
       "swift": "toolbar<Content>(@ToolbarContentBuilder content: () -> Content) -> some View where Content: ToolbarContent",
       "doc": "Adds ordered ToolbarItem, ToolbarItemGroup and ToolbarSpacer content. ToolbarSpacer requires iOS or macOS 26. Group children are views, including Spacer, as in SwiftUI.",
       "arguments": [

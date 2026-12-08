@@ -46,6 +46,7 @@ sealed class TrailingToolbarProbe : Component
     private bool _focus;
     private string _input = "";
     private int _count;
+    private int _closed;
 
     protected override Element Body() => new NavigationStack("nav")
     {
@@ -59,6 +60,7 @@ sealed class TrailingToolbarProbe : Component
                         Focused = _focus, FocusChanged = value => _focus = value
                     },
                     new Text("count") { Value = $"Count {_count}" },
+                    new Text("closed") { Value = $"Closed {_closed}" },
                     new Button("rerender") { Title = "Rerender", Action = () => _count++ }
                 ]
             }.Padding(20).Toolbar(
@@ -69,7 +71,8 @@ sealed class TrailingToolbarProbe : Component
                         new Spacer("keyboard-gap"),
                         new Button("done")
                         {
-                            Title = "Done", SystemImage = "xmark", Action = () => _focus = false
+                            Title = "Done", SystemImage = "xmark",
+                            Action = () => { _closed++; _focus = false; }
                         }.LabelStyle(LabelStyle.IconOnly)
                     ]
                 })

@@ -1057,7 +1057,12 @@ public sealed record DialogAction
 {
     public string Identifier { get; init; } = NextDefaults.DialogActionIdentifier;
     public string Title { get; init; } = NextDefaults.DialogActionTitle;
-    public string Role { get; init; } = NextDefaults.DialogActionRole;
+    public string Role
+    {
+        get => _role;
+        init => _role = ApiValidation.ButtonRole(value);
+    }
+    private string _role = NextDefaults.DialogActionRole;
     public bool IsEnabled { get; init; } = NextDefaults.DialogActionIsEnabled;
 
     internal NXTDialogAction ToNative()
@@ -3719,10 +3724,17 @@ public sealed class Button : Element
     /// </summary>
     public string SystemImage { get; init; } = NextDefaults.ButtonSystemImage;
     /// <summary>
-    /// The SwiftUI ButtonRole: "destructive", "cancel", or empty for none. Use the .ButtonStyle, .Tint,
-    /// .Disabled, and .ButtonBorderShape modifiers for appearance and state, as in SwiftUI.
+    /// The SwiftUI ButtonRole: "destructive", "cancel", or empty for none; "close" and "confirm"
+    /// require iOS or macOS 26. Unknown or null roles throw ArgumentException. Unsupported roles throw
+    /// PlatformNotSupportedException. Use the .ButtonStyle, .Tint, .Disabled, and .ButtonBorderShape
+    /// modifiers for appearance and state, as in SwiftUI.
     /// </summary>
-    public string Role { get; init; } = NextDefaults.ButtonRole;
+    public string Role
+    {
+        get => _role;
+        init => _role = ApiValidation.ButtonRole(value);
+    }
+    private string _role = NextDefaults.ButtonRole;
     public string AccessibilityText { get; init; } = NextDefaults.ButtonAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.ButtonAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.ButtonAccessibilityHidden;

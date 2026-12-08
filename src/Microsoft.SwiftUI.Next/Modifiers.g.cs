@@ -1534,6 +1534,7 @@ public static class ElementModifiers
     public static T Toolbar<T>(this T element, params global::Microsoft.SwiftUI.Next.Elements.Element[] content) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
         ArgumentNullException.ThrowIfNull(content);
+        ApiValidation.Toolbar(content);
         return (T)element.WithModifier(new ToolbarModifier(content));
     }
 

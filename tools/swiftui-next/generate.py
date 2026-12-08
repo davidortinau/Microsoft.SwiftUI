@@ -46,6 +46,13 @@ def source_text(value):
     raise ValueError("Swift source must be a string or an array of lines")
 
 
+def validate_managed_validator(source, owner):
+    validator = source.get("managedValidator")
+    if validator is not None and (not isinstance(validator, str)
+                                 or not re.fullmatch(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*", validator)):
+        raise ValueError(f"{owner}.managedValidator must be a qualified method name")
+
+
 MODULE_FIELDS = ("core", "factory", "defaults", "nativeNamespace")
 MODULE_OUTPUTS = ("swift", "binding", "elements")
 # A module view is a leaf: children, navigation, layout, and platform views need core runtime internals.
@@ -137,6 +144,7 @@ def load_schema(path):
                     or prop_name in property_names):
                 raise ValueError(f"Invalid or duplicate property in {name}: {prop_name!r}")
             property_names.add(prop_name)
+            validate_managed_validator(prop, f"{name}.{prop_name}")
             kind = prop.get("type")
             default = prop.get("default")
             # "enum" (a string case name, checked in load_modifiers) and "nullable" (double, null = SwiftUI nil)
@@ -616,6 +624,18 @@ def element_type(kind):
     return kind[:-2] + "[]"
 
 
+def managed_property(prop, defaults, owner):
+    kind, member = element_type(prop), pascal(prop["name"])
+    default = f"{defaults}.{owner}{member}"
+    if prop.get("managedValidator"):
+        field = "_" + prop["name"]
+        return [f"    public {kind} {member}",
+                "    {", f"        get => {field};",
+                f"        init => {field} = {prop['managedValidator']}(value);", "    }",
+                f"    private {kind} {field} = {default};"]
+    return [f"    public {kind} {member} {{ get; init; }} = {default};"]
+
+
 def elements_source(views, records, module=None):
     """Managed elements for the reconciler. Defaults are static getters, so a changed default is a method-body edit."""
     lines = [
@@ -647,7 +667,7 @@ def elements_source(views, records, module=None):
         lines += [f"public sealed record {name}", "{"]
         for prop in record.get("properties", []):
             lines += doc_comment(prop)
-            lines.append(f'    public {element_type(prop["type"])} {pascal(prop["name"])} {{ get; init; }} = {defaults}.{name}{pascal(prop["name"])};')
+            lines += managed_property(prop, defaults, name)
         lines += ["", f"    internal NXT{name} ToNative()", "    {", f"        var native = {factory}.{name}();"]
         lines += [f'        native.{pascal(prop["name"])} = NSData.FromArray({pascal(prop["name"])});' if prop["type"] == "data"
                   else f'        native.{pascal(prop["name"])} = {pascal(prop["name"])};' for prop in record.get("properties", [])]
@@ -679,7 +699,7 @@ def elements_source(views, records, module=None):
                         lines += [f'            if (value {operator} {pascal(prop[bound])}) throw new ArgumentException("The lower bound must not exceed the upper bound.", nameof(value));']
                 lines += [f"            {field} = value;", "        }", "    }"]
                 continue
-            lines.append(f'    public {element_type(prop)} {pascal(prop["name"])} {{ get; init; }} = {defaults}.{name}{pascal(prop["name"])};')
+            lines += managed_property(prop, defaults, name)
         for event in view.get("events", []):
             kind = event["type"] if event["type"] in managed else type_name(event["type"], "csharp")
             lines.append(f'    public System.Action<{kind}>? {pascal(event["name"])} {{ get; init; }}')
@@ -936,6 +956,7 @@ def load_modifiers(schema, views, records):
         classes.add(modifier_class(modifier))
         if not isinstance(modifier.get("swift"), str) or not isinstance(modifier.get("doc"), str):
             raise ValueError(f"Modifier {name} needs the SwiftUI signature (swift) and a doc")
+        validate_managed_validator(modifier, name)
         body = modifier.get("body")
         # A modifier is one SwiftUI call chain on the content, so it adds nothing that SwiftUI does not do.
         if not isinstance(body, str) or not body.startswith("content.") or "\n" in body:
@@ -1252,6 +1273,8 @@ def modifiers_source(enum_map, modifiers):
         lines.append(f"    public static T {pascal(modifier['name'])}<T>({signature}) where T : {ns}Element")
         lines.append("    {")
         lines += checks
+        if modifier.get("managedValidator"):
+            lines.append(f"        {modifier['managedValidator']}({args});")
         lines.append(f"        return (T)element.WithModifier(new {cls}Modifier({args}));")
         lines += ["    }", ""]
         if len(arguments) > 1 and arguments[-1]["type"] == "content" and all("default" in x for x in arguments[:-1]):

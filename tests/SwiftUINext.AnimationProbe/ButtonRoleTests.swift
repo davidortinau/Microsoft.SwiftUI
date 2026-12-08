@@ -11,8 +11,11 @@ final class ButtonRoleTests: XCTestCase {
             XCTAssertTrue(app.staticTexts["No action"].waitForExistence(timeout: 20))
             for role in ["close", "confirm", ""] {
                 let button = app.buttons[role.isEmpty ? "none" : role]
-                XCTAssertTrue(button.label.contains("role=\(role)"), "Missing custom style role \(role): \(button.label)")
+                let title = role.isEmpty ? "No role" : "\(role.capitalized) role"
+                XCTAssertEqual(button.label, "\(title), role=\(role)", "Missing custom style role \(role)")
             }
+            Thread.sleep(forTimeInterval: 0.5)
+            Thread.sleep(forTimeInterval: 0.5)
             let shot = XCTAttachment(screenshot: app.screenshot())
             shot.name = "\(kind)-roles-style"
             shot.lifetime = .keepAlways

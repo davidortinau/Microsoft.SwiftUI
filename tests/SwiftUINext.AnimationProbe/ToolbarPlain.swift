@@ -31,6 +31,7 @@ struct ToolbarPlain: View {
 struct TrailingToolbarPlain: View {
     @State private var input = ""
     @State private var count = 0
+    @State private var closed = 0
     @FocusState private var focus: Bool
 
     var body: some View {
@@ -38,12 +39,14 @@ struct TrailingToolbarPlain: View {
             VStack {
                 TextField("Type here", text: $input).focused($focus).accessibilityIdentifier("input")
                 Text("Count \(count)")
+                Text("Closed \(closed)")
                 Button("Rerender") { count += 1 }
             }.padding(20)
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
-                    Button("Done", systemImage: "xmark") { focus = false }.labelStyle(.iconOnly)
+                    Button("Done", systemImage: "xmark") { closed += 1; focus = false }
+                        .labelStyle(.iconOnly).accessibilityIdentifier("done")
                 }
             }
         }

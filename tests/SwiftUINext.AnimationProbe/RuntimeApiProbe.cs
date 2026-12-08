@@ -1,3 +1,4 @@
+using CoreFoundation;
 using Microsoft.SwiftUI.Next;
 using Microsoft.SwiftUI.Next.Elements;
 
@@ -35,8 +36,15 @@ sealed class RuntimeApiProbe : Component
         },
         _ => new VStack("root")
         {
+            Spacing = 0,
             Children = [
-                new Button("toggle") { Title = "Toggle transition", Action = () => _show = !_show },
+                new Button("toggle")
+                {
+                    Title = "Toggle transition",
+                    Action = () => DispatchQueue.MainQueue.DispatchAfter(
+                        new DispatchTime(DispatchTime.Now, TimeSpan.FromSeconds(2)),
+                        () => SetState(() => _show = !_show))
+                }.Frame(width: 240, height: 44),
                 new VStack("container")
                 {
                     Children = _show ? [
@@ -46,6 +54,6 @@ sealed class RuntimeApiProbe : Component
                     ] : []
                 }.Frame(width: 300, height: 100)
             ]
-        }.Animation(Animation.Linear(0.3), _show)
+        }.Animation(Animation.Linear(4), _show)
     };
 }

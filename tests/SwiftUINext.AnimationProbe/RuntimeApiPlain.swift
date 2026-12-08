@@ -25,15 +25,17 @@ struct RuntimeApiPlain: View {
                     }.presentationDetents([.medium]).presentationBackground(blue ? Color.blue : Color.red)
                 }
         } else {
-            VStack {
-                Button("Toggle transition") { show.toggle() }
+            VStack(spacing: 0) {
+                Button("Toggle transition") {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) { show.toggle() }
+                }.frame(width: 240, height: 44)
                 VStack {
                     if show {
                         Text("Toast").frame(width: 200, height: 60).background(.blue)
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
                 }.frame(width: 300, height: 100)
-            }.animation(.linear(duration: 0.3), value: show)
+            }.animation(.linear(duration: 4), value: show)
         }
     }
 }

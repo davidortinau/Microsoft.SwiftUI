@@ -4,6 +4,7 @@ using Microsoft.SwiftUI.Next.Elements;
 
 NextApplication.Run<Component>(() => System.Environment.GetEnvironmentVariable("GAP_MODE") switch
 {
+    "apichecks" => new ApiValidationProbe(),
     "date" => new DatePickerProbe(),
     "datechecks" => new DatePickerChecks(),
     "toolbar" => new ToolbarProbe(),

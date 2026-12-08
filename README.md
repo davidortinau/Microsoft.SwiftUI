@@ -75,6 +75,9 @@ animation for that value. Animation values also support delay, speed, and repeti
 `new LinearGradient(colors, UnitPoint.Leading, UnitPoint.Trailing)` converts to
 `ShapeStyle` for `Shape.Fill`, `Background`, and `ForegroundStyle`. An overload
 accepts `GradientStop[]` for explicit color locations.
+Package compatibility: the redundant public `Background(LinearGradient)` overload
+was removed. Source callers use the `ShapeStyle` conversion. Packages built
+against that overload must be rebuilt for the next package version.
 
 `DatePickerBinding.Create(key, title, selection, changed, minimum, maximum,
 displayedComponents)` adapts a `DateTimeOffset` value and change callback to
@@ -87,11 +90,21 @@ round subsecond values.
 
 The `.Toolbar(...)` modifier accepts ordered `ToolbarItem`, `ToolbarItemGroup`,
 and `ToolbarSpacer` elements. For a keyboard accessory, set `Placement = "keyboard"`.
+Known runtime gap on iOS 26.5: the managed host can omit keyboard-button
+accessibility IDs and expose a disabled image instead of the enabled button.
+Plain SwiftUI and a native Swift host using the same Next framework expose the
+buttons. Pixel parity does not establish accessibility parity. The unskipped
+`KeyboardAccessibilityTests` regression gate records this difference.
 Group children are views, so a `Spacer` can separate buttons inside a group.
 `ToolbarSpacer` is toolbar content, not a view, and requires iOS or macOS 26.
+The managed toolbar modifier rejects null and non-toolbar elements with
+`ArgumentException`. Unsupported `ToolbarSpacer` calls throw
+`PlatformNotSupportedException` before calling Swift.
 The existing `Toolbar` container retains its item-only API.
 
 `Button.Role` also accepts `"close"` and `"confirm"` on iOS/macOS 26 or later.
+These roles throw `PlatformNotSupportedException` on earlier systems. Unknown
+role strings throw `ArgumentException`; null throws `ArgumentNullException`.
 These map to SwiftUI's roles; actions remain app-owned. Use on an older OS
 fails immediately, rather than silently dropping the role.
 Custom `ButtonStyle` configurations preserve both roles.

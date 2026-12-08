@@ -20,7 +20,7 @@ codesign --force --sign - "$OUT/Plain.app"
 dotnet build tests/SwiftUINext.AnimationProbe/AnimationProbe.csproj -t:Rebuild
 xcrun simctl install "$DEVICE" "$OUT/Plain.app"
 xcrun simctl install "$DEVICE" tests/SwiftUINext.AnimationProbe/bin/Debug/net11.0-ios/iossimulator-arm64/AnimationProbe.app
-cp tests/SwiftUINext.AnimationProbe/{project.yml,AnimationTests.swift,DatePickerTests.swift,ToolbarTests.swift,ButtonRoleTests.swift,EditorTests.swift,GradientTests.swift,RuntimeApiTests.swift} "$OUT/"
+cp tests/SwiftUINext.AnimationProbe/{project.yml,AnimationTests.swift,DatePickerTests.swift,ToolbarTests.swift,ButtonRoleTests.swift,EditorTests.swift,GradientTests.swift,RuntimeApiTests.swift,KeyboardAccessibilityTests.swift} "$OUT/"
 xcodegen generate --spec "$OUT/project.yml" --project "$OUT"
 xcodebuild test -project "$OUT/AnimationTests.xcodeproj" -scheme AnimationTests \
   -destination "platform=iOS Simulator,id=$DEVICE" -collect-test-diagnostics never \
@@ -49,13 +49,29 @@ inverted ranges in the factory and both property orders, and nonfinite values.
 On iOS 26, the toolbar test checks focus, two managed actions, and keyboard
 dismissal. It uses plain SwiftUI's measured button coordinates because XCTest
 does not expose Next's accessory buttons. The pixel check compares the accessory
-before and after the first action; this does not establish accessibility parity.
+after focus, Left, and Right, then the content after Done. This does not establish
+accessibility parity.
 The trailing-X variant uses a group containing Spacer then an icon-only button.
 It checks trailing placement, persistence after rerender, and dismissal.
+The action must also increment the app-owned Closed counter. The trailing-X
+pixel gate allows at most 64 changed pixels with channel deltas no greater than
+1: another iOS 26.5 simulator produced 49 one-level glass halo differences.
+The dark X bounds must still match exactly.
+
+`KeyboardAccessibilityTests/testTrailingButtonNameStateAndAction` is the
+unskipped accessibility gate. It queries each app's own `done` button and checks
+its label, enabled state, and action. It currently fails on Next's missing ID;
+the coordinate-based pixel test is not a substitute for this gate.
+
+`ToolbarTests/testManagedValidation` also runs on iOS 18.5. It checks invalid
+toolbar content and role strings, and requires managed exceptions for close,
+confirm, and ToolbarSpacer before iOS 26. No unsupported native view is mounted.
 
 The button-role probe uses close and confirm roles in a navigation toolbar and
 checks that each action remains app-owned. A role-reporting custom ButtonStyle
 also checks that configuration.Role is preserved for both roles and for no role.
+Labels are compared exactly, so `role=close` cannot pass as no role. Role
+screenshots wait 0.5 seconds for the launch or state-change rendering to settle.
 
 The editor probes check placeholder and explicit labels while empty, filled,
 and cleared, followed by real typing. Only the editable TextView can carry the
@@ -68,3 +84,9 @@ gradient-specific overload.
 The remaining API probes use long press (hold and short tap), sheet presentation
 background (including a live color change), and app-owned insertion/removal
 transitions. Thus every gap has a committed running use.
+The sheet XCTest checks red and blue channel dominance, not only labels.
+The transition fixture delays its state change by two seconds, then animates
+for four seconds. The test samples a point ten points below the final toast
+bounds. A partially opaque blue pixel there proves the move transition runs;
+SwiftUI's default opacity insertion alone cannot pass. All mid-animation
+screenshots are retained. The final screenshots still have a paired pixel gate.

@@ -11,6 +11,39 @@ GENERATOR = Path(__file__).with_name("generate.py")
 
 
 class GeneratorTests(unittest.TestCase):
+    def test_managed_validators_guard_view_record_and_modifier(self):
+        result = self.run_generator({
+            "version": 1,
+            "records": [{"name": "ActionRole", "properties": [
+                {"name": "role", "type": "string", "default": "", "managedValidator": "Checks.Role"}
+            ]}],
+            "views": [{"name": "Control", "body": "EmptyView()", "properties": [
+                {"name": "role", "type": "string", "default": "", "managedValidator": "Checks.Role"}
+            ]}],
+            "modifiers": [{
+                "name": "toolbar", "swift": "toolbar(content:)", "doc": "Toolbar content.",
+                "managedValidator": "Checks.Toolbar",
+                "arguments": [{"name": "items", "type": "content", "label": "content"}],
+                "body": "content.toolbar { EmptyView() }",
+            }],
+        })
+        self.assertEqual(result.returncode, 0, result.stderr)
+        managed = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
+        self.assertEqual(managed.count("init => _role = Checks.Role(value);"), 2)
+        modifiers = (self.root / "src/Microsoft.SwiftUI.Next/Modifiers.g.cs").read_text()
+        self.assertLess(modifiers.index("Checks.Toolbar(content);"),
+                        modifiers.index("return (T)element.WithModifier(new ToolbarModifier(content));"))
+
+    def test_managed_validator_rejects_source_expressions(self):
+        result = self.run_generator({
+            "version": 1,
+            "views": [{"name": "Control", "body": "EmptyView()", "properties": [
+                {"name": "role", "type": "string", "default": "", "managedValidator": "Checks.Role(value)"}
+            ]}],
+        })
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("managedValidator must be a qualified method name", result.stderr)
+
     def test_deferred_binding_and_finite_bounds(self):
         result = self.run_generator({
             "version": 1,
