@@ -17,6 +17,12 @@ public static class NextApplication
     /// Starts the SwiftUI app with <paramref name="root"/>. <paramref name="scenePhaseChanged"/>
     /// gets the scene phase on the main thread: once at start, then on each change.
     /// </summary>
+    /// <remarks>
+    /// For a <see cref="Component"/> root, use <see cref="Run{TComponent}(Func{TComponent}, Action{NextScenePhase}?)"/>
+    /// instead. Native views that are made before this call (for example by <c>component.Root</c> in
+    /// <c>Main</c>) are in Main's outer autorelease pool, which never drains, so they stay alive after
+    /// SwiftUI releases them. Use this overload for a node that is made in a drained pool.
+    /// </remarks>
     public static void Run(NXTNode root, Action<NextScenePhase>? scenePhaseChanged = null)
     {
         ArgumentNullException.ThrowIfNull(root);

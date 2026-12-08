@@ -51,7 +51,6 @@ internal sealed class MacSplitProbe : Component
         var parts = value.Split(':', 2);
         double? width = double.TryParse(Environment.GetEnvironmentVariable("SWIFTUINEXT_MACSPLIT_WIDTH"),
             System.Globalization.CultureInfo.InvariantCulture, out var w) ? w : null;
-        var probe = new MacSplitProbe(parts[0], width);
         DispatchQueue.MainQueue.DispatchAfter(new DispatchTime(DispatchTime.Now, TimeSpan.FromSeconds(3)), () =>
         {
             var windows = NSApplication.SharedApplication.DangerousWindows;
@@ -66,8 +65,7 @@ internal sealed class MacSplitProbe : Component
             }
             NSApplication.SharedApplication.Terminate(null);
         });
-        NextApplication.Run(probe.Root);
-        GC.KeepAlive(probe);
+        NextApplication.Run(() => new MacSplitProbe(parts[0], width));
         return true;
     }
 

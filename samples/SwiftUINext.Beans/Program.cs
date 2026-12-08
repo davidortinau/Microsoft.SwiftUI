@@ -12,11 +12,14 @@ public static class Program
     public static void Main()
     {
         Console.WriteLine($"SwiftUI Next: RuntimeFeature.IsDynamicCodeSupported={RuntimeFeature.IsDynamicCodeSupported}");
-        var screen = new BeansScreen(new BeanStore());
-        var root = screen.Root;
-        screen.Load();
-        NextApplication.Run(root);
-        GC.KeepAlive(screen);
+        NextApplication.Run(() =>
+        {
+            var screen = new BeansScreen(new BeanStore());
+            // Mount first: Load can call SetState, which needs a mounted component.
+            _ = screen.Root;
+            screen.Load();
+            return screen;
+        });
     }
 }
 

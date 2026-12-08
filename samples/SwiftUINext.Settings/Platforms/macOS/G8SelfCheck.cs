@@ -65,13 +65,15 @@ internal static class G8SelfCheck
         }
         else
         {
-            var p42 = new MacParity42Screen();
-            if (external)
-                Console.WriteLine($"NEXT_G8 external p42 registration={p42.Registration}");
-            else
-                Steps42(p42);
-            Microsoft.SwiftUI.Next.NextApplication.Run(p42.Root);
-            GC.KeepAlive(p42);
+            Microsoft.SwiftUI.Next.NextApplication.Run(() =>
+            {
+                var p42 = new MacParity42Screen();
+                if (external)
+                    Console.WriteLine($"NEXT_G8 external p42 registration={p42.Registration}");
+                else
+                    Steps42(p42);
+                return p42;
+            });
         }
         return true;
     }

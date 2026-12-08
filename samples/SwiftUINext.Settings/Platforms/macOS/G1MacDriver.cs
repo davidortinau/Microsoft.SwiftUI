@@ -20,31 +20,33 @@ internal static class G1MacDriver
     {
         if (Environment.GetEnvironmentVariable("SWIFTUINEXT_G1") is not { Length: > 0 } variant)
             return false;
-        var screen = new ScopeIdentity1Screen(variant);
-        var count = typeof(ScopeIdentity1Screen).GetField("_count", BindingFlags.Instance | BindingFlags.NonPublic)!;
-        var start = 5.0;
-        After(start, () =>
+        NextApplication.Run(() =>
         {
-            Console.WriteLine($"NEXT_G1 {variant} begin {DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()} totals {Totals()}");
-        });
-        for (var i = 1; i <= 10; i++)
-        {
-            var n = i;
-            After(start + 0.1 + n * 0.7, () =>
+            var screen = new ScopeIdentity1Screen(variant);
+            var count = typeof(ScopeIdentity1Screen).GetField("_count", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            var start = 5.0;
+            After(start, () =>
             {
-                count.SetValue(screen, (int)count.GetValue(screen)! + 1);
-                screen.Render("event");
-                Console.WriteLine($"NEXT_G1 {variant} change {n} t={DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}");
+                Console.WriteLine($"NEXT_G1 {variant} begin {DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()} totals {Totals()}");
             });
-        }
-        After(start + 8.5, () =>
-        {
-            Console.WriteLine($"NEXT_G1 {variant} end {DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()} totals {Totals()} allBodies={NextDiagnostics.TotalBodyEvaluations}");
+            for (var i = 1; i <= 10; i++)
+            {
+                var n = i;
+                After(start + 0.1 + n * 0.7, () =>
+                {
+                    count.SetValue(screen, (int)count.GetValue(screen)! + 1);
+                    screen.Render("event");
+                    Console.WriteLine($"NEXT_G1 {variant} change {n} t={DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}");
+                });
+            }
+            After(start + 8.5, () =>
+            {
+                Console.WriteLine($"NEXT_G1 {variant} end {DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()} totals {Totals()} allBodies={NextDiagnostics.TotalBodyEvaluations}");
+            });
+            After(start + 11, () => NSApplication.SharedApplication.Terminate(null));
+            NextDiagnostics.CountersEnabled = true;
+            return screen;
         });
-        After(start + 11, () => NSApplication.SharedApplication.Terminate(null));
-        NextDiagnostics.CountersEnabled = true;
-        NextApplication.Run(screen.Root);
-        GC.KeepAlive(screen);
         return true;
     }
 
