@@ -795,6 +795,7 @@ private struct NXTExtensionViewView: View {
 @Observable
 public final class NXTSpacer: NXTNode, NextCommonModel, NXTModifiable {
     @objc public var modifiers: [NXTModifier] = []
+    @objc public var minLength: Double = .nan
     @objc public var accessibilityText: String = ""
     @objc public var accessibilitySelected: Bool = false
     @objc public var accessibilityHidden: Bool = false
@@ -819,7 +820,7 @@ private struct NXTSpacerView: View {
     let model: NXTSpacer
     var body: some View {
         let _ = nextCountBody(model.key)
-        Spacer()
+        Spacer(minLength: model.minLength.isNaN ? nil : model.minLength)
     }
 }
 

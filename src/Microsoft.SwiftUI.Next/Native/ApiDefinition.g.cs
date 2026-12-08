@@ -848,6 +848,9 @@ interface NXTSpacer
     [Export("modifiers", ArgumentSemantic.Copy)]
     NXTModifier[] Modifiers { get; set; }
 
+    [Export("minLength")]
+    double MinLength { get; set; }
+
     [Export("accessibilityText")]
     string AccessibilityText { get; set; }
 

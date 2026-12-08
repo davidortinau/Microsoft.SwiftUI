@@ -437,7 +437,7 @@ public static class NextUI
         return node;
     }
 
-    public static NXTSpacer Spacer(string key, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
+    public static NXTSpacer Spacer(string key, double minLength, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ArgumentNullException.ThrowIfNull(accessibilityText);
@@ -445,6 +445,7 @@ public static class NextUI
         ArgumentNullException.ThrowIfNull(announcement);
         ArgumentNullException.ThrowIfNull(doubleTapActionName);
         var node = NXTFactory.Spacer(key);
+        node.MinLength = minLength;
         node.AccessibilityText = accessibilityText;
         node.AccessibilitySelected = accessibilitySelected;
         node.AccessibilityHidden = accessibilityHidden;

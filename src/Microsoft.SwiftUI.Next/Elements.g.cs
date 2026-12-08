@@ -201,6 +201,7 @@ public static class NextDefaults
     public static bool ExtensionViewDoubleTapEnabled => false;
     public static string ExtensionViewDoubleTapActionName => "";
     public static bool ExtensionViewHiddenInCompactWidth => false;
+    public static double? SpacerMinLength => null;
     public static string SpacerAccessibilityText => "";
     public static bool SpacerAccessibilitySelected => false;
     public static bool SpacerAccessibilityHidden => false;
@@ -2946,6 +2947,11 @@ public sealed class Spacer : Element
 {
     public Spacer(string key) : base(key) { }
 
+    /// <summary>
+    /// SwiftUI Spacer(minLength:) in points. Null (the default) is nil: the SwiftUI default minimum
+    /// length.
+    /// </summary>
+    public double? MinLength { get; init; } = NextDefaults.SpacerMinLength;
     public string AccessibilityText { get; init; } = NextDefaults.SpacerAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.SpacerAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.SpacerAccessibilityHidden;
@@ -2974,6 +2980,13 @@ public sealed class Spacer : Element
     {
         var native = (NXTSpacer)node;
         var old = previous as Spacer;
+        if (old is null || old.MinLength != MinLength)
+        {
+            var sentMinLength = MinLength ?? double.NaN;
+            native.MinLength = sentMinLength;
+            NextDiagnostics.CountSet(sentMinLength);
+            changed.Add("minLength");
+        }
         if (old is null || old.AccessibilityText != AccessibilityText)
         {
             var sentAccessibilityText = AccessibilityText;

@@ -720,8 +720,17 @@
     },
     {
       "name": "Spacer",
+      "properties": [
+        {
+          "name": "minLength",
+          "type": "double",
+          "default": null,
+          "nullable": true,
+          "doc": "SwiftUI Spacer(minLength:) in points. Null (the default) is nil: the SwiftUI default minimum length."
+        }
+      ],
       "body": [
-        "Spacer()"
+        "Spacer(minLength: model.minLength.isNaN ? nil : model.minLength)"
       ]
     },
     {
