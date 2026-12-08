@@ -19,7 +19,7 @@ internal sealed class ParityScreen : Component
     private string _confirm;
     private string _last;
     private bool _done;
-    private WaveformBar[] _bars;
+    private double[] _bars;
 
     public ParityScreen()
     {
@@ -29,7 +29,7 @@ internal sealed class ParityScreen : Component
         _position = 0.25;
         _confirm = "";
         _last = "none";
-        _bars = [.. Enumerable.Range(0, 80).Select(i => new WaveformBar { Height = 0.15 + 0.8 * Math.Abs(Math.Sin(i * 0.37)) })];
+        _bars = [.. Enumerable.Range(0, 80).Select(i => 0.15 + 0.8 * Math.Abs(Math.Sin(i * 0.37)))];
     }
 
     private void Log(string value)
@@ -198,7 +198,7 @@ internal sealed class ParityScreen : Component
                 Title = "Audio",
                 Children =
                 [
-                    new Waveform("native.parity.wave")
+                    new SampleWaveform("native.parity.wave")
                     {
                         Bars = _bars,
                         Position = _position,

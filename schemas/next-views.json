@@ -128,16 +128,6 @@
           "default": ""
         }
       ]
-    },
-    {
-      "name": "WaveformBar",
-      "properties": [
-        {
-          "name": "height",
-          "type": "double",
-          "default": 0.0
-        }
-      ]
     }
   ],
   "propertyGroups": {
@@ -2828,122 +2818,6 @@
         "}",
         ".scrollIndicators(model.showsIndicators ? .automatic : .hidden)",
         ".accessibilityElement(children: .contain)",
-        ".accessibilityIdentifier(model.key)"
-      ]
-    },
-    {
-      "name": "Waveform",
-      "properties": [
-        {
-          "name": "bars",
-          "type": "WaveformBar[]",
-          "default": []
-        },
-        {
-          "name": "position",
-          "type": "double",
-          "default": 0.0,
-          "controlled": true
-        },
-        {
-          "name": "playedLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "playedDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "unplayedLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "unplayedDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "height",
-          "type": "double",
-          "default": 60.0
-        },
-        {
-          "name": "spacing",
-          "type": "double",
-          "default": 2.0
-        },
-        {
-          "name": "barRadius",
-          "type": "double",
-          "default": 1.0
-        },
-        {
-          "name": "minimumBar",
-          "type": "double",
-          "default": 0.04
-        },
-        {
-          "name": "step",
-          "type": "double",
-          "default": 0.1
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "valueText",
-          "type": "string",
-          "default": ""
-        }
-      ],
-      "events": [
-        {
-          "name": "seeked",
-          "type": "double"
-        }
-      ],
-      "members": [
-        "@Environment(\\.nextPalette) private var palette",
-        "@Environment(\\.colorScheme) private var scheme",
-        "@State private var width = 0.0",
-        "// A bar is played when its start is at or before the position (source NativeShadowingWaveform.IsPlayed).",
-        "private func played(_ index: Int) -> Bool { Double(index) / Double(max(model.bars.count, 1)) <= model.position }",
-        "private func seek(_ fraction: Double) {",
-        "    let value = min(max(fraction, 0), 1)",
-        "    model.position = value",
-        "    model.seeked?(value)",
-        "}"
-      ],
-      "body": [
-        "HStack(alignment: .center, spacing: model.spacing) {",
-        "    ForEach(Array(model.bars.enumerated()), id: \\.offset) { index, bar in",
-        "        RoundedRectangle(cornerRadius: model.barRadius)",
-        "            .fill(played(index)",
-        "                  ? palette.color(model.playedLight, model.playedDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.tint)",
-        "                  : palette.color(model.unplayedLight, model.unplayedDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.tertiary))",
-        "            .frame(height: max(model.minimumBar, bar.height) * model.height)",
-        "            .frame(maxWidth: .infinity)",
-        "    }",
-        "}",
-        ".frame(maxWidth: .infinity, minHeight: model.height, maxHeight: model.height)",
-        ".contentShape(Rectangle())",
-        ".onGeometryChange(for: Double.self) { $0.size.width } action: { width = $0 }",
-        ".gesture(SpatialTapGesture().onEnded { value in if width > 0 { seek(value.location.x / width) } })",
-        ".accessibilityElement()",
-        ".accessibilityLabel(Text(verbatim: model.label))",
-        ".accessibilityValue(Text(verbatim: model.valueText.isEmpty ? \"\\(Int((model.position * 100).rounded())) percent\" : model.valueText))",
-        ".accessibilityAdjustableAction { direction in",
-        "    switch direction {",
-        "    case .increment: seek(model.position + model.step)",
-        "    case .decrement: seek(model.position - model.step)",
-        "    @unknown default: break",
-        "    }",
-        "}",
         ".accessibilityIdentifier(model.key)"
       ]
     },

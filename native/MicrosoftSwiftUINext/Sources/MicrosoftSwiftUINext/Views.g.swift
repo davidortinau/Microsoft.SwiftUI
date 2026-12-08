@@ -55,12 +55,6 @@ public final class NXTSearchToken: NSObject {
     @objc public var symbol: String = ""
 }
 
-@objc(NXTWaveformBar)
-@Observable
-public final class NXTWaveformBar: NSObject {
-    @objc public var height: Double = 0.0
-}
-
 @objc(NXTText)
 @Observable
 public final class NXTText: NXTNode, NextCommonModel, NXTModifiable {
@@ -3782,90 +3776,6 @@ private struct NXTHScrollView: View {
     }
 }
 
-@objc(NXTWaveform)
-@Observable
-public final class NXTWaveform: NXTNode, NextCommonModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var bars: [NXTWaveformBar] = []
-    @objc public var position: Double = 0.0
-    @objc public var playedLight: String = ""
-    @objc public var playedDark: String = ""
-    @objc public var unplayedLight: String = ""
-    @objc public var unplayedDark: String = ""
-    @objc public var height: Double = 60.0
-    @objc public var spacing: Double = 2.0
-    @objc public var barRadius: Double = 1.0
-    @objc public var minimumBar: Double = 0.04
-    @objc public var step: Double = 0.1
-    @objc public var label: String = ""
-    @objc public var valueText: String = ""
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored public var seeked: ((Double) -> Void)?
-    @objc(setSeeked:)
-    public func setSeeked(_ handler: @escaping (Double) -> Void) {
-        self.seeked = handler
-    }
-    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-}
-
-private struct NXTWaveformView: View {
-    let model: NXTWaveform
-    @Environment(\.nextPalette) private var palette
-    @Environment(\.colorScheme) private var scheme
-    @State private var width = 0.0
-    // A bar is played when its start is at or before the position (source NativeShadowingWaveform.IsPlayed).
-    private func played(_ index: Int) -> Bool { Double(index) / Double(max(model.bars.count, 1)) <= model.position }
-    private func seek(_ fraction: Double) {
-        let value = min(max(fraction, 0), 1)
-        model.position = value
-        model.seeked?(value)
-    }
-    var body: some View {
-        let _ = nextCountBody(model.key)
-        HStack(alignment: .center, spacing: model.spacing) {
-            ForEach(Array(model.bars.enumerated()), id: \.offset) { index, bar in
-                RoundedRectangle(cornerRadius: model.barRadius)
-                    .fill(played(index)
-                          ? palette.color(model.playedLight, model.playedDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.tint)
-                          : palette.color(model.unplayedLight, model.unplayedDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.tertiary))
-                    .frame(height: max(model.minimumBar, bar.height) * model.height)
-                    .frame(maxWidth: .infinity)
-            }
-        }
-        .frame(maxWidth: .infinity, minHeight: model.height, maxHeight: model.height)
-        .contentShape(Rectangle())
-        .onGeometryChange(for: Double.self) { $0.size.width } action: { width = $0 }
-        .gesture(SpatialTapGesture().onEnded { value in if width > 0 { seek(value.location.x / width) } })
-        .accessibilityElement()
-        .accessibilityLabel(Text(verbatim: model.label))
-        .accessibilityValue(Text(verbatim: model.valueText.isEmpty ? "\(Int((model.position * 100).rounded())) percent" : model.valueText))
-        .accessibilityAdjustableAction { direction in
-            switch direction {
-            case .increment: seek(model.position + model.step)
-            case .decrement: seek(model.position - model.step)
-            @unknown default: break
-            }
-        }
-        .accessibilityIdentifier(model.key)
-    }
-}
-
 @objc(NXTDivider)
 @Observable
 public final class NXTDivider: NXTNode, NextCommonModel, NXTModifiable {
@@ -3918,8 +3828,6 @@ public final class NXTFactory: NSObject {
     public static func scriptResult() -> NXTScriptResult { NXTScriptResult() }
     @objc(searchToken)
     public static func searchToken() -> NXTSearchToken { NXTSearchToken() }
-    @objc(waveformBar)
-    public static func waveformBar() -> NXTWaveformBar { NXTWaveformBar() }
     @objc(textWithKey:)
     public static func text(key: String) -> NXTText {
         NXTText(key: key)
@@ -4087,10 +3995,6 @@ public final class NXTFactory: NSObject {
     @objc(hScrollWithKey:)
     public static func hScroll(key: String) -> NXTHScroll {
         NXTHScroll(key: key)
-    }
-    @objc(waveformWithKey:)
-    public static func waveform(key: String) -> NXTWaveform {
-        NXTWaveform(key: key)
     }
     @objc(dividerWithKey:)
     public static func divider(key: String) -> NXTDivider {
@@ -4287,7 +4191,6 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTWebView: return AnyView(NextModifierChain(model: model, content: AnyView(NXTWebViewView(model: model).nextCommon(model))))
     case let model as NXTTextEditor: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTextEditorView(model: model).nextCommon(model))))
     case let model as NXTHScroll: return AnyView(NextModifierChain(model: model, content: AnyView(NXTHScrollView(model: model).nextCommon(model))))
-    case let model as NXTWaveform: return AnyView(NextModifierChain(model: model, content: AnyView(NXTWaveformView(model: model).nextCommon(model))))
     case let model as NXTDivider: return AnyView(NextModifierChain(model: model, content: AnyView(NXTDividerView(model: model).nextCommon(model))))
     case let model as NXTRenderableNode: return model.nextBody()
     default:
