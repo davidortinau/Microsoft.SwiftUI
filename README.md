@@ -1,8 +1,25 @@
-# Microsoft.SwiftUI.Next
+# Microsoft.SwiftUI
 
-SwiftUI Next lets a pure .NET app on `net11.0-ios` and `net11.0-macos` describe its
+SwiftUI Next (package `Microsoft.SwiftUI`) lets a pure .NET app on `net11.0-ios` and `net11.0-macos` describe its
 UI in C# and show it as real SwiftUI views. It has no MAUI project or package
 dependency.
+
+## Packages
+
+| Package | Assembly and namespace | Contents |
+|---|---|---|
+| `Microsoft.SwiftUI` | `Microsoft.SwiftUI.Next` | Elements, reconciler, `NextApplication.Run`, analyzers |
+| `Microsoft.SwiftUI.Map` | `Microsoft.SwiftUI.Next.Map` | SwiftUI MapKit `Map` views |
+
+```xml
+<PackageReference Include="Microsoft.SwiftUI" Version="0.2.0-preview.1" />
+<PackageReference Include="Microsoft.SwiftUI.Map" Version="0.2.0-preview.1" />
+```
+
+`Microsoft.SwiftUI.Map` needs the same `Microsoft.SwiftUI` version. The 0.2
+packages are previews. Version 0.2.0 replaces the 0.1.x node bridge that used the
+`Microsoft.SwiftUI` package ID. It is not source compatible with 0.1.x. An app
+that needs the 0.1.x bridge must pin its 0.1.x version.
 
 ## Design rule
 
@@ -23,7 +40,7 @@ Next with a plain SwiftUI probe at the same spot.
   generated files are current.
 - `native/MicrosoftSwiftUINext`: the Swift package (generated `Views.g.swift`
   and the hand-written `Runtime.swift`).
-- `src/Microsoft.SwiftUI.Next`: the C# package (elements, reconciler,
+- `src/Microsoft.SwiftUI.Next`: the C# library of the `Microsoft.SwiftUI` package (elements, reconciler,
   `NextApplication.Run`).
 - `samples/SwiftUINext.*` and `tests/SwiftUINext.*.UITests`: sample apps and
   their XCUITest suites.
@@ -47,7 +64,7 @@ python3 -m unittest discover -s tools/swiftui-next -q
 and `swift test` for the native spec parser tests before it archives.
 
 To make the packages, use `bash scripts/pack-next.sh <version> <output-directory>`.
-It makes `Microsoft.SwiftUI.Next` and `Microsoft.SwiftUI.Next.Map` (the MapKit
+It makes `Microsoft.SwiftUI` and `Microsoft.SwiftUI.Map` (the MapKit
 views, from `schemas/next-map.json`). The Map package needs the same core version.
 It builds the iOS device, iOS simulator and macOS slices and makes a full rebuild.
 Then it checks that each `resources.zip` has all three slices. The pack fails if

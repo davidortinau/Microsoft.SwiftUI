@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the native framework with all slices (iOS device, iOS simulator, macOS) and packs
-# Microsoft.SwiftUI.Next and Microsoft.SwiftUI.Next.Map. Then checks that the resources.zip of each target framework has every slice.
+# the Microsoft.SwiftUI and Microsoft.SwiftUI.Map packages (assemblies Microsoft.SwiftUI.Next and Microsoft.SwiftUI.Next.Map). Then checks that the resources.zip of each target framework has every slice.
 # usage: scripts/pack-next.sh <version> <output-directory>
 # NEXT_PACK_SKIP_NATIVE=1 uses the existing .build framework (the slice checks still run).
 set -euo pipefail
@@ -23,10 +23,13 @@ dotnet pack "$root/src/Microsoft.SwiftUI.Next.Map" -c Release --no-build -p:Vers
 check="$(mktemp -d)"
 trap 'rm -rf -- "$check"' EXIT
 check_package() {
-    local id="$1" framework="$2" package="$output/$1.$version.nupkg"
+    local id="$1" assembly="$2" framework="$3" package="$output/$1.$version.nupkg"
     rm -rf "${check:?}"/*
     unzip -q "$package" -d "$check"
-    for zip in "$check"/lib/net*-*/"$id".resources.zip; do
+    found=0
+    for zip in "$check"/lib/net*-*/"$assembly".resources.zip; do
+        [[ -f "$zip" ]] || continue
+        found=$((found + 1))
         tfm="$(basename "$(dirname "$zip")")"
         slices="$(unzip -p "$zip" "$framework.xcframework/Info.plist" \
             | plutil -extract AvailableLibraries json -o - - \
@@ -39,11 +42,15 @@ check_package() {
             fi
         done
     done
+    if [[ $found -ne 2 ]]; then
+        echo "Expected 2 $assembly.resources.zip files (ios, macos) in $package, found $found" >&2
+        exit 1
+    fi
     echo "Package: $package"
 }
-check_package Microsoft.SwiftUI.Next MicrosoftSwiftUINext
-check_package Microsoft.SwiftUI.Next.Map MicrosoftSwiftUINextMap
+check_package Microsoft.SwiftUI Microsoft.SwiftUI.Next MicrosoftSwiftUINext
+check_package Microsoft.SwiftUI.Map Microsoft.SwiftUI.Next.Map MicrosoftSwiftUINextMap
 # The Map package uses core internals, so it must depend on exactly this core version.
-unzip -p "$output/Microsoft.SwiftUI.Next.Map.$version.nupkg" Microsoft.SwiftUI.Next.Map.nuspec \
-    | grep -q "id=\"Microsoft.SwiftUI.Next\" version=\"\[$version\]\"" \
-    || { echo "Microsoft.SwiftUI.Next.Map must depend on Microsoft.SwiftUI.Next [$version]" >&2; exit 1; }
+unzip -p "$output/Microsoft.SwiftUI.Map.$version.nupkg" Microsoft.SwiftUI.Map.nuspec \
+    | grep -q "id=\"Microsoft.SwiftUI\" version=\"\[$version\]\"" \
+    || { echo "Microsoft.SwiftUI.Map must depend on Microsoft.SwiftUI [$version]" >&2; exit 1; }

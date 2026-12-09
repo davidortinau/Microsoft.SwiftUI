@@ -9,10 +9,19 @@
     <!-- The package carries XML docs for the documented (schema "doc") element properties. -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
-    <PackageId>Microsoft.SwiftUI.Next</PackageId>
-    <Version Condition="'$(Version)' == ''">0.2.0-next.0</Version>
-    <Authors>Microsoft</Authors>
-    <Description>Preview: schema-generated SwiftUI bindings and runtime for .NET on iOS and macOS. Not for production use.</Description>
+    <!-- The package ID is Microsoft.SwiftUI. The assembly and namespaces stay Microsoft.SwiftUI.Next.
+         0.2.x replaces the frozen 0.1.x node bridge that used this ID. -->
+    <PackageId>Microsoft.SwiftUI</PackageId>
+    <Version Condition="'$(Version)' == ''">0.2.0-preview.1</Version>
+    <Authors>David Ortinau</Authors>
+    <Copyright>Copyright (c) 2026 David Ortinau</Copyright>
+    <PackageTags>SwiftUI;iOS;macOS;MVU;native-ui</PackageTags>
+    <PackageProjectUrl>https://github.com/davidortinau/Microsoft.SwiftUI</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/davidortinau/Microsoft.SwiftUI</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>Preview: describe SwiftUI views in C# for .NET on iOS and macOS. Schema-generated SwiftUI bindings and a keyed reconciler. No MAUI dependency. Not for production use.</Description>
     <SupportedOSPlatformVersion Condition="'$(TargetFramework)' == 'net11.0-ios'">18.0</SupportedOSPlatformVersion>
     <SupportedOSPlatformVersion Condition="'$(TargetFramework)' == 'net11.0-macos'">15.0</SupportedOSPlatformVersion>
     <NextNativeFramework Condition="'$(NextNativeFramework)' == ''">$(MSBuildProjectDirectory)/../../.build/swiftui-next/MicrosoftSwiftUINext.xcframework</NextNativeFramework>
@@ -36,6 +45,11 @@
                       ReferenceOutputAssembly="false" PrivateAssets="all" />
     <None Include="../Microsoft.SwiftUI.Next.Analyzers/bin/$(Configuration)/netstandard2.0/Microsoft.SwiftUI.Next.Analyzers.dll"
           Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+    <None Include="../../docs/ATTRIBUTION.md" Pack="true" PackagePath="docs/" />
   </ItemGroup>
   <Target Name="RequireNextNativeFramework" BeforeTargets="PrepareForBuild"
           Condition="!Exists('$(NextNativeFramework)/Info.plist')">

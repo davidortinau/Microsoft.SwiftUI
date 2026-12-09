@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Package IDs
+
+- The core package ID is now `Microsoft.SwiftUI` (was `Microsoft.SwiftUI.Next`).
+  The Map package ID is now `Microsoft.SwiftUI.Map` (was `Microsoft.SwiftUI.Next.Map`).
+  Assembly names and namespaces do not change (`Microsoft.SwiftUI.Next`,
+  `Microsoft.SwiftUI.Next.Map`).
+- The first version is `0.2.0-preview.1`. It replaces the 0.1.x node bridge that
+  used the `Microsoft.SwiftUI` ID, and it is not source compatible with 0.1.x.
+  Apps that pin a 0.1.x version are not affected.
+
 ### Microsoft.SwiftUI.Next.Map
 
 Source breaks (since 0.2.0-next.20261208.45):

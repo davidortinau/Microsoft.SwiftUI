@@ -10,10 +10,18 @@
     <!-- CS0436: both binding assemblies generate internal Messaging/Trampolines types, and the core
          internals are visible here. The local generated type is the correct one. -->
     <NoWarn>$(NoWarn);CS1591;CS0436</NoWarn>
-    <PackageId>Microsoft.SwiftUI.Next.Map</PackageId>
-    <Version Condition="'$(Version)' == ''">0.2.0-next.0</Version>
-    <Authors>Microsoft</Authors>
-    <Description>Preview: MapKit Map views for Microsoft.SwiftUI.Next. Not for production use.</Description>
+    <!-- The assembly and namespaces stay Microsoft.SwiftUI.Next.Map (InternalsVisibleTo uses the assembly name). -->
+    <PackageId>Microsoft.SwiftUI.Map</PackageId>
+    <Version Condition="'$(Version)' == ''">0.2.0-preview.1</Version>
+    <Authors>David Ortinau</Authors>
+    <Copyright>Copyright (c) 2026 David Ortinau</Copyright>
+    <PackageTags>SwiftUI;MapKit;iOS;macOS</PackageTags>
+    <PackageProjectUrl>https://github.com/davidortinau/Microsoft.SwiftUI</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/davidortinau/Microsoft.SwiftUI</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>Preview: SwiftUI MapKit Map views for the Microsoft.SwiftUI package. Needs the same Microsoft.SwiftUI version. Not for production use.</Description>
     <SupportedOSPlatformVersion Condition="'$(TargetFramework)' == 'net11.0-ios'">18.0</SupportedOSPlatformVersion>
     <SupportedOSPlatformVersion Condition="'$(TargetFramework)' == 'net11.0-macos'">15.0</SupportedOSPlatformVersion>
     <NextMapNativeFramework Condition="'$(NextMapNativeFramework)' == ''">$(MSBuildProjectDirectory)/../../.build/swiftui-next/MicrosoftSwiftUINextMap.xcframework</NextMapNativeFramework>
@@ -28,6 +36,10 @@
   <ItemGroup>
     <!-- The module uses internal core APIs, so the package pins the exact core version. -->
     <ProjectReference Include="../Microsoft.SwiftUI.Next/Microsoft.SwiftUI.Next.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
   </ItemGroup>
   <Target Name="RequireNextMapNativeFramework" BeforeTargets="PrepareForBuild"
           Condition="!Exists('$(NextMapNativeFramework)/Info.plist')">

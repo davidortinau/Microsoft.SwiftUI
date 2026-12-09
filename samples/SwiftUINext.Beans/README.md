@@ -39,7 +39,7 @@ selection. **Separate / overlap pins** changes the sample data; the last pin
 in the array is on top at an overlap.
 
 The `Map`, `MapPin`, and `MapCamera` definitions are in the module schema
-`schemas/next-map.json`. They ship in the separate `Microsoft.SwiftUI.Next.Map`
+`schemas/next-map.json`. They ship in the separate `Microsoft.SwiftUI.Map`
 package (`src/Microsoft.SwiftUI.Next.Map`, native framework
 `MicrosoftSwiftUINextMap`), so the core package does not link MapKit. Run
 `python3 tools/swiftui-next/generate.py` after editing a schema. It generates
