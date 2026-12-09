@@ -3694,8 +3694,8 @@ interface NXTFactory
     [Static, Export("modAccessibilityValueWithValue:")]
     NXTModifier ModAccessibilityValue(string value);
 
-    [Static, Export("modAccessibilityAdjustableActionWithIncrement:decrement:")]
-    NXTModifier ModAccessibilityAdjustableAction(Action increment, Action decrement);
+    [Static, Export("modAccessibilityAdjustableActionWithAction:")]
+    NXTModifier ModAccessibilityAdjustableAction(Action<string> action);
 
     [Static, Export("modAccessibilityElementWithChildren:")]
     NXTModifier ModAccessibilityElement(string children);

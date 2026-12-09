@@ -899,6 +899,8 @@ SCALAR_TYPES = {"double", "int", "bool", "string", "EdgeSet", "action", "content
 # Swift gets [NXTNode]; the body renders them with ForEach(name, id: \.key) { nextRender($0) }.
 # "action(T)" is a C# System.Action<T> that SwiftUI calls with a value (for example the size from
 # onGeometryChange). It is routed as "action" is. The value types are the SwiftUI types.
+# "action(E)" with a schema enum E (with a swiftType) is a C# System.Action<E>. The value crosses the
+# transport as the case name: Swift maps the SwiftUI value with nextEnumName<E> and C# maps the name back.
 ACTION_PAYLOADS = {"double": ("Double", "double"), "bool": ("Bool", "bool"), "string": ("String", "string"),
                    "CGSize": ("CGSize", "CoreGraphics.CGSize"), "CGRect": ("CGRect", "CoreGraphics.CGRect")}
 
@@ -909,15 +911,27 @@ def is_action(kind):
 
 def action_payload(kind):
     """The value type of an "action(T)" argument, or None."""
-    if kind.startswith("action(") and kind.endswith(")") and kind[7:-1] in ACTION_PAYLOADS:
-        return kind[7:-1]
+    if kind.startswith("action(") and kind.endswith(")"):
+        payload = kind[7:-1]
+        if payload in ACTION_PAYLOADS or IDENTIFIER.fullmatch(payload) and payload[0].isupper():
+            return payload
     return None
+
+
+def enum_payload(kind):
+    """The schema enum of an "action(E)" argument, or None."""
+    payload = action_payload(kind)
+    return payload if payload and payload not in ACTION_PAYLOADS else None
+
+
+def payload_enums(modifiers):
+    return sorted({enum_payload(argument_parts(a)[0]) for m in modifiers for a in m["arguments"]} - {None})
 
 
 def swift_stored(kind):
     payload = action_payload(kind)
     if payload:
-        return f"({ACTION_PAYLOADS[payload][0]}) -> Void"
+        return f"({ACTION_PAYLOADS[payload][0] if payload in ACTION_PAYLOADS else 'String'}) -> Void"
     return {"double": "Double", "int": "Int", "bool": "Bool", "string": "String", "EdgeSet": "Int",
             "action": "() -> Void", "content": "[NXTNode]"}.get(kind, "String")
 # A null int crosses the transport as nint.MinValue (Int.min in Swift), a null double as NaN.
@@ -1013,6 +1027,8 @@ def load_modifiers(schema, views, records):
             kind, nullable = argument_parts(argument)
             if kind not in SCALAR_TYPES | set(SPEC_TYPES) | set(enum_map) and not action_payload(kind):
                 raise ValueError(f"{name}.{arg_name} has an unknown type: {argument.get('type')!r}")
+            if enum_payload(kind) and not enum_map.get(enum_payload(kind), {}).get("swiftType"):
+                raise ValueError(f"{name}.{arg_name}: an action value must be a SwiftUI enum with a swiftType")
             if nullable and kind not in NULLABLE_SCALARS | set(SPEC_TYPES) | set(enum_map):
                 raise ValueError(f"{name}.{arg_name}: {kind} cannot be nullable")
             label = argument.get("label", arg_name)
@@ -1069,6 +1085,14 @@ def swift_modifier_source(enum_map, modifiers):
             entry = f'    case {swift_string(case["name"])}: return {case["swift"]}'
             lines += [f"    #if os({case['platform']})", entry, "    #endif"] if case.get("platform") else [entry]
         lines += [f'    default: return {enum["cases"][0]["swift"]}', "    }", "}", ""]
+    for name in payload_enums(modifiers):
+        # The reverse of nextEnum<E>: the case name of a SwiftUI value that an action gives to C#.
+        enum = enum_map[name]
+        lines.append(f"func nextEnumName{name}(_ value: {enum['swiftType']}) -> String {{")
+        for case in enum["cases"]:
+            entry = f'    if value == {case["swift"]} {{ return {swift_string(case["name"])} }}'
+            lines += [f"    #if os({case['platform']})", entry, "    #endif"] if case.get("platform") else [entry]
+        lines += ['    return ""', "}", ""]
     for modifier in modifiers:
         cls = "NXTMod" + modifier_class(modifier)
         arguments = modifier["arguments"]
@@ -1152,7 +1176,7 @@ def binding_modifier_factories(modifiers):
 def binding_type(kind, native):
     payload = action_payload(kind)
     if payload:
-        return f"Action<{ACTION_PAYLOADS[payload][1]}>"
+        return f"Action<{ACTION_PAYLOADS[payload][1] if payload in ACTION_PAYLOADS else 'string'}>"
     return native.get(kind, "string")
 
 
@@ -1183,10 +1207,11 @@ def modifiers_source(enum_map, modifiers):
         "namespace Microsoft.SwiftUI.Next.Elements;",
         "",
     ]
-    return modifier_lines(lines + enum_source(enum_map, "NextEnumSpecs"), enum_map, modifiers, ns)
+    return modifier_lines(lines + enum_source(enum_map, "NextEnumSpecs", payload_enums(modifiers)),
+                          enum_map, modifiers, ns)
 
 
-def enum_source(enum_map, specs):
+def enum_source(enum_map, specs, payloads=()):
     """The public C# enums and the internal Spec() names that are sent to the nextEnum functions."""
     ns = "global::Microsoft.SwiftUI.Next.Elements."
     lines = []
@@ -1205,6 +1230,13 @@ def enum_source(enum_map, specs):
         lines.append("    {")
         lines += [f'        {ns}{name}.{pascal(case["name"])} => {json.dumps(case["name"])},' for case in enum["cases"]]
         lines += [f'        _ => {json.dumps(enum["cases"][0]["name"])},', "    };", ""]
+    for name in payloads:
+        # The C# value of a case name that an action gives from SwiftUI; null for an unknown name.
+        lines.append(f"    internal static {ns}{name}? Parse{name}(string value) => value switch")
+        lines.append("    {")
+        lines += [f'        {json.dumps(case["name"])} => {ns}{name}.{pascal(case["name"])},'
+                  for case in enum_map[name]["cases"]]
+        lines += ["        _ => null,", "    };", ""]
     lines += ["}", ""]
     return lines
 
@@ -1213,7 +1245,8 @@ def modifier_lines(lines, enum_map, modifiers, ns):
     def csharp_type(argument):
         kind, nullable = argument_parts(argument)
         payload = action_payload(kind)
-        base = (f"System.Action<{ACTION_PAYLOADS[payload][1]}>" if payload
+        base = (f"System.Action<{ns}{payload}>" if enum_payload(kind)
+                else f"System.Action<{ACTION_PAYLOADS[payload][1]}>" if payload
                 else "System.Action" if kind == "action"
                 else ns + "Element[]" if kind == "content"
                 else kind if kind in ("double", "int", "bool", "string") else ns + kind)
@@ -1232,6 +1265,11 @@ def modifier_lines(lines, enum_map, modifiers, ns):
         method = "Callback" if modifier.get("internal") else "Action"
         if kind == "action":
             return f"target.{method}<{modifier_class(modifier)}Modifier>(modifier => modifier.{arg})"
+        if enum_payload(kind):
+            # An unknown case name (a newer SwiftUI case) does not call the C# action.
+            parse = f"NextEnumSpecs.Parse{enum_payload(kind)}(value)"
+            return (f"target.{method}<{modifier_class(modifier)}Modifier, string>(modifier => value => "
+                    f"{{ if ({parse} is {{ }} parsed) modifier.{arg}(parsed); }})")
         if action_payload(kind):
             value = ACTION_PAYLOADS[action_payload(kind)][1]
             return f"target.{method}<{modifier_class(modifier)}Modifier, {value}>(modifier => modifier.{arg})"

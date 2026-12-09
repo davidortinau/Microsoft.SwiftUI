@@ -485,6 +485,28 @@ class GeneratorTests(unittest.TestCase):
                                     capture_output=True, text=True)
             self.assertEqual(parsed.returncode, 0, parsed.stderr)
 
+    def test_enum_action_values_cross_as_case_names(self):
+        enums = [{"name": "AccessibilityAdjustmentDirection", "swiftType": "AccessibilityAdjustmentDirection", "doc": "Direction.",
+                  "cases": [{"name": "increment", "swift": ".increment"}, {"name": "decrement", "swift": ".decrement"}]}]
+        modifiers = [{"name": "accessibilityAdjustableAction", "swift": "accessibilityAdjustableAction(_:)", "doc": "Adjusts.",
+                      "arguments": [{"name": "action", "type": "action(AccessibilityAdjustmentDirection)"}],
+                      "body": "content.accessibilityAdjustableAction { action(nextEnumNameAccessibilityAdjustmentDirection($0)) }"}]
+        result = self.run_generator(self.modifier_schema(modifiers, enums))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text(encoding="utf-8")
+        binding = (self.root / "src/Microsoft.SwiftUI.Next/Native/ApiDefinition.g.cs").read_text(encoding="utf-8")
+        csharp = (self.root / "src/Microsoft.SwiftUI.Next/Modifiers.g.cs").read_text(encoding="utf-8")
+        self.assertIn("init(action: @escaping (String) -> Void) {", swift)
+        self.assertIn("func nextEnumNameAccessibilityAdjustmentDirection(_ value: AccessibilityAdjustmentDirection) -> String {", swift)
+        self.assertIn('    if value == .decrement { return "decrement" }', swift)
+        self.assertIn("NXTModifier ModAccessibilityAdjustableAction(Action<string> action);", binding)
+        self.assertIn("System.Action<global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection> action)", csharp)
+        self.assertIn('"decrement" => global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection.Decrement,', csharp)
+        self.assertIn("target.Action<AccessibilityAdjustableActionModifier, string>(modifier => value => "
+                      "{ if (NextEnumSpecs.ParseAccessibilityAdjustmentDirection(value) is { } parsed) modifier.Action(parsed); })", csharp)
+        unknown = dict(modifiers[0], arguments=[{"name": "action", "type": "action(Missing)"}])
+        self.assertNotEqual(self.run_generator(self.modifier_schema([unknown], enums)).returncode, 0)
+
     def test_internal_modifiers_have_no_public_method_and_use_callbacks(self):
         modifiers = [{"name": "reader", "swift": "(adapter)", "doc": "Reads.", "internal": True,
                       "arguments": [{"name": "action", "type": "action(string)"}],

@@ -3957,8 +3957,8 @@ public final class NXTFactory: NSObject {
     public static func modAccessibilityLabel(label: String) -> NXTModifier { NXTModAccessibilityLabel(label: label) }
     @objc(modAccessibilityValueWithValue:)
     public static func modAccessibilityValue(value: String) -> NXTModifier { NXTModAccessibilityValue(value: value) }
-    @objc(modAccessibilityAdjustableActionWithIncrement:decrement:)
-    public static func modAccessibilityAdjustableAction(increment: @escaping () -> Void, decrement: @escaping () -> Void) -> NXTModifier { NXTModAccessibilityAdjustableAction(increment: increment, decrement: decrement) }
+    @objc(modAccessibilityAdjustableActionWithAction:)
+    public static func modAccessibilityAdjustableAction(action: @escaping (String) -> Void) -> NXTModifier { NXTModAccessibilityAdjustableAction(action: action) }
     @objc(modAccessibilityElementWithChildren:)
     public static func modAccessibilityElement(children: String) -> NXTModifier { NXTModAccessibilityElement(children: children) }
     @objc(modDisabledWithDisabled:)
@@ -4152,6 +4152,14 @@ func nextEnumAccessibilityChildBehavior(_ value: String) -> AccessibilityChildBe
     }
 }
 
+func nextEnumAccessibilityAdjustmentDirection(_ value: String) -> AccessibilityAdjustmentDirection {
+    switch value {
+    case "increment": return .increment
+    case "decrement": return .decrement
+    default: return .increment
+    }
+}
+
 func nextEnumButtonBorderShape(_ value: String) -> ButtonBorderShape {
     switch value {
     case "automatic": return .automatic
@@ -4268,6 +4276,12 @@ func nextEnumLayoutDirection(_ value: String) -> LayoutDirection {
     case "rightToLeft": return .rightToLeft
     default: return .leftToRight
     }
+}
+
+func nextEnumNameAccessibilityAdjustmentDirection(_ value: AccessibilityAdjustmentDirection) -> String {
+    if value == .increment { return "increment" }
+    if value == .decrement { return "decrement" }
+    return ""
 }
 
 final class NXTModPaddingLength: NXTModifier {
@@ -5025,18 +5039,15 @@ final class NXTModAccessibilityValue: NXTModifier {
 }
 
 final class NXTModAccessibilityAdjustableAction: NXTModifier {
-    let increment: () -> Void
-    let decrement: () -> Void
-    init(increment: @escaping () -> Void, decrement: @escaping () -> Void) {
-        self.increment = increment
-        self.decrement = decrement
+    let action: (String) -> Void
+    init(action: @escaping (String) -> Void) {
+        self.action = action
         super.init()
     }
 
     override func apply(_ content: AnyView) -> AnyView {
-        let increment = self.increment
-        let decrement = self.decrement
-        return AnyView(content.accessibilityAdjustableAction { direction in if direction == .increment { increment() } else if direction == .decrement { decrement() } })
+        let action = self.action
+        return AnyView(content.accessibilityAdjustableAction { direction in action(nextEnumNameAccessibilityAdjustmentDirection(direction)) })
     }
 }
 

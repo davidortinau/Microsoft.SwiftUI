@@ -420,9 +420,8 @@ internal sealed class SampleWaveform(string key) : SampleContainer(key)
             .AccessibilityElement(AccessibilityChildBehavior.Ignore)
             .AccessibilityLabel(Label)
             .AccessibilityValue(value)
-            .AccessibilityAdjustableAction(
-                increment: () => seeked?.Invoke(Math.Clamp(position + step, 0, 1)),
-                decrement: () => seeked?.Invoke(Math.Clamp(position - step, 0, 1)))
+            .AccessibilityAdjustableAction(direction => seeked?.Invoke(Math.Clamp(
+                direction == AccessibilityAdjustmentDirection.Increment ? position + step : position - step, 0, 1)))
             .AccessibilityIdentifier(Key);
     }
 }

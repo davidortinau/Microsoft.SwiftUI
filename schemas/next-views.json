@@ -2922,6 +2922,21 @@
       ]
     },
     {
+      "name": "AccessibilityAdjustmentDirection",
+      "doc": "SwiftUI AccessibilityAdjustmentDirection: the direction of an accessibility adjustment (VoiceOver swipe up or down).",
+      "swiftType": "AccessibilityAdjustmentDirection",
+      "cases": [
+        {
+          "name": "increment",
+          "swift": ".increment"
+        },
+        {
+          "name": "decrement",
+          "swift": ".decrement"
+        }
+      ]
+    },
+    {
       "name": "ButtonBorderShape",
       "doc": "SwiftUI ButtonBorderShape: the shape of a bordered button.",
       "swiftType": "ButtonBorderShape",
@@ -4142,18 +4157,14 @@
     {
       "name": "accessibilityAdjustableAction",
       "swift": "accessibilityAdjustableAction(_ handler: @escaping (AccessibilityAdjustmentDirection) -> Void)",
-      "doc": "Makes the view adjustable for assistive technologies: VoiceOver swipe up runs increment and swipe down runs decrement (SwiftUI AccessibilityAdjustmentDirection .increment and .decrement).",
+      "doc": "Makes the view adjustable for assistive technologies: VoiceOver swipe up calls the action with Increment and swipe down calls it with Decrement.",
       "arguments": [
         {
-          "name": "increment",
-          "type": "action"
-        },
-        {
-          "name": "decrement",
-          "type": "action"
+          "name": "action",
+          "type": "action(AccessibilityAdjustmentDirection)"
         }
       ],
-      "body": "content.accessibilityAdjustableAction { direction in if direction == .increment { increment() } else if direction == .decrement { decrement() } }"
+      "body": "content.accessibilityAdjustableAction { direction in action(nextEnumNameAccessibilityAdjustmentDirection(direction)) }"
     },
     {
       "name": "accessibilityElement",

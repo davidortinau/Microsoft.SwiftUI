@@ -140,6 +140,18 @@ public enum AccessibilityChildBehavior
 }
 
 /// <summary>
+/// SwiftUI AccessibilityAdjustmentDirection: the direction of an accessibility adjustment
+/// (VoiceOver swipe up or down).
+/// </summary>
+public enum AccessibilityAdjustmentDirection
+{
+    /// <summary>SwiftUI <c>.increment</c>.</summary>
+    Increment,
+    /// <summary>SwiftUI <c>.decrement</c>.</summary>
+    Decrement,
+}
+
+/// <summary>
 /// SwiftUI ButtonBorderShape: the shape of a bordered button.
 /// </summary>
 public enum ButtonBorderShape
@@ -533,6 +545,13 @@ internal static class NextEnumSpecs
         _ => "ignore",
     };
 
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection.Increment => "increment",
+        global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection.Decrement => "decrement",
+        _ => "increment",
+    };
+
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.ButtonBorderShape value) => value switch
     {
         global::Microsoft.SwiftUI.Next.Elements.ButtonBorderShape.Automatic => "automatic",
@@ -709,6 +728,13 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.LayoutDirection.LeftToRight => "leftToRight",
         global::Microsoft.SwiftUI.Next.Elements.LayoutDirection.RightToLeft => "rightToLeft",
         _ => "leftToRight",
+    };
+
+    internal static global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection? ParseAccessibilityAdjustmentDirection(string value) => value switch
+    {
+        "increment" => global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection.Increment,
+        "decrement" => global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection.Decrement,
+        _ => null,
     };
 
 }
@@ -1022,10 +1048,10 @@ internal sealed record AccessibilityValueModifier(string Value) : Modifier
     internal override long PayloadBytes => NextDiagnostics.Bytes(Value);
 }
 
-internal sealed record AccessibilityAdjustableActionModifier(System.Action Increment, System.Action Decrement) : Modifier
+internal sealed record AccessibilityAdjustableActionModifier(System.Action<global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection> Action) : Modifier
 {
-    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAccessibilityAdjustableAction(target.Action<AccessibilityAdjustableActionModifier>(modifier => modifier.Increment), target.Action<AccessibilityAdjustableActionModifier>(modifier => modifier.Decrement));
-    internal override long PayloadBytes => System.IntPtr.Size + System.IntPtr.Size;
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAccessibilityAdjustableAction(target.Action<AccessibilityAdjustableActionModifier, string>(modifier => value => { if (NextEnumSpecs.ParseAccessibilityAdjustmentDirection(value) is { } parsed) modifier.Action(parsed); }));
+    internal override long PayloadBytes => System.IntPtr.Size;
 
     public bool Equals(AccessibilityAdjustableActionModifier? other) => other is not null;
 
@@ -1793,18 +1819,17 @@ public static class ElementModifiers
     }
 
     /// <summary>
-    /// Makes the view adjustable for assistive technologies: VoiceOver swipe up runs increment and
-    /// swipe down runs decrement (SwiftUI AccessibilityAdjustmentDirection .increment and .decrement).
+    /// Makes the view adjustable for assistive technologies: VoiceOver swipe up calls the action with
+    /// Increment and swipe down calls it with Decrement.
     /// </summary>
     /// <remarks>
     /// SwiftUI: accessibilityAdjustableAction(_ handler: @escaping (AccessibilityAdjustmentDirection)
     /// -&gt; Void).
     /// </remarks>
-    public static T AccessibilityAdjustableAction<T>(this T element, System.Action increment, System.Action decrement) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    public static T AccessibilityAdjustableAction<T>(this T element, System.Action<global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection> action) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
-        ArgumentNullException.ThrowIfNull(increment);
-        ArgumentNullException.ThrowIfNull(decrement);
-        return (T)element.WithModifier(new AccessibilityAdjustableActionModifier(increment, decrement));
+        ArgumentNullException.ThrowIfNull(action);
+        return (T)element.WithModifier(new AccessibilityAdjustableActionModifier(action));
     }
 
     /// <summary>
