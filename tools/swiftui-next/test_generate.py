@@ -503,7 +503,8 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn("System.Action<global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection> action)", csharp)
         self.assertIn('"decrement" => global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection.Decrement,', csharp)
         self.assertIn("target.Action<AccessibilityAdjustableActionModifier, string>(modifier => value => "
-                      "{ if (NextEnumSpecs.ParseAccessibilityAdjustmentDirection(value) is { } parsed) modifier.Action(parsed); })", csharp)
+                      "{ if (NextEnumSpecs.ParseAccessibilityAdjustmentDirection(value) is { } parsed) modifier.Action(parsed); "
+                      "else System.Console.WriteLine(", csharp)
         unknown = dict(modifiers[0], arguments=[{"name": "action", "type": "action(Missing)"}])
         self.assertNotEqual(self.run_generator(self.modifier_schema([unknown], enums)).returncode, 0)
 
@@ -519,6 +520,76 @@ class GeneratorTests(unittest.TestCase):
         self.assertNotIn("public static T Reader<T>(", csharp)
         bad = dict(modifiers[0], internal="yes")
         self.assertNotEqual(self.run_generator(self.modifier_schema([bad])).returncode, 0)
+
+    @unittest.skipUnless(shutil.which("dotnet"), "requires the .NET SDK")
+    def test_unknown_adjustable_action_name_is_diagnosed_and_dropped(self):
+        enums = [{"name": "AccessibilityAdjustmentDirection", "swiftType": "AccessibilityAdjustmentDirection", "doc": "Direction.",
+                  "cases": [{"name": "increment", "swift": ".increment"}, {"name": "decrement", "swift": ".decrement"}]}]
+        modifiers = [{"name": "accessibilityAdjustableAction", "swift": "accessibilityAdjustableAction(_:)", "doc": "Adjusts.",
+                      "arguments": [{"name": "action", "type": "action(AccessibilityAdjustmentDirection)"}],
+                      "body": "content.accessibilityAdjustableAction { action(nextEnumNameAccessibilityAdjustmentDirection($0)) }"}]
+        result = self.run_generator(self.modifier_schema(modifiers, enums))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        project = self.root / "probe"
+        project.mkdir()
+        (project / "Probe.csproj").write_text(
+            '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
+            '<TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings>'
+            '<Nullable>enable</Nullable></PropertyGroup><ItemGroup>'
+            '<Compile Include="../src/Microsoft.SwiftUI.Next/Modifiers.g.cs" />'
+            '</ItemGroup></Project>', encoding="utf-8")
+        # Execute the generated adapter and parser unchanged with a captured native callback.
+        (project / "Program.cs").write_text("""
+using Microsoft.SwiftUI.Next.Elements;
+var modifier = new AccessibilityAdjustableActionModifier(value => Console.WriteLine($"ACTION:{value}"));
+modifier.ToNative(new ModifierTarget(modifier));
+var action = Microsoft.SwiftUI.Next.Native.NXTFactory.Action!;
+action("increment");
+action("decrement");
+action("futureDirection");
+
+namespace Microsoft.SwiftUI.Next.Elements
+{
+    public abstract record Modifier
+    {
+        internal abstract Microsoft.SwiftUI.Next.Native.NXTModifier ToNative(ModifierTarget target);
+        internal abstract long PayloadBytes { get; }
+    }
+    internal readonly record struct ModifierTarget(Modifier Modifier)
+    {
+        internal Action<TValue> Action<T, TValue>(Func<T, Action<TValue>> select) where T : Modifier =>
+            select((T)Modifier);
+    }
+    public class Element
+    {
+        internal Element WithModifier(Modifier modifier) => this;
+    }
+}
+namespace Microsoft.SwiftUI.Next.Native
+{
+    public class NXTModifier { }
+    internal static class NXTFactory
+    {
+        internal static Action<string>? Action;
+        internal static NXTModifier ModAccessibilityAdjustableAction(Action<string> action)
+        {
+            Action = action;
+            return new();
+        }
+    }
+}
+""", encoding="utf-8")
+        run = subprocess.run(["dotnet", "run", "--project", str(project), "-v", "q"],
+                             capture_output=True, text=True, check=False)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual([line for line in run.stdout.splitlines() if line.startswith("ACTION:")],
+                         ["ACTION:Increment", "ACTION:Decrement"])
+        diagnostics = [line for line in run.stdout.splitlines() if line.startswith("NEXT_DIAGNOSTIC ")]
+        self.assertEqual(diagnostics, [
+            "NEXT_DIAGNOSTIC key=(none) property=AccessibilityAdjustmentDirection "
+            "value=futureDirection error=Unknown fix=Use one of: increment, decrement. "
+            "The native view uses no action.",
+        ], run.stdout)
 
     def test_content_arguments_are_last_and_get_a_content_only_overload(self):
         enums = [{"name": "HorizontalEdge", "swiftType": "HorizontalEdge", "doc": "Edge.",

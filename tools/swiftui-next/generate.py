@@ -1268,8 +1268,12 @@ def modifier_lines(lines, enum_map, modifiers, ns):
         if enum_payload(kind):
             # An unknown case name (a newer SwiftUI case) does not call the C# action.
             parse = f"NextEnumSpecs.Parse{enum_payload(kind)}(value)"
+            accepted = ", ".join(case["name"] for case in enum_map[enum_payload(kind)]["cases"])
+            diagnostic = (f"NEXT_DIAGNOSTIC key=(none) property={enum_payload(kind)} value={{value}} "
+                          f"error=Unknown fix=Use one of: {accepted}. The native view uses no action.")
             return (f"target.{method}<{modifier_class(modifier)}Modifier, string>(modifier => value => "
-                    f"{{ if ({parse} is {{ }} parsed) modifier.{arg}(parsed); }})")
+                    f"{{ if ({parse} is {{ }} parsed) modifier.{arg}(parsed); "
+                    f"else System.Console.WriteLine(${json.dumps(diagnostic)}); }})")
         if action_payload(kind):
             value = ACTION_PAYLOADS[action_payload(kind)][1]
             return f"target.{method}<{modifier_class(modifier)}Modifier, {value}>(modifier => modifier.{arg})"
