@@ -113,7 +113,16 @@ struct Sidebar: View {
 
     var body: some Scene {
         WindowGroup {
-            if mode == "uniform-scale" {
+            if mode == "hscroll" {
+                ScrollView(.horizontal) {
+                    HStack(spacing: 8) {
+                        ForEach(0..<12) { i in
+                            Text("").frame(width: 60, height: 40)
+                                .background([Color.red, .green, .blue, .orange][i % 4])
+                        }
+                    }
+                }.accessibilityIdentifier("hscroll").frame(width: 300, height: 80)
+            } else if mode == "uniform-scale" {
                 HStack(spacing: 80) {
                     Text("").frame(width: 40, height: 40).background(Color.red).scaleEffect(1.5)
                     Text("").frame(width: 40, height: 40).background(Color.blue).scaleEffect(1.5, anchor: .topLeading)

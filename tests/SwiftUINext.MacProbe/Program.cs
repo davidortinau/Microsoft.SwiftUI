@@ -137,6 +137,16 @@ sealed class MacShellProbe(string mode) : Component
 {
     protected override Element Body()
     {
+        if (mode == "hscroll")
+        {
+            Color[] colors = [Color.Red, Color.Green, Color.Blue, Color.Orange];
+            return new HScroll("hscroll")
+            {
+                ShowsIndicators = true,
+                Children = [.. Enumerable.Range(0, 12).Select(i => (Element)new Text($"tile-{i}") { Value = "" }
+                    .Frame(width: 60, height: 40).Background(colors[i % 4]))]
+            }.Frame(width: 300, height: 80);
+        }
         if (mode == "uniform-scale")
         {
             Text Square(string key, Color color) => new Text(key) { Value = "" }

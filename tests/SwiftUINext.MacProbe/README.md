@@ -22,6 +22,9 @@ Set `PROBE_OUTPUT` to an evidence directory and `GAP_MODE` to:
   Scroll rows at 900 x 700, 1280 x 420, or 1280 x 900. These use 12 flexible-width
   plain custom button labels, 42-point row content, 4-point spacing, a divider,
   and 8-point container padding in a fixed 260-point balanced split sidebar.
+- `hscroll`: twelve 60 x 40 tiles with 8-point spacing in a 300 x 80 horizontal
+  scroll view: plain `ScrollView(.horizontal) { HStack(spacing: 8) }` and Next
+  `HScroll` with `ShowsIndicators = true`.
 - `uniform-scale`: 40-point squares scaled with one value, one value and an
   explicit anchor, named x only, and named y only.
 
@@ -108,3 +111,10 @@ To compare through Ailoha, inject the test shim and set `AILOHA_AGENT_PORT` to
 an approved free port. This extends the probe lifetime to 60 seconds. Check
 the listener PID and executable before every request. Never send requests to
 a port after the owned probe exits or if another app owns it.
+
+For the horizontal scroll pair, write captures and logs to `plain` and `next`
+directories with `GAP_MODE=hscroll`. Name the compiled plain binary so that it
+does not collide with the `plain` directory on a case-insensitive disk. Run
+`python3 tests/SwiftUINext.MacProbe/measure-hscroll.py "$OUT"`. It checks that
+both apps clip the 808-point tile row to the 300-point frame and that the
+clipped pixels match exactly.
