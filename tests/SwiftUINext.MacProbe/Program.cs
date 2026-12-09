@@ -365,7 +365,7 @@ sealed class MacShellProbe(string mode) : Component
             };
         return new SplitView("split")
         {
-            ColumnVisibility = "all", SidebarToggleHidden = true, Style = sourceSidebar ? "balanced" : "",
+            ColumnVisibility = "all", SidebarToggleHidden = true, Style = sourceSidebar ? "balanced" : "automatic",
             SidebarMinWidth = 260, SidebarIdealWidth = 260, SidebarMaxWidth = 260,
             Children = [
                 new VStack("sidebar")
