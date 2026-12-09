@@ -224,9 +224,37 @@ public static class NextDiagnostics
 
     internal static string UnknownEnum(string type, int value, string fallback)
     {
-        Console.WriteLine($"NEXT_PROPERTY_ERROR property={type} value={value} error=Unknown " +
-            $"fix=Use a defined {type} case. The native view uses {fallback}.");
+        if (!s_propertyQuiet)
+            Console.WriteLine($"NEXT_PROPERTY_ERROR key={s_propertyKey ?? "(none)"} property={type} value={value} error=Unknown " +
+                $"fix=Use a defined {type} case. The native view uses {fallback}.");
         return fallback;
+    }
+
+    // The element key for UnknownEnum lines, and quiet for a value that was already reported
+    // (an unchanged modifier that is sent again because a sibling modifier changed).
+    [ThreadStatic] private static string? s_propertyKey;
+    [ThreadStatic] private static bool s_propertyQuiet;
+
+    internal static PropertyScope Property(string key, bool quiet = false) => new(key, quiet);
+
+    internal readonly ref struct PropertyScope
+    {
+        private readonly string? _key;
+        private readonly bool _quiet;
+
+        internal PropertyScope(string key, bool quiet)
+        {
+            _key = s_propertyKey;
+            _quiet = s_propertyQuiet;
+            s_propertyKey = key;
+            s_propertyQuiet = quiet;
+        }
+
+        public void Dispose()
+        {
+            s_propertyKey = _key;
+            s_propertyQuiet = _quiet;
+        }
     }
 
     internal static void CountRead()

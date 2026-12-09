@@ -799,6 +799,9 @@ def elements_source(views, records, module=None, enum_map=None):
         lines += ["    internal override void Apply(NXTNode node, Element? previous, List<string> changed)", "    {"]
         if props:
             lines += [f"        var native = (NXT{name})node;", f"        var old = previous as {name};"]
+        if any("enum" in prop for prop in props):
+            # An undefined enum value gives a diagnostic line; the scope gives that line the element key.
+            lines.append("        using var diagnosticScope = NextDiagnostics.Property(Key);")
         for prop in props:
             member = pascal(prop["name"])
             if prop["type"] == "data":

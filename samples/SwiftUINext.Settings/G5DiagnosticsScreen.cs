@@ -10,6 +10,8 @@ namespace SwiftUINext.Settings;
 //   - an unregistered ExtensionView kind (the kind changes on each bump),
 //   - unknown string values for Tabs.Style and Picker.Style (they change on each bump),
 //   - an out-of-range ListStyle enum value (it changes on each bump),
+//   - an out-of-range Alignment enum value that does not change, beside a Padding that changes on each
+//     bump. The changed Padding sends the chain again; the unchanged Alignment is reported once only,
 //   - a native modifier on a ComponentHost (the argument changes on each bump). Since 2153b22 the
 //     modifier is applied to the component, so it gives no diagnostic; the test checks that.
 // The screen copies the runtime's Console lines that start with "NEXT_" and shows them, so the UI test
@@ -60,6 +62,9 @@ internal sealed class G5DiagnosticsScreen : Component
                 Style = _bump % 2 == 0 ? "carousel" : "wheelz",
             },
             new ComponentHost("g5.host", _child).Padding(_bump % 2 == 0 ? 4 : 8),
+            new Text("g5.constant") { Value = "Constant alignment" }
+                .Frame(width: 200, alignment: (Alignment)77)
+                .Padding(_bump % 2 == 0 ? 2 : 6),
             new List("g5.list")
             {
                 Children = [new Text("g5.list.row") { Value = "List row" }],

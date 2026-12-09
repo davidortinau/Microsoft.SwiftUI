@@ -578,6 +578,42 @@ class GeneratorTests(unittest.TestCase):
             schema["views"][1]["properties"] = [bad]
             self.assertNotEqual(self.run_generator(schema).returncode, 0, bad)
 
+    def test_schema_strings_with_a_swift_default_branch_list_their_values(self):
+        # G5: a free string that the Swift body switches on (or compares with a literal) has a default
+        # branch for other values, so the schema lists the accepted values and C# names a bad value.
+        import re
+        schema = json.loads((GENERATOR.parents[2] / "schemas/next-views.json").read_text(encoding="utf-8"))
+        missing = []
+        for view in schema["views"]:
+            text = json.dumps(view)
+            for prop in view.get("properties", []):
+                if prop["type"] != "string" or "enum" in prop:
+                    continue
+                name = re.escape(prop["name"])
+                if any(re.search(pattern % name, text) for pattern in
+                       (r'switch model\.%s\b', r'model\.%s == \\"', r'next\w*Style\(model\.%s\)')) \
+                        and "values" not in prop:
+                    missing.append(f"{view['name']}.{prop['name']}")
+        self.assertEqual(missing, [])
+
+    def test_enum_properties_give_their_diagnostic_the_element_key(self):
+        # G5: Apply opens a diagnostic scope with the key, so an undefined enum value names its element.
+        enums = [{"name": "HorizontalAlignment", "swiftType": "HorizontalAlignment", "doc": "Alignment.",
+                  "cases": [{"name": "center", "swift": ".center"}, {"name": "leading", "swift": ".leading"}]}]
+        schema = self.modifier_schema([], enums)
+        schema["views"][1] = {"name": "Stack", "properties": [
+            {"name": "alignment", "type": "string", "enum": "HorizontalAlignment", "default": "center"}],
+            "body": "EmptyView()"}
+        schema["views"].append({"name": "Caption", "properties": [{"name": "text", "type": "string", "default": ""}],
+                                "body": "EmptyView()"})
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text(encoding="utf-8")
+        stack = elements[elements.index("class Stack"):elements.index("class Caption")]
+        self.assertIn("        var old = previous as Stack;\n"
+                      "        using var diagnosticScope = NextDiagnostics.Property(Key);\n", stack)
+        self.assertNotIn("NextDiagnostics.Property", elements[elements.index("class Caption"):])
+
     def test_layout_flag_adds_a_delegate_that_changes_only_when_the_layout_is_not_equal(self):
         schema = {"version": 1, "views": [
             {"name": "Flow", "children": True, "layout": True, "body": "NextLayoutHost(delegate: model.layout) { EmptyView() }"}]}

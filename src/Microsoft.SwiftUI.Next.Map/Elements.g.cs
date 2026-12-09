@@ -258,6 +258,7 @@ public sealed class Map : Element
     {
         var native = (NXTMap)node;
         var old = previous as Map;
+        using var diagnosticScope = NextDiagnostics.Property(Key);
         if (old is null || !old.Pins.SequenceEqual(Pins))
         {
             native.Pins = System.Array.ConvertAll(Pins, item => item.ToNative());
