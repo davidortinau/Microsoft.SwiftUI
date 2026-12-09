@@ -107,13 +107,24 @@ the normal Settings build fails with CS0121 if the adapter is removed.
 
 ## Startup guards
 
-Every Next run checks C# API guards before it opens a window: invalid scale,
-CTFont and toolbar inputs throw, and `Animation.Spring()` writes `spring` while
-`Spring(x)` writes `spring:x:0.825:0`. No script runs the MacProbe, so run these
-guards manually after a change to those APIs. Build `MacProbe.csproj`, run any
-mode (for example `GAP_MODE=font PROBE_OUTPUT=<dir>`), and check that the exit
-code is 0 and that the output has the `GUARD` lines. A failed guard aborts the
-probe with an unhandled exception.
+The Next probe checks C# API guards before it opens a window. A failed guard
+aborts the probe with an unhandled exception. The guards that run depend on
+`GAP_MODE`:
+
+| Guard | Runs in | Output |
+|---|---|---|
+| Non-finite x/y scale and anchor throw | every mode | `GUARD rejected non-finite scale/anchor` |
+| Invalid `Font.CTFont` name or size throws | every mode | `GUARD rejected invalid CTFont name/size` |
+| `Animation.Spring()` writes `spring`, `Spring(x)` writes `spring:x:0.825:0` | every mode | `GUARD animation spec ...` |
+| Non-finite uniform `ScaleEffect(s)` throws | `uniform-scale` | `GUARD rejected non-finite uniform scale` |
+| Unknown accessibility traits throw | `modal*` | `GUARD rejected unknown accessibility traits` |
+| NavigationBar, TabBar and BottomBar placements throw on macOS | `toolbar*` | `GUARD rejected <placement>` |
+
+No script runs the MacProbe, so run these guards manually after a change to
+those APIs. Build `MacProbe.csproj`, then run each mode that owns a changed
+guard (for example `GAP_MODE=toolbar-visible PROBE_OUTPUT=<dir>` for the
+toolbar guards). Check that the exit code is 0 and that the output has the
+expected `GUARD` lines.
 
 ## Capture limitation
 
