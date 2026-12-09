@@ -1,0 +1,15 @@
+GUARD rejected non-finite scale/anchor
+GUARD rejected non-finite scale/anchor
+GUARD rejected non-finite scale/anchor
+GUARD rejected invalid CTFont name/size
+GUARD rejected invalid CTFont name/size
+GUARD rejected invalid CTFont name/size
+GUARD rejected invalid CTFont name/size
+GUARD animation spec spring
+GUARD animation spec spring:0.4:0.825:0
+GUARD animation spec spring:0.5:0.825:0
+NEXT_RENDER component=MacShellProbe reason=mount n=1 ms=48.63 created=[split,sidebar,scroll,rows,row-0,label-0,symbol-0,title-0,space-0,row-1,label-1,symbol-1,title-1,space-1,row-2,label-2,symbol-2,title-2,space-2,row-3,label-3,symbol-3,title-3,space-3,row-4,label-4,symbol-4,title-4,space-4,row-5,label-5,symbol-5,title-5,space-5,row-6,label-6,symbol-6,title-6,space-6,row-7,label-7,symbol-7,title-7,space-7,row-rule,row-8,label-8,symbol-8,title-8,space-8,row-9,label-9,symbol-9,title-9,space-9,row-10,label-10,symbol-10,title-10,space-10,row-11,label-11,symbol-11,title-11,space-11,divider,footer,detail,detail-text] updated=[] children=[]
+WINDOW 9510
+RESIZED 1280.0 420.0
+SCROLLED document=585.0 clip=403.0 from=-42.0 y=182.0 clipTop=0.0 clipBottom=403.0 windowHeight=420.0
+CAPTURE /original-run/sidebar-short/next/next-sidebar-short-0.png bounds={{0, 0}, {1280, 420}} key=False occlusion=8192 toolbar= topInset=32

@@ -1,0 +1,3 @@
+SCREEN top window=9503 exit=0
+SCREEN bottom window=9503 exit=0
+APP exit=0

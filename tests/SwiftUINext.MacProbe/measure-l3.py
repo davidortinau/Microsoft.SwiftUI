@@ -29,7 +29,7 @@ for mode, inset in expected.items():
         log = (folder / "app.log").read_text()
         match = re.search(r"CAPTURE (\S+) bounds=(.*?) key=.*topInset=([0-9.]+)", log)
         assert match, (mode, kind, "no CAPTURE line")
-        assert Path(match.group(1)).parent == folder, (mode, kind, "log names another folder", match.group(1))
+        assert Path(match.group(1)).resolve().parent == folder.resolve(), (mode, kind, "log names another folder", match.group(1))
         # Swift logs (0.0, 0.0, w, h); C# logs {{0, 0}, {w, h}}.
         bounds = tuple(float(value) for value in re.findall(r"-?[0-9.]+", match.group(2)))
         image = folder / f"{kind}-{mode}-0.png"

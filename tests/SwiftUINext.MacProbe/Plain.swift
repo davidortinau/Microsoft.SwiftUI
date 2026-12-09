@@ -98,6 +98,8 @@ struct Sidebar: View {
                 guard let window = NSApp.windows.first else { fatalError("No owned window to resize") }
                 window.setFrame(CGRect(origin: window.frame.origin,
                     size: CGSize(width: dimensions[0], height: dimensions[1])), display: true)
+                print(String(format: "RESIZED %.1f %.1f", window.frame.width, window.frame.height))
+                fflush(stdout)
             }
         }
         if ProcessInfo.processInfo.environment["PROBE_SCROLL_BOTTOM"] != nil {
@@ -110,10 +112,16 @@ struct Sidebar: View {
                 func scroll(_ view: NSView) {
                     if let scrollView = view as? NSScrollView, let document = scrollView.documentView {
                         let clip = scrollView.contentView.bounds.height
+                        let from = scrollView.contentView.bounds.minY
                         let bottom = document.isFlipped ? max(0, document.frame.height - clip) : 0
                         scrollView.contentView.scroll(to: NSPoint(x: 0, y: bottom))
                         scrollView.reflectScrolledClipView(scrollView.contentView)
-                        print("SCROLLED document=\(document.frame.height) clip=\(clip) y=\(bottom)")
+                        // The clip's edges in window points from the top, for the pixel checks.
+                        let frame = scrollView.contentView.convert(scrollView.contentView.bounds, to: nil)
+                        let height = scrollView.window?.contentView?.bounds.height ?? 0
+                        print(String(format: "SCROLLED document=%.1f clip=%.1f from=%.1f y=%.1f clipTop=%.1f clipBottom=%.1f windowHeight=%.1f",
+                            document.frame.height, clip, from, bottom, height - frame.maxY, height - frame.minY, height))
+                        fflush(stdout)
                     }
                     view.subviews.forEach(scroll)
                 }

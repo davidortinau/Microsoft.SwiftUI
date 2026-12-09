@@ -103,13 +103,30 @@ For on-screen drawing and scrolling (KD-SH-SCROLL), run
 `tests/SwiftUINext.MacProbe/run-scroll-onscreen.sh <plain|next> <binary> sidebar-short "$OUT"`
 for each app, then `python3 tests/SwiftUINext.MacProbe/measure-scroll-onscreen.py "$OUT/sidebar-short"`.
 `PROBE_SCROLL_BOTTOM=1` logs the window number at three seconds and scrolls every
-`NSScrollView` to its bottom at six seconds; the runner sets `PROBE_RESIZE=1280,420`
-and takes `screencapture -l` window-server images before and after the scroll.
+`NSScrollView` to its bottom at six seconds with a programmatic scroll
+(`NSClipView.scroll(to:)`). The runner sets `PROBE_RESIZE=1280,420`, waits (10 s
+limit each) for exactly one `WINDOW` line and for the `RESIZED` line, takes the
+top `screencapture -l` window-server image before `SCROLLED` is logged, and takes
+the bottom image one second after it. It starts a new `runner.log` on each run.
 The script requires drawn sidebar rows in both images, a changed bottom image,
-the same scroll geometry, and equal plain and Next sidebar pixels. Measured: the
-Next `Scroll` sidebar draws on screen and scrolls to the last row like plain
-SwiftUI. Blank sidebars in cache captures are a capture limitation, not a
-runtime gap. The terminal needs Screen Recording permission.
+and the same scroll geometry and equal sidebar pixels in plain and Next. For each
+app on its own, it also checks the pixels, not only the log: the bottom image
+must be the top image moved up by `y - from` points (`from` is the clip origin
+before the scroll, minus the top content inset), and the last row (Row 11) must
+be drawn in the last 46-point row pitch above the clip's bottom edge. Both
+windows must be on displays with the same backing scale; the script stops with a
+clear message if they are not. Measured: the Next `Scroll` sidebar draws on screen
+and scrolls to the last row like plain SwiftUI, for a programmatic scroll only.
+Known limit: user wheel and trackpad scrolling are not measured. Blank sidebars
+in cache captures are a capture limitation, not a runtime gap. The terminal needs
+Screen Recording permission.
+
+`tests/SwiftUINext.MacProbe/check-scroll-fixtures.sh` runs the measure on
+`fixtures/scroll-onscreen/`. `pass` is a real 1x pair and must give EXIT 0. The
+`red-*-derived` pairs are edited from that pair and must give EXIT 1: the last
+rows (08-11) erased in both apps, a 100-point partial scroll built from rows of
+the real top and bottom images while the logs still say 182, blank sidebars, and
+a bottom image equal to the top image.
 
 For the KD-SH-L3 pair, write captures to `<mode>/plain` and `<mode>/next` for
 all six `l3-*` modes. Set `PROBE_RESIZE=900,450` for both apps so the windows

@@ -115,6 +115,8 @@ if (Environment.GetEnvironmentVariable("PROBE_RESIZE") is { } resize)
         var window = NSApplication.SharedApplication.DangerousWindows[0]
             ?? throw new InvalidOperationException("No owned window to resize.");
         window.SetFrame(new CGRect(window.Frame.Location, size), display: true);
+        Console.WriteLine(string.Format(System.Globalization.CultureInfo.InvariantCulture,
+            "RESIZED {0:F1} {1:F1}", (double)window.Frame.Width, (double)window.Frame.Height));
     });
 }
 if (Environment.GetEnvironmentVariable("PROBE_SCROLL_BOTTOM") is not null)
@@ -132,10 +134,16 @@ if (Environment.GetEnvironmentVariable("PROBE_SCROLL_BOTTOM") is not null)
             if (view is NSScrollView scrollView && scrollView.DocumentView is { } document)
             {
                 var clip = scrollView.ContentView.Bounds.Height;
+                var from = scrollView.ContentView.Bounds.Y;
                 var bottom = document.IsFlipped ? Math.Max(0, document.Frame.Height - clip) : 0;
                 scrollView.ContentView.ScrollToPoint(new CGPoint(0, bottom));
                 scrollView.ReflectScrolledClipView(scrollView.ContentView);
-                Console.WriteLine($"SCROLLED document={document.Frame.Height} clip={clip} y={bottom}");
+                // The clip's edges in window points from the top, for the pixel checks.
+                var frame = scrollView.ContentView.ConvertRectToView(scrollView.ContentView.Bounds, null);
+                var height = scrollView.Window?.ContentView?.Bounds.Height ?? 0;
+                Console.WriteLine(string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                    "SCROLLED document={0:F1} clip={1:F1} from={6:F1} y={2:F1} clipTop={3:F1} clipBottom={4:F1} windowHeight={5:F1}",
+                    (double)document.Frame.Height, (double)clip, (double)bottom, (double)(height - frame.GetMaxY()), (double)(height - frame.Y), (double)height, (double)from));
             }
             foreach (var child in view.Subviews)
                 Scroll(child);
