@@ -53,23 +53,49 @@ public func nextCountBody(_ key: String, layer: String = "") {
 private enum ApplicationState {
     nonisolated(unsafe) static var root: NXTNode?
     nonisolated(unsafe) static var scenePhaseChanged: ((String) -> Void)?
+    nonisolated(unsafe) static var defaultSize: CGSize?
 }
 
 @objc(NXTApplication)
 public final class NXTApplication: NSObject {
+    @objc(runWithRoot:scenePhaseChanged:defaultWidth:defaultHeight:)
+    public static func run(root: NXTNode, scenePhaseChanged: ((String) -> Void)?, defaultWidth: Double, defaultHeight: Double) {
+        start(root: root, scenePhaseChanged: scenePhaseChanged, defaultSize: CGSize(width: defaultWidth, height: defaultHeight))
+    }
+
     @objc(runWithRoot:scenePhaseChanged:)
     public static func run(root: NXTNode, scenePhaseChanged: ((String) -> Void)?) {
+        start(root: root, scenePhaseChanged: scenePhaseChanged, defaultSize: nil)
+    }
+
+    private static func start(root: NXTNode, scenePhaseChanged: ((String) -> Void)?, defaultSize: CGSize?) {
         precondition(Thread.isMainThread, "SwiftUI App.main must run on the main thread")
         precondition(ApplicationState.root == nil, "SwiftUI App.main can run only once")
         ApplicationState.root = root
         ApplicationState.scenePhaseChanged = scenePhaseChanged
+        ApplicationState.defaultSize = defaultSize
         MainActor.assumeIsolated {
-            NextSwiftUIApplication.main()
+            if defaultSize != nil {
+                NextSizedSwiftUIApplication.main()
+            } else {
+                NextSwiftUIApplication.main()
+            }
         }
     }
 }
 
 private struct NextSwiftUIApplication: App {
+    var body: some Scene { NextRootScene() }
+}
+
+private struct NextSizedSwiftUIApplication: App {
+    var body: some Scene {
+        let size = ApplicationState.defaultSize!
+        NextRootScene().defaultSize(width: size.width, height: size.height)
+    }
+}
+
+private struct NextRootScene: Scene {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {

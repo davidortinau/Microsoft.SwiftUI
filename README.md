@@ -57,6 +57,21 @@ mounts the component inside an autorelease pool that drains before the app run
 loop starts, so native views made at startup are released normally. The reconciler keeps
 the native node of each keyed element and updates only changed properties.
 
+For a scene's default window size, use the generic C# content adapter:
+
+```csharp
+NextApplication.Run(new WindowGroup<MyScreen>(() => new MyScreen())
+    .DefaultSize(width: 1120, height: 680));
+```
+
+This calls SwiftUI's scene `defaultSize(width:height:)`. It does not force the
+window size during later resizing or state restoration. Existing `Run` overloads
+remain available. The adapter represents one WindowGroup, not a general scene builder.
+
+`.Help("Description")` uses SwiftUI's verbatim Text help hint and macOS tooltip.
+`.ScaleEffect(x: -1)` mirrors horizontally around the center. Set `y` or pass a
+`UnitPoint` anchor for other native SwiftUI scale transforms.
+
 `OnLongPressGesture(perform, onPressingChanged, minimumDuration: 0.5,
 maximumDistance: 10)` forwards to SwiftUI's long-press modifier. C# puts the
 required callbacks before the optional duration (seconds) and distance (points).

@@ -4627,6 +4627,12 @@ interface NXTFactory
     [Static, Export("modButtonStyleBodiesWithBodies:")]
     NXTModifier ModButtonStyleBodies(NXTNode[] bodies);
 
+    [Static, Export("modHelpWithText:")]
+    NXTModifier ModHelp(string text);
+
+    [Static, Export("modScaleEffectWithX:y:anchor:")]
+    NXTModifier ModScaleEffect(double x, double y, string anchor);
+
 }
 
 [BaseType(typeof(NSObject))]
@@ -4650,4 +4656,7 @@ interface NXTApplication
 {
     [Static, Export("runWithRoot:scenePhaseChanged:")]
     void Run(NXTNode root, [NullAllowed] Action<string> scenePhaseChanged);
+
+    [Static, Export("runWithRoot:scenePhaseChanged:defaultWidth:defaultHeight:")]
+    void Run(NXTNode root, [NullAllowed] Action<string> scenePhaseChanged, double defaultWidth, double defaultHeight);
 }

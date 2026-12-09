@@ -1196,6 +1196,16 @@ internal sealed record ButtonStyleBodiesModifier(global::Microsoft.SwiftUI.Next.
     public override int GetHashCode() => 0;
 }
 
+internal sealed record HelpModifier(string Text) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModHelp(Text);
+}
+
+internal sealed record ScaleEffectModifier(double X, double Y, global::Microsoft.SwiftUI.Next.Elements.UnitPoint? Anchor) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModScaleEffect(X, Y, Anchor?.Spec ?? "");
+}
+
 /// <summary>
 /// SwiftUI view modifiers for every element. Each method adds one modifier to a copy of the
 /// element, and the native view applies the modifiers in call order, as SwiftUI does: for example,
@@ -2076,6 +2086,30 @@ public static class ElementModifiers
     public static T DynamicTypeSize<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.DynamicTypeSize size) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
         return (T)element.WithModifier(new DynamicTypeSizeModifier(size));
+    }
+
+    /// <summary>
+    /// Sets the accessibility hint and the macOS tooltip. The supplied text is not localized again.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: help(_ text: Text).
+    /// </remarks>
+    public static T Help<T>(this T element, string text) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        return (T)element.WithModifier(new HelpModifier(text));
+    }
+
+    /// <summary>
+    /// Scales rendered content without changing layout size. Negative x mirrors horizontally. A null
+    /// anchor uses SwiftUI's center.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: scaleEffect(x: CGFloat = 1, y: CGFloat = 1, anchor: UnitPoint = .center).
+    /// </remarks>
+    public static T ScaleEffect<T>(this T element, double x = 1.0, double y = 1.0, global::Microsoft.SwiftUI.Next.Elements.UnitPoint? anchor = null) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new ScaleEffectModifier(x, y, anchor));
     }
 
 }

@@ -1,0 +1,135 @@
+using AppKit;
+using CoreGraphics;
+using CoreFoundation;
+using Foundation;
+using ObjCRuntime;
+using Microsoft.SwiftUI.Next;
+using Microsoft.SwiftUI.Next.Elements;
+
+var mode = Environment.GetEnvironmentVariable("GAP_MODE") ?? "scroll";
+var output = Environment.GetEnvironmentVariable("PROBE_OUTPUT")
+    ?? throw new ArgumentException("PROBE_OUTPUT must name the evidence directory.");
+Directory.CreateDirectory(output);
+static void DumpAccessibility(NSObject value, HashSet<nint> seen)
+{
+    if (!seen.Add(value.Handle))
+        return;
+    string[] attributes = ["accessibilityIdentifier", "accessibilityLabel", "accessibilityHelp", "accessibilityValue"];
+    foreach (var attribute in attributes)
+    {
+        var selector = new Selector(attribute);
+        if (value.RespondsToSelector(selector) && value.PerformSelector(selector) is { } result)
+            Console.WriteLine($"AX {attribute}={result}");
+    }
+    var children = new Selector("accessibilityChildren");
+    if (value.RespondsToSelector(children) && value.PerformSelector(children) is NSArray items)
+        for (nuint index = 0; index < items.Count; index++)
+            DumpAccessibility(items.GetItem<NSObject>(index), seen);
+}
+var delay = Environment.GetEnvironmentVariable("AILOHA_AGENT_PORT") is null ? 10 : 60;
+if (Environment.GetEnvironmentVariable("PROBE_RESIZE") is { } resize)
+{
+    var dimensions = resize.Split(',');
+    var size = new CGSize(double.Parse(dimensions[0], System.Globalization.CultureInfo.InvariantCulture),
+        double.Parse(dimensions[1], System.Globalization.CultureInfo.InvariantCulture));
+    DispatchQueue.MainQueue.DispatchAfter(new DispatchTime(DispatchTime.Now, TimeSpan.FromSeconds(4)), () =>
+    {
+        var window = NSApplication.SharedApplication.DangerousWindows[0]
+            ?? throw new InvalidOperationException("No owned window to resize.");
+        window.SetFrame(new CGRect(window.Frame.Location, size), display: true);
+    });
+}
+DispatchQueue.MainQueue.DispatchAfter(new DispatchTime(DispatchTime.Now, TimeSpan.FromSeconds(delay)), () =>
+{
+    var windows = NSApplication.SharedApplication.DangerousWindows;
+    var captured = 0;
+    for (nint i = 0; i < (nint)windows.Count; i++)
+    {
+        if (windows[i] is not { ContentView: { } view } window)
+            continue;
+        DumpAccessibility(view, []);
+        using var bitmap = view.BitmapImageRepForCachingDisplayInRect(view.Bounds)
+            ?? throw new InvalidOperationException("Cannot allocate the window capture.");
+        view.CacheDisplay(view.Bounds, bitmap);
+        using var png = bitmap.RepresentationUsingTypeProperties(NSBitmapImageFileType.Png, new NSDictionary())
+            ?? throw new InvalidOperationException("Cannot encode the window capture.");
+        var path = Path.Combine(output, $"next-{mode}-{captured++}.png");
+        if (!png.Save(NSUrl.FromFilename(path), atomically: true))
+            throw new IOException("Cannot save " + path);
+        Console.WriteLine($"CAPTURE {path} bounds={view.Bounds} key={window.IsKeyWindow} occlusion={window.OcclusionState}");
+        if (view.Superview is { } frame)
+        {
+            using var frameBitmap = frame.BitmapImageRepForCachingDisplayInRect(frame.Bounds)
+                ?? throw new InvalidOperationException("Cannot allocate the frame capture.");
+            frame.CacheDisplay(frame.Bounds, frameBitmap);
+            using var framePng = frameBitmap.RepresentationUsingTypeProperties(NSBitmapImageFileType.Png, new NSDictionary())
+                ?? throw new InvalidOperationException("Cannot encode the frame capture.");
+            if (!framePng.Save(NSUrl.FromFilename(Path.Combine(output, $"next-{mode}-frame-{captured - 1}.png")), atomically: true))
+                throw new IOException("Cannot save the frame capture.");
+        }
+    }
+    if (captured == 0)
+        throw new InvalidOperationException("No window to capture.");
+    NSApplication.SharedApplication.Terminate(null);
+});
+if (mode == "window")
+    NextApplication.Run(new WindowGroup<MacShellProbe>(() => new MacShellProbe(mode)).DefaultSize(1120, 680));
+else
+    NextApplication.Run(() => new MacShellProbe(mode));
+
+sealed class MacShellProbe(string mode) : Component
+{
+    protected override Element Body()
+    {
+        if (mode == "window")
+            return new VStack("features")
+            {
+                Spacing = 20,
+                Children = [
+                    new Text("size") { Value = "WindowGroup defaultSize 1120 x 680" },
+                    new Button("help") { Title = "Help target" }.Help("API: local | version 1"),
+                    new HStack("symbols")
+                    {
+                        Children = [
+                            new Symbol("original") { Name = "arrow.left.square", Size = 48 },
+                            new Symbol("mirrored") { Name = "arrow.left.square", Size = 48 }.ScaleEffect(x: -1),
+                            new Symbol("anchor") { Name = "arrow.left.square", Size = 48 }
+                                .ScaleEffect(x: -0.75, y: 1.25, anchor: UnitPoint.TopLeading)
+                        ]
+                    }
+                ]
+            };
+        Element[] rows = [.. Enumerable.Range(0, 30).Select(i => (Element)
+            new Button($"row-{i}")
+            {
+                Children = [new HStack($"label-{i}")
+                {
+                    Spacing = 8,
+                    Children = [
+                        new Symbol($"symbol-{i}") { Name = "circle", Size = 18 },
+                        new Text($"title-{i}") { Value = $"Row {i:00}" }, new Spacer($"space-{i}")
+                    ]
+                }]
+            }.Frame(width: 180, height: 28))];
+        Element sidebar = mode == "list"
+            ? new List("list") { Children = rows }.ListStyle(ListStyle.Sidebar)
+            : new Scroll("scroll")
+            {
+                Padding = 0, Spacing = 0,
+                Children = [new VStack("rows") { Spacing = 0, Children = rows }]
+            };
+        return new SplitView("split")
+        {
+            ColumnVisibility = "all", SidebarToggleHidden = true,
+            SidebarMinWidth = 260, SidebarIdealWidth = 260, SidebarMaxWidth = 260,
+            Children = [
+                new VStack("sidebar")
+                {
+                    Spacing = 0,
+                    Children = [sidebar, new Divider("divider"), new Button("footer") { Title = "Footer" }]
+                },
+                new NavigationStack("detail") { Children = [new Text("detail-text") { Value = "Detail" }] }
+            ]
+        }.Frame(minWidth: 600, minHeight: 200).ButtonStyle(PrimitiveButtonStyle.Plain);
+    }
+}

@@ -44,6 +44,13 @@ public struct NextModifierChain<Model: NXTModifiable>: View {
 
 // MARK: Spec parsers. The C# value types (ModifierValues.cs) write these strings.
 
+func nextModUnitPoint(_ spec: String) -> UnitPoint {
+    let values = spec.split(separator: ",", omittingEmptySubsequences: false)
+    guard values.count == 2, let x = Double(values[0]), let y = Double(values[1]),
+          x.isFinite, y.isFinite else { preconditionFailure("Invalid unit point spec") }
+    return UnitPoint(x: x, y: y)
+}
+
 func nextModAnimation(_ spec: String) -> Animation {
     let segments = spec.split(separator: ";").map { $0.split(separator: ":").map(String.init) }
     guard let head = segments.first, let kind = head.first else { preconditionFailure("Empty animation spec") }

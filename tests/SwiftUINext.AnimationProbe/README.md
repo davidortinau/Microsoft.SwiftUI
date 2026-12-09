@@ -36,6 +36,12 @@ python3 tests/SwiftUINext.AnimationProbe/measure-gradient.py "$OUT/screenshots"
 python3 tests/SwiftUINext.AnimationProbe/measure-api.py "$OUT/screenshots"
 ```
 
+The full command runs 16 tests. It currently exits 65 with one expected failure:
+`KeyboardAccessibilityTests/testTrailingButtonNameStateAndAction`. Keep this
+test enabled. To run the other 15 tests separately, add
+`-skip-testing:AnimationTests/KeyboardAccessibilityTests` and use a different
+result bundle path. That passing subset does not establish keyboard AX parity.
+
 In one main-thread callback, the app changes the offset and sets the animation
 value from 2 to 3 to 2. Both apps must jump, not animate. The C# values are distinct
 immutable objects with the same hash. A forced collection also checks that the

@@ -5204,6 +5204,41 @@
         }
       ],
       "body": "content.buttonStyle(NextButtonStyle(bodies: bodies))"
+    },
+    {
+      "name": "help",
+      "swift": "help(_ text: Text)",
+      "doc": "Sets the accessibility hint and the macOS tooltip. The supplied text is not localized again.",
+      "arguments": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "body": "content.help(Text(verbatim: text))"
+    },
+    {
+      "name": "scaleEffect",
+      "swift": "scaleEffect(x: CGFloat = 1, y: CGFloat = 1, anchor: UnitPoint = .center)",
+      "doc": "Scales rendered content without changing layout size. Negative x mirrors horizontally. A null anchor uses SwiftUI's center.",
+      "arguments": [
+        {
+          "name": "x",
+          "type": "double",
+          "default": 1.0
+        },
+        {
+          "name": "y",
+          "type": "double",
+          "default": 1.0
+        },
+        {
+          "name": "anchor",
+          "type": "UnitPoint?",
+          "default": null
+        }
+      ],
+      "body": "content.scaleEffect(x: x, y: y, anchor: anchor ?? .center)"
     }
   ]
 }

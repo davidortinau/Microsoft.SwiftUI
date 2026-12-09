@@ -4972,6 +4972,10 @@ public final class NXTFactory: NSObject {
     public static func modEnvironmentReader(action: @escaping (String) -> Void) -> NXTModifier { NXTModEnvironmentReader(action: action) }
     @objc(modButtonStyleBodiesWithBodies:)
     public static func modButtonStyleBodies(bodies: [NXTNode]) -> NXTModifier { NXTModButtonStyleBodies(bodies: bodies) }
+    @objc(modHelpWithText:)
+    public static func modHelp(text: String) -> NXTModifier { NXTModHelp(text: text) }
+    @objc(modScaleEffectWithX:y:anchor:)
+    public static func modScaleEffect(x: Double, y: Double, anchor: String) -> NXTModifier { NXTModScaleEffect(x: x, y: y, anchor: anchor) }
 }
 
 @MainActor
@@ -6456,5 +6460,37 @@ final class NXTModButtonStyleBodies: NXTModifier {
     override func apply(_ content: AnyView) -> AnyView {
         let bodies = self.bodies
         return AnyView(content.buttonStyle(NextButtonStyle(bodies: bodies)))
+    }
+}
+
+final class NXTModHelp: NXTModifier {
+    let text: String
+    init(text: String) {
+        self.text = text
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let text = self.text
+        return AnyView(content.help(Text(verbatim: text)))
+    }
+}
+
+final class NXTModScaleEffect: NXTModifier {
+    let x: Double
+    let y: Double
+    let anchor: String
+    init(x: Double, y: Double, anchor: String) {
+        self.x = x
+        self.y = y
+        self.anchor = anchor
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let x = self.x
+        let y = self.y
+        let anchor: UnitPoint? = self.anchor.isEmpty ? nil : nextModUnitPoint(self.anchor)
+        return AnyView(content.scaleEffect(x: x, y: y, anchor: anchor ?? .center))
     }
 }

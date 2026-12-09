@@ -71,6 +71,10 @@ public readonly record struct ProposedViewSize(double? Width, double? Height)
 /// <summary>SwiftUI <c>UnitPoint</c>: a point in a view, as fractions of its width and height.</summary>
 public readonly record struct UnitPoint(double X, double Y)
 {
+    internal string Spec => double.IsFinite(X) && double.IsFinite(Y)
+        ? FormattableString.Invariant($"{X},{Y}")
+        : throw new ArgumentOutOfRangeException(nameof(UnitPoint), "Anchor coordinates must be finite.");
+
     /// <summary>SwiftUI <c>.topLeading</c> (0, 0).</summary>
     public static UnitPoint TopLeading => new(0, 0);
     /// <summary>SwiftUI <c>.top</c> (0.5, 0).</summary>

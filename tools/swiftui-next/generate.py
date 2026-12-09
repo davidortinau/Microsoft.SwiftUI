@@ -540,6 +540,9 @@ def binding_source(views, records, modifiers=None, module=None):
         "{",
         '    [Static, Export("runWithRoot:scenePhaseChanged:")]',
         "    void Run(NXTNode root, [NullAllowed] Action<string> scenePhaseChanged);",
+        "",
+        '    [Static, Export("runWithRoot:scenePhaseChanged:defaultWidth:defaultHeight:")]',
+        "    void Run(NXTNode root, [NullAllowed] Action<string> scenePhaseChanged, double defaultWidth, double defaultHeight);",
         "}",
         "",
     ]
@@ -847,6 +850,7 @@ SPEC_TYPES = {
     # AttributedString.LineHeight is iOS 26+; the modifier body parses the spec behind #available.
     "LineHeight": ("String", "String"),
     "EdgeInsets": ("EdgeInsets", "nextModEdgeInsets"),
+    "UnitPoint": ("UnitPoint", "nextModUnitPoint"),
 }
 # "action" is a C# System.Action. The native closure calls the action of the current element, so a new
 # lambda on each render is the same modifier (see ModifierTarget in ModifierValues.cs).
