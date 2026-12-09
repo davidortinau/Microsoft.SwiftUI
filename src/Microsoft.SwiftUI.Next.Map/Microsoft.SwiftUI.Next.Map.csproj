@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../TrimAotWarnings.props" />
+  <PropertyGroup>
+    <TargetFrameworks>net11.0-ios;net11.0-macos</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsBindingProject>true</IsBindingProject>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- CS0436: both binding assemblies generate internal Messaging/Trampolines types, and the core
+         internals are visible here. The local generated type is the correct one. -->
+    <NoWarn>$(NoWarn);CS1591;CS0436</NoWarn>
+    <!-- The assembly and namespaces stay Microsoft.SwiftUI.Next.Map (InternalsVisibleTo uses the assembly name). -->
+    <PackageId>Microsoft.SwiftUI.Map</PackageId>
+    <Version Condition="'$(Version)' == ''">0.2.0-preview.1</Version>
+    <Authors>David Ortinau</Authors>
+    <Copyright>Copyright (c) 2026 David Ortinau</Copyright>
+    <PackageTags>SwiftUI;MapKit;iOS;macOS</PackageTags>
+    <PackageProjectUrl>https://github.com/davidortinau/Microsoft.SwiftUI</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/davidortinau/Microsoft.SwiftUI</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>Preview: SwiftUI MapKit Map views for the Microsoft.SwiftUI package. Needs the same Microsoft.SwiftUI version. Not for production use.</Description>
+    <SupportedOSPlatformVersion Condition="'$(TargetFramework)' == 'net11.0-ios'">18.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="'$(TargetFramework)' == 'net11.0-macos'">15.0</SupportedOSPlatformVersion>
+    <NextMapNativeFramework Condition="'$(NextMapNativeFramework)' == ''">$(MSBuildProjectDirectory)/../../.build/swiftui-next/MicrosoftSwiftUINextMap.xcframework</NextMapNativeFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ObjcBindingApiDefinition Include="Native/ApiDefinition.g.cs" />
+    <NativeReference Include="$(NextMapNativeFramework)">
+      <Kind>Framework</Kind>
+      <Frameworks>SwiftUI MapKit</Frameworks>
+    </NativeReference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The module uses internal core APIs, so the package pins the exact core version. -->
+    <ProjectReference Include="../Microsoft.SwiftUI.Next/Microsoft.SwiftUI.Next.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <Target Name="RequireNextMapNativeFramework" BeforeTargets="PrepareForBuild"
+          Condition="!Exists('$(NextMapNativeFramework)/Info.plist')">
+    <Error Text="Build the native Map framework first: bash scripts/build-next-map.sh" />
+  </Target>
+  <ItemGroup>
+    <NextRequiredSlice Include="ios-arm64;ios-arm64-simulator;macos-arm64_x86_64" />
+  </ItemGroup>
+  <Target Name="RequireNextMapAllSlices" BeforeTargets="GenerateNuspec">
+    <Error Condition="!Exists('$(NextMapNativeFramework)/%(NextRequiredSlice.Identity)/MicrosoftSwiftUINextMap.framework')"
+           Text="The package needs the %(NextRequiredSlice.Identity) slice in $(NextMapNativeFramework). Use bash scripts/pack-next.sh." />
+  </Target>
+  <!-- NuGet writes a ProjectReference as ">= version". Pin the core to the exact version. -->
+  <Target Name="PinNextCoreVersion" AfterTargets="_GetProjectReferenceVersions">
+    <ItemGroup>
+      <_NextCoreReference Include="@(_ProjectReferencesWithVersions)" Condition="'%(Filename)' == 'Microsoft.SwiftUI.Next'" />
+      <_ProjectReferencesWithVersions Remove="@(_NextCoreReference)" />
+      <_ProjectReferencesWithVersions Include="@(_NextCoreReference)" ProjectVersion="[%(_NextCoreReference.ProjectVersion)]" />
+    </ItemGroup>
+  </Target>
+</Project>

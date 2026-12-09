@@ -1,0 +1,22 @@
+name: AnimationTests
+options:
+  bundleIdPrefix: com.next.gaps
+  deploymentTarget:
+    iOS: "18.0"
+targets:
+  AnimationTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [AnimationTests.swift, DatePickerTests.swift, ToolbarTests.swift, ButtonRoleTests.swift, EditorTests.swift, GradientTests.swift, RuntimeApiTests.swift, KeyboardAccessibilityTests.swift, HitTestingTests.swift]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  AnimationTests:
+    build:
+      targets:
+        AnimationTests: [test]
+    test:
+      targets: [AnimationTests]

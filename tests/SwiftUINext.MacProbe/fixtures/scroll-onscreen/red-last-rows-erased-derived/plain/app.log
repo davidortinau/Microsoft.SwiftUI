@@ -1,0 +1,4 @@
+WINDOW 9503
+RESIZED 1280.0 420.0
+SCROLLED document=585.0 clip=403.0 from=-42.0 y=182.0 clipTop=0.0 clipBottom=403.0 windowHeight=420.0
+CAPTURE /original-run/sidebar-short/plain/plain-sidebar-short-0.png bounds=(0.0, 0.0, 1280.0, 420.0) key=false occlusion=NSWindowOcclusionState(rawValue: 8192) toolbar=nil topInset=32.0

@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net11.0-ios;net11.0-macos</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationId>com.microsoft.swiftuinext.quizsettings.sample</ApplicationId>
+    <ApplicationTitle>Quiz Settings</ApplicationTitle>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-ios'">
+    <SupportedOSPlatformVersion>18.0</SupportedOSPlatformVersion>
+    <AppBundleManifest>Platforms/iOS/Info.plist</AppBundleManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-macos'">
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <AppBundleManifest>Platforms/macOS/Info.plist</AppBundleManifest>
+  </PropertyGroup>
+  <!-- G8a: without a RID, a macOS Release build is universal. The SDK signs only the merged app; the
+       inner osx-arm64/osx-x64 apps are unsigned intermediates (Xamarin.Shared.Sdk.targets: the inner
+       multi-RID build has no Codesign step), and the OS kills them with SIGKILL (cs_invalid_page).
+       A single-RID build runs Codesign, so bin/<Configuration>/net11.0-macos/<rid> is a signed app
+       in Debug and Release. The default RID is the host .NET SDK RID (NETCoreSdkRuntimeIdentifier,
+       osx-arm64 on Apple silicon, osx-x64 on Intel), so the app runs on the build host. For a universal build, set RuntimeIdentifiers in this file (a global
+       -p:RuntimeIdentifiers also reaches the referenced iOS projects and fails with NETSDK1083).
+       After a RID change, delete obj/ too: stale codesign stamps in obj/ make the SDK skip the dylibs. -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-macos' And '$(RuntimeIdentifier)' == '' And '$(RuntimeIdentifiers)' == ''">
+    <RuntimeIdentifier Condition="'$(NETCoreSdkRuntimeIdentifier)' == 'osx-x64'">osx-x64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">osx-arm64</RuntimeIdentifier>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Platforms/**" />
+    <Compile Remove="Platforms/macOS/**" Condition="'$(TargetFramework)' != 'net11.0-macos'" />
+    <EmbeddedResource Include="Resources/sample-photo.jpg" LogicalName="sample-photo.jpg" />
+    <!-- OFL fonts from SentenceStudio (see Resources/Fonts/Licenses and font-provenance.json). -->
+    <BundleResource Include="Resources/Fonts/*.ttf" LogicalName="Fonts/%(Filename)%(Extension)" Condition="'$(TargetFramework)' == 'net11.0-ios'" />
+    <ProjectReference Include="../../src/Microsoft.SwiftUI.Next/Microsoft.SwiftUI.Next.csproj" />
+    <ProjectReference Include="../../src/Microsoft.SwiftUI.Next.Map/Microsoft.SwiftUI.Next.Map.csproj" />
+  </ItemGroup>
+  <!-- G8b: the sample Swift extension (bash scripts/build-next-sample-extension.sh). The app links it
+       as a separate framework; it registers its kinds at run time (-NextScreen p42). -->
+  <PropertyGroup>
+    <NextSampleExtension>$(MSBuildProjectDirectory)/../../.build/swiftui-next/NextSampleExtension.xcframework</NextSampleExtension>
+  </PropertyGroup>
+  <ItemGroup Condition="('$(TargetFramework)' == 'net11.0-ios' Or '$(TargetFramework)' == 'net11.0-macos') And Exists('$(NextSampleExtension)/Info.plist')">
+    <NativeReference Include="$(NextSampleExtension)">
+      <Kind>Framework</Kind>
+      <Frameworks>SwiftUI</Frameworks>
+    </NativeReference>
+  </ItemGroup>
+</Project>

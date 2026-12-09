@@ -1,0 +1,24 @@
+<Project>
+  <PropertyGroup>
+    <BaristaNotesSource Condition="'$(BaristaNotesSource)' == ''">$(BARISTA_NOTES_SOURCE)</BaristaNotesSource>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <AssemblyName>BaristaNotes.Core</AssemblyName>
+    <RootNamespace>BaristaNotes.Core</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(BaristaNotesSource)/src/BaristaNotes.Core/BaristaNotes.Core.csproj" />
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(BaristaNotesSource)/src/BaristaNotes.Core/**/*.cs"
+             Exclude="$(BaristaNotesSource)/src/BaristaNotes.Core/obj/**/*;$(BaristaNotesSource)/src/BaristaNotes.Core/bin/**/*" />
+    <EmbeddedResource Remove="Data/origin-countries.json;Data/origin-country-codes.json;Data/native-origin-countries.json" />
+    <EmbeddedResource Include="$(BaristaNotesSource)/src/BaristaNotes.Core/Data/origin-countries.json"
+                      LogicalName="BaristaNotes.Core.origin-countries.json" />
+    <EmbeddedResource Include="$(BaristaNotesSource)/src/BaristaNotes.Core/Data/origin-country-codes.json"
+                      LogicalName="BaristaNotes.Core.origin-country-codes.json" />
+    <EmbeddedResource Include="$(BaristaNotesSource)/src/BaristaNotes.Core/Data/native-origin-countries.json"
+                      LogicalName="BaristaNotes.OriginCountries.json" />
+  </ItemGroup>
+</Project>

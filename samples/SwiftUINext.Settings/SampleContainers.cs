@@ -1,0 +1,443 @@
+using CoreFoundation;
+using CoreGraphics;
+using Microsoft.SwiftUI.Next;
+using Microsoft.SwiftUI.Next.Elements;
+
+namespace SwiftUINext.Settings;
+
+/// <summary>
+/// App-owned containers written with 1:1 SwiftUI views and modifiers (copied from SentenceStudio
+/// src/SentenceStudio.Native.iOS/Next/AppContainers.cs at b07159d7), so the samples do not
+/// need container kinds that SwiftUI does not have. Each one keeps the init props of the runtime
+/// element it replaces and converts to an Element.
+/// </summary>
+internal abstract class SampleContainer(string key)
+{
+    internal string Key { get; } = key;
+
+    internal abstract Element Build();
+
+    public static implicit operator Element(SampleContainer container) => container.Build();
+}
+
+/// <summary>
+/// A circle of the diameter, filled and stroked inside its edge, with its children centred on it:
+/// SwiftUI ZStack(children).frame(d, d).background(Circle().fill).overlay(Circle().strokeBorder).
+/// </summary>
+internal sealed class SampleCircle(string key) : SampleContainer(key)
+{
+    public double Diameter { get; init; } = 20;
+    public string FillLight { get; init; } = string.Empty;
+    public string FillDark { get; init; } = string.Empty;
+    public string BorderLight { get; init; } = string.Empty;
+    public string BorderDark { get; init; } = string.Empty;
+    public double BorderWidth { get; init; }
+    public string AccessibilityText { get; init; } = string.Empty;
+    public bool AccessibilityHidden { get; init; }
+    public Element[] Children { get; init; } = [];
+
+    internal override Element Build()
+    {
+        Element e = new VStack(Key)
+        {
+            Alignment = HorizontalAlignment.Center,
+            Spacing = 0,
+            AccessibilityText = AccessibilityText,
+            AccessibilityHidden = AccessibilityHidden,
+            Children = Children,
+        };
+        e = e.Frame(width: Diameter, height: Diameter)
+            .Background(Shape.Circle.Fill(SamplePalette.Resolve(FillLight, FillDark) ?? Color.Clear));
+        if (BorderWidth > 0 && SamplePalette.Resolve(BorderLight, BorderDark) is { } border)
+            e = e.Overlay(Shape.Circle.StrokeBorder(border, lineWidth: BorderWidth));
+        if (Children.Length > 0)
+            return e.AccessibilityElement(AccessibilityChildBehavior.Contain).AccessibilityIdentifier(Key);
+        // An empty .contain container is dropped by SwiftUI, so a childless circle is one element.
+        if (AccessibilityHidden)
+            return e.AccessibilityIdentifier(Key);
+        e = e.AccessibilityElement(AccessibilityChildBehavior.Ignore);
+        if (AccessibilityText.Length > 0)
+            e = e.AccessibilityLabel(AccessibilityText);
+        return e.AccessibilityIdentifier(Key);
+    }
+}
+
+/// <summary>
+/// The children in a row (top aligned) when their ideal widths fit the offered width, else in a
+/// column (leading aligned): SwiftUI ViewThatFits(in: .horizontal) { HStack; VStack }.
+/// </summary>
+internal sealed class SampleFitStack(string key) : SampleContainer(key)
+{
+    public double Spacing { get; init; } = 8;
+    public Element[] Children { get; init; } = [];
+
+    internal override Element Build() =>
+        new CustomLayout(Key) { Layout = new SampleFitLayout(Spacing), Children = Children }
+            .AccessibilityElement(AccessibilityChildBehavior.Contain).AccessibilityIdentifier(Key);
+}
+
+internal sealed record SampleFitLayout(double Spacing) : Layout
+{
+    private static CGSize[] Ideal(LayoutSubviews subviews)
+    {
+        var sizes = new CGSize[subviews.Count];
+        for (var index = 0; index < sizes.Length; index++)
+            sizes[index] = subviews[index].SizeThatFits(new ProposedViewSize(null, null));
+        return sizes;
+    }
+
+    private double RowWidth(CGSize[] sizes) =>
+        sizes.Sum(size => (double)size.Width) + Spacing * Math.Max(sizes.Length - 1, 0);
+
+    private bool FitsRow(ProposedViewSize proposal, CGSize[] sizes) =>
+        proposal.Width is not { } width || RowWidth(sizes) <= width;
+
+    private CGSize[] Column(double? width, LayoutSubviews subviews)
+    {
+        var sizes = new CGSize[subviews.Count];
+        for (var index = 0; index < sizes.Length; index++)
+            sizes[index] = subviews[index].SizeThatFits(new ProposedViewSize(width, null));
+        return sizes;
+    }
+
+    public override CGSize SizeThatFits(ProposedViewSize proposal, LayoutSubviews subviews)
+    {
+        var ideal = Ideal(subviews);
+        if (FitsRow(proposal, ideal))
+            return new CGSize(RowWidth(ideal), ideal.Length == 0 ? 0 : ideal.Max(size => (double)size.Height));
+        var column = Column(proposal.Width, subviews);
+        return new CGSize(column.Max(size => (double)size.Width),
+            column.Sum(size => (double)size.Height) + Spacing * Math.Max(column.Length - 1, 0));
+    }
+
+    public override void PlaceSubviews(CGRect bounds, ProposedViewSize proposal, LayoutSubviews subviews)
+    {
+        var ideal = Ideal(subviews);
+        if (FitsRow(new ProposedViewSize((double)bounds.Width, null), ideal))
+        {
+            var x = (double)bounds.X;
+            for (var index = 0; index < ideal.Length; index++)
+            {
+                subviews[index].Place(new CGPoint(x, bounds.Y), UnitPoint.TopLeading,
+                    new ProposedViewSize(ideal[index].Width, ideal[index].Height));
+                x += (double)ideal[index].Width + Spacing;
+            }
+            return;
+        }
+        var column = Column((double)bounds.Width, subviews);
+        var y = (double)bounds.Y;
+        for (var index = 0; index < column.Length; index++)
+        {
+            subviews[index].Place(new CGPoint(bounds.X, y), UnitPoint.TopLeading,
+                new ProposedViewSize(column[index].Width, column[index].Height));
+            y += (double)column[index].Height + Spacing;
+        }
+    }
+}
+
+/// <summary>
+/// The first child (the page) with the other children pinned under it, full width on the bar colour,
+/// which extends into the bottom safe area. The released app pinned them with safeAreaInset(edge:
+/// .bottom); a VStack gives the same frames at rest.
+/// </summary>
+internal sealed class SampleBottomInset(string key) : SampleContainer(key)
+{
+    public double Spacing { get; init; }
+    public string BackgroundLight { get; init; } = string.Empty;
+    public string BackgroundDark { get; init; } = string.Empty;
+    public string Identifier { get; init; } = string.Empty;
+    public Element[] Children { get; init; } = [];
+
+    internal override Element Build()
+    {
+        Element bar = new VStack(Key + ".bar") { Spacing = 0, Children = Children.Length > 1 ? Children[1..] : [] };
+        bar = bar.Frame(maxWidth: double.PositiveInfinity)
+            .Background(SamplePalette.Resolve(BackgroundLight, BackgroundDark) ?? Color.Clear)
+            .AccessibilityElement(AccessibilityChildBehavior.Contain).AccessibilityIdentifier(Key);
+        Element content = Children.Length > 0 ? Children[0] : new Spacer(Key + ".empty");
+        Element stack = new VStack(Key + ".stack") { Spacing = Spacing, Children = [content, bar] };
+        return Identifier.Length > 0
+            ? stack.AccessibilityElement(AccessibilityChildBehavior.Contain).AccessibilityIdentifier(Identifier)
+            : stack;
+    }
+}
+
+/// <summary>
+/// The released app's message toast: the page with a banner over its top (the banner moves the page
+/// down, as safeAreaInset(edge: .top)). The banner closes after Duration ("timeout"), on its close
+/// button ("tap") or, when MessageTappable, on a tap on the message ("tapped", source OpenNoticesFromToast).
+/// Without a CloseLabel there is no close button: the whole banner is one button that closes it ("tap"),
+/// as the released NextToastBanner. The timeout runs outside a runtime event, so Dismissed must change
+/// the state with SetState.
+/// </summary>
+internal sealed class SampleToast(string key) : SampleContainer(key)
+{
+    // The toast id each toast key has a timer for, so a render does not start a second timer.
+    private static readonly Dictionary<string, long> Timers = [];
+
+    public long ToastId { get; init; }
+    public bool MessageTappable { get; init; }
+    public string Message { get; init; } = string.Empty;
+    public string Symbol { get; init; } = string.Empty;
+    public bool IsPresented { get; init; }
+    public double Duration { get; init; } = 3;
+    public string BackgroundLight { get; init; } = string.Empty;
+    public string BackgroundDark { get; init; } = string.Empty;
+    public string ForegroundLight { get; init; } = string.Empty;
+    public string ForegroundDark { get; init; } = string.Empty;
+    public string KindLabel { get; init; } = string.Empty;
+    public string CloseLabel { get; init; } = string.Empty;
+    public string CloseIdentifier { get; init; } = string.Empty;
+    public string Identifier { get; init; } = string.Empty;
+    public double CornerRadius { get; init; }
+    public double HorizontalPadding { get; init; }
+    public Action<string>? Dismissed { get; init; }
+    public Element[] Children { get; init; } = [];
+
+    internal override Element Build()
+    {
+        var spoken = KindLabel.Length == 0 ? Message : KindLabel + ": " + Message;
+        if (IsPresented)
+            Schedule();
+        var slot = new VStack(Key + ".slot")
+        {
+            Spacing = 0,
+            Announcement = IsPresented ? spoken : string.Empty,
+            AnnouncementRequest = IsPresented ? ToastId : 0,
+            Children = IsPresented ? [Banner(spoken)] : [],
+        };
+        Element page = Children.Length == 1 ? Children[0] : new VStack(Key + ".page") { Spacing = 0, Children = Children };
+        Element stack = new VStack(Key) { Spacing = 0, Children = [slot, page] };
+        return stack.Frame(maxWidth: double.PositiveInfinity, maxHeight: double.PositiveInfinity);
+    }
+
+    private void Schedule()
+    {
+        if (Duration <= 0 || (Timers.TryGetValue(Key, out var scheduled) && scheduled == ToastId))
+            return;
+        Timers[Key] = ToastId;
+        var id = ToastId;
+        var key = Key;
+        var dismissed = Dismissed;
+        DispatchQueue.MainQueue.DispatchAfter(new DispatchTime(DispatchTime.Now, TimeSpan.FromSeconds(Duration)), () =>
+        {
+            if (!Timers.TryGetValue(key, out var current) || current != id)
+                return;
+            Timers.Remove(key);
+            dismissed?.Invoke("timeout");
+        });
+    }
+
+    private Element Banner(string spoken)
+    {
+        var ink = SamplePalette.Resolve(ForegroundLight, ForegroundDark) ?? Color.White;
+        var fill = SamplePalette.Resolve(BackgroundLight, BackgroundDark) ?? Color.Black;
+        var shape = CornerRadius < 0 ? Shape.Capsule : Shape.RoundedRectangle(CornerRadius);
+        var dismissed = Dismissed;
+        var messageParts = new List<Element>();
+        if (Symbol.Length > 0)
+            messageParts.Add(new Symbol(Key + ".symbol")
+            {
+                Name = Symbol,
+                AccessibilityText = KindLabel,
+                AccessibilityHidden = KindLabel.Length == 0,
+            });
+        Element text = new Text(Key + ".message") { Value = Message }
+            .MultilineTextAlignment(TextAlignment.Leading);
+        if (CloseLabel.Length > 0)
+            text = text.Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading);
+        messageParts.Add(text);
+        Element message = new HStack(Key + ".content") { Spacing = 8, Children = [.. messageParts] };
+        message = message.AccessibilityElement(AccessibilityChildBehavior.Combine);
+        if (CloseLabel.Length == 0)
+            return TappableBanner(message, ink, fill, shape, dismissed, spoken);
+        if (MessageTappable)
+            message = message.ContentShape(Shape.Rectangle).OnTapGesture(() => Close(dismissed, "tapped"));
+        Element close = new Button(CloseIdentifier.Length > 0 ? CloseIdentifier : Key + ".dismiss")
+        {
+            AccessibilityText = CloseLabel,
+            Action = () => Close(dismissed, "tap"),
+            Children = [new Symbol(Key + ".close.symbol") { Name = "xmark" }],
+        };
+        close = close.ButtonStyle(PrimitiveButtonStyle.Plain)
+            .AccessibilityIdentifier(CloseIdentifier.Length > 0 ? CloseIdentifier : Key + ".dismiss");
+        Element banner = new HStack(Key + ".banner") { Spacing = 8, Children = [message, close] };
+        return banner.ForegroundStyle(ink)
+            .Padding(new EdgeInsets(12, 16, 12, 16))
+            .Background(shape.Fill(fill).Shadow(12, Color.Black.Opacity(0.18), 0, 4))
+            .Padding(new EdgeInsets(8, HorizontalPadding, 8, HorizontalPadding))
+            .AccessibilityElement(AccessibilityChildBehavior.Contain)
+            .AccessibilityLabel(spoken)
+            .AccessibilityIdentifier(Identifier.Length > 0 ? Identifier : Key + ".toast");
+    }
+
+    private Element TappableBanner(Element message, Color ink, Color fill, Shape shape, Action<string>? dismissed, string spoken)
+    {
+        var id = Identifier.Length > 0 ? Identifier : Key + ".toast";
+        Element surface = new HStack(Key + ".banner") { Spacing = 8, Children = [message] };
+        surface = surface.ForegroundStyle(ink)
+            .Padding(new EdgeInsets(12, 16, 12, 16))
+            .Background(shape.Fill(fill).Shadow(12, Color.Black.Opacity(0.18), 0, 4));
+        Element button = new Button(id) { Action = () => Close(dismissed, "tap"), Children = [surface] };
+        return button.ButtonStyle(PrimitiveButtonStyle.Plain)
+            .AccessibilityLabel(spoken)
+            .AccessibilityIdentifier(id)
+            .Padding(new EdgeInsets(8, HorizontalPadding, 8, HorizontalPadding));
+    }
+
+    private void Close(Action<string>? dismissed, string reason)
+    {
+        if (Timers.TryGetValue(Key, out var current) && current == ToastId)
+            Timers.Remove(Key);
+        dismissed?.Invoke(reason);
+    }
+}
+
+/// <summary>
+/// The app under a scrim with a spinner, the status and an optional Cancel while IsPresented. The
+/// released app drew the scrim in a ZStack; a layout that gives every child the full bounds is the
+/// same, and the scrim takes the taps so the content under it gets none.
+/// </summary>
+internal sealed class SampleBlockingOverlay(string key) : SampleContainer(key)
+{
+    public bool IsPresented { get; init; }
+    public string Status { get; init; } = string.Empty;
+    public string CancelTitle { get; init; } = string.Empty;
+    public string CancelIdentifier { get; init; } = string.Empty;
+    public double ScrimOpacity { get; init; } = 0.6;
+    public Action<string>? Cancelled { get; init; }
+    public Element[] Children { get; init; } = [];
+
+    internal override Element Build()
+    {
+        var content = new Group(Key + ".content") { AccessibilityHidden = IsPresented, Children = Children };
+        Element[] children = IsPresented ? [content, Card()] : [content];
+        return new CustomLayout(Key + ".layers") { Layout = SampleOverlayLayout.Instance, Children = children };
+    }
+
+    private Element Card()
+    {
+        var items = new List<Element>
+        {
+            new Progress(Key + ".spinner") { TintLight = "#FFFFFF", TintDark = "#FFFFFF" }
+                .AccessibilityLabel(Status)
+                .AccessibilityIdentifier(Key + ".spinner"),
+        };
+        if (Status.Length > 0)
+            items.Add(new Text(Key + ".status") { Value = Status }
+                .ForegroundStyle(Color.White)
+                .MultilineTextAlignment(TextAlignment.Center)
+                .AccessibilityIdentifier(Key + ".status"));
+        if (CancelTitle.Length > 0)
+        {
+            var cancelled = Cancelled;
+            var id = CancelIdentifier.Length > 0 ? CancelIdentifier : Key + ".cancel";
+            items.Add(new Button(id) { Title = CancelTitle, Action = () => cancelled?.Invoke("cancel") }
+                .ButtonStyle(PrimitiveButtonStyle.Bordered)
+                .Tint(Color.White)
+                .AccessibilityIdentifier(id));
+        }
+        Element card = new VStack(Key) { Alignment = HorizontalAlignment.Center, Spacing = 12, Children = [.. items] };
+        card = card.Padding(new EdgeInsets(24, 24, 24, 24))
+            .AccessibilityElement(AccessibilityChildBehavior.Contain)
+            .AccessibilityIdentifier(Key);
+        Element scrim = new VStack(Key + ".scrim") { Spacing = 0, Children = [card] };
+        return scrim.Frame(maxWidth: double.PositiveInfinity, maxHeight: double.PositiveInfinity)
+            .Background(Color.Black.Opacity(Math.Clamp(ScrimOpacity, 0, 1)))
+            .ContentShape(Shape.Rectangle)
+            .OnTapGesture(() => { });
+    }
+}
+
+/// <summary>Every child at the full bounds, later children over earlier ones (a SwiftUI ZStack that fills).</summary>
+internal sealed record SampleOverlayLayout : Layout
+{
+    internal static readonly SampleOverlayLayout Instance = new();
+
+    public override CGSize SizeThatFits(ProposedViewSize proposal, LayoutSubviews subviews)
+    {
+        if (proposal.Width is { } width && proposal.Height is { } height)
+            return new CGSize(width, height);
+        return subviews.Count == 0 ? CGSize.Empty : subviews[0].SizeThatFits(proposal);
+    }
+
+    public override void PlaceSubviews(CGRect bounds, ProposedViewSize proposal, LayoutSubviews subviews)
+    {
+        for (var index = 0; index < subviews.Count; index++)
+            subviews[index].Place(new CGPoint(bounds.X, bounds.Y), UnitPoint.TopLeading,
+                new ProposedViewSize(bounds.Width, bounds.Height));
+    }
+}
+
+/// <summary>
+/// The shadowing waveform: one rounded bar per height, played bars in the played colour, and a tap
+/// on a bar seeks to its middle. The released app took the tap location; SwiftUI Next has no tap
+/// location, so a bar is the seek target. VoiceOver reads the label and the value, and swipe up or down
+/// seeks by Step (accessibilityValue and accessibilityAdjustableAction, as the released app).
+/// </summary>
+internal sealed class SampleWaveform(string key) : SampleContainer(key)
+{
+    public double[] Bars { get; init; } = [];
+    public double Position { get; init; }
+    public string PlayedLight { get; init; } = string.Empty;
+    public string PlayedDark { get; init; } = string.Empty;
+    public string UnplayedLight { get; init; } = string.Empty;
+    public string UnplayedDark { get; init; } = string.Empty;
+    public double Height { get; init; } = 60;
+    public double Spacing { get; init; } = 2;
+    public double BarRadius { get; init; } = 1;
+    public double MinimumBar { get; init; } = 0.04;
+    public double Step { get; init; } = 0.1;
+    public string Label { get; init; } = string.Empty;
+    public string ValueText { get; init; } = string.Empty;
+    public Action<double>? Seeked { get; init; }
+
+    internal override Element Build()
+    {
+        var played = SamplePalette.Resolve(PlayedLight, PlayedDark) ?? Color.AccentColor;
+        var unplayed = SamplePalette.Resolve(UnplayedLight, UnplayedDark) ?? Color.Secondary;
+        var count = Bars.Length;
+        var seeked = Seeked;
+        var position = Position;
+        var step = Step;
+        var bars = new Element[count];
+        for (var index = 0; index < count; index++)
+        {
+            var fraction = (index + 0.5) / count;
+            var color = (double)index / count <= Position ? played : unplayed;
+            Element bar = new VStack($"{Key}.bar.{index}") { Spacing = 0 };
+            bars[index] = bar
+                .Frame(maxWidth: double.PositiveInfinity, minHeight: Math.Max(MinimumBar, Bars[index]) * Height,
+                    maxHeight: Math.Max(MinimumBar, Bars[index]) * Height)
+                .Background(Shape.RoundedRectangle(BarRadius).Fill(color))
+                .Frame(maxWidth: double.PositiveInfinity, maxHeight: double.PositiveInfinity)
+                .ContentShape(Shape.Rectangle)
+                .OnTapGesture(() => seeked?.Invoke(fraction));
+        }
+        var value = ValueText.Length > 0 ? ValueText : $"{Math.Round(Position * 100)} percent";
+        Element row = new HStack(Key + ".bars") { Alignment = VerticalAlignment.Center, Spacing = Spacing, Children = bars };
+        return row.Frame(maxWidth: double.PositiveInfinity, minHeight: Height, maxHeight: Height)
+            .AccessibilityElement(AccessibilityChildBehavior.Ignore)
+            .AccessibilityLabel(Label)
+            .AccessibilityValue(value)
+            .AccessibilityAdjustableAction(direction => seeked?.Invoke(Math.Clamp(
+                direction == AccessibilityAdjustmentDirection.Increment ? position + step : position - step, 0, 1)))
+            .AccessibilityIdentifier(Key);
+    }
+}
+
+/// <summary>Hex colour pairs as SwiftUI Colors (SentenceStudio SamplePalette.Resolve).</summary>
+internal static class SamplePalette
+{
+    /// <summary>A hex value for each scheme. An empty dark value uses the light one; both empty is null.</summary>
+    internal static Color? Resolve(string light, string dark)
+    {
+        if (string.IsNullOrEmpty(light) && string.IsNullOrEmpty(dark))
+            return null;
+        if (string.IsNullOrEmpty(dark))
+            dark = light;
+        if (string.IsNullOrEmpty(light))
+            light = dark;
+        return light == dark ? Color.FromHex(light) : Color.Dynamic(Color.FromHex(light), Color.FromHex(dark));
+    }
+}

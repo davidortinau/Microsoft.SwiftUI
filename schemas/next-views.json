@@ -1,0 +1,4772 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "name": "PickerOption",
+      "properties": [
+        {
+          "name": "value",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "DialogAction",
+      "properties": [
+        {
+          "name": "identifier",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "managedValidator": "ApiValidation.ButtonRole",
+          "default": ""
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "PhotoPick",
+      "managed": true,
+      "properties": [
+        {
+          "name": "bytes",
+          "type": "data",
+          "default": null
+        },
+        {
+          "name": "contentType",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "mimeType",
+          "type": "string",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "ImportedFile",
+      "managed": true,
+      "properties": [
+        {
+          "name": "bytes",
+          "type": "data",
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "contentType",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "mimeType",
+          "type": "string",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "ScriptResult",
+      "managed": true,
+      "properties": [
+        {
+          "name": "request",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchToken",
+      "properties": [
+        {
+          "name": "identifier",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "default": ""
+        }
+      ]
+    }
+  ],
+  "propertyGroups": {
+    "rows": {
+      "protocol": "NextRowsModel",
+      "properties": [
+        {
+          "name": "rowBackgroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "rowBackgroundDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "rowSeparator",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "rowInsetTop",
+          "type": "double",
+          "default": -1.0
+        },
+        {
+          "name": "rowInsetLeading",
+          "type": "double",
+          "default": -1.0
+        },
+        {
+          "name": "rowInsetBottom",
+          "type": "double",
+          "default": -1.0
+        },
+        {
+          "name": "rowInsetTrailing",
+          "type": "double",
+          "default": -1.0
+        }
+      ]
+    },
+    "page": {
+      "protocol": "NextPageModel",
+      "properties": [
+        {
+          "name": "tabBarHidden",
+          "type": "bool",
+          "default": false,
+          "doc": "Hides the tab bar while this page shows. By default it is hidden in every width. See TabBarHiddenOnlyInCompactWidth."
+        },
+        {
+          "name": "tabBarHiddenOnlyInCompactWidth",
+          "type": "bool",
+          "default": false,
+          "doc": "With TabBarHidden: hide the tab bar only in a compact horizontal size class (iPhone, narrow iPad window). In a regular width the tab bar stays. iOS only; no effect without TabBarHidden."
+        },
+        {
+          "name": "navigationBarBackgroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "navigationBarBackgroundDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "navigationBarColorScheme",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tabBarBackgroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tabBarBackgroundDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tabBarColorScheme",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "navigationSubtitle",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "searchEnabled",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "searchText",
+          "type": "string",
+          "default": "",
+          "controlled": true
+        },
+        {
+          "name": "searchPrompt",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "searchTokens",
+          "type": "SearchToken[]",
+          "default": []
+        },
+        {
+          "name": "searchSuggestedTokens",
+          "type": "SearchToken[]",
+          "default": []
+        },
+        {
+          "name": "titleDisplayMode",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "themedTitle",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "searchPlacement",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "searchKeepsToolbar",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "scrollDismissesKeyboard",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "searchChanged",
+          "type": "string"
+        },
+        {
+          "name": "searchTokensChanged",
+          "type": "string"
+        }
+      ]
+    },
+    "common": {
+      "protocol": "NextCommonModel",
+      "modifier": "nextCommon",
+      "allViews": true,
+      "properties": [
+        {
+          "name": "accessibilityText",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "accessibilitySelected",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "accessibilityHidden",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "speechLanguage",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "announcement",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "announcementRequest",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "systemFont",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "layoutPriority",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "fixedWidth",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "rowBackgroundHidden",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "doubleTapEnabled",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "doubleTapActionName",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "hiddenInCompactWidth",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "events": [
+        {
+          "name": "doubleTapped",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "views": [
+    {
+      "name": "Text",
+      "properties": [
+        {
+          "name": "value",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "body": [
+        "Text(verbatim: model.value)",
+        "    .accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "TextField",
+      "properties": [
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "",
+          "controlled": true
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "placeholderColorLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "placeholderColorDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "multiline",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "minHeight",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "focused",
+          "controlledBy": "focusChanged",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "submitBehavior",
+          "type": "string",
+          "default": "",
+          "values": ["", "dismiss"]
+        },
+        {
+          "name": "textAlignment",
+          "type": "string",
+          "default": "leading"
+        },
+        {
+          "name": "lineHeight",
+          "type": "double",
+          "default": 0.0,
+          "doc": "The line height as a multiple of the font size (the source LineHeight), on iOS 26 and macOS 26 and later; earlier systems keep the font's line height. 0 keeps the font's line height."
+        }
+      ],
+      "events": [
+        {
+          "name": "changed",
+          "type": "string"
+        },
+        {
+          "name": "focusChanged",
+          "type": "bool"
+        },
+        {
+          "name": "submitted",
+          "type": "string"
+        }
+      ],
+      "body": [
+        "TextField(text: Binding(",
+        "    get: { model.value },",
+        "    set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }",
+        "), prompt: prompt, axis: model.multiline ? .vertical : .horizontal) {",
+        "    Text(verbatim: model.placeholder)",
+        "}",
+        ".nextControlLineHeight(model.lineHeight)",
+        ".frame(minHeight: model.minHeight > 0 ? model.minHeight : nil, alignment: .topLeading)",
+        ".multilineTextAlignment(nextTextAlignment(model.textAlignment))",
+        ".disabled(!model.isEnabled)",
+        ".nextFocus(model.focused) { model.focused = $0; model.focusChanged?($0) }",
+        ".onSubmit {",
+        "    model.submitted?(model.value)",
+        "    if model.submitBehavior == \"dismiss\" { model.focused = false; nextDismissKeyboard() }",
+        "}",
+        ".accessibilityIdentifier(model.key)"
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.nextPalette) private var palette",
+        "private var prompt: Text? {",
+        "    palette.color(model.placeholderColorLight, model.placeholderColorDark, scheme).map { Text(verbatim: model.placeholder).foregroundStyle($0) }",
+        "}"
+      ]
+    },
+    {
+      "name": "SecureField",
+      "properties": [
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "",
+          "controlled": true
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "revealed",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "contentType",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "focused",
+          "controlledBy": "focusChanged",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "textAlignment",
+          "type": "string",
+          "default": "leading"
+        },
+        {
+          "name": "lineHeight",
+          "type": "double",
+          "default": 0.0,
+          "doc": "The line height as a multiple of the font size (the source LineHeight), on iOS 26 and macOS 26 and later; earlier systems keep the font's line height. 0 keeps the font's line height."
+        }
+      ],
+      "events": [
+        {
+          "name": "changed",
+          "type": "string"
+        },
+        {
+          "name": "focusChanged",
+          "type": "bool"
+        }
+      ],
+      "body": "// One field is in the tree: a TextField while the text is shown, otherwise a SecureField.\nZStack {\n    if model.revealed {\n        TextField(model.placeholder, text: text)\n            .nextPlainInput()\n            .accessibilityIdentifier(model.key)\n            .nextFocus(model.focused, report: report)\n    } else {\n        SecureField(model.placeholder, text: text)\n            .nextContentType(model.contentType)\n            .accessibilityIdentifier(model.key)\n            .nextFocus(model.focused, focusOnAppear: !wasRevealed, report: report)\n    }\n}\n.onChange(of: model.revealed, initial: true) { _, revealed in\n    if revealed { wasRevealed = true }\n}\n.nextControlLineHeight(model.lineHeight)\n.multilineTextAlignment(nextTextAlignment(model.textAlignment))\n.disabled(!model.isEnabled)",
+      "members": [
+        "@State private var wasRevealed = false",
+        "private var text: Binding<String> {",
+        "    Binding(",
+        "        get: { model.value },",
+        "        set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }",
+        "    )",
+        "}",
+        "private func report(_ focused: Bool) {",
+        "    model.focused = focused",
+        "    model.focusChanged?(focused)",
+        "}"
+      ]
+    },
+    {
+      "name": "LabeledContent",
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "children": true,
+      "body": [
+        "LabeledContent {",
+        "    HStack {",
+        "        ForEach(model.children, id: \\.key) { child in",
+        "            nextRender(child)",
+        "        }",
+        "    }",
+        "} label: {",
+        "    Text(verbatim: model.title)",
+        "}"
+      ]
+    },
+    {
+      "name": "VStack",
+      "children": true,
+      "body": [
+        "VStack(alignment: nextEnumHorizontalAlignment(model.alignment), spacing: model.spacing.isNaN ? nil : model.spacing) {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "    }",
+        "}",
+        ".nextIf(!model.identifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.identifier) }"
+      ],
+      "properties": [
+        {
+          "name": "alignment",
+          "type": "string",
+          "enum": "HorizontalAlignment",
+          "default": "center",
+          "doc": "SwiftUI VStack(alignment:). The default is .center, as in SwiftUI."
+        },
+        {
+          "name": "spacing",
+          "type": "double",
+          "nullable": true,
+          "default": null,
+          "doc": "SwiftUI VStack(spacing:) in points. Null (the default) is nil: the SwiftUI default spacing between the children."
+        },
+        {
+          "name": "identifier",
+          "type": "string",
+          "default": "",
+          "doc": "The accessibility identifier of the stack as one container; the children keep their own identifiers. Empty (the default) adds no container, so the tree does not change."
+        }
+      ]
+    },
+    {
+      "name": "Group",
+      "children": true,
+      "doc": "SwiftUI Group: the children with no layout of their own. Modifiers on the group apply to each child, as in SwiftUI.",
+      "body": [
+        "Group {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        NextGroupChild(group: model, child: child)",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "ButtonStyleLabel",
+      "doc": "SwiftUI ButtonStyle.Configuration.label: the label of the button that the style draws. Use it only in a ButtonStyle.MakeBody result; elsewhere it shows nothing.",
+      "body": [
+        "NextButtonStyleLabel()"
+      ]
+    },
+    {
+      "name": "CustomLayout",
+      "children": true,
+      "layout": true,
+      "doc": "A view that sizes and places its children with a C# Layout, as a SwiftUI value of a type that conforms to the Layout protocol does (FlowLayout { ... } in Swift).",
+      "body": [
+        "NextLayoutHost(delegate: model.layout) {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "HStack",
+      "children": true,
+      "properties": [
+        {
+          "name": "alignment",
+          "type": "string",
+          "enum": "VerticalAlignment",
+          "default": "center",
+          "doc": "SwiftUI HStack(alignment:). The default is .center, as in SwiftUI."
+        },
+        {
+          "name": "spacing",
+          "type": "double",
+          "nullable": true,
+          "default": null,
+          "doc": "SwiftUI HStack(spacing:) in points. Null (the default) is nil: the SwiftUI default spacing between the children. A negative value is a negative spacing, as in SwiftUI."
+        },
+        {
+          "name": "identifier",
+          "type": "string",
+          "default": "",
+          "doc": "The accessibility identifier of the stack as one container; the children keep their own identifiers. Empty (the default) adds no container, so the tree does not change."
+        }
+      ],
+      "body": [
+        "HStack(alignment: nextEnumVerticalAlignment(model.alignment), spacing: model.spacing.isNaN ? nil : model.spacing) {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "    }",
+        "}",
+        ".nextIf(!model.identifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.identifier) }"
+      ]
+    },
+    {
+      "name": "NativeView",
+      "doc": "A UIKit or AppKit view that the app makes, shown as SwiftUI shows a UIViewRepresentable or NSViewRepresentable whose make method returns that view. The view sizes as a representable does: it fills the proposed size unless its content hugging priority is required, then it uses its intrinsic content size.",
+      "nativeView": true,
+      "body": [
+        "nextPlatformView(model.platformView)"
+      ]
+    },
+    {
+      "name": "ExtensionView",
+      "doc": "A view kind that a Swift extension registers with NXTExtensionRegistry. Kind selects the registered renderer. Payload is extension-defined data, and the extension sends messages back through the message event. An unregistered kind shows a diagnostic view.",
+      "children": true,
+      "properties": [
+        {
+          "name": "kind",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "payload",
+          "type": "data",
+          "default": null
+        }
+      ],
+      "events": [
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "body": [
+        "NXTExtensionRegistry.render(NXTExtensionContext(model: model))"
+      ]
+    },
+    {
+      "name": "Spacer",
+      "properties": [
+        {
+          "name": "minLength",
+          "type": "double",
+          "default": null,
+          "nullable": true,
+          "doc": "SwiftUI Spacer(minLength:) in points. Null (the default) is nil: the SwiftUI default minimum length."
+        }
+      ],
+      "body": [
+        "Spacer(minLength: model.minLength.isNaN ? nil : model.minLength)"
+      ]
+    },
+    {
+      "name": "Symbol",
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "colorLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "colorDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "size",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "weight",
+          "type": "double",
+          "default": 400.0
+        },
+        {
+          "name": "renderingMode",
+          "type": "string",
+          "default": "",
+          "values": ["", "monochrome", "hierarchical", "multicolor", "palette"]
+        }
+      ],
+      "body": [
+        "Image(systemName: model.name)",
+        "    // An unset value applies no modifier, so the symbol inherits the parent font, foreground style and",
+        "    // rendering mode, as a plain Image(systemName:) does (measured, Parity37 test7Symbol).",
+        "    .nextIf(renderingMode != nil) { $0.symbolRenderingMode(renderingMode) }",
+        "    .nextIf(model.size > 0) { $0.font(.system(size: model.size, weight: nextFontWeight(model.weight))) }",
+        "    .nextForeground(palette.color(model.colorLight, model.colorDark, scheme))"
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.nextPalette) private var palette",
+        "private var renderingMode: SymbolRenderingMode? {",
+        "    switch model.renderingMode {",
+        "    case \"monochrome\": return .monochrome",
+        "    case \"hierarchical\": return .hierarchical",
+        "    case \"multicolor\": return .multicolor",
+        "    case \"palette\": return .palette",
+        "    default: return nil",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "List",
+      "children": true,
+      "body": [
+        "ScrollViewReader { proxy in",
+        "    List {",
+        "        ForEach(model.children, id: \\.key) { child in",
+        "            nextRender(child).nextRow(rowColor, separator: model.rowSeparator, insets: rowInsets, child: child)",
+        "        }",
+        "    }",
+        "    .environment(\\.nextScrollTo, NextScrollAction { id in proxy.scrollTo(id, anchor: .bottom) })",
+        "}",
+        ".accessibilityIdentifier(model.key)",
+        ".nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))",
+        ".environment(\\.nextRowBackground, rowColor)",
+        ".environment(\\.nextRowSeparator, model.rowSeparator)",
+        ".environment(\\.nextRowInsets, rowInsets)",
+        ".nextSectionSpacing(model.sectionSpacing)",
+        ".nextPage(model)"
+      ],
+      "groups": [
+        "rows",
+        "page"
+      ],
+      "properties": [
+        {
+          "name": "backgroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "backgroundDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "sectionSpacing",
+          "type": "double",
+          "default": -1.0
+        }
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.nextPalette) private var palette",
+        "private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) }",
+        "private var rowInsets: EdgeInsets? { nextRowInsets(model) }"
+      ]
+    },
+    {
+      "name": "Button",
+      "doc": "SwiftUI Button. Role also accepts \"close\" and \"confirm\" on iOS/macOS 26 or later.",
+      "children": true,
+      "action": true,
+      "body": [
+        "button",
+        ".accessibilityIdentifier(model.key)"
+      ],
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "",
+          "doc": "The title of a button with no children: SwiftUI Button(_ title:, role:, action:), or Button(_ title:, systemImage:, role:, action:) when SystemImage is set. Children (a custom label) take precedence."
+        },
+        {
+          "name": "systemImage",
+          "type": "string",
+          "default": "",
+          "doc": "The SF Symbol name of a button with no children, as the SwiftUI Button(_ title:, systemImage:, role:, action:) initializer. Use .LabelStyle(LabelStyle.IconOnly) for an icon-only button; VoiceOver then reads the title."
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "default": "",
+          "managedValidator": "ApiValidation.ButtonRole",
+          "doc": "The SwiftUI ButtonRole: \"destructive\", \"cancel\", or empty for none; \"close\" and \"confirm\" require iOS or macOS 26. Unknown or null roles throw ArgumentException. Unsupported roles throw PlatformNotSupportedException. Use the .ButtonStyle, .Tint, .Disabled, and .ButtonBorderShape modifiers for appearance and state, as in SwiftUI."
+        }
+      ],
+      "members": [
+        "@ViewBuilder private var button: some View {",
+        "    if !model.children.isEmpty {",
+        "        Button(role: nextButtonRole(model.role)) {",
+        "            model.action?()",
+        "        } label: {",
+        "            ForEach(model.children, id: \\.key) { child in",
+        "                nextRender(child)",
+        "            }",
+        "        }",
+        "    } else if model.systemImage.isEmpty {",
+        "        Button(model.title, role: nextButtonRole(model.role)) { model.action?() }",
+        "    } else {",
+        "        Button(model.title, systemImage: model.systemImage, role: nextButtonRole(model.role)) { model.action?() }",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "Form",
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "backgroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "backgroundDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "listStyle",
+          "type": "string",
+          "default": "",
+          "values": ["", "plain"]
+        },
+        {
+          "name": "sectionSpacing",
+          "type": "double",
+          "default": -1.0
+        }
+      ],
+      "children": true,
+      "body": [
+        "ScrollViewReader { proxy in",
+        "    Group {",
+        "        // \"plain\" is the source plain list (no inset cards; circle swipe buttons with captions).",
+        "        if model.listStyle == \"plain\" {",
+        "            List { rows }.listStyle(.plain)",
+        "        } else {",
+        "            Form { rows }.formStyle(.grouped)",
+        "        }",
+        "    }",
+        "    .environment(\\.nextScrollTo, NextScrollAction { id in proxy.scrollTo(id, anchor: .bottom) })",
+        "}",
+        ".nextNavigationTitle(model.title)",
+        ".accessibilityIdentifier(model.key)",
+        ".nextContainerBackground(palette.color(model.backgroundLight, model.backgroundDark, scheme))",
+        ".environment(\\.nextRowBackground, rowColor)",
+        ".environment(\\.nextRowSeparator, model.rowSeparator)",
+        ".environment(\\.nextRowInsets, rowInsets)",
+        ".nextSectionSpacing(model.sectionSpacing)",
+        ".nextPage(model, title: model.title)"
+      ],
+      "groups": [
+        "rows",
+        "page"
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.nextPalette) private var palette",
+        "private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) }",
+        "@ViewBuilder private var rows: some View {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child).nextRow(rowColor, separator: model.rowSeparator, insets: rowInsets, child: child)",
+        "    }",
+        "}",
+        "private var rowInsets: EdgeInsets? { nextRowInsets(model) }"
+      ]
+    },
+    {
+      "name": "Section",
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "headerSize",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "headerWeight",
+          "type": "double",
+          "default": 400.0
+        },
+        {
+          "name": "headerHeading",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "headerColorLight",
+          "type": "string",
+          "default": "",
+          "doc": "Header text color in light mode (a palette role or hex). Empty keeps the native Section header color."
+        },
+        {
+          "name": "headerColorDark",
+          "type": "string",
+          "default": "",
+          "doc": "Header text color in dark mode (a palette role or hex). Empty keeps the native Section header color."
+        }
+      ],
+      "children": true,
+      "body": [
+        "Section {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child).nextRow(rowColor, separator: separator, insets: rowInsets, child: child)",
+        "    }",
+        "} header: {",
+        "    if !model.title.isEmpty {",
+        "        let header = Text(verbatim: model.title)",
+        "            .nextIf(model.headerSize > 0) { $0.font(typography.font(size: model.headerSize, weight: model.headerWeight, heading: model.headerHeading, dynamicType: dynamicType)) }",
+        "        // No HeaderColor keeps the native header color, as the old bridge Text(node.text).",
+        "        if let headerColor { header.foregroundStyle(headerColor) } else { header }",
+        "    }",
+        "}"
+      ],
+      "groups": [
+        "rows"
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.nextPalette) private var palette",
+        "@Environment(\\.nextTypography) private var typography",
+        "@Environment(\\.dynamicTypeSize) private var dynamicType",
+        "@Environment(\\.nextRowBackground) private var inheritedRow",
+        "@Environment(\\.nextRowSeparator) private var inheritedSeparator",
+        "private var rowColor: Color? { palette.color(model.rowBackgroundLight, model.rowBackgroundDark, scheme) ?? inheritedRow }",
+        "private var separator: String { model.rowSeparator.isEmpty ? inheritedSeparator : model.rowSeparator }",
+        "private var headerColor: Color? { palette.color(model.headerColorLight, model.headerColorDark, scheme) }",
+        "@Environment(\\.nextRowInsets) private var inheritedInsets",
+        "private var rowInsets: EdgeInsets? { nextRowInsets(model) ?? inheritedInsets }"
+      ]
+    },
+    {
+      "name": "Toggle",
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "isOn",
+          "type": "bool",
+          "default": false,
+          "controlled": true
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "labelsHidden",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "tintLight",
+          "type": "string",
+          "default": "",
+          "doc": "The on-state track tint in light mode (a palette role or hex). Empty keeps the native tint."
+        },
+        {
+          "name": "tintDark",
+          "type": "string",
+          "default": "",
+          "doc": "The on-state track tint in dark mode (a palette role or hex). Empty keeps the native tint."
+        }
+      ],
+      "events": [
+        {
+          "name": "changed",
+          "type": "bool"
+        }
+      ],
+      "members": [
+        "@Environment(\\.nextPalette) private var palette",
+        "@Environment(\\.colorScheme) private var scheme"
+      ],
+      "body": [
+        "Toggle(isOn: Binding(",
+        "    get: { model.isOn },",
+        "    set: { model.isOn = $0; model.changed?($0) }",
+        ")) {",
+        "    Text(verbatim: model.title)",
+        "}",
+        ".nextIf(model.labelsHidden) { $0.labelsHidden() }",
+        ".nextTint(palette.color(model.tintLight, model.tintDark, scheme))",
+        ".disabled(!model.isEnabled)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Slider",
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "type": "double",
+          "default": 0.0,
+          "controlled": true
+        },
+        {
+          "name": "minimum",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "maximum",
+          "type": "double",
+          "default": 1.0
+        },
+        {
+          "name": "step",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
+        }
+      ],
+      "events": [
+        {
+          "name": "changed",
+          "type": "double"
+        }
+      ],
+      "members": [
+        "private var value: Binding<Double> {",
+        "    Binding(get: { model.value }, set: { model.value = $0; model.changed?($0) })",
+        "}",
+        "private var range: ClosedRange<Double> { model.minimum...max(model.minimum, model.maximum) }",
+        "// iOS: the label view is the spoken name (an added accessibility label reads it twice), so",
+        "// AccessibilityText names the slider without the Title. macOS draws the label: it shows the",
+        "// Title, and the common modifier adds AccessibilityText as the label.",
+        "private var name: String {",
+        "    #if os(macOS)",
+        "    model.title",
+        "    #else",
+        "    model.accessibilityText.isEmpty ? model.title : model.accessibilityText",
+        "    #endif",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if model.step > 0 {",
+        "        Slider(value: value, in: range, step: model.step) { Text(verbatim: name) }",
+        "    } else {",
+        "        Slider(value: value, in: range) { Text(verbatim: name) }",
+        "    }",
+        "}",
+        ".disabled(!model.isEnabled)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "DatePicker",
+      "doc": "SwiftUI DatePicker. Selection and bounds cross the bridge as seconds since the Unix epoch; DatePickerBinding.Create adapts DateTimeOffset and its change callback.",
+      "properties": [
+        { "name": "title", "type": "string", "default": "" },
+        { "name": "selection", "type": "double", "default": 0.0, "deferredControlled": true, "finite": true, "doc": "Selected instant, in finite seconds since 1970-01-01 UTC. Use DatePickerBinding.Create for DateTimeOffset values." },
+        { "name": "minimum", "type": "double", "default": null, "nullable": true, "finite": true, "upperBound": "maximum", "doc": "Inclusive lower bound in finite Unix seconds, or null for no lower bound." },
+        { "name": "maximum", "type": "double", "default": null, "nullable": true, "finite": true, "lowerBound": "minimum", "doc": "Inclusive upper bound in finite Unix seconds, or null for no upper bound." },
+        { "name": "displayedComponents", "type": "string", "enum": "DatePickerComponents", "default": "dateAndTime" }
+      ],
+      "events": [
+        { "name": "changed", "type": "double" }
+      ],
+      "members": [
+        "private var selection: Binding<Date> {",
+        "    Binding(get: { Date(timeIntervalSince1970: model.selection) }, set: {",
+        "        model.selection = $0.timeIntervalSince1970",
+        "        model.changed?($0.timeIntervalSince1970)",
+        "    })",
+        "}",
+        "private var components: DatePickerComponents { nextEnumDatePickerComponents(model.displayedComponents) }"
+      ],
+      "body": [
+        "Group {",
+        "    if !model.minimum.isNaN && !model.maximum.isNaN {",
+        "        DatePicker(model.title, selection: selection, in: Date(timeIntervalSince1970: model.minimum)...Date(timeIntervalSince1970: model.maximum), displayedComponents: components)",
+        "    } else if !model.minimum.isNaN {",
+        "        DatePicker(model.title, selection: selection, in: Date(timeIntervalSince1970: model.minimum)..., displayedComponents: components)",
+        "    } else if !model.maximum.isNaN {",
+        "        DatePicker(model.title, selection: selection, in: ...Date(timeIntervalSince1970: model.maximum), displayedComponents: components)",
+        "    } else {",
+        "        DatePicker(model.title, selection: selection, displayedComponents: components)",
+        "    }",
+        "}",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Picker",
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "options",
+          "type": "PickerOption[]",
+          "default": []
+        },
+        {
+          "name": "selection",
+          "type": "string",
+          "default": "",
+          "controlled": true
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "default": "menu",
+          "values": ["menu", "segmented", "inline"]
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "tintLight",
+          "type": "string",
+          "default": "",
+          "doc": "The selection tint in light mode (a palette role or hex). Empty keeps the native tint. SwiftUI .tint does not color the iOS segmented style, so a tinted iOS segmented Picker is a UISegmentedControl with this selected-segment color and a white selected title."
+        },
+        {
+          "name": "tintDark",
+          "type": "string",
+          "default": "",
+          "doc": "The selection tint in dark mode (a palette role or hex). Empty keeps the native tint. SwiftUI .tint does not color the iOS segmented style, so a tinted iOS segmented Picker is a UISegmentedControl with this selected-segment color and a white selected title."
+        }
+      ],
+      "events": [
+        {
+          "name": "changed",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "@Environment(\\.nextPalette) private var palette",
+        "@Environment(\\.colorScheme) private var scheme",
+        "private var selection: Binding<String> {",
+        "    Binding(get: { model.selection }, set: { model.selection = $0; model.changed?($0) })",
+        "}",
+        "private var picker: some View {",
+        "    Picker(selection: selection) {",
+        "        ForEach(model.options, id: \\.value) { option in",
+        "            Text(verbatim: option.title).tag(option.value)",
+        "        }",
+        "    } label: {",
+        "        Text(verbatim: model.title)",
+        "    }",
+        "}",
+        "// An iOS segmented Picker is a UISegmentedControl (the SwiftUI segmented style is one too):",
+        "// it keeps the key and the label on the control and one element per segment, which the",
+        "// SwiftUI style drops, and it shows a selection tint, which SwiftUI `.tint` does not.",
+        "@ViewBuilder private var segmented: some View {",
+        "    #if os(iOS)",
+        "    NextSegmentedControl(identifier: model.key, title: model.accessibilityText.isEmpty ? model.title : model.accessibilityText, titles: model.options.map(\\.title), values: model.options.map(\\.value), selection: selection, tint: palette.color(model.tintLight, model.tintDark, scheme).map { UIColor($0) }, isEnabled: model.isEnabled)",
+        "    #else",
+        "    picker.pickerStyle(.segmented).labelsHidden()",
+        "    #endif",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if model.style == \"segmented\" {",
+        "        segmented",
+        "    } else if model.style == \"inline\" {",
+        "        picker.pickerStyle(.inline)",
+        "    } else {",
+        "        picker.pickerStyle(.menu)",
+        "    }",
+        "}",
+        ".nextTint(palette.color(model.tintLight, model.tintDark, scheme))",
+        ".disabled(!model.isEnabled)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Progress",
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "type": "double",
+          "default": -1
+        },
+        {
+          "name": "total",
+          "type": "double",
+          "default": 1
+        },
+        {
+          "name": "tintLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tintDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "trackLight",
+          "type": "string",
+          "default": "",
+          "doc": "Unfilled track color of a determinate bar in light mode (a palette role or hex). With Height or a track color the bar is drawn as the 0.1.x bridge draws it; the default track is secondary at 20% opacity."
+        },
+        {
+          "name": "trackDark",
+          "type": "string",
+          "default": "",
+          "doc": "Unfilled track color of a determinate bar in dark mode (a palette role or hex)."
+        },
+        {
+          "name": "height",
+          "type": "double",
+          "default": 0,
+          "doc": "Bar height (thickness) of a determinate bar in points, with round ends. 0 (the default) keeps the native bar."
+        }
+      ],
+      "body": [
+        "Group {",
+        "    // A negative value is indeterminate.",
+        "    if model.value >= 0 {",
+        "        if drawn {",
+        "            // As the 0.1.x bridge SourceHeightProgressStyle: a track and a fill with round ends.",
+        "            ProgressView(value: min(model.value, total), total: total)",
+        "                .progressViewStyle(NextBarProgressStyle(",
+        "                    height: model.height > 0 ? model.height : 4,",
+        "                    tint: palette.color(model.tintLight, model.tintDark, scheme) ?? .accentColor,",
+        "                    track: palette.color(model.trackLight, model.trackDark, scheme) ?? Color.secondary.opacity(0.2)))",
+        "                .nextIf(!model.title.isEmpty) { $0.accessibilityLabel(Text(verbatim: model.title)) }",
+        "        } else {",
+        "            ProgressView(value: min(model.value, total), total: total) {",
+        "                if !model.title.isEmpty { Text(model.title) }",
+        "            }",
+        "        }",
+        "    } else {",
+        "        // No title: no empty label line, so the spinner stays centered in its row.",
+        "        if model.title.isEmpty { ProgressView() } else { ProgressView(model.title) }",
+        "    }",
+        "}",
+        ".nextTint(palette.color(model.tintLight, model.tintDark, scheme))",
+        ".accessibilityIdentifier(model.key)"
+      ],
+      "members": [
+        "@Environment(\\.nextPalette) private var palette",
+        "@Environment(\\.colorScheme) private var scheme",
+        "private var total: Double { model.total > 0 ? model.total : 1 }",
+        "private var drawn: Bool { model.height > 0 || !model.trackLight.isEmpty || !model.trackDark.isEmpty }"
+      ]
+    },
+    {
+      "name": "NavigationStack",
+      "properties": [
+        {
+          "name": "canGoBack",
+          "type": "bool",
+          "default": true
+        }
+      ],
+      "children": true,
+      "path": true,
+      "events": [
+        {
+          "name": "pathChanged",
+          "type": "double"
+        }
+      ],
+      "members": [
+        "// SwiftUI pops before C# decides. The pop is reported with the new page count; C# keeps",
+        "// or puts back the path on its next render (a back gate).",
+        "private var keys: Binding<[String]> {",
+        "    Binding(get: { model.path.map(\\.key) }, set: { keys in",
+        "        guard keys.count < model.path.count else { return }",
+        "        model.popPath(to: keys.count)",
+        "        model.pathChanged?(Double(keys.count))",
+        "    })",
+        "}"
+      ],
+      "body": [
+        "NavigationStack(path: keys) {",
+        "    Group {",
+        "        if let root = model.children.first {",
+        "            nextRender(root)",
+        "        }",
+        "    }",
+        "    .navigationDestination(for: String.self) { key in",
+        "        Group {",
+        "            if let page = model.path.first(where: { $0.key == key }) {",
+        "                nextRender(page)",
+        "            }",
+        "        }",
+        "        .navigationBarBackButtonHidden(!model.canGoBack)",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "Tabs",
+      "properties": [
+        {
+          "name": "selection",
+          "type": "string",
+          "default": "",
+          "controlled": true
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "default": "automatic",
+          "values": ["automatic", "tabBarOnly", "sidebarAdaptable"]
+        },
+        {
+          "name": "minimizeBehavior",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "children": true,
+      "events": [
+        {
+          "name": "changed",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "private var selection: Binding<String> {",
+        "    Binding(get: { model.selection }, set: { model.selection = $0; model.changed?($0) })",
+        "}",
+        "private var tabs: some View {",
+        "    TabView(selection: selection) {",
+        "        ForEach(model.children.compactMap { $0 as? NXTTab }, id: \\.key) { tab in",
+        "            Tab(tab.title, systemImage: tab.symbol, value: tab.key, role: tab.role == \"search\" ? .search : nil) {",
+        "                ForEach(tab.children, id: \\.key) { child in",
+        "                    nextRender(child)",
+        "                }",
+        "            }",
+        "            .hidden(tab.hidden)",
+        "            // SwiftUI .badge(Int): 0 shows no badge. NaN, negative, and large values are clamped.",
+        "            .badge(tab.badgeCount > 0 ? Int(min(tab.badgeCount, 99_999)) : 0)",
+        "            .accessibilityIdentifier(tab.key)",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    switch model.style {",
+        "    case \"tabBarOnly\": tabs.tabViewStyle(.tabBarOnly)",
+        "    case \"sidebarAdaptable\": tabs.tabViewStyle(.sidebarAdaptable)",
+        "    default: tabs.tabViewStyle(.automatic)",
+        "    }",
+        "}",
+        ".nextTabBarMinimizeBehavior(model.minimizeBehavior)"
+      ]
+    },
+    {
+      "name": "Tab",
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "hidden",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "badgeCount",
+          "type": "double",
+          "default": 0.0
+        }
+      ],
+      "children": true,
+      "body": [
+        "// A Tab is drawn by its Tabs parent. Alone it shows its content.",
+        "VStack(spacing: 0) {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "SplitView",
+      "properties": [
+        {
+          "name": "columnVisibility",
+          "type": "string",
+          "default": "automatic",
+          "controlled": true
+        },
+        {
+          "name": "preferredCompactColumn",
+          "type": "string",
+          "default": "sidebar",
+          "controlled": true
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "default": "automatic",
+          "values": ["automatic", "balanced", "prominentDetail"]
+        },
+        {
+          "name": "sidebarToggleHidden",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "sidebarMinWidth",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "sidebarIdealWidth",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "sidebarMaxWidth",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "contentMinWidth",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "contentIdealWidth",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "contentMaxWidth",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "tabBarHiddenOnlyInCompactWidth",
+          "type": "bool",
+          "default": false,
+          "doc": "When true, a page with TabBarHidden that is the root of a column (sidebar, content or detail, including the root of a NavigationStack in a column) hides the tab bar only in a compact width, as the 0.1.x bridge does for every split column. A page pushed on a column's NavigationStack is not a column root: it hides the tab bar in every width unless it sets TabBarHiddenOnlyInCompactWidth itself. A nested SplitView sets the value for its own columns. Default false (no change). iOS only."
+        },
+        {
+          "name": "identifier",
+          "type": "string",
+          "default": "",
+          "doc": "The accessibility identifier of the split view as one container; the children keep their own identifiers. Empty (the default) adds no container, so the tree does not change. The key is not used, as in the 0.1.x bridge, where a stack has an identifier only when one is set."
+        }
+      ],
+      "children": true,
+      "events": [
+        {
+          "name": "visibilityChanged",
+          "type": "string"
+        },
+        {
+          "name": "compactColumnChanged",
+          "type": "string"
+        },
+        {
+          "name": "horizontalSizeClassChanged",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "private static let visibilities: [(String, NavigationSplitViewVisibility)] = [",
+        "    (\"automatic\", .automatic), (\"all\", .all), (\"doubleColumn\", .doubleColumn), (\"detailOnly\", .detailOnly),",
+        "]",
+        "private static let columns: [(String, NavigationSplitViewColumn)] = [",
+        "    (\"sidebar\", .sidebar), (\"content\", .content), (\"detail\", .detail),",
+        "]",
+        "// A collapsed split view reports Back as a change to the sidebar column; C# can put the",
+        "// detail column back (a back gate), as the controlled value is written again after the event.",
+        "private var visibility: Binding<NavigationSplitViewVisibility> {",
+        "    Binding(get: { Self.visibilities.first { $0.0 == model.columnVisibility }?.1 ?? .automatic },",
+        "            set: { value in",
+        "                let name = Self.visibilities.first { $0.1 == value }?.0 ?? \"automatic\"",
+        "                guard name != model.columnVisibility else { return }",
+        "                model.columnVisibility = name",
+        "                model.visibilityChanged?(name)",
+        "            })",
+        "}",
+        "private var compactColumn: Binding<NavigationSplitViewColumn> {",
+        "    Binding(get: { Self.columns.first { $0.0 == model.preferredCompactColumn }?.1 ?? .sidebar },",
+        "            set: { value in",
+        "                let name = Self.columns.first { $0.1 == value }?.0 ?? \"sidebar\"",
+        "                guard name != model.preferredCompactColumn else { return }",
+        "                model.preferredCompactColumn = name",
+        "                model.compactColumnChanged?(name)",
+        "            })",
+        "}",
+        "#if os(iOS)",
+        "@Environment(\\.horizontalSizeClass) private var horizontalSizeClass",
+        "#endif",
+        "/// \"compact\" or \"regular\" (empty when the platform has no size class). The size class can",
+        "/// change at run time (Split View, Slide Over, rotation), so a change is reported again.",
+        "private var sizeClassName: String {",
+        "    #if os(iOS)",
+        "    switch horizontalSizeClass {",
+        "    case .compact: \"compact\"",
+        "    case .regular: \"regular\"",
+        "    default: \"\"",
+        "    }",
+        "    #else",
+        "    \"\"",
+        "    #endif",
+        "}",
+        "@ViewBuilder private func column(_ index: Int) -> some View {",
+        "    if index < model.children.count {",
+        "        // TabBarHiddenOnlyInCompactWidth: a column root keeps the tab bar in a regular width. Pages",
+        "        // pushed on the column's NavigationStack do not get the value (same as 0.1.x).",
+        "        nextRender(model.children[index])",
+        "            .environment(\\.nextSplitColumnKeepsTabBar, model.tabBarHiddenOnlyInCompactWidth)",
+        "    }",
+        "}",
+        "/// The content column width (the platform can adjust it). No width set keeps the system width.",
+        "@ViewBuilder private var contentColumn: some View {",
+        "    if model.contentMinWidth > 0 || model.contentIdealWidth > 0 || model.contentMaxWidth > 0 {",
+        "        column(1).navigationSplitViewColumnWidth(",
+        "            min: model.contentMinWidth > 0 ? model.contentMinWidth : nil,",
+        "            ideal: model.contentIdealWidth > 0 ? model.contentIdealWidth",
+        "                : model.contentMaxWidth > 0 ? model.contentMaxWidth : model.contentMinWidth,",
+        "            max: model.contentMaxWidth > 0 ? model.contentMaxWidth : nil)",
+        "    } else {",
+        "        column(1)",
+        "    }",
+        "}",
+        "private var sidebar: some View {",
+        "    // The column width must be the outermost modifier: a later .toolbar(removing:)",
+        "    // hides the width preference from NavigationSplitView on macOS (measured 144 pt).",
+        "    column(0)",
+        "        .toolbar(removing: model.sidebarToggleHidden ? .sidebarToggle : nil)",
+        "        .navigationSplitViewColumnWidth(",
+        "            min: model.sidebarMinWidth > 0 ? model.sidebarMinWidth : nil,",
+        "            ideal: model.sidebarIdealWidth > 0 ? model.sidebarIdealWidth : 320,",
+        "            max: model.sidebarMaxWidth > 0 ? model.sidebarMaxWidth : nil)",
+        "}",
+        "@ViewBuilder private var split: some View {",
+        "    if model.children.count >= 3 {",
+        "        NavigationSplitView(columnVisibility: visibility, preferredCompactColumn: compactColumn) {",
+        "            sidebar",
+        "        } content: {",
+        "            contentColumn",
+        "        } detail: {",
+        "            column(2)",
+        "        }",
+        "    } else {",
+        "        NavigationSplitView(columnVisibility: visibility, preferredCompactColumn: compactColumn) {",
+        "            sidebar",
+        "        } detail: {",
+        "            column(1)",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    switch model.style {",
+        "    case \"balanced\": split.navigationSplitViewStyle(.balanced)",
+        "    case \"prominentDetail\": split.navigationSplitViewStyle(.prominentDetail)",
+        "    default: split.navigationSplitViewStyle(.automatic)",
+        "    }",
+        "}",
+        ".onChange(of: sizeClassName, initial: true) { _, name in",
+        "    if !name.isEmpty { model.horizontalSizeClassChanged?(name) }",
+        "}",
+        ".nextIf(!model.identifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.identifier) }"
+      ]
+    },
+    {
+      "name": "Gauge",
+      "properties": [
+        {
+          "name": "value",
+          "type": "double",
+          "default": 0
+        },
+        {
+          "name": "minimum",
+          "type": "double",
+          "default": 0
+        },
+        {
+          "name": "maximum",
+          "type": "double",
+          "default": 1
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "valueLabel",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "default": "ring",
+          "values": ["ring", "circular", "circularCapacity", "linear"]
+        },
+        {
+          "name": "size",
+          "type": "double",
+          "default": 56
+        },
+        {
+          "name": "lineWidth",
+          "type": "double",
+          "default": 6
+        },
+        {
+          "name": "tintLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "tintDark",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "members": [
+        "@Environment(\\.nextPalette) private var palette",
+        "@Environment(\\.colorScheme) private var scheme",
+        "private var upper: Double { max(model.maximum, model.minimum + 0.000001) }",
+        "private var value: Double { min(max(model.value, model.minimum), upper) }",
+        "private var gauge: some View {",
+        "    Gauge(value: value, in: model.minimum...upper) {",
+        "        Text(model.title)",
+        "    } currentValueLabel: {",
+        "        Text(model.valueLabel).font(.caption.monospacedDigit())",
+        "    }",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    switch model.style {",
+        "    case \"circular\": gauge.gaugeStyle(.accessoryCircular)",
+        "    case \"circularCapacity\": gauge.gaugeStyle(.accessoryCircularCapacity)",
+        "    case \"linear\": gauge.gaugeStyle(.linearCapacity)",
+        "    default: gauge.gaugeStyle(NextRingGaugeStyle(size: model.size, lineWidth: model.lineWidth))",
+        "    }",
+        "}",
+        ".nextTint(palette.color(model.tintLight, model.tintDark, scheme))",
+        ".accessibilityElement(children: .ignore)",
+        ".accessibilityLabel(model.title)",
+        ".accessibilityValue(model.valueLabel.isEmpty ? \"\\(Int(((value - model.minimum) / (upper - model.minimum) * 100).rounded())) percent\" : model.valueLabel)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "ByteImage",
+      "properties": [
+        {
+          "name": "data",
+          "type": "data",
+          "default": null
+        },
+        {
+          "name": "contentMode",
+          "type": "string",
+          "default": "fit",
+          "values": ["fit", "fill"]
+        },
+        {
+          "name": "width",
+          "type": "double",
+          "default": 0
+        },
+        {
+          "name": "height",
+          "type": "double",
+          "default": 0
+        },
+        {
+          "name": "cornerRadius",
+          "type": "double",
+          "default": 0
+        },
+        {
+          "name": "placeholderSymbol",
+          "type": "string",
+          "default": "photo"
+        },
+        {
+          "name": "zoomable",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "members": [
+        "@State private var scale: CGFloat = 1",
+        "@State private var settledScale: CGFloat = 1",
+        "@State private var offset: CGSize = .zero",
+        "@State private var settledOffset: CGSize = .zero",
+        "private var zoom: some Gesture {",
+        "    MagnifyGesture()",
+        "        .onChanged { scale = min(max(settledScale * $0.magnification, 1), 6) }",
+        "        .onEnded { _ in settledScale = scale; if scale == 1 { offset = .zero; settledOffset = .zero } }",
+        "        .simultaneously(with: DragGesture()",
+        "            .onChanged { value in if scale > 1 { offset = CGSize(width: settledOffset.width + value.translation.width, height: settledOffset.height + value.translation.height) } }",
+        "            .onEnded { _ in settledOffset = offset })",
+        "}",
+        "private func reset() { scale = 1; settledScale = 1; offset = .zero; settledOffset = .zero }",
+        "@ViewBuilder private func fitted(_ image: Image) -> some View {",
+        "    if model.contentMode == \"fill\" { image.resizable().scaledToFill() } else { image.resizable().scaledToFit() }",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if let image = nextImage(model.data) {",
+        "        fitted(image)",
+        "            .scaleEffect(scale)",
+        "            .offset(offset)",
+        "    } else {",
+        "        Image(systemName: model.placeholderSymbol)",
+        "            .font(.largeTitle)",
+        "            .foregroundStyle(.secondary)",
+        "    }",
+        "}",
+        ".frame(width: model.width > 0 ? model.width : nil, height: model.height > 0 ? model.height : nil)",
+        ".frame(maxWidth: model.width > 0 ? nil : .infinity)",
+        ".clipShape(RoundedRectangle(cornerRadius: model.cornerRadius))",
+        "// Zoomable adds the zoom gestures. Without it the image has no gestures, as a plain Image.",
+        ".nextIf(model.zoomable) { $0.gesture(zoom).onTapGesture(count: 2) { withAnimation { reset() } } }",
+        ".onChange(of: model.data) { reset() }",
+        ".accessibilityElement(children: .ignore)",
+        ".accessibilityAddTraits(.isImage)",
+        ".accessibilityLabel(model.label)",
+        "// The zoom scale, for UI tests and assistive technology.",
+        ".accessibilityValue(model.zoomable ? String(format: \"zoom %.1f\", scale) : \"\")",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Sheet",
+      "properties": [
+        {
+          "name": "detents",
+          "type": "string",
+          "default": "large"
+        },
+        {
+          "name": "dragIndicator",
+          "type": "string",
+          "default": "automatic"
+        },
+        {
+          "name": "dismissDisabled",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "children": true,
+      "destination": true,
+      "events": [
+        {
+          "name": "dismissed",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "/// Set when the user dismisses (swipe or system). SwiftUI onDismiss runs after the presentation is gone,",
+        "/// for a user dismiss and for a C# close (Destination = null), so Dismissed has the SwiftUI onDismiss order.",
+        "@State private var userDismissed = false",
+        "@State private var echoPossible = false",
+        "private var presented: Binding<Bool> {",
+        "    Binding(",
+        "        get: { model.destination != nil },",
+        "        set: { if !$0 && model.destination != nil { userDismissed = true; model.destination = nil } }",
+        "    )",
+        "}",
+        "private func onDismiss() {",
+        "    // When C# presents again from Dismissed (a rejected dismiss), SwiftUI sends one more onDismiss",
+        "    // while the presentation is on screen. Drop only that call; a user dismiss always reaches C#.",
+        "    let echo = echoPossible && !userDismissed && model.destination != nil",
+        "    echoPossible = false",
+        "    if echo { return }",
+        "    let reason = userDismissed ? \"dismissed\" : \"programmatic\"",
+        "    userDismissed = false",
+        "    model.dismissed?(reason)",
+        "    // C# renders synchronously, so a re-present from Dismissed is visible here.",
+        "    echoPossible = model.destination != nil",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if let root = model.children.first {",
+        "        nextRender(root)",
+        "    } else {",
+        "        Color.clear",
+        "    }",
+        "}",
+        ".sheet(isPresented: presented, onDismiss: onDismiss) {",
+        "    Group {",
+        "        if let destination = model.destination {",
+        "            nextRender(destination)",
+        "        }",
+        "    }",
+        "    .presentationDetents(nextDetents(model.detents))",
+        "    .presentationDragIndicator(nextVisibility(model.dragIndicator))",
+        "    .interactiveDismissDisabled(model.dismissDisabled)",
+        "}"
+      ]
+    },
+    {
+      "name": "Cover",
+      "properties": [
+        {
+          "name": "dismissDisabled",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "children": true,
+      "destination": true,
+      "events": [
+        {
+          "name": "dismissed",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "/// Set when the user dismisses (swipe or system). SwiftUI onDismiss runs after the presentation is gone,",
+        "/// for a user dismiss and for a C# close (Destination = null), so Dismissed has the SwiftUI onDismiss order.",
+        "@State private var userDismissed = false",
+        "@State private var echoPossible = false",
+        "private var presented: Binding<Bool> {",
+        "    Binding(",
+        "        get: { model.destination != nil },",
+        "        set: { if !$0 && model.destination != nil { userDismissed = true; model.destination = nil } }",
+        "    )",
+        "}",
+        "private func onDismiss() {",
+        "    // When C# presents again from Dismissed (a rejected dismiss), SwiftUI sends one more onDismiss",
+        "    // while the presentation is on screen. Drop only that call; a user dismiss always reaches C#.",
+        "    let echo = echoPossible && !userDismissed && model.destination != nil",
+        "    echoPossible = false",
+        "    if echo { return }",
+        "    let reason = userDismissed ? \"dismissed\" : \"programmatic\"",
+        "    userDismissed = false",
+        "    model.dismissed?(reason)",
+        "    // C# renders synchronously, so a re-present from Dismissed is visible here.",
+        "    echoPossible = model.destination != nil",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if let root = model.children.first {",
+        "        nextRender(root)",
+        "    } else {",
+        "        Color.clear",
+        "    }",
+        "}",
+        ".nextCover(isPresented: presented, onDismiss: onDismiss) {",
+        "    Group {",
+        "        if let destination = model.destination {",
+        "            nextRender(destination)",
+        "        }",
+        "    }",
+        "    .interactiveDismissDisabled(model.dismissDisabled)",
+        "}"
+      ]
+    },
+    {
+      "name": "ToolbarItem",
+      "properties": [
+        {
+          "name": "placement",
+          "type": "string",
+          "default": "automatic"
+        }
+      ],
+      "children": true,
+      "body": [
+        "HStack {",
+        "    // Node identity, not the key: a bar button keeps its action closure, so a child that is",
+        "    // removed and added again with the same key must get a new button for the new node.",
+        "    ForEach(model.children, id: \\.self) { child in",
+        "        nextRender(child)",
+        "    }",
+        "}",
+        "// One child keeps its own identifier, because the bar button collapses to that control.",
+        "// More than one child is exposed as a container with the item key.",
+        ".nextToolbarItemIdentity(model.children.count > 1 ? model.key : nil)"
+      ]
+    },
+    {
+      "name": "ToolbarItemGroup",
+      "doc": "SwiftUI ToolbarItemGroup. Pass it to the Toolbar modifier with its placement and child views.",
+      "properties": [
+        { "name": "placement", "type": "string", "default": "automatic" }
+      ],
+      "children": true,
+      "body": "EmptyView()"
+    },
+    {
+      "name": "ToolbarSpacer",
+      "doc": "SwiftUI ToolbarSpacer (iOS/macOS 26+). Pass it to the Toolbar modifier. Sizing is flexible or fixed; placement is a SwiftUI ToolbarItemPlacement name.",
+      "properties": [
+        { "name": "sizing", "type": "string", "default": "flexible" },
+        { "name": "placement", "type": "string", "default": "automatic" }
+      ],
+      "body": "EmptyView()"
+    },
+    {
+      "name": "Toolbar",
+      "children": true,
+      "properties": [
+        {
+          "name": "itemsFollowContent",
+          "type": "bool",
+          "default": false,
+          "doc": "Puts this toolbar's items after the toolbar items of its content. SwiftUI puts the items of an outer toolbar modifier before the items of the content it wraps; with this value the items are attached to an overlay of the content, as the 0.1.x Views.Overlay(page, Views.Toolbar(...)) composition does, so they come after the content's items."
+        }
+      ],
+      "members": [
+        "// The first child is the content; the other children are ToolbarItem nodes.",
+        "// An item with HiddenInCompactWidth is left out of the bar in a compact width, so the bar",
+        "// does not keep an empty button.",
+        "#if os(iOS)",
+        "@Environment(\\.horizontalSizeClass) private var horizontalSizeClass",
+        "private var items: [NXTToolbarItem] {",
+        "    model.children.dropFirst().compactMap { $0 as? NXTToolbarItem }",
+        "        .filter { !($0.hiddenInCompactWidth && horizontalSizeClass == .compact) }",
+        "}",
+        "#else",
+        "private var items: [NXTToolbarItem] { model.children.dropFirst().compactMap { $0 as? NXTToolbarItem } }",
+        "#endif",
+        "@ToolbarContentBuilder private var bar: some ToolbarContent {",
+        "    // Node identity (NSObject equality is object identity), not the key: SwiftUI keeps a bar",
+        "    // button with its action closure, so an item that is removed and added again with the same",
+        "    // key must get a new button for the new node. A patched item keeps the same node.",
+        "    ForEach(items, id: \\.self) { item in",
+        "        ToolbarItem(placement: nextToolbarPlacement(item.placement)) {",
+        "            nextRender(item)",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if let root = model.children.first {",
+        "        nextRender(root)",
+        "    } else {",
+        "        Color.clear",
+        "    }",
+        "}",
+        "// R8-11: an overlay is a descendant of the content, so its toolbar items follow the content's items.",
+        ".nextIf(!model.itemsFollowContent) { $0.toolbar { bar } }",
+        ".nextIf(model.itemsFollowContent) { $0.overlay { Color.clear.allowsHitTesting(false).toolbar { bar } } }"
+      ]
+    },
+    {
+      "name": "VGrid",
+      "children": true,
+      "properties": [
+        {
+          "name": "columns",
+          "type": "double",
+          "default": 2.0
+        },
+        {
+          "name": "minimumWidth",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "spacing",
+          "type": "double",
+          "default": 8.0
+        },
+        {
+          "name": "rowSpacing",
+          "type": "double",
+          "default": 8.0
+        }
+      ],
+      "members": [
+        "private var columns: [GridItem] {",
+        "    model.minimumWidth > 0 ? [GridItem(.adaptive(minimum: model.minimumWidth), spacing: model.spacing)]",
+        "        : Array(repeating: GridItem(.flexible(), spacing: model.spacing), count: max(1, Int(model.columns)))",
+        "}"
+      ],
+      "body": [
+        "LazyVGrid(columns: columns, spacing: model.rowSpacing) {",
+        "    ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "}",
+        ".accessibilityElement(children: .contain)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Scroll",
+      "children": true,
+      "groups": [
+        "page"
+      ],
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "spacing",
+          "type": "double",
+          "default": 12.0
+        },
+        {
+          "name": "padding",
+          "type": "double",
+          "default": 16.0
+        },
+        {
+          "name": "lazy",
+          "type": "bool",
+          "default": false,
+          "doc": "Wraps the children in a LazyVStack, as ScrollView { LazyVStack { ... } } does in Swift. False (the default) wraps them in a VStack, as ScrollView { VStack { ... } } does: SwiftUI builds and measures every child. Set true for a long list."
+        },
+        {
+          "name": "backgroundLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "backgroundDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "scrollTarget",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "scrollAnchor",
+          "type": "string",
+          "default": "center"
+        },
+        {
+          "name": "scrollRequest",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "scrollAnimated",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "contentIdentifier",
+          "type": "string",
+          "default": "",
+          "doc": "The accessibility identifier of the scrolled content (the stack of children) as one container; the children keep their own identifiers. The key names the scroll view. Empty (the default) adds no container."
+        }
+      ],
+      "members": [
+        "@Environment(\\.nextPalette) private var palette",
+        "@Environment(\\.colorScheme) private var scheme"
+      ],
+      "body": [
+        "// Nodes inside a Scroll take their key as a scroll id, so scrollTarget can name a nested node.",
+        "ScrollViewReader { proxy in",
+        "    ScrollView {",
+        "        Group {",
+        "            if model.lazy {",
+        "                LazyVStack(alignment: .leading, spacing: model.spacing) {",
+        "                    ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "                }",
+        "            } else {",
+        "                VStack(alignment: .leading, spacing: model.spacing) {",
+        "                    ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "                }",
+        "            }",
+        "        }",
+        "        .padding(model.padding)",
+        "        .nextIf(!model.contentIdentifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.contentIdentifier) }",
+        "    }",
+        "    .environment(\\.nextScrollTargets, true)",
+        "    .nextScrollTarget(model.scrollTarget, request: model.scrollRequest, anchor: model.scrollAnchor, animated: model.scrollAnimated, proxy: proxy)",
+        "}",
+        ".background(palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .clear)",
+        ".nextNavigationTitle(model.title)",
+        ".accessibilityIdentifier(model.key)",
+        ".nextPage(model, title: model.title)"
+      ]
+    },
+    {
+      "name": "ConfirmationDialog",
+      "children": true,
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "isPresented",
+          "type": "bool",
+          "default": false,
+          "controlled": true
+        },
+        {
+          "name": "actions",
+          "type": "DialogAction[]",
+          "default": []
+        },
+        {
+          "name": "titleVisible",
+          "type": "bool",
+          "default": true
+        }
+      ],
+      "events": [
+        {
+          "name": "selected",
+          "type": "string"
+        },
+        {
+          "name": "dismissed",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "private var presented: Binding<Bool> {",
+        "    Binding(",
+        "        get: { model.isPresented },",
+        "        set: { if !$0 && model.isPresented { model.isPresented = false; model.dismissed?(\"dismissed\") } }",
+        "    )",
+        "}",
+        "private func select(_ action: NXTDialogAction) {",
+        "    model.isPresented = false",
+        "    model.selected?(action.identifier)",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if let root = model.children.first {",
+        "        nextRender(root)",
+        "    } else {",
+        "        Color.clear",
+        "    }",
+        "}",
+        ".confirmationDialog(Text(verbatim: model.title), isPresented: presented, titleVisibility: model.titleVisible ? .visible : .hidden) {",
+        "    ForEach(model.actions, id: \\.identifier) { action in",
+        "        Button(role: nextButtonRole(action.role)) { select(action) } label: { Text(verbatim: action.title) }",
+        "            .disabled(!action.isEnabled)",
+        "            .accessibilityIdentifier(model.key + \".\" + action.identifier)",
+        "    }",
+        "} message: {",
+        "    if !model.message.isEmpty {",
+        "        Text(verbatim: model.message)",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "Alert",
+      "children": true,
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "isPresented",
+          "type": "bool",
+          "default": false,
+          "controlled": true
+        },
+        {
+          "name": "actions",
+          "type": "DialogAction[]",
+          "default": []
+        }
+      ],
+      "events": [
+        {
+          "name": "selected",
+          "type": "string"
+        },
+        {
+          "name": "dismissed",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "private var presented: Binding<Bool> {",
+        "    Binding(",
+        "        get: { model.isPresented },",
+        "        set: { if !$0 && model.isPresented { model.isPresented = false; model.dismissed?(\"dismissed\") } }",
+        "    )",
+        "}",
+        "private func select(_ action: NXTDialogAction) {",
+        "    model.isPresented = false",
+        "    model.selected?(action.identifier)",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if let root = model.children.first {",
+        "        nextRender(root)",
+        "    } else {",
+        "        Color.clear",
+        "    }",
+        "}",
+        ".alert(Text(verbatim: model.title), isPresented: presented) {",
+        "    ForEach(model.actions, id: \\.identifier) { action in",
+        "        Button(role: nextButtonRole(action.role)) { select(action) } label: { Text(verbatim: action.title) }",
+        "            .disabled(!action.isEnabled)",
+        "            .accessibilityIdentifier(model.key + \".\" + action.identifier)",
+        "    }",
+        "} message: {",
+        "    if !model.message.isEmpty {",
+        "        Text(verbatim: model.message)",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "name": "Menu",
+      "children": true,
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "iconOnly",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
+        }
+      ],
+      "body": [
+        "Menu {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        nextRender(child)",
+        "    }",
+        "} label: {",
+        "    if !model.label.isEmpty {",
+        "        ForEach(model.label, id: \\.key) { view in",
+        "            nextRender(view)",
+        "        }",
+        "    } else if model.symbol.isEmpty {",
+        "        Text(verbatim: model.title)",
+        "    } else if model.iconOnly {",
+        "        Label(model.title, systemImage: model.symbol).labelStyle(.iconOnly)",
+        "    } else {",
+        "        Label(model.title, systemImage: model.symbol)",
+        "    }",
+        "}",
+        ".disabled(!model.isEnabled)",
+        ".accessibilityIdentifier(model.key)"
+      ],
+      "label": true,
+      "doc": "SwiftUI Menu. Children are the menu items. Label views (the SwiftUI label: view builder) take precedence over Title and Symbol. Use .MenuStyle, .MenuIndicator, and .ButtonStyle for appearance, as in SwiftUI."
+    },
+    {
+      "name": "PhotosPicker",
+      "imports": [
+        "PhotosUI"
+      ],
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "default": "photo"
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "default": "bordered",
+          "values": ["", "bordered", "borderedProminent", "borderless", "plain"]
+        },
+        {
+          "name": "borderRadius",
+          "type": "double",
+          "default": -1.0
+        }
+      ],
+      "events": [
+        {
+          "name": "picked",
+          "type": "PhotoPick"
+        },
+        {
+          "name": "cancelled",
+          "type": "string"
+        },
+        {
+          "name": "failed",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "@State private var presented = false",
+        "@State private var item: PhotosPickerItem?"
+      ],
+      "body": [
+        "Button {",
+        "    item = nil",
+        "    presented = true",
+        "} label: {",
+        "    if model.symbol.isEmpty {",
+        "        Text(verbatim: model.title)",
+        "    } else {",
+        "        Label(model.title, systemImage: model.symbol)",
+        "    }",
+        "}",
+        ".nextButtonStyle(model.style)",
+        ".nextBorderRadius(model.borderRadius)",
+        ".photosPicker(isPresented: $presented, selection: $item, matching: .images, photoLibrary: .shared())",
+        ".onChange(of: presented) { _, shown in",
+        "    // A pick sets the selection; a close without one is a cancel. The selection can arrive",
+        "    // just after the picker closes, so the check waits briefly.",
+        "    if !shown {",
+        "        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {",
+        "            if item == nil && !presented { model.cancelled?(\"cancelled\") }",
+        "        }",
+        "    }",
+        "}",
+        ".onChange(of: item) { _, picked in",
+        "    if let picked { nextLoadPhoto(picked, into: model) }",
+        "}",
+        ".disabled(!model.isEnabled)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "FileImporter",
+      "children": true,
+      "properties": [
+        {
+          "name": "isPresented",
+          "type": "bool",
+          "default": false,
+          "controlled": true
+        },
+        {
+          "name": "contentTypes",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "allowsMultiple",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "maxBytes",
+          "type": "double",
+          "default": 0.0
+        }
+      ],
+      "events": [
+        {
+          "name": "imported",
+          "type": "ImportedFile"
+        },
+        {
+          "name": "cancelled",
+          "type": "string"
+        },
+        {
+          "name": "failed",
+          "type": "string"
+        },
+        {
+          "name": "dismissed",
+          "type": "string"
+        }
+      ],
+      "members": [
+        "private var presented: Binding<Bool> {",
+        "    Binding(",
+        "        get: { model.isPresented },",
+        "        set: { if !$0 && model.isPresented { model.isPresented = false; model.dismissed?(\"dismissed\") } }",
+        "    )",
+        "}"
+      ],
+      "body": [
+        "Group {",
+        "    if let root = model.children.first {",
+        "        nextRender(root)",
+        "    } else {",
+        "        Color.clear",
+        "    }",
+        "}",
+        ".fileImporter(isPresented: presented, allowedContentTypes: nextContentTypes(model.contentTypes), allowsMultipleSelection: model.allowsMultiple, onCompletion: { result in",
+        "    nextImportFiles(result, into: model)",
+        "}, onCancellation: {",
+        "    model.cancelled?(\"cancelled\")",
+        "})"
+      ]
+    },
+    {
+      "name": "WebView",
+      "imports": [
+        "WebKit"
+      ],
+      "properties": [
+        {
+          "name": "url",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "baseUrl",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "referer",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "allowedHosts",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "inlineMedia",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "height",
+          "type": "double",
+          "default": 0.0
+        },
+        {
+          "name": "script",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "scriptRequest",
+          "type": "double",
+          "default": 0.0
+        }
+      ],
+      "events": [
+        {
+          "name": "loaded",
+          "type": "string"
+        },
+        {
+          "name": "failed",
+          "type": "string"
+        },
+        {
+          "name": "scriptResult",
+          "type": "ScriptResult"
+        }
+      ],
+      "body": [
+        "Group {",
+        "    if #available(iOS 26.0, macOS 26.0, *) {",
+        "        NextWebViewHost(model: model)",
+        "    } else {",
+        "        Text(verbatim: \"WebView requires iOS 26 or macOS 26.\")",
+        "    }",
+        "}",
+        ".frame(height: model.height > 0 ? model.height : nil)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "TextEditor",
+      "doc": "SwiftUI TextEditor with a hidden placeholder overlay. AccessibilityText and the key label and identify only the editable control, not the overlay.",
+      "properties": [
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "",
+          "controlled": true
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "placeholderColorLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "placeholderColorDark",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "minHeight",
+          "type": "double",
+          "default": 120.0
+        },
+        {
+          "name": "focused",
+          "controlledBy": "focusChanged",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "hidesBackground",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "scrollsIntoView",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "lineHeight",
+          "type": "double",
+          "default": 0.0,
+          "doc": "The line height as a multiple of the font size (the source LineHeight), on iOS 26 and macOS 26 and later; earlier systems keep the font's line height. 0 keeps the font's line height."
+        }
+      ],
+      "events": [
+        {
+          "name": "changed",
+          "type": "string"
+        },
+        {
+          "name": "focusChanged",
+          "type": "bool"
+        }
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.nextPalette) private var palette",
+        "@Environment(\\.nextScrollTo) private var scrollTo"
+      ],
+      "body": [
+        "TextEditor(text: Binding(",
+        "    get: { model.value },",
+        "    set: { typed in nextControlledTextSet(typed, read: { model.value }, write: { model.value = $0 }, changed: model.changed) }",
+        "))",
+        ".nextControlLineHeight(model.lineHeight)",
+        ".frame(minHeight: model.minHeight > 0 ? model.minHeight : nil)",
+        ".accessibilityLabel(Text(verbatim: model.accessibilityText.isEmpty ? model.placeholder : model.accessibilityText))",
+        ".accessibilityIdentifier(model.key)",
+        ".overlay(alignment: .topLeading) {",
+        "    if model.value.isEmpty && !model.placeholder.isEmpty {",
+        "        Text(verbatim: model.placeholder)",
+        "            .foregroundStyle(palette.color(model.placeholderColorLight, model.placeholderColorDark, scheme) ?? Color.secondary)",
+        "            .padding(.top, 8).padding(.leading, 5)",
+        "            .allowsHitTesting(false)",
+        "            .accessibilityHidden(true)",
+        "    }",
+        "}",
+        ".nextIf(model.hidesBackground) { $0.scrollContentBackground(.hidden) }",
+        ".disabled(!model.isEnabled)",
+        ".nextFocus(model.focused) { model.focused = $0; model.focusChanged?($0) }",
+        ".id(model.key)",
+        ".nextScrollIntoView(model.focused && model.scrollsIntoView, id: model.key, action: scrollTo)"
+      ]
+    },
+    {
+      "name": "HScroll",
+      "children": true,
+      "properties": [
+        {
+          "name": "spacing",
+          "type": "double",
+          "default": 8.0
+        },
+        {
+          "name": "showsIndicators",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": [
+        "ScrollView(.horizontal) {",
+        "    HStack(spacing: model.spacing) {",
+        "        ForEach(model.children, id: \\.key) { child in nextRender(child) }",
+        "    }",
+        "}",
+        ".scrollIndicators(model.showsIndicators ? .automatic : .hidden)",
+        ".accessibilityElement(children: .contain)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "Divider",
+      "properties": [
+        {
+          "name": "colorLight",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "colorDark",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "members": [
+        "@Environment(\\.colorScheme) private var scheme",
+        "@Environment(\\.nextPalette) private var palette"
+      ],
+      "body": [
+        "Divider()",
+        "    .nextIf(palette.color(model.colorLight, model.colorDark, scheme) != nil) { $0.overlay(palette.color(model.colorLight, model.colorDark, scheme)) }",
+        "    .accessibilityIdentifier(model.key)"
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "DatePickerComponents",
+      "doc": "SwiftUI DatePickerComponents: date, hourAndMinute, or their union.",
+      "swiftType": "DatePickerComponents",
+      "cases": [
+        { "name": "dateAndTime", "swift": "[.date, .hourAndMinute]" },
+        { "name": "date", "swift": ".date" },
+        { "name": "hourAndMinute", "swift": ".hourAndMinute" }
+      ]
+    },
+    {
+      "name": "DatePickerStyle",
+      "doc": "SwiftUI date picker styles.",
+      "cases": [
+        { "name": "automatic", "swift": ".automatic" },
+        { "name": "compact", "swift": ".compact" },
+        { "name": "graphical", "swift": ".graphical" },
+        { "name": "wheel", "swift": ".wheel", "platform": "iOS" }
+      ]
+    },
+    {
+      "name": "Alignment",
+      "doc": "SwiftUI Alignment: the position of a view inside a frame or a background.",
+      "swiftType": "Alignment",
+      "cases": [
+        {
+          "name": "center",
+          "swift": ".center"
+        },
+        {
+          "name": "leading",
+          "swift": ".leading"
+        },
+        {
+          "name": "trailing",
+          "swift": ".trailing"
+        },
+        {
+          "name": "top",
+          "swift": ".top"
+        },
+        {
+          "name": "bottom",
+          "swift": ".bottom"
+        },
+        {
+          "name": "topLeading",
+          "swift": ".topLeading"
+        },
+        {
+          "name": "topTrailing",
+          "swift": ".topTrailing"
+        },
+        {
+          "name": "bottomLeading",
+          "swift": ".bottomLeading"
+        },
+        {
+          "name": "bottomTrailing",
+          "swift": ".bottomTrailing"
+        }
+      ]
+    },
+    {
+      "name": "HorizontalAlignment",
+      "doc": "SwiftUI HorizontalAlignment: how a VStack places its children across its width.",
+      "swiftType": "HorizontalAlignment",
+      "cases": [
+        {
+          "name": "center",
+          "swift": ".center"
+        },
+        {
+          "name": "leading",
+          "swift": ".leading"
+        },
+        {
+          "name": "trailing",
+          "swift": ".trailing"
+        }
+      ]
+    },
+    {
+      "name": "VerticalAlignment",
+      "doc": "SwiftUI VerticalAlignment: how an HStack places its children across its height.",
+      "swiftType": "VerticalAlignment",
+      "cases": [
+        {
+          "name": "center",
+          "swift": ".center"
+        },
+        {
+          "name": "top",
+          "swift": ".top"
+        },
+        {
+          "name": "bottom",
+          "swift": ".bottom"
+        },
+        {
+          "name": "firstTextBaseline",
+          "swift": ".firstTextBaseline"
+        },
+        {
+          "name": "lastTextBaseline",
+          "swift": ".lastTextBaseline"
+        }
+      ]
+    },
+    {
+      "name": "TextAlignment",
+      "doc": "SwiftUI TextAlignment: the alignment of the lines of a multiline text.",
+      "swiftType": "TextAlignment",
+      "cases": [
+        {
+          "name": "leading",
+          "swift": ".leading"
+        },
+        {
+          "name": "center",
+          "swift": ".center"
+        },
+        {
+          "name": "trailing",
+          "swift": ".trailing"
+        }
+      ]
+    },
+    {
+      "name": "FontWeight",
+      "doc": "SwiftUI Font.Weight.",
+      "swiftType": "Font.Weight",
+      "cases": [
+        {
+          "name": "regular",
+          "swift": ".regular"
+        },
+        {
+          "name": "ultraLight",
+          "swift": ".ultraLight"
+        },
+        {
+          "name": "thin",
+          "swift": ".thin"
+        },
+        {
+          "name": "light",
+          "swift": ".light"
+        },
+        {
+          "name": "medium",
+          "swift": ".medium"
+        },
+        {
+          "name": "semibold",
+          "swift": ".semibold"
+        },
+        {
+          "name": "bold",
+          "swift": ".bold"
+        },
+        {
+          "name": "heavy",
+          "swift": ".heavy"
+        },
+        {
+          "name": "black",
+          "swift": ".black"
+        }
+      ]
+    },
+    {
+      "name": "LinePattern",
+      "doc": "SwiftUI Text.LineStyle.Pattern: the pattern of an underline or a strikethrough line.",
+      "swiftType": "Text.LineStyle.Pattern",
+      "cases": [
+        {
+          "name": "solid",
+          "swift": ".solid"
+        },
+        {
+          "name": "dot",
+          "swift": ".dot"
+        },
+        {
+          "name": "dash",
+          "swift": ".dash"
+        },
+        {
+          "name": "dashDot",
+          "swift": ".dashDot"
+        },
+        {
+          "name": "dashDotDot",
+          "swift": ".dashDotDot"
+        }
+      ]
+    },
+    {
+      "name": "TextCase",
+      "doc": "SwiftUI Text.Case.",
+      "swiftType": "Text.Case",
+      "cases": [
+        {
+          "name": "uppercase",
+          "swift": ".uppercase"
+        },
+        {
+          "name": "lowercase",
+          "swift": ".lowercase"
+        }
+      ]
+    },
+    {
+      "name": "AccessibilityChildBehavior",
+      "doc": "SwiftUI AccessibilityChildBehavior: how an accessibility element uses the accessibility elements of its children.",
+      "swiftType": "AccessibilityChildBehavior",
+      "cases": [
+        {
+          "name": "ignore",
+          "swift": ".ignore"
+        },
+        {
+          "name": "contain",
+          "swift": ".contain"
+        },
+        {
+          "name": "combine",
+          "swift": ".combine"
+        }
+      ]
+    },
+    {
+      "name": "AccessibilityAdjustmentDirection",
+      "doc": "SwiftUI AccessibilityAdjustmentDirection: the direction of an accessibility adjustment (VoiceOver swipe up or down).",
+      "swiftType": "AccessibilityAdjustmentDirection",
+      "cases": [
+        {
+          "name": "increment",
+          "swift": ".increment"
+        },
+        {
+          "name": "decrement",
+          "swift": ".decrement"
+        }
+      ]
+    },
+    {
+      "name": "ButtonBorderShape",
+      "doc": "SwiftUI ButtonBorderShape: the shape of a bordered button.",
+      "swiftType": "ButtonBorderShape",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "capsule",
+          "swift": ".capsule"
+        },
+        {
+          "name": "roundedRectangle",
+          "swift": ".roundedRectangle"
+        },
+        {
+          "name": "circle",
+          "swift": ".circle"
+        }
+      ]
+    },
+    {
+      "name": "ControlSize",
+      "doc": "SwiftUI ControlSize.",
+      "swiftType": "ControlSize",
+      "cases": [
+        {
+          "name": "regular",
+          "swift": ".regular"
+        },
+        {
+          "name": "mini",
+          "swift": ".mini"
+        },
+        {
+          "name": "small",
+          "swift": ".small"
+        },
+        {
+          "name": "large",
+          "swift": ".large"
+        },
+        {
+          "name": "extraLarge",
+          "swift": ".extraLarge"
+        }
+      ]
+    },
+    {
+      "name": "ImageScale",
+      "doc": "SwiftUI Image.Scale: the scale of images (SF Symbols) relative to the font.",
+      "swiftType": "Image.Scale",
+      "cases": [
+        {
+          "name": "small",
+          "swift": ".small"
+        },
+        {
+          "name": "medium",
+          "swift": ".medium"
+        },
+        {
+          "name": "large",
+          "swift": ".large"
+        }
+      ]
+    },
+    {
+      "name": "Visibility",
+      "doc": "SwiftUI Visibility.",
+      "swiftType": "Visibility",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "visible",
+          "swift": ".visible"
+        },
+        {
+          "name": "hidden",
+          "swift": ".hidden"
+        }
+      ]
+    },
+    {
+      "name": "KeyboardType",
+      "doc": "SwiftUI UIKeyboardType for keyboardType(_:). iOS only; on macOS the modifier does nothing, as macOS has no software keyboard type.",
+      "cases": [
+        {
+          "name": "default",
+          "swift": ".default"
+        },
+        {
+          "name": "asciiCapable",
+          "swift": ".asciiCapable",
+          "platform": "iOS"
+        },
+        {
+          "name": "numbersAndPunctuation",
+          "swift": ".numbersAndPunctuation",
+          "platform": "iOS"
+        },
+        {
+          "name": "url",
+          "swift": ".URL",
+          "platform": "iOS"
+        },
+        {
+          "name": "numberPad",
+          "swift": ".numberPad",
+          "platform": "iOS"
+        },
+        {
+          "name": "phonePad",
+          "swift": ".phonePad",
+          "platform": "iOS"
+        },
+        {
+          "name": "namePhonePad",
+          "swift": ".namePhonePad",
+          "platform": "iOS"
+        },
+        {
+          "name": "emailAddress",
+          "swift": ".emailAddress",
+          "platform": "iOS"
+        },
+        {
+          "name": "decimalPad",
+          "swift": ".decimalPad",
+          "platform": "iOS"
+        },
+        {
+          "name": "twitter",
+          "swift": ".twitter",
+          "platform": "iOS"
+        },
+        {
+          "name": "webSearch",
+          "swift": ".webSearch",
+          "platform": "iOS"
+        },
+        {
+          "name": "asciiCapableNumberPad",
+          "swift": ".asciiCapableNumberPad",
+          "platform": "iOS"
+        }
+      ]
+    },
+    {
+      "name": "ToolbarPlacement",
+      "doc": "SwiftUI ToolbarPlacement: the bar that toolbarVisibility changes. NavigationBar, TabBar and BottomBar require iOS; WindowToolbar requires macOS. Unsupported placements throw before calling Swift.",
+      "swiftType": "ToolbarPlacement",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "navigationBar",
+          "swift": ".navigationBar",
+          "platform": "iOS",
+          "unsupportedOSPlatform": "macos"
+        },
+        {
+          "name": "tabBar",
+          "swift": ".tabBar",
+          "platform": "iOS",
+          "unsupportedOSPlatform": "macos"
+        },
+        {
+          "name": "bottomBar",
+          "swift": ".bottomBar",
+          "platform": "iOS",
+          "unsupportedOSPlatform": "macos"
+        },
+        {
+          "name": "windowToolbar",
+          "swift": ".windowToolbar",
+          "platform": "macOS",
+          "supportedOSPlatform": "macos"
+        }
+      ]
+    },
+    {
+      "name": "ToolbarTitleDisplayMode",
+      "doc": "SwiftUI ToolbarTitleDisplayMode. Large exists only on iOS; on macOS it uses Automatic, as Swift code for macOS cannot use it.",
+      "swiftType": "ToolbarTitleDisplayMode",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "inline",
+          "swift": ".inline"
+        },
+        {
+          "name": "large",
+          "swift": ".large",
+          "platform": "iOS"
+        },
+        {
+          "name": "inlineLarge",
+          "swift": ".inlineLarge"
+        }
+      ]
+    },
+    {
+      "name": "ColorScheme",
+      "doc": "SwiftUI ColorScheme.",
+      "swiftType": "ColorScheme",
+      "cases": [
+        {
+          "name": "light",
+          "swift": ".light"
+        },
+        {
+          "name": "dark",
+          "swift": ".dark"
+        }
+      ]
+    },
+    {
+      "name": "SafeAreaRegions",
+      "doc": "SwiftUI SafeAreaRegions.",
+      "swiftType": "SafeAreaRegions",
+      "cases": [
+        {
+          "name": "all",
+          "swift": ".all"
+        },
+        {
+          "name": "container",
+          "swift": ".container"
+        },
+        {
+          "name": "keyboard",
+          "swift": ".keyboard"
+        }
+      ]
+    },
+    {
+      "name": "DynamicTypeSize",
+      "doc": "SwiftUI DynamicTypeSize.",
+      "swiftType": "DynamicTypeSize",
+      "cases": [
+        {
+          "name": "large",
+          "swift": ".large"
+        },
+        {
+          "name": "xSmall",
+          "swift": ".xSmall"
+        },
+        {
+          "name": "small",
+          "swift": ".small"
+        },
+        {
+          "name": "medium",
+          "swift": ".medium"
+        },
+        {
+          "name": "xLarge",
+          "swift": ".xLarge"
+        },
+        {
+          "name": "xxLarge",
+          "swift": ".xxLarge"
+        },
+        {
+          "name": "xxxLarge",
+          "swift": ".xxxLarge"
+        },
+        {
+          "name": "accessibility1",
+          "swift": ".accessibility1"
+        },
+        {
+          "name": "accessibility2",
+          "swift": ".accessibility2"
+        },
+        {
+          "name": "accessibility3",
+          "swift": ".accessibility3"
+        },
+        {
+          "name": "accessibility4",
+          "swift": ".accessibility4"
+        },
+        {
+          "name": "accessibility5",
+          "swift": ".accessibility5"
+        }
+      ]
+    },
+    {
+      "name": "PrimitiveButtonStyle",
+      "doc": "The built-in SwiftUI button styles (the static members of PrimitiveButtonStyle): .automatic, .plain, .bordered, .borderedProminent, .borderless.",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "plain",
+          "swift": ".plain"
+        },
+        {
+          "name": "bordered",
+          "swift": ".bordered"
+        },
+        {
+          "name": "borderedProminent",
+          "swift": ".borderedProminent"
+        },
+        {
+          "name": "borderless",
+          "swift": ".borderless"
+        }
+      ]
+    },
+    {
+      "name": "LabelStyle",
+      "doc": "The built-in SwiftUI label styles (the static members of LabelStyle): .automatic, .iconOnly, .titleOnly, .titleAndIcon.",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "iconOnly",
+          "swift": ".iconOnly"
+        },
+        {
+          "name": "titleOnly",
+          "swift": ".titleOnly"
+        },
+        {
+          "name": "titleAndIcon",
+          "swift": ".titleAndIcon"
+        }
+      ]
+    },
+    {
+      "name": "ToggleStyle",
+      "doc": "The built-in SwiftUI toggle styles (the static members of ToggleStyle): .automatic, .switch, .button, and .checkbox (macOS only; other systems use .automatic).",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "switch",
+          "swift": ".switch"
+        },
+        {
+          "name": "button",
+          "swift": ".button"
+        },
+        {
+          "name": "checkbox",
+          "swift": ".checkbox",
+          "platform": "macOS"
+        }
+      ]
+    },
+    {
+      "name": "MenuStyle",
+      "doc": "The built-in SwiftUI menu styles (the static members of MenuStyle): .automatic, .button, and .borderlessButton (macOS only; other systems use .automatic).",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "button",
+          "swift": ".button"
+        },
+        {
+          "name": "borderlessButton",
+          "swift": ".borderlessButton",
+          "platform": "macOS",
+          "doc": "The SDK marks this style to be deprecated (API_TO_BE_DEPRECATED, version 100000), with no compiler warning. SDK replacement text: \"Use .menuStyle(.button) and .buttonStyle(.borderless).\""
+        }
+      ]
+    },
+    {
+      "name": "TextFieldStyle",
+      "doc": "The built-in SwiftUI text field styles (the static members of TextFieldStyle): .automatic, .plain, .roundedBorder.",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "plain",
+          "swift": ".plain"
+        },
+        {
+          "name": "roundedBorder",
+          "swift": ".roundedBorder"
+        }
+      ]
+    },
+    {
+      "name": "ListStyle",
+      "doc": "The built-in SwiftUI list styles (the static members of ListStyle). Automatic is the SwiftUI default (inset grouped on iOS). InsetGrouped and Grouped exist only on iOS; on macOS they use Automatic, as Swift code for macOS cannot use them.",
+      "cases": [
+        {
+          "name": "automatic",
+          "swift": ".automatic"
+        },
+        {
+          "name": "plain",
+          "swift": ".plain"
+        },
+        {
+          "name": "inset",
+          "swift": ".inset"
+        },
+        {
+          "name": "sidebar",
+          "swift": ".sidebar"
+        },
+        {
+          "name": "insetGrouped",
+          "swift": ".insetGrouped",
+          "platform": "iOS"
+        },
+        {
+          "name": "grouped",
+          "swift": ".grouped",
+          "platform": "iOS"
+        }
+      ]
+    },
+    {
+      "name": "CoordinateSpace",
+      "doc": "A SwiftUI coordinate space for a geometry frame: the view itself (local) or the screen (global).",
+      "cases": [
+        {
+          "name": "local",
+          "swift": ".local"
+        },
+        {
+          "name": "global",
+          "swift": ".global"
+        }
+      ]
+    },
+    {
+      "name": "HorizontalEdge",
+      "swiftType": "HorizontalEdge",
+      "doc": "SwiftUI HorizontalEdge: the leading or the trailing edge.",
+      "cases": [
+        {
+          "name": "trailing",
+          "swift": ".trailing"
+        },
+        {
+          "name": "leading",
+          "swift": ".leading"
+        }
+      ]
+    },
+    {
+      "name": "LayoutDirection",
+      "doc": "SwiftUI LayoutDirection.",
+      "swiftType": "LayoutDirection",
+      "cases": [
+        {
+          "name": "leftToRight",
+          "swift": ".leftToRight"
+        },
+        {
+          "name": "rightToLeft",
+          "swift": ".rightToLeft"
+        }
+      ]
+    },
+    {
+      "name": "AccessibilityTraits",
+      "swiftType": "AccessibilityTraits",
+      "doc": "SwiftUI accessibility traits supported by this adapter: no extra traits or the modal trait.",
+      "cases": [
+        {
+          "name": "none",
+          "swift": "[]"
+        },
+        {
+          "name": "isModal",
+          "swift": ".isModal"
+        }
+      ]
+    }
+  ],
+  "modifiers": [
+    {
+      "name": "padding",
+      "variant": "Length",
+      "swift": "padding(_ length: CGFloat)",
+      "doc": "Adds the same padding on all edges.",
+      "arguments": [
+        {
+          "name": "length",
+          "type": "double"
+        }
+      ],
+      "body": "content.padding(length)"
+    },
+    {
+      "name": "padding",
+      "variant": "Edges",
+      "swift": "padding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil)",
+      "doc": "Adds padding on the given edges. A null length uses the system default padding.",
+      "arguments": [
+        {
+          "name": "edges",
+          "type": "EdgeSet",
+          "default": "All"
+        },
+        {
+          "name": "length",
+          "type": "double?",
+          "default": null
+        }
+      ],
+      "body": "content.padding(edges, length)"
+    },
+    {
+      "name": "padding",
+      "variant": "Insets",
+      "swift": "padding(_ insets: EdgeInsets)",
+      "doc": "Adds a different padding on each edge: Padding(new EdgeInsets(Top: 16, Leading: 20)).",
+      "arguments": [
+        {
+          "name": "insets",
+          "type": "EdgeInsets"
+        }
+      ],
+      "body": "content.padding(insets)"
+    },
+    {
+      "name": "frame",
+      "variant": "Fixed",
+      "swift": "frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center)",
+      "doc": "Places the view in a frame of a fixed size. A null size keeps the size of the view on that axis.",
+      "arguments": [
+        {
+          "name": "width",
+          "type": "double?",
+          "default": null
+        },
+        {
+          "name": "height",
+          "type": "double?",
+          "default": null
+        },
+        {
+          "name": "alignment",
+          "type": "Alignment",
+          "default": "center"
+        }
+      ],
+      "body": "content.frame(width: width, height: height, alignment: alignment)"
+    },
+    {
+      "name": "frame",
+      "variant": "Flexible",
+      "swift": "frame(minWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)",
+      "doc": "Places the view in a flexible frame. Use double.PositiveInfinity for .infinity. Call it with named arguments: Frame() and Frame(alignment:) alone match the fixed overload too.",
+      "arguments": [
+        {
+          "name": "minWidth",
+          "type": "double?",
+          "default": null
+        },
+        {
+          "name": "idealWidth",
+          "type": "double?",
+          "default": null
+        },
+        {
+          "name": "maxWidth",
+          "type": "double?",
+          "default": null
+        },
+        {
+          "name": "minHeight",
+          "type": "double?",
+          "default": null
+        },
+        {
+          "name": "idealHeight",
+          "type": "double?",
+          "default": null
+        },
+        {
+          "name": "maxHeight",
+          "type": "double?",
+          "default": null
+        },
+        {
+          "name": "alignment",
+          "type": "Alignment",
+          "default": "center"
+        }
+      ],
+      "body": "content.frame(minWidth: minWidth, idealWidth: idealWidth, maxWidth: maxWidth, minHeight: minHeight, idealHeight: idealHeight, maxHeight: maxHeight, alignment: alignment)"
+    },
+    {
+      "name": "background",
+      "variant": "Style",
+      "swift": "background(_ style: some ShapeStyle, ignoresSafeAreaEdges edges: Edge.Set = .all)",
+      "doc": "Fills the area behind the view with a style. The fill goes into the safe area on the given edges.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "ShapeStyle"
+        },
+        {
+          "name": "ignoresSafeAreaEdges",
+          "type": "EdgeSet",
+          "default": "All"
+        }
+      ],
+      "body": "content.background(style, ignoresSafeAreaEdges: ignoresSafeAreaEdges)"
+    },
+    {
+      "name": "background",
+      "variant": "InShape",
+      "swift": "background(_ style: some ShapeStyle, in shape: some Shape, fillStyle: FillStyle = FillStyle())",
+      "doc": "Fills a shape behind the view with a style.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "ShapeStyle"
+        },
+        {
+          "name": "shape",
+          "type": "Shape",
+          "label": "in"
+        }
+      ],
+      "body": "content.background(style, in: shape)"
+    },
+    {
+      "name": "background",
+      "variant": "View",
+      "swift": "background(alignment: Alignment = .center, content: () -> some View)",
+      "doc": "Puts a shape view behind the view, for example Shape.RoundedRectangle(12).Fill(color).",
+      "arguments": [
+        {
+          "name": "view",
+          "type": "ShapeView"
+        },
+        {
+          "name": "alignment",
+          "type": "Alignment",
+          "default": "center"
+        }
+      ],
+      "body": "content.background(alignment: alignment) { view }"
+    },
+    {
+      "name": "overlay",
+      "variant": "Style",
+      "swift": "overlay(_ style: some ShapeStyle, ignoresSafeAreaEdges edges: Edge.Set = .all)",
+      "doc": "Fills the area in front of the view with a style.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "ShapeStyle"
+        },
+        {
+          "name": "ignoresSafeAreaEdges",
+          "type": "EdgeSet",
+          "default": "All"
+        }
+      ],
+      "body": "content.overlay(style, ignoresSafeAreaEdges: ignoresSafeAreaEdges)"
+    },
+    {
+      "name": "overlay",
+      "variant": "InShape",
+      "swift": "overlay(_ style: some ShapeStyle, in shape: some Shape, fillStyle: FillStyle = FillStyle())",
+      "doc": "Fills a shape in front of the view with a style.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "ShapeStyle"
+        },
+        {
+          "name": "shape",
+          "type": "Shape",
+          "label": "in"
+        }
+      ],
+      "body": "content.overlay(style, in: shape)"
+    },
+    {
+      "name": "overlay",
+      "variant": "View",
+      "swift": "overlay(alignment: Alignment = .center, content: () -> some View)",
+      "doc": "Puts a shape view in front of the view, for example a border: Shape.RoundedRectangle(12).StrokeBorder(Color.Gray, 1).",
+      "arguments": [
+        {
+          "name": "view",
+          "type": "ShapeView"
+        },
+        {
+          "name": "alignment",
+          "type": "Alignment",
+          "default": "center"
+        }
+      ],
+      "body": "content.overlay(alignment: alignment) { view }"
+    },
+    {
+      "name": "border",
+      "swift": "border(_ content: some ShapeStyle, width: CGFloat = 1)",
+      "doc": "Draws a rectangular border of the given width inside the frame of the view.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "ShapeStyle"
+        },
+        {
+          "name": "width",
+          "type": "double",
+          "default": 1
+        }
+      ],
+      "body": "content.border(style, width: width)"
+    },
+    {
+      "name": "clipShape",
+      "swift": "clipShape(_ shape: some Shape, style: FillStyle = FillStyle())",
+      "doc": "Clips the view to a shape.",
+      "arguments": [
+        {
+          "name": "shape",
+          "type": "Shape"
+        }
+      ],
+      "body": "content.clipShape(shape)"
+    },
+    {
+      "name": "contentShape",
+      "swift": "contentShape(_ shape: some Shape, eoFill: Bool = false)",
+      "doc": "Sets the shape that hit testing uses. The library does not add a content shape to any view; only this call does.",
+      "arguments": [
+        {
+          "name": "shape",
+          "type": "Shape"
+        }
+      ],
+      "body": "content.contentShape(shape)"
+    },
+    {
+      "name": "onGeometryChange",
+      "variant": "Size",
+      "swift": "onGeometryChange(for: CGSize.self, of: { $0.size }, action: @escaping (CGSize) -> Void)",
+      "doc": "Runs the action with the size of the view when the view appears and each time its size changes (SwiftUI onGeometryChange with the transform { $0.size }). The action runs after layout, so a state change in it renders again, as in SwiftUI.",
+      "arguments": [
+        {
+          "name": "action",
+          "type": "action(CGSize)"
+        }
+      ],
+      "body": "content.onGeometryChange(for: CGSize.self, of: { $0.size }, action: action)"
+    },
+    {
+      "name": "onGeometryChange",
+      "variant": "Frame",
+      "swift": "onGeometryChange(for: CGRect.self, of: { $0.frame(in: space) }, action: @escaping (CGRect) -> Void)",
+      "doc": "Runs the action with the frame of the view in a coordinate space when the view appears and each time the frame changes (SwiftUI onGeometryChange with the transform { $0.frame(in: space) }).",
+      "arguments": [
+        {
+          "name": "space",
+          "type": "CoordinateSpace",
+          "label": "in"
+        },
+        {
+          "name": "action",
+          "type": "action(CGRect)"
+        }
+      ],
+      "body": "content.onGeometryChange(for: CGRect.self, of: { $0.frame(in: $space) }, action: action)"
+    },
+    {
+      "name": "swipeActions",
+      "swift": "swipeActions(edge: HorizontalEdge = .trailing, allowsFullSwipe: Bool = true, content: () -> some View)",
+      "doc": "Adds swipe actions to a List row: Buttons that show when the user swipes the row from the edge. Put Button elements in the content, with Role and .Tint for their look, as in SwiftUI. Write it after the row's other modifiers, as Swift code does: for example .ButtonStyle(Plain) after SwipeActions also styles the action buttons, and the row then shows no actions.",
+      "arguments": [
+        {
+          "name": "edge",
+          "type": "HorizontalEdge",
+          "default": "trailing"
+        },
+        {
+          "name": "allowsFullSwipe",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "actions",
+          "type": "content",
+          "label": "content"
+        }
+      ],
+      "body": "content.swipeActions(edge: edge, allowsFullSwipe: allowsFullSwipe) { ForEach(actions, id: \\.key) { nextRender($0) } }"
+    },
+    {
+      "name": "onTapGesture",
+      "swift": "func onTapGesture(count: Int = 1, perform action: @escaping () -> Void) -> some View",
+      "doc": "Runs the action when the user taps the view. Only the drawn parts of the view receive the tap; add ContentShape first to make the whole frame tappable, as in SwiftUI. A container also passes the tap to its children: a tap on a child control goes to the control.",
+      "arguments": [
+        {
+          "name": "perform",
+          "type": "action"
+        }
+      ],
+      "body": "content.onTapGesture(perform: perform)"
+    },
+    {
+      "name": "onTapGesture",
+      "variant": "Count",
+      "swift": "func onTapGesture(count: Int = 1, perform action: @escaping () -> Void) -> some View",
+      "doc": "Runs the action when the user taps the view the given number of times (2 is a double tap). Only the drawn parts of the view receive the tap; add ContentShape first to make the whole frame tappable, as in SwiftUI.",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "int"
+        },
+        {
+          "name": "perform",
+          "type": "action"
+        }
+      ],
+      "body": "content.onTapGesture(count: count, perform: perform)"
+    },
+    {
+      "name": "onLongPressGesture",
+      "swift": "onLongPressGesture(minimumDuration: Double = 0.5, maximumDistance: CGFloat = 10, perform: () -> Void, onPressingChanged: ((Bool) -> Void)? = nil)",
+      "doc": "Runs the action when SwiftUI recognizes a long press. Required callbacks come first in C#; duration is in seconds and distance is in points.",
+      "arguments": [
+        { "name": "perform", "type": "action" },
+        { "name": "minimumDuration", "type": "double", "default": 0.5 },
+        { "name": "maximumDistance", "type": "double", "default": 10 }
+      ],
+      "body": "content.onLongPressGesture(minimumDuration: minimumDuration, maximumDistance: maximumDistance, perform: perform)"
+    },
+    {
+      "name": "onLongPressGesture",
+      "variant": "Pressing",
+      "swift": "onLongPressGesture(minimumDuration: Double = 0.5, maximumDistance: CGFloat = 10, perform: () -> Void, onPressingChanged: ((Bool) -> Void)? = nil)",
+      "doc": "Reports SwiftUI press-state changes and performs a recognized long press. Required callbacks come first in C#; duration is in seconds and distance is in points.",
+      "arguments": [
+        { "name": "perform", "type": "action" },
+        { "name": "onPressingChanged", "type": "action(bool)" },
+        { "name": "minimumDuration", "type": "double", "default": 0.5 },
+        { "name": "maximumDistance", "type": "double", "default": 10 }
+      ],
+      "body": "content.onLongPressGesture(minimumDuration: minimumDuration, maximumDistance: maximumDistance, perform: perform, onPressingChanged: onPressingChanged)"
+    },
+    {
+      "name": "datePickerStyle",
+      "swift": "datePickerStyle<S>(_ style: S) -> some View where S: DatePickerStyle",
+      "doc": "Sets the SwiftUI date picker style. Wheel is available on iOS only.",
+      "arguments": [
+        { "name": "style", "type": "DatePickerStyle" }
+      ],
+      "body": "content.datePickerStyle($style)"
+    },
+    {
+      "name": "presentationBackground",
+      "swift": "presentationBackground<S>(_ style: S) -> some View where S: ShapeStyle",
+      "doc": "Sets the background of the enclosing sheet. Apply this to the sheet destination, as in SwiftUI, not to the view that presents it.",
+      "arguments": [
+        { "name": "style", "type": "ShapeStyle" }
+      ],
+      "body": "content.presentationBackground(style)"
+    },
+    {
+      "name": "transition",
+      "swift": "transition(_ t: AnyTransition) -> some View",
+      "doc": "Sets the SwiftUI insertion and removal transition. An enclosing animation or transaction must animate the change.",
+      "arguments": [
+        { "name": "transition", "type": "AnyTransition" }
+      ],
+      "body": "content.transition(transition)"
+    },
+    {
+      "name": "animation",
+      "variant": "Value",
+      "internal": true,
+      "swift": "animation<V>(_ animation: Animation?, value: V) -> some View where V: Equatable",
+      "doc": "The generic C# adapter supplies value equality when SwiftUI compares the app values. A null animation disables animation for changes of this value.",
+      "arguments": [
+        { "name": "animation", "type": "Animation?" },
+        { "name": "value", "type": "NSObject" }
+      ],
+      "body": "content.animation(animation, value: value)"
+    },
+    {
+      "name": "toolbar",
+      "managedValidator": "ApiValidation.Toolbar",
+      "swift": "toolbar<Content>(@ToolbarContentBuilder content: () -> Content) -> some View where Content: ToolbarContent",
+      "doc": "Adds ordered ToolbarItem, ToolbarItemGroup and ToolbarSpacer content. ToolbarSpacer requires iOS or macOS 26. Group children are views, including Spacer, as in SwiftUI.",
+      "arguments": [
+        { "name": "items", "type": "content", "label": "content" }
+      ],
+      "body": "content.toolbar { NextToolbarContent(items: items) }"
+    },
+    {
+      "name": "shadow",
+      "swift": "shadow(color: Color = Color(.sRGBLinear, white: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0)",
+      "doc": "Adds a shadow. The radius comes first in C# because it has no default value. A null color uses the SwiftUI default color.",
+      "arguments": [
+        {
+          "name": "radius",
+          "type": "double"
+        },
+        {
+          "name": "color",
+          "type": "Color?",
+          "default": null
+        },
+        {
+          "name": "x",
+          "type": "double",
+          "default": 0
+        },
+        {
+          "name": "y",
+          "type": "double",
+          "default": 0
+        }
+      ],
+      "body": "content.shadow(color: color ?? Color(.sRGBLinear, white: 0, opacity: 0.33), radius: radius, x: x, y: y)"
+    },
+    {
+      "name": "foregroundStyle",
+      "swift": "foregroundStyle(_ style: some ShapeStyle)",
+      "doc": "Sets the foreground style of the view and its children.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "ShapeStyle"
+        }
+      ],
+      "body": "content.foregroundStyle(style)"
+    },
+    {
+      "name": "tint",
+      "swift": "tint(_ tint: Color?)",
+      "doc": "Sets the tint color of the view and its children. Null uses the default tint.",
+      "arguments": [
+        {
+          "name": "tint",
+          "type": "Color?"
+        }
+      ],
+      "body": "content.tint(tint)"
+    },
+    {
+      "name": "font",
+      "swift": "font(_ font: Font?)",
+      "doc": "Sets the default font of the text in the view. Null uses the inherited font.",
+      "arguments": [
+        {
+          "name": "font",
+          "type": "Font?"
+        }
+      ],
+      "body": "content.font(font)"
+    },
+    {
+      "name": "fontWeight",
+      "swift": "fontWeight(_ weight: Font.Weight?)",
+      "doc": "Sets the font weight of the text in the view.",
+      "arguments": [
+        {
+          "name": "weight",
+          "type": "FontWeight?"
+        }
+      ],
+      "body": "content.fontWeight(weight)"
+    },
+    {
+      "name": "bold",
+      "swift": "bold(_ isActive: Bool = true)",
+      "doc": "Makes the text in the view bold.",
+      "arguments": [
+        {
+          "name": "isActive",
+          "type": "bool",
+          "default": true
+        }
+      ],
+      "body": "content.bold(isActive)"
+    },
+    {
+      "name": "italic",
+      "swift": "italic(_ isActive: Bool = true)",
+      "doc": "Makes the text in the view italic.",
+      "arguments": [
+        {
+          "name": "isActive",
+          "type": "bool",
+          "default": true
+        }
+      ],
+      "body": "content.italic(isActive)"
+    },
+    {
+      "name": "underline",
+      "swift": "underline(_ isActive: Bool = true, pattern: Text.LineStyle.Pattern = .solid, color: Color? = nil)",
+      "doc": "Underlines the text in the view.",
+      "arguments": [
+        {
+          "name": "isActive",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "pattern",
+          "type": "LinePattern",
+          "default": "solid"
+        },
+        {
+          "name": "color",
+          "type": "Color?",
+          "default": null
+        }
+      ],
+      "body": "content.underline(isActive, pattern: pattern, color: color)"
+    },
+    {
+      "name": "strikethrough",
+      "swift": "strikethrough(_ isActive: Bool = true, pattern: Text.LineStyle.Pattern = .solid, color: Color? = nil)",
+      "doc": "Draws a line through the text in the view.",
+      "arguments": [
+        {
+          "name": "isActive",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "pattern",
+          "type": "LinePattern",
+          "default": "solid"
+        },
+        {
+          "name": "color",
+          "type": "Color?",
+          "default": null
+        }
+      ],
+      "body": "content.strikethrough(isActive, pattern: pattern, color: color)"
+    },
+    {
+      "name": "lineSpacing",
+      "swift": "lineSpacing(_ lineSpacing: CGFloat)",
+      "doc": "Sets the space between the lines of text.",
+      "arguments": [
+        {
+          "name": "lineSpacing",
+          "type": "double"
+        }
+      ],
+      "body": "content.lineSpacing(lineSpacing)"
+    },
+    {
+      "name": "lineHeight",
+      "swift": "lineHeight(_ lineHeight: AttributedString.LineHeight?)",
+      "doc": "Sets the height of each line of text (iOS 26 and macOS 26 or later). On earlier systems it has no effect, as the same Swift code behind if #available.",
+      "arguments": [
+        {
+          "name": "lineHeight",
+          "type": "LineHeight?"
+        }
+      ],
+      "body": "content.nextModLineHeight(lineHeight)"
+    },
+    {
+      "name": "lineLimit",
+      "swift": "lineLimit(_ number: Int?)",
+      "doc": "Sets the maximum number of lines that text can use in the view. Null removes the limit.",
+      "arguments": [
+        {
+          "name": "number",
+          "type": "int?"
+        }
+      ],
+      "body": "content.lineLimit(number)"
+    },
+    {
+      "name": "imageScale",
+      "swift": "imageScale(_ scale: Image.Scale)",
+      "doc": "Scales the images (SF Symbols) in the view relative to the font.",
+      "arguments": [
+        {
+          "name": "scale",
+          "type": "ImageScale"
+        }
+      ],
+      "body": "content.imageScale(scale)"
+    },
+    {
+      "name": "badge",
+      "swift": "badge(_ count: Int)",
+      "doc": "Shows a count badge on a list row or tab item (and on a toolbar item, where the system supports it). 0 shows no badge.",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "int"
+        }
+      ],
+      "body": "content.badge(count)"
+    },
+    {
+      "name": "listStyle",
+      "swift": "listStyle(_ style: some ListStyle)",
+      "doc": "Sets the style of the lists in the view to a built-in SwiftUI style. A List with no listStyle has the SwiftUI default (Automatic).",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "ListStyle"
+        }
+      ],
+      "body": "content.listStyle($style)"
+    },
+    {
+      "name": "multilineTextAlignment",
+      "swift": "multilineTextAlignment(_ alignment: TextAlignment)",
+      "doc": "Sets the alignment of the lines of a multiline text.",
+      "arguments": [
+        {
+          "name": "alignment",
+          "type": "TextAlignment"
+        }
+      ],
+      "body": "content.multilineTextAlignment(alignment)"
+    },
+    {
+      "name": "tracking",
+      "swift": "tracking(_ tracking: CGFloat)",
+      "doc": "Sets the space between characters, in points.",
+      "arguments": [
+        {
+          "name": "tracking",
+          "type": "double"
+        }
+      ],
+      "body": "content.tracking(tracking)"
+    },
+    {
+      "name": "kerning",
+      "swift": "kerning(_ kerning: CGFloat)",
+      "doc": "Sets the kerning between characters, in points.",
+      "arguments": [
+        {
+          "name": "kerning",
+          "type": "double"
+        }
+      ],
+      "body": "content.kerning(kerning)"
+    },
+    {
+      "name": "textCase",
+      "swift": "textCase(_ textCase: Text.Case?)",
+      "doc": "Changes the case of the text in the view. Null keeps the case.",
+      "arguments": [
+        {
+          "name": "textCase",
+          "type": "TextCase?"
+        }
+      ],
+      "body": "content.textCase(textCase)"
+    },
+    {
+      "name": "opacity",
+      "swift": "opacity(_ opacity: Double)",
+      "doc": "Sets the transparency of the view: 0 is fully transparent, 1 is fully opaque.",
+      "arguments": [
+        {
+          "name": "opacity",
+          "type": "double"
+        }
+      ],
+      "body": "content.opacity(opacity)"
+    },
+    {
+      "name": "brightness",
+      "swift": "brightness(_ amount: Double)",
+      "doc": "Brightens the view by the amount: 0 keeps the colors, 1 makes them white, a negative amount darkens them. For example, a ButtonStyle body can use .Brightness(configuration.IsPressed ? 0.08 : 0) as a press effect.",
+      "arguments": [
+        {
+          "name": "amount",
+          "type": "double"
+        }
+      ],
+      "body": "content.brightness(amount)"
+    },
+    {
+      "name": "keyboardType",
+      "swift": "keyboardType(_ type: UIKeyboardType)",
+      "doc": "Sets the software keyboard for a text field, as SwiftUI .keyboardType(.decimalPad). iOS only; on macOS it does nothing.",
+      "arguments": [
+        {
+          "name": "type",
+          "type": "KeyboardType"
+        }
+      ],
+      "body": "content.nextKeyboardType($type)"
+    },
+    {
+      "name": "compositingGroup",
+      "swift": "compositingGroup()",
+      "doc": "Draws the view and its children as one layer before the modifiers after it (for example Opacity, Shadow or BlendMode) apply, as in SwiftUI. Without it, Opacity applies to each child, so overlapping children show through each other.",
+      "arguments": [],
+      "body": "content.compositingGroup()"
+    },
+    {
+      "name": "offset",
+      "swift": "offset(x: CGFloat = 0, y: CGFloat = 0)",
+      "doc": "Moves the drawing of the view. The layout does not change.",
+      "arguments": [
+        {
+          "name": "x",
+          "type": "double",
+          "default": 0
+        },
+        {
+          "name": "y",
+          "type": "double",
+          "default": 0
+        }
+      ],
+      "body": "content.offset(x: x, y: y)"
+    },
+    {
+      "name": "zIndex",
+      "swift": "zIndex(_ value: Double)",
+      "doc": "Sets the order of the view in front of or behind its siblings in a stack.",
+      "arguments": [
+        {
+          "name": "value",
+          "type": "double"
+        }
+      ],
+      "body": "content.zIndex(value)"
+    },
+    {
+      "name": "fixedSize",
+      "swift": "fixedSize(horizontal: Bool, vertical: Bool)",
+      "doc": "Keeps the ideal size of the view on the given axes. FixedSize() keeps it on both axes, as .fixedSize() does.",
+      "arguments": [
+        {
+          "name": "horizontal",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "name": "vertical",
+          "type": "bool",
+          "default": true
+        }
+      ],
+      "body": "content.fixedSize(horizontal: horizontal, vertical: vertical)"
+    },
+    {
+      "name": "accessibilityIdentifier",
+      "swift": "accessibilityIdentifier(_ identifier: String)",
+      "doc": "Sets the identifier that UI tests use to find the view.",
+      "arguments": [
+        {
+          "name": "identifier",
+          "type": "string"
+        }
+      ],
+      "body": "content.accessibilityIdentifier(identifier)"
+    },
+    {
+      "name": "accessibilityLabel",
+      "swift": "accessibilityLabel(_ label: Text)",
+      "doc": "Sets the label that VoiceOver speaks. The text is not localized again.",
+      "arguments": [
+        {
+          "name": "label",
+          "type": "string"
+        }
+      ],
+      "body": "content.accessibilityLabel(Text(verbatim: label))"
+    },
+    {
+      "name": "accessibilityValue",
+      "swift": "accessibilityValue(_ valueDescription: Text)",
+      "doc": "Sets the value that VoiceOver speaks after the label, for example \"60 percent\" for a slider. Use it only when the value is not the label. The text is not localized again.",
+      "arguments": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "body": "content.accessibilityValue(Text(verbatim: value))"
+    },
+    {
+      "name": "accessibilityAdjustableAction",
+      "swift": "accessibilityAdjustableAction(_ handler: @escaping (AccessibilityAdjustmentDirection) -> Void)",
+      "doc": "Makes the view adjustable for assistive technologies: VoiceOver swipe up calls the action with Increment and swipe down calls it with Decrement.",
+      "arguments": [
+        {
+          "name": "action",
+          "type": "action(AccessibilityAdjustmentDirection)"
+        }
+      ],
+      "body": "content.accessibilityAdjustableAction { direction in action(nextEnumNameAccessibilityAdjustmentDirection(direction)) }"
+    },
+    {
+      "name": "accessibilityElement",
+      "swift": "accessibilityElement(children: AccessibilityChildBehavior = .ignore)",
+      "doc": "Makes the view an accessibility element.",
+      "arguments": [
+        {
+          "name": "children",
+          "type": "AccessibilityChildBehavior",
+          "default": "ignore"
+        }
+      ],
+      "body": "content.accessibilityElement(children: children)"
+    },
+    {
+      "name": "disabled",
+      "swift": "disabled(_ disabled: Bool)",
+      "doc": "Disables the controls in the view.",
+      "arguments": [
+        {
+          "name": "disabled",
+          "type": "bool"
+        }
+      ],
+      "body": "content.disabled(disabled)"
+    },
+    {
+      "name": "buttonStyle",
+      "swift": "buttonStyle(_ style: some PrimitiveButtonStyle)",
+      "doc": "Sets the style of the buttons in the view to a built-in SwiftUI style.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "PrimitiveButtonStyle"
+        }
+      ],
+      "body": "content.buttonStyle($style)"
+    },
+    {
+      "name": "buttonBorderShape",
+      "swift": "buttonBorderShape(_ shape: ButtonBorderShape)",
+      "doc": "Sets the border shape of the bordered buttons in the view.",
+      "arguments": [
+        {
+          "name": "shape",
+          "type": "ButtonBorderShape"
+        }
+      ],
+      "body": "content.buttonBorderShape(shape)"
+    },
+    {
+      "name": "controlSize",
+      "swift": "controlSize(_ controlSize: ControlSize)",
+      "doc": "Sets the size of the controls in the view.",
+      "arguments": [
+        {
+          "name": "controlSize",
+          "type": "ControlSize"
+        }
+      ],
+      "body": "content.controlSize(controlSize)"
+    },
+    {
+      "name": "labelStyle",
+      "swift": "labelStyle(_ style: some LabelStyle)",
+      "doc": "Sets the style of the labels in the view to a built-in SwiftUI style.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "LabelStyle"
+        }
+      ],
+      "body": "content.labelStyle($style)"
+    },
+    {
+      "name": "toggleStyle",
+      "swift": "toggleStyle(_ style: some ToggleStyle)",
+      "doc": "Sets the style of the toggles in the view to a built-in SwiftUI style.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "ToggleStyle"
+        }
+      ],
+      "body": "content.toggleStyle($style)"
+    },
+    {
+      "name": "menuStyle",
+      "swift": "menuStyle(_ style: some MenuStyle)",
+      "doc": "Sets the style of the menus in the view to a built-in SwiftUI style.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "MenuStyle"
+        }
+      ],
+      "body": "content.menuStyle($style)"
+    },
+    {
+      "name": "menuIndicator",
+      "swift": "menuIndicator(_ visibility: Visibility)",
+      "doc": "Sets the visibility of the menu indicator of the menus in the view, as SwiftUI .menuIndicator(.hidden).",
+      "arguments": [
+        {
+          "name": "visibility",
+          "type": "Visibility"
+        }
+      ],
+      "body": "content.menuIndicator(visibility)"
+    },
+    {
+      "name": "textFieldStyle",
+      "swift": "textFieldStyle(_ style: some TextFieldStyle)",
+      "doc": "Sets the style of the text fields in the view to a built-in SwiftUI style.",
+      "arguments": [
+        {
+          "name": "style",
+          "type": "TextFieldStyle"
+        }
+      ],
+      "body": "content.textFieldStyle($style)"
+    },
+    {
+      "name": "navigationTitle",
+      "swift": "navigationTitle(_ title: String)",
+      "doc": "Sets the title of the navigation bar for this view.",
+      "arguments": [
+        {
+          "name": "title",
+          "type": "string"
+        }
+      ],
+      "body": "content.navigationTitle(Text(verbatim: title))"
+    },
+    {
+      "name": "toolbarTitleDisplayMode",
+      "swift": "toolbarTitleDisplayMode(_ mode: ToolbarTitleDisplayMode)",
+      "doc": "Sets how the navigation title shows in the toolbar (inline, large or automatic).",
+      "arguments": [
+        {
+          "name": "mode",
+          "type": "ToolbarTitleDisplayMode"
+        }
+      ],
+      "body": "content.toolbarTitleDisplayMode(mode)"
+    },
+    {
+      "name": "toolbarVisibility",
+      "swift": "toolbarVisibility(_ visibility: Visibility, for bars: ToolbarPlacement...)",
+      "doc": "Shows or hides a bar, as SwiftUI .toolbarVisibility(.hidden, for: .tabBar) (the same as .toolbar(.hidden, for: .tabBar)). Put it on the content of a tab or a navigation destination; the nearest bar of that kind uses it.",
+      "arguments": [
+        {
+          "name": "visibility",
+          "type": "Visibility"
+        },
+        {
+          "name": "bars",
+          "type": "ToolbarPlacement",
+          "label": "for"
+        }
+      ],
+      "body": "content.toolbarVisibility(visibility, for: bars)",
+      "managedValidator": "ApiValidation.ValidateToolbarVisibility"
+    },
+    {
+      "name": "scrollContentBackground",
+      "swift": "scrollContentBackground(_ visibility: Visibility)",
+      "doc": "Shows or hides the system background of a scrollable view, for example a List or a Form.",
+      "arguments": [
+        {
+          "name": "visibility",
+          "type": "Visibility"
+        }
+      ],
+      "body": "content.scrollContentBackground(visibility)"
+    },
+    {
+      "name": "listRowBackground",
+      "swift": "listRowBackground(_ view: some View?)",
+      "doc": "Sets the background of the list row that contains this view. Null uses the system background.",
+      "arguments": [
+        {
+          "name": "color",
+          "type": "Color?"
+        }
+      ],
+      "body": "content.listRowBackground(color)"
+    },
+    {
+      "name": "preferredColorScheme",
+      "swift": "preferredColorScheme(_ colorScheme: ColorScheme?)",
+      "doc": "Sets the color scheme of the presentation that contains this view. Null uses the system setting.",
+      "arguments": [
+        {
+          "name": "colorScheme",
+          "type": "ColorScheme?"
+        }
+      ],
+      "body": "content.preferredColorScheme(colorScheme)"
+    },
+    {
+      "name": "ignoresSafeArea",
+      "swift": "ignoresSafeArea(_ regions: SafeAreaRegions = .all, edges: Edge.Set = .all)",
+      "doc": "Extends the view into the safe area on the given edges.",
+      "arguments": [
+        {
+          "name": "regions",
+          "type": "SafeAreaRegions",
+          "default": "all"
+        },
+        {
+          "name": "edges",
+          "type": "EdgeSet",
+          "default": "All"
+        }
+      ],
+      "body": "content.ignoresSafeArea(regions, edges: edges)"
+    },
+    {
+      "name": "hidden",
+      "swift": "hidden()",
+      "doc": "Hides the view. The view keeps its space in the layout.",
+      "arguments": [],
+      "body": "content.hidden()"
+    },
+    {
+      "name": "dynamicTypeSize",
+      "swift": "dynamicTypeSize(_ size: DynamicTypeSize)",
+      "doc": "Sets the Dynamic Type size of the view and its children.",
+      "arguments": [
+        {
+          "name": "size",
+          "type": "DynamicTypeSize"
+        }
+      ],
+      "body": "content.dynamicTypeSize(size)"
+    },
+    {
+      "name": "environment",
+      "variant": "ColorScheme",
+      "internal": true,
+      "swift": "environment(\\.colorScheme, _ value: ColorScheme)",
+      "doc": "Sets the color scheme in the environment of the view and its children. Created by the Environment adapter for EnvironmentValues.ColorScheme.",
+      "arguments": [
+        {
+          "name": "value",
+          "type": "ColorScheme"
+        }
+      ],
+      "body": "content.environment(\\.colorScheme, value)"
+    },
+    {
+      "name": "environment",
+      "variant": "DynamicTypeSize",
+      "internal": true,
+      "swift": "environment(\\.dynamicTypeSize, _ value: DynamicTypeSize)",
+      "doc": "Sets the Dynamic Type size in the environment of the view and its children. Created by the Environment adapter for EnvironmentValues.DynamicTypeSize.",
+      "arguments": [
+        {
+          "name": "value",
+          "type": "DynamicTypeSize"
+        }
+      ],
+      "body": "content.environment(\\.dynamicTypeSize, value)"
+    },
+    {
+      "name": "environment",
+      "variant": "LayoutDirection",
+      "internal": true,
+      "swift": "environment(\\.layoutDirection, _ value: LayoutDirection)",
+      "doc": "Sets the layout direction in the environment of the view and its children. Created by the Environment adapter for EnvironmentValues.LayoutDirection.",
+      "arguments": [
+        {
+          "name": "value",
+          "type": "LayoutDirection"
+        }
+      ],
+      "body": "content.environment(\\.layoutDirection, value)"
+    },
+    {
+      "name": "environment",
+      "variant": "Locale",
+      "internal": true,
+      "swift": "environment(\\.locale, Locale(identifier: String))",
+      "doc": "Sets the locale (a Locale identifier, for example fr_FR) in the environment of the view and its children. Created by the Environment adapter for EnvironmentValues.Locale.",
+      "arguments": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "body": "content.environment(\\.locale, Locale(identifier: value))"
+    },
+    {
+      "name": "environmentReader",
+      "internal": true,
+      "swift": "@Environment(\\.colorScheme), @Environment(\\.dynamicTypeSize), @Environment(\\.layoutDirection), @Environment(\\.locale) with onChange(of:initial: true)",
+      "doc": "Reads the built-in environment values at the root of a component that reads them, and reports them to C# when they appear and when they change. Added by the reconciler; it changes nothing on screen.",
+      "arguments": [
+        {
+          "name": "action",
+          "type": "action(string)"
+        }
+      ],
+      "body": "content.modifier(NextEnvironmentReader(action: action))"
+    },
+    {
+      "name": "buttonStyleBodies",
+      "internal": true,
+      "swift": "buttonStyle(_ style: some ButtonStyle)",
+      "doc": "The native host of a C# ButtonStyle: the bodies for (pressed, enabled) in the order normal, pressed, disabled, disabled and pressed.",
+      "arguments": [
+        {
+          "name": "bodies",
+          "type": "content"
+        }
+      ],
+      "body": "content.buttonStyle(NextButtonStyle(bodies: bodies))"
+    },
+    {
+      "name": "help",
+      "swift": "help(_ text: Text)",
+      "doc": "Sets the accessibility hint and the macOS tooltip. The supplied text is not localized again.",
+      "arguments": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "body": "content.help(Text(verbatim: text))"
+    },
+    {
+      "name": "scaleEffect",
+      "swift": "scaleEffect(x: CGFloat = 1, y: CGFloat = 1, anchor: UnitPoint = .center)",
+      "doc": "Scales rendered content without changing layout size. Negative x mirrors horizontally. A null anchor uses SwiftUI's center.",
+      "arguments": [
+        {
+          "name": "x",
+          "type": "double",
+          "default": 1.0
+        },
+        {
+          "name": "y",
+          "type": "double",
+          "default": 1.0
+        },
+        {
+          "name": "anchor",
+          "type": "UnitPoint?",
+          "default": null
+        }
+      ],
+      "body": "content.scaleEffect(x: x, y: y, anchor: anchor ?? .center)",
+      "managedValidator": "ApiValidation.ScaleEffect"
+    },
+    {
+      "name": "labelsHidden",
+      "swift": "labelsHidden() -> some View",
+      "doc": "Hides the separate labels of controls in this view. Keep meaningful control labels for accessibility.",
+      "arguments": [],
+      "body": "content.labelsHidden()"
+    },
+    {
+      "name": "withAccessibilityHidden",
+      "swift": "accessibilityHidden(_ hidden: Bool)",
+      "doc": "SwiftUI accessibilityHidden(_:). The With prefix avoids the existing AccessibilityHidden property on every C# view. This modifier does not hide the view visually.",
+      "arguments": [
+        {
+          "name": "hidden",
+          "type": "bool"
+        }
+      ],
+      "body": "content.accessibilityHidden(hidden)"
+    },
+    {
+      "name": "accessibilityAddTraits",
+      "swift": "accessibilityAddTraits(_ traits: AccessibilityTraits)",
+      "doc": "Adds the supplied native accessibility traits. IsModal restricts assistive-technology navigation to modal elements.",
+      "arguments": [
+        {
+          "name": "traits",
+          "type": "AccessibilityTraits"
+        }
+      ],
+      "body": "content.accessibilityAddTraits(traits)",
+      "managedValidator": "ApiValidation.AccessibilityAddTraits"
+    },
+    {
+      "name": "scaleEffect",
+      "variant": "Uniform",
+      "swift": "scaleEffect(_ s: CGFloat, anchor: UnitPoint = .center)",
+      "doc": "Scales rendered content uniformly on both axes without changing layout size. A null anchor uses SwiftUI's center.",
+      "arguments": [
+        {
+          "name": "s",
+          "type": "double"
+        },
+        {
+          "name": "anchor",
+          "type": "UnitPoint?",
+          "default": null
+        }
+      ],
+      "body": "content.scaleEffect(s, anchor: anchor ?? .center)",
+      "managedValidator": "ApiValidation.UniformScaleEffect"
+    },
+    {
+      "name": "allowsHitTesting",
+      "swift": "allowsHitTesting(_ enabled: Bool)",
+      "doc": "Configures whether this view participates in hit testing. With false, taps and drags go to the views behind it.",
+      "arguments": [
+        {
+          "name": "enabled",
+          "type": "bool"
+        }
+      ],
+      "body": "content.allowsHitTesting(enabled)"
+    }
+  ]
+}
