@@ -4645,6 +4645,9 @@ interface NXTFactory
     [Static, Export("modScaleEffectUniformWithS:anchor:")]
     NXTModifier ModScaleEffectUniform(double s, string anchor);
 
+    [Static, Export("modAllowsHitTestingWithEnabled:")]
+    NXTModifier ModAllowsHitTesting(bool enabled);
+
 }
 
 [BaseType(typeof(NSObject))]

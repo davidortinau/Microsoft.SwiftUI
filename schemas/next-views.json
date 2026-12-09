@@ -5316,6 +5316,18 @@
       ],
       "body": "content.scaleEffect(s, anchor: anchor ?? .center)",
       "managedValidator": "ApiValidation.UniformScaleEffect"
+    },
+    {
+      "name": "allowsHitTesting",
+      "swift": "allowsHitTesting(_ enabled: Bool)",
+      "doc": "Configures whether this view participates in hit testing. With false, taps and drags go to the views behind it.",
+      "arguments": [
+        {
+          "name": "enabled",
+          "type": "bool"
+        }
+      ],
+      "body": "content.allowsHitTesting(enabled)"
     }
   ]
 }

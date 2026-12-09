@@ -4984,6 +4984,8 @@ public final class NXTFactory: NSObject {
     public static func modAccessibilityAddTraits(traits: String) -> NXTModifier { NXTModAccessibilityAddTraits(traits: traits) }
     @objc(modScaleEffectUniformWithS:anchor:)
     public static func modScaleEffectUniform(s: Double, anchor: String) -> NXTModifier { NXTModScaleEffectUniform(s: s, anchor: anchor) }
+    @objc(modAllowsHitTestingWithEnabled:)
+    public static func modAllowsHitTesting(enabled: Bool) -> NXTModifier { NXTModAllowsHitTesting(enabled: enabled) }
 }
 
 @MainActor
@@ -6563,5 +6565,18 @@ final class NXTModScaleEffectUniform: NXTModifier {
         let s = self.s
         let anchor: UnitPoint? = self.anchor.isEmpty ? nil : nextModUnitPoint(self.anchor)
         return AnyView(content.scaleEffect(s, anchor: anchor ?? .center))
+    }
+}
+
+final class NXTModAllowsHitTesting: NXTModifier {
+    let enabled: Bool
+    init(enabled: Bool) {
+        self.enabled = enabled
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let enabled = self.enabled
+        return AnyView(content.allowsHitTesting(enabled))
     }
 }

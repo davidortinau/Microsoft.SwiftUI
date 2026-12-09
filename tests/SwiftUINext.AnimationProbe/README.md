@@ -13,14 +13,14 @@ cp tests/SwiftUINext.AnimationProbe/Info.plist "$OUT/Plain.app/Info.plist"
 /usr/libexec/PlistBuddy -c 'Add :CFBundleIdentifier string com.next.gaps.plain' "$OUT/Plain.app/Info.plist"
 /usr/libexec/PlistBuddy -c 'Add :CFBundleExecutable string Plain' "$OUT/Plain.app/Info.plist"
 /usr/libexec/PlistBuddy -c 'Add :CFBundlePackageType string APPL' "$OUT/Plain.app/Info.plist"
-xcrun swiftc tests/SwiftUINext.AnimationProbe/{Plain.swift,DatePickerPlain.swift,ToolbarPlain.swift,ButtonRolePlain.swift,EditorPlain.swift,GradientPlain.swift,RuntimeApiPlain.swift} -parse-as-library \
+xcrun swiftc tests/SwiftUINext.AnimationProbe/{Plain.swift,DatePickerPlain.swift,ToolbarPlain.swift,ButtonRolePlain.swift,EditorPlain.swift,GradientPlain.swift,RuntimeApiPlain.swift,HitTestingPlain.swift} -parse-as-library \
   -target arm64-apple-ios18.0-simulator -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
   -o "$OUT/Plain.app/Plain"
 codesign --force --sign - "$OUT/Plain.app"
 dotnet build tests/SwiftUINext.AnimationProbe/AnimationProbe.csproj -t:Rebuild
 xcrun simctl install "$DEVICE" "$OUT/Plain.app"
 xcrun simctl install "$DEVICE" tests/SwiftUINext.AnimationProbe/bin/Debug/net11.0-ios/iossimulator-arm64/AnimationProbe.app
-cp tests/SwiftUINext.AnimationProbe/{project.yml,AnimationTests.swift,DatePickerTests.swift,ToolbarTests.swift,ButtonRoleTests.swift,EditorTests.swift,GradientTests.swift,RuntimeApiTests.swift,KeyboardAccessibilityTests.swift} "$OUT/"
+cp tests/SwiftUINext.AnimationProbe/{project.yml,AnimationTests.swift,DatePickerTests.swift,ToolbarTests.swift,ButtonRoleTests.swift,EditorTests.swift,GradientTests.swift,RuntimeApiTests.swift,KeyboardAccessibilityTests.swift,HitTestingTests.swift} "$OUT/"
 xcodegen generate --spec "$OUT/project.yml" --project "$OUT"
 xcodebuild test -project "$OUT/AnimationTests.xcodeproj" -scheme AnimationTests \
   -destination "platform=iOS Simulator,id=$DEVICE" -collect-test-diagnostics never \
@@ -36,7 +36,7 @@ python3 tests/SwiftUINext.AnimationProbe/measure-gradient.py "$OUT/screenshots"
 python3 tests/SwiftUINext.AnimationProbe/measure-api.py "$OUT/screenshots"
 ```
 
-The full command runs 16 tests. It currently exits 65 with one expected failure:
+The full command runs 17 tests. It currently exits 65 with one expected failure:
 `KeyboardAccessibilityTests/testTrailingButtonNameStateAndAction`. Keep this
 test enabled. To run the other 15 tests separately, add
 `-skip-testing:AnimationTests/KeyboardAccessibilityTests` and use a different

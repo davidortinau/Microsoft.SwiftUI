@@ -17,6 +17,8 @@ import SwiftUI
                 EditorPlain()
             } else if ProcessInfo.processInfo.environment["GAP_MODE"] == "gradient" {
                 GradientPlain()
+            } else if ProcessInfo.processInfo.environment["GAP_MODE"] == "hit" {
+                HitTestingPlain()
             } else if let mode = ProcessInfo.processInfo.environment["GAP_MODE"],
                       ["press", "sheet", "transition"].contains(mode) {
                 RuntimeApiPlain(mode: mode)

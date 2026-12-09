@@ -1255,6 +1255,11 @@ internal sealed record ScaleEffectUniformModifier(double S, global::Microsoft.Sw
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModScaleEffectUniform(S, Anchor?.Spec ?? "");
 }
 
+internal sealed record AllowsHitTestingModifier(bool Enabled) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAllowsHitTesting(Enabled);
+}
+
 /// <summary>
 /// SwiftUI view modifiers for every element. Each method adds one modifier to a copy of the
 /// element, and the native view applies the modifiers in call order, as SwiftUI does: for example,
@@ -2212,6 +2217,18 @@ public static class ElementModifiers
     {
         ApiValidation.UniformScaleEffect(s, anchor);
         return (T)element.WithModifier(new ScaleEffectUniformModifier(s, anchor));
+    }
+
+    /// <summary>
+    /// Configures whether this view participates in hit testing. With false, taps and drags go to the
+    /// views behind it.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: allowsHitTesting(_ enabled: Bool).
+    /// </remarks>
+    public static T AllowsHitTesting<T>(this T element, bool enabled) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new AllowsHitTestingModifier(enabled));
     }
 
 }

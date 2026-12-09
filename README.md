@@ -95,6 +95,9 @@ control labels. For example, it removes the label column of a macOS Form with
 TextField and SecureField rows. Keep meaningful field labels: SwiftUI uses
 them for accessibility even when they are not drawn.
 
+Use `.AllowsHitTesting(false)` on a decorative view in front of controls so
+taps and drags reach the views behind it, as SwiftUI `allowsHitTesting(_:)` does.
+
 Use `.WithAccessibilityHidden(hidden)` for an explicit SwiftUI
 `accessibilityHidden(_:)` modifier. The `With` prefix avoids the existing
 `AccessibilityHidden` property on every view. Use

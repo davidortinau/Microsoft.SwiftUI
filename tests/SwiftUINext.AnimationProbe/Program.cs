@@ -14,6 +14,7 @@ NextApplication.Run<Component>(() => System.Environment.GetEnvironmentVariable("
     "editor" => new EditorProbe(),
     "gradient" => new GradientProbe(),
     "press" or "sheet" or "transition" => new RuntimeApiProbe(),
+    "hit" => new HitTestingProbe(),
     _ => new AnimationProbe()
 });
 
