@@ -1050,7 +1050,7 @@ internal sealed record AccessibilityValueModifier(string Value) : Modifier
 
 internal sealed record AccessibilityAdjustableActionModifier(System.Action<global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection> Action) : Modifier
 {
-    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAccessibilityAdjustableAction(target.Action<AccessibilityAdjustableActionModifier, string>(modifier => value => { if (NextEnumSpecs.ParseAccessibilityAdjustmentDirection(value) is { } parsed) modifier.Action(parsed); else System.Console.WriteLine($"NEXT_DIAGNOSTIC key=(none) property=AccessibilityAdjustmentDirection value={value} error=Unknown fix=Use one of: increment, decrement. The native view uses no action."); }));
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAccessibilityAdjustableAction(target.Action<AccessibilityAdjustableActionModifier, string>(modifier => value => { if (NextEnumSpecs.ParseAccessibilityAdjustmentDirection(value) is { } parsed) modifier.Action(parsed); else System.Console.WriteLine($"NEXT_PROPERTY_ERROR key=(none) property=AccessibilityAdjustmentDirection value={value} error=Unknown fix=Use one of: increment, decrement. The native view uses no action."); }));
     internal override long PayloadBytes => System.IntPtr.Size;
 
     public bool Equals(AccessibilityAdjustableActionModifier? other) => other is not null;

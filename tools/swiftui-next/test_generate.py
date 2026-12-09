@@ -584,9 +584,9 @@ namespace Microsoft.SwiftUI.Next.Native
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertEqual([line for line in run.stdout.splitlines() if line.startswith("ACTION:")],
                          ["ACTION:Increment", "ACTION:Decrement"])
-        diagnostics = [line for line in run.stdout.splitlines() if line.startswith("NEXT_DIAGNOSTIC ")]
+        diagnostics = [line for line in run.stdout.splitlines() if line.startswith("NEXT_PROPERTY_ERROR ")]
         self.assertEqual(diagnostics, [
-            "NEXT_DIAGNOSTIC key=(none) property=AccessibilityAdjustmentDirection "
+            "NEXT_PROPERTY_ERROR key=(none) property=AccessibilityAdjustmentDirection "
             "value=futureDirection error=Unknown fix=Use one of: increment, decrement. "
             "The native view uses no action.",
         ], run.stdout)
