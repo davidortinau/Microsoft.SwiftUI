@@ -135,6 +135,8 @@ animation for that value. Animation values also support delay, speed, and repeti
 `kCTFontCascadeListAttribute` list. Characters that the main font cannot draw use
 the cascade fonts in order. `Bold()` and `Weight(...)` do not change the cascade
 faces, so to draw bold fallback characters, put the bold face in the list.
+If the main font has only one face, such as Neucha, they do not change its
+glyphs either.
 Names must not be blank or contain `:`, `,` or `;`.
 
 `new LinearGradient(colors, UnitPoint.Leading, UnitPoint.Trailing)` converts to

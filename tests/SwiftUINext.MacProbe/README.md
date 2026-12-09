@@ -113,9 +113,12 @@ For the scale pair, write captures to `next` and `plain` directories. Run
 `python3 tests/SwiftUINext.MacProbe/measure-uniform-scale.py "$OUT"`. It checks
 painted dimensions of 60 x 60 for uniform scaling, 60 x 40 for named x, and
 40 x 60 for named y, plus exact paired pixels and the uniform finite-input
-guard. The paired compare crops each capture to its saturated square pixels, so
-window chrome and titles do not enter the compare; the two apps' windows can
-differ in size. The one-argument C# adapter resolves the ambiguity between two
+guard. Each app log must name its own folder and give `topInset`; the script
+removes that many rows (the title bar, at 1x) before any mask, so active
+traffic lights (#FF5F57 is saturated red) do not enter the uniform mask. The
+paired compare then crops each capture to its saturated square pixels, so
+window titles do not enter the compare; the two apps' windows can differ in
+size. The one-argument C# adapter resolves the ambiguity between two
 native overloads whose remaining parameters are optional.
 `samples/SwiftUINext.Settings/ApiCompileFixtures.cs` calls `.ScaleEffect(1.5)` so
 the normal Settings build fails with CS0121 if the adapter is removed.

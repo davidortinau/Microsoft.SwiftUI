@@ -389,7 +389,8 @@ public readonly record struct Font
     /// CoreText draws characters that the named font cannot draw with the first cascade font that
     /// can. The size does not scale with dynamic type. <c>Bold()</c> and <c>Weight(...)</c> do not change
     /// the cascade faces, so put the bold face itself in the list, for example
-    /// <c>"AppleSDGothicNeo-Bold"</c>.
+    /// <c>"AppleSDGothicNeo-Bold"</c>. If the main font has only one face, such as Neucha, they
+    /// do not change its glyphs either.
     /// </summary>
     /// <param name="name">The PostScript or family name of the font.</param>
     /// <param name="size">The point size.</param>
