@@ -22,6 +22,11 @@ Set `PROBE_OUTPUT` to an evidence directory and `GAP_MODE` to:
   Scroll rows at 900 x 700, 1280 x 420, or 1280 x 900. These use 12 flexible-width
   plain custom button labels, 42-point row content, 4-point spacing, a divider,
   and 8-point container padding in a fixed 260-point balanced split sidebar.
+- `l3-items`, `l3-empty`, with optional `-visible` or `-toggle` suffixes
+  (KD-SH-L3): a balanced split view whose detail `NavigationStack` page has a
+  40-point red top bar, with or without a `primaryAction` item. `-visible` adds
+  `.toolbarVisibility(.visible, for: .windowToolbar)`; `-toggle` keeps the
+  sidebar toggle instead of `toolbar(removing: .sidebarToggle)`.
 - `hscroll`: twelve 60 x 40 tiles with 8-point spacing in a 300 x 80 horizontal
   scroll view: plain `ScrollView(.horizontal) { HStack(spacing: 8) }` and Next
   `HScroll` with `ShowsIndicators = true`.
@@ -93,6 +98,16 @@ row identifiers and both capture roots at the same sizes. Equal blank cache
 captures are not proof that either app renders correctly on screen.
 The native width preference must follow `toolbar(removing:)`, as it does in
 the runtime; reversing them gives a 144-point native column instead of 260.
+
+For the KD-SH-L3 pair, write captures to `<mode>/plain` and `<mode>/next` for
+all six `l3-*` modes. Run `python3 tests/SwiftUINext.MacProbe/measure-l3.py "$OUT"`.
+Both apps log `topInset` (window frame height minus `contentLayoutRect` height),
+and the script finds the red bar's top row in each capture. Plain SwiftUI has no
+window toolbar when the sidebar toggle is removed and the page has no items: the
+detail content starts at 32 points instead of 52. `.toolbarVisibility(.visible,
+for: .windowToolbar)` does not change this; keeping the sidebar toggle does.
+The script requires Next to equal plain in every mode, so a 20-point shift
+between pages with and without toolbar items is native SwiftUI behavior.
 
 For the scale pair, write captures to `next` and `plain` directories. Run
 `python3 tests/SwiftUINext.MacProbe/measure-uniform-scale.py "$OUT"`. It checks

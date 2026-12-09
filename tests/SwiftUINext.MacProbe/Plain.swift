@@ -110,7 +110,7 @@ struct Sidebar: View {
                 guard let png = bitmap.representation(using: .png, properties: [:]) else { fatalError("No PNG") }
                 let path = "\(output)/plain-\(mode)-\(index).png"
                 do { try png.write(to: URL(fileURLWithPath: path)) } catch { fatalError("\(error)") }
-                print("CAPTURE \(path) bounds=\(view.bounds) key=\(window.isKeyWindow) occlusion=\(window.occlusionState) toolbar=\(String(describing: window.toolbar?.isVisible))")
+                print("CAPTURE \(path) bounds=\(view.bounds) key=\(window.isKeyWindow) occlusion=\(window.occlusionState) toolbar=\(String(describing: window.toolbar?.isVisible)) topInset=\(window.frame.height - window.contentLayoutRect.height)")
                 if let frame = view.superview {
                     guard let bitmap = frame.bitmapImageRepForCachingDisplay(in: frame.bounds) else { fatalError("No frame bitmap") }
                     frame.cacheDisplay(in: frame.bounds, to: bitmap)
@@ -186,6 +186,8 @@ struct Sidebar: View {
                             .scaleEffect(x: -0.75, y: 1.25, anchor: .topLeading)
                     }
                 }
+            } else if mode.hasPrefix("l3") {
+                l3Split
             } else {
                 if mode.hasPrefix("sidebar") { split.navigationSplitViewStyle(.balanced) }
                 else { split }
@@ -201,6 +203,33 @@ struct Sidebar: View {
         } detail: {
             NavigationStack { Text("Detail") }
         }.frame(minWidth: 600, minHeight: 200).buttonStyle(.plain)
+    }
+
+    // KD-SH-L3: a detail page with and without a primaryAction item, optionally with the
+    // window toolbar forced visible. The red bar marks the top of the detail content.
+    private var l3Split: some View {
+        NavigationSplitView(columnVisibility: .constant(.all)) {
+            if mode.contains("-toggle") {
+                Sidebar().navigationSplitViewColumnWidth(min: 260, ideal: 260, max: 260)
+            } else {
+                Sidebar().toolbar(removing: .sidebarToggle)
+                    .navigationSplitViewColumnWidth(min: 260, ideal: 260, max: 260)
+            }
+        } detail: {
+            NavigationStack {
+                let page = VStack(spacing: 0) {
+                    Text("").frame(maxWidth: .infinity, minHeight: 40, maxHeight: 40).background(Color.red)
+                    Spacer()
+                }
+                let items = page.toolbar {
+                    if mode.hasPrefix("l3-items") {
+                        ToolbarItem(placement: .primaryAction) { Button("Refresh") {} }
+                    }
+                }
+                if mode.hasSuffix("-visible") { items.toolbarVisibility(.visible, for: .windowToolbar) }
+                else { items }
+            }
+        }.navigationSplitViewStyle(.balanced).frame(minWidth: 600, minHeight: 200).buttonStyle(.plain)
     }
 
     private var fields: some View {

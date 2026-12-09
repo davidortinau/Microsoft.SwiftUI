@@ -134,7 +134,7 @@ DispatchQueue.MainQueue.DispatchAfter(new DispatchTime(DispatchTime.Now, TimeSpa
         var path = Path.Combine(output, $"next-{mode}-{captured++}.png");
         if (!png.Save(NSUrl.FromFilename(path), atomically: true))
             throw new IOException("Cannot save " + path);
-        Console.WriteLine($"CAPTURE {path} bounds={view.Bounds} key={window.IsKeyWindow} occlusion={window.OcclusionState} toolbar={window.Toolbar?.Visible}");
+        Console.WriteLine($"CAPTURE {path} bounds={view.Bounds} key={window.IsKeyWindow} occlusion={window.OcclusionState} toolbar={window.Toolbar?.Visible} topInset={window.Frame.Height - window.ContentLayoutRect.Height}");
         if (view.Superview is { } frame)
         {
             using var frameBitmap = frame.BitmapImageRepForCachingDisplayInRect(frame.Bounds)
@@ -263,6 +263,37 @@ sealed class MacShellProbe(string mode) : Component
                     }
                 ]
             };
+        if (mode.StartsWith("l3", StringComparison.Ordinal))
+        {
+            // KD-SH-L3: a detail page with and without a primaryAction item, optionally with the
+            // window toolbar forced visible. The red bar marks the top of the detail content.
+            Element page = new VStack("l3-page")
+            {
+                Spacing = 0,
+                Children = [
+                    new Text("l3-bar") { Value = "" }
+                        .Frame(maxWidth: double.PositiveInfinity, minHeight: 40, maxHeight: 40).Background(Color.Red),
+                    new Spacer("l3-space")
+                ]
+            };
+            page = new Toolbar("l3-toolbar")
+            {
+                Children = mode.StartsWith("l3-items", StringComparison.Ordinal)
+                    ? [page, new ToolbarItem("l3-refresh") { Placement = "primaryAction", Children = [new Button("l3-refresh-button") { Title = "Refresh" }] }]
+                    : [page]
+            };
+            if (mode.EndsWith("-visible", StringComparison.Ordinal))
+                page = page.ToolbarVisibility(Visibility.Visible, ToolbarPlacement.WindowToolbar);
+            return new SplitView("l3-split")
+            {
+                ColumnVisibility = "all", SidebarToggleHidden = !mode.Contains("-toggle", StringComparison.Ordinal), Style = "balanced",
+                SidebarMinWidth = 260, SidebarIdealWidth = 260, SidebarMaxWidth = 260,
+                Children = [
+                    new VStack("sidebar") { Children = [new Text("sidebar-text") { Value = "Sidebar" }, new Spacer("sidebar-space")] },
+                    new NavigationStack("detail") { Children = [page] }
+                ]
+            }.Frame(minWidth: 600, minHeight: 200).ButtonStyle(PrimitiveButtonStyle.Plain);
+        }
         var sourceSidebar = mode.StartsWith("sidebar", StringComparison.Ordinal);
         Element Row(int i)
         {
