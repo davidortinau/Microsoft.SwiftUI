@@ -318,9 +318,31 @@ public readonly record struct EdgeInsets(double Top = 0, double Leading = 0, dou
 /// <summary>SwiftUI <c>Font</c>. Chain the methods as in Swift: <c>Font.Title.Bold()</c>.</summary>
 public readonly record struct Font
 {
-    private Font(string spec) => Spec = spec;
+    // A FontWeight is kept as its number after this marker and is named in Spec, when the modifier is
+    // sent. Then an undefined value is reported with the element key, and once for each change.
+    private const char WeightMarker = '\0';
 
-    internal string Spec { get; }
+    private Font(string raw) => _raw = raw;
+
+    private readonly string _raw;
+
+    internal string Spec => _raw is null || _raw.IndexOf(WeightMarker) < 0 ? _raw! : ResolveWeights(_raw);
+
+    private static string ResolveWeights(string raw)
+    {
+        var text = new global::System.Text.StringBuilder(raw.Length);
+        var start = 0;
+        for (var marker = raw.IndexOf(WeightMarker); marker >= 0; marker = raw.IndexOf(WeightMarker, start))
+        {
+            text.Append(raw, start, marker - start);
+            var end = raw.IndexOf(';', marker);
+            if (end < 0) end = raw.Length;
+            var value = int.Parse(raw.AsSpan(marker + 1, end - marker - 1), global::System.Globalization.CultureInfo.InvariantCulture);
+            text.Append(((FontWeight)value).Spec());
+            start = end;
+        }
+        return text.Append(raw, start, raw.Length - start).ToString();
+    }
 
     /// <summary>SwiftUI <c>Font.largeTitle</c>.</summary>
     public static Font LargeTitle => System(TextStyle.LargeTitle);
@@ -360,6 +382,7 @@ public readonly record struct Font
     public static Font Custom(string name, double size, TextStyle? relativeTo = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        if (name.Contains(WeightMarker)) throw new ArgumentException("A font name cannot contain a NUL character.", nameof(name));
         var head = FormattableString.Invariant($"custom:{name}:{size}");
         return new(relativeTo is { } style ? $"{head}:{Name(style)}" : head);
     }
@@ -368,23 +391,25 @@ public readonly record struct Font
     public static Font CustomFixedSize(string name, double fixedSize)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        if (name.Contains(WeightMarker)) throw new ArgumentException("A font name cannot contain a NUL character.", nameof(name));
         return new(FormattableString.Invariant($"fixed:{name}:{fixedSize}"));
     }
 
     /// <summary>SwiftUI <c>font.weight(_:)</c>.</summary>
-    public Font Weight(FontWeight weight) => new($"{Spec};weight={weight.Spec()}");
+    public Font Weight(FontWeight weight) =>
+        new(FormattableString.Invariant($"{_raw};weight={WeightMarker}{(int)weight}"));
 
     /// <summary>SwiftUI <c>font.bold()</c>.</summary>
-    public Font Bold() => new(Spec + ";bold");
+    public Font Bold() => new(_raw + ";bold");
 
     /// <summary>SwiftUI <c>font.italic()</c>.</summary>
-    public Font Italic() => new(Spec + ";italic");
+    public Font Italic() => new(_raw + ";italic");
 
     /// <summary>SwiftUI <c>font.monospacedDigit()</c>.</summary>
-    public Font MonospacedDigit() => new(Spec + ";monospacedDigit");
+    public Font MonospacedDigit() => new(_raw + ";monospacedDigit");
 
     /// <summary>SwiftUI <c>font.monospaced()</c>.</summary>
-    public Font Monospaced() => new(Spec + ";monospaced");
+    public Font Monospaced() => new(_raw + ";monospaced");
 
     private static string Name(TextStyle style) => style switch
     {
@@ -410,7 +435,11 @@ public readonly record struct Font
     };
 
     /// <inheritdoc/>
-    public override string ToString() => Spec ?? "";
+    public override string ToString()
+    {
+        using (NextDiagnostics.Property("", quiet: true))
+            return Spec ?? "";
+    }
 }
 
 /// <summary>SwiftUI <c>RoundedCornerStyle</c>.</summary>

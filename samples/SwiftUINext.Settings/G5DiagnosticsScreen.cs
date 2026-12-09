@@ -12,6 +12,8 @@ namespace SwiftUINext.Settings;
 //   - an out-of-range ListStyle enum value (it changes on each bump),
 //   - an out-of-range Alignment enum value that does not change, beside a Padding that changes on each
 //     bump. The changed Padding sends the chain again; the unchanged Alignment is reported once only,
+//   - an undefined FontWeight in a Font that does not change, beside a Padding that changes on each bump.
+//     It is reported once only, with the element key,
 //   - a native modifier on a ComponentHost (the argument changes on each bump). Since 2153b22 the
 //     modifier is applied to the component, so it gives no diagnostic; the test checks that.
 // The screen copies the runtime's Console lines that start with "NEXT_" and shows them, so the UI test
@@ -64,6 +66,9 @@ internal sealed class G5DiagnosticsScreen : Component
             new ComponentHost("g5.host", _child).Padding(_bump % 2 == 0 ? 4 : 8),
             new Text("g5.constant") { Value = "Constant alignment" }
                 .Frame(width: 200, alignment: (Alignment)77)
+                .Padding(_bump % 2 == 0 ? 2 : 6),
+            new Text("g5.font") { Value = "Constant font weight" }
+                .Font(Font.Body.Weight((FontWeight)88))
                 .Padding(_bump % 2 == 0 ? 2 : 6),
             new List("g5.list")
             {

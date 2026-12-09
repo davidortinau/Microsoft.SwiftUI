@@ -596,6 +596,25 @@ class GeneratorTests(unittest.TestCase):
                     missing.append(f"{view['name']}.{prop['name']}")
         self.assertEqual(missing, [])
 
+    def test_split_view_gauge_and_photos_picker_styles_give_a_keyed_diagnostic_once(self):
+        # G5: these styles are checked as other styles are. The check is in the changed-value branch,
+        # so an unknown value gives one line with the element key when it changes, not on each render.
+        schema = json.loads((GENERATOR.parents[2] / "schemas/next-views.json").read_text(encoding="utf-8"))
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text(encoding="utf-8")
+        styles = {"SplitView": ["automatic", "balanced", "prominentDetail"],
+                  "Gauge": ["ring", "circular", "circularCapacity", "linear"],
+                  "PhotosPicker": ["", "bordered", "borderedProminent", "borderless", "plain"]}
+        for view, values in styles.items():
+            pattern = " or ".join(json.dumps(value) for value in values)
+            self.assertIn("        if (old is null || old.Style != Style)\n        {\n"
+                          "            var sentStyle = Style;\n"
+                          "            native.Style = sentStyle;\n"
+                          "            NextDiagnostics.CountSet(sentStyle);\n"
+                          f'            if (sentStyle is not ({pattern})) NextDiagnostics.UnknownValue('
+                          f'Key, "{view}.Style", sentStyle, ', elements, view)
+
     def test_enum_properties_give_their_diagnostic_the_element_key(self):
         # G5: Apply opens a diagnostic scope with the key, so an undefined enum value names its element.
         enums = [{"name": "HorizontalAlignment", "swiftType": "HorizontalAlignment", "doc": "Alignment.",

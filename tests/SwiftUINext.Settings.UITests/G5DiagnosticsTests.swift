@@ -38,11 +38,12 @@ final class G5DiagnosticsTests: XCTestCase {
             // A modifier on a ComponentHost is applied to the component (2153b22), so it gives no
             // NEXT_MODIFIER_ERROR. Each render gives three NEXT_PROPERTY_ERROR lines: Picker.Style,
             // Tabs.Style and ListStyle. The constant Alignment 77 on g5.constant gives one line on the first
-            // render only, although its changed Padding sends the chain again. The summary is made before the
+            // render only, although its changed Padding sends the chain again. The constant FontWeight 88 on
+            // g5.font also gives one line, with its key, on the first render only. The summary is made before the
             // render, so it counts the earlier renders.
             let summary = app.staticTexts["g5.summary"].label
             print("NEXT_G5 bump=\(count) summary=\(summary)")
-            XCTAssertEqual(summary, "modifier=0 render=0 errors=\(3 * count + 1)")
+            XCTAssertEqual(summary, "modifier=0 render=0 errors=\(3 * count + 2)")
         }
         let text = lines(app)
         XCTAssertTrue(text.contains("NEXT_PROPERTY_ERROR key=g5.picker property=Picker.Style value=carousel error=Unknown"))
@@ -50,6 +51,9 @@ final class G5DiagnosticsTests: XCTestCase {
         XCTAssertTrue(text.contains("NEXT_PROPERTY_ERROR key=g5.list property=ListStyle value=99 error=Unknown"))
         XCTAssertTrue(text.contains("NEXT_PROPERTY_ERROR key=g5.constant property=Alignment value=77 error=Unknown"))
         XCTAssertFalse(text.contains("NEXT_MODIFIER_ERROR"))
+        XCTAssertEqual(text.components(separatedBy: "property=FontWeight").count - 1, 1)
+        XCTAssertTrue(text.contains("NEXT_PROPERTY_ERROR key=g5.font property=FontWeight value=88 error=Unknown"))
+        XCTAssertFalse(text.contains("key=(none)"))
         print("NEXT_G5 lines=\(lines(app))")
         let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = "next-g5diag"; a.lifetime = .keepAlways; add(a)
     }
