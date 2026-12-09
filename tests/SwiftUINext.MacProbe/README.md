@@ -12,6 +12,8 @@ Set `PROBE_OUTPUT` to an evidence directory and `GAP_MODE` to:
 - `scroll` or `list`: overflowing custom-label buttons in a split-view sidebar.
 - `toolbar-visible` or `toolbar-hidden`: native window-toolbar chrome.
 - `window-zero` or `window-negative`: native default-size clamping at zero or -100.
+- `labels-visible` or `labels-hidden`: a grouped Form with filled TextField and
+  SecureField controls, with or without `.LabelsHidden()` on the Form.
 
 Each app writes its own AX attributes and captures after ten seconds, then
 terminates. Call `EnableAX <PID>` before the capture to include AX attributes.
@@ -52,6 +54,12 @@ dotnet build tests/SwiftUINext.MacProbe/MacProbe.csproj -t:Rebuild -p:ToolbarPla
 # Restore the regular fixture.
 dotnet build tests/SwiftUINext.MacProbe/MacProbe.csproj -t:Rebuild
 ```
+
+For the label pair, write captures and logs to `labels-visible-next`,
+`labels-visible-plain`, `labels-hidden-next`, and `labels-hidden-plain`. Run
+`python3 tests/SwiftUINext.MacProbe/measure-labels.py "$OUT"`. It checks exact
+paired pixels, a visible difference between states, one AX node per field,
+the filled text value, and the control labels retained in AX when hidden.
 
 ## Capture limitation
 

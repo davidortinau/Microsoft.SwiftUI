@@ -113,6 +113,17 @@ sealed class MacShellProbe(string mode) : Component
 {
     protected override Element Body()
     {
+        if (mode.StartsWith("labels", StringComparison.Ordinal))
+        {
+            var form = new Form("form")
+            {
+                Children = [
+                    new TextField("account") { Placeholder = "Account prompt", Value = "sample value" },
+                    new SecureField("secret") { Placeholder = "Secret prompt", Value = "sample" }
+                ]
+            };
+            return mode == "labels-hidden" ? form.LabelsHidden() : form;
+        }
         if (mode.StartsWith("toolbar", StringComparison.Ordinal))
             return new VStack("toolbar-content")
             {

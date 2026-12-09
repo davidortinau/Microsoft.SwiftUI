@@ -1217,6 +1217,11 @@ internal sealed record ScaleEffectModifier(double X, double Y, global::Microsoft
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModScaleEffect(X, Y, Anchor?.Spec ?? "");
 }
 
+internal sealed record LabelsHiddenModifier() : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModLabelsHidden();
+}
+
 /// <summary>
 /// SwiftUI view modifiers for every element. Each method adds one modifier to a copy of the
 /// element, and the native view applies the modifiers in call order, as SwiftUI does: for example,
@@ -2123,6 +2128,19 @@ public static class ElementModifiers
     {
         ApiValidation.ScaleEffect(x, y, anchor);
         return (T)element.WithModifier(new ScaleEffectModifier(x, y, anchor));
+    }
+
+    /// <summary>
+    /// Hides the separate labels of controls in this view. Keep meaningful control labels for
+    /// accessibility.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: labelsHidden() -&gt; some View. A property of the same name hides this method on
+    /// Toggle; set that property there.
+    /// </remarks>
+    public static T LabelsHidden<T>(this T element) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new LabelsHiddenModifier());
     }
 
 }

@@ -91,7 +91,13 @@ struct Sidebar: View {
 
     var body: some Scene {
         WindowGroup {
-            if mode.hasPrefix("toolbar") {
+            if mode.hasPrefix("labels") {
+                if mode == "labels-hidden" {
+                    fields.labelsHidden()
+                } else {
+                    fields
+                }
+            } else if mode.hasPrefix("toolbar") {
                 VStack {
                     Text("Window toolbar probe")
                 }.frame(minWidth: 600, minHeight: 200)
@@ -120,5 +126,12 @@ struct Sidebar: View {
             }
         }.defaultSize(width: mode == "window-zero" ? 0 : mode == "window-negative" ? -100 : mode == "window" ? 1120 : 900,
             height: mode == "window-zero" ? 0 : mode == "window-negative" ? -100 : mode == "window" ? 680 : 450)
+    }
+
+    private var fields: some View {
+        Form {
+            TextField("Account prompt", text: .constant("sample value")).accessibilityIdentifier("account")
+            SecureField("Secret prompt", text: .constant("sample")).accessibilityIdentifier("secret")
+        }.formStyle(.grouped)
     }
 }

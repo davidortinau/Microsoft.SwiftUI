@@ -5250,6 +5250,13 @@
       ],
       "body": "content.scaleEffect(x: x, y: y, anchor: anchor ?? .center)",
       "managedValidator": "ApiValidation.ScaleEffect"
+    },
+    {
+      "name": "labelsHidden",
+      "swift": "labelsHidden() -> some View",
+      "doc": "Hides the separate labels of controls in this view. Keep meaningful control labels for accessibility.",
+      "arguments": [],
+      "body": "content.labelsHidden()"
     }
   ]
 }

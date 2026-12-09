@@ -4633,6 +4633,9 @@ interface NXTFactory
     [Static, Export("modScaleEffectWithX:y:anchor:")]
     NXTModifier ModScaleEffect(double x, double y, string anchor);
 
+    [Static, Export("modLabelsHidden")]
+    NXTModifier ModLabelsHidden();
+
 }
 
 [BaseType(typeof(NSObject))]

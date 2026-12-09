@@ -4976,6 +4976,8 @@ public final class NXTFactory: NSObject {
     public static func modHelp(text: String) -> NXTModifier { NXTModHelp(text: text) }
     @objc(modScaleEffectWithX:y:anchor:)
     public static func modScaleEffect(x: Double, y: Double, anchor: String) -> NXTModifier { NXTModScaleEffect(x: x, y: y, anchor: anchor) }
+    @objc(modLabelsHidden)
+    public static func modLabelsHidden() -> NXTModifier { NXTModLabelsHidden() }
 }
 
 @MainActor
@@ -6495,5 +6497,15 @@ final class NXTModScaleEffect: NXTModifier {
         let y = self.y
         let anchor: UnitPoint? = self.anchor.isEmpty ? nil : nextModUnitPoint(self.anchor)
         return AnyView(content.scaleEffect(x: x, y: y, anchor: anchor ?? .center))
+    }
+}
+
+final class NXTModLabelsHidden: NXTModifier {
+    override init() {
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        return AnyView(content.labelsHidden())
     }
 }

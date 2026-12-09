@@ -82,6 +82,11 @@ is macOS-only and throws on iOS. These values no longer fall back to `Automatic`
 on the wrong system. Guard shared calls with `OperatingSystem.IsIOS()` or
 `OperatingSystem.IsMacOS()`.
 
+Use `.LabelsHidden()` on a control or its container to hide separate native
+control labels. For example, it removes the label column of a macOS Form with
+TextField and SecureField rows. Keep meaningful field labels: SwiftUI uses
+them for accessibility even when they are not drawn.
+
 `OnLongPressGesture(perform, onPressingChanged, minimumDuration: 0.5,
 maximumDistance: 10)` forwards to SwiftUI's long-press modifier. C# puts the
 required callbacks before the optional duration (seconds) and distance (points).
