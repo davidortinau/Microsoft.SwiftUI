@@ -24,6 +24,9 @@ public static class NextApplication
     /// SwiftUI releases them. Use this overload for a node that is made in a drained pool.
     /// </remarks>
     public static void Run(NXTNode root, Action<NextScenePhase>? scenePhaseChanged = null)
+        => Run(root, scenePhaseChanged, null, null);
+
+    private static void Run(NXTNode root, Action<NextScenePhase>? scenePhaseChanged, double? width, double? height)
     {
         ArgumentNullException.ThrowIfNull(root);
         if (!NSThread.IsMain)
@@ -32,7 +35,10 @@ public static class NextApplication
         Action<string>? callback = scenePhaseChanged is null
             ? null
             : name => scenePhaseChanged(ParseScenePhase(name));
-        NXTApplication.Run(root, callback!);
+        if (width is { } w && height is { } h)
+            NXTApplication.Run(root, callback!, w, h);
+        else
+            NXTApplication.Run(root, callback!);
         GC.KeepAlive(root);
         GC.KeepAlive(callback);
     }
@@ -53,6 +59,18 @@ public static class NextApplication
     /// </remarks>
     public static void Run<TComponent>(Func<TComponent> create, Action<NextScenePhase>? scenePhaseChanged = null)
         where TComponent : Component
+        => Run(create, scenePhaseChanged, null, null);
+
+    /// <summary>Starts a SwiftUI WindowGroup with its component content and scene modifiers.</summary>
+    public static void Run<TComponent>(WindowGroup<TComponent> scene, Action<NextScenePhase>? scenePhaseChanged = null)
+        where TComponent : Component
+    {
+        ArgumentNullException.ThrowIfNull(scene);
+        Run(scene.Create, scenePhaseChanged, scene.DefaultWidth, scene.DefaultHeight);
+    }
+
+    private static void Run<TComponent>(Func<TComponent> create, Action<NextScenePhase>? scenePhaseChanged,
+        double? width, double? height) where TComponent : Component
     {
         ArgumentNullException.ThrowIfNull(create);
         if (!NSThread.IsMain)
@@ -65,7 +83,7 @@ public static class NextApplication
             component = create();
             root = component.Root;
         }
-        Run(root, scenePhaseChanged);
+        Run(root, scenePhaseChanged, width, height);
         GC.KeepAlive(component);
     }
 

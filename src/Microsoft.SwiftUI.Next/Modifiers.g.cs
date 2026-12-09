@@ -5,6 +5,34 @@ using Microsoft.SwiftUI.Next.Native;
 namespace Microsoft.SwiftUI.Next.Elements;
 
 /// <summary>
+/// SwiftUI DatePickerComponents: date, hourAndMinute, or their union.
+/// </summary>
+public enum DatePickerComponents
+{
+    /// <summary>SwiftUI <c>[.date, .hourAndMinute]</c>.</summary>
+    DateAndTime,
+    /// <summary>SwiftUI <c>.date</c>.</summary>
+    Date,
+    /// <summary>SwiftUI <c>.hourAndMinute</c>.</summary>
+    HourAndMinute,
+}
+
+/// <summary>
+/// SwiftUI date picker styles.
+/// </summary>
+public enum DatePickerStyle
+{
+    /// <summary>SwiftUI <c>.automatic</c>.</summary>
+    Automatic,
+    /// <summary>SwiftUI <c>.compact</c>.</summary>
+    Compact,
+    /// <summary>SwiftUI <c>.graphical</c>.</summary>
+    Graphical,
+    /// <summary>SwiftUI <c>.wheel</c>.</summary>
+    Wheel,
+}
+
+/// <summary>
 /// SwiftUI Alignment: the position of a view inside a frame or a background.
 /// </summary>
 public enum Alignment
@@ -242,19 +270,26 @@ public enum KeyboardType
 }
 
 /// <summary>
-/// SwiftUI ToolbarPlacement: the bar that toolbarVisibility changes. navigationBar, tabBar and
-/// bottomBar are iOS only; on macOS they are automatic.
+/// SwiftUI ToolbarPlacement: the bar that toolbarVisibility changes. NavigationBar, TabBar and
+/// BottomBar require iOS; WindowToolbar requires macOS. Unsupported placements throw before calling
+/// Swift.
 /// </summary>
 public enum ToolbarPlacement
 {
     /// <summary>SwiftUI <c>.automatic</c>.</summary>
     Automatic,
     /// <summary>SwiftUI <c>.navigationBar</c>.</summary>
+    [global::System.Runtime.Versioning.UnsupportedOSPlatform("macos")]
     NavigationBar,
     /// <summary>SwiftUI <c>.tabBar</c>.</summary>
+    [global::System.Runtime.Versioning.UnsupportedOSPlatform("macos")]
     TabBar,
     /// <summary>SwiftUI <c>.bottomBar</c>.</summary>
+    [global::System.Runtime.Versioning.UnsupportedOSPlatform("macos")]
     BottomBar,
+    /// <summary>SwiftUI <c>.windowToolbar</c>.</summary>
+    [global::System.Runtime.Versioning.SupportedOSPlatform("macos")]
+    WindowToolbar,
 }
 
 /// <summary>
@@ -464,8 +499,38 @@ public enum LayoutDirection
     RightToLeft,
 }
 
+/// <summary>
+/// SwiftUI accessibility traits supported by this adapter: no extra traits or the modal trait.
+/// </summary>
+public enum AccessibilityTraits
+{
+    /// <summary>SwiftUI <c>[]</c>.</summary>
+    None,
+    /// <summary>SwiftUI <c>.isModal</c>.</summary>
+    IsModal,
+}
+
+// Serialization handles all values; the public API validates platform availability.
+#pragma warning disable CA1416
 internal static class NextEnumSpecs
 {
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.DatePickerComponents value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.DatePickerComponents.DateAndTime => "dateAndTime",
+        global::Microsoft.SwiftUI.Next.Elements.DatePickerComponents.Date => "date",
+        global::Microsoft.SwiftUI.Next.Elements.DatePickerComponents.HourAndMinute => "hourAndMinute",
+        _ => NextDiagnostics.UnknownEnum("DatePickerComponents", (int)value, "dateAndTime"),
+    };
+
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.DatePickerStyle value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.DatePickerStyle.Automatic => "automatic",
+        global::Microsoft.SwiftUI.Next.Elements.DatePickerStyle.Compact => "compact",
+        global::Microsoft.SwiftUI.Next.Elements.DatePickerStyle.Graphical => "graphical",
+        global::Microsoft.SwiftUI.Next.Elements.DatePickerStyle.Wheel => "wheel",
+        _ => NextDiagnostics.UnknownEnum("DatePickerStyle", (int)value, "automatic"),
+    };
+
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.Alignment value) => value switch
     {
         global::Microsoft.SwiftUI.Next.Elements.Alignment.Center => "center",
@@ -610,6 +675,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement.NavigationBar => "navigationBar",
         global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement.TabBar => "tabBar",
         global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement.BottomBar => "bottomBar",
+        global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement.WindowToolbar => "windowToolbar",
         _ => NextDiagnostics.UnknownEnum("ToolbarPlacement", (int)value, "automatic"),
     };
 
@@ -730,6 +796,13 @@ internal static class NextEnumSpecs
         _ => NextDiagnostics.UnknownEnum("LayoutDirection", (int)value, "leftToRight"),
     };
 
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.AccessibilityTraits value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.AccessibilityTraits.None => "none",
+        global::Microsoft.SwiftUI.Next.Elements.AccessibilityTraits.IsModal => "isModal",
+        _ => NextDiagnostics.UnknownEnum("AccessibilityTraits", (int)value, "none"),
+    };
+
     internal static global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection? ParseAccessibilityAdjustmentDirection(string value) => value switch
     {
         "increment" => global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection.Increment,
@@ -738,6 +811,7 @@ internal static class NextEnumSpecs
     };
 
 }
+#pragma warning restore CA1416
 
 internal sealed record PaddingLengthModifier(double Length) : Modifier
 {
@@ -872,6 +946,61 @@ internal sealed record OnTapGestureCountModifier(int Count, System.Action Perfor
     public bool Equals(OnTapGestureCountModifier? other) => other is not null && other.Count == Count;
 
     public override int GetHashCode() => System.HashCode.Combine(Count);
+}
+
+internal sealed record OnLongPressGestureModifier(System.Action Perform, double MinimumDuration, double MaximumDistance) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOnLongPressGesture(target.Action<OnLongPressGestureModifier>(modifier => modifier.Perform), MinimumDuration, MaximumDistance);
+    internal override long PayloadBytes => System.IntPtr.Size + 8 + 8;
+
+    public bool Equals(OnLongPressGestureModifier? other) => other is not null && other.MinimumDuration == MinimumDuration && other.MaximumDistance == MaximumDistance;
+
+    public override int GetHashCode() => System.HashCode.Combine(MinimumDuration, MaximumDistance);
+}
+
+internal sealed record OnLongPressGesturePressingModifier(System.Action Perform, System.Action<bool> OnPressingChanged, double MinimumDuration, double MaximumDistance) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModOnLongPressGesturePressing(target.Action<OnLongPressGesturePressingModifier>(modifier => modifier.Perform), target.Action<OnLongPressGesturePressingModifier, bool>(modifier => modifier.OnPressingChanged), MinimumDuration, MaximumDistance);
+    internal override long PayloadBytes => System.IntPtr.Size + System.IntPtr.Size + 8 + 8;
+
+    public bool Equals(OnLongPressGesturePressingModifier? other) => other is not null && other.MinimumDuration == MinimumDuration && other.MaximumDistance == MaximumDistance;
+
+    public override int GetHashCode() => System.HashCode.Combine(MinimumDuration, MaximumDistance);
+}
+
+internal sealed record DatePickerStyleModifier(global::Microsoft.SwiftUI.Next.Elements.DatePickerStyle Style) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModDatePickerStyle(Style.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Style.Spec());
+}
+
+internal sealed record PresentationBackgroundModifier(global::Microsoft.SwiftUI.Next.Elements.ShapeStyle Style) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModPresentationBackground(Style.Spec);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Style.Spec);
+}
+
+internal sealed record TransitionModifier(global::Microsoft.SwiftUI.Next.Elements.AnyTransition Transition) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModTransition(Transition.Spec);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Transition.Spec);
+}
+
+internal sealed record AnimationValueModifier(global::Microsoft.SwiftUI.Next.Elements.Animation? Animation, global::Foundation.NSObject Value) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAnimationValue(Animation?.Spec ?? "", Value);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Animation?.Spec) + NextDiagnostics.Bytes(Value.Spec());
+}
+
+internal sealed record ToolbarModifier(global::Microsoft.SwiftUI.Next.Elements.Element[] Items) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModToolbar(target.Slot());
+    internal override long PayloadBytes => 0;
+    internal override global::Microsoft.SwiftUI.Next.Elements.Element[] SlotElements => Items;
+
+    public bool Equals(ToolbarModifier? other) => other is not null && SameSlot(other.Items, Items);
+
+    public override int GetHashCode() => 0;
 }
 
 internal sealed record ShadowModifier(double Radius, global::Microsoft.SwiftUI.Next.Elements.Color? Color, double X, double Y) : Modifier
@@ -1217,6 +1346,48 @@ internal sealed record ButtonStyleBodiesModifier(global::Microsoft.SwiftUI.Next.
     public override int GetHashCode() => 0;
 }
 
+internal sealed record HelpModifier(string Text) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModHelp(Text);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Text);
+}
+
+internal sealed record ScaleEffectModifier(double X, double Y, global::Microsoft.SwiftUI.Next.Elements.UnitPoint? Anchor) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModScaleEffect(X, Y, Anchor?.Spec ?? "");
+    internal override long PayloadBytes => 8 + 8 + NextDiagnostics.Bytes(Anchor?.Spec);
+}
+
+internal sealed record LabelsHiddenModifier() : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModLabelsHidden();
+    internal override long PayloadBytes => 0;
+}
+
+internal sealed record WithAccessibilityHiddenModifier(bool Hidden) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModWithAccessibilityHidden(Hidden);
+    internal override long PayloadBytes => 1;
+}
+
+internal sealed record AccessibilityAddTraitsModifier(global::Microsoft.SwiftUI.Next.Elements.AccessibilityTraits Traits) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAccessibilityAddTraits(Traits.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Traits.Spec());
+}
+
+internal sealed record ScaleEffectUniformModifier(double S, global::Microsoft.SwiftUI.Next.Elements.UnitPoint? Anchor) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModScaleEffectUniform(S, Anchor?.Spec ?? "");
+    internal override long PayloadBytes => 8 + NextDiagnostics.Bytes(Anchor?.Spec);
+}
+
+internal sealed record AllowsHitTestingModifier(bool Enabled) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAllowsHitTesting(Enabled);
+    internal override long PayloadBytes => 1;
+}
+
 /// <summary>
 /// SwiftUI view modifiers for every element. Each method adds one modifier to a copy of the
 /// element, and the native view applies the modifiers in call order, as SwiftUI does: for example,
@@ -1478,6 +1649,85 @@ public static class ElementModifiers
     {
         ArgumentNullException.ThrowIfNull(perform);
         return (T)element.WithModifier(new OnTapGestureCountModifier(count, perform));
+    }
+
+    /// <summary>
+    /// Runs the action when SwiftUI recognizes a long press. Required callbacks come first in C#;
+    /// duration is in seconds and distance is in points.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: onLongPressGesture(minimumDuration: Double = 0.5, maximumDistance: CGFloat = 10,
+    /// perform: () -&gt; Void, onPressingChanged: ((Bool) -&gt; Void)? = nil).
+    /// </remarks>
+    public static T OnLongPressGesture<T>(this T element, System.Action perform, double minimumDuration = 0.5, double maximumDistance = 10) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(perform);
+        return (T)element.WithModifier(new OnLongPressGestureModifier(perform, minimumDuration, maximumDistance));
+    }
+
+    /// <summary>
+    /// Reports SwiftUI press-state changes and performs a recognized long press. Required callbacks
+    /// come first in C#; duration is in seconds and distance is in points.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: onLongPressGesture(minimumDuration: Double = 0.5, maximumDistance: CGFloat = 10,
+    /// perform: () -&gt; Void, onPressingChanged: ((Bool) -&gt; Void)? = nil).
+    /// </remarks>
+    public static T OnLongPressGesture<T>(this T element, System.Action perform, System.Action<bool> onPressingChanged, double minimumDuration = 0.5, double maximumDistance = 10) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(perform);
+        ArgumentNullException.ThrowIfNull(onPressingChanged);
+        return (T)element.WithModifier(new OnLongPressGesturePressingModifier(perform, onPressingChanged, minimumDuration, maximumDistance));
+    }
+
+    /// <summary>
+    /// Sets the SwiftUI date picker style. Wheel is available on iOS only.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: datePickerStyle&lt;S&gt;(_ style: S) -&gt; some View where S: DatePickerStyle.
+    /// </remarks>
+    public static T DatePickerStyle<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.DatePickerStyle style) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new DatePickerStyleModifier(style));
+    }
+
+    /// <summary>
+    /// Sets the background of the enclosing sheet. Apply this to the sheet destination, as in SwiftUI,
+    /// not to the view that presents it.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: presentationBackground&lt;S&gt;(_ style: S) -&gt; some View where S: ShapeStyle.
+    /// </remarks>
+    public static T PresentationBackground<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.ShapeStyle style) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new PresentationBackgroundModifier(style));
+    }
+
+    /// <summary>
+    /// Sets the SwiftUI insertion and removal transition. An enclosing animation or transaction must
+    /// animate the change.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: transition(_ t: AnyTransition) -&gt; some View.
+    /// </remarks>
+    public static T Transition<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.AnyTransition transition) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new TransitionModifier(transition));
+    }
+
+    /// <summary>
+    /// Adds ordered ToolbarItem, ToolbarItemGroup and ToolbarSpacer content. ToolbarSpacer requires iOS
+    /// or macOS 26. Group children are views, including Spacer, as in SwiftUI.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: toolbar&lt;Content&gt;(@ToolbarContentBuilder content: () -&gt; Content) -&gt; some
+    /// View where Content: ToolbarContent.
+    /// </remarks>
+    public static T Toolbar<T>(this T element, params global::Microsoft.SwiftUI.Next.Elements.Element[] content) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        ApiValidation.Toolbar(content);
+        return (T)element.WithModifier(new ToolbarModifier(content));
     }
 
     /// <summary>
@@ -1976,6 +2226,7 @@ public static class ElementModifiers
     /// </remarks>
     public static T ToolbarVisibility<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.Visibility visibility, global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement @for) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
+        ApiValidation.ValidateToolbarVisibility(visibility, @for);
         return (T)element.WithModifier(new ToolbarVisibilityModifier(visibility, @for));
     }
 
@@ -2044,6 +2295,94 @@ public static class ElementModifiers
     public static T DynamicTypeSize<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.DynamicTypeSize size) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
         return (T)element.WithModifier(new DynamicTypeSizeModifier(size));
+    }
+
+    /// <summary>
+    /// Sets the accessibility hint and the macOS tooltip. The supplied text is not localized again.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: help(_ text: Text).
+    /// </remarks>
+    public static T Help<T>(this T element, string text) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        return (T)element.WithModifier(new HelpModifier(text));
+    }
+
+    /// <summary>
+    /// Scales rendered content without changing layout size. Negative x mirrors horizontally. A null
+    /// anchor uses SwiftUI's center.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: scaleEffect(x: CGFloat = 1, y: CGFloat = 1, anchor: UnitPoint = .center).
+    /// </remarks>
+    public static T ScaleEffect<T>(this T element, double x = 1.0, double y = 1.0, global::Microsoft.SwiftUI.Next.Elements.UnitPoint? anchor = null) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ApiValidation.ScaleEffect(x, y, anchor);
+        return (T)element.WithModifier(new ScaleEffectModifier(x, y, anchor));
+    }
+
+    /// <summary>
+    /// Hides the separate labels of controls in this view. Keep meaningful control labels for
+    /// accessibility.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: labelsHidden() -&gt; some View. A property of the same name hides this method on
+    /// Toggle; set that property there.
+    /// </remarks>
+    public static T LabelsHidden<T>(this T element) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new LabelsHiddenModifier());
+    }
+
+    /// <summary>
+    /// SwiftUI accessibilityHidden(_:). The With prefix avoids the existing AccessibilityHidden
+    /// property on every C# view. This modifier does not hide the view visually.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: accessibilityHidden(_ hidden: Bool).
+    /// </remarks>
+    public static T WithAccessibilityHidden<T>(this T element, bool hidden) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new WithAccessibilityHiddenModifier(hidden));
+    }
+
+    /// <summary>
+    /// Adds the supplied native accessibility traits. IsModal restricts assistive-technology navigation
+    /// to modal elements.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: accessibilityAddTraits(_ traits: AccessibilityTraits).
+    /// </remarks>
+    public static T AccessibilityAddTraits<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.AccessibilityTraits traits) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ApiValidation.AccessibilityAddTraits(traits);
+        return (T)element.WithModifier(new AccessibilityAddTraitsModifier(traits));
+    }
+
+    /// <summary>
+    /// Scales rendered content uniformly on both axes without changing layout size. A null anchor uses
+    /// SwiftUI's center.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: scaleEffect(_ s: CGFloat, anchor: UnitPoint = .center).
+    /// </remarks>
+    public static T ScaleEffect<T>(this T element, double s, global::Microsoft.SwiftUI.Next.Elements.UnitPoint? anchor = null) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ApiValidation.UniformScaleEffect(s, anchor);
+        return (T)element.WithModifier(new ScaleEffectUniformModifier(s, anchor));
+    }
+
+    /// <summary>
+    /// Configures whether this view participates in hit testing. With false, taps and drags go to the
+    /// views behind it.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: allowsHitTesting(_ enabled: Bool).
+    /// </remarks>
+    public static T AllowsHitTesting<T>(this T element, bool enabled) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new AllowsHitTestingModifier(enabled));
     }
 
 }

@@ -1464,6 +1464,66 @@ private struct NXTSliderView: View {
     }
 }
 
+@objc(NXTDatePicker)
+@Observable
+public final class NXTDatePicker: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
+    @objc public var title: String = ""
+    @objc public var selection: Double = 0.0
+    @objc public var minimum: Double = .nan
+    @objc public var maximum: Double = .nan
+    @objc public var displayedComponents: String = "dateAndTime"
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var systemFont: Bool = false
+    @objc public var layoutPriority: Double = 0.0
+    @objc public var fixedWidth: Bool = false
+    @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
+    @ObservationIgnored public var changed: ((Double) -> Void)?
+    @objc(setChanged:)
+    public func setChanged(_ handler: @escaping (Double) -> Void) {
+        self.changed = handler
+    }
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
+}
+
+private struct NXTDatePickerView: View {
+    let model: NXTDatePicker
+    private var selection: Binding<Date> {
+        Binding(get: { Date(timeIntervalSince1970: model.selection) }, set: {
+            model.selection = $0.timeIntervalSince1970
+            model.changed?($0.timeIntervalSince1970)
+        })
+    }
+    private var components: DatePickerComponents { nextEnumDatePickerComponents(model.displayedComponents) }
+    var body: some View {
+        let _ = nextCountBody(model.key)
+        Group {
+            if !model.minimum.isNaN && !model.maximum.isNaN {
+                DatePicker(model.title, selection: selection, in: Date(timeIntervalSince1970: model.minimum)...Date(timeIntervalSince1970: model.maximum), displayedComponents: components)
+            } else if !model.minimum.isNaN {
+                DatePicker(model.title, selection: selection, in: Date(timeIntervalSince1970: model.minimum)..., displayedComponents: components)
+            } else if !model.maximum.isNaN {
+                DatePicker(model.title, selection: selection, in: ...Date(timeIntervalSince1970: model.maximum), displayedComponents: components)
+            } else {
+                DatePicker(model.title, selection: selection, displayedComponents: components)
+            }
+        }
+        .accessibilityIdentifier(model.key)
+    }
+}
+
 @objc(NXTPicker)
 @Observable
 public final class NXTPicker: NXTNode, NextCommonModel, NXTModifiable {
@@ -2580,6 +2640,113 @@ private struct NXTToolbarItemView: View {
     }
 }
 
+@objc(NXTToolbarItemGroup)
+@Observable
+public final class NXTToolbarItemGroup: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
+    @objc public var placement: String = "automatic"
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var systemFont: Bool = false
+    @objc public var layoutPriority: Double = 0.0
+    @objc public var fixedWidth: Bool = false
+    @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
+    public private(set) var children: [NXTNode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: NXTNode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("SwiftUI Next: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct NXTToolbarItemGroupView: View {
+    let model: NXTToolbarItemGroup
+    var body: some View {
+        let _ = nextCountBody(model.key)
+        EmptyView()
+    }
+}
+
+@objc(NXTToolbarSpacer)
+@Observable
+public final class NXTToolbarSpacer: NXTNode, NextCommonModel, NXTModifiable {
+    @objc public var modifiers: [NXTModifier] = []
+    @objc public var sizing: String = "flexible"
+    @objc public var placement: String = "automatic"
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var systemFont: Bool = false
+    @objc public var layoutPriority: Double = 0.0
+    @objc public var fixedWidth: Bool = false
+    @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
+}
+
+private struct NXTToolbarSpacerView: View {
+    let model: NXTToolbarSpacer
+    var body: some View {
+        let _ = nextCountBody(model.key)
+        EmptyView()
+    }
+}
+
 @objc(NXTToolbar)
 @Observable
 public final class NXTToolbar: NXTNode, NextCommonModel, NXTModifiable {
@@ -3541,6 +3708,8 @@ private struct NXTTextEditorView: View {
         ))
         .nextControlLineHeight(model.lineHeight)
         .frame(minHeight: model.minHeight > 0 ? model.minHeight : nil)
+        .accessibilityLabel(Text(verbatim: model.accessibilityText.isEmpty ? model.placeholder : model.accessibilityText))
+        .accessibilityIdentifier(model.key)
         .overlay(alignment: .topLeading) {
             if model.value.isEmpty && !model.placeholder.isEmpty {
                 Text(verbatim: model.placeholder)
@@ -3553,8 +3722,6 @@ private struct NXTTextEditorView: View {
         .nextIf(model.hidesBackground) { $0.scrollContentBackground(.hidden) }
         .disabled(!model.isEnabled)
         .nextFocus(model.focused) { model.focused = $0; model.focusChanged?($0) }
-        .accessibilityLabel(Text(verbatim: model.accessibilityText.isEmpty ? model.placeholder : model.accessibilityText))
-        .accessibilityIdentifier(model.key)
         .id(model.key)
         .nextScrollIntoView(model.focused && model.scrollsIntoView, id: model.key, action: scrollTo)
     }
@@ -3769,6 +3936,10 @@ public final class NXTFactory: NSObject {
     public static func slider(key: String) -> NXTSlider {
         NXTSlider(key: key)
     }
+    @objc(datePickerWithKey:)
+    public static func datePicker(key: String) -> NXTDatePicker {
+        NXTDatePicker(key: key)
+    }
     @objc(pickerWithKey:)
     public static func picker(key: String) -> NXTPicker {
         NXTPicker(key: key)
@@ -3812,6 +3983,14 @@ public final class NXTFactory: NSObject {
     @objc(toolbarItemWithKey:)
     public static func toolbarItem(key: String) -> NXTToolbarItem {
         NXTToolbarItem(key: key)
+    }
+    @objc(toolbarItemGroupWithKey:)
+    public static func toolbarItemGroup(key: String) -> NXTToolbarItemGroup {
+        NXTToolbarItemGroup(key: key)
+    }
+    @objc(toolbarSpacerWithKey:)
+    public static func toolbarSpacer(key: String) -> NXTToolbarSpacer {
+        NXTToolbarSpacer(key: key)
     }
     @objc(toolbarWithKey:)
     public static func toolbar(key: String) -> NXTToolbar {
@@ -3899,6 +4078,20 @@ public final class NXTFactory: NSObject {
     public static func modOnTapGesture(perform: @escaping () -> Void) -> NXTModifier { NXTModOnTapGesture(perform: perform) }
     @objc(modOnTapGestureCountWithCount:perform:)
     public static func modOnTapGestureCount(count: Int, perform: @escaping () -> Void) -> NXTModifier { NXTModOnTapGestureCount(count: count, perform: perform) }
+    @objc(modOnLongPressGestureWithPerform:minimumDuration:maximumDistance:)
+    public static func modOnLongPressGesture(perform: @escaping () -> Void, minimumDuration: Double, maximumDistance: Double) -> NXTModifier { NXTModOnLongPressGesture(perform: perform, minimumDuration: minimumDuration, maximumDistance: maximumDistance) }
+    @objc(modOnLongPressGesturePressingWithPerform:onPressingChanged:minimumDuration:maximumDistance:)
+    public static func modOnLongPressGesturePressing(perform: @escaping () -> Void, onPressingChanged: @escaping (Bool) -> Void, minimumDuration: Double, maximumDistance: Double) -> NXTModifier { NXTModOnLongPressGesturePressing(perform: perform, onPressingChanged: onPressingChanged, minimumDuration: minimumDuration, maximumDistance: maximumDistance) }
+    @objc(modDatePickerStyleWithStyle:)
+    public static func modDatePickerStyle(style: String) -> NXTModifier { NXTModDatePickerStyle(style: style) }
+    @objc(modPresentationBackgroundWithStyle:)
+    public static func modPresentationBackground(style: String) -> NXTModifier { NXTModPresentationBackground(style: style) }
+    @objc(modTransitionWithTransition:)
+    public static func modTransition(transition: String) -> NXTModifier { NXTModTransition(transition: transition) }
+    @objc(modAnimationValueWithAnimation:value:)
+    public static func modAnimationValue(animation: String, value: NSObject) -> NXTModifier { NXTModAnimationValue(animation: animation, value: value) }
+    @objc(modToolbarWithItems:)
+    public static func modToolbar(items: [NXTNode]) -> NXTModifier { NXTModToolbar(items: items) }
     @objc(modShadowWithRadius:color:x:y:)
     public static func modShadow(radius: Double, color: String, x: Double, y: Double) -> NXTModifier { NXTModShadow(radius: radius, color: color, x: x, y: y) }
     @objc(modForegroundStyleWithStyle:)
@@ -4009,6 +4202,20 @@ public final class NXTFactory: NSObject {
     public static func modEnvironmentReader(action: @escaping (String) -> Void) -> NXTModifier { NXTModEnvironmentReader(action: action) }
     @objc(modButtonStyleBodiesWithBodies:)
     public static func modButtonStyleBodies(bodies: [NXTNode]) -> NXTModifier { NXTModButtonStyleBodies(bodies: bodies) }
+    @objc(modHelpWithText:)
+    public static func modHelp(text: String) -> NXTModifier { NXTModHelp(text: text) }
+    @objc(modScaleEffectWithX:y:anchor:)
+    public static func modScaleEffect(x: Double, y: Double, anchor: String) -> NXTModifier { NXTModScaleEffect(x: x, y: y, anchor: anchor) }
+    @objc(modLabelsHidden)
+    public static func modLabelsHidden() -> NXTModifier { NXTModLabelsHidden() }
+    @objc(modWithAccessibilityHiddenWithHidden:)
+    public static func modWithAccessibilityHidden(hidden: Bool) -> NXTModifier { NXTModWithAccessibilityHidden(hidden: hidden) }
+    @objc(modAccessibilityAddTraitsWithTraits:)
+    public static func modAccessibilityAddTraits(traits: String) -> NXTModifier { NXTModAccessibilityAddTraits(traits: traits) }
+    @objc(modScaleEffectUniformWithS:anchor:)
+    public static func modScaleEffectUniform(s: Double, anchor: String) -> NXTModifier { NXTModScaleEffectUniform(s: s, anchor: anchor) }
+    @objc(modAllowsHitTestingWithEnabled:)
+    public static func modAllowsHitTesting(enabled: Bool) -> NXTModifier { NXTModAllowsHitTesting(enabled: enabled) }
 }
 
 @MainActor
@@ -4033,6 +4240,7 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTSection: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSectionView(model: model).nextCommon(model))))
     case let model as NXTToggle: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToggleView(model: model).nextCommon(model))))
     case let model as NXTSlider: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSliderView(model: model).nextCommon(model))))
+    case let model as NXTDatePicker: return AnyView(NextModifierChain(model: model, content: AnyView(NXTDatePickerView(model: model).nextCommon(model))))
     case let model as NXTPicker: return AnyView(NextModifierChain(model: model, content: AnyView(NXTPickerView(model: model).nextCommon(model))))
     case let model as NXTProgress: return AnyView(NextModifierChain(model: model, content: AnyView(NXTProgressView(model: model).nextCommon(model))))
     case let model as NXTNavigationStack: return AnyView(NextModifierChain(model: model, content: AnyView(NXTNavigationStackView(model: model).nextCommon(model))))
@@ -4044,6 +4252,8 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTSheet: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSheetView(model: model).nextCommon(model))))
     case let model as NXTCover: return AnyView(NextModifierChain(model: model, content: AnyView(NXTCoverView(model: model).nextCommon(model))))
     case let model as NXTToolbarItem: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToolbarItemView(model: model).nextCommon(model))))
+    case let model as NXTToolbarItemGroup: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToolbarItemGroupView(model: model).nextCommon(model))))
+    case let model as NXTToolbarSpacer: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToolbarSpacerView(model: model).nextCommon(model))))
     case let model as NXTToolbar: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToolbarView(model: model).nextCommon(model))))
     case let model as NXTVGrid: return AnyView(NextModifierChain(model: model, content: AnyView(NXTVGridView(model: model).nextCommon(model))))
     case let model as NXTScroll: return AnyView(NextModifierChain(model: model, content: AnyView(NXTScrollView(model: model).nextCommon(model))))
@@ -4064,6 +4274,15 @@ func nextRender(_ node: NXTNode) -> AnyView {
 }
 
 // MARK: SwiftUI enumerations and modifiers (schema "enums" and "modifiers")
+
+func nextEnumDatePickerComponents(_ value: String) -> DatePickerComponents {
+    switch value {
+    case "dateAndTime": return [.date, .hourAndMinute]
+    case "date": return .date
+    case "hourAndMinute": return .hourAndMinute
+    default: return [.date, .hourAndMinute]
+    }
+}
 
 func nextEnumAlignment(_ value: String) -> Alignment {
     switch value {
@@ -4211,6 +4430,9 @@ func nextEnumToolbarPlacement(_ value: String) -> ToolbarPlacement {
     #if os(iOS)
     case "bottomBar": return .bottomBar
     #endif
+    #if os(macOS)
+    case "windowToolbar": return .windowToolbar
+    #endif
     default: return .automatic
     }
 }
@@ -4275,6 +4497,14 @@ func nextEnumLayoutDirection(_ value: String) -> LayoutDirection {
     case "leftToRight": return .leftToRight
     case "rightToLeft": return .rightToLeft
     default: return .leftToRight
+    }
+}
+
+func nextEnumAccessibilityTraits(_ value: String) -> AccessibilityTraits {
+    switch value {
+    case "none": return []
+    case "isModal": return .isModal
+    default: return []
     }
 }
 
@@ -4590,6 +4820,121 @@ final class NXTModOnTapGestureCount: NXTModifier {
         let count = self.count
         let perform = self.perform
         return AnyView(content.onTapGesture(count: count, perform: perform))
+    }
+}
+
+final class NXTModOnLongPressGesture: NXTModifier {
+    let perform: () -> Void
+    let minimumDuration: Double
+    let maximumDistance: Double
+    init(perform: @escaping () -> Void, minimumDuration: Double, maximumDistance: Double) {
+        self.perform = perform
+        self.minimumDuration = minimumDuration
+        self.maximumDistance = maximumDistance
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let perform = self.perform
+        let minimumDuration = self.minimumDuration
+        let maximumDistance = self.maximumDistance
+        return AnyView(content.onLongPressGesture(minimumDuration: minimumDuration, maximumDistance: maximumDistance, perform: perform))
+    }
+}
+
+final class NXTModOnLongPressGesturePressing: NXTModifier {
+    let perform: () -> Void
+    let onPressingChanged: (Bool) -> Void
+    let minimumDuration: Double
+    let maximumDistance: Double
+    init(perform: @escaping () -> Void, onPressingChanged: @escaping (Bool) -> Void, minimumDuration: Double, maximumDistance: Double) {
+        self.perform = perform
+        self.onPressingChanged = onPressingChanged
+        self.minimumDuration = minimumDuration
+        self.maximumDistance = maximumDistance
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let perform = self.perform
+        let onPressingChanged = self.onPressingChanged
+        let minimumDuration = self.minimumDuration
+        let maximumDistance = self.maximumDistance
+        return AnyView(content.onLongPressGesture(minimumDuration: minimumDuration, maximumDistance: maximumDistance, perform: perform, onPressingChanged: onPressingChanged))
+    }
+}
+
+final class NXTModDatePickerStyle: NXTModifier {
+    let style: String
+    init(style: String) {
+        self.style = style
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        switch self.style {
+        case "compact": return AnyView(content.datePickerStyle(.compact))
+        case "graphical": return AnyView(content.datePickerStyle(.graphical))
+        #if os(iOS)
+        case "wheel": return AnyView(content.datePickerStyle(.wheel))
+        #endif
+        default: return AnyView(content.datePickerStyle(.automatic))
+        }
+    }
+}
+
+final class NXTModPresentationBackground: NXTModifier {
+    let style: String
+    init(style: String) {
+        self.style = style
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let style = nextModShapeStyle(self.style)
+        return AnyView(content.presentationBackground(style))
+    }
+}
+
+final class NXTModTransition: NXTModifier {
+    let transition: String
+    init(transition: String) {
+        self.transition = transition
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let transition = nextModTransition(self.transition)
+        return AnyView(content.transition(transition))
+    }
+}
+
+final class NXTModAnimationValue: NXTModifier {
+    let animation: String
+    let value: NSObject
+    init(animation: String, value: NSObject) {
+        self.animation = animation
+        self.value = value
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let animation: Animation? = self.animation.isEmpty ? nil : nextModAnimation(self.animation)
+        let value = self.value
+        return AnyView(content.animation(animation, value: value))
+    }
+}
+
+final class NXTModToolbar: NXTModifier {
+    let items: [NXTNode]
+    init(items: [NXTNode]) {
+        self.items = items
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let items = self.items
+        return AnyView(content.toolbar { NextToolbarContent(items: items) })
     }
 }
 
@@ -5399,5 +5744,102 @@ final class NXTModButtonStyleBodies: NXTModifier {
     override func apply(_ content: AnyView) -> AnyView {
         let bodies = self.bodies
         return AnyView(content.buttonStyle(NextButtonStyle(bodies: bodies)))
+    }
+}
+
+final class NXTModHelp: NXTModifier {
+    let text: String
+    init(text: String) {
+        self.text = text
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let text = self.text
+        return AnyView(content.help(Text(verbatim: text)))
+    }
+}
+
+final class NXTModScaleEffect: NXTModifier {
+    let x: Double
+    let y: Double
+    let anchor: String
+    init(x: Double, y: Double, anchor: String) {
+        self.x = x
+        self.y = y
+        self.anchor = anchor
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let x = self.x
+        let y = self.y
+        let anchor: UnitPoint? = self.anchor.isEmpty ? nil : nextModUnitPoint(self.anchor)
+        return AnyView(content.scaleEffect(x: x, y: y, anchor: anchor ?? .center))
+    }
+}
+
+final class NXTModLabelsHidden: NXTModifier {
+    override init() {
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        return AnyView(content.labelsHidden())
+    }
+}
+
+final class NXTModWithAccessibilityHidden: NXTModifier {
+    let hidden: Bool
+    init(hidden: Bool) {
+        self.hidden = hidden
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let hidden = self.hidden
+        return AnyView(content.accessibilityHidden(hidden))
+    }
+}
+
+final class NXTModAccessibilityAddTraits: NXTModifier {
+    let traits: String
+    init(traits: String) {
+        self.traits = traits
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let traits = nextEnumAccessibilityTraits(self.traits)
+        return AnyView(content.accessibilityAddTraits(traits))
+    }
+}
+
+final class NXTModScaleEffectUniform: NXTModifier {
+    let s: Double
+    let anchor: String
+    init(s: Double, anchor: String) {
+        self.s = s
+        self.anchor = anchor
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let s = self.s
+        let anchor: UnitPoint? = self.anchor.isEmpty ? nil : nextModUnitPoint(self.anchor)
+        return AnyView(content.scaleEffect(s, anchor: anchor ?? .center))
+    }
+}
+
+final class NXTModAllowsHitTesting: NXTModifier {
+    let enabled: Bool
+    init(enabled: Bool) {
+        self.enabled = enabled
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let enabled = self.enabled
+        return AnyView(content.allowsHitTesting(enabled))
     }
 }

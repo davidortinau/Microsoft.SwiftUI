@@ -41,6 +41,7 @@ public abstract class Element
     internal abstract NXTNode CreateNode();
     internal virtual void Attach(NXTNode node, Mounted mounted) { }
     internal abstract void Apply(NXTNode node, Element? previous, List<string> changed);
+    internal virtual void RefreshBindings(NXTNode node) { }
     internal virtual bool SetChildren(NXTNode node, NXTNode[] children) => false;
     internal virtual void SetDestination(NXTNode node, NXTNode? destination) { }
     internal virtual IntPtr GetDestinationHandle(NXTNode node) => IntPtr.Zero;
@@ -108,6 +109,17 @@ internal sealed class Mounted
     internal List<Mounted> Label { get; set; } = [];
     /// <summary>The mounted view content of each modifier that takes a view builder, by chain index.</summary>
     internal Dictionary<int, List<Mounted>> Slots { get; set; } = [];
+
+    internal void RefreshBindings()
+    {
+        Element.RefreshBindings(Node);
+        foreach (var child in Children) child.RefreshBindings();
+        foreach (var child in Label) child.RefreshBindings();
+        foreach (var child in Path) child.RefreshBindings();
+        foreach (var slot in Slots.Values)
+            foreach (var child in slot) child.RefreshBindings();
+        Destination?.RefreshBindings();
+    }
 
     // Native callbacks are attached once per node and always run the current element's handler.
     // They hold the node weakly: a strong reference would make a loop (native block -> delegate ->
@@ -253,6 +265,10 @@ public abstract class Component
         {
             Patch(_root, element, log, _inherited);
         }
+        // A no-change event is not a SwiftUI body update. Preserve a picker's pending native
+        // selection in that case; reread its binding when the app actually changes its view.
+        if (log.Created.Count != 0 || log.Updated.Count != 0 || log.Restructured.Count != 0)
+            _root.RefreshBindings();
         NextDiagnostics.CountRender();
         Console.WriteLine(
             $"NEXT_RENDER component={GetType().Name} reason={reason} n={++_renders} ms={watch.Elapsed.TotalMilliseconds:F2} " +

@@ -53,23 +53,49 @@ public func nextCountBody(_ key: String, layer: String = "") {
 private enum ApplicationState {
     nonisolated(unsafe) static var root: NXTNode?
     nonisolated(unsafe) static var scenePhaseChanged: ((String) -> Void)?
+    nonisolated(unsafe) static var defaultSize: CGSize?
 }
 
 @objc(NXTApplication)
 public final class NXTApplication: NSObject {
+    @objc(runWithRoot:scenePhaseChanged:defaultWidth:defaultHeight:)
+    public static func run(root: NXTNode, scenePhaseChanged: ((String) -> Void)?, defaultWidth: Double, defaultHeight: Double) {
+        start(root: root, scenePhaseChanged: scenePhaseChanged, defaultSize: CGSize(width: defaultWidth, height: defaultHeight))
+    }
+
     @objc(runWithRoot:scenePhaseChanged:)
     public static func run(root: NXTNode, scenePhaseChanged: ((String) -> Void)?) {
+        start(root: root, scenePhaseChanged: scenePhaseChanged, defaultSize: nil)
+    }
+
+    private static func start(root: NXTNode, scenePhaseChanged: ((String) -> Void)?, defaultSize: CGSize?) {
         precondition(Thread.isMainThread, "SwiftUI App.main must run on the main thread")
         precondition(ApplicationState.root == nil, "SwiftUI App.main can run only once")
         ApplicationState.root = root
         ApplicationState.scenePhaseChanged = scenePhaseChanged
+        ApplicationState.defaultSize = defaultSize
         MainActor.assumeIsolated {
-            NextSwiftUIApplication.main()
+            if defaultSize != nil {
+                NextSizedSwiftUIApplication.main()
+            } else {
+                NextSwiftUIApplication.main()
+            }
         }
     }
 }
 
 private struct NextSwiftUIApplication: App {
+    var body: some Scene { NextRootScene() }
+}
+
+private struct NextSizedSwiftUIApplication: App {
+    var body: some Scene {
+        let size = ApplicationState.defaultSize!
+        NextRootScene().defaultSize(width: size.width, height: size.height)
+    }
+}
+
+private struct NextRootScene: Scene {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
@@ -176,6 +202,12 @@ func nextButtonRole(_ name: String) -> ButtonRole? {
     switch name {
     case "destructive": return .destructive
     case "cancel": return .cancel
+    case "close":
+        if #available(iOS 26.0, macOS 26.0, *) { return .close }
+        preconditionFailure("ButtonRole.close requires iOS or macOS 26")
+    case "confirm":
+        if #available(iOS 26.0, macOS 26.0, *) { return .confirm }
+        preconditionFailure("ButtonRole.confirm requires iOS or macOS 26")
     default: return nil
     }
 }
@@ -255,6 +287,38 @@ extension View {
         #else
         sheet(isPresented: isPresented, onDismiss: onDismiss, content: content)
         #endif
+    }
+}
+
+struct NextToolbarContent: ToolbarContent {
+    let items: [NXTNode]
+
+    init(items: [NXTNode]) {
+        precondition(items.allSatisfy { $0 is NXTToolbarItem || $0 is NXTToolbarItemGroup || $0 is NXTToolbarSpacer },
+                     "Toolbar content must be ToolbarItem, ToolbarItemGroup or ToolbarSpacer")
+        if items.contains(where: { $0 is NXTToolbarSpacer }) {
+            guard #available(iOS 26.0, macOS 26.0, *) else {
+                preconditionFailure("ToolbarSpacer requires iOS or macOS 26")
+            }
+        }
+        self.items = items
+    }
+
+    @ToolbarContentBuilder var body: some ToolbarContent {
+        ForEach(items, id: \.self) { node in
+            if let item = node as? NXTToolbarItem {
+                ToolbarItem(placement: nextToolbarPlacement(item.placement)) { nextRender(item) }
+            } else if let group = node as? NXTToolbarItemGroup {
+                ToolbarItemGroup(placement: nextToolbarPlacement(group.placement)) {
+                    ForEach(group.children, id: \.self) { nextRender($0) }
+                }
+            } else if let spacer = node as? NXTToolbarSpacer {
+                if #available(iOS 26.0, macOS 26.0, *) {
+                    ToolbarSpacer(spacer.sizing == "fixed" ? .fixed : .flexible,
+                                  placement: nextToolbarPlacement(spacer.placement))
+                }
+            }
+        }
     }
 }
 
@@ -1460,7 +1524,7 @@ struct NextButtonStyleLabel: View {
 
 /// The host of a C# ButtonStyle. C# builds the body for each state before the render, so no C# code runs
 /// in makeBody. SwiftUI calls makeBody, and the host shows the body for configuration.role, isPressed and
-/// isEnabled: for each role (none, destructive, cancel) [normal, pressed, disabled, disabled and pressed].
+/// isEnabled: for each role (none, destructive, cancel, close, confirm) [normal, pressed, disabled, disabled and pressed].
 struct NextButtonStyle: ButtonStyle {
     let bodies: [NXTNode]
 
@@ -1470,7 +1534,12 @@ struct NextButtonStyle: ButtonStyle {
         switch configuration.role {
         case .some(.destructive): role = 1
         case .some(.cancel): role = 2
-        default: role = 0
+        default:
+            if #available(iOS 26.0, macOS 26.0, *) {
+                role = configuration.role == .close ? 3 : configuration.role == .confirm ? 4 : 0
+            } else {
+                role = 0
+            }
         }
         return NextButtonStyleBody(label: AnyView(configuration.label), isPressed: configuration.isPressed, role: role, bodies: bodies)
     }

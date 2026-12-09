@@ -53,6 +53,13 @@ def source_text(value):
     raise ValueError("Swift source must be a string or an array of lines")
 
 
+def validate_managed_validator(source, owner):
+    validator = source.get("managedValidator")
+    if validator is not None and (not isinstance(validator, str)
+                                 or not re.fullmatch(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*", validator)):
+        raise ValueError(f"{owner}.managedValidator must be a qualified method name")
+
+
 MODULE_FIELDS = ("core", "factory", "defaults", "nativeNamespace")
 MODULE_OUTPUTS = ("swift", "binding", "elements")
 # A module view is a leaf: children, navigation, layout, and platform views need core runtime internals.
@@ -150,6 +157,7 @@ def load_schema(path):
                     or prop_name in property_names):
                 raise ValueError(f"Invalid or duplicate property in {name}: {prop_name!r}")
             property_names.add(prop_name)
+            validate_managed_validator(prop, f"{name}.{prop_name}")
             kind = prop.get("type")
             default = prop.get("default")
             # "enum" (a string case name, checked in load_modifiers) and "nullable" (double, null = SwiftUI nil)
@@ -576,6 +584,9 @@ def binding_source(views, records, modifiers=None, module=None):
         "{",
         '    [Static, Export("runWithRoot:scenePhaseChanged:")]',
         "    void Run(NXTNode root, [NullAllowed] Action<string> scenePhaseChanged);",
+        "",
+        '    [Static, Export("runWithRoot:scenePhaseChanged:defaultWidth:defaultHeight:")]',
+        "    void Run(NXTNode root, [NullAllowed] Action<string> scenePhaseChanged, double defaultWidth, double defaultHeight);",
         "}",
         "",
     ]
@@ -671,6 +682,18 @@ def module_enum_specs(module):
     return prefix + "EnumSpecs"
 
 
+def managed_property(prop, defaults, owner):
+    kind, member = element_type(prop), pascal(prop["name"])
+    default = f"{defaults}.{owner}{member}"
+    if prop.get("managedValidator"):
+        field = "_" + prop["name"]
+        return [f"    public {kind} {member}",
+                "    {", f"        get => {field};",
+                f"        init => {field} = {prop['managedValidator']}(value);", "    }",
+                f"    private {kind} {field} = {default};"]
+    return [f"    public {kind} {member} {{ get; init; }} = {default};"]
+
+
 def elements_source(views, records, module=None, enum_map=None):
     """Managed elements for the reconciler. Defaults are static getters, so a changed default is a method-body edit."""
     lines = [
@@ -727,7 +750,7 @@ def elements_source(views, records, module=None, enum_map=None):
         lines += [f"public sealed record {name}", "{"]
         for prop in record.get("properties", []):
             lines += doc_comment(prop)
-            lines.append(f'    public {element_type(prop["type"])} {pascal(prop["name"])} {{ get; init; }} = {defaults}.{name}{pascal(prop["name"])};')
+            lines += managed_property(prop, defaults, name)
         lines += ["", f"    internal NXT{name} ToNative()", "    {", f"        var native = {factory}.{name}();"]
         for prop in record.get("properties", []):
             field = pascal(prop["name"])
@@ -755,7 +778,19 @@ def elements_source(views, records, module=None, enum_map=None):
         lines += [f"public sealed class {name} : Element", "{", f"    public {name}(string key) : base(key) {{ }}", ""]
         for prop in props:
             lines += doc_comment(prop)
-            lines.append(f'    public {element_type(prop)} {pascal(prop["name"])} {{ get; init; }} = {defaults}.{name}{pascal(prop["name"])};')
+            if prop.get("finite"):
+                member, field = pascal(prop["name"]), "_" + prop["name"]
+                check = "value is { } number && !double.IsFinite(number)" if prop.get("nullable") else "!double.IsFinite(value)"
+                lines += [f'    private {element_type(prop)} {field} = {defaults}.{name}{member};',
+                          f'    public {element_type(prop)} {member}', "    {",
+                          f"        get => {field};", "        init", "        {",
+                          f'            if ({check}) throw new ArgumentOutOfRangeException(nameof(value), "The value must be finite.");']
+                for bound, operator in (("upperBound", ">"), ("lowerBound", "<")):
+                    if prop.get(bound):
+                        lines += [f'            if (value {operator} {pascal(prop[bound])}) throw new ArgumentException("The lower bound must not exceed the upper bound.", nameof(value));']
+                lines += [f"            {field} = value;", "        }", "    }"]
+                continue
+            lines += managed_property(prop, defaults, name)
         for event in view.get("events", []):
             kind = event["type"] if event["type"] in managed else type_name(event["type"], "csharp")
             lines.append(f'    public System.Action<{kind}>? {pascal(event["name"])} {{ get; init; }}')
@@ -861,6 +896,17 @@ def elements_source(views, records, module=None, enum_map=None):
                       "            NextDiagnostics.CountSet(View);",
                       '            changed.Add("view");', "        }"]
         lines += ["    }", ""]
+        deferred = [prop for prop in props if prop.get("deferredControlled")]
+        if deferred:
+            lines += ["    internal override void RefreshBindings(NXTNode node)", "    {",
+                      f"        var native = (NXT{name})node;"]
+            for prop in deferred:
+                member = pascal(prop["name"])
+                lines += ["        NextDiagnostics.CountRead();",
+                          f"        if (native.{member} != {member})", "        {",
+                          f"            native.{member} = {member};",
+                          f"            NextDiagnostics.CountSet({member});", "        }"]
+            lines += ["    }", ""]
         if view.get("children"):
             lines += ["    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>",
                       f"        ((NXT{name})node).SetChildren(children);", ""]
@@ -891,6 +937,8 @@ def elements_source(views, records, module=None, enum_map=None):
 # Value types that cross to Swift as a string spec. Each has a hand-written C# type
 # (ModifierValues.cs) and a Swift parser (Runtime.swift).
 SPEC_TYPES = {
+    "Animation": ("Animation", "nextModAnimation"),
+    "AnyTransition": ("AnyTransition", "nextModTransition"),
     "Color": ("Color", "nextModColor"),
     "ShapeStyle": ("AnyShapeStyle", "nextModShapeStyle"),
     "Font": ("Font", "nextModFont"),
@@ -899,10 +947,12 @@ SPEC_TYPES = {
     # AttributedString.LineHeight is iOS 26+; the modifier body parses the spec behind #available.
     "LineHeight": ("String", "String"),
     "EdgeInsets": ("EdgeInsets", "nextModEdgeInsets"),
+    "UnitPoint": ("UnitPoint", "nextModUnitPoint"),
 }
 # "action" is a C# System.Action. The native closure calls the action of the current element, so a new
 # lambda on each render is the same modifier (see ModifierTarget in ModifierValues.cs).
 SCALAR_TYPES = {"double", "int", "bool", "string", "EdgeSet", "action", "content"}
+SCALAR_TYPES.add("NSObject")
 # "content" is view content (a SwiftUI @ViewBuilder closure): C# "params Element[]". The reconciler
 # mounts the elements as a keyed modifier slot and patches them on each render, as it does children.
 # Swift gets [NXTNode]; the body renders them with ForEach(name, id: \.key) { nextRender($0) }.
@@ -938,6 +988,8 @@ def payload_enums(modifiers):
 
 
 def swift_stored(kind):
+    if kind == "NSObject":
+        return "NSObject"
     payload = action_payload(kind)
     if payload:
         return f"({ACTION_PAYLOADS[payload][0] if payload in ACTION_PAYLOADS else 'String'}) -> Void"
@@ -992,6 +1044,9 @@ def load_modifiers(schema, views, records):
             # uses the first case, which must be portable.
             if case.get("platform", "iOS") not in ("iOS", "macOS") or ("platform" in case and case is cases[0]):
                 raise ValueError(f"Enum {name}.{case['name']}: platform must be \"iOS\" or \"macOS\" and not on the first case")
+            for key in ("supportedOSPlatform", "unsupportedOSPlatform"):
+                if key in case and case[key] not in ("ios", "macos"):
+                    raise ValueError(f"Enum {name}.{case['name']}: {key} must be ios or macos")
             seen.add(case["name"])
         enum_map[name] = enum
     for view in views:
@@ -1027,6 +1082,7 @@ def load_modifiers(schema, views, records):
         classes.add(modifier_class(modifier))
         if not isinstance(modifier.get("swift"), str) or not isinstance(modifier.get("doc"), str):
             raise ValueError(f"Modifier {name} needs the SwiftUI signature (swift) and a doc")
+        validate_managed_validator(modifier, name)
         body = modifier.get("body")
         # A modifier is one SwiftUI call chain on the content, so it adds nothing that SwiftUI does not do.
         if not isinstance(body, str) or not body.startswith("content.") or "\n" in body:
@@ -1083,7 +1139,11 @@ def load_modifiers(schema, views, records):
         method = pascal(name)
         hidden = [] if modifier.get("internal") else sorted(set(members.get(method, [])))
         if len(hidden) == len(views) and views:
-            raise ValueError(f"Modifier {name}: every view has a member named {method}, so the method cannot be called")
+            raise ValueError(
+                f"Modifier {name}: every view has a member named {method}, so the method cannot be called. "
+                "For a partial collision, keep the SwiftUI name; the generator adds a hiddenOn remark. "
+                f"For a full collision, use the With prefix (schema name with{method}) "
+                "and keep the SwiftUI signature and body.")
         modifier["hiddenOn"] = hidden
     return enum_map, modifiers
 
@@ -1132,6 +1192,8 @@ def swift_modifier_source(enum_map, modifiers):
                 declared = ": CGFloat?" if nullable else ""
             elif kind == "int" and nullable:
                 value, declared = f"self.{arg} == Int.min ? nil : self.{arg}", ": Int?"
+            elif kind == "NSObject":
+                value, declared = f"self.{arg}", ""
             elif kind in ("int", "bool", "string", "content") or is_action(kind):
                 value, declared = f"self.{arg}", ""
             elif kind == "EdgeSet":
@@ -1191,6 +1253,8 @@ def binding_modifier_factories(modifiers):
 
 
 def binding_type(kind, native):
+    if kind == "NSObject":
+        return "NSObject"
     payload = action_payload(kind)
     if payload:
         return f"Action<{ACTION_PAYLOADS[payload][1] if payload in ACTION_PAYLOADS else 'string'}>"
@@ -1239,8 +1303,13 @@ def enum_source(enum_map, specs, payloads=()):
             # A case doc is a remark, for example the SDK replacement text of a case that the SDK will deprecate.
             if case.get("doc"):
                 lines += ["    /// <remarks>"] + wrap_doc(case["doc"], "    ") + ["    /// </remarks>"]
+            for key, attribute in (("supportedOSPlatform", "SupportedOSPlatform"), ("unsupportedOSPlatform", "UnsupportedOSPlatform")):
+                if key in case:
+                    lines.append(f'    [global::System.Runtime.Versioning.{attribute}({json.dumps(case[key])})]')
             lines.append(f'    {pascal(case["name"])},')
         lines += ["}", ""]
+    lines += ["// Serialization handles all values; the public API validates platform availability.",
+              "#pragma warning disable CA1416"]
     lines += [f"internal static class {specs}", "{"]
     for name, enum in enum_map.items():
         lines.append(f"    internal static string Spec(this {ns}{name} value) => value switch")
@@ -1256,7 +1325,7 @@ def enum_source(enum_map, specs, payloads=()):
         lines += [f'        {json.dumps(case["name"])} => {ns}{name}.{pascal(case["name"])},'
                   for case in enum_map[name]["cases"]]
         lines += ["        _ => null,", "    };", ""]
-    lines += ["}", ""]
+    lines += ["}", "#pragma warning restore CA1416", ""]
     return lines
 
 
@@ -1268,11 +1337,14 @@ def modifier_lines(lines, enum_map, modifiers, ns):
                 else f"System.Action<{ACTION_PAYLOADS[payload][1]}>" if payload
                 else "System.Action" if kind == "action"
                 else ns + "Element[]" if kind == "content"
+                else "global::Foundation.NSObject" if kind == "NSObject"
                 else kind if kind in ("double", "int", "bool", "string") else ns + kind)
         return base + ("?" if nullable else "")
 
     def to_native(argument, modifier):
         arg, (kind, nullable) = pascal(argument["name"]), argument_parts(argument)
+        if kind == "NSObject":
+            return arg
         if kind == "double":
             return f"{arg} ?? double.NaN" if nullable else arg
         if kind in ("bool", "string"):
@@ -1395,6 +1467,8 @@ def modifier_lines(lines, enum_map, modifiers, ns):
         lines.append(f"    public static T {pascal(modifier['name'])}<T>({signature}) where T : {ns}Element")
         lines.append("    {")
         lines += checks
+        if modifier.get("managedValidator"):
+            lines.append(f"        {modifier['managedValidator']}({args});")
         lines.append(f"        return (T)element.WithModifier(new {cls}Modifier({args}));")
         lines += ["    }", ""]
         if len(arguments) > 1 and arguments[-1]["type"] == "content" and all("default" in x for x in arguments[:-1]):

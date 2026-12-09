@@ -399,6 +399,24 @@ public static class NextDefaults
     public static bool SliderDoubleTapEnabled => false;
     public static string SliderDoubleTapActionName => "";
     public static bool SliderHiddenInCompactWidth => false;
+    public static string DatePickerTitle => "";
+    public static double DatePickerSelection => 0.0;
+    public static double? DatePickerMinimum => null;
+    public static double? DatePickerMaximum => null;
+    public static DatePickerComponents DatePickerDisplayedComponents => DatePickerComponents.DateAndTime;
+    public static string DatePickerAccessibilityText => "";
+    public static bool DatePickerAccessibilitySelected => false;
+    public static bool DatePickerAccessibilityHidden => false;
+    public static string DatePickerSpeechLanguage => "";
+    public static string DatePickerAnnouncement => "";
+    public static double DatePickerAnnouncementRequest => 0.0;
+    public static bool DatePickerSystemFont => false;
+    public static double DatePickerLayoutPriority => 0.0;
+    public static bool DatePickerFixedWidth => false;
+    public static bool DatePickerRowBackgroundHidden => false;
+    public static bool DatePickerDoubleTapEnabled => false;
+    public static string DatePickerDoubleTapActionName => "";
+    public static bool DatePickerHiddenInCompactWidth => false;
     public static string PickerTitle => "";
     public static PickerOption[] PickerOptions => System.Array.Empty<PickerOption>();
     public static string PickerSelection => "";
@@ -601,6 +619,35 @@ public static class NextDefaults
     public static bool ToolbarItemDoubleTapEnabled => false;
     public static string ToolbarItemDoubleTapActionName => "";
     public static bool ToolbarItemHiddenInCompactWidth => false;
+    public static string ToolbarItemGroupPlacement => "automatic";
+    public static string ToolbarItemGroupAccessibilityText => "";
+    public static bool ToolbarItemGroupAccessibilitySelected => false;
+    public static bool ToolbarItemGroupAccessibilityHidden => false;
+    public static string ToolbarItemGroupSpeechLanguage => "";
+    public static string ToolbarItemGroupAnnouncement => "";
+    public static double ToolbarItemGroupAnnouncementRequest => 0.0;
+    public static bool ToolbarItemGroupSystemFont => false;
+    public static double ToolbarItemGroupLayoutPriority => 0.0;
+    public static bool ToolbarItemGroupFixedWidth => false;
+    public static bool ToolbarItemGroupRowBackgroundHidden => false;
+    public static bool ToolbarItemGroupDoubleTapEnabled => false;
+    public static string ToolbarItemGroupDoubleTapActionName => "";
+    public static bool ToolbarItemGroupHiddenInCompactWidth => false;
+    public static string ToolbarSpacerSizing => "flexible";
+    public static string ToolbarSpacerPlacement => "automatic";
+    public static string ToolbarSpacerAccessibilityText => "";
+    public static bool ToolbarSpacerAccessibilitySelected => false;
+    public static bool ToolbarSpacerAccessibilityHidden => false;
+    public static string ToolbarSpacerSpeechLanguage => "";
+    public static string ToolbarSpacerAnnouncement => "";
+    public static double ToolbarSpacerAnnouncementRequest => 0.0;
+    public static bool ToolbarSpacerSystemFont => false;
+    public static double ToolbarSpacerLayoutPriority => 0.0;
+    public static bool ToolbarSpacerFixedWidth => false;
+    public static bool ToolbarSpacerRowBackgroundHidden => false;
+    public static bool ToolbarSpacerDoubleTapEnabled => false;
+    public static string ToolbarSpacerDoubleTapActionName => "";
+    public static bool ToolbarSpacerHiddenInCompactWidth => false;
     public static bool ToolbarItemsFollowContent => false;
     public static string ToolbarAccessibilityText => "";
     public static bool ToolbarAccessibilitySelected => false;
@@ -859,7 +906,12 @@ public sealed record DialogAction
 {
     public string Identifier { get; init; } = NextDefaults.DialogActionIdentifier;
     public string Title { get; init; } = NextDefaults.DialogActionTitle;
-    public string Role { get; init; } = NextDefaults.DialogActionRole;
+    public string Role
+    {
+        get => _role;
+        init => _role = ApiValidation.ButtonRole(value);
+    }
+    private string _role = NextDefaults.DialogActionRole;
     public bool IsEnabled { get; init; } = NextDefaults.DialogActionIsEnabled;
 
     internal NXTDialogAction ToNative()
@@ -3510,6 +3562,9 @@ public sealed class List : Element
 
 }
 
+/// <summary>
+/// SwiftUI Button. Role also accepts "close" and "confirm" on iOS/macOS 26 or later.
+/// </summary>
 public sealed class Button : Element
 {
     public Button(string key) : base(key) { }
@@ -3527,10 +3582,17 @@ public sealed class Button : Element
     /// </summary>
     public string SystemImage { get; init; } = NextDefaults.ButtonSystemImage;
     /// <summary>
-    /// The SwiftUI ButtonRole: "destructive", "cancel", or empty for none. Use the .ButtonStyle, .Tint,
-    /// .Disabled, and .ButtonBorderShape modifiers for appearance and state, as in SwiftUI.
+    /// The SwiftUI ButtonRole: "destructive", "cancel", or empty for none; "close" and "confirm"
+    /// require iOS or macOS 26. Unknown or null roles throw ArgumentException. Unsupported roles throw
+    /// PlatformNotSupportedException. Use the .ButtonStyle, .Tint, .Disabled, and .ButtonBorderShape
+    /// modifiers for appearance and state, as in SwiftUI.
     /// </summary>
-    public string Role { get; init; } = NextDefaults.ButtonRole;
+    public string Role
+    {
+        get => _role;
+        init => _role = ApiValidation.ButtonRole(value);
+    }
+    private string _role = NextDefaults.ButtonRole;
     public string AccessibilityText { get; init; } = NextDefaults.ButtonAccessibilityText;
     public bool AccessibilitySelected { get; init; } = NextDefaults.ButtonAccessibilitySelected;
     public bool AccessibilityHidden { get; init; } = NextDefaults.ButtonAccessibilityHidden;
@@ -4711,6 +4773,236 @@ public sealed class Slider : Element
     internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
     {
         ((NXTSlider)node).Modifiers = modifiers;
+        return true;
+    }
+
+}
+
+/// <summary>
+/// SwiftUI DatePicker. Selection and bounds cross the bridge as seconds since the Unix epoch;
+/// DatePickerBinding.Create adapts DateTimeOffset and its change callback.
+/// </summary>
+public sealed class DatePicker : Element
+{
+    public DatePicker(string key) : base(key) { }
+
+    public string Title { get; init; } = NextDefaults.DatePickerTitle;
+    /// <summary>
+    /// Selected instant, in finite seconds since 1970-01-01 UTC. Use DatePickerBinding.Create for
+    /// DateTimeOffset values.
+    /// </summary>
+    private double _selection = NextDefaults.DatePickerSelection;
+    public double Selection
+    {
+        get => _selection;
+        init
+        {
+            if (!double.IsFinite(value)) throw new ArgumentOutOfRangeException(nameof(value), "The value must be finite.");
+            _selection = value;
+        }
+    }
+    /// <summary>
+    /// Inclusive lower bound in finite Unix seconds, or null for no lower bound.
+    /// </summary>
+    private double? _minimum = NextDefaults.DatePickerMinimum;
+    public double? Minimum
+    {
+        get => _minimum;
+        init
+        {
+            if (value is { } number && !double.IsFinite(number)) throw new ArgumentOutOfRangeException(nameof(value), "The value must be finite.");
+            if (value > Maximum) throw new ArgumentException("The lower bound must not exceed the upper bound.", nameof(value));
+            _minimum = value;
+        }
+    }
+    /// <summary>
+    /// Inclusive upper bound in finite Unix seconds, or null for no upper bound.
+    /// </summary>
+    private double? _maximum = NextDefaults.DatePickerMaximum;
+    public double? Maximum
+    {
+        get => _maximum;
+        init
+        {
+            if (value is { } number && !double.IsFinite(number)) throw new ArgumentOutOfRangeException(nameof(value), "The value must be finite.");
+            if (value < Minimum) throw new ArgumentException("The lower bound must not exceed the upper bound.", nameof(value));
+            _maximum = value;
+        }
+    }
+    public DatePickerComponents DisplayedComponents { get; init; } = NextDefaults.DatePickerDisplayedComponents;
+    public string AccessibilityText { get; init; } = NextDefaults.DatePickerAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.DatePickerAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.DatePickerAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.DatePickerSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.DatePickerAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.DatePickerAnnouncementRequest;
+    public bool SystemFont { get; init; } = NextDefaults.DatePickerSystemFont;
+    public double LayoutPriority { get; init; } = NextDefaults.DatePickerLayoutPriority;
+    public bool FixedWidth { get; init; } = NextDefaults.DatePickerFixedWidth;
+    public bool RowBackgroundHidden { get; init; } = NextDefaults.DatePickerRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.DatePickerDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.DatePickerDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.DatePickerHiddenInCompactWidth;
+    public System.Action<double>? Changed { get; init; }
+    public System.Action<string>? DoubleTapped { get; init; }
+
+    internal override NXTNode CreateNode() => NXTFactory.DatePicker(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTDatePicker)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetChanged(value => Mounted.Invoke(target, current => ((DatePicker)current.Element).Changed?.Invoke(value)));
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((DatePicker)current.Element).DoubleTapped?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTDatePicker)node;
+        var old = previous as DatePicker;
+        using var diagnosticScope = NextDiagnostics.Property(Key);
+        if (old is null || old.Title != Title)
+        {
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            NextDiagnostics.CountSet(sentTitle);
+            changed.Add("title");
+        }
+        if (old is null || old.Selection != Selection)
+        {
+            var sentSelection = Selection;
+            native.Selection = sentSelection;
+            NextDiagnostics.CountSet(sentSelection);
+            changed.Add("selection");
+        }
+        if (old is null || old.Minimum != Minimum)
+        {
+            var sentMinimum = Minimum ?? double.NaN;
+            native.Minimum = sentMinimum;
+            NextDiagnostics.CountSet(sentMinimum);
+            changed.Add("minimum");
+        }
+        if (old is null || old.Maximum != Maximum)
+        {
+            var sentMaximum = Maximum ?? double.NaN;
+            native.Maximum = sentMaximum;
+            NextDiagnostics.CountSet(sentMaximum);
+            changed.Add("maximum");
+        }
+        if (old is null || old.DisplayedComponents != DisplayedComponents)
+        {
+            var sentDisplayedComponents = DisplayedComponents.Spec();
+            native.DisplayedComponents = sentDisplayedComponents;
+            NextDiagnostics.CountSet(sentDisplayedComponents);
+            changed.Add("displayedComponents");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
+            changed.Add("announcementRequest");
+        }
+        if (old is null || old.SystemFont != SystemFont)
+        {
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
+            changed.Add("systemFont");
+        }
+        if (old is null || old.LayoutPriority != LayoutPriority)
+        {
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
+            changed.Add("layoutPriority");
+        }
+        if (old is null || old.FixedWidth != FixedWidth)
+        {
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
+            changed.Add("fixedWidth");
+        }
+        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
+        {
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
+            changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
+            changed.Add("doubleTapActionName");
+        }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
+            changed.Add("hiddenInCompactWidth");
+        }
+    }
+
+    internal override void RefreshBindings(NXTNode node)
+    {
+        var native = (NXTDatePicker)node;
+        NextDiagnostics.CountRead();
+        if (native.Selection != Selection)
+        {
+            native.Selection = Selection;
+            NextDiagnostics.CountSet(Selection);
+        }
+    }
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTDatePicker)node).Modifiers = modifiers;
         return true;
     }
 
@@ -6779,6 +7071,308 @@ public sealed class ToolbarItem : Element
 
 }
 
+/// <summary>
+/// SwiftUI ToolbarItemGroup. Pass it to the Toolbar modifier with its placement and child views.
+/// </summary>
+public sealed class ToolbarItemGroup : Element
+{
+    public ToolbarItemGroup(string key) : base(key) { }
+
+    public string Placement { get; init; } = NextDefaults.ToolbarItemGroupPlacement;
+    public string AccessibilityText { get; init; } = NextDefaults.ToolbarItemGroupAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ToolbarItemGroupAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ToolbarItemGroupAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ToolbarItemGroupSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ToolbarItemGroupAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ToolbarItemGroupAnnouncementRequest;
+    public bool SystemFont { get; init; } = NextDefaults.ToolbarItemGroupSystemFont;
+    public double LayoutPriority { get; init; } = NextDefaults.ToolbarItemGroupLayoutPriority;
+    public bool FixedWidth { get; init; } = NextDefaults.ToolbarItemGroupFixedWidth;
+    public bool RowBackgroundHidden { get; init; } = NextDefaults.ToolbarItemGroupRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ToolbarItemGroupDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ToolbarItemGroupDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ToolbarItemGroupHiddenInCompactWidth;
+    public System.Action<string>? DoubleTapped { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override NXTNode CreateNode() => NXTFactory.ToolbarItemGroup(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTToolbarItemGroup)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((ToolbarItemGroup)current.Element).DoubleTapped?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTToolbarItemGroup)node;
+        var old = previous as ToolbarItemGroup;
+        if (old is null || old.Placement != Placement)
+        {
+            var sentPlacement = Placement;
+            native.Placement = sentPlacement;
+            NextDiagnostics.CountSet(sentPlacement);
+            changed.Add("placement");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
+            changed.Add("announcementRequest");
+        }
+        if (old is null || old.SystemFont != SystemFont)
+        {
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
+            changed.Add("systemFont");
+        }
+        if (old is null || old.LayoutPriority != LayoutPriority)
+        {
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
+            changed.Add("layoutPriority");
+        }
+        if (old is null || old.FixedWidth != FixedWidth)
+        {
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
+            changed.Add("fixedWidth");
+        }
+        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
+        {
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
+            changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
+            changed.Add("doubleTapActionName");
+        }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
+            changed.Add("hiddenInCompactWidth");
+        }
+    }
+
+    internal override bool SetChildren(NXTNode node, NXTNode[] children) =>
+        ((NXTToolbarItemGroup)node).SetChildren(children);
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTToolbarItemGroup)node).Modifiers = modifiers;
+        return true;
+    }
+
+}
+
+/// <summary>
+/// SwiftUI ToolbarSpacer (iOS/macOS 26+). Pass it to the Toolbar modifier. Sizing is flexible or
+/// fixed; placement is a SwiftUI ToolbarItemPlacement name.
+/// </summary>
+public sealed class ToolbarSpacer : Element
+{
+    public ToolbarSpacer(string key) : base(key) { }
+
+    public string Sizing { get; init; } = NextDefaults.ToolbarSpacerSizing;
+    public string Placement { get; init; } = NextDefaults.ToolbarSpacerPlacement;
+    public string AccessibilityText { get; init; } = NextDefaults.ToolbarSpacerAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = NextDefaults.ToolbarSpacerAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = NextDefaults.ToolbarSpacerAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = NextDefaults.ToolbarSpacerSpeechLanguage;
+    public string Announcement { get; init; } = NextDefaults.ToolbarSpacerAnnouncement;
+    public double AnnouncementRequest { get; init; } = NextDefaults.ToolbarSpacerAnnouncementRequest;
+    public bool SystemFont { get; init; } = NextDefaults.ToolbarSpacerSystemFont;
+    public double LayoutPriority { get; init; } = NextDefaults.ToolbarSpacerLayoutPriority;
+    public bool FixedWidth { get; init; } = NextDefaults.ToolbarSpacerFixedWidth;
+    public bool RowBackgroundHidden { get; init; } = NextDefaults.ToolbarSpacerRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = NextDefaults.ToolbarSpacerDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = NextDefaults.ToolbarSpacerDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = NextDefaults.ToolbarSpacerHiddenInCompactWidth;
+    public System.Action<string>? DoubleTapped { get; init; }
+
+    internal override NXTNode CreateNode() => NXTFactory.ToolbarSpacer(Key);
+
+    internal override void Attach(NXTNode node, Mounted mounted)
+    {
+        var native = (NXTToolbarSpacer)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((ToolbarSpacer)current.Element).DoubleTapped?.Invoke(value)));
+    }
+
+    internal override void Apply(NXTNode node, Element? previous, List<string> changed)
+    {
+        var native = (NXTToolbarSpacer)node;
+        var old = previous as ToolbarSpacer;
+        if (old is null || old.Sizing != Sizing)
+        {
+            var sentSizing = Sizing;
+            native.Sizing = sentSizing;
+            NextDiagnostics.CountSet(sentSizing);
+            changed.Add("sizing");
+        }
+        if (old is null || old.Placement != Placement)
+        {
+            var sentPlacement = Placement;
+            native.Placement = sentPlacement;
+            NextDiagnostics.CountSet(sentPlacement);
+            changed.Add("placement");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            NextDiagnostics.CountSet(sentAccessibilityText);
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            NextDiagnostics.CountSet(sentAccessibilitySelected);
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            NextDiagnostics.CountSet(sentAccessibilityHidden);
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            NextDiagnostics.CountSet(sentSpeechLanguage);
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            NextDiagnostics.CountSet(sentAnnouncement);
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            NextDiagnostics.CountSet(sentAnnouncementRequest);
+            changed.Add("announcementRequest");
+        }
+        if (old is null || old.SystemFont != SystemFont)
+        {
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            NextDiagnostics.CountSet(sentSystemFont);
+            changed.Add("systemFont");
+        }
+        if (old is null || old.LayoutPriority != LayoutPriority)
+        {
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            NextDiagnostics.CountSet(sentLayoutPriority);
+            changed.Add("layoutPriority");
+        }
+        if (old is null || old.FixedWidth != FixedWidth)
+        {
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            NextDiagnostics.CountSet(sentFixedWidth);
+            changed.Add("fixedWidth");
+        }
+        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
+        {
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            NextDiagnostics.CountSet(sentRowBackgroundHidden);
+            changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            NextDiagnostics.CountSet(sentDoubleTapEnabled);
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            NextDiagnostics.CountSet(sentDoubleTapActionName);
+            changed.Add("doubleTapActionName");
+        }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            NextDiagnostics.CountSet(sentHiddenInCompactWidth);
+            changed.Add("hiddenInCompactWidth");
+        }
+    }
+
+    internal override bool SetModifiers(NXTNode node, NXTModifier[] modifiers)
+    {
+        ((NXTToolbarSpacer)node).Modifiers = modifiers;
+        return true;
+    }
+
+}
+
 public sealed class Toolbar : Element
 {
     public Toolbar(string key) : base(key) { }
@@ -8615,6 +9209,10 @@ public sealed class WebView : Element
 
 }
 
+/// <summary>
+/// SwiftUI TextEditor with a hidden placeholder overlay. AccessibilityText and the key label and
+/// identify only the editable control, not the overlay.
+/// </summary>
 public sealed class TextEditor : Element
 {
     public TextEditor(string key) : base(key) { }

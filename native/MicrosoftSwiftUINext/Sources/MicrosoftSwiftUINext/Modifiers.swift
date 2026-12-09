@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreText
 #if canImport(UIKit)
 import UIKit
 #elseif canImport(AppKit)
@@ -44,6 +45,58 @@ public struct NextModifierChain<Model: NXTModifiable>: View {
 
 // MARK: Spec parsers. The C# value types (ModifierValues.cs) write these strings.
 
+func nextModUnitPoint(_ spec: String) -> UnitPoint {
+    let values = spec.split(separator: ",", omittingEmptySubsequences: false)
+    guard values.count == 2, let x = Double(values[0]), let y = Double(values[1]),
+          x.isFinite, y.isFinite else { preconditionFailure("Invalid unit point spec") }
+    return UnitPoint(x: x, y: y)
+}
+
+func nextModAnimation(_ spec: String) -> Animation {
+    let segments = spec.split(separator: ";").map { $0.split(separator: ":").map(String.init) }
+    guard let head = segments.first, let kind = head.first else { preconditionFailure("Empty animation spec") }
+    var animation: Animation
+    switch kind {
+    case "default": animation = .default
+    case "linear": animation = .linear(duration: Double(head[1])!)
+    case "easeIn": animation = .easeIn(duration: Double(head[1])!)
+    case "easeOut": animation = .easeOut(duration: Double(head[1])!)
+    case "easeInOut": animation = .easeInOut(duration: Double(head[1])!)
+    case "spring" where head.count == 1: animation = .spring()
+    case "spring":
+        animation = .spring(response: Double(head[1])!, dampingFraction: Double(head[2])!, blendDuration: Double(head[3])!)
+    default: preconditionFailure("Unknown animation spec: \(spec)")
+    }
+    for operation in segments.dropFirst() {
+        switch operation[0] {
+        case "delay": animation = animation.delay(Double(operation[1])!)
+        case "speed": animation = animation.speed(Double(operation[1])!)
+        case "forever": animation = animation.repeatForever(autoreverses: operation[1] == "1")
+        case "repeat": animation = animation.repeatCount(Int(operation[1])!, autoreverses: operation[2] == "1")
+        default: preconditionFailure("Unknown animation operation: \(operation)")
+        }
+    }
+    return animation
+}
+
+func nextModTransition(_ spec: String) -> AnyTransition {
+    let transitions = spec.split(separator: "|").map { part -> AnyTransition in
+        switch part {
+        case "identity": return .identity
+        case "opacity": return .opacity
+        case "slide": return .slide
+        case "scale": return .scale
+        case "move:top": return .move(edge: .top)
+        case "move:leading": return .move(edge: .leading)
+        case "move:bottom": return .move(edge: .bottom)
+        case "move:trailing": return .move(edge: .trailing)
+        default: preconditionFailure("Unknown transition spec: \(part)")
+        }
+    }
+    guard let first = transitions.first else { preconditionFailure("Empty transition spec") }
+    return transitions.dropFirst().reduce(first) { $0.combined(with: $1) }
+}
+
 private let nextNamedColors: [String: Color] = [
     "red": .red, "orange": .orange, "yellow": .yellow, "green": .green, "mint": .mint, "teal": .teal,
     "cyan": .cyan, "blue": .blue, "indigo": .indigo, "purple": .purple, "pink": .pink, "brown": .brown,
@@ -88,6 +141,7 @@ func nextModColor(_ spec: String) -> Color {
 /// A shape style spec: a color spec, "style:<name>" (the hierarchical and semantic styles) or
 /// "material:<name>".
 func nextModShapeStyle(_ spec: String) -> AnyShapeStyle {
+    if spec.hasPrefix("linear:") { return AnyShapeStyle(nextModLinearGradient(spec)) }
     if spec.hasPrefix("style:") {
         switch spec.dropFirst(6) {
         case "primary": return AnyShapeStyle(.primary)
@@ -113,6 +167,34 @@ func nextModShapeStyle(_ spec: String) -> AnyShapeStyle {
         }
     }
     return AnyShapeStyle(nextModColor(spec))
+}
+
+private struct NextLinearGradientSpec: Decodable {
+    struct Stop: Decodable { let color: String; let location: Double }
+    let colors: [String]?
+    let stops: [Stop]?
+    let start: [Double]
+    let end: [Double]
+}
+
+func nextModLinearGradient(_ spec: String) -> LinearGradient {
+    do {
+        let value = try JSONDecoder().decode(NextLinearGradientSpec.self, from: Data(spec.dropFirst(7).utf8))
+        precondition(value.start.count == 2 && value.end.count == 2, "Invalid gradient endpoints")
+        let gradient: Gradient
+        if let stops = value.stops {
+            gradient = Gradient(stops: stops.map { .init(color: nextModColor($0.color), location: $0.location) })
+        } else if let colors = value.colors {
+            gradient = Gradient(colors: colors.map(nextModColor))
+        } else {
+            preconditionFailure("Gradient has neither colors nor stops")
+        }
+        return LinearGradient(gradient: gradient,
+                              startPoint: UnitPoint(x: value.start[0], y: value.start[1]),
+                              endPoint: UnitPoint(x: value.end[0], y: value.end[1]))
+    } catch {
+        preconditionFailure("Invalid linear gradient spec: \(error)")
+    }
 }
 
 private func nextModDesign(_ name: Substring?) -> Font.Design? {
@@ -142,7 +224,8 @@ private func nextModTextStyle(_ name: Substring) -> Font.TextStyle {
 }
 
 /// A font spec: "style:<textStyle>[:<design>]", "system:<size>[:<design>]",
-/// "custom:<name>:<size>[:<relativeTo>]" or "fixed:<name>:<size>", then options after ";":
+/// "custom:<name>:<size>[:<relativeTo>]", "fixed:<name>:<size>" or
+/// "ctfont:<name>:<size>:<cascade name>,<cascade name>", then options after ";":
 /// "weight=<weight>", "bold", "italic", "monospacedDigit", "monospaced".
 func nextModFont(_ spec: String) -> Font {
     let parts = spec.split(separator: ";")
@@ -165,6 +248,15 @@ func nextModFont(_ spec: String) -> Font {
             : .custom(String(fields[1]), size: size)
     case "fixed" where fields.count >= 3:
         font = .custom(String(fields[1]), fixedSize: CGFloat(Double(String(fields[2])) ?? 17))
+    case "ctfont" where fields.count >= 4:
+        let size = CGFloat(Double(String(fields[2])) ?? 17)
+        let cascade = fields[3].split(separator: ",").map {
+            CTFontDescriptorCreateWithNameAndSize(String($0) as CFString, size)
+        }
+        var attributes: [CFString: Any] = [kCTFontNameAttribute: String(fields[1])]
+        if !cascade.isEmpty { attributes[kCTFontCascadeListAttribute] = cascade }
+        let descriptor = CTFontDescriptorCreateWithAttributes(attributes as CFDictionary)
+        font = Font(CTFontCreateWithFontDescriptor(descriptor, size, nil))
     default:
         font = .body
     }

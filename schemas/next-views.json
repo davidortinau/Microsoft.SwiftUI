@@ -32,6 +32,7 @@
         {
           "name": "role",
           "type": "string",
+          "managedValidator": "ApiValidation.ButtonRole",
           "default": ""
         },
         {
@@ -831,6 +832,7 @@
     },
     {
       "name": "Button",
+      "doc": "SwiftUI Button. Role also accepts \"close\" and \"confirm\" on iOS/macOS 26 or later.",
       "children": true,
       "action": true,
       "body": [
@@ -854,7 +856,8 @@
           "name": "role",
           "type": "string",
           "default": "",
-          "doc": "The SwiftUI ButtonRole: \"destructive\", \"cancel\", or empty for none. Use the .ButtonStyle, .Tint, .Disabled, and .ButtonBorderShape modifiers for appearance and state, as in SwiftUI."
+          "managedValidator": "ApiValidation.ButtonRole",
+          "doc": "The SwiftUI ButtonRole: \"destructive\", \"cancel\", or empty for none; \"close\" and \"confirm\" require iOS or macOS 26. Unknown or null roles throw ArgumentException. Unsupported roles throw PlatformNotSupportedException. Use the .ButtonStyle, .Tint, .Disabled, and .ButtonBorderShape modifiers for appearance and state, as in SwiftUI."
         }
       ],
       "members": [
@@ -1137,6 +1140,43 @@
         "    }",
         "}",
         ".disabled(!model.isEnabled)",
+        ".accessibilityIdentifier(model.key)"
+      ]
+    },
+    {
+      "name": "DatePicker",
+      "doc": "SwiftUI DatePicker. Selection and bounds cross the bridge as seconds since the Unix epoch; DatePickerBinding.Create adapts DateTimeOffset and its change callback.",
+      "properties": [
+        { "name": "title", "type": "string", "default": "" },
+        { "name": "selection", "type": "double", "default": 0.0, "deferredControlled": true, "finite": true, "doc": "Selected instant, in finite seconds since 1970-01-01 UTC. Use DatePickerBinding.Create for DateTimeOffset values." },
+        { "name": "minimum", "type": "double", "default": null, "nullable": true, "finite": true, "upperBound": "maximum", "doc": "Inclusive lower bound in finite Unix seconds, or null for no lower bound." },
+        { "name": "maximum", "type": "double", "default": null, "nullable": true, "finite": true, "lowerBound": "minimum", "doc": "Inclusive upper bound in finite Unix seconds, or null for no upper bound." },
+        { "name": "displayedComponents", "type": "string", "enum": "DatePickerComponents", "default": "dateAndTime" }
+      ],
+      "events": [
+        { "name": "changed", "type": "double" }
+      ],
+      "members": [
+        "private var selection: Binding<Date> {",
+        "    Binding(get: { Date(timeIntervalSince1970: model.selection) }, set: {",
+        "        model.selection = $0.timeIntervalSince1970",
+        "        model.changed?($0.timeIntervalSince1970)",
+        "    })",
+        "}",
+        "private var components: DatePickerComponents { nextEnumDatePickerComponents(model.displayedComponents) }"
+      ],
+      "body": [
+        "Group {",
+        "    if !model.minimum.isNaN && !model.maximum.isNaN {",
+        "        DatePicker(model.title, selection: selection, in: Date(timeIntervalSince1970: model.minimum)...Date(timeIntervalSince1970: model.maximum), displayedComponents: components)",
+        "    } else if !model.minimum.isNaN {",
+        "        DatePicker(model.title, selection: selection, in: Date(timeIntervalSince1970: model.minimum)..., displayedComponents: components)",
+        "    } else if !model.maximum.isNaN {",
+        "        DatePicker(model.title, selection: selection, in: ...Date(timeIntervalSince1970: model.maximum), displayedComponents: components)",
+        "    } else {",
+        "        DatePicker(model.title, selection: selection, displayedComponents: components)",
+        "    }",
+        "}",
         ".accessibilityIdentifier(model.key)"
       ]
     },
@@ -1969,6 +2009,24 @@
       ]
     },
     {
+      "name": "ToolbarItemGroup",
+      "doc": "SwiftUI ToolbarItemGroup. Pass it to the Toolbar modifier with its placement and child views.",
+      "properties": [
+        { "name": "placement", "type": "string", "default": "automatic" }
+      ],
+      "children": true,
+      "body": "EmptyView()"
+    },
+    {
+      "name": "ToolbarSpacer",
+      "doc": "SwiftUI ToolbarSpacer (iOS/macOS 26+). Pass it to the Toolbar modifier. Sizing is flexible or fixed; placement is a SwiftUI ToolbarItemPlacement name.",
+      "properties": [
+        { "name": "sizing", "type": "string", "default": "flexible" },
+        { "name": "placement", "type": "string", "default": "automatic" }
+      ],
+      "body": "EmptyView()"
+    },
+    {
       "name": "Toolbar",
       "children": true,
       "properties": [
@@ -2571,6 +2629,7 @@
     },
     {
       "name": "TextEditor",
+      "doc": "SwiftUI TextEditor with a hidden placeholder overlay. AccessibilityText and the key label and identify only the editable control, not the overlay.",
       "properties": [
         {
           "name": "placeholder",
@@ -2648,6 +2707,8 @@
         "))",
         ".nextControlLineHeight(model.lineHeight)",
         ".frame(minHeight: model.minHeight > 0 ? model.minHeight : nil)",
+        ".accessibilityLabel(Text(verbatim: model.accessibilityText.isEmpty ? model.placeholder : model.accessibilityText))",
+        ".accessibilityIdentifier(model.key)",
         ".overlay(alignment: .topLeading) {",
         "    if model.value.isEmpty && !model.placeholder.isEmpty {",
         "        Text(verbatim: model.placeholder)",
@@ -2660,8 +2721,6 @@
         ".nextIf(model.hidesBackground) { $0.scrollContentBackground(.hidden) }",
         ".disabled(!model.isEnabled)",
         ".nextFocus(model.focused) { model.focused = $0; model.focusChanged?($0) }",
-        ".accessibilityLabel(Text(verbatim: model.accessibilityText.isEmpty ? model.placeholder : model.accessibilityText))",
-        ".accessibilityIdentifier(model.key)",
         ".id(model.key)",
         ".nextScrollIntoView(model.focused && model.scrollsIntoView, id: model.key, action: scrollTo)"
       ]
@@ -2718,6 +2777,26 @@
     }
   ],
   "enums": [
+    {
+      "name": "DatePickerComponents",
+      "doc": "SwiftUI DatePickerComponents: date, hourAndMinute, or their union.",
+      "swiftType": "DatePickerComponents",
+      "cases": [
+        { "name": "dateAndTime", "swift": "[.date, .hourAndMinute]" },
+        { "name": "date", "swift": ".date" },
+        { "name": "hourAndMinute", "swift": ".hourAndMinute" }
+      ]
+    },
+    {
+      "name": "DatePickerStyle",
+      "doc": "SwiftUI date picker styles.",
+      "cases": [
+        { "name": "automatic", "swift": ".automatic" },
+        { "name": "compact", "swift": ".compact" },
+        { "name": "graphical", "swift": ".graphical" },
+        { "name": "wheel", "swift": ".wheel", "platform": "iOS" }
+      ]
+    },
     {
       "name": "Alignment",
       "doc": "SwiftUI Alignment: the position of a view inside a frame or a background.",
@@ -3100,7 +3179,7 @@
     },
     {
       "name": "ToolbarPlacement",
-      "doc": "SwiftUI ToolbarPlacement: the bar that toolbarVisibility changes. navigationBar, tabBar and bottomBar are iOS only; on macOS they are automatic.",
+      "doc": "SwiftUI ToolbarPlacement: the bar that toolbarVisibility changes. NavigationBar, TabBar and BottomBar require iOS; WindowToolbar requires macOS. Unsupported placements throw before calling Swift.",
       "swiftType": "ToolbarPlacement",
       "cases": [
         {
@@ -3110,17 +3189,26 @@
         {
           "name": "navigationBar",
           "swift": ".navigationBar",
-          "platform": "iOS"
+          "platform": "iOS",
+          "unsupportedOSPlatform": "macos"
         },
         {
           "name": "tabBar",
           "swift": ".tabBar",
-          "platform": "iOS"
+          "platform": "iOS",
+          "unsupportedOSPlatform": "macos"
         },
         {
           "name": "bottomBar",
           "swift": ".bottomBar",
-          "platform": "iOS"
+          "platform": "iOS",
+          "unsupportedOSPlatform": "macos"
+        },
+        {
+          "name": "windowToolbar",
+          "swift": ".windowToolbar",
+          "platform": "macOS",
+          "supportedOSPlatform": "macos"
         }
       ]
     },
@@ -3419,6 +3507,21 @@
         {
           "name": "rightToLeft",
           "swift": ".rightToLeft"
+        }
+      ]
+    },
+    {
+      "name": "AccessibilityTraits",
+      "swiftType": "AccessibilityTraits",
+      "doc": "SwiftUI accessibility traits supported by this adapter: no extra traits or the modal trait.",
+      "cases": [
+        {
+          "name": "none",
+          "swift": "[]"
+        },
+        {
+          "name": "isModal",
+          "swift": ".isModal"
         }
       ]
     }
@@ -3768,6 +3871,79 @@
         }
       ],
       "body": "content.onTapGesture(count: count, perform: perform)"
+    },
+    {
+      "name": "onLongPressGesture",
+      "swift": "onLongPressGesture(minimumDuration: Double = 0.5, maximumDistance: CGFloat = 10, perform: () -> Void, onPressingChanged: ((Bool) -> Void)? = nil)",
+      "doc": "Runs the action when SwiftUI recognizes a long press. Required callbacks come first in C#; duration is in seconds and distance is in points.",
+      "arguments": [
+        { "name": "perform", "type": "action" },
+        { "name": "minimumDuration", "type": "double", "default": 0.5 },
+        { "name": "maximumDistance", "type": "double", "default": 10 }
+      ],
+      "body": "content.onLongPressGesture(minimumDuration: minimumDuration, maximumDistance: maximumDistance, perform: perform)"
+    },
+    {
+      "name": "onLongPressGesture",
+      "variant": "Pressing",
+      "swift": "onLongPressGesture(minimumDuration: Double = 0.5, maximumDistance: CGFloat = 10, perform: () -> Void, onPressingChanged: ((Bool) -> Void)? = nil)",
+      "doc": "Reports SwiftUI press-state changes and performs a recognized long press. Required callbacks come first in C#; duration is in seconds and distance is in points.",
+      "arguments": [
+        { "name": "perform", "type": "action" },
+        { "name": "onPressingChanged", "type": "action(bool)" },
+        { "name": "minimumDuration", "type": "double", "default": 0.5 },
+        { "name": "maximumDistance", "type": "double", "default": 10 }
+      ],
+      "body": "content.onLongPressGesture(minimumDuration: minimumDuration, maximumDistance: maximumDistance, perform: perform, onPressingChanged: onPressingChanged)"
+    },
+    {
+      "name": "datePickerStyle",
+      "swift": "datePickerStyle<S>(_ style: S) -> some View where S: DatePickerStyle",
+      "doc": "Sets the SwiftUI date picker style. Wheel is available on iOS only.",
+      "arguments": [
+        { "name": "style", "type": "DatePickerStyle" }
+      ],
+      "body": "content.datePickerStyle($style)"
+    },
+    {
+      "name": "presentationBackground",
+      "swift": "presentationBackground<S>(_ style: S) -> some View where S: ShapeStyle",
+      "doc": "Sets the background of the enclosing sheet. Apply this to the sheet destination, as in SwiftUI, not to the view that presents it.",
+      "arguments": [
+        { "name": "style", "type": "ShapeStyle" }
+      ],
+      "body": "content.presentationBackground(style)"
+    },
+    {
+      "name": "transition",
+      "swift": "transition(_ t: AnyTransition) -> some View",
+      "doc": "Sets the SwiftUI insertion and removal transition. An enclosing animation or transaction must animate the change.",
+      "arguments": [
+        { "name": "transition", "type": "AnyTransition" }
+      ],
+      "body": "content.transition(transition)"
+    },
+    {
+      "name": "animation",
+      "variant": "Value",
+      "internal": true,
+      "swift": "animation<V>(_ animation: Animation?, value: V) -> some View where V: Equatable",
+      "doc": "The generic C# adapter supplies value equality when SwiftUI compares the app values. A null animation disables animation for changes of this value.",
+      "arguments": [
+        { "name": "animation", "type": "Animation?" },
+        { "name": "value", "type": "NSObject" }
+      ],
+      "body": "content.animation(animation, value: value)"
+    },
+    {
+      "name": "toolbar",
+      "managedValidator": "ApiValidation.Toolbar",
+      "swift": "toolbar<Content>(@ToolbarContentBuilder content: () -> Content) -> some View where Content: ToolbarContent",
+      "doc": "Adds ordered ToolbarItem, ToolbarItemGroup and ToolbarSpacer content. ToolbarSpacer requires iOS or macOS 26. Group children are views, including Spacer, as in SwiftUI.",
+      "arguments": [
+        { "name": "items", "type": "content", "label": "content" }
+      ],
+      "body": "content.toolbar { NextToolbarContent(items: items) }"
     },
     {
       "name": "shadow",
@@ -4335,7 +4511,8 @@
           "label": "for"
         }
       ],
-      "body": "content.toolbarVisibility(visibility, for: bars)"
+      "body": "content.toolbarVisibility(visibility, for: bars)",
+      "managedValidator": "ApiValidation.ValidateToolbarVisibility"
     },
     {
       "name": "scrollContentBackground",
@@ -4491,6 +4668,105 @@
         }
       ],
       "body": "content.buttonStyle(NextButtonStyle(bodies: bodies))"
+    },
+    {
+      "name": "help",
+      "swift": "help(_ text: Text)",
+      "doc": "Sets the accessibility hint and the macOS tooltip. The supplied text is not localized again.",
+      "arguments": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "body": "content.help(Text(verbatim: text))"
+    },
+    {
+      "name": "scaleEffect",
+      "swift": "scaleEffect(x: CGFloat = 1, y: CGFloat = 1, anchor: UnitPoint = .center)",
+      "doc": "Scales rendered content without changing layout size. Negative x mirrors horizontally. A null anchor uses SwiftUI's center.",
+      "arguments": [
+        {
+          "name": "x",
+          "type": "double",
+          "default": 1.0
+        },
+        {
+          "name": "y",
+          "type": "double",
+          "default": 1.0
+        },
+        {
+          "name": "anchor",
+          "type": "UnitPoint?",
+          "default": null
+        }
+      ],
+      "body": "content.scaleEffect(x: x, y: y, anchor: anchor ?? .center)",
+      "managedValidator": "ApiValidation.ScaleEffect"
+    },
+    {
+      "name": "labelsHidden",
+      "swift": "labelsHidden() -> some View",
+      "doc": "Hides the separate labels of controls in this view. Keep meaningful control labels for accessibility.",
+      "arguments": [],
+      "body": "content.labelsHidden()"
+    },
+    {
+      "name": "withAccessibilityHidden",
+      "swift": "accessibilityHidden(_ hidden: Bool)",
+      "doc": "SwiftUI accessibilityHidden(_:). The With prefix avoids the existing AccessibilityHidden property on every C# view. This modifier does not hide the view visually.",
+      "arguments": [
+        {
+          "name": "hidden",
+          "type": "bool"
+        }
+      ],
+      "body": "content.accessibilityHidden(hidden)"
+    },
+    {
+      "name": "accessibilityAddTraits",
+      "swift": "accessibilityAddTraits(_ traits: AccessibilityTraits)",
+      "doc": "Adds the supplied native accessibility traits. IsModal restricts assistive-technology navigation to modal elements.",
+      "arguments": [
+        {
+          "name": "traits",
+          "type": "AccessibilityTraits"
+        }
+      ],
+      "body": "content.accessibilityAddTraits(traits)",
+      "managedValidator": "ApiValidation.AccessibilityAddTraits"
+    },
+    {
+      "name": "scaleEffect",
+      "variant": "Uniform",
+      "swift": "scaleEffect(_ s: CGFloat, anchor: UnitPoint = .center)",
+      "doc": "Scales rendered content uniformly on both axes without changing layout size. A null anchor uses SwiftUI's center.",
+      "arguments": [
+        {
+          "name": "s",
+          "type": "double"
+        },
+        {
+          "name": "anchor",
+          "type": "UnitPoint?",
+          "default": null
+        }
+      ],
+      "body": "content.scaleEffect(s, anchor: anchor ?? .center)",
+      "managedValidator": "ApiValidation.UniformScaleEffect"
+    },
+    {
+      "name": "allowsHitTesting",
+      "swift": "allowsHitTesting(_ enabled: Bool)",
+      "doc": "Configures whether this view participates in hit testing. With false, taps and drags go to the views behind it.",
+      "arguments": [
+        {
+          "name": "enabled",
+          "type": "bool"
+        }
+      ],
+      "body": "content.allowsHitTesting(enabled)"
     }
   ]
 }

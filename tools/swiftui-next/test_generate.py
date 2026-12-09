@@ -11,6 +11,101 @@ GENERATOR = Path(__file__).with_name("generate.py")
 
 
 class GeneratorTests(unittest.TestCase):
+    def test_enum_cases_emit_platform_analysis_attributes(self):
+        enum = {"name": "Bar", "swiftType": "ToolbarPlacement", "doc": "Toolbar.",
+                "cases": [
+                    {"name": "automatic", "swift": ".automatic"},
+                    {"name": "tabBar", "swift": ".tabBar", "platform": "iOS", "unsupportedOSPlatform": "macos"},
+                    {"name": "windowToolbar", "swift": ".windowToolbar", "platform": "macOS", "supportedOSPlatform": "macos"},
+                ]}
+        schema = self.modifier_schema([], [enum])
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        managed = (self.root / "src/Microsoft.SwiftUI.Next/Modifiers.g.cs").read_text()
+        self.assertIn('[global::System.Runtime.Versioning.UnsupportedOSPlatform("macos")]\n    TabBar,', managed)
+        self.assertIn('[global::System.Runtime.Versioning.SupportedOSPlatform("macos")]\n    WindowToolbar,', managed)
+        enum["cases"][1]["unsupportedOSPlatform"] = 'macos")'
+        result = self.run_generator(schema)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unsupportedOSPlatform must be ios or macos", result.stderr)
+
+    def test_managed_validators_guard_view_record_and_modifier(self):
+        result = self.run_generator({
+            "version": 1,
+            "records": [{"name": "ActionRole", "properties": [
+                {"name": "role", "type": "string", "default": "", "managedValidator": "Checks.Role"}
+            ]}],
+            "views": [{"name": "Control", "body": "EmptyView()", "properties": [
+                {"name": "role", "type": "string", "default": "", "managedValidator": "Checks.Role"}
+            ]}],
+            "modifiers": [{
+                "name": "toolbar", "swift": "toolbar(content:)", "doc": "Toolbar content.",
+                "managedValidator": "Checks.Toolbar",
+                "arguments": [{"name": "items", "type": "content", "label": "content"}],
+                "body": "content.toolbar { EmptyView() }",
+            }],
+        })
+        self.assertEqual(result.returncode, 0, result.stderr)
+        managed = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
+        self.assertEqual(managed.count("init => _role = Checks.Role(value);"), 2)
+        modifiers = (self.root / "src/Microsoft.SwiftUI.Next/Modifiers.g.cs").read_text()
+        self.assertLess(modifiers.index("Checks.Toolbar(content);"),
+                        modifiers.index("return (T)element.WithModifier(new ToolbarModifier(content));"))
+
+    def test_managed_validator_rejects_source_expressions(self):
+        result = self.run_generator({
+            "version": 1,
+            "views": [{"name": "Control", "body": "EmptyView()", "properties": [
+                {"name": "role", "type": "string", "default": "", "managedValidator": "Checks.Role(value)"}
+            ]}],
+        })
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("managedValidator must be a qualified method name", result.stderr)
+
+    def test_deferred_binding_and_finite_bounds(self):
+        result = self.run_generator({
+            "version": 1,
+            "views": [{
+                "name": "BoundDate",
+                "properties": [
+                    {"name": "selection", "type": "double", "default": 0.0, "finite": True, "deferredControlled": True},
+                    {"name": "minimum", "type": "double", "default": None, "nullable": True, "finite": True, "upperBound": "maximum"},
+                    {"name": "maximum", "type": "double", "default": None, "nullable": True, "finite": True, "lowerBound": "minimum"},
+                ], "body": "EmptyView()",
+            }],
+        })
+        self.assertEqual(result.returncode, 0, result.stderr)
+        managed = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
+        self.assertIn("!double.IsFinite(value)", managed)
+        self.assertIn("value is { } number && !double.IsFinite(number)", managed)
+        self.assertIn("if (value > Maximum) throw new ArgumentException", managed)
+        self.assertIn("if (value < Minimum) throw new ArgumentException", managed)
+        self.assertIn("internal override void RefreshBindings(NXTNode node)", managed)
+        apply, refresh = managed.split("internal override void RefreshBindings")
+        self.assertNotIn("if (native.Selection != Selection)", apply)
+        self.assertIn("if (native.Selection != Selection)", refresh)
+
+    def test_equatable_object_modifier_keeps_native_object(self):
+        result = self.run_generator({
+            "version": 1,
+            "views": [{"name": "Greeting", "body": "Text(\"hello\")"}],
+            "modifiers": [{
+                "name": "animation", "variant": "Value", "internal": True,
+                "swift": "animation(_:value:)", "doc": "Native value equality.",
+                "arguments": [{"name": "value", "type": "NSObject"}],
+                "body": "content.animation(nil, value: value)",
+            }],
+        })
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text()
+        managed = (self.root / "src/Microsoft.SwiftUI.Next/Modifiers.g.cs").read_text()
+        binding = (self.root / "src/Microsoft.SwiftUI.Next/Native/ApiDefinition.g.cs").read_text()
+        self.assertIn("let value: NSObject", swift)
+        self.assertIn("content.animation(nil, value: value)", swift)
+        self.assertIn("global::Foundation.NSObject Value", managed)
+        self.assertIn("NXTFactory.ModAnimationValue(Value)", managed)
+        self.assertIn("ModAnimationValue(NSObject value)", binding)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -774,7 +869,12 @@ namespace Microsoft.SwiftUI.Next.Native
         everywhere = dict(good, name="value", body="content.zIndex(value)")
         schema = self.modifier_schema([everywhere])
         schema["views"][1]["properties"] = [{"name": "value", "type": "string", "default": ""}]
-        self.assertIn("cannot be called", self.run_generator(schema).stderr)
+        diagnostic = self.run_generator(schema).stderr
+        self.assertIn("cannot be called", diagnostic)
+        self.assertIn("partial collision, keep the SwiftUI name", diagnostic)
+        self.assertIn("hiddenOn remark", diagnostic)
+        self.assertIn("full collision, use the With prefix", diagnostic)
+        self.assertIn("schema name withValue", diagnostic)
 
     def test_elements_use_default_getters_and_unchanged_outputs_are_not_rewritten(self):
         schema = {"version": 1, "views": [

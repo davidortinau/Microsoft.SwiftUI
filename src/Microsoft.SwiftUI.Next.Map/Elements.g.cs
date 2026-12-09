@@ -60,6 +60,8 @@ public enum MapCameraUpdateFrequency
     Continuous,
 }
 
+// Serialization handles all values; the public API validates platform availability.
+#pragma warning disable CA1416
 internal static class NextMapEnumSpecs
 {
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.MapCameraUpdateFrequency value) => value switch
@@ -70,6 +72,7 @@ internal static class NextMapEnumSpecs
     };
 
 }
+#pragma warning restore CA1416
 
 public sealed record MapPin
 {
