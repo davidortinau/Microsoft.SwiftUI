@@ -9236,7 +9236,7 @@ public sealed class PhotosPicker : Element
             var sentStyle = Style;
             native.Style = sentStyle;
             SwiftUIDiagnostics.CountSet(sentStyle);
-            if (sentStyle is not ("" or "bordered" or "borderedProminent" or "borderless" or "plain")) SwiftUIDiagnostics.UnknownValue(Key, "PhotosPicker.Style", sentStyle, ", bordered, borderedProminent, borderless, plain", "bordered");
+            if (sentStyle is not ("" or "automatic" or "bordered" or "borderedProminent" or "borderless" or "plain")) SwiftUIDiagnostics.UnknownValue(Key, "PhotosPicker.Style", sentStyle, ", automatic, bordered, borderedProminent, borderless, plain", "bordered");
             changed.Add("style");
         }
         if (old is null || old.BorderRadius != BorderRadius)
