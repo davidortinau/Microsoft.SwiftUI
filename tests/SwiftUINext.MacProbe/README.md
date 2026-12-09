@@ -99,6 +99,18 @@ captures are not proof that either app renders correctly on screen.
 The native width preference must follow `toolbar(removing:)`, as it does in
 the runtime; reversing them gives a 144-point native column instead of 260.
 
+For on-screen drawing and scrolling (KD-SH-SCROLL), run
+`tests/SwiftUINext.MacProbe/run-scroll-onscreen.sh <plain|next> <binary> sidebar-short "$OUT"`
+for each app, then `python3 tests/SwiftUINext.MacProbe/measure-scroll-onscreen.py "$OUT/sidebar-short"`.
+`PROBE_SCROLL_BOTTOM=1` logs the window number at three seconds and scrolls every
+`NSScrollView` to its bottom at six seconds; the runner sets `PROBE_RESIZE=1280,420`
+and takes `screencapture -l` window-server images before and after the scroll.
+The script requires drawn sidebar rows in both images, a changed bottom image,
+the same scroll geometry, and equal plain and Next sidebar pixels. Measured: the
+Next `Scroll` sidebar draws on screen and scrolls to the last row like plain
+SwiftUI. Blank sidebars in cache captures are a capture limitation, not a
+runtime gap. The terminal needs Screen Recording permission.
+
 For the KD-SH-L3 pair, write captures to `<mode>/plain` and `<mode>/next` for
 all six `l3-*` modes. Run `python3 tests/SwiftUINext.MacProbe/measure-l3.py "$OUT"`.
 Both apps log `topInset` (window frame height minus `contentLayoutRect` height),

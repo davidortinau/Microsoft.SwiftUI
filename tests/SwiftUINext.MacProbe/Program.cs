@@ -117,6 +117,34 @@ if (Environment.GetEnvironmentVariable("PROBE_RESIZE") is { } resize)
         window.SetFrame(new CGRect(window.Frame.Location, size), display: true);
     });
 }
+if (Environment.GetEnvironmentVariable("PROBE_SCROLL_BOTTOM") is not null)
+{
+    // An outside `screencapture -l` takes on-screen images before and after this scroll.
+    DispatchQueue.MainQueue.DispatchAfter(new DispatchTime(DispatchTime.Now, TimeSpan.FromSeconds(3)), () =>
+    {
+        foreach (var window in NSApplication.SharedApplication.DangerousWindows)
+            Console.WriteLine($"WINDOW {window.WindowNumber}");
+    });
+    DispatchQueue.MainQueue.DispatchAfter(new DispatchTime(DispatchTime.Now, TimeSpan.FromSeconds(6)), () =>
+    {
+        static void Scroll(NSView view)
+        {
+            if (view is NSScrollView scrollView && scrollView.DocumentView is { } document)
+            {
+                var clip = scrollView.ContentView.Bounds.Height;
+                var bottom = document.IsFlipped ? Math.Max(0, document.Frame.Height - clip) : 0;
+                scrollView.ContentView.ScrollToPoint(new CGPoint(0, bottom));
+                scrollView.ReflectScrolledClipView(scrollView.ContentView);
+                Console.WriteLine($"SCROLLED document={document.Frame.Height} clip={clip} y={bottom}");
+            }
+            foreach (var child in view.Subviews)
+                Scroll(child);
+        }
+        foreach (var window in NSApplication.SharedApplication.DangerousWindows)
+            if (window.ContentView is { } content)
+                Scroll(content);
+    });
+}
 DispatchQueue.MainQueue.DispatchAfter(new DispatchTime(DispatchTime.Now, TimeSpan.FromSeconds(delay)), () =>
 {
     var windows = NSApplication.SharedApplication.DangerousWindows;

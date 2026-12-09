@@ -100,6 +100,26 @@ struct Sidebar: View {
                     size: CGSize(width: dimensions[0], height: dimensions[1])), display: true)
             }
         }
+        if ProcessInfo.processInfo.environment["PROBE_SCROLL_BOTTOM"] != nil {
+            // An outside `screencapture -l` takes on-screen images before and after this scroll.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                for window in NSApp.windows { print("WINDOW \(window.windowNumber)") }
+                fflush(stdout)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 6) {
+                func scroll(_ view: NSView) {
+                    if let scrollView = view as? NSScrollView, let document = scrollView.documentView {
+                        let clip = scrollView.contentView.bounds.height
+                        let bottom = document.isFlipped ? max(0, document.frame.height - clip) : 0
+                        scrollView.contentView.scroll(to: NSPoint(x: 0, y: bottom))
+                        scrollView.reflectScrolledClipView(scrollView.contentView)
+                        print("SCROLLED document=\(document.frame.height) clip=\(clip) y=\(bottom)")
+                    }
+                    view.subviews.forEach(scroll)
+                }
+                NSApp.windows.compactMap(\.contentView).forEach(scroll)
+            }
+        }
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
             for (index, window) in NSApp.windows.enumerated() {
                 guard let view = window.contentView else { continue }
