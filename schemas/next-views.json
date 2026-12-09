@@ -2426,7 +2426,7 @@
           "name": "style",
           "type": "string",
           "default": "bordered",
-          "values": ["", "bordered", "borderedProminent", "borderless", "plain"]
+          "values": ["", "automatic", "bordered", "borderedProminent", "borderless", "plain"]
         },
         {
           "name": "borderRadius",

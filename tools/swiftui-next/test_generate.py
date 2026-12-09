@@ -806,7 +806,7 @@ namespace Microsoft.SwiftUI.Next.Native
         elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text(encoding="utf-8")
         styles = {"SplitView": ["automatic", "balanced", "prominentDetail"],
                   "Gauge": ["ring", "circular", "circularCapacity", "linear"],
-                  "PhotosPicker": ["", "bordered", "borderedProminent", "borderless", "plain"]}
+                  "PhotosPicker": ["", "automatic", "bordered", "borderedProminent", "borderless", "plain"]}
         for view, values in styles.items():
             pattern = " or ".join(json.dumps(value) for value in values)
             self.assertIn("        if (old is null || old.Style != Style)\n        {\n"
@@ -815,6 +815,26 @@ namespace Microsoft.SwiftUI.Next.Native
                           "            NextDiagnostics.CountSet(sentStyle);\n"
                           f'            if (sentStyle is not ({pattern})) NextDiagnostics.UnknownValue('
                           f'Key, "{view}.Style", sentStyle, ', elements, view)
+
+    def test_analyzer_closed_values_agree_with_schema_values(self):
+        # G5: NEXT1003 (compile time) and the generated UnknownValue check (run time) must accept the same
+        # strings. Otherwise a value that compiles clean is reported as unknown when the app runs.
+        import re
+        root = GENERATOR.parents[2]
+        schema = json.loads((root / "schemas/next-views.json").read_text(encoding="utf-8"))
+        analyzer = (root / "src/Microsoft.SwiftUI.Next.Analyzers/NextTypingAnalyzer.cs").read_text(encoding="utf-8")
+        closed = {(view, prop): re.findall(r'"([^"]*)"', values) for view, prop, values in re.findall(
+            r'\[\("(\w+)", "(\w+)"\)\] = \[([^\]]*)\]', analyzer)}
+        compared, different = [], []
+        for view in schema["views"]:
+            for prop in view.get("properties", []):
+                key = (view["name"], prop["name"][0].upper() + prop["name"][1:])
+                if "values" in prop and key in closed:
+                    compared.append(key)
+                    if sorted(prop["values"]) != sorted(closed[key]):
+                        different.append((key, prop["values"], closed[key]))
+        self.assertIn(("PhotosPicker", "Style"), compared)
+        self.assertEqual(different, [])
 
     def test_enum_properties_give_their_diagnostic_the_element_key(self):
         # G5: Apply opens a diagnostic scope with the key, so an undefined enum value names its element.
