@@ -26,14 +26,28 @@ func dumpAccessibility(_ value: NSObject, seen: inout Set<ObjectIdentifier>) {
 }
 
 struct Sidebar: View {
+    @ViewBuilder
     private func row(_ i: Int) -> some View {
-        Button {} label: {
-            HStack(spacing: 8) {
-                Image(systemName: "circle").font(.system(size: 18))
-                Text(String(format: "Row %02d", i))
-                Spacer()
+        let button = Button {} label: {
+            if mode.hasPrefix("sidebar") {
+                HStack(spacing: 8) {
+                    Image(systemName: "circle").font(.system(size: 18)).frame(width: 22, height: 22)
+                    Text(String(format: "Row %02d", i))
+                    Spacer()
+                }.padding(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 8))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(i == 0 ? Color.gray.opacity(0.15) : Color.clear)
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+            } else {
+                HStack(spacing: 8) {
+                    Image(systemName: "circle").font(.system(size: 18))
+                    Text(String(format: "Row %02d", i))
+                    Spacer()
+                }
             }
-        }.frame(width: 180, height: 28)
+        }.accessibilityIdentifier("row-\(i)")
+        if mode.hasPrefix("sidebar") { button }
+        else { button.frame(width: 180, height: 28) }
     }
 
     var body: some View {
@@ -42,6 +56,14 @@ struct Sidebar: View {
                 List {
                     ForEach(0..<30) { i in row(i) }
                 }.listStyle(.sidebar)
+            } else if mode.hasPrefix("sidebar") {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 4) {
+                        ForEach(0..<8) { i in row(i) }
+                        Divider().padding(.vertical, 8)
+                        ForEach(8..<12) { i in row(i) }
+                    }.padding(8)
+                }
             } else {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
@@ -131,15 +153,20 @@ struct Sidebar: View {
                     }
                 }
             } else {
-                NavigationSplitView(columnVisibility: .constant(.all)) {
-                    Sidebar().navigationSplitViewColumnWidth(min: 260, ideal: 260, max: 260)
-                        .toolbar(removing: .sidebarToggle)
-                } detail: {
-                    NavigationStack { Text("Detail") }
-                }.frame(minWidth: 600, minHeight: 200).buttonStyle(.plain)
+                if mode.hasPrefix("sidebar") { split.navigationSplitViewStyle(.balanced) }
+                else { split }
             }
-        }.defaultSize(width: mode == "window-zero" ? 0 : mode == "window-negative" ? -100 : mode == "window" ? 1120 : 900,
-            height: mode == "window-zero" ? 0 : mode == "window-negative" ? -100 : mode == "window" ? 680 : 450)
+        }.defaultSize(width: mode.hasPrefix("sidebar") && mode != "sidebar-scroll" ? 1280 : mode == "window-zero" ? 0 : mode == "window-negative" ? -100 : mode == "window" ? 1120 : 900,
+            height: mode.hasPrefix("sidebar") ? (mode == "sidebar-scroll" ? 700 : mode == "sidebar-short" ? 420 : 900) : mode == "window-zero" ? 0 : mode == "window-negative" ? -100 : mode == "window" ? 680 : 450)
+    }
+
+    private var split: some View {
+        NavigationSplitView(columnVisibility: .constant(.all)) {
+            Sidebar().toolbar(removing: .sidebarToggle)
+                .navigationSplitViewColumnWidth(min: 260, ideal: 260, max: 260)
+        } detail: {
+            NavigationStack { Text("Detail") }
+        }.frame(minWidth: 600, minHeight: 200).buttonStyle(.plain)
     }
 
     private var fields: some View {

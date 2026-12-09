@@ -18,6 +18,10 @@ Set `PROBE_OUTPUT` to an evidence directory and `GAP_MODE` to:
   a modal accessibility container is present.
 - `modal-control`, `modal-no-traits`, or `modal-hidden-only`: a card with the
   modal trait alone, neither modifier active, or explicit AX hiding alone.
+- `sidebar-scroll`, `sidebar-short`, or `sidebar-tall`: source-shaped sidebar
+  Scroll rows at 900 x 700, 1280 x 420, or 1280 x 900. These use 12 flexible-width
+  plain custom button labels, 42-point row content, 4-point spacing, a divider,
+  and 8-point container padding in a fixed 260-point balanced split sidebar.
 
 Each app writes its own AX attributes and captures after ten seconds, then
 terminates. Call `EnableAX <PID>` before the capture to include AX attributes.
@@ -72,6 +76,14 @@ control modes in matching `<mode>-next` and `<mode>-plain` directories. Run
 exact paired pixels, hidden/visible background AX identifiers, modal controls,
 and rejection of an unknown traits value. The controls check each modifier
 alone. VoiceOver navigation is not tested by this AX-tree check.
+
+For the sidebar pair, use fresh bundle IDs and matching `<mode>-next` and
+`<mode>-plain` output directories. Run
+`python3 tests/SwiftUINext.MacProbe/measure-sidebar.py "$OUT"`. It checks all 12
+row identifiers and both capture roots at the same sizes. Equal blank cache
+captures are not proof that either app renders correctly on screen.
+The native width preference must follow `toolbar(removing:)`, as it does in
+the runtime; reversing them gives a 144-point native column instead of 260.
 
 ## Capture limitation
 

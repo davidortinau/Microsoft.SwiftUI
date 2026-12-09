@@ -111,7 +111,10 @@ DispatchQueue.MainQueue.DispatchAfter(new DispatchTime(DispatchTime.Now, TimeSpa
         throw new InvalidOperationException("No window to capture.");
     NSApplication.SharedApplication.Terminate(null);
 });
-if (mode.StartsWith("window", StringComparison.Ordinal))
+if (mode.StartsWith("sidebar", StringComparison.Ordinal))
+    NextApplication.Run(new WindowGroup<MacShellProbe>(() => new MacShellProbe(mode))
+        .DefaultSize(mode == "sidebar-scroll" ? 900 : 1280, mode == "sidebar-scroll" ? 700 : mode == "sidebar-short" ? 420 : 900));
+else if (mode.StartsWith("window", StringComparison.Ordinal))
     NextApplication.Run(new WindowGroup<MacShellProbe>(() => new MacShellProbe(mode))
         .DefaultSize(mode == "window-zero" ? 0 : mode == "window-negative" ? -100 : 1120,
             mode == "window-zero" ? 0 : mode == "window-negative" ? -100 : 680));
@@ -182,28 +185,42 @@ sealed class MacShellProbe(string mode) : Component
                     }
                 ]
             };
-        Element[] rows = [.. Enumerable.Range(0, 30).Select(i => (Element)
-            new Button($"row-{i}")
+        var sourceSidebar = mode.StartsWith("sidebar", StringComparison.Ordinal);
+        Element Row(int i)
+        {
+            Element label = new HStack($"label-{i}")
             {
-                Children = [new HStack($"label-{i}")
-                {
-                    Spacing = 8,
-                    Children = [
-                        new Symbol($"symbol-{i}") { Name = "circle", Size = 18 },
-                        new Text($"title-{i}") { Value = $"Row {i:00}" }, new Spacer($"space-{i}")
-                    ]
-                }]
-            }.Frame(width: 180, height: 28))];
+                Spacing = 8,
+                Children = [
+                    sourceSidebar
+                        ? new Symbol($"symbol-{i}") { Name = "circle", Size = 18 }.Frame(width: 22, height: 22)
+                        : new Symbol($"symbol-{i}") { Name = "circle", Size = 18 },
+                    new Text($"title-{i}") { Value = $"Row {i:00}" }, new Spacer($"space-{i}")
+                ]
+            };
+            if (sourceSidebar)
+                label = label.Padding(new EdgeInsets(10, 16, 10, 8))
+                    .Frame(maxWidth: double.PositiveInfinity, alignment: Alignment.Leading)
+                    .Background(i == 0 ? Color.Gray.Opacity(0.15) : Color.Clear)
+                    .ClipShape(Shape.RoundedRectangle(8));
+            var button = new Button($"row-{i}") { Children = [label] };
+            return sourceSidebar ? button : button.Frame(width: 180, height: 28);
+        }
+        Element[] rows = [.. Enumerable.Range(0, sourceSidebar ? 12 : 30).Select(Row)];
+        if (sourceSidebar)
+            rows = [.. rows.Take(8), new Divider("row-rule").Padding(new EdgeInsets(8, 0, 8, 0)), .. rows.Skip(8)];
         Element sidebar = mode == "list"
             ? new List("list") { Children = rows }.ListStyle(ListStyle.Sidebar)
             : new Scroll("scroll")
             {
                 Padding = 0, Spacing = 0,
-                Children = [new VStack("rows") { Spacing = 0, Children = rows }]
+                Children = [sourceSidebar
+                    ? new VStack("rows") { Spacing = 4, Children = rows }.Padding(8)
+                    : new VStack("rows") { Spacing = 0, Children = rows }]
             };
         return new SplitView("split")
         {
-            ColumnVisibility = "all", SidebarToggleHidden = true,
+            ColumnVisibility = "all", SidebarToggleHidden = true, Style = sourceSidebar ? "balanced" : "",
             SidebarMinWidth = 260, SidebarIdealWidth = 260, SidebarMaxWidth = 260,
             Children = [
                 new VStack("sidebar")
