@@ -14,6 +14,8 @@ public readonly record struct Animation
     public static Animation EaseIn(double duration = 0.35) => new(FormattableString.Invariant($"easeIn:{duration}"));
     public static Animation EaseOut(double duration = 0.35) => new(FormattableString.Invariant($"easeOut:{duration}"));
     public static Animation EaseInOut(double duration = 0.35) => new(FormattableString.Invariant($"easeInOut:{duration}"));
+    /// <summary>SwiftUI spring(), which uses duration 0.5 and bounce 0.</summary>
+    public static Animation Spring() => new("spring");
     public static Animation Spring(double response = 0.5, double dampingFraction = 0.825, double blendDuration = 0) =>
         new(FormattableString.Invariant($"spring:{response}:{dampingFraction}:{blendDuration}"));
 

@@ -61,6 +61,7 @@ func nextModAnimation(_ spec: String) -> Animation {
     case "easeIn": animation = .easeIn(duration: Double(head[1])!)
     case "easeOut": animation = .easeOut(duration: Double(head[1])!)
     case "easeInOut": animation = .easeInOut(duration: Double(head[1])!)
+    case "spring" where head.count == 1: animation = .spring()
     case "spring":
         animation = .spring(response: Double(head[1])!, dampingFraction: Double(head[2])!, blendDuration: Double(head[3])!)
     default: preconditionFailure("Unknown animation spec: \(spec)")

@@ -8,6 +8,7 @@ let package = Package(
         .library(name: "MicrosoftSwiftUINext", type: .dynamic, targets: ["MicrosoftSwiftUINext"])
     ],
     targets: [
-        .target(name: "MicrosoftSwiftUINext")
+        .target(name: "MicrosoftSwiftUINext"),
+        .testTarget(name: "MicrosoftSwiftUINextTests", dependencies: ["MicrosoftSwiftUINext"])
     ]
 )
