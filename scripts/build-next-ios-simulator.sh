@@ -17,6 +17,8 @@ cleanup() {
 trap cleanup EXIT
 
 python3 "$root/tools/swiftui-next/generate.py" --check
+# Run the Swift spec parser tests (animation, font) before any archive.
+(cd "$package" && swift test --scratch-path "$build/swift-test")
 archive() {
     (
         cd "$package"

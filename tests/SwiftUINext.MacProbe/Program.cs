@@ -26,6 +26,19 @@ foreach (Action invalidFont in new Action[] {
     try { invalidFont(); throw new InvalidOperationException("Accepted an invalid CTFont name or size."); }
     catch (ArgumentException) { Console.WriteLine("GUARD rejected invalid CTFont name/size"); }
 }
+static string AnimationSpec(Animation animation) =>
+    (string)typeof(Animation).GetProperty("Spec", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+        .GetValue(animation)!;
+foreach (var (animation, expected) in new[] {
+    (Animation.Spring(), "spring"),
+    (Animation.Spring(0.4), "spring:0.4:0.825:0"),
+    (Animation.Spring(0.5, 0.825, 0), "spring:0.5:0.825:0")
+})
+{
+    if (AnimationSpec(animation) != expected)
+        throw new InvalidOperationException($"Animation spec {AnimationSpec(animation)} != {expected}.");
+    Console.WriteLine($"GUARD animation spec {expected}");
+}
 #if TOOLBAR_PLATFORM_WARNINGS
 _ = ToolbarPlacement.TabBar;
 _ = ToolbarPlacement.NavigationBar;

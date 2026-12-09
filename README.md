@@ -43,6 +43,9 @@ dotnet build samples/SwiftUINext.Settings -f net11.0-ios -p:NuGetAudit=false
 python3 -m unittest discover -s tools/swiftui-next -q
 ```
 
+`build-next-ios-simulator.sh` (and so `pack-next.sh`) runs `generate.py --check`
+and `swift test` for the native spec parser tests before it archives.
+
 To make the packages, use `bash scripts/pack-next.sh <version> <output-directory>`.
 It makes `Microsoft.SwiftUI.Next` and `Microsoft.SwiftUI.Next.Map` (the MapKit
 views, from `schemas/next-map.json`). The Map package needs the same core version.
