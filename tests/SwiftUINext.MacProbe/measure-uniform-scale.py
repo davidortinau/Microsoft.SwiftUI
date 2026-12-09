@@ -14,15 +14,22 @@ for kind in ("plain", "next"):
         ("y-only", lambda r, g, b, a: r > 180 and g > 150 and b < 130, (40, 60)),
     ):
         mask = Image.new("L", image.size)
-        mask.putdata([255 if predicate(*pixel) else 0 for pixel in image.getdata()])
+        # Gray chrome and title text are unsaturated; only colored square pixels count.
+        mask.putdata([255 if predicate(*pixel) and max(pixel[:3]) - min(pixel[:3]) > 80 else 0
+                      for pixel in image.getdata()])
         bounds = mask.getbbox()
         assert bounds is not None, (kind, name, "no painted square")
         size = bounds[2] - bounds[0], bounds[3] - bounds[1]
         assert size == expected, (kind, name, size, expected)
     if kind == "next":
         assert "GUARD rejected non-finite uniform scale" in (root / kind / "app.log").read_text()
-    images.append(image)
+    # Compare only the box around the colored squares. Window chrome (title bar, title
+    # text, traffic lights) is outside it, so unrelated window titles do not change the result.
+    saturated = Image.new("L", image.size)
+    saturated.putdata([255 if max(r, g, b) - min(r, g, b) > 80 and a > 0 else 0 for r, g, b, a in image.getdata()])
+    images.append(image.crop(saturated.getbbox()))
     print("PASS", kind, "uniform, anchored, and named-axis painted sizes")
 a, b = images
-assert a.size == b.size
+assert a.size == b.size, ("painted square layouts differ", a.size, b.size)
 assert ImageChops.difference(a, b).getextrema() == ((0, 0),) * 4, "paired scale pixels differ"
+print("PASS paired square pixels match, window chrome excluded")
