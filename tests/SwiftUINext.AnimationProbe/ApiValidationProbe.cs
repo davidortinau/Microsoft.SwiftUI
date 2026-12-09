@@ -26,7 +26,8 @@ sealed class ApiValidationProbe : Component
                 }),
                 Check("close", () => _ = new Button("button") { Role = "close" }),
                 Check("confirm", () => _ = new DialogAction { Role = "confirm" }),
-                Check("toolbar-spacer", () => _ = new Text("root").Toolbar(new ToolbarSpacer("space")))
+                Check("toolbar-spacer", () => _ = new Text("root").Toolbar(new ToolbarSpacer("space"))),
+                Check("window-toolbar", () => _ = new Text("root").ToolbarVisibility(Visibility.Visible, Enum.Parse<ToolbarPlacement>("WindowToolbar")))
             ]
         };
     }

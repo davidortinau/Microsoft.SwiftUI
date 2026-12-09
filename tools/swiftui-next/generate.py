@@ -933,6 +933,9 @@ def load_modifiers(schema, views, records):
             # uses the first case, which must be portable.
             if case.get("platform", "iOS") not in ("iOS", "macOS") or ("platform" in case and case is cases[0]):
                 raise ValueError(f"Enum {name}.{case['name']}: platform must be \"iOS\" or \"macOS\" and not on the first case")
+            for key in ("supportedOSPlatform", "unsupportedOSPlatform"):
+                if key in case and case[key] not in ("ios", "macos"):
+                    raise ValueError(f"Enum {name}.{case['name']}: {key} must be ios or macos")
             seen.add(case["name"])
         enum_map[name] = enum
     for view in views:
@@ -1159,15 +1162,20 @@ def modifiers_source(enum_map, modifiers):
             # A case doc is a remark, for example the SDK replacement text of a case that the SDK will deprecate.
             if case.get("doc"):
                 lines += ["    /// <remarks>"] + wrap_doc(case["doc"], "    ") + ["    /// </remarks>"]
+            for key, attribute in (("supportedOSPlatform", "SupportedOSPlatform"), ("unsupportedOSPlatform", "UnsupportedOSPlatform")):
+                if key in case:
+                    lines.append(f'    [global::System.Runtime.Versioning.{attribute}({json.dumps(case[key])})]')
             lines.append(f'    {pascal(case["name"])},')
         lines += ["}", ""]
+    lines += ["// Serialization handles all values; the public API validates platform availability.",
+              "#pragma warning disable CA1416"]
     lines += ["internal static class NextEnumSpecs", "{"]
     for name, enum in enum_map.items():
         lines.append(f"    internal static string Spec(this {ns}{name} value) => value switch")
         lines.append("    {")
         lines += [f'        {ns}{name}.{pascal(case["name"])} => {json.dumps(case["name"])},' for case in enum["cases"]]
         lines += [f'        _ => {json.dumps(enum["cases"][0]["name"])},', "    };", ""]
-    lines += ["}", ""]
+    lines += ["}", "#pragma warning restore CA1416", ""]
 
     def csharp_type(argument):
         kind, nullable = argument_parts(argument)

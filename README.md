@@ -70,7 +70,17 @@ remain available. The adapter represents one WindowGroup, not a general scene bu
 
 `.Help("Description")` uses SwiftUI's verbatim Text help hint and macOS tooltip.
 `.ScaleEffect(x: -1)` mirrors horizontally around the center. Set `y` or pass a
-`UnitPoint` anchor for other native SwiftUI scale transforms.
+`UnitPoint` anchor for other native SwiftUI scale transforms. Scale coordinates
+and anchors must be finite. Zero and negative window default sizes remain
+legal; SwiftUI clamps them to the window's content limits.
+
+Use `.ToolbarVisibility(Visibility.Visible, ToolbarPlacement.WindowToolbar)`
+for macOS window chrome. `NavigationBar`, `TabBar`, and `BottomBar` are unavailable
+on macOS, as in plain SwiftUI. C# platform analysis warns on those constants;
+the modifier also throws `PlatformNotSupportedException` at runtime. `WindowToolbar`
+is macOS-only and throws on iOS. These values no longer fall back to `Automatic`
+on the wrong system. Guard shared calls with `OperatingSystem.IsIOS()` or
+`OperatingSystem.IsMacOS()`.
 
 `OnLongPressGesture(perform, onPressingChanged, minimumDuration: 0.5,
 maximumDistance: 10)` forwards to SwiftUI's long-press modifier. C# puts the

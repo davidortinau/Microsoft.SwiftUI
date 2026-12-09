@@ -11,6 +11,24 @@ GENERATOR = Path(__file__).with_name("generate.py")
 
 
 class GeneratorTests(unittest.TestCase):
+    def test_enum_cases_emit_platform_analysis_attributes(self):
+        enum = {"name": "Bar", "swiftType": "ToolbarPlacement", "doc": "Toolbar.",
+                "cases": [
+                    {"name": "automatic", "swift": ".automatic"},
+                    {"name": "tabBar", "swift": ".tabBar", "platform": "iOS", "unsupportedOSPlatform": "macos"},
+                    {"name": "windowToolbar", "swift": ".windowToolbar", "platform": "macOS", "supportedOSPlatform": "macos"},
+                ]}
+        schema = self.modifier_schema([], [enum])
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        managed = (self.root / "src/Microsoft.SwiftUI.Next/Modifiers.g.cs").read_text()
+        self.assertIn('[global::System.Runtime.Versioning.UnsupportedOSPlatform("macos")]\n    TabBar,', managed)
+        self.assertIn('[global::System.Runtime.Versioning.SupportedOSPlatform("macos")]\n    WindowToolbar,', managed)
+        enum["cases"][1]["unsupportedOSPlatform"] = 'macos")'
+        result = self.run_generator(schema)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unsupportedOSPlatform must be ios or macos", result.stderr)
+
     def test_managed_validators_guard_view_record_and_modifier(self):
         result = self.run_generator({
             "version": 1,

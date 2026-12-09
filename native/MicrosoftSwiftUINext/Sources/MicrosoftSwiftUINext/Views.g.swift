@@ -5189,6 +5189,9 @@ func nextEnumToolbarPlacement(_ value: String) -> ToolbarPlacement {
     #if os(iOS)
     case "bottomBar": return .bottomBar
     #endif
+    #if os(macOS)
+    case "windowToolbar": return .windowToolbar
+    #endif
     default: return .automatic
     }
 }

@@ -7,6 +7,36 @@ using Microsoft.SwiftUI.Next;
 using Microsoft.SwiftUI.Next.Elements;
 
 var mode = Environment.GetEnvironmentVariable("GAP_MODE") ?? "scroll";
+foreach (Action invalidScale in new Action[] {
+    () => new Text("invalid").ScaleEffect(x: double.NaN),
+    () => new Text("invalid").ScaleEffect(y: double.PositiveInfinity),
+    () => new Text("invalid").ScaleEffect(anchor: new UnitPoint(double.NegativeInfinity, 0))
+})
+{
+    try { invalidScale(); throw new InvalidOperationException("Accepted a non-finite scale or anchor."); }
+    catch (ArgumentOutOfRangeException) { Console.WriteLine("GUARD rejected non-finite scale/anchor"); }
+}
+#if TOOLBAR_PLATFORM_WARNINGS
+_ = ToolbarPlacement.TabBar;
+_ = ToolbarPlacement.NavigationBar;
+_ = ToolbarPlacement.BottomBar;
+#endif
+if (mode.StartsWith("toolbar", StringComparison.Ordinal))
+{
+    foreach (var name in new[] { "NavigationBar", "TabBar", "BottomBar" })
+    {
+        var placement = Enum.Parse<ToolbarPlacement>(name);
+        try
+        {
+            _ = new Text("invalid").ToolbarVisibility(Visibility.Hidden, placement);
+            throw new InvalidOperationException("Accepted unavailable macOS toolbar placement " + placement);
+        }
+        catch (PlatformNotSupportedException)
+        {
+            Console.WriteLine("GUARD rejected " + placement);
+        }
+    }
+}
 var output = Environment.GetEnvironmentVariable("PROBE_OUTPUT")
     ?? throw new ArgumentException("PROBE_OUTPUT must name the evidence directory.");
 Directory.CreateDirectory(output);
@@ -56,7 +86,7 @@ DispatchQueue.MainQueue.DispatchAfter(new DispatchTime(DispatchTime.Now, TimeSpa
         var path = Path.Combine(output, $"next-{mode}-{captured++}.png");
         if (!png.Save(NSUrl.FromFilename(path), atomically: true))
             throw new IOException("Cannot save " + path);
-        Console.WriteLine($"CAPTURE {path} bounds={view.Bounds} key={window.IsKeyWindow} occlusion={window.OcclusionState}");
+        Console.WriteLine($"CAPTURE {path} bounds={view.Bounds} key={window.IsKeyWindow} occlusion={window.OcclusionState} toolbar={window.Toolbar?.Visible}");
         if (view.Superview is { } frame)
         {
             using var frameBitmap = frame.BitmapImageRepForCachingDisplayInRect(frame.Bounds)
@@ -72,8 +102,10 @@ DispatchQueue.MainQueue.DispatchAfter(new DispatchTime(DispatchTime.Now, TimeSpa
         throw new InvalidOperationException("No window to capture.");
     NSApplication.SharedApplication.Terminate(null);
 });
-if (mode == "window")
-    NextApplication.Run(new WindowGroup<MacShellProbe>(() => new MacShellProbe(mode)).DefaultSize(1120, 680));
+if (mode.StartsWith("window", StringComparison.Ordinal))
+    NextApplication.Run(new WindowGroup<MacShellProbe>(() => new MacShellProbe(mode))
+        .DefaultSize(mode == "window-zero" ? 0 : mode == "window-negative" ? -100 : 1120,
+            mode == "window-zero" ? 0 : mode == "window-negative" ? -100 : 680));
 else
     NextApplication.Run(() => new MacShellProbe(mode));
 
@@ -81,7 +113,18 @@ sealed class MacShellProbe(string mode) : Component
 {
     protected override Element Body()
     {
-        if (mode == "window")
+        if (mode.StartsWith("toolbar", StringComparison.Ordinal))
+            return new VStack("toolbar-content")
+            {
+                Children = [new Text("toolbar-status") { Value = "Window toolbar probe" }]
+            }.Frame(minWidth: 600, minHeight: 200)
+                .Toolbar(new ToolbarItem("tools")
+                {
+                    Placement = "primaryAction",
+                    Children = [new Button("tool-button") { Title = "Tools" }]
+                })
+                .ToolbarVisibility(mode == "toolbar-hidden" ? Visibility.Hidden : Visibility.Visible, ToolbarPlacement.WindowToolbar);
+        if (mode.StartsWith("window", StringComparison.Ordinal))
             return new VStack("features")
             {
                 Spacing = 20,

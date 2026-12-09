@@ -4,6 +4,12 @@ import AppKit
 let mode = ProcessInfo.processInfo.environment["GAP_MODE"] ?? "scroll"
 let output = ProcessInfo.processInfo.environment["PROBE_OUTPUT"]!
 
+#if TAB_BAR_ON_MACOS
+func unavailableTabBarProbe() -> some View {
+    Text("Probe").toolbar(.hidden, for: .tabBar)
+}
+#endif
+
 func dumpAccessibility(_ value: NSObject, seen: inout Set<ObjectIdentifier>) {
     guard seen.insert(ObjectIdentifier(value)).inserted else { return }
     for attribute in ["accessibilityIdentifier", "accessibilityLabel", "accessibilityHelp", "accessibilityValue"] {
@@ -70,7 +76,7 @@ struct Sidebar: View {
                 guard let png = bitmap.representation(using: .png, properties: [:]) else { fatalError("No PNG") }
                 let path = "\(output)/plain-\(mode)-\(index).png"
                 do { try png.write(to: URL(fileURLWithPath: path)) } catch { fatalError("\(error)") }
-                print("CAPTURE \(path) bounds=\(view.bounds) key=\(window.isKeyWindow) occlusion=\(window.occlusionState)")
+                print("CAPTURE \(path) bounds=\(view.bounds) key=\(window.isKeyWindow) occlusion=\(window.occlusionState) toolbar=\(String(describing: window.toolbar?.isVisible))")
                 if let frame = view.superview {
                     guard let bitmap = frame.bitmapImageRepForCachingDisplay(in: frame.bounds) else { fatalError("No frame bitmap") }
                     frame.cacheDisplay(in: frame.bounds, to: bitmap)
@@ -85,7 +91,15 @@ struct Sidebar: View {
 
     var body: some Scene {
         WindowGroup {
-            if mode == "window" {
+            if mode.hasPrefix("toolbar") {
+                VStack {
+                    Text("Window toolbar probe")
+                }.frame(minWidth: 600, minHeight: 200)
+                    .toolbar {
+                        ToolbarItem(placement: .primaryAction) { Button("Tools") {} }
+                    }
+                    .toolbarVisibility(mode == "toolbar-hidden" ? .hidden : .visible, for: .windowToolbar)
+            } else if mode.hasPrefix("window") {
                 VStack(spacing: 20) {
                     Text("WindowGroup defaultSize 1120 x 680")
                     Button("Help target") {}.help(Text(verbatim: "API: local | version 1"))
@@ -104,6 +118,7 @@ struct Sidebar: View {
                     NavigationStack { Text("Detail") }
                 }.frame(minWidth: 600, minHeight: 200).buttonStyle(.plain)
             }
-        }.defaultSize(width: mode == "window" ? 1120 : 900, height: mode == "window" ? 680 : 450)
+        }.defaultSize(width: mode == "window-zero" ? 0 : mode == "window-negative" ? -100 : mode == "window" ? 1120 : 900,
+            height: mode == "window-zero" ? 0 : mode == "window-negative" ? -100 : mode == "window" ? 680 : 450)
     }
 }

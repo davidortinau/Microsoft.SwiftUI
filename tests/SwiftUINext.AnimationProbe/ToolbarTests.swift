@@ -12,6 +12,7 @@ final class ToolbarTests: XCTestCase {
         }
         XCTAssertTrue(app.staticTexts["null-role=ArgumentNullException"].exists)
         XCTAssertTrue(app.staticTexts["valid-roles=accepted"].exists)
+        XCTAssertTrue(app.staticTexts["window-toolbar=PlatformNotSupportedException"].exists)
         let result: String
         if #available(iOS 26.0, *) { result = "accepted" }
         else { result = "PlatformNotSupportedException" }

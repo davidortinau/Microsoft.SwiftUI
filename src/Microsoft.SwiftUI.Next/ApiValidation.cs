@@ -2,6 +2,16 @@ namespace Microsoft.SwiftUI.Next.Elements;
 
 internal static class ApiValidation
 {
+    internal static void ScaleEffect(double x, double y, UnitPoint? anchor)
+    {
+        if (!double.IsFinite(x))
+            throw new ArgumentOutOfRangeException(nameof(x), "Scale must be finite.");
+        if (!double.IsFinite(y))
+            throw new ArgumentOutOfRangeException(nameof(y), "Scale must be finite.");
+        if (anchor is { } point && (!double.IsFinite(point.X) || !double.IsFinite(point.Y)))
+            throw new ArgumentOutOfRangeException(nameof(anchor), "Anchor coordinates must be finite.");
+    }
+
     internal static string ButtonRole(string value)
     {
         ArgumentNullException.ThrowIfNull(value);
@@ -22,6 +32,19 @@ internal static class ApiValidation
                 RequireVersion26(nameof(ToolbarSpacer));
         }
     }
+
+    // The backstop must inspect values that are unavailable on the current platform.
+#pragma warning disable CA1416
+    internal static void ValidateToolbarVisibility(Visibility visibility, ToolbarPlacement bars)
+    {
+        if (!Enum.IsDefined(bars))
+            throw new ArgumentOutOfRangeException(nameof(bars), bars, "Unknown toolbar placement.");
+        if (OperatingSystem.IsMacOS() && bars is ToolbarPlacement.NavigationBar or ToolbarPlacement.TabBar or ToolbarPlacement.BottomBar)
+            throw new PlatformNotSupportedException(bars + " requires iOS. Use WindowToolbar for the macOS window toolbar.");
+        if (OperatingSystem.IsIOS() && bars == ToolbarPlacement.WindowToolbar)
+            throw new PlatformNotSupportedException("WindowToolbar requires macOS.");
+    }
+#pragma warning restore CA1416
 
     private static void RequireVersion26(string feature)
     {

@@ -10,6 +10,8 @@ Set `PROBE_OUTPUT` to an evidence directory and `GAP_MODE` to:
 - `window`: `WindowGroup.DefaultSize(1120, 680)`, `.Help(...)`, and
   `.ScaleEffect(...)` with a default anchor and an explicit top-leading anchor.
 - `scroll` or `list`: overflowing custom-label buttons in a split-view sidebar.
+- `toolbar-visible` or `toolbar-hidden`: native window-toolbar chrome.
+- `window-zero` or `window-negative`: native default-size clamping at zero or -100.
 
 Each app writes its own AX attributes and captures after ten seconds, then
 terminates. Call `EnableAX <PID>` before the capture to include AX attributes.
@@ -31,6 +33,25 @@ The check requires initial content bounds of 1120 x 680, resized/restored bounds
 of 960 x 540, the exact help hint, and exact paired content pixels. It includes
 an unchanged arrow, a horizontally mirrored arrow, and a scaled arrow with an
 explicit anchor. Different application titles are excluded.
+
+For the four toolbar/default-boundary modes, use a fresh bundle ID for each
+mode and write results to `<mode>-next` and `<mode>-plain` directories. Run
+`python3 tests/SwiftUINext.MacProbe/measure-toolbar.py "$OUT"`. The test compares
+full paired images, checks that visibility changes the window chrome, and
+compares the native content clamp for zero/negative default sizes.
+The Next fixture also checks the runtime backstop for all three iOS-only bars
+and rejects non-finite scale coordinates and anchors.
+
+The compiler checks are:
+
+```bash
+# Must fail: tabBar is unavailable on macOS.
+xcrun swiftc -parse-as-library -D TAB_BAR_ON_MACOS tests/SwiftUINext.MacProbe/Plain.swift -o "$OUT/unsupported"
+# Must emit CA1416 for TabBar, NavigationBar, and BottomBar.
+dotnet build tests/SwiftUINext.MacProbe/MacProbe.csproj -t:Rebuild -p:ToolbarPlatformWarnings=true
+# Restore the regular fixture.
+dotnet build tests/SwiftUINext.MacProbe/MacProbe.csproj -t:Rebuild
+```
 
 ## Capture limitation
 

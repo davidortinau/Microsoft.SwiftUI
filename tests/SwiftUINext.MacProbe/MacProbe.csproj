@@ -8,6 +8,7 @@
     <ApplicationTitle>Next Mac Runtime Probe</ApplicationTitle>
     <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
     <RuntimeIdentifier>osx-arm64</RuntimeIdentifier>
+    <DefineConstants Condition="'$(ToolbarPlatformWarnings)' == 'true'">$(DefineConstants);TOOLBAR_PLATFORM_WARNINGS</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/Microsoft.SwiftUI.Next/Microsoft.SwiftUI.Next.csproj" />

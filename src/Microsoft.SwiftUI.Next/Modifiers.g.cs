@@ -258,19 +258,26 @@ public enum KeyboardType
 }
 
 /// <summary>
-/// SwiftUI ToolbarPlacement: the bar that toolbarVisibility changes. navigationBar, tabBar and
-/// bottomBar are iOS only; on macOS they are automatic.
+/// SwiftUI ToolbarPlacement: the bar that toolbarVisibility changes. NavigationBar, TabBar and
+/// BottomBar require iOS; WindowToolbar requires macOS. Unsupported placements throw before calling
+/// Swift.
 /// </summary>
 public enum ToolbarPlacement
 {
     /// <summary>SwiftUI <c>.automatic</c>.</summary>
     Automatic,
     /// <summary>SwiftUI <c>.navigationBar</c>.</summary>
+    [global::System.Runtime.Versioning.UnsupportedOSPlatform("macos")]
     NavigationBar,
     /// <summary>SwiftUI <c>.tabBar</c>.</summary>
+    [global::System.Runtime.Versioning.UnsupportedOSPlatform("macos")]
     TabBar,
     /// <summary>SwiftUI <c>.bottomBar</c>.</summary>
+    [global::System.Runtime.Versioning.UnsupportedOSPlatform("macos")]
     BottomBar,
+    /// <summary>SwiftUI <c>.windowToolbar</c>.</summary>
+    [global::System.Runtime.Versioning.SupportedOSPlatform("macos")]
+    WindowToolbar,
 }
 
 /// <summary>
@@ -480,6 +487,8 @@ public enum LayoutDirection
     RightToLeft,
 }
 
+// Serialization handles all values; the public API validates platform availability.
+#pragma warning disable CA1416
 internal static class NextEnumSpecs
 {
     internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.DatePickerComponents value) => value switch
@@ -636,6 +645,7 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement.NavigationBar => "navigationBar",
         global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement.TabBar => "tabBar",
         global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement.BottomBar => "bottomBar",
+        global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement.WindowToolbar => "windowToolbar",
         _ => "automatic",
     };
 
@@ -757,6 +767,7 @@ internal static class NextEnumSpecs
     };
 
 }
+#pragma warning restore CA1416
 
 internal sealed record PaddingLengthModifier(double Length) : Modifier
 {
@@ -2017,6 +2028,7 @@ public static class ElementModifiers
     /// </remarks>
     public static T ToolbarVisibility<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.Visibility visibility, global::Microsoft.SwiftUI.Next.Elements.ToolbarPlacement @for) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
+        ApiValidation.ValidateToolbarVisibility(visibility, @for);
         return (T)element.WithModifier(new ToolbarVisibilityModifier(visibility, @for));
     }
 
@@ -2109,6 +2121,7 @@ public static class ElementModifiers
     /// </remarks>
     public static T ScaleEffect<T>(this T element, double x = 1.0, double y = 1.0, global::Microsoft.SwiftUI.Next.Elements.UnitPoint? anchor = null) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
+        ApiValidation.ScaleEffect(x, y, anchor);
         return (T)element.WithModifier(new ScaleEffectModifier(x, y, anchor));
     }
 

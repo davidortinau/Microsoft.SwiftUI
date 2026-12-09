@@ -3764,7 +3764,7 @@
     },
     {
       "name": "ToolbarPlacement",
-      "doc": "SwiftUI ToolbarPlacement: the bar that toolbarVisibility changes. navigationBar, tabBar and bottomBar are iOS only; on macOS they are automatic.",
+      "doc": "SwiftUI ToolbarPlacement: the bar that toolbarVisibility changes. NavigationBar, TabBar and BottomBar require iOS; WindowToolbar requires macOS. Unsupported placements throw before calling Swift.",
       "swiftType": "ToolbarPlacement",
       "cases": [
         {
@@ -3774,17 +3774,26 @@
         {
           "name": "navigationBar",
           "swift": ".navigationBar",
-          "platform": "iOS"
+          "platform": "iOS",
+          "unsupportedOSPlatform": "macos"
         },
         {
           "name": "tabBar",
           "swift": ".tabBar",
-          "platform": "iOS"
+          "platform": "iOS",
+          "unsupportedOSPlatform": "macos"
         },
         {
           "name": "bottomBar",
           "swift": ".bottomBar",
-          "platform": "iOS"
+          "platform": "iOS",
+          "unsupportedOSPlatform": "macos"
+        },
+        {
+          "name": "windowToolbar",
+          "swift": ".windowToolbar",
+          "platform": "macOS",
+          "supportedOSPlatform": "macos"
         }
       ]
     },
@@ -5048,7 +5057,8 @@
           "label": "for"
         }
       ],
-      "body": "content.toolbarVisibility(visibility, for: bars)"
+      "body": "content.toolbarVisibility(visibility, for: bars)",
+      "managedValidator": "ApiValidation.ValidateToolbarVisibility"
     },
     {
       "name": "scrollContentBackground",
@@ -5238,7 +5248,8 @@
           "default": null
         }
       ],
-      "body": "content.scaleEffect(x: x, y: y, anchor: anchor ?? .center)"
+      "body": "content.scaleEffect(x: x, y: y, anchor: anchor ?? .center)",
+      "managedValidator": "ApiValidation.ScaleEffect"
     }
   ]
 }
