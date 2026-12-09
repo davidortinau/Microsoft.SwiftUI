@@ -2,8 +2,8 @@ import XCTest
 
 // G5 runtime contract: unknown kinds and unknown property values give a diagnostic and never trap.
 // The g5diag screen (samples/SwiftUINext.Settings/G5DiagnosticsScreen.cs) shows the C# "NEXT_" lines.
-// test1 is the no-trap contract plus the diagnostics that exist. test2 and test3 assert a diagnostic
-// for an unknown property value; a failure there is a measured finding, not a test defect.
+// test1 is the no-trap contract plus the diagnostic count. test2 and test3 assert a diagnostic
+// for an unknown string value and for an out-of-range enum value.
 final class G5DiagnosticsTests: XCTestCase {
     override func setUp() { continueAfterFailure = false }
 
@@ -35,12 +35,25 @@ final class G5DiagnosticsTests: XCTestCase {
             // The placeholder follows the changed kind.
             XCTAssertEqual(app.staticTexts["g5.unknownkind"].label,
                            "Unregistered extension kind: g5.unknown.\(count % 2 == 0 ? "a" : "b")")
-            // A modifier on a ComponentHost gives NEXT_MODIFIER_ERROR on mount and on each changed argument.
+            // A modifier on a ComponentHost is applied to the component (2153b22), so it gives no
+            // NEXT_MODIFIER_ERROR. Each render gives three NEXT_PROPERTY_ERROR lines: Picker.Style,
+            // Tabs.Style and ListStyle. The constant Alignment 77 on g5.constant gives one line on the first
+            // render only, although its changed Padding sends the chain again. The constant FontWeight 88 on
+            // g5.font also gives one line, with its key, on the first render only. The summary is made before the
+            // render, so it counts the earlier renders.
             let summary = app.staticTexts["g5.summary"].label
             print("NEXT_G5 bump=\(count) summary=\(summary)")
-            XCTAssertEqual(summary, "modifier=\(count) render=0 errors=\(count)")
+            XCTAssertEqual(summary, "modifier=0 render=0 errors=\(3 * count + 2)")
         }
-        XCTAssertTrue(lines(app).contains("NEXT_MODIFIER_ERROR key=g5.host error=Unsupported"))
+        let text = lines(app)
+        XCTAssertTrue(text.contains("NEXT_PROPERTY_ERROR key=g5.picker property=Picker.Style value=carousel error=Unknown"))
+        XCTAssertTrue(text.contains("NEXT_PROPERTY_ERROR key=g5.tabs property=Tabs.Style value=carousel error=Unknown"))
+        XCTAssertTrue(text.contains("NEXT_PROPERTY_ERROR key=g5.list property=ListStyle value=99 error=Unknown"))
+        XCTAssertTrue(text.contains("NEXT_PROPERTY_ERROR key=g5.constant property=Alignment value=77 error=Unknown"))
+        XCTAssertFalse(text.contains("NEXT_MODIFIER_ERROR"))
+        XCTAssertEqual(text.components(separatedBy: "property=FontWeight").count - 1, 1)
+        XCTAssertTrue(text.contains("NEXT_PROPERTY_ERROR key=g5.font property=FontWeight value=88 error=Unknown"))
+        XCTAssertFalse(text.contains("key=(none)"))
         print("NEXT_G5 lines=\(lines(app))")
         let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = "next-g5diag"; a.lifetime = .keepAlways; add(a)
     }

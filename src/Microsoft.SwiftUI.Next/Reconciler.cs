@@ -349,8 +349,14 @@ public abstract class Component
             .Select(pair =>
             {
                 NXTNode[] slot = mounted.Slots.TryGetValue(pair.index, out var nodes) ? nodes.Select(child => child.Node).ToArray() : [];
-                var made = pair.modifier.ToNative(new ModifierTarget(mounted, pair.index, slot));
-                NextDiagnostics.CountModifierCall(pair.modifier, slot.Length);
+                // An unchanged modifier at the same index already gave its diagnostic lines.
+                var unchanged = previous is not null && pair.index < previous.Modifiers.Count
+                    && Equals(previous.Modifiers[pair.index], pair.modifier);
+                NXTModifier made;
+                using (NextDiagnostics.Property(element.Key, unchanged))
+                    made = pair.modifier.ToNative(new ModifierTarget(mounted, pair.index, slot));
+                using (NextDiagnostics.Property(element.Key, quiet: true))
+                    NextDiagnostics.CountModifierCall(pair.modifier, slot.Length);
                 return made;
             }).ToArray();
         NextDiagnostics.CountModifiers(native.Length);

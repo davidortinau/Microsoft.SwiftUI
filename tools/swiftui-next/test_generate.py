@@ -565,6 +565,14 @@ namespace Microsoft.SwiftUI.Next.Elements
         internal Element WithModifier(Modifier modifier) => this;
     }
 }
+namespace Microsoft.SwiftUI.Next
+{
+    // The generated Spec() default arm (G5) calls this; it is not used on the parse path.
+    internal static class NextDiagnostics
+    {
+        internal static string UnknownEnum(string type, int value, string fallback) => fallback;
+    }
+}
 namespace Microsoft.SwiftUI.Next.Native
 {
     public class NXTModifier { }
@@ -644,6 +652,87 @@ namespace Microsoft.SwiftUI.Next.Native
                     {"name": "spacing", "type": "double", "default": None}):
             schema["views"][1]["properties"] = [bad]
             self.assertNotEqual(self.run_generator(schema).returncode, 0, bad)
+
+    def test_unknown_enum_and_string_values_give_a_diagnostic(self):
+        # G5: a value outside the schema gives a C# diagnostic line; the native body uses its default.
+        enums = [{"name": "HorizontalAlignment", "swiftType": "HorizontalAlignment", "doc": "Alignment.",
+                  "cases": [{"name": "center", "swift": ".center"}, {"name": "leading", "swift": ".leading"}]}]
+        schema = self.modifier_schema([], enums)
+        schema["views"][1] = {"name": "Picker", "properties": [
+            {"name": "style", "type": "string", "default": "menu", "values": ["menu", "inline"]}],
+            "body": "EmptyView()"}
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text(encoding="utf-8")
+        modifiers = (self.root / "src/Microsoft.SwiftUI.Next/Modifiers.g.cs").read_text(encoding="utf-8")
+        self.assertIn('            NextDiagnostics.CountSet(sentStyle);\n'
+                      '            if (sentStyle is not ("menu" or "inline")) NextDiagnostics.UnknownValue('
+                      'Key, "Picker.Style", sentStyle, "menu, inline", "menu");\n', elements)
+        self.assertIn('        _ => NextDiagnostics.UnknownEnum("HorizontalAlignment", (int)value, "center"),\n', modifiers)
+        self.assertNotIn('_ => "center"', modifiers)
+        for bad in ({"name": "style", "type": "string", "default": "wheel", "values": ["menu"]},
+                    {"name": "style", "type": "string", "default": "menu", "values": []},
+                    {"name": "style", "type": "string", "default": "menu", "values": ["menu", "menu"]},
+                    {"name": "style", "type": "bool", "default": False, "values": [False]},
+                    {"name": "style", "type": "string", "enum": "HorizontalAlignment", "default": "center",
+                     "values": ["center"]}):
+            schema["views"][1]["properties"] = [bad]
+            self.assertNotEqual(self.run_generator(schema).returncode, 0, bad)
+
+    def test_schema_strings_with_a_swift_default_branch_list_their_values(self):
+        # G5: a free string that the Swift body switches on (or compares with a literal) has a default
+        # branch for other values, so the schema lists the accepted values and C# names a bad value.
+        import re
+        schema = json.loads((GENERATOR.parents[2] / "schemas/next-views.json").read_text(encoding="utf-8"))
+        missing = []
+        for view in schema["views"]:
+            text = json.dumps(view)
+            for prop in view.get("properties", []):
+                if prop["type"] != "string" or "enum" in prop:
+                    continue
+                name = re.escape(prop["name"])
+                if any(re.search(pattern % name, text) for pattern in
+                       (r'switch model\.%s\b', r'model\.%s == \\"', r'next\w*Style\(model\.%s\)')) \
+                        and "values" not in prop:
+                    missing.append(f"{view['name']}.{prop['name']}")
+        self.assertEqual(missing, [])
+
+    def test_split_view_gauge_and_photos_picker_styles_give_a_keyed_diagnostic_once(self):
+        # G5: these styles are checked as other styles are. The check is in the changed-value branch,
+        # so an unknown value gives one line with the element key when it changes, not on each render.
+        schema = json.loads((GENERATOR.parents[2] / "schemas/next-views.json").read_text(encoding="utf-8"))
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text(encoding="utf-8")
+        styles = {"SplitView": ["automatic", "balanced", "prominentDetail"],
+                  "Gauge": ["ring", "circular", "circularCapacity", "linear"],
+                  "PhotosPicker": ["", "bordered", "borderedProminent", "borderless", "plain"]}
+        for view, values in styles.items():
+            pattern = " or ".join(json.dumps(value) for value in values)
+            self.assertIn("        if (old is null || old.Style != Style)\n        {\n"
+                          "            var sentStyle = Style;\n"
+                          "            native.Style = sentStyle;\n"
+                          "            NextDiagnostics.CountSet(sentStyle);\n"
+                          f'            if (sentStyle is not ({pattern})) NextDiagnostics.UnknownValue('
+                          f'Key, "{view}.Style", sentStyle, ', elements, view)
+
+    def test_enum_properties_give_their_diagnostic_the_element_key(self):
+        # G5: Apply opens a diagnostic scope with the key, so an undefined enum value names its element.
+        enums = [{"name": "HorizontalAlignment", "swiftType": "HorizontalAlignment", "doc": "Alignment.",
+                  "cases": [{"name": "center", "swift": ".center"}, {"name": "leading", "swift": ".leading"}]}]
+        schema = self.modifier_schema([], enums)
+        schema["views"][1] = {"name": "Stack", "properties": [
+            {"name": "alignment", "type": "string", "enum": "HorizontalAlignment", "default": "center"}],
+            "body": "EmptyView()"}
+        schema["views"].append({"name": "Caption", "properties": [{"name": "text", "type": "string", "default": ""}],
+                                "body": "EmptyView()"})
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text(encoding="utf-8")
+        stack = elements[elements.index("class Stack"):elements.index("class Caption")]
+        self.assertIn("        var old = previous as Stack;\n"
+                      "        using var diagnosticScope = NextDiagnostics.Property(Key);\n", stack)
+        self.assertNotIn("NextDiagnostics.Property", elements[elements.index("class Caption"):])
 
     def test_layout_flag_adds_a_delegate_that_changes_only_when_the_layout_is_not_equal(self):
         schema = {"version": 1, "views": [

@@ -426,7 +426,8 @@
         {
           "name": "submitBehavior",
           "type": "string",
-          "default": ""
+          "default": "",
+          "values": ["", "dismiss"]
         },
         {
           "name": "textAlignment",
@@ -754,7 +755,8 @@
         {
           "name": "renderingMode",
           "type": "string",
-          "default": ""
+          "default": "",
+          "values": ["", "monochrome", "hierarchical", "multicolor", "palette"]
         }
       ],
       "body": [
@@ -894,7 +896,8 @@
         {
           "name": "listStyle",
           "type": "string",
-          "default": ""
+          "default": "",
+          "values": ["", "plain"]
         },
         {
           "name": "sectionSpacing",
@@ -1159,7 +1162,8 @@
         {
           "name": "style",
           "type": "string",
-          "default": "menu"
+          "default": "menu",
+          "values": ["menu", "segmented", "inline"]
         },
         {
           "name": "isEnabled",
@@ -1363,7 +1367,8 @@
         {
           "name": "style",
           "type": "string",
-          "default": "automatic"
+          "default": "automatic",
+          "values": ["automatic", "tabBarOnly", "sidebarAdaptable"]
         },
         {
           "name": "minimizeBehavior",
@@ -1466,7 +1471,8 @@
         {
           "name": "style",
           "type": "string",
-          "default": "automatic"
+          "default": "automatic",
+          "values": ["automatic", "balanced", "prominentDetail"]
         },
         {
           "name": "sidebarToggleHidden",
@@ -1667,7 +1673,8 @@
         {
           "name": "style",
           "type": "string",
-          "default": "ring"
+          "default": "ring",
+          "values": ["ring", "circular", "circularCapacity", "linear"]
         },
         {
           "name": "size",
@@ -1730,7 +1737,8 @@
         {
           "name": "contentMode",
           "type": "string",
-          "default": "fit"
+          "default": "fit",
+          "values": ["fit", "fill"]
         },
         {
           "name": "width",
@@ -2359,7 +2367,8 @@
         {
           "name": "style",
           "type": "string",
-          "default": "bordered"
+          "default": "bordered",
+          "values": ["", "bordered", "borderedProminent", "borderless", "plain"]
         },
         {
           "name": "borderRadius",

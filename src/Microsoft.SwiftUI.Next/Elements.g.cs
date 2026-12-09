@@ -1237,6 +1237,7 @@ public sealed class TextField : Element
             var sentSubmitBehavior = SubmitBehavior;
             native.SubmitBehavior = sentSubmitBehavior;
             NextDiagnostics.CountSet(sentSubmitBehavior);
+            if (sentSubmitBehavior is not ("" or "dismiss")) NextDiagnostics.UnknownValue(Key, "TextField.SubmitBehavior", sentSubmitBehavior, ", dismiss", "");
             changed.Add("submitBehavior");
         }
         if (old is null || old.TextAlignment != TextAlignment)
@@ -1757,6 +1758,7 @@ public sealed class VStack : Element
     {
         var native = (NXTVStack)node;
         var old = previous as VStack;
+        using var diagnosticScope = NextDiagnostics.Property(Key);
         if (old is null || old.Alignment != Alignment)
         {
             var sentAlignment = Alignment.Spec();
@@ -2359,6 +2361,7 @@ public sealed class HStack : Element
     {
         var native = (NXTHStack)node;
         var old = previous as HStack;
+        using var diagnosticScope = NextDiagnostics.Property(Key);
         if (old is null || old.Alignment != Alignment)
         {
             var sentAlignment = Alignment.Spec();
@@ -3020,6 +3023,7 @@ public sealed class Symbol : Element
             var sentRenderingMode = RenderingMode;
             native.RenderingMode = sentRenderingMode;
             NextDiagnostics.CountSet(sentRenderingMode);
+            if (sentRenderingMode is not ("" or "monochrome" or "hierarchical" or "multicolor" or "palette")) NextDiagnostics.UnknownValue(Key, "Symbol.RenderingMode", sentRenderingMode, ", monochrome, hierarchical, multicolor, palette", "");
             changed.Add("renderingMode");
         }
         if (old is null || old.AccessibilityText != AccessibilityText)
@@ -3787,6 +3791,7 @@ public sealed class Form : Element
             var sentListStyle = ListStyle;
             native.ListStyle = sentListStyle;
             NextDiagnostics.CountSet(sentListStyle);
+            if (sentListStyle is not ("" or "plain")) NextDiagnostics.UnknownValue(Key, "Form.ListStyle", sentListStyle, ", plain", "");
             changed.Add("listStyle");
         }
         if (old is null || old.SectionSpacing != SectionSpacing)
@@ -4790,6 +4795,7 @@ public sealed class Picker : Element
             var sentStyle = Style;
             native.Style = sentStyle;
             NextDiagnostics.CountSet(sentStyle);
+            if (sentStyle is not ("menu" or "segmented" or "inline")) NextDiagnostics.UnknownValue(Key, "Picker.Style", sentStyle, "menu, segmented, inline", "menu");
             changed.Add("style");
         }
         if (old is null || old.IsEnabled != IsEnabled)
@@ -5330,6 +5336,7 @@ public sealed class Tabs : Element
             var sentStyle = Style;
             native.Style = sentStyle;
             NextDiagnostics.CountSet(sentStyle);
+            if (sentStyle is not ("automatic" or "tabBarOnly" or "sidebarAdaptable")) NextDiagnostics.UnknownValue(Key, "Tabs.Style", sentStyle, "automatic, tabBarOnly, sidebarAdaptable", "automatic");
             changed.Add("style");
         }
         if (old is null || old.MinimizeBehavior != MinimizeBehavior)
@@ -5711,6 +5718,7 @@ public sealed class SplitView : Element
             var sentStyle = Style;
             native.Style = sentStyle;
             NextDiagnostics.CountSet(sentStyle);
+            if (sentStyle is not ("automatic" or "balanced" or "prominentDetail")) NextDiagnostics.UnknownValue(Key, "SplitView.Style", sentStyle, "automatic, balanced, prominentDetail", "automatic");
             changed.Add("style");
         }
         if (old is null || old.SidebarToggleHidden != SidebarToggleHidden)
@@ -5962,6 +5970,7 @@ public sealed class Gauge : Element
             var sentStyle = Style;
             native.Style = sentStyle;
             NextDiagnostics.CountSet(sentStyle);
+            if (sentStyle is not ("ring" or "circular" or "circularCapacity" or "linear")) NextDiagnostics.UnknownValue(Key, "Gauge.Style", sentStyle, "ring, circular, circularCapacity, linear", "ring");
             changed.Add("style");
         }
         if (old is null || old.Size != Size)
@@ -6144,6 +6153,7 @@ public sealed class ByteImage : Element
             var sentContentMode = ContentMode;
             native.ContentMode = sentContentMode;
             NextDiagnostics.CountSet(sentContentMode);
+            if (sentContentMode is not ("fit" or "fill")) NextDiagnostics.UnknownValue(Key, "ByteImage.ContentMode", sentContentMode, "fit, fill", "fit");
             changed.Add("contentMode");
         }
         if (old is null || old.Width != Width)
@@ -8102,6 +8112,7 @@ public sealed class PhotosPicker : Element
             var sentStyle = Style;
             native.Style = sentStyle;
             NextDiagnostics.CountSet(sentStyle);
+            if (sentStyle is not ("" or "bordered" or "borderedProminent" or "borderless" or "plain")) NextDiagnostics.UnknownValue(Key, "PhotosPicker.Style", sentStyle, ", bordered, borderedProminent, borderless, plain", "bordered");
             changed.Add("style");
         }
         if (old is null || old.BorderRadius != BorderRadius)
