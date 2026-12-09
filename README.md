@@ -69,7 +69,8 @@ window size during later resizing or state restoration. Existing `Run` overloads
 remain available. The adapter represents one WindowGroup, not a general scene builder.
 
 `.Help("Description")` uses SwiftUI's verbatim Text help hint and macOS tooltip.
-`.ScaleEffect(x: -1)` mirrors horizontally around the center. Set `y` or pass a
+`.ScaleEffect(1.5)` scales both axes uniformly. `.ScaleEffect(x: -1)` mirrors
+horizontally around the center. Set `y` or pass a
 `UnitPoint` anchor for other native SwiftUI scale transforms. Scale coordinates
 and anchors must be finite. Zero and negative window default sizes remain
 legal; SwiftUI clamps them to the window's content limits.

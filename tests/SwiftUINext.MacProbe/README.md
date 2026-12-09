@@ -22,6 +22,8 @@ Set `PROBE_OUTPUT` to an evidence directory and `GAP_MODE` to:
   Scroll rows at 900 x 700, 1280 x 420, or 1280 x 900. These use 12 flexible-width
   plain custom button labels, 42-point row content, 4-point spacing, a divider,
   and 8-point container padding in a fixed 260-point balanced split sidebar.
+- `uniform-scale`: 40-point squares scaled with one value, one value and an
+  explicit anchor, named x only, and named y only.
 
 Each app writes its own AX attributes and captures after ten seconds, then
 terminates. Call `EnableAX <PID>` before the capture to include AX attributes.
@@ -84,6 +86,13 @@ row identifiers and both capture roots at the same sizes. Equal blank cache
 captures are not proof that either app renders correctly on screen.
 The native width preference must follow `toolbar(removing:)`, as it does in
 the runtime; reversing them gives a 144-point native column instead of 260.
+
+For the scale pair, write captures to `next` and `plain` directories. Run
+`python3 tests/SwiftUINext.MacProbe/measure-uniform-scale.py "$OUT"`. It checks
+painted dimensions of 60 x 60 for uniform scaling, 60 x 40 for named x, and
+40 x 60 for named y, plus exact paired pixels and the uniform finite-input
+guard. The one-argument C# adapter resolves the ambiguity between two native
+overloads whose remaining parameters are optional.
 
 ## Capture limitation
 

@@ -18,6 +18,13 @@ internal static class ApiValidation
             throw new ArgumentOutOfRangeException(nameof(anchor), "Anchor coordinates must be finite.");
     }
 
+    internal static void UniformScaleEffect(double s, UnitPoint? anchor)
+    {
+        if (!double.IsFinite(s))
+            throw new ArgumentOutOfRangeException(nameof(s), "Scale must be finite.");
+        ScaleEffect(s, s, anchor);
+    }
+
     internal static string ButtonRole(string value)
     {
         ArgumentNullException.ThrowIfNull(value);

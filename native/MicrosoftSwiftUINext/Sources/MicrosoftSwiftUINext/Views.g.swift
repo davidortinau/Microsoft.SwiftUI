@@ -4982,6 +4982,8 @@ public final class NXTFactory: NSObject {
     public static func modWithAccessibilityHidden(hidden: Bool) -> NXTModifier { NXTModWithAccessibilityHidden(hidden: hidden) }
     @objc(modAccessibilityAddTraitsWithTraits:)
     public static func modAccessibilityAddTraits(traits: String) -> NXTModifier { NXTModAccessibilityAddTraits(traits: traits) }
+    @objc(modScaleEffectUniformWithS:anchor:)
+    public static func modScaleEffectUniform(s: Double, anchor: String) -> NXTModifier { NXTModScaleEffectUniform(s: s, anchor: anchor) }
 }
 
 @MainActor
@@ -6545,5 +6547,21 @@ final class NXTModAccessibilityAddTraits: NXTModifier {
     override func apply(_ content: AnyView) -> AnyView {
         let traits = nextEnumAccessibilityTraits(self.traits)
         return AnyView(content.accessibilityAddTraits(traits))
+    }
+}
+
+final class NXTModScaleEffectUniform: NXTModifier {
+    let s: Double
+    let anchor: String
+    init(s: Double, anchor: String) {
+        self.s = s
+        self.anchor = anchor
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let s = self.s
+        let anchor: UnitPoint? = self.anchor.isEmpty ? nil : nextModUnitPoint(self.anchor)
+        return AnyView(content.scaleEffect(s, anchor: anchor ?? .center))
     }
 }

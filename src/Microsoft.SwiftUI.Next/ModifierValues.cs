@@ -8,6 +8,17 @@ namespace Microsoft.SwiftUI.Next.Elements;
 // spec back into the same SwiftUI value. They add no behavior: Color.Red is SwiftUI Color.red,
 // Shape.Capsule is Capsule(), and Font.Title.Bold() is Font.title.bold().
 
+/// <summary>Resolves SwiftUI's single-value scale call in C#.</summary>
+public static class ScaleEffectModifiers
+{
+    /// <summary>
+    /// Scales both axes uniformly. The one-argument adapter avoids ambiguity between the
+    /// generated uniform and per-axis overloads when their optional arguments are omitted.
+    /// </summary>
+    public static T ScaleEffect<T>(this T element, double s) where T : Element =>
+        ElementModifiers.ScaleEffect(element, s: s, anchor: null);
+}
+
 /// <summary>One SwiftUI view modifier with its arguments. Generated per schema modifier.</summary>
 public abstract record Modifier
 {

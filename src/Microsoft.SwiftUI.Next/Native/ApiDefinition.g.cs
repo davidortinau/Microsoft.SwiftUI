@@ -4642,6 +4642,9 @@ interface NXTFactory
     [Static, Export("modAccessibilityAddTraitsWithTraits:")]
     NXTModifier ModAccessibilityAddTraits(string traits);
 
+    [Static, Export("modScaleEffectUniformWithS:anchor:")]
+    NXTModifier ModScaleEffectUniform(double s, string anchor);
+
 }
 
 [BaseType(typeof(NSObject))]

@@ -1250,6 +1250,11 @@ internal sealed record AccessibilityAddTraitsModifier(global::Microsoft.SwiftUI.
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAccessibilityAddTraits(Traits.Spec());
 }
 
+internal sealed record ScaleEffectUniformModifier(double S, global::Microsoft.SwiftUI.Next.Elements.UnitPoint? Anchor) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModScaleEffectUniform(S, Anchor?.Spec ?? "");
+}
+
 /// <summary>
 /// SwiftUI view modifiers for every element. Each method adds one modifier to a copy of the
 /// element, and the native view applies the modifiers in call order, as SwiftUI does: for example,
@@ -2194,6 +2199,19 @@ public static class ElementModifiers
     {
         ApiValidation.AccessibilityAddTraits(traits);
         return (T)element.WithModifier(new AccessibilityAddTraitsModifier(traits));
+    }
+
+    /// <summary>
+    /// Scales rendered content uniformly on both axes without changing layout size. A null anchor uses
+    /// SwiftUI's center.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: scaleEffect(_ s: CGFloat, anchor: UnitPoint = .center).
+    /// </remarks>
+    public static T ScaleEffect<T>(this T element, double s, global::Microsoft.SwiftUI.Next.Elements.UnitPoint? anchor = null) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ApiValidation.UniformScaleEffect(s, anchor);
+        return (T)element.WithModifier(new ScaleEffectUniformModifier(s, anchor));
     }
 
 }

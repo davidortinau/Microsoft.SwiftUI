@@ -21,6 +21,18 @@ _ = ToolbarPlacement.TabBar;
 _ = ToolbarPlacement.NavigationBar;
 _ = ToolbarPlacement.BottomBar;
 #endif
+if (mode == "uniform-scale")
+{
+    try
+    {
+        _ = new Text("invalid").ScaleEffect(double.NegativeInfinity);
+        throw new InvalidOperationException("Accepted a non-finite uniform scale.");
+    }
+    catch (ArgumentOutOfRangeException error) when (error.ParamName == "s")
+    {
+        Console.WriteLine("GUARD rejected non-finite uniform scale");
+    }
+}
 if (mode.StartsWith("modal", StringComparison.Ordinal))
 {
     try
@@ -125,6 +137,21 @@ sealed class MacShellProbe(string mode) : Component
 {
     protected override Element Body()
     {
+        if (mode == "uniform-scale")
+        {
+            Text Square(string key, Color color) => new Text(key) { Value = "" }
+                .Frame(width: 40, height: 40).Background(color);
+            return new HStack("scales")
+            {
+                Spacing = 80,
+                Children = [
+                    Square("uniform", Color.Red).ScaleEffect(1.5),
+                    Square("anchored", Color.Blue).ScaleEffect(1.5, anchor: UnitPoint.TopLeading),
+                    Square("x-only", Color.Green).ScaleEffect(x: 1.5),
+                    Square("y-only", Color.Yellow).ScaleEffect(y: 1.5)
+                ]
+            };
+        }
         if (mode.StartsWith("modal", StringComparison.Ordinal))
         {
             var children = new List<Element>

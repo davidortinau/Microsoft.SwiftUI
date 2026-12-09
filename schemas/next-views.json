@@ -5297,6 +5297,25 @@
       ],
       "body": "content.accessibilityAddTraits(traits)",
       "managedValidator": "ApiValidation.AccessibilityAddTraits"
+    },
+    {
+      "name": "scaleEffect",
+      "variant": "Uniform",
+      "swift": "scaleEffect(_ s: CGFloat, anchor: UnitPoint = .center)",
+      "doc": "Scales rendered content uniformly on both axes without changing layout size. A null anchor uses SwiftUI's center.",
+      "arguments": [
+        {
+          "name": "s",
+          "type": "double"
+        },
+        {
+          "name": "anchor",
+          "type": "UnitPoint?",
+          "default": null
+        }
+      ],
+      "body": "content.scaleEffect(s, anchor: anchor ?? .center)",
+      "managedValidator": "ApiValidation.UniformScaleEffect"
     }
   ]
 }

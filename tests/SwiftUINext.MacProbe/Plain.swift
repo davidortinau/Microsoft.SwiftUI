@@ -113,7 +113,14 @@ struct Sidebar: View {
 
     var body: some Scene {
         WindowGroup {
-            if mode.hasPrefix("modal") {
+            if mode == "uniform-scale" {
+                HStack(spacing: 80) {
+                    Text("").frame(width: 40, height: 40).background(Color.red).scaleEffect(1.5)
+                    Text("").frame(width: 40, height: 40).background(Color.blue).scaleEffect(1.5, anchor: .topLeading)
+                    Text("").frame(width: 40, height: 40).background(Color.green).scaleEffect(x: 1.5)
+                    Text("").frame(width: 40, height: 40).background(Color.yellow).scaleEffect(y: 1.5)
+                }
+            } else if mode.hasPrefix("modal") {
                 VStack(spacing: 20) {
                     Button("Background action") {}.accessibilityIdentifier("background")
                         .accessibilityHidden(mode == "modal-open" || mode == "modal-hidden-only")
