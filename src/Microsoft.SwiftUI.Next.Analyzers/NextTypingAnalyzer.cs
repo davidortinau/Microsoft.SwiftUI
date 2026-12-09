@@ -79,8 +79,9 @@ public sealed class NextTypingAnalyzer : DiagnosticAnalyzer
         [("ToolbarItem", "Placement")] = ["automatic", "primaryAction", "secondaryAction", "cancellationAction",
             "confirmationAction", "destructiveAction", "principal", "status", "topBarLeading", "topBarTrailing",
             "bottomBar", "keyboard"],
-        [("Button", "Role")] = ["", "destructive", "cancel"],
-        [("DialogAction", "Role")] = ["", "destructive", "cancel"],
+        // Same set as ApiValidation.ButtonRole; close and confirm need iOS/macOS 26 (checked at run time).
+        [("Button", "Role")] = ["", "destructive", "cancel", "close", "confirm"],
+        [("DialogAction", "Role")] = ["", "destructive", "cancel", "close", "confirm"],
         // The native default applies no button style, which is SwiftUI's ButtonStyle.automatic.
         [("PhotosPicker", "Style")] = ["", "automatic", "bordered", "borderedProminent", "borderless", "plain"],
     };
