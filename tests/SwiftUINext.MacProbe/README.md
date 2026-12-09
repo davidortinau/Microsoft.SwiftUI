@@ -128,9 +128,14 @@ For the scale pair, write captures to `next` and `plain` directories. Run
 `python3 tests/SwiftUINext.MacProbe/measure-uniform-scale.py "$OUT"`. It checks
 painted dimensions of 60 x 60 for uniform scaling, 60 x 40 for named x, and
 40 x 60 for named y, plus exact paired pixels and the uniform finite-input
-guard. Each app log must name its own folder and give `topInset`; the script
-removes that many rows (the title bar, at 1x) before any mask, so active
-traffic lights (#FF5F57 is saturated red) do not enter the uniform mask. The
+guard. Each app log must name its own folder (paths are resolved, so a relative
+root or `/tmp` for `/private/tmp` is accepted) and give `bounds` and `topInset`.
+The backing scale is the capture width divided by the logged width; it must be
+1, 2 or 3. The script removes `topInset` times that scale rows (the title bar)
+before any mask, so active traffic lights (#FF5F57 is saturated red) do not
+enter the uniform mask, and it multiplies the expected sizes by the scale. The
+title-bar and 2x fixtures used to test this were derived from real captures
+(painted or resized), not captured from a key window or a 2x display. The
 paired compare then crops each capture to its saturated square pixels, so
 window titles do not enter the compare; the two apps' windows can differ in
 size. The one-argument C# adapter resolves the ambiguity between two
