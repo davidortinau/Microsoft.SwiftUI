@@ -38,7 +38,7 @@ python3 tests/SwiftUINext.AnimationProbe/measure-api.py "$OUT/screenshots"
 
 The full command runs 17 tests. It currently exits 65 with one expected failure:
 `KeyboardAccessibilityTests/testTrailingButtonNameStateAndAction`. Keep this
-test enabled. To run the other 15 tests separately, add
+test enabled. To run the other 16 tests separately, add
 `-skip-testing:AnimationTests/KeyboardAccessibilityTests` and use a different
 result bundle path. That passing subset does not establish keyboard AX parity.
 

@@ -28,8 +28,9 @@ Set `PROBE_OUTPUT` to an evidence directory and `GAP_MODE` to:
 - `uniform-scale`: 40-point squares scaled with one value, one value and an
   explicit anchor, named x only, and named y only.
 - `font`: set `FONT_PATH` to `samples/SwiftUINext.Settings/Resources/Fonts/Neucha.ttf`.
-  Rows: `.custom("Neucha", fixedSize: 28)`, `Font(CTFont)` without a cascade,
-  and `Font(CTFont)` with `kCTFontCascadeListAttribute = [AppleSDGothicNeo-Bold]`.
+  Rows: `.custom("Neucha", fixedSize: 28)`, `Font(CTFont)` with
+  `kCTFontCascadeListAttribute = [AppleSDGothicNeo-Regular]`, and `Font(CTFont)` with
+  `kCTFontCascadeListAttribute = [AppleSDGothicNeo-Bold]`.
 
 Each app writes its own AX attributes and captures after ten seconds, then
 terminates. Call `EnableAX <PID>` before the capture to include AX attributes.
@@ -100,6 +101,16 @@ painted dimensions of 60 x 60 for uniform scaling, 60 x 40 for named x, and
 guard. The one-argument C# adapter resolves the ambiguity between two native
 overloads whose remaining parameters are optional.
 
+## Startup guards
+
+Every Next run checks C# API guards before it opens a window: invalid scale,
+CTFont and toolbar inputs throw, and `Animation.Spring()` writes `spring` while
+`Spring(x)` writes `spring:x:0.825:0`. No script runs the MacProbe, so run these
+guards manually after a change to those APIs. Build `MacProbe.csproj`, run any
+mode (for example `GAP_MODE=font PROBE_OUTPUT=<dir>`), and check that the exit
+code is 0 and that the output has the `GUARD` lines. A failed guard aborts the
+probe with an unhandled exception.
+
 ## Capture limitation
 
 The apps capture both `window.contentView` and its superview. Ailoha's macOS
@@ -120,7 +131,9 @@ directories with `GAP_MODE=hscroll`. Name the compiled plain binary so that it
 does not collide with the `plain` directory on a case-insensitive disk. Run
 `python3 tests/SwiftUINext.MacProbe/measure-hscroll.py "$OUT"`. It checks that
 both apps clip the 808-point tile row to the 300-point frame and that the
-clipped pixels match exactly.
+clipped pixels match exactly. It reads the backing scale from each capture's
+logged view bounds. It checks only the first frame; it does not establish
+scroll parity (dragging, deceleration, or indicator behavior).
 
 For the font pair, write captures to `plain` and `next` with `GAP_MODE=font`
 and run `python3 tests/SwiftUINext.MacProbe/measure-font.py PLAIN.png NEXT.png`.

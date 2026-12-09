@@ -132,7 +132,9 @@ animation for that value. Animation values also support delay, speed, and repeti
 `Font.CTFont("Neucha", 28, "AppleSDGothicNeo-Bold")` mirrors SwiftUI's
 `Font(CTFont)` for a font descriptor with the name and size and an optional
 `kCTFontCascadeListAttribute` list. Characters that the main font cannot draw use
-the cascade fonts in order. Names must not be blank or contain `:`, `,` or `;`.
+the cascade fonts in order. `Bold()` and `Weight(...)` do not change the cascade
+faces, so to draw bold fallback characters, put the bold face in the list.
+Names must not be blank or contain `:`, `,` or `;`.
 
 `new LinearGradient(colors, UnitPoint.Leading, UnitPoint.Trailing)` converts to
 `ShapeStyle` for `Shape.Fill`, `Background`, and `ForegroundStyle`. An overload

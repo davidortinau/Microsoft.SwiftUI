@@ -387,7 +387,9 @@ public readonly record struct Font
     /// <c>kCTFontNameAttribute</c> set to <paramref name="name"/> and
     /// <c>kCTFontCascadeListAttribute</c> set to <paramref name="cascadeList"/>, in order.
     /// CoreText draws characters that the named font cannot draw with the first cascade font that
-    /// can. The size does not scale with dynamic type.
+    /// can. The size does not scale with dynamic type. <c>Bold()</c> and <c>Weight(...)</c> do not change
+    /// the cascade faces, so put the bold face itself in the list, for example
+    /// <c>"AppleSDGothicNeo-Bold"</c>.
     /// </summary>
     /// <param name="name">The PostScript or family name of the font.</param>
     /// <param name="size">The point size.</param>

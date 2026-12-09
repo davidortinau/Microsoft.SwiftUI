@@ -27,8 +27,9 @@ foreach (Action invalidFont in new Action[] {
     catch (ArgumentException) { Console.WriteLine("GUARD rejected invalid CTFont name/size"); }
 }
 static string AnimationSpec(Animation animation) =>
-    (string)typeof(Animation).GetProperty("Spec", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
-        .GetValue(animation)!;
+    typeof(Animation).GetProperty("Spec", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+        ?.GetValue(animation) as string
+    ?? throw new InvalidOperationException("Animation.Spec (internal string property) is missing; update the Spring guard.");
 foreach (var (animation, expected) in new[] {
     (Animation.Spring(), "spring"),
     (Animation.Spring(0.4), "spring:0.4:0.825:0"),
