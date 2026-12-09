@@ -1018,7 +1018,11 @@ def load_modifiers(schema, views, records):
         method = pascal(name)
         hidden = [] if modifier.get("internal") else sorted(set(members.get(method, [])))
         if len(hidden) == len(views) and views:
-            raise ValueError(f"Modifier {name}: every view has a member named {method}, so the method cannot be called")
+            raise ValueError(
+                f"Modifier {name}: every view has a member named {method}, so the method cannot be called. "
+                "For a partial collision, keep the SwiftUI name; the generator adds a hiddenOn remark. "
+                f"For a full collision, use the With prefix (schema name with{method}) "
+                "and keep the SwiftUI signature and body.")
         modifier["hiddenOn"] = hidden
     return enum_map, modifiers
 

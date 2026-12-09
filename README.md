@@ -28,6 +28,13 @@ Next with a plain SwiftUI probe at the same spot.
 - `samples/SwiftUINext.*` and `tests/SwiftUINext.*.UITests`: sample apps and
   their XCUITest suites.
 
+For a partial C# member-name collision, keep the SwiftUI modifier name. The
+generator records the affected views in `hiddenOn` and adds an XML remark
+that the property hides the method on those views. Use that property there.
+For a full collision on every view, use the `With` prefix (`withAccessibilityHidden`
+in the schema, `WithAccessibilityHidden` in C#). Keep the original SwiftUI
+signature and body.
+
 ## Build
 
 ```bash
@@ -95,6 +102,11 @@ Use `.WithAccessibilityHidden(hidden)` for an explicit SwiftUI
 trait. The current traits adapter supports `None` and `IsModal`. Hide background
 content from accessibility when presenting a custom modal; these modifiers do
 not hide that content visually.
+
+`.WithAccessibilityHidden(false)` emits plain SwiftUI
+`accessibilityHidden(false)`. This can make a Spacer an empty AX element.
+It is not the same as the existing `AccessibilityHidden = false` property:
+that default uses `isEnabled` to leave the view unchanged.
 
 `OnLongPressGesture(perform, onPressingChanged, minimumDuration: 0.5,
 maximumDistance: 10)` forwards to SwiftUI's long-press modifier. C# puts the

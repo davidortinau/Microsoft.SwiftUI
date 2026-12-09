@@ -579,7 +579,12 @@ class GeneratorTests(unittest.TestCase):
         everywhere = dict(good, name="value", body="content.zIndex(value)")
         schema = self.modifier_schema([everywhere])
         schema["views"][1]["properties"] = [{"name": "value", "type": "string", "default": ""}]
-        self.assertIn("cannot be called", self.run_generator(schema).stderr)
+        diagnostic = self.run_generator(schema).stderr
+        self.assertIn("cannot be called", diagnostic)
+        self.assertIn("partial collision, keep the SwiftUI name", diagnostic)
+        self.assertIn("hiddenOn remark", diagnostic)
+        self.assertIn("full collision, use the With prefix", diagnostic)
+        self.assertIn("schema name withValue", diagnostic)
 
     def test_elements_use_default_getters_and_unchanged_outputs_are_not_rewritten(self):
         schema = {"version": 1, "views": [
