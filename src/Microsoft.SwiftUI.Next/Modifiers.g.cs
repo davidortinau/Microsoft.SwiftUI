@@ -989,7 +989,7 @@ internal sealed record TransitionModifier(global::Microsoft.SwiftUI.Next.Element
 internal sealed record AnimationValueModifier(global::Microsoft.SwiftUI.Next.Elements.Animation? Animation, global::Foundation.NSObject Value) : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAnimationValue(Animation?.Spec ?? "", Value);
-    internal override long PayloadBytes => NextDiagnostics.Bytes(Animation?.Spec) + NextDiagnostics.Bytes(Value.Spec());
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Animation?.Spec) + System.IntPtr.Size;
 }
 
 internal sealed record ToolbarModifier(global::Microsoft.SwiftUI.Next.Elements.Element[] Items) : Modifier

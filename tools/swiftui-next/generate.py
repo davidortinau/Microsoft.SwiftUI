@@ -1385,7 +1385,7 @@ def modifier_lines(lines, enum_map, modifiers, ns):
             return f"NextDiagnostics.Bytes({arg})"
         if kind == "content":
             return "0"
-        if kind == "action" or action_payload(kind):
+        if kind in ("action", "NSObject") or action_payload(kind):
             return "System.IntPtr.Size"
         if kind in SPEC_TYPES:
             return f"NextDiagnostics.Bytes({arg}?.Spec)" if nullable else f"NextDiagnostics.Bytes({arg}.Spec)"

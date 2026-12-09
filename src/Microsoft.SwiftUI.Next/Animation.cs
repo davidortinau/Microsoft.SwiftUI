@@ -68,6 +68,7 @@ internal sealed record EquatableAnimationModifier<T>(Animation? Animation, T Val
 {
     internal override Native.NXTModifier ToNative(ModifierTarget target) =>
         new AnimationValueModifier(Animation, new AnimationEqualityValue(new AnimationValue<T>(Value))).ToNative(target);
+    internal override long PayloadBytes => NextDiagnostics.Bytes(Animation?.Spec) + System.IntPtr.Size;
 }
 
 public static class AnimationModifiers
