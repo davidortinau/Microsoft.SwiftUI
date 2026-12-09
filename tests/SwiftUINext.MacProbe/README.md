@@ -112,7 +112,10 @@ SwiftUI. Blank sidebars in cache captures are a capture limitation, not a
 runtime gap. The terminal needs Screen Recording permission.
 
 For the KD-SH-L3 pair, write captures to `<mode>/plain` and `<mode>/next` for
-all six `l3-*` modes. Run `python3 tests/SwiftUINext.MacProbe/measure-l3.py "$OUT"`.
+all six `l3-*` modes. Set `PROBE_RESIZE=900,450` for both apps so the windows
+have the same size. Run `python3 tests/SwiftUINext.MacProbe/measure-l3.py "$OUT"`.
+It rejects a pair whose logged bounds or capture sizes differ, and it converts the
+red bar's row to points with the capture's backing scale.
 Both apps log `topInset` (window frame height minus `contentLayoutRect` height),
 and the script finds the red bar's top row in each capture. Plain SwiftUI has no
 window toolbar when the sidebar toggle is removed and the page has no items: the
