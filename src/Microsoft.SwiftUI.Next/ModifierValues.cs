@@ -50,7 +50,11 @@ internal readonly struct ModifierTarget
         _mounted = new WeakReference<Mounted>(mounted);
         _index = index;
         _slot = slot;
+        Key = mounted.Element.Key;
     }
+
+    /// <summary>The key of the element that has this modifier, for diagnostic lines.</summary>
+    internal string Key { get; }
 
     /// <summary>The mounted native nodes of the view content of this modifier.</summary>
     internal NXTNode[] Slot() => _slot;

@@ -1288,12 +1288,10 @@ def modifier_lines(lines, enum_map, modifiers, ns):
             # An unknown case name (a newer SwiftUI case) does not call the C# action.
             parse = f"NextEnumSpecs.Parse{enum_payload(kind)}(value)"
             accepted = ", ".join(case["name"] for case in enum_map[enum_payload(kind)]["cases"])
-            # TODO: Use NextDiagnostics.UnknownValue when the G5 diagnostics branch is integrated.
-            diagnostic = (f"NEXT_PROPERTY_ERROR key=(none) property={enum_payload(kind)} value={{value}} "
-                          f"error=Unknown fix=Use one of: {accepted}. The native view uses no action.")
+            diagnostic = (f"NextDiagnostics.UnknownValue(target.Key, {json.dumps(enum_payload(kind))}, value, "
+                          f"{json.dumps(accepted)}, \"no action\")")
             return (f"target.{method}<{modifier_class(modifier)}Modifier, string>(modifier => value => "
-                    f"{{ if ({parse} is {{ }} parsed) modifier.{arg}(parsed); "
-                    f"else System.Console.WriteLine(${json.dumps(diagnostic)}); }})")
+                    f"{{ if ({parse} is {{ }} parsed) modifier.{arg}(parsed); else {diagnostic}; }})")
         if action_payload(kind):
             value = ACTION_PAYLOADS[action_payload(kind)][1]
             return f"target.{method}<{modifier_class(modifier)}Modifier, {value}>(modifier => modifier.{arg})"

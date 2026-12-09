@@ -504,7 +504,9 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn('"decrement" => global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection.Decrement,', csharp)
         self.assertIn("target.Action<AccessibilityAdjustableActionModifier, string>(modifier => value => "
                       "{ if (NextEnumSpecs.ParseAccessibilityAdjustmentDirection(value) is { } parsed) modifier.Action(parsed); "
-                      "else System.Console.WriteLine(", csharp)
+                      "else NextDiagnostics.UnknownValue(target.Key, \"AccessibilityAdjustmentDirection\", value, "
+                      "\"increment, decrement\", \"no action\"); })", csharp)
+        self.assertNotIn("key=(none)", csharp)
         unknown = dict(modifiers[0], arguments=[{"name": "action", "type": "action(Missing)"}])
         self.assertNotEqual(self.run_generator(self.modifier_schema([unknown], enums)).returncode, 0)
 
@@ -542,7 +544,7 @@ class GeneratorTests(unittest.TestCase):
         (project / "Program.cs").write_text("""
 using Microsoft.SwiftUI.Next.Elements;
 var modifier = new AccessibilityAdjustableActionModifier(value => Console.WriteLine($"ACTION:{value}"));
-modifier.ToNative(new ModifierTarget(modifier));
+modifier.ToNative(new ModifierTarget(modifier, "stepper.key"));
 var action = Microsoft.SwiftUI.Next.Native.NXTFactory.Action!;
 action("increment");
 action("decrement");
@@ -555,7 +557,7 @@ namespace Microsoft.SwiftUI.Next.Elements
         internal abstract Microsoft.SwiftUI.Next.Native.NXTModifier ToNative(ModifierTarget target);
         internal abstract long PayloadBytes { get; }
     }
-    internal readonly record struct ModifierTarget(Modifier Modifier)
+    internal readonly record struct ModifierTarget(Modifier Modifier, string Key)
     {
         internal Action<TValue> Action<T, TValue>(Func<T, Action<TValue>> select) where T : Modifier =>
             select((T)Modifier);
@@ -571,6 +573,9 @@ namespace Microsoft.SwiftUI.Next
     internal static class NextDiagnostics
     {
         internal static string UnknownEnum(string type, int value, string fallback) => fallback;
+        internal static void UnknownValue(string key, string property, string? value, string accepted, string fallback) =>
+            Console.WriteLine($"NEXT_PROPERTY_ERROR key={key} property={property} value={value} error=Unknown " +
+                $"fix=Use one of: {accepted}. The native view uses {fallback}.");
     }
 }
 namespace Microsoft.SwiftUI.Next.Native
@@ -594,7 +599,7 @@ namespace Microsoft.SwiftUI.Next.Native
                          ["ACTION:Increment", "ACTION:Decrement"])
         diagnostics = [line for line in run.stdout.splitlines() if line.startswith("NEXT_PROPERTY_ERROR ")]
         self.assertEqual(diagnostics, [
-            "NEXT_PROPERTY_ERROR key=(none) property=AccessibilityAdjustmentDirection "
+            "NEXT_PROPERTY_ERROR key=stepper.key property=AccessibilityAdjustmentDirection "
             "value=futureDirection error=Unknown fix=Use one of: increment, decrement. "
             "The native view uses no action.",
         ], run.stdout)
