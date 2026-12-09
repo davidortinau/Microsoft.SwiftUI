@@ -382,6 +382,35 @@ public readonly record struct Font
         return new(FormattableString.Invariant($"fixed:{name}:{fixedSize}"));
     }
 
+    /// <summary>
+    /// SwiftUI <c>Font(_ font: CTFont)</c>, for a CTFont made from a descriptor with
+    /// <c>kCTFontNameAttribute</c> set to <paramref name="name"/> and
+    /// <c>kCTFontCascadeListAttribute</c> set to <paramref name="cascadeList"/>, in order.
+    /// CoreText draws characters that the named font cannot draw with the first cascade font that
+    /// can. The size does not scale with dynamic type.
+    /// </summary>
+    /// <param name="name">The PostScript or family name of the font.</param>
+    /// <param name="size">The point size.</param>
+    /// <param name="cascadeList">PostScript names of the fallback fonts, for example
+    /// <c>"AppleSDGothicNeo-Bold"</c>.</param>
+    public static Font CTFont(string name, double size, params IReadOnlyList<string> cascadeList)
+    {
+        ValidateFontName(name, nameof(name));
+        if (!double.IsFinite(size) || size <= 0)
+            throw new ArgumentOutOfRangeException(nameof(size), size, "The size must be finite and greater than zero.");
+        ArgumentNullException.ThrowIfNull(cascadeList);
+        foreach (var fallback in cascadeList)
+            ValidateFontName(fallback, nameof(cascadeList));
+        return new(FormattableString.Invariant($"ctfont:{name}:{size}:{string.Join(',', cascadeList)}"));
+    }
+
+    private static void ValidateFontName(string name, string parameter)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name, parameter);
+        if (name.AsSpan().IndexOfAny(":,;") >= 0)
+            throw new ArgumentException("A font name cannot contain ':', ',' or ';'.", parameter);
+    }
+
     /// <summary>SwiftUI <c>font.weight(_:)</c>.</summary>
     public Font Weight(FontWeight weight) => new($"{Spec};weight={weight.Spec()}");
 

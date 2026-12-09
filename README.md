@@ -126,6 +126,11 @@ string representations. Use immutable values. SwiftUI calls `Equals` during its
 update; the comparison must be pure and must not throw. Pass a null animation to disable
 animation for that value. Animation values also support delay, speed, and repetition.
 
+`Font.CTFont("Neucha", 28, "AppleSDGothicNeo-Bold")` mirrors SwiftUI's
+`Font(CTFont)` for a font descriptor with the name and size and an optional
+`kCTFontCascadeListAttribute` list. Characters that the main font cannot draw use
+the cascade fonts in order. Names must not be blank or contain `:`, `,` or `;`.
+
 `new LinearGradient(colors, UnitPoint.Leading, UnitPoint.Trailing)` converts to
 `ShapeStyle` for `Shape.Fill`, `Background`, and `ForegroundStyle`. An overload
 accepts `GradientStop[]` for explicit color locations.

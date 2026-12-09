@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreText
 #if canImport(UIKit)
 import UIKit
 #elseif canImport(AppKit)
@@ -223,7 +224,8 @@ private func nextModTextStyle(_ name: Substring) -> Font.TextStyle {
 }
 
 /// A font spec: "style:<textStyle>[:<design>]", "system:<size>[:<design>]",
-/// "custom:<name>:<size>[:<relativeTo>]" or "fixed:<name>:<size>", then options after ";":
+/// "custom:<name>:<size>[:<relativeTo>]", "fixed:<name>:<size>" or
+/// "ctfont:<name>:<size>:<cascade name>,<cascade name>", then options after ";":
 /// "weight=<weight>", "bold", "italic", "monospacedDigit", "monospaced".
 func nextModFont(_ spec: String) -> Font {
     let parts = spec.split(separator: ";")
@@ -246,6 +248,15 @@ func nextModFont(_ spec: String) -> Font {
             : .custom(String(fields[1]), size: size)
     case "fixed" where fields.count >= 3:
         font = .custom(String(fields[1]), fixedSize: CGFloat(Double(String(fields[2])) ?? 17))
+    case "ctfont" where fields.count >= 4:
+        let size = CGFloat(Double(String(fields[2])) ?? 17)
+        let cascade = fields[3].split(separator: ",").map {
+            CTFontDescriptorCreateWithNameAndSize(String($0) as CFString, size)
+        }
+        var attributes: [CFString: Any] = [kCTFontNameAttribute: String(fields[1])]
+        if !cascade.isEmpty { attributes[kCTFontCascadeListAttribute] = cascade }
+        let descriptor = CTFontDescriptorCreateWithAttributes(attributes as CFDictionary)
+        font = Font(CTFontCreateWithFontDescriptor(descriptor, size, nil))
     default:
         font = .body
     }

@@ -16,6 +16,16 @@ foreach (Action invalidScale in new Action[] {
     try { invalidScale(); throw new InvalidOperationException("Accepted a non-finite scale or anchor."); }
     catch (ArgumentOutOfRangeException) { Console.WriteLine("GUARD rejected non-finite scale/anchor"); }
 }
+foreach (Action invalidFont in new Action[] {
+    () => Font.CTFont("Neucha:Bold", 28),
+    () => Font.CTFont("Neucha", 28, "AppleSDGothicNeo-Bold,Other"),
+    () => Font.CTFont("Neucha", double.NaN),
+    () => Font.CTFont("Neucha", 28, " ")
+})
+{
+    try { invalidFont(); throw new InvalidOperationException("Accepted an invalid CTFont name or size."); }
+    catch (ArgumentException) { Console.WriteLine("GUARD rejected invalid CTFont name/size"); }
+}
 #if TOOLBAR_PLATFORM_WARNINGS
 _ = ToolbarPlacement.TabBar;
 _ = ToolbarPlacement.NavigationBar;
@@ -58,6 +68,9 @@ if (mode.StartsWith("toolbar", StringComparison.Ordinal))
         }
     }
 }
+if (Environment.GetEnvironmentVariable("FONT_PATH") is { } fontPath
+    && CoreText.CTFontManager.RegisterFontsForUrl(NSUrl.FromFilename(fontPath), CoreText.CTFontManagerScope.Process) is { } fontError)
+    throw new InvalidOperationException("Cannot register " + fontPath + ": " + fontError);
 var output = Environment.GetEnvironmentVariable("PROBE_OUTPUT")
     ?? throw new ArgumentException("PROBE_OUTPUT must name the evidence directory.");
 Directory.CreateDirectory(output);
@@ -137,6 +150,20 @@ sealed class MacShellProbe(string mode) : Component
 {
     protected override Element Body()
     {
+        if (mode == "font")
+        {
+            Text FontRow(string key, Font font) => new Text(key) { Value = "한국어 Hello" }.Font(font);
+            return new VStack("fonts")
+            {
+                Alignment = HorizontalAlignment.Leading,
+                Spacing = 8,
+                Children = [
+                    FontRow("fixed", Font.CustomFixedSize("Neucha", 28)),
+                    FontRow("cascade-regular", Font.CTFont("Neucha", 28, "AppleSDGothicNeo-Regular")),
+                    FontRow("cascade-bold", Font.CTFont("Neucha", 28, "AppleSDGothicNeo-Bold"))
+                ]
+            }.Padding(12).Background(Color.White).ForegroundStyle(Color.Black);
+        }
         if (mode == "hscroll")
         {
             Color[] colors = [Color.Red, Color.Green, Color.Blue, Color.Orange];

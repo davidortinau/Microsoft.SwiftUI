@@ -27,6 +27,9 @@ Set `PROBE_OUTPUT` to an evidence directory and `GAP_MODE` to:
   `HScroll` with `ShowsIndicators = true`.
 - `uniform-scale`: 40-point squares scaled with one value, one value and an
   explicit anchor, named x only, and named y only.
+- `font`: set `FONT_PATH` to `samples/SwiftUINext.Settings/Resources/Fonts/Neucha.ttf`.
+  Rows: `.custom("Neucha", fixedSize: 28)`, `Font(CTFont)` without a cascade,
+  and `Font(CTFont)` with `kCTFontCascadeListAttribute = [AppleSDGothicNeo-Bold]`.
 
 Each app writes its own AX attributes and captures after ten seconds, then
 terminates. Call `EnableAX <PID>` before the capture to include AX attributes.
@@ -118,3 +121,8 @@ does not collide with the `plain` directory on a case-insensitive disk. Run
 `python3 tests/SwiftUINext.MacProbe/measure-hscroll.py "$OUT"`. It checks that
 both apps clip the 808-point tile row to the 300-point frame and that the
 clipped pixels match exactly.
+
+For the font pair, write captures to `plain` and `next` with `GAP_MODE=font`
+and run `python3 tests/SwiftUINext.MacProbe/measure-font.py PLAIN.png NEXT.png`.
+It crops each capture to its ink, checks that the two crops are identical, and
+checks that the cascade row draws more Hangul ink than the regular row.

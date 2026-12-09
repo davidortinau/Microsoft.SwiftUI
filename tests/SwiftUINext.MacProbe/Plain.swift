@@ -10,6 +10,12 @@ func unavailableTabBarProbe() -> some View {
 }
 #endif
 
+func cascadeFont(_ fallback: String) -> Font {
+    let cascade = CTFontDescriptorCreateWithNameAndSize(fallback as CFString, 28)
+    let attributes = [kCTFontNameAttribute: "Neucha", kCTFontCascadeListAttribute: [cascade]] as CFDictionary
+    return Font(CTFontCreateWithFontDescriptor(CTFontDescriptorCreateWithAttributes(attributes), 28, nil))
+}
+
 func dumpAccessibility(_ value: NSObject, seen: inout Set<ObjectIdentifier>) {
     guard seen.insert(ObjectIdentifier(value)).inserted else { return }
     for attribute in ["accessibilityIdentifier", "accessibilityLabel", "accessibilityHelp", "accessibilityValue"] {
@@ -79,6 +85,12 @@ struct Sidebar: View {
 
 @main struct Plain: App {
     init() {
+        if let path = ProcessInfo.processInfo.environment["FONT_PATH"] {
+            var error: Unmanaged<CFError>?
+            guard CTFontManagerRegisterFontsForURL(URL(fileURLWithPath: path) as CFURL, .process, &error) else {
+                fatalError("Cannot register \(path): \(String(describing: error?.takeRetainedValue()))")
+            }
+        }
         let delay: Double = ProcessInfo.processInfo.environment["AILOHA_AGENT_PORT"] == nil ? 10 : 60
         if let resize = ProcessInfo.processInfo.environment["PROBE_RESIZE"] {
             let dimensions = resize.split(separator: ",").map { Double($0)! }
@@ -113,7 +125,13 @@ struct Sidebar: View {
 
     var body: some Scene {
         WindowGroup {
-            if mode == "hscroll" {
+            if mode == "font" {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("한국어 Hello").font(.custom("Neucha", fixedSize: 28))
+                    Text("한국어 Hello").font(cascadeFont("AppleSDGothicNeo-Regular"))
+                    Text("한국어 Hello").font(cascadeFont("AppleSDGothicNeo-Bold"))
+                }.padding(12).background(Color.white).foregroundStyle(Color.black)
+            } else if mode == "hscroll" {
                 ScrollView(.horizontal) {
                     HStack(spacing: 8) {
                         ForEach(0..<12) { i in
