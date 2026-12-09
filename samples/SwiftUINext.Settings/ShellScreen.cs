@@ -89,17 +89,17 @@ internal sealed class ShellScreen : Component
         SetState(() => _scenePhases.Add(phase.ToString().ToLowerInvariant()));
     }
 
-    protected override Element Body() => new Theme("native.theme")
+    protected override Element Body()
     {
-        TintLight = "#3B5BDB",
-        TintDark = "#91A7FF",
-        ColorScheme = _colorScheme,
-        Locale = NextLocalization.Culture.Name,
-        DynamicTypeSize = _typeOverride,
-        DynamicTypeChanged = size => _systemTypeSize = size,
-        WidthChanged = width => _width = Math.Round(width),
-        Children = [_signedIn ? Tabs() : SignIn()],
-    };
+        // The system size: this component reads the environment above its own .dynamicTypeSize.
+        _systemTypeSize = SampleTheme.Name(EnvironmentValue(EnvironmentValues.DynamicTypeSize));
+        var root = SampleTheme.Root("native.theme", _signedIn ? Tabs() : SignIn())
+            .Tint(SampleTheme.Tint("#3B5BDB", "#91A7FF"))
+            .PreferredColorScheme(SampleTheme.Scheme(_colorScheme))
+            .Environment(EnvironmentValues.Locale, NextLocalization.Culture.Name)
+            .OnGeometryChange(size => _width = Math.Round(size.Width));
+        return SampleTheme.Size(_typeOverride) is { } size ? root.DynamicTypeSize(size) : root;
+    }
 
     // ---- Sign-in (SignInView.cs) ----
 

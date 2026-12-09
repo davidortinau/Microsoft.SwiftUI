@@ -325,7 +325,7 @@ internal sealed class Parity38Screen : Component
 
     private Element LabelFrame()
     {
-        static Element Dot(string key) => new Circle(key) { Diameter = 8, FillLight = "#000000", FillDark = "#FFFFFF" };
+        static Element Dot(string key) => new SampleCircle(key) { Diameter = 8, FillLight = "#000000", FillDark = "#FFFFFF" };
         Element Tap(string key, Element label) => new Button(key)
         {
             Action = () => SetState(() => _last = key + " " + ++_taps),
@@ -416,7 +416,7 @@ internal sealed class Parity38Screen : Component
                 [
                     new Text("hs.t0") { Value = "to be sick or hurt, or tired" }.Font(Font.Title3),
                     new Spacer("hs.gap"),
-                    new Circle("hs.mark") { Diameter = 24, FillLight = "#000000", FillDark = "#FFFFFF" },
+                    new SampleCircle("hs.mark") { Diameter = 24, FillLight = "#000000", FillDark = "#FFFFFF" },
                 ],
             }.Frame(width: 360),
             new HStack("hs.row4")
@@ -426,7 +426,7 @@ internal sealed class Parity38Screen : Component
                 [
                     new Text("hs.t4") { Value = "to be sick or hurt, or tired" }.Font(Font.Title3),
                     new Group("hs.group") { Children = [new Spacer("hs.gap4")] },
-                    new Circle("hs.mark4") { Diameter = 24, FillLight = "#000000", FillDark = "#FFFFFF" },
+                    new SampleCircle("hs.mark4") { Diameter = 24, FillLight = "#000000", FillDark = "#FFFFFF" },
                 ],
             }.Frame(width: 360),
             new HStack("hs.row5")

@@ -136,6 +136,7 @@ public static class EnvironmentModifiers
 internal sealed record AppEnvironmentModifier(EnvironmentKey Key, object? Value) : Modifier
 {
     internal override bool IsNative => false;
+    internal override long PayloadBytes => 0;
     internal override NXTModifier ToNative(ModifierTarget target) =>
         throw new InvalidOperationException("An app environment value has no native modifier.");
 }

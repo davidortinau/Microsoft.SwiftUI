@@ -19,7 +19,7 @@ internal sealed class ParityScreen : Component
     private string _confirm;
     private string _last;
     private bool _done;
-    private WaveformBar[] _bars;
+    private double[] _bars;
 
     public ParityScreen()
     {
@@ -29,7 +29,7 @@ internal sealed class ParityScreen : Component
         _position = 0.25;
         _confirm = "";
         _last = "none";
-        _bars = [.. Enumerable.Range(0, 80).Select(i => new WaveformBar { Height = 0.15 + 0.8 * Math.Abs(Math.Sin(i * 0.37)) })];
+        _bars = [.. Enumerable.Range(0, 80).Select(i => 0.15 + 0.8 * Math.Abs(Math.Sin(i * 0.37)))];
     }
 
     private void Log(string value)
@@ -38,17 +38,14 @@ internal sealed class ParityScreen : Component
         Console.WriteLine($"NEXT_PARITY {value}");
     }
 
-    protected override Element Body() => new Theme("native.parity.theme")
-    {
-        ColorScheme = "light",
-        FontName = "Neucha",
-        BoldFontName = "Neucha",
-        HeadingFontName = "CabinSketch-Regular",
-        HeadingBoldFontName = "CabinSketch-Bold",
-        Children = [new NavigationStack("native.parity.stack") { Children = [Root()] }],
-    };
+    // The core Theme fonts (Neucha body, CabinSketch headings) left with the Theme container (G9).
+    // The sample sets only the body face; theme-font titles and controls now use the system font.
+    protected override Element Body() =>
+        SampleTheme.Root("native.parity.theme", new NavigationStack("native.parity.stack") { Children = [Root()] })
+            .Font(Font.Custom("Neucha", 17))
+            .PreferredColorScheme(ColorScheme.Light);
 
-    private Element Root() => new BottomInset("native.parity.inset")
+    private Element Root() => new SampleBottomInset("native.parity.inset")
     {
         // R8-6: one identifier for the content and the pinned bar, as the source editor ID.
         Identifier = "native.parity.screen",
@@ -198,7 +195,7 @@ internal sealed class ParityScreen : Component
                 Title = "Audio",
                 Children =
                 [
-                    new Waveform("native.parity.wave")
+                    new SampleWaveform("native.parity.wave")
                     {
                         Bars = _bars,
                         Position = _position,

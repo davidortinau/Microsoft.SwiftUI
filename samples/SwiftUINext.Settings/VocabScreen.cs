@@ -57,13 +57,13 @@ internal sealed class VocabScreen : Component
     private static SearchToken Token(string id) =>
         new() { Identifier = id, Title = id == "known" ? "Known" : "Learning", Symbol = id == "known" ? "checkmark.seal" : "book" };
 
-    protected override Element Body() => new Toast("native.vocab.toast")
+    protected override Element Body() => new SampleToast("native.vocab.toast")
     {
         Message = _toastMessage,
         Symbol = "checkmark.circle.fill",
         IsPresented = _toast,
         Duration = 3,
-        Dismissed = reason => { _toast = false; Log("toast-dismissed:" + reason); },
+        Dismissed = reason => SetState(() => { _toast = false; Log("toast-dismissed:" + reason); }),
         Children =
         [
             new NavigationStack("native.vocab.stack") { Children = [ListPage()] },
@@ -135,7 +135,7 @@ internal sealed class VocabScreen : Component
                     ],
                 },
                 new Toggle("native.vocab.wide") { Title = "Long tile text", IsOn = _wide, Changed = v => _wide = v },
-                new FitStack("native.vocab.tiles")
+                new SampleFitStack("native.vocab.tiles")
                 {
                     Spacing = 12,
                     Children = [Tile("a", _wide ? "달 (moon, the bright one in the night sky)" : "달"), Tile("b", _wide ? "딸 (daughter, the child in the family photo)" : "딸")],

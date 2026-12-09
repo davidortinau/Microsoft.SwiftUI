@@ -37,12 +37,7 @@ internal sealed class Slice2Screen : Component
         Console.WriteLine($"NEXT_SLICE2 start photoBytes={_photo.Length}");
     }
 
-    protected override Element Body() => new Theme("native.slice2.theme")
-    {
-        TintLight = "#3B5BDB",
-        TintDark = "#91A7FF",
-        ColorScheme = "system",
-        Children =
+    protected override Element Body() => SampleTheme.Root("native.slice2.theme",
         [
             new NavigationStack("native.slice2.stack")
             {
@@ -79,8 +74,8 @@ internal sealed class Slice2Screen : Component
                     },
                 ],
             },
-        ],
-    };
+        ])
+        .Tint(SampleTheme.Tint("#3B5BDB", "#91A7FF"));
 
     // The cover wraps the sheet, and the sheet wraps the form, so both can be shown from one screen.
     private Element Presenters() => new Cover("native.slice2.cover")

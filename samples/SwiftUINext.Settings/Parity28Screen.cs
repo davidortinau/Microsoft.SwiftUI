@@ -39,12 +39,7 @@ internal sealed class Parity28Screen : Component
         SetState(() => _last = name);
     }
 
-    private Element ToolbarPage() => new Theme("native.p28.theme")
-    {
-        ColorScheme = "dark",
-        TintLight = "#FF0000",
-        TintDark = "#FF0000",
-        Children =
+    private Element ToolbarPage() => SampleTheme.Root("native.p28.theme",
         [
             new NavigationStack("native.p28.bar.stack")
             {
@@ -86,8 +81,9 @@ internal sealed class Parity28Screen : Component
                     },
                 ],
             },
-        ],
-    };
+        ])
+        .Tint(Color.FromHex("#FF0000"))
+        .PreferredColorScheme(ColorScheme.Dark);
 
     private Element Ids() => new VStack("native.p28.root")
     {

@@ -71,6 +71,7 @@ public sealed class ComponentHost : Element
         if (!Wrapped)
             return Component.Root;
         var group = NXTFactory.Group(Key);
+        NextDiagnostics.CountStructure(1);
         group.SetChildren([Component.Root]);
         return group;
     }
@@ -201,6 +202,7 @@ public abstract class Component
 
     private void OnEnvironmentReport(string report)
     {
+        NextDiagnostics.CountEnvironmentReport(report);
         _nativeEnvironment = EnvironmentChain.ParseReport(report);
         if (ReadValuesChanged())
             Render("environment");
@@ -300,27 +302,27 @@ public abstract class Component
         mounted.Children = element.ChildElements.Select(child => Mount(child, log, inner)).ToList();
         if (mounted.Children.Count > 0)
         {
-            NextDiagnostics.CountStructure();
+            NextDiagnostics.CountStructure(mounted.Children.Count);
             if (!element.SetChildren(node, mounted.Children.Select(child => child.Node).ToArray()))
                 throw new InvalidOperationException($"Could not set the children of {element.Key}.");
         }
         if (element.DestinationElement is { } destination)
         {
             mounted.Destination = Mount(destination, log, inner);
-            NextDiagnostics.CountStructure();
+            NextDiagnostics.CountStructure(1);
             element.SetDestination(node, mounted.Destination.Node);
         }
         if (element.LabelElements is { Length: > 0 } label)
         {
             // ReuseKeyed rejects duplicate keys before SwiftUI ForEach gets them, as on a patch.
             mounted.Label = ReuseKeyed(element, [], label, log, inner);
-            NextDiagnostics.CountStructure();
+            NextDiagnostics.CountStructure(mounted.Label.Count);
             element.SetLabel(node, mounted.Label.Select(view => view.Node).ToArray());
         }
         if (element.PathElements is { } path)
         {
             mounted.Path = path.Select(page => Mount(page, log, inner)).ToList();
-            NextDiagnostics.CountStructure();
+            NextDiagnostics.CountStructure(mounted.Path.Count);
             if (!element.SetPath(node, mounted.Path.Select(page => page.Node).ToArray()))
                 throw new InvalidOperationException($"Could not set the path of {element.Key}.");
         }
@@ -344,8 +346,13 @@ public abstract class Component
                 : Native(modifiers).SequenceEqual(Native(previous.Modifiers))))
             return;
         var native = modifiers.Select((modifier, index) => (modifier, index)).Where(pair => pair.modifier.IsNative)
-            .Select(pair => pair.modifier.ToNative(new ModifierTarget(mounted, pair.index,
-                mounted.Slots.TryGetValue(pair.index, out var slot) ? slot.Select(child => child.Node).ToArray() : []))).ToArray();
+            .Select(pair =>
+            {
+                NXTNode[] slot = mounted.Slots.TryGetValue(pair.index, out var nodes) ? nodes.Select(child => child.Node).ToArray() : [];
+                var made = pair.modifier.ToNative(new ModifierTarget(mounted, pair.index, slot));
+                NextDiagnostics.CountModifierCall(pair.modifier, slot.Length);
+                return made;
+            }).ToArray();
         NextDiagnostics.CountModifiers(native.Length);
         if (!element.SetModifiers(mounted.Node, native))
         {
@@ -400,7 +407,7 @@ public abstract class Component
         {
             // One native assignment applies all inserts, deletes, and moves. Kept children are the same
             // native objects, and SwiftUI's ForEach(id: \.key) keeps their view identity.
-            NextDiagnostics.CountStructure();
+            NextDiagnostics.CountStructure(next.Count);
             if (!element.SetChildren(mounted.Node, next.Select(child => child.Node).ToArray()))
                 throw new InvalidOperationException($"Could not set the children of {element.Key}.");
             log.Restructured.Add(element.Key);
@@ -414,7 +421,7 @@ public abstract class Component
         if (!ReferenceEquals(destination?.Node, mounted.Destination?.Node)
             || element.GetDestinationHandle(mounted.Node) != (destination?.Node.Handle ?? IntPtr.Zero))
         {
-            NextDiagnostics.CountStructure();
+            NextDiagnostics.CountStructure(1);
             element.SetDestination(mounted.Node, destination?.Node);
             log.Restructured.Add(element.Key + ".destination");
         }
@@ -425,7 +432,7 @@ public abstract class Component
             var views = ReuseKeyed(element, mounted.Label, label, log, inner);
             if (!views.Select(view => view.Node).SequenceEqual(mounted.Label.Select(view => view.Node)))
             {
-                NextDiagnostics.CountStructure();
+                NextDiagnostics.CountStructure(views.Count);
                 element.SetLabel(mounted.Node, views.Select(view => view.Node).ToArray());
                 log.Restructured.Add(element.Key + ".label");
             }
@@ -437,7 +444,7 @@ public abstract class Component
             var pages = ReuseKeyed(element, mounted.Path, path, log, inner);
             // Sent on every render: the native stack pops before C# decides, so a rejected Back
             // (the same path) must put the page back. The native side skips an unchanged path.
-            NextDiagnostics.CountStructure();
+            NextDiagnostics.CountStructure(pages.Count);
             if (!element.SetPath(mounted.Node, pages.Select(page => page.Node).ToArray()))
                 throw new InvalidOperationException($"Could not set the path of {element.Key}.");
             if (!pages.Select(page => page.Node).SequenceEqual(mounted.Path.Select(page => page.Node)))

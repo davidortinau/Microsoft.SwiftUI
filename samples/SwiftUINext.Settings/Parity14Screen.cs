@@ -55,7 +55,7 @@ internal sealed class Parity14Screen : Component
         });
     }
 
-    protected override Element Body() => new BlockingOverlay("native.p14.overlay")
+    protected override Element Body() => new SampleBlockingOverlay("native.p14.overlay")
     {
         IsPresented = _checking,
         Status = "Checking for a free slot…",

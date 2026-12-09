@@ -82,9 +82,13 @@ public sealed record MapPin
     {
         var native = NXTMapFactory.MapPin();
         native.Identifier = Identifier;
+        NextDiagnostics.CountRecordField(Identifier);
         native.Title = Title;
+        NextDiagnostics.CountRecordField(Title);
         native.Latitude = Latitude;
+        NextDiagnostics.CountRecordField(Latitude);
         native.Longitude = Longitude;
+        NextDiagnostics.CountRecordField(Longitude);
         return native;
     }
 }
@@ -115,9 +119,13 @@ public sealed record MapCamera
     {
         var native = NXTMapFactory.MapCamera();
         native.CenterCoordinate = CenterCoordinate;
+        NextDiagnostics.CountRecordStruct(CenterCoordinate);
         native.Distance = Distance;
+        NextDiagnostics.CountRecordField(Distance);
         native.Heading = Heading;
+        NextDiagnostics.CountRecordField(Heading);
         native.Pitch = Pitch;
+        NextDiagnostics.CountRecordField(Pitch);
         return native;
     }
 
@@ -166,10 +174,15 @@ public sealed record MapCameraUpdateContext
         var native = NXTMapFactory.MapCameraUpdateContext();
         native.Camera = Camera.ToNative();
         native.Region = Region;
+        NextDiagnostics.CountRecordStruct(Region);
         native.Rect = Rect;
+        NextDiagnostics.CountRecordStruct(Rect);
         native.Reason = Reason;
+        NextDiagnostics.CountRecordField(Reason);
         native.Width = Width;
+        NextDiagnostics.CountRecordField(Width);
         native.Height = Height;
+        NextDiagnostics.CountRecordField(Height);
         return native;
     }
 

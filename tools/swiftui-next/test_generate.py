@@ -261,6 +261,39 @@ class GeneratorTests(unittest.TestCase):
         schema["views"][0]["properties"] = [{"name": "rect", "type": "MKMapRect", "default": None}]
         self.assertNotEqual(self.run_generator(schema).returncode, 0)
 
+    def test_record_fields_count_structs_by_size_and_nested_records_once(self):
+        schema = {"version": 1, "records": [
+            {"name": "Cam", "properties": [
+                {"name": "center", "type": "CLLocationCoordinate2D", "default": None},
+                {"name": "title", "type": "string", "default": ""}]},
+            {"name": "Context", "properties": [
+                {"name": "camera", "type": "Cam", "default": None},
+                {"name": "region", "type": "MKCoordinateRegion", "default": None},
+                {"name": "rect", "type": "MKMapRect", "default": None}]}],
+            "views": [{"name": "Globe3", "events": [{"name": "changed", "type": "Context"}], "body": "EmptyView()"}]}
+        result = self.run_generator(schema)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        elements = (self.root / "src/Microsoft.SwiftUI.Next/Elements.g.cs").read_text()
+
+        def to_native_body(record):
+            start = elements.index(f"internal NXT{record} ToNative()")
+            return [line.strip() for line in elements[start:elements.index("return native;", start)].splitlines()]
+
+        # G2: a struct field is counted by its unmanaged size, directly after its setter.
+        context = to_native_body("Context")
+        for field in ("Region", "Rect"):
+            setter = context.index(f"native.{field} = {field};")
+            self.assertEqual(context[setter + 1], f"NextDiagnostics.CountRecordStruct({field});")
+        cam = to_native_body("Cam")
+        setter = cam.index("native.Center = Center;")
+        self.assertEqual(cam[setter + 1], "NextDiagnostics.CountRecordStruct(Center);")
+        setter = cam.index("native.Title = Title;")
+        self.assertEqual(cam[setter + 1], "NextDiagnostics.CountRecordField(Title);")
+        # A nested record is counted by its own ToNative, so the container does not count it again.
+        self.assertIn("native.Camera = Camera.ToNative();", context)
+        self.assertFalse([line for line in context if "Count" in line and "Camera" in line])
+        self.assertEqual(sum("Count" in line for line in context), 2)
+
     def test_module_enums_and_event_records_reach_csharp_as_public_types(self):
         core = {"version": 1, "enums": [{"name": "Edge", "doc": "Edge.", "swiftType": "Edge.Set",
                                           "cases": [{"name": "top", "swift": ".top"}]}],
@@ -452,6 +485,29 @@ class GeneratorTests(unittest.TestCase):
                                     capture_output=True, text=True)
             self.assertEqual(parsed.returncode, 0, parsed.stderr)
 
+    def test_enum_action_values_cross_as_case_names(self):
+        enums = [{"name": "AccessibilityAdjustmentDirection", "swiftType": "AccessibilityAdjustmentDirection", "doc": "Direction.",
+                  "cases": [{"name": "increment", "swift": ".increment"}, {"name": "decrement", "swift": ".decrement"}]}]
+        modifiers = [{"name": "accessibilityAdjustableAction", "swift": "accessibilityAdjustableAction(_:)", "doc": "Adjusts.",
+                      "arguments": [{"name": "action", "type": "action(AccessibilityAdjustmentDirection)"}],
+                      "body": "content.accessibilityAdjustableAction { action(nextEnumNameAccessibilityAdjustmentDirection($0)) }"}]
+        result = self.run_generator(self.modifier_schema(modifiers, enums))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        swift = (self.root / "native/MicrosoftSwiftUINext/Sources/MicrosoftSwiftUINext/Views.g.swift").read_text(encoding="utf-8")
+        binding = (self.root / "src/Microsoft.SwiftUI.Next/Native/ApiDefinition.g.cs").read_text(encoding="utf-8")
+        csharp = (self.root / "src/Microsoft.SwiftUI.Next/Modifiers.g.cs").read_text(encoding="utf-8")
+        self.assertIn("init(action: @escaping (String) -> Void) {", swift)
+        self.assertIn("func nextEnumNameAccessibilityAdjustmentDirection(_ value: AccessibilityAdjustmentDirection) -> String {", swift)
+        self.assertIn('    if value == .decrement { return "decrement" }', swift)
+        self.assertIn("NXTModifier ModAccessibilityAdjustableAction(Action<string> action);", binding)
+        self.assertIn("System.Action<global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection> action)", csharp)
+        self.assertIn('"decrement" => global::Microsoft.SwiftUI.Next.Elements.AccessibilityAdjustmentDirection.Decrement,', csharp)
+        self.assertIn("target.Action<AccessibilityAdjustableActionModifier, string>(modifier => value => "
+                      "{ if (NextEnumSpecs.ParseAccessibilityAdjustmentDirection(value) is { } parsed) modifier.Action(parsed); "
+                      "else System.Console.WriteLine(", csharp)
+        unknown = dict(modifiers[0], arguments=[{"name": "action", "type": "action(Missing)"}])
+        self.assertNotEqual(self.run_generator(self.modifier_schema([unknown], enums)).returncode, 0)
+
     def test_internal_modifiers_have_no_public_method_and_use_callbacks(self):
         modifiers = [{"name": "reader", "swift": "(adapter)", "doc": "Reads.", "internal": True,
                       "arguments": [{"name": "action", "type": "action(string)"}],
@@ -464,6 +520,76 @@ class GeneratorTests(unittest.TestCase):
         self.assertNotIn("public static T Reader<T>(", csharp)
         bad = dict(modifiers[0], internal="yes")
         self.assertNotEqual(self.run_generator(self.modifier_schema([bad])).returncode, 0)
+
+    @unittest.skipUnless(shutil.which("dotnet"), "requires the .NET SDK")
+    def test_unknown_adjustable_action_name_is_diagnosed_and_dropped(self):
+        enums = [{"name": "AccessibilityAdjustmentDirection", "swiftType": "AccessibilityAdjustmentDirection", "doc": "Direction.",
+                  "cases": [{"name": "increment", "swift": ".increment"}, {"name": "decrement", "swift": ".decrement"}]}]
+        modifiers = [{"name": "accessibilityAdjustableAction", "swift": "accessibilityAdjustableAction(_:)", "doc": "Adjusts.",
+                      "arguments": [{"name": "action", "type": "action(AccessibilityAdjustmentDirection)"}],
+                      "body": "content.accessibilityAdjustableAction { action(nextEnumNameAccessibilityAdjustmentDirection($0)) }"}]
+        result = self.run_generator(self.modifier_schema(modifiers, enums))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        project = self.root / "probe"
+        project.mkdir()
+        (project / "Probe.csproj").write_text(
+            '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
+            '<TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings>'
+            '<Nullable>enable</Nullable></PropertyGroup><ItemGroup>'
+            '<Compile Include="../src/Microsoft.SwiftUI.Next/Modifiers.g.cs" />'
+            '</ItemGroup></Project>', encoding="utf-8")
+        # Execute the generated adapter and parser unchanged with a captured native callback.
+        (project / "Program.cs").write_text("""
+using Microsoft.SwiftUI.Next.Elements;
+var modifier = new AccessibilityAdjustableActionModifier(value => Console.WriteLine($"ACTION:{value}"));
+modifier.ToNative(new ModifierTarget(modifier));
+var action = Microsoft.SwiftUI.Next.Native.NXTFactory.Action!;
+action("increment");
+action("decrement");
+action("futureDirection");
+
+namespace Microsoft.SwiftUI.Next.Elements
+{
+    public abstract record Modifier
+    {
+        internal abstract Microsoft.SwiftUI.Next.Native.NXTModifier ToNative(ModifierTarget target);
+        internal abstract long PayloadBytes { get; }
+    }
+    internal readonly record struct ModifierTarget(Modifier Modifier)
+    {
+        internal Action<TValue> Action<T, TValue>(Func<T, Action<TValue>> select) where T : Modifier =>
+            select((T)Modifier);
+    }
+    public class Element
+    {
+        internal Element WithModifier(Modifier modifier) => this;
+    }
+}
+namespace Microsoft.SwiftUI.Next.Native
+{
+    public class NXTModifier { }
+    internal static class NXTFactory
+    {
+        internal static Action<string>? Action;
+        internal static NXTModifier ModAccessibilityAdjustableAction(Action<string> action)
+        {
+            Action = action;
+            return new();
+        }
+    }
+}
+""", encoding="utf-8")
+        run = subprocess.run(["dotnet", "run", "--project", str(project), "-v", "q"],
+                             capture_output=True, text=True, check=False)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual([line for line in run.stdout.splitlines() if line.startswith("ACTION:")],
+                         ["ACTION:Increment", "ACTION:Decrement"])
+        diagnostics = [line for line in run.stdout.splitlines() if line.startswith("NEXT_PROPERTY_ERROR ")]
+        self.assertEqual(diagnostics, [
+            "NEXT_PROPERTY_ERROR key=(none) property=AccessibilityAdjustmentDirection "
+            "value=futureDirection error=Unknown fix=Use one of: increment, decrement. "
+            "The native view uses no action.",
+        ], run.stdout)
 
     def test_content_arguments_are_last_and_get_a_content_only_overload(self):
         enums = [{"name": "HorizontalEdge", "swiftType": "HorizontalEdge", "doc": "Edge.",

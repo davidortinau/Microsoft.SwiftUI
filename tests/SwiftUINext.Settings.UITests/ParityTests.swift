@@ -112,6 +112,9 @@ final class ParityTests: XCTestCase {
         XCTAssertTrue(waitFor { (wave.value as? String).map { $0.hasPrefix("8") } ?? false }, "\(wave.value ?? "")")
         shot("parity-waveform")
         XCTAssertTrue(lastLog(app).contains("seek:0.8"), status(app))
+        // The adjustable action (VoiceOver swipe up/down) is not checked here: iOS XCUIElement
+        // has no increment()/decrement(), and adjust(toNormalizedSliderPosition:) accepts only
+        // slider elements. XCUITest reports this element as Other.
     }
 
     func test4FlowAndCenteredRow() {

@@ -55,12 +55,6 @@ public final class NXTSearchToken: NSObject {
     @objc public var symbol: String = ""
 }
 
-@objc(NXTWaveformBar)
-@Observable
-public final class NXTWaveformBar: NSObject {
-    @objc public var height: Double = 0.0
-}
-
 @objc(NXTText)
 @Observable
 public final class NXTText: NXTNode, NextCommonModel, NXTModifiable {
@@ -2127,141 +2121,6 @@ private struct NXTSplitViewView: View {
     }
 }
 
-@objc(NXTTheme)
-@Observable
-public final class NXTTheme: NXTNode, NextCommonModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var tintLight: String = ""
-    @objc public var tintDark: String = ""
-    @objc public var foregroundLight: String = ""
-    @objc public var foregroundDark: String = ""
-    @objc public var backgroundLight: String = ""
-    @objc public var backgroundDark: String = ""
-    @objc public var colorScheme: String = "system"
-    @objc public var locale: String = ""
-    @objc public var dynamicTypeSize: String = ""
-    @objc public var palette: String = ""
-    @objc public var fontName: String = ""
-    @objc public var boldFontName: String = ""
-    @objc public var headingFontName: String = ""
-    @objc public var headingBoldFontName: String = ""
-    @objc public var fontScale: Double = 1.0
-    @objc public var bodySize: Double = 17.0
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored public var dynamicTypeChanged: ((String) -> Void)?
-    @objc(setDynamicTypeChanged:)
-    public func setDynamicTypeChanged(_ handler: @escaping (String) -> Void) {
-        self.dynamicTypeChanged = handler
-    }
-    @ObservationIgnored public var widthChanged: ((Double) -> Void)?
-    @objc(setWidthChanged:)
-    public func setWidthChanged(_ handler: @escaping (Double) -> Void) {
-        self.widthChanged = handler
-    }
-    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-    public private(set) var children: [NXTNode] = []
-
-    @objc(addChild:)
-    public func addChild(_ child: NXTNode) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: addChild must run on the main thread")
-            return false
-        }
-        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
-            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
-            return false
-        }
-        children.append(child)
-        return true
-    }
-
-    @objc(setChildren:)
-    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: setChildren must run on the main thread")
-            return false
-        }
-        guard !newChildren.contains(where: { $0 === self }),
-              Set(newChildren.map(\.key)).count == newChildren.count else {
-            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
-            return false
-        }
-        children = newChildren
-        return true
-    }
-
-    @objc(clearChildren)
-    public func clearChildren() -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: clearChildren must run on the main thread")
-            return false
-        }
-        children.removeAll()
-        return true
-    }
-}
-
-private struct NXTThemeView: View {
-    let model: NXTTheme
-    // The system values below this view, before the theme's own overrides.
-    @Environment(\.colorScheme) private var systemScheme
-    @Environment(\.dynamicTypeSize) private var systemDynamicType
-    private var scheme: ColorScheme {
-        switch model.colorScheme {
-        case "light": return .light
-        case "dark": return .dark
-        default: return systemScheme
-        }
-    }
-    private var preferredScheme: ColorScheme? {
-        model.colorScheme == "light" ? .light : model.colorScheme == "dark" ? .dark : nil
-    }
-    private var ownPalette: NextPalette { NextPalette(model.palette) }
-    private var typography: NextTypography {
-        NextTypography(regular: model.fontName, bold: model.boldFontName, heading: model.headingFontName,
-                       headingBold: model.headingBoldFontName, scale: model.fontScale, bodySize: model.bodySize)
-    }
-    private var dynamicType: DynamicTypeSize { nextDynamicTypeSize(model.dynamicTypeSize) ?? systemDynamicType }
-    var body: some View {
-        let _ = nextCountBody(model.key)
-        VStack(spacing: 0) {
-            ForEach(model.children, id: \.key) { child in
-                nextRender(child)
-            }
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .font(typography.isSet ? typography.font(size: 0, dynamicType: dynamicType) : nil)
-        .environment(\.nextPalette, ownPalette)
-        .environment(\.nextTypography, typography)
-        .nextForeground(ownPalette.color(model.foregroundLight, model.foregroundDark, scheme))
-        .tint(ownPalette.color(model.tintLight, model.tintDark, scheme))
-        .nextBackground(ownPalette.color(model.backgroundLight, model.backgroundDark, scheme))
-        .preferredColorScheme(preferredScheme)
-        .environment(\.locale, model.locale.isEmpty ? Locale.current : Locale(identifier: model.locale))
-        .dynamicTypeSize(dynamicType)
-        .onGeometryChange(for: Double.self) { $0.size.width } action: { model.widthChanged?($0) }
-        .onChange(of: systemDynamicType, initial: true) { _, size in
-            model.dynamicTypeChanged?(nextDynamicTypeName(size))
-        }
-    }
-}
-
 @objc(NXTGauge)
 @Observable
 public final class NXTGauge: NXTNode, NextCommonModel, NXTModifiable {
@@ -2822,93 +2681,6 @@ private struct NXTToolbarView: View {
         // R8-11: an overlay is a descendant of the content, so its toolbar items follow the content's items.
         .nextIf(!model.itemsFollowContent) { $0.toolbar { bar } }
         .nextIf(model.itemsFollowContent) { $0.overlay { Color.clear.allowsHitTesting(false).toolbar { bar } } }
-    }
-}
-
-@objc(NXTCircle)
-@Observable
-public final class NXTCircle: NXTNode, NextCommonModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var diameter: Double = 24.0
-    @objc public var fillLight: String = ""
-    @objc public var fillDark: String = ""
-    @objc public var borderLight: String = ""
-    @objc public var borderDark: String = ""
-    @objc public var borderWidth: Double = 0.0
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-    public private(set) var children: [NXTNode] = []
-
-    @objc(addChild:)
-    public func addChild(_ child: NXTNode) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: addChild must run on the main thread")
-            return false
-        }
-        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
-            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
-            return false
-        }
-        children.append(child)
-        return true
-    }
-
-    @objc(setChildren:)
-    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: setChildren must run on the main thread")
-            return false
-        }
-        guard !newChildren.contains(where: { $0 === self }),
-              Set(newChildren.map(\.key)).count == newChildren.count else {
-            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
-            return false
-        }
-        children = newChildren
-        return true
-    }
-
-    @objc(clearChildren)
-    public func clearChildren() -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: clearChildren must run on the main thread")
-            return false
-        }
-        children.removeAll()
-        return true
-    }
-}
-
-private struct NXTCircleView: View {
-    let model: NXTCircle
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.nextPalette) private var palette
-    var body: some View {
-        let _ = nextCountBody(model.key)
-        ZStack {
-            ForEach(model.children, id: \.key) { child in nextRender(child) }
-        }
-        .frame(width: model.diameter, height: model.diameter)
-        .background(Circle().fill(palette.color(model.fillLight, model.fillDark, scheme) ?? .clear))
-        .overlay(Circle().strokeBorder(palette.color(model.borderLight, model.borderDark, scheme) ?? .clear, lineWidth: max(0, model.borderWidth)))
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier(model.key)
     }
 }
 
@@ -3869,522 +3641,6 @@ private struct NXTHScrollView: View {
     }
 }
 
-@objc(NXTFitStack)
-@Observable
-public final class NXTFitStack: NXTNode, NextCommonModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var spacing: Double = 8.0
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-    public private(set) var children: [NXTNode] = []
-
-    @objc(addChild:)
-    public func addChild(_ child: NXTNode) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: addChild must run on the main thread")
-            return false
-        }
-        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
-            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
-            return false
-        }
-        children.append(child)
-        return true
-    }
-
-    @objc(setChildren:)
-    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: setChildren must run on the main thread")
-            return false
-        }
-        guard !newChildren.contains(where: { $0 === self }),
-              Set(newChildren.map(\.key)).count == newChildren.count else {
-            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
-            return false
-        }
-        children = newChildren
-        return true
-    }
-
-    @objc(clearChildren)
-    public func clearChildren() -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: clearChildren must run on the main thread")
-            return false
-        }
-        children.removeAll()
-        return true
-    }
-}
-
-private struct NXTFitStackView: View {
-    let model: NXTFitStack
-    var body: some View {
-        let _ = nextCountBody(model.key)
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .top, spacing: model.spacing) {
-                ForEach(model.children, id: \.key) { child in nextRender(child) }
-            }
-            VStack(alignment: .leading, spacing: model.spacing) {
-                ForEach(model.children, id: \.key) { child in nextRender(child) }
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier(model.key)
-    }
-}
-
-@objc(NXTToast)
-@Observable
-public final class NXTToast: NXTNode, NextCommonModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var message: String = ""
-    @objc public var symbol: String = ""
-    @objc public var isPresented: Bool = false
-    @objc public var duration: Double = 3.0
-    @objc public var edge: String = "bottom"
-    @objc public var backgroundLight: String = "#323232"
-    @objc public var backgroundDark: String = "#E6E6E6"
-    @objc public var foregroundLight: String = "#FFFFFF"
-    @objc public var foregroundDark: String = "#000000"
-    @objc public var kindLabel: String = ""
-    @objc public var closeLabel: String = ""
-    @objc public var closeIdentifier: String = ""
-    @objc public var identifier: String = ""
-    @objc public var cornerRadius: Double = -1.0
-    @objc public var placement: String = "overlay"
-    @objc public var horizontalPadding: Double = 16.0
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored public var dismissed: ((String) -> Void)?
-    @objc(setDismissed:)
-    public func setDismissed(_ handler: @escaping (String) -> Void) {
-        self.dismissed = handler
-    }
-    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-    public private(set) var children: [NXTNode] = []
-
-    @objc(addChild:)
-    public func addChild(_ child: NXTNode) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: addChild must run on the main thread")
-            return false
-        }
-        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
-            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
-            return false
-        }
-        children.append(child)
-        return true
-    }
-
-    @objc(setChildren:)
-    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: setChildren must run on the main thread")
-            return false
-        }
-        guard !newChildren.contains(where: { $0 === self }),
-              Set(newChildren.map(\.key)).count == newChildren.count else {
-            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
-            return false
-        }
-        children = newChildren
-        return true
-    }
-
-    @objc(clearChildren)
-    public func clearChildren() -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: clearChildren must run on the main thread")
-            return false
-        }
-        children.removeAll()
-        return true
-    }
-}
-
-private struct NXTToastView: View {
-    let model: NXTToast
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.nextPalette) private var palette
-    private var edge: VerticalEdge { model.edge == "top" ? .top : .bottom }
-    @ViewBuilder private var banner: some View {
-        if model.isPresented {
-            NextToastBanner(message: model.message, symbol: model.symbol, kindLabel: model.kindLabel,
-                            closeLabel: model.closeLabel,
-                            closeIdentifier: model.closeIdentifier.isEmpty ? model.key + ".dismiss" : model.closeIdentifier,
-                            cornerRadius: model.cornerRadius, horizontalPadding: model.horizontalPadding,
-                            background: palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .black,
-                            foreground: palette.color(model.foregroundLight, model.foregroundDark, scheme) ?? .white) {
-                model.isPresented = false
-                model.dismissed?("tap")
-            }
-            .accessibilityIdentifier(model.identifier.isEmpty ? model.key + ".toast" : model.identifier)
-            .transition(.move(edge: model.edge == "top" ? .top : .bottom).combined(with: .opacity))
-            .task(id: model.message) {
-                let spoken = model.kindLabel.isEmpty ? model.message : model.kindLabel + ": " + model.message
-                AccessibilityNotification.Announcement(spoken).post()
-                guard model.duration > 0 else { return }
-                try? await Task.sleep(for: .seconds(model.duration))
-                guard !Task.isCancelled, model.isPresented else { return }
-                model.isPresented = false
-                model.dismissed?("timeout")
-            }
-        }
-    }
-    var body: some View {
-        let _ = nextCountBody(model.key)
-        ZStack {
-            ForEach(model.children, id: \.key) { child in nextRender(child) }
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        // No identifier here: SwiftUI gives a container identifier to the wrapped page and replaces its own (R8-6).
-        // The banner has the identifier `<key>.toast`.
-        // "inset" places the toast in the safe area, so it moves the content and does not cover it.
-        .nextIf(model.placement == "inset") { $0.safeAreaInset(edge: edge, spacing: 0) { banner } }
-        .nextIf(model.placement != "inset") { $0.overlay(alignment: model.edge == "top" ? .top : .bottom) { banner } }
-        .animation(.easeInOut(duration: 0.25), value: model.isPresented)
-    }
-}
-
-@objc(NXTBlockingOverlay)
-@Observable
-public final class NXTBlockingOverlay: NXTNode, NextCommonModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var isPresented: Bool = false
-    @objc public var status: String = ""
-    @objc public var cancelTitle: String = ""
-    @objc public var cancelIdentifier: String = ""
-    @objc public var scrimOpacity: Double = 0.6
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored public var cancelled: ((String) -> Void)?
-    @objc(setCancelled:)
-    public func setCancelled(_ handler: @escaping (String) -> Void) {
-        self.cancelled = handler
-    }
-    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-    public private(set) var children: [NXTNode] = []
-
-    @objc(addChild:)
-    public func addChild(_ child: NXTNode) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: addChild must run on the main thread")
-            return false
-        }
-        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
-            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
-            return false
-        }
-        children.append(child)
-        return true
-    }
-
-    @objc(setChildren:)
-    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: setChildren must run on the main thread")
-            return false
-        }
-        guard !newChildren.contains(where: { $0 === self }),
-              Set(newChildren.map(\.key)).count == newChildren.count else {
-            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
-            return false
-        }
-        children = newChildren
-        return true
-    }
-
-    @objc(clearChildren)
-    public func clearChildren() -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: clearChildren must run on the main thread")
-            return false
-        }
-        children.removeAll()
-        return true
-    }
-}
-
-private struct NXTBlockingOverlayView: View {
-    let model: NXTBlockingOverlay
-    // The content stays in place but takes no touches and is hidden from VoiceOver while the
-    // overlay shows (allowsHitTesting). A tap on a visible scrim does nothing: only C# (or the Cancel button) ends the wait. The scrim adds no tap layer (.35), so with ScrimOpacity 0 a tap goes through to views outside this overlay, as for any clear SwiftUI view.
-    @ViewBuilder private var card: some View {
-        if model.isPresented {
-            ZStack {
-                Color.black.opacity(min(max(model.scrimOpacity, 0), 1))
-                    .ignoresSafeArea()
-                    .accessibilityHidden(true)
-                VStack(spacing: 12) {
-                    ProgressView()
-                        .progressViewStyle(.circular)
-                        .tint(.white)
-                        .accessibilityLabel(model.status)
-                        .accessibilityIdentifier(model.key + ".spinner")
-                    if !model.status.isEmpty {
-                        Text(model.status)
-                            .foregroundStyle(.white)
-                            .multilineTextAlignment(.center)
-                            .accessibilityIdentifier(model.key + ".status")
-                    }
-                    if !model.cancelTitle.isEmpty {
-                        Button(model.cancelTitle) { model.cancelled?("cancel") }
-                            .buttonStyle(.bordered)
-                            .tint(.white)
-                            .accessibilityIdentifier(model.cancelIdentifier.isEmpty ? model.key + ".cancel" : model.cancelIdentifier)
-                    }
-                }
-                .padding(24)
-                .accessibilityElement(children: .contain)
-                .accessibilityAddTraits(.isModal)
-                .accessibilityIdentifier(model.key)
-            }
-            .transition(.opacity)
-        }
-    }
-    var body: some View {
-        let _ = nextCountBody(model.key)
-        ZStack {
-            ZStack {
-                ForEach(model.children, id: \.key) { child in nextRender(child) }
-            }
-            .allowsHitTesting(!model.isPresented)
-            .accessibilityHidden(model.isPresented)
-            card
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .animation(.easeInOut(duration: 0.2), value: model.isPresented)
-    }
-}
-
-@objc(NXTBottomInset)
-@Observable
-public final class NXTBottomInset: NXTNode, NextCommonModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var spacing: Double = 0.0
-    @objc public var backgroundLight: String = ""
-    @objc public var backgroundDark: String = ""
-    @objc public var identifier: String = ""
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-    public private(set) var children: [NXTNode] = []
-
-    @objc(addChild:)
-    public func addChild(_ child: NXTNode) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: addChild must run on the main thread")
-            return false
-        }
-        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
-            NSLog("SwiftUI Next: invalid or duplicate child key %@", child.key)
-            return false
-        }
-        children.append(child)
-        return true
-    }
-
-    @objc(setChildren:)
-    public func setChildren(_ newChildren: [NXTNode]) -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: setChildren must run on the main thread")
-            return false
-        }
-        guard !newChildren.contains(where: { $0 === self }),
-              Set(newChildren.map(\.key)).count == newChildren.count else {
-            NSLog("SwiftUI Next: invalid or duplicate child keys in %@", key)
-            return false
-        }
-        children = newChildren
-        return true
-    }
-
-    @objc(clearChildren)
-    public func clearChildren() -> Bool {
-        guard Thread.isMainThread else {
-            NSLog("SwiftUI Next: clearChildren must run on the main thread")
-            return false
-        }
-        children.removeAll()
-        return true
-    }
-}
-
-private struct NXTBottomInsetView: View {
-    let model: NXTBottomInset
-    @Environment(\.nextPalette) private var palette
-    @Environment(\.colorScheme) private var scheme
-    // The first child is the content; the other children are pinned above the bottom safe area.
-    var body: some View {
-        let _ = nextCountBody(model.key)
-        Group {
-            if let root = model.children.first {
-                nextRender(root)
-            } else {
-                Color.clear
-            }
-        }
-        .safeAreaInset(edge: .bottom, spacing: model.spacing) {
-            VStack(spacing: 0) {
-                ForEach(model.children.dropFirst(), id: \.key) { child in nextRender(child) }
-            }
-            .frame(maxWidth: .infinity)
-            .background(palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .clear)
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier(model.key)
-        }
-        .nextIf(!model.identifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.identifier) }
-    }
-}
-
-@objc(NXTWaveform)
-@Observable
-public final class NXTWaveform: NXTNode, NextCommonModel, NXTModifiable {
-    @objc public var modifiers: [NXTModifier] = []
-    @objc public var bars: [NXTWaveformBar] = []
-    @objc public var position: Double = 0.0
-    @objc public var playedLight: String = ""
-    @objc public var playedDark: String = ""
-    @objc public var unplayedLight: String = ""
-    @objc public var unplayedDark: String = ""
-    @objc public var height: Double = 60.0
-    @objc public var spacing: Double = 2.0
-    @objc public var barRadius: Double = 1.0
-    @objc public var minimumBar: Double = 0.04
-    @objc public var step: Double = 0.1
-    @objc public var label: String = ""
-    @objc public var valueText: String = ""
-    @objc public var accessibilityText: String = ""
-    @objc public var accessibilitySelected: Bool = false
-    @objc public var accessibilityHidden: Bool = false
-    @objc public var speechLanguage: String = ""
-    @objc public var announcement: String = ""
-    @objc public var announcementRequest: Double = 0.0
-    @objc public var systemFont: Bool = false
-    @objc public var layoutPriority: Double = 0.0
-    @objc public var fixedWidth: Bool = false
-    @objc public var rowBackgroundHidden: Bool = false
-    @objc public var doubleTapEnabled: Bool = false
-    @objc public var doubleTapActionName: String = ""
-    @objc public var hiddenInCompactWidth: Bool = false
-    @ObservationIgnored public var seeked: ((Double) -> Void)?
-    @objc(setSeeked:)
-    public func setSeeked(_ handler: @escaping (Double) -> Void) {
-        self.seeked = handler
-    }
-    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
-    @objc(setDoubleTapped:)
-    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
-        self.doubleTapped = handler
-    }
-}
-
-private struct NXTWaveformView: View {
-    let model: NXTWaveform
-    @Environment(\.nextPalette) private var palette
-    @Environment(\.colorScheme) private var scheme
-    @State private var width = 0.0
-    // A bar is played when its start is at or before the position (source NativeShadowingWaveform.IsPlayed).
-    private func played(_ index: Int) -> Bool { Double(index) / Double(max(model.bars.count, 1)) <= model.position }
-    private func seek(_ fraction: Double) {
-        let value = min(max(fraction, 0), 1)
-        model.position = value
-        model.seeked?(value)
-    }
-    var body: some View {
-        let _ = nextCountBody(model.key)
-        HStack(alignment: .center, spacing: model.spacing) {
-            ForEach(Array(model.bars.enumerated()), id: \.offset) { index, bar in
-                RoundedRectangle(cornerRadius: model.barRadius)
-                    .fill(played(index)
-                          ? palette.color(model.playedLight, model.playedDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.tint)
-                          : palette.color(model.unplayedLight, model.unplayedDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.tertiary))
-                    .frame(height: max(model.minimumBar, bar.height) * model.height)
-                    .frame(maxWidth: .infinity)
-            }
-        }
-        .frame(maxWidth: .infinity, minHeight: model.height, maxHeight: model.height)
-        .contentShape(Rectangle())
-        .onGeometryChange(for: Double.self) { $0.size.width } action: { width = $0 }
-        .gesture(SpatialTapGesture().onEnded { value in if width > 0 { seek(value.location.x / width) } })
-        .accessibilityElement()
-        .accessibilityLabel(Text(verbatim: model.label))
-        .accessibilityValue(Text(verbatim: model.valueText.isEmpty ? "\(Int((model.position * 100).rounded())) percent" : model.valueText))
-        .accessibilityAdjustableAction { direction in
-            switch direction {
-            case .increment: seek(model.position + model.step)
-            case .decrement: seek(model.position - model.step)
-            @unknown default: break
-            }
-        }
-        .accessibilityIdentifier(model.key)
-    }
-}
-
 @objc(NXTDivider)
 @Observable
 public final class NXTDivider: NXTNode, NextCommonModel, NXTModifiable {
@@ -4437,8 +3693,6 @@ public final class NXTFactory: NSObject {
     public static func scriptResult() -> NXTScriptResult { NXTScriptResult() }
     @objc(searchToken)
     public static func searchToken() -> NXTSearchToken { NXTSearchToken() }
-    @objc(waveformBar)
-    public static func waveformBar() -> NXTWaveformBar { NXTWaveformBar() }
     @objc(textWithKey:)
     public static func text(key: String) -> NXTText {
         NXTText(key: key)
@@ -4539,10 +3793,6 @@ public final class NXTFactory: NSObject {
     public static func splitView(key: String) -> NXTSplitView {
         NXTSplitView(key: key)
     }
-    @objc(themeWithKey:)
-    public static func theme(key: String) -> NXTTheme {
-        NXTTheme(key: key)
-    }
     @objc(gaugeWithKey:)
     public static func gauge(key: String) -> NXTGauge {
         NXTGauge(key: key)
@@ -4566,10 +3816,6 @@ public final class NXTFactory: NSObject {
     @objc(toolbarWithKey:)
     public static func toolbar(key: String) -> NXTToolbar {
         NXTToolbar(key: key)
-    }
-    @objc(circleWithKey:)
-    public static func circle(key: String) -> NXTCircle {
-        NXTCircle(key: key)
     }
     @objc(vGridWithKey:)
     public static func vGrid(key: String) -> NXTVGrid {
@@ -4610,26 +3856,6 @@ public final class NXTFactory: NSObject {
     @objc(hScrollWithKey:)
     public static func hScroll(key: String) -> NXTHScroll {
         NXTHScroll(key: key)
-    }
-    @objc(fitStackWithKey:)
-    public static func fitStack(key: String) -> NXTFitStack {
-        NXTFitStack(key: key)
-    }
-    @objc(toastWithKey:)
-    public static func toast(key: String) -> NXTToast {
-        NXTToast(key: key)
-    }
-    @objc(blockingOverlayWithKey:)
-    public static func blockingOverlay(key: String) -> NXTBlockingOverlay {
-        NXTBlockingOverlay(key: key)
-    }
-    @objc(bottomInsetWithKey:)
-    public static func bottomInset(key: String) -> NXTBottomInset {
-        NXTBottomInset(key: key)
-    }
-    @objc(waveformWithKey:)
-    public static func waveform(key: String) -> NXTWaveform {
-        NXTWaveform(key: key)
     }
     @objc(dividerWithKey:)
     public static func divider(key: String) -> NXTDivider {
@@ -4729,6 +3955,10 @@ public final class NXTFactory: NSObject {
     public static func modAccessibilityIdentifier(identifier: String) -> NXTModifier { NXTModAccessibilityIdentifier(identifier: identifier) }
     @objc(modAccessibilityLabelWithLabel:)
     public static func modAccessibilityLabel(label: String) -> NXTModifier { NXTModAccessibilityLabel(label: label) }
+    @objc(modAccessibilityValueWithValue:)
+    public static func modAccessibilityValue(value: String) -> NXTModifier { NXTModAccessibilityValue(value: value) }
+    @objc(modAccessibilityAdjustableActionWithAction:)
+    public static func modAccessibilityAdjustableAction(action: @escaping (String) -> Void) -> NXTModifier { NXTModAccessibilityAdjustableAction(action: action) }
     @objc(modAccessibilityElementWithChildren:)
     public static func modAccessibilityElement(children: String) -> NXTModifier { NXTModAccessibilityElement(children: children) }
     @objc(modDisabledWithDisabled:)
@@ -4809,14 +4039,12 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTTabs: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTabsView(model: model).nextCommon(model))))
     case let model as NXTTab: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTabView(model: model).nextCommon(model))))
     case let model as NXTSplitView: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSplitViewView(model: model).nextCommon(model))))
-    case let model as NXTTheme: return AnyView(NextModifierChain(model: model, content: AnyView(NXTThemeView(model: model).nextCommon(model))))
     case let model as NXTGauge: return AnyView(NextModifierChain(model: model, content: AnyView(NXTGaugeView(model: model).nextCommon(model))))
     case let model as NXTByteImage: return AnyView(NextModifierChain(model: model, content: AnyView(NXTByteImageView(model: model).nextCommon(model))))
     case let model as NXTSheet: return AnyView(NextModifierChain(model: model, content: AnyView(NXTSheetView(model: model).nextCommon(model))))
     case let model as NXTCover: return AnyView(NextModifierChain(model: model, content: AnyView(NXTCoverView(model: model).nextCommon(model))))
     case let model as NXTToolbarItem: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToolbarItemView(model: model).nextCommon(model))))
     case let model as NXTToolbar: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToolbarView(model: model).nextCommon(model))))
-    case let model as NXTCircle: return AnyView(NextModifierChain(model: model, content: AnyView(NXTCircleView(model: model).nextCommon(model))))
     case let model as NXTVGrid: return AnyView(NextModifierChain(model: model, content: AnyView(NXTVGridView(model: model).nextCommon(model))))
     case let model as NXTScroll: return AnyView(NextModifierChain(model: model, content: AnyView(NXTScrollView(model: model).nextCommon(model))))
     case let model as NXTConfirmationDialog: return AnyView(NextModifierChain(model: model, content: AnyView(NXTConfirmationDialogView(model: model).nextCommon(model))))
@@ -4827,11 +4055,6 @@ func nextRender(_ node: NXTNode) -> AnyView {
     case let model as NXTWebView: return AnyView(NextModifierChain(model: model, content: AnyView(NXTWebViewView(model: model).nextCommon(model))))
     case let model as NXTTextEditor: return AnyView(NextModifierChain(model: model, content: AnyView(NXTTextEditorView(model: model).nextCommon(model))))
     case let model as NXTHScroll: return AnyView(NextModifierChain(model: model, content: AnyView(NXTHScrollView(model: model).nextCommon(model))))
-    case let model as NXTFitStack: return AnyView(NextModifierChain(model: model, content: AnyView(NXTFitStackView(model: model).nextCommon(model))))
-    case let model as NXTToast: return AnyView(NextModifierChain(model: model, content: AnyView(NXTToastView(model: model).nextCommon(model))))
-    case let model as NXTBlockingOverlay: return AnyView(NextModifierChain(model: model, content: AnyView(NXTBlockingOverlayView(model: model).nextCommon(model))))
-    case let model as NXTBottomInset: return AnyView(NextModifierChain(model: model, content: AnyView(NXTBottomInsetView(model: model).nextCommon(model))))
-    case let model as NXTWaveform: return AnyView(NextModifierChain(model: model, content: AnyView(NXTWaveformView(model: model).nextCommon(model))))
     case let model as NXTDivider: return AnyView(NextModifierChain(model: model, content: AnyView(NXTDividerView(model: model).nextCommon(model))))
     case let model as NXTRenderableNode: return model.nextBody()
     default:
@@ -4926,6 +4149,14 @@ func nextEnumAccessibilityChildBehavior(_ value: String) -> AccessibilityChildBe
     case "contain": return .contain
     case "combine": return .combine
     default: return .ignore
+    }
+}
+
+func nextEnumAccessibilityAdjustmentDirection(_ value: String) -> AccessibilityAdjustmentDirection {
+    switch value {
+    case "increment": return .increment
+    case "decrement": return .decrement
+    default: return .increment
     }
 }
 
@@ -5045,6 +4276,12 @@ func nextEnumLayoutDirection(_ value: String) -> LayoutDirection {
     case "rightToLeft": return .rightToLeft
     default: return .leftToRight
     }
+}
+
+func nextEnumNameAccessibilityAdjustmentDirection(_ value: AccessibilityAdjustmentDirection) -> String {
+    if value == .increment { return "increment" }
+    if value == .decrement { return "decrement" }
+    return ""
 }
 
 final class NXTModPaddingLength: NXTModifier {
@@ -5785,6 +5022,32 @@ final class NXTModAccessibilityLabel: NXTModifier {
     override func apply(_ content: AnyView) -> AnyView {
         let label = self.label
         return AnyView(content.accessibilityLabel(Text(verbatim: label)))
+    }
+}
+
+final class NXTModAccessibilityValue: NXTModifier {
+    let value: String
+    init(value: String) {
+        self.value = value
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let value = self.value
+        return AnyView(content.accessibilityValue(Text(verbatim: value)))
+    }
+}
+
+final class NXTModAccessibilityAdjustableAction: NXTModifier {
+    let action: (String) -> Void
+    init(action: @escaping (String) -> Void) {
+        self.action = action
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let action = self.action
+        return AnyView(content.accessibilityAdjustableAction { direction in action(nextEnumNameAccessibilityAdjustmentDirection(direction)) })
     }
 }
 

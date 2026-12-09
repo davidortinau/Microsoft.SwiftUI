@@ -128,16 +128,6 @@
           "default": ""
         }
       ]
-    },
-    {
-      "name": "WaveformBar",
-      "properties": [
-        {
-          "name": "height",
-          "type": "double",
-          "default": 0.0
-        }
-      ]
     }
   ],
   "propertyGroups": {
@@ -1647,144 +1637,6 @@
       ]
     },
     {
-      "name": "Theme",
-      "properties": [
-        {
-          "name": "tintLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "tintDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "foregroundLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "foregroundDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "backgroundLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "backgroundDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "colorScheme",
-          "type": "string",
-          "default": "system"
-        },
-        {
-          "name": "locale",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "dynamicTypeSize",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "palette",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "fontName",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "boldFontName",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "headingFontName",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "headingBoldFontName",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "fontScale",
-          "type": "double",
-          "default": 1.0
-        },
-        {
-          "name": "bodySize",
-          "type": "double",
-          "default": 17.0
-        }
-      ],
-      "children": true,
-      "events": [
-        {
-          "name": "dynamicTypeChanged",
-          "type": "string"
-        },
-        {
-          "name": "widthChanged",
-          "type": "double"
-        }
-      ],
-      "members": [
-        "// The system values below this view, before the theme's own overrides.",
-        "@Environment(\\.colorScheme) private var systemScheme",
-        "@Environment(\\.dynamicTypeSize) private var systemDynamicType",
-        "private var scheme: ColorScheme {",
-        "    switch model.colorScheme {",
-        "    case \"light\": return .light",
-        "    case \"dark\": return .dark",
-        "    default: return systemScheme",
-        "    }",
-        "}",
-        "private var preferredScheme: ColorScheme? {",
-        "    model.colorScheme == \"light\" ? .light : model.colorScheme == \"dark\" ? .dark : nil",
-        "}",
-        "private var ownPalette: NextPalette { NextPalette(model.palette) }",
-        "private var typography: NextTypography {",
-        "    NextTypography(regular: model.fontName, bold: model.boldFontName, heading: model.headingFontName,",
-        "                   headingBold: model.headingBoldFontName, scale: model.fontScale, bodySize: model.bodySize)",
-        "}",
-        "private var dynamicType: DynamicTypeSize { nextDynamicTypeSize(model.dynamicTypeSize) ?? systemDynamicType }"
-      ],
-      "body": [
-        "VStack(spacing: 0) {",
-        "    ForEach(model.children, id: \\.key) { child in",
-        "        nextRender(child)",
-        "    }",
-        "}",
-        ".frame(maxWidth: .infinity, maxHeight: .infinity)",
-        ".font(typography.isSet ? typography.font(size: 0, dynamicType: dynamicType) : nil)",
-        ".environment(\\.nextPalette, ownPalette)",
-        ".environment(\\.nextTypography, typography)",
-        ".nextForeground(ownPalette.color(model.foregroundLight, model.foregroundDark, scheme))",
-        ".tint(ownPalette.color(model.tintLight, model.tintDark, scheme))",
-        ".nextBackground(ownPalette.color(model.backgroundLight, model.backgroundDark, scheme))",
-        ".preferredColorScheme(preferredScheme)",
-        ".environment(\\.locale, model.locale.isEmpty ? Locale.current : Locale(identifier: model.locale))",
-        ".dynamicTypeSize(dynamicType)",
-        ".onGeometryChange(for: Double.self) { $0.size.width } action: { model.widthChanged?($0) }",
-        ".onChange(of: systemDynamicType, initial: true) { _, size in",
-        "    model.dynamicTypeChanged?(nextDynamicTypeName(size))",
-        "}"
-      ]
-    },
-    {
       "name": "Gauge",
       "properties": [
         {
@@ -2154,56 +2006,6 @@
         "// R8-11: an overlay is a descendant of the content, so its toolbar items follow the content's items.",
         ".nextIf(!model.itemsFollowContent) { $0.toolbar { bar } }",
         ".nextIf(model.itemsFollowContent) { $0.overlay { Color.clear.allowsHitTesting(false).toolbar { bar } } }"
-      ]
-    },
-    {
-      "name": "Circle",
-      "children": true,
-      "properties": [
-        {
-          "name": "diameter",
-          "type": "double",
-          "default": 24.0
-        },
-        {
-          "name": "fillLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "fillDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "borderLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "borderDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "borderWidth",
-          "type": "double",
-          "default": 0.0
-        }
-      ],
-      "members": [
-        "@Environment(\\.colorScheme) private var scheme",
-        "@Environment(\\.nextPalette) private var palette"
-      ],
-      "body": [
-        "ZStack {",
-        "    ForEach(model.children, id: \\.key) { child in nextRender(child) }",
-        "}",
-        ".frame(width: model.diameter, height: model.diameter)",
-        ".background(Circle().fill(palette.color(model.fillLight, model.fillDark, scheme) ?? .clear))",
-        ".overlay(Circle().strokeBorder(palette.color(model.borderLight, model.borderDark, scheme) ?? .clear, lineWidth: max(0, model.borderWidth)))",
-        ".accessibilityElement(children: .contain)",
-        ".accessibilityIdentifier(model.key)"
       ]
     },
     {
@@ -2882,417 +2684,6 @@
       ]
     },
     {
-      "name": "FitStack",
-      "children": true,
-      "properties": [
-        {
-          "name": "spacing",
-          "type": "double",
-          "default": 8.0
-        }
-      ],
-      "body": [
-        "ViewThatFits(in: .horizontal) {",
-        "    HStack(alignment: .top, spacing: model.spacing) {",
-        "        ForEach(model.children, id: \\.key) { child in nextRender(child) }",
-        "    }",
-        "    VStack(alignment: .leading, spacing: model.spacing) {",
-        "        ForEach(model.children, id: \\.key) { child in nextRender(child) }",
-        "    }",
-        "}",
-        ".accessibilityElement(children: .contain)",
-        ".accessibilityIdentifier(model.key)"
-      ]
-    },
-    {
-      "name": "Toast",
-      "children": true,
-      "properties": [
-        {
-          "name": "message",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "symbol",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "isPresented",
-          "type": "bool",
-          "default": false,
-          "controlled": true
-        },
-        {
-          "name": "duration",
-          "type": "double",
-          "default": 3.0
-        },
-        {
-          "name": "edge",
-          "type": "string",
-          "default": "bottom"
-        },
-        {
-          "name": "backgroundLight",
-          "type": "string",
-          "default": "#323232"
-        },
-        {
-          "name": "backgroundDark",
-          "type": "string",
-          "default": "#E6E6E6"
-        },
-        {
-          "name": "foregroundLight",
-          "type": "string",
-          "default": "#FFFFFF"
-        },
-        {
-          "name": "foregroundDark",
-          "type": "string",
-          "default": "#000000"
-        },
-        {
-          "name": "kindLabel",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "closeLabel",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "closeIdentifier",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "identifier",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "cornerRadius",
-          "type": "double",
-          "default": -1.0
-        },
-        {
-          "name": "placement",
-          "type": "string",
-          "default": "overlay"
-        },
-        {
-          "name": "horizontalPadding",
-          "type": "double",
-          "default": 16.0
-        }
-      ],
-      "events": [
-        {
-          "name": "dismissed",
-          "type": "string"
-        }
-      ],
-      "members": [
-        "@Environment(\\.colorScheme) private var scheme",
-        "@Environment(\\.nextPalette) private var palette",
-        "private var edge: VerticalEdge { model.edge == \"top\" ? .top : .bottom }",
-        "@ViewBuilder private var banner: some View {",
-        "    if model.isPresented {",
-        "        NextToastBanner(message: model.message, symbol: model.symbol, kindLabel: model.kindLabel,",
-        "                        closeLabel: model.closeLabel,",
-        "                        closeIdentifier: model.closeIdentifier.isEmpty ? model.key + \".dismiss\" : model.closeIdentifier,",
-        "                        cornerRadius: model.cornerRadius, horizontalPadding: model.horizontalPadding,",
-        "                        background: palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .black,",
-        "                        foreground: palette.color(model.foregroundLight, model.foregroundDark, scheme) ?? .white) {",
-        "            model.isPresented = false",
-        "            model.dismissed?(\"tap\")",
-        "        }",
-        "        .accessibilityIdentifier(model.identifier.isEmpty ? model.key + \".toast\" : model.identifier)",
-        "        .transition(.move(edge: model.edge == \"top\" ? .top : .bottom).combined(with: .opacity))",
-        "        .task(id: model.message) {",
-        "            let spoken = model.kindLabel.isEmpty ? model.message : model.kindLabel + \": \" + model.message",
-        "            AccessibilityNotification.Announcement(spoken).post()",
-        "            guard model.duration > 0 else { return }",
-        "            try? await Task.sleep(for: .seconds(model.duration))",
-        "            guard !Task.isCancelled, model.isPresented else { return }",
-        "            model.isPresented = false",
-        "            model.dismissed?(\"timeout\")",
-        "        }",
-        "    }",
-        "}"
-      ],
-      "body": [
-        "ZStack {",
-        "    ForEach(model.children, id: \\.key) { child in nextRender(child) }",
-        "}",
-        ".frame(maxWidth: .infinity, maxHeight: .infinity)",
-        "// No identifier here: SwiftUI gives a container identifier to the wrapped page and replaces its own (R8-6).",
-        "// The banner has the identifier `<key>.toast`.",
-        "// \"inset\" places the toast in the safe area, so it moves the content and does not cover it.",
-        ".nextIf(model.placement == \"inset\") { $0.safeAreaInset(edge: edge, spacing: 0) { banner } }",
-        ".nextIf(model.placement != \"inset\") { $0.overlay(alignment: model.edge == \"top\" ? .top : .bottom) { banner } }",
-        ".animation(.easeInOut(duration: 0.25), value: model.isPresented)"
-      ]
-    },
-    {
-      "name": "BlockingOverlay",
-      "children": true,
-      "properties": [
-        {
-          "name": "isPresented",
-          "type": "bool",
-          "default": false
-        },
-        {
-          "name": "status",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "cancelTitle",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "cancelIdentifier",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "scrimOpacity",
-          "type": "double",
-          "default": 0.6,
-          "doc": "Opacity of the black scrim, 0 to 1. The scrim adds no tap layer: a visible scrim blocks taps, but with 0 a tap goes through to views outside the overlay, as for any clear SwiftUI view."
-        }
-      ],
-      "events": [
-        {
-          "name": "cancelled",
-          "type": "string"
-        }
-      ],
-      "members": [
-        "// The content stays in place but takes no touches and is hidden from VoiceOver while the",
-        "// overlay shows (allowsHitTesting). A tap on a visible scrim does nothing: only C# (or the Cancel button) ends the wait. The scrim adds no tap layer (.35), so with ScrimOpacity 0 a tap goes through to views outside this overlay, as for any clear SwiftUI view.",
-        "@ViewBuilder private var card: some View {",
-        "    if model.isPresented {",
-        "        ZStack {",
-        "            Color.black.opacity(min(max(model.scrimOpacity, 0), 1))",
-        "                .ignoresSafeArea()",
-        "                .accessibilityHidden(true)",
-        "            VStack(spacing: 12) {",
-        "                ProgressView()",
-        "                    .progressViewStyle(.circular)",
-        "                    .tint(.white)",
-        "                    .accessibilityLabel(model.status)",
-        "                    .accessibilityIdentifier(model.key + \".spinner\")",
-        "                if !model.status.isEmpty {",
-        "                    Text(model.status)",
-        "                        .foregroundStyle(.white)",
-        "                        .multilineTextAlignment(.center)",
-        "                        .accessibilityIdentifier(model.key + \".status\")",
-        "                }",
-        "                if !model.cancelTitle.isEmpty {",
-        "                    Button(model.cancelTitle) { model.cancelled?(\"cancel\") }",
-        "                        .buttonStyle(.bordered)",
-        "                        .tint(.white)",
-        "                        .accessibilityIdentifier(model.cancelIdentifier.isEmpty ? model.key + \".cancel\" : model.cancelIdentifier)",
-        "                }",
-        "            }",
-        "            .padding(24)",
-        "            .accessibilityElement(children: .contain)",
-        "            .accessibilityAddTraits(.isModal)",
-        "            .accessibilityIdentifier(model.key)",
-        "        }",
-        "        .transition(.opacity)",
-        "    }",
-        "}"
-      ],
-      "body": [
-        "ZStack {",
-        "    ZStack {",
-        "        ForEach(model.children, id: \\.key) { child in nextRender(child) }",
-        "    }",
-        "    .allowsHitTesting(!model.isPresented)",
-        "    .accessibilityHidden(model.isPresented)",
-        "    card",
-        "}",
-        ".frame(maxWidth: .infinity, maxHeight: .infinity)",
-        ".animation(.easeInOut(duration: 0.2), value: model.isPresented)"
-      ]
-    },
-    {
-      "name": "BottomInset",
-      "children": true,
-      "properties": [
-        {
-          "name": "spacing",
-          "type": "double",
-          "default": 0.0
-        },
-        {
-          "name": "backgroundLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "backgroundDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "identifier",
-          "type": "string",
-          "default": "",
-          "doc": "The accessibility identifier of the whole view: the content and the pinned bar together, as one container. The key names the pinned bar only. Empty adds no container."
-        }
-      ],
-      "members": [
-        "@Environment(\\.nextPalette) private var palette",
-        "@Environment(\\.colorScheme) private var scheme",
-        "// The first child is the content; the other children are pinned above the bottom safe area."
-      ],
-      "body": [
-        "Group {",
-        "    if let root = model.children.first {",
-        "        nextRender(root)",
-        "    } else {",
-        "        Color.clear",
-        "    }",
-        "}",
-        ".safeAreaInset(edge: .bottom, spacing: model.spacing) {",
-        "    VStack(spacing: 0) {",
-        "        ForEach(model.children.dropFirst(), id: \\.key) { child in nextRender(child) }",
-        "    }",
-        "    .frame(maxWidth: .infinity)",
-        "    .background(palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .clear)",
-        "    .accessibilityElement(children: .contain)",
-        "    .accessibilityIdentifier(model.key)",
-        "}",
-        ".nextIf(!model.identifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.identifier) }"
-      ]
-    },
-    {
-      "name": "Waveform",
-      "properties": [
-        {
-          "name": "bars",
-          "type": "WaveformBar[]",
-          "default": []
-        },
-        {
-          "name": "position",
-          "type": "double",
-          "default": 0.0,
-          "controlled": true
-        },
-        {
-          "name": "playedLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "playedDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "unplayedLight",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "unplayedDark",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "height",
-          "type": "double",
-          "default": 60.0
-        },
-        {
-          "name": "spacing",
-          "type": "double",
-          "default": 2.0
-        },
-        {
-          "name": "barRadius",
-          "type": "double",
-          "default": 1.0
-        },
-        {
-          "name": "minimumBar",
-          "type": "double",
-          "default": 0.04
-        },
-        {
-          "name": "step",
-          "type": "double",
-          "default": 0.1
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "default": ""
-        },
-        {
-          "name": "valueText",
-          "type": "string",
-          "default": ""
-        }
-      ],
-      "events": [
-        {
-          "name": "seeked",
-          "type": "double"
-        }
-      ],
-      "members": [
-        "@Environment(\\.nextPalette) private var palette",
-        "@Environment(\\.colorScheme) private var scheme",
-        "@State private var width = 0.0",
-        "// A bar is played when its start is at or before the position (source NativeShadowingWaveform.IsPlayed).",
-        "private func played(_ index: Int) -> Bool { Double(index) / Double(max(model.bars.count, 1)) <= model.position }",
-        "private func seek(_ fraction: Double) {",
-        "    let value = min(max(fraction, 0), 1)",
-        "    model.position = value",
-        "    model.seeked?(value)",
-        "}"
-      ],
-      "body": [
-        "HStack(alignment: .center, spacing: model.spacing) {",
-        "    ForEach(Array(model.bars.enumerated()), id: \\.offset) { index, bar in",
-        "        RoundedRectangle(cornerRadius: model.barRadius)",
-        "            .fill(played(index)",
-        "                  ? palette.color(model.playedLight, model.playedDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.tint)",
-        "                  : palette.color(model.unplayedLight, model.unplayedDark, scheme).map(AnyShapeStyle.init) ?? AnyShapeStyle(.tertiary))",
-        "            .frame(height: max(model.minimumBar, bar.height) * model.height)",
-        "            .frame(maxWidth: .infinity)",
-        "    }",
-        "}",
-        ".frame(maxWidth: .infinity, minHeight: model.height, maxHeight: model.height)",
-        ".contentShape(Rectangle())",
-        ".onGeometryChange(for: Double.self) { $0.size.width } action: { width = $0 }",
-        ".gesture(SpatialTapGesture().onEnded { value in if width > 0 { seek(value.location.x / width) } })",
-        ".accessibilityElement()",
-        ".accessibilityLabel(Text(verbatim: model.label))",
-        ".accessibilityValue(Text(verbatim: model.valueText.isEmpty ? \"\\(Int((model.position * 100).rounded())) percent\" : model.valueText))",
-        ".accessibilityAdjustableAction { direction in",
-        "    switch direction {",
-        "    case .increment: seek(model.position + model.step)",
-        "    case .decrement: seek(model.position - model.step)",
-        "    @unknown default: break",
-        "    }",
-        "}",
-        ".accessibilityIdentifier(model.key)"
-      ]
-    },
-    {
       "name": "Divider",
       "properties": [
         {
@@ -3527,6 +2918,21 @@
         {
           "name": "combine",
           "swift": ".combine"
+        }
+      ]
+    },
+    {
+      "name": "AccessibilityAdjustmentDirection",
+      "doc": "SwiftUI AccessibilityAdjustmentDirection: the direction of an accessibility adjustment (VoiceOver swipe up or down).",
+      "swiftType": "AccessibilityAdjustmentDirection",
+      "cases": [
+        {
+          "name": "increment",
+          "swift": ".increment"
+        },
+        {
+          "name": "decrement",
+          "swift": ".decrement"
         }
       ]
     },
@@ -4735,6 +4141,30 @@
         }
       ],
       "body": "content.accessibilityLabel(Text(verbatim: label))"
+    },
+    {
+      "name": "accessibilityValue",
+      "swift": "accessibilityValue(_ valueDescription: Text)",
+      "doc": "Sets the value that VoiceOver speaks after the label, for example \"60 percent\" for a slider. Use it only when the value is not the label. The text is not localized again.",
+      "arguments": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "body": "content.accessibilityValue(Text(verbatim: value))"
+    },
+    {
+      "name": "accessibilityAdjustableAction",
+      "swift": "accessibilityAdjustableAction(_ handler: @escaping (AccessibilityAdjustmentDirection) -> Void)",
+      "doc": "Makes the view adjustable for assistive technologies: VoiceOver swipe up calls the action with Increment and swipe down calls it with Decrement.",
+      "arguments": [
+        {
+          "name": "action",
+          "type": "action(AccessibilityAdjustmentDirection)"
+        }
+      ],
+      "body": "content.accessibilityAdjustableAction { direction in action(nextEnumNameAccessibilityAdjustmentDirection(direction)) }"
     },
     {
       "name": "accessibilityElement",

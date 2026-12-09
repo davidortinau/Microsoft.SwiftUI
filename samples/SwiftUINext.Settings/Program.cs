@@ -15,6 +15,12 @@ public static class Program
 #if __MACOS__
         if (MacSplitProbe.TryRun())
             return;
+        // SWIFTUINEXT_G2=1: the G2 payload-bytes check; the process exit code is the result.
+        if (Environment.GetEnvironmentVariable("SWIFTUINEXT_G2") == "1")
+        {
+            NextApplication.Run(() => new G2PayloadScreen(exitWhenDone: true));
+            return;
+        }
         if (MacToggleProbe.TryRun())
             return;
         if (MacPickerProbe.TryRun())
@@ -138,6 +144,12 @@ public static class Program
         if (screen15 is "p36order" or "p36tap")
         {
             NextApplication.Run(() => new Parity36Screen(screen15 is "p36tap"));
+            return;
+        }
+        // -NextScreen g2payload: the G2 record, modifier, and child payload-bytes check.
+        if (screen15 is "g2payload")
+        {
+            NextApplication.Run(() => new G2PayloadScreen(exitWhenDone: false));
             return;
         }
         // -NextScreen p39counters: the G1/G2 update-scope and interop counters probe.

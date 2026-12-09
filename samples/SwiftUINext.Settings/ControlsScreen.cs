@@ -38,11 +38,7 @@ internal sealed class ControlsScreen : Component
         Console.WriteLine($"NEXT_CONTROLS {value}");
     }
 
-    protected override Element Body() => new Theme("native.controls.theme")
-    {
-        TintLight = "#3B5BDB",
-        TintDark = "#91A7FF",
-        Children =
+    protected override Element Body() => SampleTheme.Root("native.controls.theme",
         [
             new NavigationStack("native.controls.stack")
             {
@@ -80,8 +76,8 @@ internal sealed class ControlsScreen : Component
                     },
                 ],
             },
-        ],
-    };
+        ])
+        .Tint(SampleTheme.Tint("#3B5BDB", "#91A7FF"));
 
     private Element Content() => new Form("native.controls.form")
     {
