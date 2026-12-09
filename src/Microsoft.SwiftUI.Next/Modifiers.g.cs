@@ -487,6 +487,17 @@ public enum LayoutDirection
     RightToLeft,
 }
 
+/// <summary>
+/// SwiftUI accessibility traits supported by this adapter: no extra traits or the modal trait.
+/// </summary>
+public enum AccessibilityTraits
+{
+    /// <summary>SwiftUI <c>[]</c>.</summary>
+    None,
+    /// <summary>SwiftUI <c>.isModal</c>.</summary>
+    IsModal,
+}
+
 // Serialization handles all values; the public API validates platform availability.
 #pragma warning disable CA1416
 internal static class NextEnumSpecs
@@ -764,6 +775,13 @@ internal static class NextEnumSpecs
         global::Microsoft.SwiftUI.Next.Elements.LayoutDirection.LeftToRight => "leftToRight",
         global::Microsoft.SwiftUI.Next.Elements.LayoutDirection.RightToLeft => "rightToLeft",
         _ => "leftToRight",
+    };
+
+    internal static string Spec(this global::Microsoft.SwiftUI.Next.Elements.AccessibilityTraits value) => value switch
+    {
+        global::Microsoft.SwiftUI.Next.Elements.AccessibilityTraits.None => "none",
+        global::Microsoft.SwiftUI.Next.Elements.AccessibilityTraits.IsModal => "isModal",
+        _ => "none",
     };
 
 }
@@ -1220,6 +1238,16 @@ internal sealed record ScaleEffectModifier(double X, double Y, global::Microsoft
 internal sealed record LabelsHiddenModifier() : Modifier
 {
     internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModLabelsHidden();
+}
+
+internal sealed record WithAccessibilityHiddenModifier(bool Hidden) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModWithAccessibilityHidden(Hidden);
+}
+
+internal sealed record AccessibilityAddTraitsModifier(global::Microsoft.SwiftUI.Next.Elements.AccessibilityTraits Traits) : Modifier
+{
+    internal override NXTModifier ToNative(ModifierTarget target) => NXTFactory.ModAccessibilityAddTraits(Traits.Spec());
 }
 
 /// <summary>
@@ -2141,6 +2169,31 @@ public static class ElementModifiers
     public static T LabelsHidden<T>(this T element) where T : global::Microsoft.SwiftUI.Next.Elements.Element
     {
         return (T)element.WithModifier(new LabelsHiddenModifier());
+    }
+
+    /// <summary>
+    /// SwiftUI accessibilityHidden(_:). The With prefix avoids the existing AccessibilityHidden
+    /// property on every C# view. This modifier does not hide the view visually.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: accessibilityHidden(_ hidden: Bool).
+    /// </remarks>
+    public static T WithAccessibilityHidden<T>(this T element, bool hidden) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        return (T)element.WithModifier(new WithAccessibilityHiddenModifier(hidden));
+    }
+
+    /// <summary>
+    /// Adds the supplied native accessibility traits. IsModal restricts assistive-technology navigation
+    /// to modal elements.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: accessibilityAddTraits(_ traits: AccessibilityTraits).
+    /// </remarks>
+    public static T AccessibilityAddTraits<T>(this T element, global::Microsoft.SwiftUI.Next.Elements.AccessibilityTraits traits) where T : global::Microsoft.SwiftUI.Next.Elements.Element
+    {
+        ApiValidation.AccessibilityAddTraits(traits);
+        return (T)element.WithModifier(new AccessibilityAddTraitsModifier(traits));
     }
 
 }

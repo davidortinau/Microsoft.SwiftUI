@@ -2,6 +2,12 @@ namespace Microsoft.SwiftUI.Next.Elements;
 
 internal static class ApiValidation
 {
+    internal static void AccessibilityAddTraits(AccessibilityTraits traits)
+    {
+        if (!Enum.IsDefined(traits))
+            throw new ArgumentOutOfRangeException(nameof(traits), traits, "Unknown accessibility traits.");
+    }
+
     internal static void ScaleEffect(double x, double y, UnitPoint? anchor)
     {
         if (!double.IsFinite(x))

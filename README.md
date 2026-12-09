@@ -87,6 +87,14 @@ control labels. For example, it removes the label column of a macOS Form with
 TextField and SecureField rows. Keep meaningful field labels: SwiftUI uses
 them for accessibility even when they are not drawn.
 
+Use `.WithAccessibilityHidden(hidden)` for an explicit SwiftUI
+`accessibilityHidden(_:)` modifier. The `With` prefix avoids the existing
+`AccessibilityHidden` property on every view. Use
+`.AccessibilityAddTraits(AccessibilityTraits.IsModal)` for the native modal
+trait. The current traits adapter supports `None` and `IsModal`. Hide background
+content from accessibility when presenting a custom modal; these modifiers do
+not hide that content visually.
+
 `OnLongPressGesture(perform, onPressingChanged, minimumDuration: 0.5,
 maximumDistance: 10)` forwards to SwiftUI's long-press modifier. C# puts the
 required callbacks before the optional duration (seconds) and distance (points).

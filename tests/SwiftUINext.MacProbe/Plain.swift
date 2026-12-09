@@ -91,7 +91,21 @@ struct Sidebar: View {
 
     var body: some Scene {
         WindowGroup {
-            if mode.hasPrefix("labels") {
+            if mode.hasPrefix("modal") {
+                VStack(spacing: 20) {
+                    Button("Background action") {}.accessibilityIdentifier("background")
+                        .accessibilityHidden(mode == "modal-open" || mode == "modal-hidden-only")
+                    if mode != "modal-closed" {
+                        VStack {
+                            Text("Modal card")
+                            Button("Modal action") {}.accessibilityIdentifier("modal-action")
+                        }.frame(width: 240, height: 120)
+                            .accessibilityElement(children: .contain)
+                            .accessibilityAddTraits(mode == "modal-no-traits" || mode == "modal-hidden-only" ? [] : .isModal)
+                            .accessibilityIdentifier("modal-card")
+                    }
+                }
+            } else if mode.hasPrefix("labels") {
                 if mode == "labels-hidden" {
                     fields.labelsHidden()
                 } else {

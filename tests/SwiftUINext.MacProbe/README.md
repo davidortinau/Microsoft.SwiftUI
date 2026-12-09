@@ -14,6 +14,10 @@ Set `PROBE_OUTPUT` to an evidence directory and `GAP_MODE` to:
 - `window-zero` or `window-negative`: native default-size clamping at zero or -100.
 - `labels-visible` or `labels-hidden`: a grouped Form with filled TextField and
   SecureField controls, with or without `.LabelsHidden()` on the Form.
+- `modal-closed` or `modal-open`: background content hidden from AX only while
+  a modal accessibility container is present.
+- `modal-control`, `modal-no-traits`, or `modal-hidden-only`: a card with the
+  modal trait alone, neither modifier active, or explicit AX hiding alone.
 
 Each app writes its own AX attributes and captures after ten seconds, then
 terminates. Call `EnableAX <PID>` before the capture to include AX attributes.
@@ -60,6 +64,14 @@ For the label pair, write captures and logs to `labels-visible-next`,
 `python3 tests/SwiftUINext.MacProbe/measure-labels.py "$OUT"`. It checks exact
 paired pixels, a visible difference between states, one AX node per field,
 the filled text value, and the control labels retained in AX when hidden.
+
+For the modal pair, write captures and logs to `modal-closed-next`,
+`modal-closed-plain`, `modal-open-next`, and `modal-open-plain`. Include the three
+control modes in matching `<mode>-next` and `<mode>-plain` directories. Run
+`python3 tests/SwiftUINext.MacProbe/measure-accessibility.py "$OUT"`. It checks
+exact paired pixels, hidden/visible background AX identifiers, modal controls,
+and rejection of an unknown traits value. The controls check each modifier
+alone. VoiceOver navigation is not tested by this AX-tree check.
 
 ## Capture limitation
 

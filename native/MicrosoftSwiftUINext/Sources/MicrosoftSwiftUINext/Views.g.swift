@@ -4978,6 +4978,10 @@ public final class NXTFactory: NSObject {
     public static func modScaleEffect(x: Double, y: Double, anchor: String) -> NXTModifier { NXTModScaleEffect(x: x, y: y, anchor: anchor) }
     @objc(modLabelsHidden)
     public static func modLabelsHidden() -> NXTModifier { NXTModLabelsHidden() }
+    @objc(modWithAccessibilityHiddenWithHidden:)
+    public static func modWithAccessibilityHidden(hidden: Bool) -> NXTModifier { NXTModWithAccessibilityHidden(hidden: hidden) }
+    @objc(modAccessibilityAddTraitsWithTraits:)
+    public static func modAccessibilityAddTraits(traits: String) -> NXTModifier { NXTModAccessibilityAddTraits(traits: traits) }
 }
 
 @MainActor
@@ -5258,6 +5262,14 @@ func nextEnumLayoutDirection(_ value: String) -> LayoutDirection {
     case "leftToRight": return .leftToRight
     case "rightToLeft": return .rightToLeft
     default: return .leftToRight
+    }
+}
+
+func nextEnumAccessibilityTraits(_ value: String) -> AccessibilityTraits {
+    switch value {
+    case "none": return []
+    case "isModal": return .isModal
+    default: return []
     }
 }
 
@@ -6507,5 +6519,31 @@ final class NXTModLabelsHidden: NXTModifier {
 
     override func apply(_ content: AnyView) -> AnyView {
         return AnyView(content.labelsHidden())
+    }
+}
+
+final class NXTModWithAccessibilityHidden: NXTModifier {
+    let hidden: Bool
+    init(hidden: Bool) {
+        self.hidden = hidden
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let hidden = self.hidden
+        return AnyView(content.accessibilityHidden(hidden))
+    }
+}
+
+final class NXTModAccessibilityAddTraits: NXTModifier {
+    let traits: String
+    init(traits: String) {
+        self.traits = traits
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let traits = nextEnumAccessibilityTraits(self.traits)
+        return AnyView(content.accessibilityAddTraits(traits))
     }
 }

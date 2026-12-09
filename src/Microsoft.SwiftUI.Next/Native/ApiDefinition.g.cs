@@ -4636,6 +4636,12 @@ interface NXTFactory
     [Static, Export("modLabelsHidden")]
     NXTModifier ModLabelsHidden();
 
+    [Static, Export("modWithAccessibilityHiddenWithHidden:")]
+    NXTModifier ModWithAccessibilityHidden(bool hidden);
+
+    [Static, Export("modAccessibilityAddTraitsWithTraits:")]
+    NXTModifier ModAccessibilityAddTraits(string traits);
+
 }
 
 [BaseType(typeof(NSObject))]

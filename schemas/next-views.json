@@ -4094,6 +4094,21 @@
           "swift": ".rightToLeft"
         }
       ]
+    },
+    {
+      "name": "AccessibilityTraits",
+      "swiftType": "AccessibilityTraits",
+      "doc": "SwiftUI accessibility traits supported by this adapter: no extra traits or the modal trait.",
+      "cases": [
+        {
+          "name": "none",
+          "swift": "[]"
+        },
+        {
+          "name": "isModal",
+          "swift": ".isModal"
+        }
+      ]
     }
   ],
   "modifiers": [
@@ -5257,6 +5272,31 @@
       "doc": "Hides the separate labels of controls in this view. Keep meaningful control labels for accessibility.",
       "arguments": [],
       "body": "content.labelsHidden()"
+    },
+    {
+      "name": "withAccessibilityHidden",
+      "swift": "accessibilityHidden(_ hidden: Bool)",
+      "doc": "SwiftUI accessibilityHidden(_:). The With prefix avoids the existing AccessibilityHidden property on every C# view. This modifier does not hide the view visually.",
+      "arguments": [
+        {
+          "name": "hidden",
+          "type": "bool"
+        }
+      ],
+      "body": "content.accessibilityHidden(hidden)"
+    },
+    {
+      "name": "accessibilityAddTraits",
+      "swift": "accessibilityAddTraits(_ traits: AccessibilityTraits)",
+      "doc": "Adds the supplied native accessibility traits. IsModal restricts assistive-technology navigation to modal elements.",
+      "arguments": [
+        {
+          "name": "traits",
+          "type": "AccessibilityTraits"
+        }
+      ],
+      "body": "content.accessibilityAddTraits(traits)",
+      "managedValidator": "ApiValidation.AccessibilityAddTraits"
     }
   ]
 }

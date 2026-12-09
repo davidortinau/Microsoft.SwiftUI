@@ -21,6 +21,15 @@ _ = ToolbarPlacement.TabBar;
 _ = ToolbarPlacement.NavigationBar;
 _ = ToolbarPlacement.BottomBar;
 #endif
+if (mode.StartsWith("modal", StringComparison.Ordinal))
+{
+    try
+    {
+        _ = new Text("invalid").AccessibilityAddTraits((AccessibilityTraits)999);
+        throw new InvalidOperationException("Accepted unknown accessibility traits.");
+    }
+    catch (ArgumentOutOfRangeException) { Console.WriteLine("GUARD rejected unknown accessibility traits"); }
+}
 if (mode.StartsWith("toolbar", StringComparison.Ordinal))
 {
     foreach (var name in new[] { "NavigationBar", "TabBar", "BottomBar" })
@@ -113,6 +122,26 @@ sealed class MacShellProbe(string mode) : Component
 {
     protected override Element Body()
     {
+        if (mode.StartsWith("modal", StringComparison.Ordinal))
+        {
+            var children = new List<Element>
+            {
+                new Button("background") { Title = "Background action" }
+                    .WithAccessibilityHidden(mode is "modal-open" or "modal-hidden-only")
+            };
+            if (mode != "modal-closed")
+                children.Add(new VStack("card")
+                {
+                    Children = [
+                        new Text("card-title") { Value = "Modal card" },
+                        new Button("modal-action") { Title = "Modal action" }
+                    ]
+                }.Frame(width: 240, height: 120)
+                    .AccessibilityElement(AccessibilityChildBehavior.Contain)
+                    .AccessibilityAddTraits(mode is "modal-no-traits" or "modal-hidden-only" ? AccessibilityTraits.None : AccessibilityTraits.IsModal)
+                    .AccessibilityIdentifier("modal-card"));
+            return new VStack("modal-root") { Spacing = 20, Children = [.. children] };
+        }
         if (mode.StartsWith("labels", StringComparison.Ordinal))
         {
             var form = new Form("form")
