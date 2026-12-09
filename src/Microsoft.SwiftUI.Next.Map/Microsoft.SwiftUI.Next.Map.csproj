@@ -1,10 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../TrimAotWarnings.props" />
   <PropertyGroup>
     <TargetFrameworks>net11.0-ios;net11.0-macos</TargetFrameworks>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsBindingProject>true</IsBindingProject>
-    <IsTrimmable>true</IsTrimmable>
     <IsPackable>true</IsPackable>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <!-- CS0436: both binding assemblies generate internal Messaging/Trampolines types, and the core

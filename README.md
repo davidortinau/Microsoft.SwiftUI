@@ -70,6 +70,10 @@ It builds the iOS device, iOS simulator and macOS slices and makes a full rebuil
 Then it checks that each `resources.zip` has all three slices. The pack fails if
 the framework has fewer slices (for example, after a `NEXT_SKIP_DEVICE=1` build).
 
+Both libraries are `IsTrimmable` and `IsAotCompatible`. `src/TrimAotWarnings.props`
+makes every trim and AOT analyzer warning (IL2xxx, IL3xxx) an error, so a build or
+pack with a new trim or AOT warning fails.
+
 ## Use
 
 ```csharp
