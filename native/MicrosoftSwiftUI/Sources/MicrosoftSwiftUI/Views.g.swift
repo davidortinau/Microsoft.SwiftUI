@@ -4202,6 +4202,8 @@ public final class MSUIFactory: NSObject {
     public static func modDatePickerStyle(style: String) -> MSUIModifier { MSUIModDatePickerStyle(style: style) }
     @objc(modPresentationBackgroundWithStyle:)
     public static func modPresentationBackground(style: String) -> MSUIModifier { MSUIModPresentationBackground(style: style) }
+    @objc(modPresentationCompactAdaptationWithAdaptation:)
+    public static func modPresentationCompactAdaptation(adaptation: String) -> MSUIModifier { MSUIModPresentationCompactAdaptation(adaptation: adaptation) }
     @objc(modPresentationBackgroundInteractionWithInteraction:)
     public static func modPresentationBackgroundInteraction(interaction: String) -> MSUIModifier { MSUIModPresentationBackgroundInteraction(interaction: interaction) }
     @objc(modSplitArrangementLayoutRatioRatioWithRatio:)
@@ -4212,6 +4214,8 @@ public final class MSUIFactory: NSObject {
     public static func modSplitArrangementLayoutSize(minWidth: Double, idealWidth: Double, maxWidth: Double, minHeight: Double, idealHeight: Double, maxHeight: Double) -> MSUIModifier { MSUIModSplitArrangementLayoutSize(minWidth: minWidth, idealWidth: idealWidth, maxWidth: maxWidth, minHeight: minHeight, idealHeight: idealHeight, maxHeight: maxHeight) }
     @objc(modOverlayArrangementEdgeWithEdge:)
     public static func modOverlayArrangementEdge(edge: String) -> MSUIModifier { MSUIModOverlayArrangementEdge(edge: edge) }
+    @objc(modOnHingeChangeWithAction:)
+    public static func modOnHingeChange(action: @escaping (String) -> Void) -> MSUIModifier { MSUIModOnHingeChange(action: action) }
     @objc(modTransitionWithTransition:)
     public static func modTransition(transition: String) -> MSUIModifier { MSUIModTransition(transition: transition) }
     @objc(modAnimationValueWithAnimation:value:)
@@ -4312,6 +4316,8 @@ public final class MSUIFactory: NSObject {
     public static func modPreferredColorScheme(colorScheme: String) -> MSUIModifier { MSUIModPreferredColorScheme(colorScheme: colorScheme) }
     @objc(modIgnoresSafeAreaWithRegions:edges:)
     public static func modIgnoresSafeArea(regions: String, edges: Int) -> MSUIModifier { MSUIModIgnoresSafeArea(regions: regions, edges: edges) }
+    @objc(modSafeAreaInsetWithEdge:spacing:views:)
+    public static func modSafeAreaInset(edge: String, spacing: Double, views: [MSUINode]) -> MSUIModifier { MSUIModSafeAreaInset(edge: edge, spacing: spacing, views: views) }
     @objc(modHidden)
     public static func modHidden() -> MSUIModifier { MSUIModHidden() }
     @objc(modDynamicTypeSizeWithSize:)
@@ -4625,6 +4631,25 @@ func msuiEnumHorizontalEdge(_ value: String) -> HorizontalEdge {
     case "trailing": return .trailing
     case "leading": return .leading
     default: return .trailing
+    }
+}
+
+func msuiEnumPresentationAdaptation(_ value: String) -> PresentationAdaptation {
+    switch value {
+    case "automatic": return .automatic
+    case "none": return .none
+    case "popover": return .popover
+    case "sheet": return .sheet
+    case "fullScreenCover": return .fullScreenCover
+    default: return .automatic
+    }
+}
+
+func msuiEnumVerticalEdge(_ value: String) -> VerticalEdge {
+    switch value {
+    case "bottom": return .bottom
+    case "top": return .top
+    default: return .bottom
     }
 }
 
@@ -5032,6 +5057,19 @@ final class MSUIModPresentationBackground: MSUIModifier {
     }
 }
 
+final class MSUIModPresentationCompactAdaptation: MSUIModifier {
+    let adaptation: String
+    init(adaptation: String) {
+        self.adaptation = adaptation
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let adaptation = msuiEnumPresentationAdaptation(self.adaptation)
+        return AnyView(content.presentationCompactAdaptation(adaptation))
+    }
+}
+
 final class MSUIModPresentationBackgroundInteraction: MSUIModifier {
     let interaction: String
     init(interaction: String) {
@@ -5124,6 +5162,19 @@ final class MSUIModOverlayArrangementEdge: MSUIModifier {
     override func apply(_ content: AnyView) -> AnyView {
         let edge = msuiEnumHorizontalEdge(self.edge)
         return AnyView(content.msuiModOverlayArrangementEdge(edge))
+    }
+}
+
+final class MSUIModOnHingeChange: MSUIModifier {
+    let action: (String) -> Void
+    init(action: @escaping (String) -> Void) {
+        self.action = action
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let action = self.action
+        return AnyView(content.msuiModOnHingeChange(action))
     }
 }
 
@@ -5874,6 +5925,25 @@ final class MSUIModIgnoresSafeArea: MSUIModifier {
         let regions = msuiEnumSafeAreaRegions(self.regions)
         let edges = msuiModEdges(self.edges)
         return AnyView(content.ignoresSafeArea(regions, edges: edges))
+    }
+}
+
+final class MSUIModSafeAreaInset: MSUIModifier {
+    let edge: String
+    let spacing: Double
+    let views: [MSUINode]
+    init(edge: String, spacing: Double, views: [MSUINode]) {
+        self.edge = edge
+        self.spacing = spacing
+        self.views = views
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let edge = msuiEnumVerticalEdge(self.edge)
+        let spacing: CGFloat? = self.spacing.isNaN ? nil : CGFloat(self.spacing)
+        let views = self.views
+        return AnyView(content.safeAreaInset(edge: edge, spacing: spacing) { VStack(spacing: 0) { ForEach(views, id: \.key) { msuiRender($0) } } })
     }
 }
 

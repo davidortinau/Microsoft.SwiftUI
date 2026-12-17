@@ -30,6 +30,12 @@ The migration name "Next" is gone from everything an app sees. Source break for 
   axis), `.SplitArrangementLayoutSize` and `.OverlayArrangementEdge`
   for the parts of an `ArrangementView`.
 - `.PresentationBackgroundInteraction` for a sheet whose background stays usable.
+- `.OnHingeChange` (iOS 27.1 and macOS 27.1): the device hinge's status, `closed`,
+  `partiallyOpen` or `fullyOpen`, each time it changes.
+- `.PresentationCompactAdaptation` with `PresentationAdaptation`: a sheet that stays a sheet in a
+  compact height.
+- `.SafeAreaInset` with `VerticalEdge`: views along the top or bottom edge that a scroll view's
+  content scrolls behind.
 
 ### Package IDs
 

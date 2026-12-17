@@ -403,6 +403,22 @@ extension View {
         }
     }
 
+    /// The hinge's status as a name, for a callback: "" when the device reports no hinge.
+    @ViewBuilder func msuiModOnHingeChange(_ action: @escaping (String) -> Void) -> some View {
+        if #available(iOS 27.1, macOS 27.1, *) {
+            onHingeChange { _, context in
+                switch context.hinge?.status {
+                case .some(.closed): action("closed")
+                case .some(.partiallyOpen): action("partiallyOpen")
+                case .some(.fullyOpen): action("fullyOpen")
+                default: action("")
+                }
+            }
+        } else {
+            self
+        }
+    }
+
     @ViewBuilder func msuiModSplitArrangementLayoutSize(
         minWidth: CGFloat?, idealWidth: CGFloat?, maxWidth: CGFloat?,
         minHeight: CGFloat?, idealHeight: CGFloat?, maxHeight: CGFloat?

@@ -3886,6 +3886,9 @@ interface MSUIFactory
     [Static, Export("modPresentationBackgroundWithStyle:")]
     MSUIModifier ModPresentationBackground(string style);
 
+    [Static, Export("modPresentationCompactAdaptationWithAdaptation:")]
+    MSUIModifier ModPresentationCompactAdaptation(string adaptation);
+
     [Static, Export("modPresentationBackgroundInteractionWithInteraction:")]
     MSUIModifier ModPresentationBackgroundInteraction(string interaction);
 
@@ -3900,6 +3903,9 @@ interface MSUIFactory
 
     [Static, Export("modOverlayArrangementEdgeWithEdge:")]
     MSUIModifier ModOverlayArrangementEdge(string edge);
+
+    [Static, Export("modOnHingeChangeWithAction:")]
+    MSUIModifier ModOnHingeChange(Action<string> action);
 
     [Static, Export("modTransitionWithTransition:")]
     MSUIModifier ModTransition(string transition);
@@ -4050,6 +4056,9 @@ interface MSUIFactory
 
     [Static, Export("modIgnoresSafeAreaWithRegions:edges:")]
     MSUIModifier ModIgnoresSafeArea(string regions, nint edges);
+
+    [Static, Export("modSafeAreaInsetWithEdge:spacing:views:")]
+    MSUIModifier ModSafeAreaInset(string edge, double spacing, MSUINode[] views);
 
     [Static, Export("modHidden")]
     MSUIModifier ModHidden();

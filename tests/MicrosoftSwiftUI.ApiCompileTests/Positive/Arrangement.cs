@@ -31,7 +31,14 @@ internal static class Arrangement
             ],
         };
 
+    internal static Element Hinge(Action<string> changed) =>
+        new Text("arrangement.hinge") { Value = "Hinge" }.OnHingeChange(changed);
+
+    internal static Element Inset(Element player) =>
+        new Text("arrangement.inset") { Value = "Text" }.SafeAreaInset(VerticalEdge.Bottom, 0, [player]);
+
     internal static Element SheetContent() =>
         new Text("arrangement.sheet") { Value = "Sheet" }
-            .PresentationBackgroundInteraction(PresentationBackgroundInteraction.Enabled);
+            .PresentationBackgroundInteraction(PresentationBackgroundInteraction.Enabled)
+            .PresentationCompactAdaptation(PresentationAdaptation.None);
 }

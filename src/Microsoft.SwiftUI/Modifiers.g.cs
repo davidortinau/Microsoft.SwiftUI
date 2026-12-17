@@ -502,6 +502,34 @@ public enum HorizontalEdge
 }
 
 /// <summary>
+/// SwiftUI PresentationAdaptation: how a presentation adapts in a compact size class.
+/// </summary>
+public enum PresentationAdaptation
+{
+    /// <summary>SwiftUI <c>.automatic</c>.</summary>
+    Automatic,
+    /// <summary>SwiftUI <c>.none</c>.</summary>
+    None,
+    /// <summary>SwiftUI <c>.popover</c>.</summary>
+    Popover,
+    /// <summary>SwiftUI <c>.sheet</c>.</summary>
+    Sheet,
+    /// <summary>SwiftUI <c>.fullScreenCover</c>.</summary>
+    FullScreenCover,
+}
+
+/// <summary>
+/// SwiftUI VerticalEdge: the top or the bottom edge.
+/// </summary>
+public enum VerticalEdge
+{
+    /// <summary>SwiftUI <c>.bottom</c>.</summary>
+    Bottom,
+    /// <summary>SwiftUI <c>.top</c>.</summary>
+    Top,
+}
+
+/// <summary>
 /// SwiftUI LayoutDirection.
 /// </summary>
 public enum LayoutDirection
@@ -810,6 +838,23 @@ internal static class SwiftUIEnumSpecs
         _ => SwiftUIDiagnostics.UnknownEnum("HorizontalEdge", (int)value, "trailing"),
     };
 
+    internal static string Spec(this global::Microsoft.SwiftUI.Elements.PresentationAdaptation value) => value switch
+    {
+        global::Microsoft.SwiftUI.Elements.PresentationAdaptation.Automatic => "automatic",
+        global::Microsoft.SwiftUI.Elements.PresentationAdaptation.None => "none",
+        global::Microsoft.SwiftUI.Elements.PresentationAdaptation.Popover => "popover",
+        global::Microsoft.SwiftUI.Elements.PresentationAdaptation.Sheet => "sheet",
+        global::Microsoft.SwiftUI.Elements.PresentationAdaptation.FullScreenCover => "fullScreenCover",
+        _ => SwiftUIDiagnostics.UnknownEnum("PresentationAdaptation", (int)value, "automatic"),
+    };
+
+    internal static string Spec(this global::Microsoft.SwiftUI.Elements.VerticalEdge value) => value switch
+    {
+        global::Microsoft.SwiftUI.Elements.VerticalEdge.Bottom => "bottom",
+        global::Microsoft.SwiftUI.Elements.VerticalEdge.Top => "top",
+        _ => SwiftUIDiagnostics.UnknownEnum("VerticalEdge", (int)value, "bottom"),
+    };
+
     internal static string Spec(this global::Microsoft.SwiftUI.Elements.LayoutDirection value) => value switch
     {
         global::Microsoft.SwiftUI.Elements.LayoutDirection.LeftToRight => "leftToRight",
@@ -1001,6 +1046,12 @@ internal sealed record PresentationBackgroundModifier(global::Microsoft.SwiftUI.
     internal override long PayloadBytes => SwiftUIDiagnostics.Bytes(Style.Spec);
 }
 
+internal sealed record PresentationCompactAdaptationModifier(global::Microsoft.SwiftUI.Elements.PresentationAdaptation Adaptation) : Modifier
+{
+    internal override MSUIModifier ToNative(ModifierTarget target) => MSUIFactory.ModPresentationCompactAdaptation(Adaptation.Spec());
+    internal override long PayloadBytes => SwiftUIDiagnostics.Bytes(Adaptation.Spec());
+}
+
 internal sealed record PresentationBackgroundInteractionModifier(global::Microsoft.SwiftUI.Elements.PresentationBackgroundInteraction Interaction) : Modifier
 {
     internal override MSUIModifier ToNative(ModifierTarget target) => MSUIFactory.ModPresentationBackgroundInteraction(Interaction.Spec());
@@ -1029,6 +1080,16 @@ internal sealed record OverlayArrangementEdgeModifier(global::Microsoft.SwiftUI.
 {
     internal override MSUIModifier ToNative(ModifierTarget target) => MSUIFactory.ModOverlayArrangementEdge(Edge.Spec());
     internal override long PayloadBytes => SwiftUIDiagnostics.Bytes(Edge.Spec());
+}
+
+internal sealed record OnHingeChangeModifier(System.Action<string> Action) : Modifier
+{
+    internal override MSUIModifier ToNative(ModifierTarget target) => MSUIFactory.ModOnHingeChange(target.Action<OnHingeChangeModifier, string>(modifier => modifier.Action));
+    internal override long PayloadBytes => System.IntPtr.Size;
+
+    public bool Equals(OnHingeChangeModifier? other) => other is not null;
+
+    public override int GetHashCode() => 0;
 }
 
 internal sealed record TransitionModifier(global::Microsoft.SwiftUI.Elements.AnyTransition Transition) : Modifier
@@ -1338,6 +1399,17 @@ internal sealed record IgnoresSafeAreaModifier(global::Microsoft.SwiftUI.Element
 {
     internal override MSUIModifier ToNative(ModifierTarget target) => MSUIFactory.ModIgnoresSafeArea(Regions.Spec(), (nint)(int)Edges);
     internal override long PayloadBytes => SwiftUIDiagnostics.Bytes(Regions.Spec()) + 8;
+}
+
+internal sealed record SafeAreaInsetModifier(global::Microsoft.SwiftUI.Elements.VerticalEdge Edge, double? Spacing, global::Microsoft.SwiftUI.Elements.Element[] Views) : Modifier
+{
+    internal override MSUIModifier ToNative(ModifierTarget target) => MSUIFactory.ModSafeAreaInset(Edge.Spec(), Spacing ?? double.NaN, target.Slot());
+    internal override long PayloadBytes => SwiftUIDiagnostics.Bytes(Edge.Spec()) + 8 + 0;
+    internal override global::Microsoft.SwiftUI.Elements.Element[] SlotElements => Views;
+
+    public bool Equals(SafeAreaInsetModifier? other) => other is not null && other.Edge == Edge && other.Spacing == Spacing && SameSlot(other.Views, Views);
+
+    public override int GetHashCode() => System.HashCode.Combine(Edge, Spacing);
 }
 
 internal sealed record HiddenModifier() : Modifier
@@ -1755,6 +1827,18 @@ public static class ElementModifiers
     }
 
     /// <summary>
+    /// Sets how a sheet's content is presented in a compact size class, for example a sheet that stays
+    /// a sheet, not a full screen, on an iPhone held on its side. Put it on the sheet's content.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: presentationCompactAdaptation(_ adaptation: PresentationAdaptation) -&gt; some View.
+    /// </remarks>
+    public static T PresentationCompactAdaptation<T>(this T element, global::Microsoft.SwiftUI.Elements.PresentationAdaptation adaptation) where T : global::Microsoft.SwiftUI.Elements.Element
+    {
+        return (T)element.WithModifier(new PresentationCompactAdaptationModifier(adaptation));
+    }
+
+    /// <summary>
     /// Sets whether people can use the view behind the enclosing sheet. With Enabled the view behind is
     /// not dimmed and takes touches. Apply this to the sheet destination, as in SwiftUI.
     /// </summary>
@@ -1822,6 +1906,22 @@ public static class ElementModifiers
     public static T OverlayArrangementEdge<T>(this T element, global::Microsoft.SwiftUI.Elements.HorizontalEdge edge) where T : global::Microsoft.SwiftUI.Elements.Element
     {
         return (T)element.WithModifier(new OverlayArrangementEdgeModifier(edge));
+    }
+
+    /// <summary>
+    /// Runs the action with the device hinge's new status each time it changes (iOS 27.1 and macOS 27.1
+    /// or later): "closed", "partiallyOpen" or "fullyOpen", and an empty string when the device reports
+    /// no hinge. On earlier systems it has no effect, as the same Swift code behind an availability
+    /// check.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: onHingeChange(isEnabled: Bool = true, _ action: @escaping (DeviceHingeContext,
+    /// DeviceHingeContext) -&gt; Void) -&gt; some View.
+    /// </remarks>
+    public static T OnHingeChange<T>(this T element, System.Action<string> action) where T : global::Microsoft.SwiftUI.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(action);
+        return (T)element.WithModifier(new OnHingeChangeModifier(action));
     }
 
     /// <summary>
@@ -2393,6 +2493,21 @@ public static class ElementModifiers
     public static T IgnoresSafeArea<T>(this T element, global::Microsoft.SwiftUI.Elements.SafeAreaRegions regions = global::Microsoft.SwiftUI.Elements.SafeAreaRegions.All, global::Microsoft.SwiftUI.Elements.EdgeSet edges = global::Microsoft.SwiftUI.Elements.EdgeSet.All) where T : global::Microsoft.SwiftUI.Elements.Element
     {
         return (T)element.WithModifier(new IgnoresSafeAreaModifier(regions, edges));
+    }
+
+    /// <summary>
+    /// Shows the views along the top or the bottom edge of this view and insets this view's safe area
+    /// by their height, so a scroll view's content scrolls behind them and its ends can still be
+    /// reached.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: safeAreaInset(edge: VerticalEdge, alignment: HorizontalAlignment = .center, spacing:
+    /// CGFloat? = nil, content: () -&gt; some View).
+    /// </remarks>
+    public static T SafeAreaInset<T>(this T element, global::Microsoft.SwiftUI.Elements.VerticalEdge edge, double? spacing, params global::Microsoft.SwiftUI.Elements.Element[] content) where T : global::Microsoft.SwiftUI.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        return (T)element.WithModifier(new SafeAreaInsetModifier(edge, spacing, content));
     }
 
     /// <summary>

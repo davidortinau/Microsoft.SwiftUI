@@ -3579,6 +3579,27 @@
       ]
     },
     {
+      "name": "PresentationAdaptation",
+      "swiftType": "PresentationAdaptation",
+      "doc": "SwiftUI PresentationAdaptation: how a presentation adapts in a compact size class.",
+      "cases": [
+        { "name": "automatic", "swift": ".automatic" },
+        { "name": "none", "swift": ".none" },
+        { "name": "popover", "swift": ".popover" },
+        { "name": "sheet", "swift": ".sheet" },
+        { "name": "fullScreenCover", "swift": ".fullScreenCover" }
+      ]
+    },
+    {
+      "name": "VerticalEdge",
+      "swiftType": "VerticalEdge",
+      "doc": "SwiftUI VerticalEdge: the top or the bottom edge.",
+      "cases": [
+        { "name": "bottom", "swift": ".bottom" },
+        { "name": "top", "swift": ".top" }
+      ]
+    },
+    {
       "name": "LayoutDirection",
       "doc": "SwiftUI LayoutDirection.",
       "swiftType": "LayoutDirection",
@@ -3998,6 +4019,15 @@
       "body": "content.presentationBackground(style)"
     },
     {
+      "name": "presentationCompactAdaptation",
+      "swift": "presentationCompactAdaptation(_ adaptation: PresentationAdaptation) -> some View",
+      "doc": "Sets how a sheet's content is presented in a compact size class, for example a sheet that stays a sheet, not a full screen, on an iPhone held on its side. Put it on the sheet's content.",
+      "arguments": [
+        { "name": "adaptation", "type": "PresentationAdaptation" }
+      ],
+      "body": "content.presentationCompactAdaptation(adaptation)"
+    },
+    {
       "name": "presentationBackgroundInteraction",
       "swift": "presentationBackgroundInteraction(_ interaction: PresentationBackgroundInteraction) -> some View",
       "doc": "Sets whether people can use the view behind the enclosing sheet. With Enabled the view behind is not dimmed and takes touches. Apply this to the sheet destination, as in SwiftUI.",
@@ -4053,6 +4083,15 @@
         { "name": "edge", "type": "HorizontalEdge" }
       ],
       "body": "content.msuiModOverlayArrangementEdge(edge)"
+    },
+    {
+      "name": "onHingeChange",
+      "swift": "onHingeChange(isEnabled: Bool = true, _ action: @escaping (DeviceHingeContext, DeviceHingeContext) -> Void) -> some View",
+      "doc": "Runs the action with the device hinge's new status each time it changes (iOS 27.1 and macOS 27.1 or later): \"closed\", \"partiallyOpen\" or \"fullyOpen\", and an empty string when the device reports no hinge. On earlier systems it has no effect, as the same Swift code behind an availability check.",
+      "arguments": [
+        { "name": "action", "type": "action(string)" }
+      ],
+      "body": "content.msuiModOnHingeChange(action)"
     },
     {
       "name": "transition",
@@ -4707,6 +4746,17 @@
         }
       ],
       "body": "content.ignoresSafeArea(regions, edges: edges)"
+    },
+    {
+      "name": "safeAreaInset",
+      "swift": "safeAreaInset(edge: VerticalEdge, alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil, content: () -> some View)",
+      "doc": "Shows the views along the top or the bottom edge of this view and insets this view's safe area by their height, so a scroll view's content scrolls behind them and its ends can still be reached.",
+      "arguments": [
+        { "name": "edge", "type": "VerticalEdge" },
+        { "name": "spacing", "type": "double?" },
+        { "name": "views", "type": "content", "label": "content" }
+      ],
+      "body": "content.safeAreaInset(edge: edge, spacing: spacing) { VStack(spacing: 0) { ForEach(views, id: \\.key) { msuiRender($0) } } }"
     },
     {
       "name": "hidden",
