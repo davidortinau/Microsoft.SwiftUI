@@ -37,6 +37,10 @@ internal static class Arrangement
     internal static Element Inset(Element player) =>
         new Text("arrangement.inset") { Value = "Text" }.SafeAreaInset(VerticalEdge.Bottom, 0, [player]);
 
+    internal static Element TextIcon(Action<bool> scrolled) =>
+        new Label("arrangement.label") { Title = "Translations", Children = [new Text("arrangement.label.icon") { Value = "EN" }] }
+            .OnScrollDirectionChange(scrolled);
+
     internal static Element SheetContent() =>
         new Text("arrangement.sheet") { Value = "Sheet" }
             .PresentationBackgroundInteraction(PresentationBackgroundInteraction.Enabled)

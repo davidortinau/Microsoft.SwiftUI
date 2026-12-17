@@ -336,6 +336,69 @@ interface MSUISecureField
 
 [BaseType(typeof(MSUINode))]
 [DisableDefaultCtor]
+interface MSUILabel
+{
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    MSUIModifier[] Modifiers { get; set; }
+
+    [Export("title")]
+    string Title { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
+
+    [Export("addChild:")]
+    bool AddChild(MSUINode child);
+
+    [Export("setChildren:")]
+    bool SetChildren(MSUINode[] children);
+
+    [Export("clearChildren")]
+    bool ClearChildren();
+
+}
+
+[BaseType(typeof(MSUINode))]
+[DisableDefaultCtor]
 interface MSUILabeledContent
 {
     [Export("modifiers", ArgumentSemantic.Copy)]
@@ -3688,6 +3751,9 @@ interface MSUIFactory
     [Static, Export("secureFieldWithKey:")]
     MSUISecureField SecureField(string key);
 
+    [Static, Export("labelWithKey:")]
+    MSUILabel Label(string key);
+
     [Static, Export("labeledContentWithKey:")]
     MSUILabeledContent LabeledContent(string key);
 
@@ -3903,6 +3969,9 @@ interface MSUIFactory
 
     [Static, Export("modOverlayArrangementEdgeWithEdge:")]
     MSUIModifier ModOverlayArrangementEdge(string edge);
+
+    [Static, Export("modOnScrollDirectionChangeWithAction:")]
+    MSUIModifier ModOnScrollDirectionChange(Action<bool> action);
 
     [Static, Export("modOnHingeChangeWithAction:")]
     MSUIModifier ModOnHingeChange(Action<string> action);

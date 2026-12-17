@@ -87,6 +87,20 @@ public static class SwiftUIDefaults
     public static bool SecureFieldDoubleTapEnabled => false;
     public static string SecureFieldDoubleTapActionName => "";
     public static bool SecureFieldHiddenInCompactWidth => false;
+    public static string LabelTitle => "";
+    public static string LabelAccessibilityText => "";
+    public static bool LabelAccessibilitySelected => false;
+    public static bool LabelAccessibilityHidden => false;
+    public static string LabelSpeechLanguage => "";
+    public static string LabelAnnouncement => "";
+    public static double LabelAnnouncementRequest => 0.0;
+    public static bool LabelSystemFont => false;
+    public static double LabelLayoutPriority => 0.0;
+    public static bool LabelFixedWidth => false;
+    public static bool LabelRowBackgroundHidden => false;
+    public static bool LabelDoubleTapEnabled => false;
+    public static string LabelDoubleTapActionName => "";
+    public static bool LabelHiddenInCompactWidth => false;
     public static string LabeledContentTitle => "";
     public static string LabeledContentAccessibilityText => "";
     public static bool LabeledContentAccessibilitySelected => false;
@@ -1626,6 +1640,157 @@ public sealed class SecureField : Element
     internal override bool SetModifiers(MSUINode node, MSUIModifier[] modifiers)
     {
         ((MSUISecureField)node).Modifiers = modifiers;
+        return true;
+    }
+
+}
+
+/// <summary>
+/// SwiftUI Label with a title and an icon made of the child views, for example a short Text where
+/// no symbol fits. A toolbar, or the toolbar rail of an opened foldable iPhone on its side, shows
+/// only the icon.
+/// </summary>
+public sealed class Label : Element
+{
+    public Label(string key) : base(key) { }
+
+    public string Title { get; init; } = SwiftUIDefaults.LabelTitle;
+    public string AccessibilityText { get; init; } = SwiftUIDefaults.LabelAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = SwiftUIDefaults.LabelAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = SwiftUIDefaults.LabelAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = SwiftUIDefaults.LabelSpeechLanguage;
+    public string Announcement { get; init; } = SwiftUIDefaults.LabelAnnouncement;
+    public double AnnouncementRequest { get; init; } = SwiftUIDefaults.LabelAnnouncementRequest;
+    public bool SystemFont { get; init; } = SwiftUIDefaults.LabelSystemFont;
+    public double LayoutPriority { get; init; } = SwiftUIDefaults.LabelLayoutPriority;
+    public bool FixedWidth { get; init; } = SwiftUIDefaults.LabelFixedWidth;
+    public bool RowBackgroundHidden { get; init; } = SwiftUIDefaults.LabelRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = SwiftUIDefaults.LabelDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = SwiftUIDefaults.LabelDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = SwiftUIDefaults.LabelHiddenInCompactWidth;
+    public System.Action<string>? DoubleTapped { get; init; }
+    public Element[] Children { get; init; } = [];
+    internal override Element[] ChildElements => Children;
+
+    internal override MSUINode CreateNode() => MSUIFactory.Label(Key);
+
+    internal override void Attach(MSUINode node, Mounted mounted)
+    {
+        var native = (MSUILabel)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((Label)current.Element).DoubleTapped?.Invoke(value)));
+    }
+
+    internal override void Apply(MSUINode node, Element? previous, List<string> changed)
+    {
+        var native = (MSUILabel)node;
+        var old = previous as Label;
+        if (old is null || old.Title != Title)
+        {
+            var sentTitle = Title;
+            native.Title = sentTitle;
+            SwiftUIDiagnostics.CountSet(sentTitle);
+            changed.Add("title");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            SwiftUIDiagnostics.CountSet(sentAccessibilityText);
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            SwiftUIDiagnostics.CountSet(sentAccessibilitySelected);
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            SwiftUIDiagnostics.CountSet(sentAccessibilityHidden);
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            SwiftUIDiagnostics.CountSet(sentSpeechLanguage);
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            SwiftUIDiagnostics.CountSet(sentAnnouncement);
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            SwiftUIDiagnostics.CountSet(sentAnnouncementRequest);
+            changed.Add("announcementRequest");
+        }
+        if (old is null || old.SystemFont != SystemFont)
+        {
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            SwiftUIDiagnostics.CountSet(sentSystemFont);
+            changed.Add("systemFont");
+        }
+        if (old is null || old.LayoutPriority != LayoutPriority)
+        {
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            SwiftUIDiagnostics.CountSet(sentLayoutPriority);
+            changed.Add("layoutPriority");
+        }
+        if (old is null || old.FixedWidth != FixedWidth)
+        {
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            SwiftUIDiagnostics.CountSet(sentFixedWidth);
+            changed.Add("fixedWidth");
+        }
+        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
+        {
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            SwiftUIDiagnostics.CountSet(sentRowBackgroundHidden);
+            changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            SwiftUIDiagnostics.CountSet(sentDoubleTapEnabled);
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            SwiftUIDiagnostics.CountSet(sentDoubleTapActionName);
+            changed.Add("doubleTapActionName");
+        }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            SwiftUIDiagnostics.CountSet(sentHiddenInCompactWidth);
+            changed.Add("hiddenInCompactWidth");
+        }
+    }
+
+    internal override bool SetChildren(MSUINode node, MSUINode[] children) =>
+        ((MSUILabel)node).SetChildren(children);
+
+    internal override bool SetModifiers(MSUINode node, MSUIModifier[] modifiers)
+    {
+        ((MSUILabel)node).Modifiers = modifiers;
         return true;
     }
 

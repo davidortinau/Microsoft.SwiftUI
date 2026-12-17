@@ -1082,6 +1082,16 @@ internal sealed record OverlayArrangementEdgeModifier(global::Microsoft.SwiftUI.
     internal override long PayloadBytes => SwiftUIDiagnostics.Bytes(Edge.Spec());
 }
 
+internal sealed record OnScrollDirectionChangeModifier(System.Action<bool> Action) : Modifier
+{
+    internal override MSUIModifier ToNative(ModifierTarget target) => MSUIFactory.ModOnScrollDirectionChange(target.Action<OnScrollDirectionChangeModifier, bool>(modifier => modifier.Action));
+    internal override long PayloadBytes => System.IntPtr.Size;
+
+    public bool Equals(OnScrollDirectionChangeModifier? other) => other is not null;
+
+    public override int GetHashCode() => 0;
+}
+
 internal sealed record OnHingeChangeModifier(System.Action<string> Action) : Modifier
 {
     internal override MSUIModifier ToNative(ModifierTarget target) => MSUIFactory.ModOnHingeChange(target.Action<OnHingeChangeModifier, string>(modifier => modifier.Action));
@@ -1906,6 +1916,21 @@ public static class ElementModifiers
     public static T OverlayArrangementEdge<T>(this T element, global::Microsoft.SwiftUI.Elements.HorizontalEdge edge) where T : global::Microsoft.SwiftUI.Elements.Element
     {
         return (T)element.WithModifier(new OverlayArrangementEdgeModifier(edge));
+    }
+
+    /// <summary>
+    /// Runs the action when the person scrolls the scroll views within this view the other way: true
+    /// when they scroll toward the end (the content moves up), false toward the start or back at the
+    /// top. A scroll by the app (scrollTo) does not count; a change under 12 points is ignored.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: onScrollPhaseChange and onScrollGeometryChange(for: CGFloat.self, of: {
+    /// $0.contentOffset.y + $0.contentInsets.top }).
+    /// </remarks>
+    public static T OnScrollDirectionChange<T>(this T element, System.Action<bool> action) where T : global::Microsoft.SwiftUI.Elements.Element
+    {
+        ArgumentNullException.ThrowIfNull(action);
+        return (T)element.WithModifier(new OnScrollDirectionChangeModifier(action));
     }
 
     /// <summary>

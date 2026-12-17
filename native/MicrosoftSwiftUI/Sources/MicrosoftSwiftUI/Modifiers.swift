@@ -468,3 +468,57 @@ extension View {
     func msuiKeyboardType(_ type: SwiftUINoKeyboardType) -> some View { self }
 }
 #endif
+
+/// The scroll-direction action of an onScrollDirectionChange above a Scroll. The scroll modifiers
+/// read the geometry of the ScrollView they are on, so the Scroll applies the reader itself.
+struct SwiftUIScrollDirectionAction {
+    let action: (Bool) -> Void
+}
+
+extension EnvironmentValues {
+    @Entry var msuiScrollDirectionAction: SwiftUIScrollDirectionAction?
+}
+
+struct SwiftUIScrollDirectionHost: ViewModifier {
+    @Environment(\.msuiScrollDirectionAction) private var direction
+
+    func body(content: Content) -> some View {
+        if let direction {
+            content.modifier(SwiftUIScrollDirectionReader(action: direction.action))
+        } else {
+            content
+        }
+    }
+}
+
+/// Reports the direction a person scrolls, once each time it changes: true toward the end, false
+/// toward the start or at the top. Scrolls by the app (an animated scrollTo) are not reported.
+struct SwiftUIScrollDirectionReader: ViewModifier {
+    let action: (Bool) -> Void
+    @State private var last: CGFloat = 0
+    @State private var towardEnd: Bool?
+    @State private var byPerson = false
+
+    func body(content: Content) -> some View {
+        content
+            .onScrollPhaseChange { _, phase in
+                byPerson = phase == .interacting || phase == .decelerating
+            }
+            .onScrollGeometryChange(for: CGFloat.self, of: { $0.contentOffset.y + $0.contentInsets.top }) { _, offset in
+                let delta = offset - last
+                var next: Bool?
+                if offset <= 0 {
+                    next = false
+                } else if byPerson && abs(delta) >= 12 {
+                    next = delta > 0
+                }
+                if offset <= 0 || abs(delta) >= 12 {
+                    last = offset
+                }
+                if let next, next != towardEnd {
+                    towardEnd = next
+                    action(next)
+                }
+            }
+    }
+}

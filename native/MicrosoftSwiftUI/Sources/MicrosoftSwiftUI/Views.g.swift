@@ -247,6 +247,85 @@ private struct MSUISecureFieldView: View {
     }
 }
 
+@objc(MSUILabel)
+@Observable
+public final class MSUILabel: MSUINode, SwiftUICommonModel, MSUIModifiable {
+    @objc public var modifiers: [MSUIModifier] = []
+    @objc public var title: String = ""
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var systemFont: Bool = false
+    @objc public var layoutPriority: Double = 0.0
+    @objc public var fixedWidth: Bool = false
+    @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
+    public private(set) var children: [MSUINode] = []
+
+    @objc(addChild:)
+    public func addChild(_ child: MSUINode) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("Microsoft.SwiftUI: addChild must run on the main thread")
+            return false
+        }
+        guard child !== self, !children.contains(where: { $0.key == child.key }) else {
+            NSLog("Microsoft.SwiftUI: invalid or duplicate child key %@", child.key)
+            return false
+        }
+        children.append(child)
+        return true
+    }
+
+    @objc(setChildren:)
+    public func setChildren(_ newChildren: [MSUINode]) -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("Microsoft.SwiftUI: setChildren must run on the main thread")
+            return false
+        }
+        guard !newChildren.contains(where: { $0 === self }),
+              Set(newChildren.map(\.key)).count == newChildren.count else {
+            NSLog("Microsoft.SwiftUI: invalid or duplicate child keys in %@", key)
+            return false
+        }
+        children = newChildren
+        return true
+    }
+
+    @objc(clearChildren)
+    public func clearChildren() -> Bool {
+        guard Thread.isMainThread else {
+            NSLog("Microsoft.SwiftUI: clearChildren must run on the main thread")
+            return false
+        }
+        children.removeAll()
+        return true
+    }
+}
+
+private struct MSUILabelView: View {
+    let model: MSUILabel
+    var body: some View {
+        let _ = msuiCountBody(model.key)
+        Label {
+            Text(verbatim: model.title)
+        } icon: {
+            ForEach(model.children, id: \.key) { child in
+                msuiRender(child)
+            }
+        }
+    }
+}
+
 @objc(MSUILabeledContent)
 @Observable
 public final class MSUILabeledContent: MSUINode, SwiftUICommonModel, MSUIModifiable {
@@ -3175,6 +3254,7 @@ private struct MSUIScrollView: View {
                 .msuiIf(!model.contentIdentifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.contentIdentifier) }
             }
             .environment(\.msuiScrollTargets, true)
+            .modifier(SwiftUIScrollDirectionHost())
             .msuiScrollTarget(model.scrollTarget, request: model.scrollRequest, anchor: model.scrollAnchor, animated: model.scrollAnimated, proxy: proxy)
         }
         .background(palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .clear)
@@ -3984,6 +4064,10 @@ public final class MSUIFactory: NSObject {
     public static func secureField(key: String) -> MSUISecureField {
         MSUISecureField(key: key)
     }
+    @objc(labelWithKey:)
+    public static func label(key: String) -> MSUILabel {
+        MSUILabel(key: key)
+    }
     @objc(labeledContentWithKey:)
     public static func labeledContent(key: String) -> MSUILabeledContent {
         MSUILabeledContent(key: key)
@@ -4214,6 +4298,8 @@ public final class MSUIFactory: NSObject {
     public static func modSplitArrangementLayoutSize(minWidth: Double, idealWidth: Double, maxWidth: Double, minHeight: Double, idealHeight: Double, maxHeight: Double) -> MSUIModifier { MSUIModSplitArrangementLayoutSize(minWidth: minWidth, idealWidth: idealWidth, maxWidth: maxWidth, minHeight: minHeight, idealHeight: idealHeight, maxHeight: maxHeight) }
     @objc(modOverlayArrangementEdgeWithEdge:)
     public static func modOverlayArrangementEdge(edge: String) -> MSUIModifier { MSUIModOverlayArrangementEdge(edge: edge) }
+    @objc(modOnScrollDirectionChangeWithAction:)
+    public static func modOnScrollDirectionChange(action: @escaping (Bool) -> Void) -> MSUIModifier { MSUIModOnScrollDirectionChange(action: action) }
     @objc(modOnHingeChangeWithAction:)
     public static func modOnHingeChange(action: @escaping (String) -> Void) -> MSUIModifier { MSUIModOnHingeChange(action: action) }
     @objc(modTransitionWithTransition:)
@@ -4356,6 +4442,7 @@ func msuiRender(_ node: MSUINode) -> AnyView {
     case let model as MSUIText: return AnyView(SwiftUIModifierChain(model: model, content: AnyView(MSUITextView(model: model).msuiCommon(model))))
     case let model as MSUITextField: return AnyView(SwiftUIModifierChain(model: model, content: AnyView(MSUITextFieldView(model: model).msuiCommon(model))))
     case let model as MSUISecureField: return AnyView(SwiftUIModifierChain(model: model, content: AnyView(MSUISecureFieldView(model: model).msuiCommon(model))))
+    case let model as MSUILabel: return AnyView(SwiftUIModifierChain(model: model, content: AnyView(MSUILabelView(model: model).msuiCommon(model))))
     case let model as MSUILabeledContent: return AnyView(SwiftUIModifierChain(model: model, content: AnyView(MSUILabeledContentView(model: model).msuiCommon(model))))
     case let model as MSUIVStack: return AnyView(SwiftUIModifierChain(model: model, content: AnyView(MSUIVStackView(model: model).msuiCommon(model))))
     case let model as MSUIGroup: return AnyView(SwiftUIModifierChain(model: model, content: AnyView(MSUIGroupView(model: model).msuiCommon(model))))
@@ -5162,6 +5249,19 @@ final class MSUIModOverlayArrangementEdge: MSUIModifier {
     override func apply(_ content: AnyView) -> AnyView {
         let edge = msuiEnumHorizontalEdge(self.edge)
         return AnyView(content.msuiModOverlayArrangementEdge(edge))
+    }
+}
+
+final class MSUIModOnScrollDirectionChange: MSUIModifier {
+    let action: (Bool) -> Void
+    init(action: @escaping (Bool) -> Void) {
+        self.action = action
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let action = self.action
+        return AnyView(content.environment(\.msuiScrollDirectionAction, SwiftUIScrollDirectionAction(action: action)))
     }
 }
 

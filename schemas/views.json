@@ -555,6 +555,27 @@
       ]
     },
     {
+      "name": "Label",
+      "doc": "SwiftUI Label with a title and an icon made of the child views, for example a short Text where no symbol fits. A toolbar, or the toolbar rail of an opened foldable iPhone on its side, shows only the icon.",
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "children": true,
+      "body": [
+        "Label {",
+        "    Text(verbatim: model.title)",
+        "} icon: {",
+        "    ForEach(model.children, id: \\.key) { child in",
+        "        msuiRender(child)",
+        "    }",
+        "}"
+      ]
+    },
+    {
       "name": "LabeledContent",
       "properties": [
         {
@@ -2265,6 +2286,7 @@
         "        .msuiIf(!model.contentIdentifier.isEmpty) { $0.accessibilityElement(children: .contain).accessibilityIdentifier(model.contentIdentifier) }",
         "    }",
         "    .environment(\\.msuiScrollTargets, true)",
+        "    .modifier(SwiftUIScrollDirectionHost())",
         "    .msuiScrollTarget(model.scrollTarget, request: model.scrollRequest, anchor: model.scrollAnchor, animated: model.scrollAnimated, proxy: proxy)",
         "}",
         ".background(palette.color(model.backgroundLight, model.backgroundDark, scheme) ?? .clear)",
@@ -4083,6 +4105,15 @@
         { "name": "edge", "type": "HorizontalEdge" }
       ],
       "body": "content.msuiModOverlayArrangementEdge(edge)"
+    },
+    {
+      "name": "onScrollDirectionChange",
+      "swift": "onScrollPhaseChange and onScrollGeometryChange(for: CGFloat.self, of: { $0.contentOffset.y + $0.contentInsets.top })",
+      "doc": "Runs the action when the person scrolls the scroll views within this view the other way: true when they scroll toward the end (the content moves up), false toward the start or back at the top. A scroll by the app (scrollTo) does not count; a change under 12 points is ignored.",
+      "arguments": [
+        { "name": "action", "type": "action(bool)" }
+      ],
+      "body": "content.environment(\\.msuiScrollDirectionAction, SwiftUIScrollDirectionAction(action: action))"
     },
     {
       "name": "onHingeChange",
