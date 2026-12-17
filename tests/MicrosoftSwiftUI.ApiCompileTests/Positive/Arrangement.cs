@@ -38,7 +38,7 @@ internal static class Arrangement
         new Text("arrangement.inset") { Value = "Text" }.SafeAreaInset(VerticalEdge.Bottom, 0, [player]);
 
     internal static Element TextIcon(Action<bool> scrolled) =>
-        new Label("arrangement.label") { Title = "Translations", Children = [new Text("arrangement.label.icon") { Value = "EN" }] }
+        new Label("arrangement.label") { Title = "Translations", Children = [new TextImage("arrangement.label.icon") { Text = "EN" }] }
             .OnScrollDirectionChange(scrolled);
 
     internal static Element SheetContent() =>

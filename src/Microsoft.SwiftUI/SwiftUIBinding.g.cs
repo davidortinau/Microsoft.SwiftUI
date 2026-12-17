@@ -180,6 +180,34 @@ public static class SwiftUIBinding
         return node;
     }
 
+    public static MSUITextImage TextImage(string key, string text, double fontSize, bool filled, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(text);
+        ArgumentNullException.ThrowIfNull(accessibilityText);
+        ArgumentNullException.ThrowIfNull(speechLanguage);
+        ArgumentNullException.ThrowIfNull(announcement);
+        ArgumentNullException.ThrowIfNull(doubleTapActionName);
+        var node = MSUIFactory.TextImage(key);
+        node.Text = text;
+        node.FontSize = fontSize;
+        node.Filled = filled;
+        node.AccessibilityText = accessibilityText;
+        node.AccessibilitySelected = accessibilitySelected;
+        node.AccessibilityHidden = accessibilityHidden;
+        node.SpeechLanguage = speechLanguage;
+        node.Announcement = announcement;
+        node.AnnouncementRequest = announcementRequest;
+        node.SystemFont = systemFont;
+        node.LayoutPriority = layoutPriority;
+        node.FixedWidth = fixedWidth;
+        node.RowBackgroundHidden = rowBackgroundHidden;
+        node.DoubleTapEnabled = doubleTapEnabled;
+        node.DoubleTapActionName = doubleTapActionName;
+        node.HiddenInCompactWidth = hiddenInCompactWidth;
+        return node;
+    }
+
     public static MSUILabel Label(string key, string title, string accessibilityText, bool accessibilitySelected, bool accessibilityHidden, string speechLanguage, string announcement, double announcementRequest, bool systemFont, double layoutPriority, bool fixedWidth, bool rowBackgroundHidden, bool doubleTapEnabled, string doubleTapActionName, bool hiddenInCompactWidth, params MSUINode[] children)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);

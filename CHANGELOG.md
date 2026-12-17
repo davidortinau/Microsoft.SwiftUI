@@ -35,6 +35,7 @@ The migration name "Next" is gone from everything an app sees. Source break for 
 - `.PresentationCompactAdaptation` with `PresentationAdaptation`: a sheet that stays a sheet in a
   compact height.
 - `Label` with a title and child views as its icon.
+- `TextImage`: a short text drawn as a template image, for a toolbar button with no symbol.
 - `.OnScrollDirectionChange`: which way the person scrolls, once each time it changes.
 - `.SafeAreaInset` with `VerticalEdge`: views along the top or bottom edge that a scroll view's
   content scrolls behind.

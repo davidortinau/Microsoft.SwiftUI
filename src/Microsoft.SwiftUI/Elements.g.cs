@@ -87,6 +87,22 @@ public static class SwiftUIDefaults
     public static bool SecureFieldDoubleTapEnabled => false;
     public static string SecureFieldDoubleTapActionName => "";
     public static bool SecureFieldHiddenInCompactWidth => false;
+    public static string TextImageText => "";
+    public static double TextImageFontSize => 15.0;
+    public static bool TextImageFilled => false;
+    public static string TextImageAccessibilityText => "";
+    public static bool TextImageAccessibilitySelected => false;
+    public static bool TextImageAccessibilityHidden => false;
+    public static string TextImageSpeechLanguage => "";
+    public static string TextImageAnnouncement => "";
+    public static double TextImageAnnouncementRequest => 0.0;
+    public static bool TextImageSystemFont => false;
+    public static double TextImageLayoutPriority => 0.0;
+    public static bool TextImageFixedWidth => false;
+    public static bool TextImageRowBackgroundHidden => false;
+    public static bool TextImageDoubleTapEnabled => false;
+    public static string TextImageDoubleTapActionName => "";
+    public static bool TextImageHiddenInCompactWidth => false;
     public static string LabelTitle => "";
     public static string LabelAccessibilityText => "";
     public static bool LabelAccessibilitySelected => false;
@@ -1640,6 +1656,171 @@ public sealed class SecureField : Element
     internal override bool SetModifiers(MSUINode node, MSUIModifier[] modifiers)
     {
         ((MSUISecureField)node).Modifiers = modifiers;
+        return true;
+    }
+
+}
+
+/// <summary>
+/// A short text drawn as a template image (SwiftUI Image(size:label:renderer:)), for a toolbar
+/// button that needs an image but has no symbol, such as a language code. The bar tints it like a
+/// symbol; the image's accessibility label is the text.
+/// </summary>
+public sealed class TextImage : Element
+{
+    public TextImage(string key) : base(key) { }
+
+    public string Text { get; init; } = SwiftUIDefaults.TextImageText;
+    public double FontSize { get; init; } = SwiftUIDefaults.TextImageFontSize;
+    /// <summary>
+    /// Draws the text cut out of a filled rounded rectangle, for an on state.
+    /// </summary>
+    public bool Filled { get; init; } = SwiftUIDefaults.TextImageFilled;
+    public string AccessibilityText { get; init; } = SwiftUIDefaults.TextImageAccessibilityText;
+    public bool AccessibilitySelected { get; init; } = SwiftUIDefaults.TextImageAccessibilitySelected;
+    public bool AccessibilityHidden { get; init; } = SwiftUIDefaults.TextImageAccessibilityHidden;
+    public string SpeechLanguage { get; init; } = SwiftUIDefaults.TextImageSpeechLanguage;
+    public string Announcement { get; init; } = SwiftUIDefaults.TextImageAnnouncement;
+    public double AnnouncementRequest { get; init; } = SwiftUIDefaults.TextImageAnnouncementRequest;
+    public bool SystemFont { get; init; } = SwiftUIDefaults.TextImageSystemFont;
+    public double LayoutPriority { get; init; } = SwiftUIDefaults.TextImageLayoutPriority;
+    public bool FixedWidth { get; init; } = SwiftUIDefaults.TextImageFixedWidth;
+    public bool RowBackgroundHidden { get; init; } = SwiftUIDefaults.TextImageRowBackgroundHidden;
+    public bool DoubleTapEnabled { get; init; } = SwiftUIDefaults.TextImageDoubleTapEnabled;
+    public string DoubleTapActionName { get; init; } = SwiftUIDefaults.TextImageDoubleTapActionName;
+    public bool HiddenInCompactWidth { get; init; } = SwiftUIDefaults.TextImageHiddenInCompactWidth;
+    public System.Action<string>? DoubleTapped { get; init; }
+
+    internal override MSUINode CreateNode() => MSUIFactory.TextImage(Key);
+
+    internal override void Attach(MSUINode node, Mounted mounted)
+    {
+        var native = (MSUITextImage)node;
+        var target = new WeakReference<Mounted>(mounted);
+        native.SetDoubleTapped(value => Mounted.Invoke(target, current => ((TextImage)current.Element).DoubleTapped?.Invoke(value)));
+    }
+
+    internal override void Apply(MSUINode node, Element? previous, List<string> changed)
+    {
+        var native = (MSUITextImage)node;
+        var old = previous as TextImage;
+        if (old is null || old.Text != Text)
+        {
+            var sentText = Text;
+            native.Text = sentText;
+            SwiftUIDiagnostics.CountSet(sentText);
+            changed.Add("text");
+        }
+        if (old is null || old.FontSize != FontSize)
+        {
+            var sentFontSize = FontSize;
+            native.FontSize = sentFontSize;
+            SwiftUIDiagnostics.CountSet(sentFontSize);
+            changed.Add("fontSize");
+        }
+        if (old is null || old.Filled != Filled)
+        {
+            var sentFilled = Filled;
+            native.Filled = sentFilled;
+            SwiftUIDiagnostics.CountSet(sentFilled);
+            changed.Add("filled");
+        }
+        if (old is null || old.AccessibilityText != AccessibilityText)
+        {
+            var sentAccessibilityText = AccessibilityText;
+            native.AccessibilityText = sentAccessibilityText;
+            SwiftUIDiagnostics.CountSet(sentAccessibilityText);
+            changed.Add("accessibilityText");
+        }
+        if (old is null || old.AccessibilitySelected != AccessibilitySelected)
+        {
+            var sentAccessibilitySelected = AccessibilitySelected;
+            native.AccessibilitySelected = sentAccessibilitySelected;
+            SwiftUIDiagnostics.CountSet(sentAccessibilitySelected);
+            changed.Add("accessibilitySelected");
+        }
+        if (old is null || old.AccessibilityHidden != AccessibilityHidden)
+        {
+            var sentAccessibilityHidden = AccessibilityHidden;
+            native.AccessibilityHidden = sentAccessibilityHidden;
+            SwiftUIDiagnostics.CountSet(sentAccessibilityHidden);
+            changed.Add("accessibilityHidden");
+        }
+        if (old is null || old.SpeechLanguage != SpeechLanguage)
+        {
+            var sentSpeechLanguage = SpeechLanguage;
+            native.SpeechLanguage = sentSpeechLanguage;
+            SwiftUIDiagnostics.CountSet(sentSpeechLanguage);
+            changed.Add("speechLanguage");
+        }
+        if (old is null || old.Announcement != Announcement)
+        {
+            var sentAnnouncement = Announcement;
+            native.Announcement = sentAnnouncement;
+            SwiftUIDiagnostics.CountSet(sentAnnouncement);
+            changed.Add("announcement");
+        }
+        if (old is null || old.AnnouncementRequest != AnnouncementRequest)
+        {
+            var sentAnnouncementRequest = AnnouncementRequest;
+            native.AnnouncementRequest = sentAnnouncementRequest;
+            SwiftUIDiagnostics.CountSet(sentAnnouncementRequest);
+            changed.Add("announcementRequest");
+        }
+        if (old is null || old.SystemFont != SystemFont)
+        {
+            var sentSystemFont = SystemFont;
+            native.SystemFont = sentSystemFont;
+            SwiftUIDiagnostics.CountSet(sentSystemFont);
+            changed.Add("systemFont");
+        }
+        if (old is null || old.LayoutPriority != LayoutPriority)
+        {
+            var sentLayoutPriority = LayoutPriority;
+            native.LayoutPriority = sentLayoutPriority;
+            SwiftUIDiagnostics.CountSet(sentLayoutPriority);
+            changed.Add("layoutPriority");
+        }
+        if (old is null || old.FixedWidth != FixedWidth)
+        {
+            var sentFixedWidth = FixedWidth;
+            native.FixedWidth = sentFixedWidth;
+            SwiftUIDiagnostics.CountSet(sentFixedWidth);
+            changed.Add("fixedWidth");
+        }
+        if (old is null || old.RowBackgroundHidden != RowBackgroundHidden)
+        {
+            var sentRowBackgroundHidden = RowBackgroundHidden;
+            native.RowBackgroundHidden = sentRowBackgroundHidden;
+            SwiftUIDiagnostics.CountSet(sentRowBackgroundHidden);
+            changed.Add("rowBackgroundHidden");
+        }
+        if (old is null || old.DoubleTapEnabled != DoubleTapEnabled)
+        {
+            var sentDoubleTapEnabled = DoubleTapEnabled;
+            native.DoubleTapEnabled = sentDoubleTapEnabled;
+            SwiftUIDiagnostics.CountSet(sentDoubleTapEnabled);
+            changed.Add("doubleTapEnabled");
+        }
+        if (old is null || old.DoubleTapActionName != DoubleTapActionName)
+        {
+            var sentDoubleTapActionName = DoubleTapActionName;
+            native.DoubleTapActionName = sentDoubleTapActionName;
+            SwiftUIDiagnostics.CountSet(sentDoubleTapActionName);
+            changed.Add("doubleTapActionName");
+        }
+        if (old is null || old.HiddenInCompactWidth != HiddenInCompactWidth)
+        {
+            var sentHiddenInCompactWidth = HiddenInCompactWidth;
+            native.HiddenInCompactWidth = sentHiddenInCompactWidth;
+            SwiftUIDiagnostics.CountSet(sentHiddenInCompactWidth);
+            changed.Add("hiddenInCompactWidth");
+        }
+    }
+
+    internal override bool SetModifiers(MSUINode node, MSUIModifier[] modifiers)
+    {
+        ((MSUITextImage)node).Modifiers = modifiers;
         return true;
     }
 

@@ -555,6 +555,39 @@
       ]
     },
     {
+      "name": "TextImage",
+      "doc": "A short text drawn as a template image (SwiftUI Image(size:label:renderer:)), for a toolbar button that needs an image but has no symbol, such as a language code. The bar tints it like a symbol; the image's accessibility label is the text.",
+      "properties": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "fontSize",
+          "type": "double",
+          "default": 15.0
+        },
+        {
+          "name": "filled",
+          "type": "bool",
+          "default": false,
+          "doc": "Draws the text cut out of a filled rounded rectangle, for an on state."
+        }
+      ],
+      "body": [
+        "let size = CGSize(width: max(CGFloat(model.fontSize) * 1.6, CGFloat(model.text.count) * CGFloat(model.fontSize) * 0.75), height: CGFloat(model.fontSize) * 1.3)",
+        "Image(size: size, label: Text(verbatim: model.text)) { context in",
+        "    if model.filled {",
+        "        context.fill(Path(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: size.height / 4), with: .color(.black))",
+        "        context.blendMode = .destinationOut",
+        "    }",
+        "    context.draw(Text(verbatim: model.text).font(.system(size: CGFloat(model.fontSize), weight: .semibold)), at: CGPoint(x: size.width / 2, y: size.height / 2))",
+        "}",
+        ".renderingMode(.template)"
+      ]
+    },
+    {
       "name": "Label",
       "doc": "SwiftUI Label with a title and an icon made of the child views, for example a short Text where no symbol fits. A toolbar, or the toolbar rail of an opened foldable iPhone on its side, shows only the icon.",
       "properties": [

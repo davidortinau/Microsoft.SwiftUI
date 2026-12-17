@@ -336,6 +336,66 @@ interface MSUISecureField
 
 [BaseType(typeof(MSUINode))]
 [DisableDefaultCtor]
+interface MSUITextImage
+{
+    [Export("modifiers", ArgumentSemantic.Copy)]
+    MSUIModifier[] Modifiers { get; set; }
+
+    [Export("text")]
+    string Text { get; set; }
+
+    [Export("fontSize")]
+    double FontSize { get; set; }
+
+    [Export("filled")]
+    bool Filled { get; set; }
+
+    [Export("accessibilityText")]
+    string AccessibilityText { get; set; }
+
+    [Export("accessibilitySelected")]
+    bool AccessibilitySelected { get; set; }
+
+    [Export("accessibilityHidden")]
+    bool AccessibilityHidden { get; set; }
+
+    [Export("speechLanguage")]
+    string SpeechLanguage { get; set; }
+
+    [Export("announcement")]
+    string Announcement { get; set; }
+
+    [Export("announcementRequest")]
+    double AnnouncementRequest { get; set; }
+
+    [Export("systemFont")]
+    bool SystemFont { get; set; }
+
+    [Export("layoutPriority")]
+    double LayoutPriority { get; set; }
+
+    [Export("fixedWidth")]
+    bool FixedWidth { get; set; }
+
+    [Export("rowBackgroundHidden")]
+    bool RowBackgroundHidden { get; set; }
+
+    [Export("doubleTapEnabled")]
+    bool DoubleTapEnabled { get; set; }
+
+    [Export("doubleTapActionName")]
+    string DoubleTapActionName { get; set; }
+
+    [Export("hiddenInCompactWidth")]
+    bool HiddenInCompactWidth { get; set; }
+
+    [Export("setDoubleTapped:")]
+    void SetDoubleTapped(Action<string> handler);
+
+}
+
+[BaseType(typeof(MSUINode))]
+[DisableDefaultCtor]
 interface MSUILabel
 {
     [Export("modifiers", ArgumentSemantic.Copy)]
@@ -3750,6 +3810,9 @@ interface MSUIFactory
 
     [Static, Export("secureFieldWithKey:")]
     MSUISecureField SecureField(string key);
+
+    [Static, Export("textImageWithKey:")]
+    MSUITextImage TextImage(string key);
 
     [Static, Export("labelWithKey:")]
     MSUILabel Label(string key);

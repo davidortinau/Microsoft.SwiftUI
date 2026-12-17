@@ -247,6 +247,49 @@ private struct MSUISecureFieldView: View {
     }
 }
 
+@objc(MSUITextImage)
+@Observable
+public final class MSUITextImage: MSUINode, SwiftUICommonModel, MSUIModifiable {
+    @objc public var modifiers: [MSUIModifier] = []
+    @objc public var text: String = ""
+    @objc public var fontSize: Double = 15.0
+    @objc public var filled: Bool = false
+    @objc public var accessibilityText: String = ""
+    @objc public var accessibilitySelected: Bool = false
+    @objc public var accessibilityHidden: Bool = false
+    @objc public var speechLanguage: String = ""
+    @objc public var announcement: String = ""
+    @objc public var announcementRequest: Double = 0.0
+    @objc public var systemFont: Bool = false
+    @objc public var layoutPriority: Double = 0.0
+    @objc public var fixedWidth: Bool = false
+    @objc public var rowBackgroundHidden: Bool = false
+    @objc public var doubleTapEnabled: Bool = false
+    @objc public var doubleTapActionName: String = ""
+    @objc public var hiddenInCompactWidth: Bool = false
+    @ObservationIgnored public var doubleTapped: ((String) -> Void)?
+    @objc(setDoubleTapped:)
+    public func setDoubleTapped(_ handler: @escaping (String) -> Void) {
+        self.doubleTapped = handler
+    }
+}
+
+private struct MSUITextImageView: View {
+    let model: MSUITextImage
+    var body: some View {
+        let _ = msuiCountBody(model.key)
+        let size = CGSize(width: max(CGFloat(model.fontSize) * 1.6, CGFloat(model.text.count) * CGFloat(model.fontSize) * 0.75), height: CGFloat(model.fontSize) * 1.3)
+        Image(size: size, label: Text(verbatim: model.text)) { context in
+            if model.filled {
+                context.fill(Path(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: size.height / 4), with: .color(.black))
+                context.blendMode = .destinationOut
+            }
+            context.draw(Text(verbatim: model.text).font(.system(size: CGFloat(model.fontSize), weight: .semibold)), at: CGPoint(x: size.width / 2, y: size.height / 2))
+        }
+        .renderingMode(.template)
+    }
+}
+
 @objc(MSUILabel)
 @Observable
 public final class MSUILabel: MSUINode, SwiftUICommonModel, MSUIModifiable {
@@ -4064,6 +4107,10 @@ public final class MSUIFactory: NSObject {
     public static func secureField(key: String) -> MSUISecureField {
         MSUISecureField(key: key)
     }
+    @objc(textImageWithKey:)
+    public static func textImage(key: String) -> MSUITextImage {
+        MSUITextImage(key: key)
+    }
     @objc(labelWithKey:)
     public static func label(key: String) -> MSUILabel {
         MSUILabel(key: key)
@@ -4442,6 +4489,7 @@ func msuiRender(_ node: MSUINode) -> AnyView {
     case let model as MSUIText: return AnyView(SwiftUIModifierChain(model: model, content: AnyView(MSUITextView(model: model).msuiCommon(model))))
     case let model as MSUITextField: return AnyView(SwiftUIModifierChain(model: model, content: AnyView(MSUITextFieldView(model: model).msuiCommon(model))))
     case let model as MSUISecureField: return AnyView(SwiftUIModifierChain(model: model, content: AnyView(MSUISecureFieldView(model: model).msuiCommon(model))))
+    case let model as MSUITextImage: return AnyView(SwiftUIModifierChain(model: model, content: AnyView(MSUITextImageView(model: model).msuiCommon(model))))
     case let model as MSUILabel: return AnyView(SwiftUIModifierChain(model: model, content: AnyView(MSUILabelView(model: model).msuiCommon(model))))
     case let model as MSUILabeledContent: return AnyView(SwiftUIModifierChain(model: model, content: AnyView(MSUILabeledContentView(model: model).msuiCommon(model))))
     case let model as MSUIVStack: return AnyView(SwiftUIModifierChain(model: model, content: AnyView(MSUIVStackView(model: model).msuiCommon(model))))
