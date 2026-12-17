@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+### Names
+
+The migration name "Next" is gone from everything an app sees. Source break for every app:
+
+- Assemblies and namespaces: `Microsoft.SwiftUI.Next` is now `Microsoft.SwiftUI`
+  (`Microsoft.SwiftUI.Elements`, `Microsoft.SwiftUI.Native`), and
+  `Microsoft.SwiftUI.Next.Map` is now `Microsoft.SwiftUI.Map`. The package IDs do not change.
+- Types: the `Next` prefix is now `SwiftUI`: `SwiftUIApplication.Run`, `SwiftUIScenePhase`,
+  `SwiftUIDiagnostics`, `SwiftUIExtensions`, `SwiftUILocalization`, `SwiftUIScrollAction`,
+  `SwiftUIDefaults`.
+- Native frameworks: `MicrosoftSwiftUINext.framework` is now `MicrosoftSwiftUI.framework`
+  (`MicrosoftSwiftUIMap.framework`), and the Objective-C classes have the prefix `MSUI`
+  (was `NXT`). A Swift extension imports `MicrosoftSwiftUI`.
+- Analyzer IDs: `NEXT1001`-`NEXT1004` are now `MSUI1001`-`MSUI1004`.
+- Log markers and environment variables: `NEXT_...` and `SWIFTUINEXT_...` are now `MSUI_...`.
+- Repository: `schemas/views.json` and `schemas/map.json`, `tools/swiftui/generate.py`,
+  `scripts/pack.sh`, `scripts/build-ios-simulator.sh`, `scripts/build-map.sh`.
+
+### Added
+
+- `ArrangementView` (SwiftUI `ArrangementView`, iOS 27.1 and macOS 27.1): primary and secondary
+  content that the system places for the device, for example on the two sides of the hinge of a
+  foldable iPhone. `Style` is `automatic`, `split` or `overlay`, with `Axes`. On an earlier
+  system the two children are side by side.
+- `.SplitArrangementLayoutRatio`, `.SplitArrangementLayoutSize` and `.OverlayArrangementEdge`
+  for the parts of an `ArrangementView`.
+- `.PresentationBackgroundInteraction` for a sheet whose background stays usable.
+
 ### Package IDs
 
 - The core package ID is now `Microsoft.SwiftUI` (was `Microsoft.SwiftUI.Next`).

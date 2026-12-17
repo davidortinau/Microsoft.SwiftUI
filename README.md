@@ -1,6 +1,6 @@
 # Microsoft.SwiftUI
 
-SwiftUI Next (package `Microsoft.SwiftUI`) lets a pure .NET app on `net11.0-ios` and `net11.0-macos` describe its
+Microsoft.SwiftUI lets a pure .NET app on `net11.0-ios` and `net11.0-macos` describe its
 UI in C# and show it as real SwiftUI views. It has no MAUI project or package
 dependency.
 
@@ -8,8 +8,8 @@ dependency.
 
 | Package | Assembly and namespace | Contents |
 |---|---|---|
-| `Microsoft.SwiftUI` | `Microsoft.SwiftUI.Next` | Elements, reconciler, `NextApplication.Run`, analyzers |
-| `Microsoft.SwiftUI.Map` | `Microsoft.SwiftUI.Next.Map` | SwiftUI MapKit `Map` views |
+| `Microsoft.SwiftUI` | `Microsoft.SwiftUI` | Elements, reconciler, `SwiftUIApplication.Run`, analyzers |
+| `Microsoft.SwiftUI.Map` | `Microsoft.SwiftUI.Map` | SwiftUI MapKit `Map` views |
 
 ```xml
 <PackageReference Include="Microsoft.SwiftUI" Version="0.2.0-preview.1" />
@@ -23,26 +23,26 @@ that needs the 0.1.x bridge must pin its 0.1.x version.
 
 ## Design rule
 
-The specification is plain SwiftUI. Next provides SwiftUI views and modifiers
+The specification is plain SwiftUI. Microsoft.SwiftUI provides SwiftUI views and modifiers
 1:1 from the schema. It adds no behavior that plain SwiftUI does not have: no
 added hit shapes, gesture layers, or tap forwarding. A C# app gets the same
 result as the same SwiftUI code written in Swift. To check a behavior, compare
-Next with a plain SwiftUI probe at the same spot.
+Microsoft.SwiftUI with a plain SwiftUI probe at the same spot.
 
 ## Layout
 
-- `schemas/next-views.json`: the view schema. Each view has its properties and
+- `schemas/views.json`: the view schema. Each view has its properties and
   its SwiftUI body.
-- `tools/swiftui-next/generate.py`: generates the Swift views, the
+- `tools/swiftui/generate.py`: generates the Swift views, the
   Objective-C binding, and the C# elements from the schema. Run
-  `python3 tools/swiftui-next/generate.py` after a schema change, and
-  `python3 tools/swiftui-next/generate.py --check` to make sure that the
+  `python3 tools/swiftui/generate.py` after a schema change, and
+  `python3 tools/swiftui/generate.py --check` to make sure that the
   generated files are current.
-- `native/MicrosoftSwiftUINext`: the Swift package (generated `Views.g.swift`
+- `native/MicrosoftSwiftUI`: the Swift package (generated `Views.g.swift`
   and the hand-written `Runtime.swift`).
-- `src/Microsoft.SwiftUI.Next`: the C# library of the `Microsoft.SwiftUI` package (elements, reconciler,
-  `NextApplication.Run`).
-- `samples/SwiftUINext.*` and `tests/SwiftUINext.*.UITests`: sample apps and
+- `src/Microsoft.SwiftUI`: the C# library of the `Microsoft.SwiftUI` package (elements, reconciler,
+  `SwiftUIApplication.Run`).
+- `samples/MicrosoftSwiftUI.*` and `tests/MicrosoftSwiftUI.*.UITests`: sample apps and
   their XCUITest suites.
 
 For a partial C# member-name collision, keep the SwiftUI modifier name. The
@@ -55,20 +55,20 @@ signature and body.
 ## Build
 
 ```bash
-bash scripts/build-next-ios-simulator.sh
-dotnet build samples/SwiftUINext.Settings -f net11.0-ios -p:NuGetAudit=false
-python3 -m unittest discover -s tools/swiftui-next -q
+bash scripts/build-ios-simulator.sh
+dotnet build samples/MicrosoftSwiftUI.Settings -f net11.0-ios -p:NuGetAudit=false
+python3 -m unittest discover -s tools/swiftui -q
 ```
 
-`build-next-ios-simulator.sh` (and so `pack-next.sh`) runs `generate.py --check`
+`build-ios-simulator.sh` (and so `pack.sh`) runs `generate.py --check`
 and `swift test` for the native spec parser tests before it archives.
 
-To make the packages, use `bash scripts/pack-next.sh <version> <output-directory>`.
+To make the packages, use `bash scripts/pack.sh <version> <output-directory>`.
 It makes `Microsoft.SwiftUI` and `Microsoft.SwiftUI.Map` (the MapKit
-views, from `schemas/next-map.json`). The Map package needs the same core version.
+views, from `schemas/map.json`). The Map package needs the same core version.
 It builds the iOS device, iOS simulator and macOS slices and makes a full rebuild.
 Then it checks that each `resources.zip` has all three slices. The pack fails if
-the framework has fewer slices (for example, after a `NEXT_SKIP_DEVICE=1` build).
+the framework has fewer slices (for example, after a `MSUI_SKIP_DEVICE=1` build).
 
 Both libraries are `IsTrimmable` and `IsAotCompatible`. `src/TrimAotWarnings.props`
 makes every trim and AOT analyzer warning (IL2xxx, IL3xxx) an error, so a build or
@@ -77,10 +77,10 @@ pack with a new trim or AOT warning fails.
 ## Use
 
 ```csharp
-using Microsoft.SwiftUI.Next;
-using Microsoft.SwiftUI.Next.Elements;
+using Microsoft.SwiftUI;
+using Microsoft.SwiftUI.Elements;
 
-NextApplication.Run(() => new MyScreen());
+SwiftUIApplication.Run(() => new MyScreen());
 ```
 
 `MyScreen` is a `Component` whose `Body()` returns elements. `Run` makes and
@@ -99,7 +99,7 @@ intermediates, and the OS stops them with SIGKILL.
 For a scene's default window size, use the generic C# content adapter:
 
 ```csharp
-NextApplication.Run(new WindowGroup<MyScreen>(() => new MyScreen())
+SwiftUIApplication.Run(new WindowGroup<MyScreen>(() => new MyScreen())
     .DefaultSize(width: 1120, height: 680));
 ```
 
@@ -188,7 +188,7 @@ The `.Toolbar(...)` modifier accepts ordered `ToolbarItem`, `ToolbarItemGroup`,
 and `ToolbarSpacer` elements. For a keyboard accessory, set `Placement = "keyboard"`.
 Known runtime gap on iOS 26.5: the managed host can omit keyboard-button
 accessibility IDs and expose a disabled image instead of the enabled button.
-Plain SwiftUI and a native Swift host using the same Next framework expose the
+Plain SwiftUI and a native Swift host using the same Microsoft.SwiftUI framework expose the
 buttons. Pixel parity does not establish accessibility parity. The unskipped
 `KeyboardAccessibilityTests` regression gate records this difference.
 Group children are views, so a `Spacer` can separate buttons inside a group.

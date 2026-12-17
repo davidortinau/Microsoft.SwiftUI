@@ -105,7 +105,7 @@ final class PlainProbeTests: XCTestCase {
     }
 
     // .36: does a foregroundStyle above the stack change the text toolbar button color?
-    // (Next Theme foreground when unset: no modifier, .foreground or .primary.)
+    // (Microsoft.SwiftUI Theme foreground when unset: no modifier, .foreground or .primary.)
     func test13ToolbarForegroundStyle() {
         func red(_ p: [(Int, Int, Int)]) -> Int { p.filter { $0.0 > 190 && $0.1 < 90 && $0.2 < 90 }.count }
         func white(_ p: [(Int, Int, Int)]) -> Int { p.filter { $0.0 > 200 && $0.1 > 200 && $0.2 > 200 }.count }
@@ -120,7 +120,7 @@ final class PlainProbeTests: XCTestCase {
         }
     }
 
-    // .35: the spots of Parity29, and a map pin corner (no Next test yet: MapTests is in the Beans
+    // .35: the spots of Parity29, and a map pin corner (no Microsoft.SwiftUI test yet: MapTests is in the Beans
     // UITests, which cannot restore while the feed returns 401).
     func test4HitShapes() {
         let app = launch("hit")
@@ -213,7 +213,7 @@ final class PlainProbeTests: XCTestCase {
         XCTAssertEqual([a, b, c, d, e], ["Taps: 0", "Taps: 0", "Taps: 1", "Taps: 11", "Taps: 21"])
         shot("plain-listrow")
     }
-    // .36 onTapGesture probes T1-T4 (the Next copy is Parity36Tests.test2TapGestureMatchesPlainSwiftUI).
+    // .36 onTapGesture probes T1-T4 (the Microsoft.SwiftUI copy is Parity36Tests.test2TapGestureMatchesPlainSwiftUI).
     func test10TapGesture() {
         let app = launch("tap")
         let count = app.staticTexts["t.count"]
@@ -253,7 +253,7 @@ final class PlainProbeTests: XCTestCase {
         RunLoop.current.run(until: Date().addingTimeInterval(1))
         shot("plain-order")
         for line in OrderProbe.measure(app) { print(line) }
-        // The measured plain results that the Next order probes are compared with.
+        // The measured plain results that the Microsoft.SwiftUI order probes are compared with.
         let o1 = OrderProbe.insetValues(app, "o1", OrderProbe.red)
         let o2 = OrderProbe.insetValues(app, "o2", OrderProbe.red)
         let o3 = OrderProbe.box(app.staticTexts["o3.text"].frame.insetBy(dx: -110, dy: -40), OrderProbe.blue)
@@ -346,7 +346,7 @@ final class PlainProbeTests: XCTestCase {
         shot("plain-symbol")
     }
 
-    // H1: a tile tap in ScrollView { LazyVStack { LazyVGrid } } (the Next Scroll form) pushes the page.
+    // H1: a tile tap in ScrollView { LazyVStack { LazyVGrid } } (the Microsoft.SwiftUI Scroll form) pushes the page.
     func test20HangLazy() { hang("hanglazy") }
     // H2: the same with a VStack (a plain ScrollView has no lazy stack).
     func test21HangVStack() { hang("hangvstack") }
@@ -611,7 +611,7 @@ enum SpellPixels {
 
 /// The T1-T4 tap sequence. The same code is in Parity36Tests, so both apps get the same taps.
 enum TapProbe {
-    /// Measured in plain SwiftUI (test10TapGesture); the Next probe must give the same values.
+    /// Measured in plain SwiftUI (test10TapGesture); the Microsoft.SwiftUI probe must give the same values.
     static let expected = ["Taps: 1", "Taps: 2", "Taps: 12", "Taps: 112", "Taps: 1112", "Taps: 1112", "Taps: 11112"]
 
     static func run(_ app: XCUIApplication, tapAt: (CGFloat, CGFloat) -> Void) -> [String] {

@@ -1,7 +1,7 @@
 <Project>
   <!-- Trim and NativeAOT analysis for the packaged libraries. IsTrimmable and IsAotCompatible turn on
        the trim, AOT, and single-file analyzers. Their warnings (IL2001-IL2125, IL3000-IL3059) are errors in
-       every build, so a local build, pack-next.sh, and CI fail on a new trim or AOT warning.
+       every build, so a local build, pack.sh, and CI fail on a new trim or AOT warning.
        WarningsAsErrors has no ranges, so the IDs are listed. -->
   <PropertyGroup>
     <IsTrimmable>true</IsTrimmable>
