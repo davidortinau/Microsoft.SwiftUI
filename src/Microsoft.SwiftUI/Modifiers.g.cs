@@ -1007,10 +1007,16 @@ internal sealed record PresentationBackgroundInteractionModifier(global::Microso
     internal override long PayloadBytes => SwiftUIDiagnostics.Bytes(Interaction.Spec());
 }
 
-internal sealed record SplitArrangementLayoutRatioModifier(double? Ratio) : Modifier
+internal sealed record SplitArrangementLayoutRatioRatioModifier(double? Ratio) : Modifier
 {
-    internal override MSUIModifier ToNative(ModifierTarget target) => MSUIFactory.ModSplitArrangementLayoutRatio(Ratio ?? double.NaN);
+    internal override MSUIModifier ToNative(ModifierTarget target) => MSUIFactory.ModSplitArrangementLayoutRatioRatio(Ratio ?? double.NaN);
     internal override long PayloadBytes => 8;
+}
+
+internal sealed record SplitArrangementLayoutRatioLimitsModifier(double? MinHorizontal, double? IdealHorizontal, double? MaxHorizontal, double? MinVertical, double? IdealVertical, double? MaxVertical) : Modifier
+{
+    internal override MSUIModifier ToNative(ModifierTarget target) => MSUIFactory.ModSplitArrangementLayoutRatioLimits(MinHorizontal ?? double.NaN, IdealHorizontal ?? double.NaN, MaxHorizontal ?? double.NaN, MinVertical ?? double.NaN, IdealVertical ?? double.NaN, MaxVertical ?? double.NaN);
+    internal override long PayloadBytes => 8 + 8 + 8 + 8 + 8 + 8;
 }
 
 internal sealed record SplitArrangementLayoutSizeModifier(double? MinWidth, double? IdealWidth, double? MaxWidth, double? MinHeight, double? IdealHeight, double? MaxHeight) : Modifier
@@ -1771,7 +1777,23 @@ public static class ElementModifiers
     /// </remarks>
     public static T SplitArrangementLayoutRatio<T>(this T element, double? ratio) where T : global::Microsoft.SwiftUI.Elements.Element
     {
-        return (T)element.WithModifier(new SplitArrangementLayoutRatioModifier(ratio));
+        return (T)element.WithModifier(new SplitArrangementLayoutRatioRatioModifier(ratio));
+    }
+
+    /// <summary>
+    /// Sets the least, preferred and greatest share of a split ArrangementView that this part takes,
+    /// for a side-by-side split and for a stacked one (iOS 27.1 and macOS 27.1 or later). Apply it to
+    /// the primary or the secondary content. On earlier systems it has no effect, as the same Swift
+    /// code behind an availability check.
+    /// </summary>
+    /// <remarks>
+    /// SwiftUI: splitArrangementLayoutRatio(minHorizontal: CGFloat? = nil, idealHorizontal: CGFloat? =
+    /// nil, maxHorizontal: CGFloat? = nil, minVertical: CGFloat? = nil, idealVertical: CGFloat? = nil,
+    /// maxVertical: CGFloat? = nil) -&gt; some View.
+    /// </remarks>
+    public static T SplitArrangementLayoutRatio<T>(this T element, double? minHorizontal = null, double? idealHorizontal = null, double? maxHorizontal = null, double? minVertical = null, double? idealVertical = null, double? maxVertical = null) where T : global::Microsoft.SwiftUI.Elements.Element
+    {
+        return (T)element.WithModifier(new SplitArrangementLayoutRatioLimitsModifier(minHorizontal, idealHorizontal, maxHorizontal, minVertical, idealVertical, maxVertical));
     }
 
     /// <summary>

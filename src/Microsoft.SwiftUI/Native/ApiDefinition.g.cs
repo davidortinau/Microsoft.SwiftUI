@@ -3889,8 +3889,11 @@ interface MSUIFactory
     [Static, Export("modPresentationBackgroundInteractionWithInteraction:")]
     MSUIModifier ModPresentationBackgroundInteraction(string interaction);
 
-    [Static, Export("modSplitArrangementLayoutRatioWithRatio:")]
-    MSUIModifier ModSplitArrangementLayoutRatio(double ratio);
+    [Static, Export("modSplitArrangementLayoutRatioRatioWithRatio:")]
+    MSUIModifier ModSplitArrangementLayoutRatioRatio(double ratio);
+
+    [Static, Export("modSplitArrangementLayoutRatioLimitsWithMinHorizontal:idealHorizontal:maxHorizontal:minVertical:idealVertical:maxVertical:")]
+    MSUIModifier ModSplitArrangementLayoutRatioLimits(double minHorizontal, double idealHorizontal, double maxHorizontal, double minVertical, double idealVertical, double maxVertical);
 
     [Static, Export("modSplitArrangementLayoutSizeWithMinWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:")]
     MSUIModifier ModSplitArrangementLayoutSize(double minWidth, double idealWidth, double maxWidth, double minHeight, double idealHeight, double maxHeight);

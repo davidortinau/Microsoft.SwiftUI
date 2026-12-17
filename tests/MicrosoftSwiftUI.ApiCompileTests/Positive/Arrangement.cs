@@ -14,7 +14,8 @@ internal static class Arrangement
             [
                 new Text("arrangement.primary") { Value = "Primary" }.SplitArrangementLayoutRatio(0.6),
                 new Text("arrangement.secondary") { Value = "Secondary" }
-                    .SplitArrangementLayoutSize(minWidth: 240, maxWidth: 360),
+                    .SplitArrangementLayoutSize(minWidth: 240, maxWidth: 360)
+                    .SplitArrangementLayoutRatio(minHorizontal: 0.3, idealHorizontal: 0.4, maxHorizontal: 0.5),
             ],
         };
 

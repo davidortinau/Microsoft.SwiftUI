@@ -390,6 +390,19 @@ extension View {
         }
     }
 
+    @ViewBuilder func msuiModSplitArrangementLayoutRatio(
+        minHorizontal: CGFloat?, idealHorizontal: CGFloat?, maxHorizontal: CGFloat?,
+        minVertical: CGFloat?, idealVertical: CGFloat?, maxVertical: CGFloat?
+    ) -> some View {
+        if #available(iOS 27.1, macOS 27.1, *) {
+            splitArrangementLayoutRatio(
+                minHorizontal: minHorizontal, idealHorizontal: idealHorizontal, maxHorizontal: maxHorizontal,
+                minVertical: minVertical, idealVertical: idealVertical, maxVertical: maxVertical)
+        } else {
+            self
+        }
+    }
+
     @ViewBuilder func msuiModSplitArrangementLayoutSize(
         minWidth: CGFloat?, idealWidth: CGFloat?, maxWidth: CGFloat?,
         minHeight: CGFloat?, idealHeight: CGFloat?, maxHeight: CGFloat?

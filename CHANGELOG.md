@@ -26,7 +26,8 @@ The migration name "Next" is gone from everything an app sees. Source break for 
   content that the system places for the device, for example on the two sides of the hinge of a
   foldable iPhone. `Style` is `automatic`, `split` or `overlay`, with `Axes`. On an earlier
   system the two children are side by side.
-- `.SplitArrangementLayoutRatio`, `.SplitArrangementLayoutSize` and `.OverlayArrangementEdge`
+- `.SplitArrangementLayoutRatio` (one share, or the least, preferred and greatest share for each
+  axis), `.SplitArrangementLayoutSize` and `.OverlayArrangementEdge`
   for the parts of an `ArrangementView`.
 - `.PresentationBackgroundInteraction` for a sheet whose background stays usable.
 

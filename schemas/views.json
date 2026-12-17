@@ -4008,12 +4008,28 @@
     },
     {
       "name": "splitArrangementLayoutRatio",
+      "variant": "Ratio",
       "swift": "splitArrangementLayoutRatio(_ ratio: CGFloat?) -> some View",
       "doc": "Sets the share of a split ArrangementView that this part takes (iOS 27.1 and macOS 27.1 or later). Apply it to the primary or the secondary content. Null keeps the system ratio. On earlier systems it has no effect, as the same Swift code behind if #available.",
       "arguments": [
         { "name": "ratio", "type": "double?" }
       ],
       "body": "content.msuiModSplitArrangementLayoutRatio(ratio)"
+    },
+    {
+      "name": "splitArrangementLayoutRatio",
+      "variant": "Limits",
+      "swift": "splitArrangementLayoutRatio(minHorizontal: CGFloat? = nil, idealHorizontal: CGFloat? = nil, maxHorizontal: CGFloat? = nil, minVertical: CGFloat? = nil, idealVertical: CGFloat? = nil, maxVertical: CGFloat? = nil) -> some View",
+      "doc": "Sets the least, preferred and greatest share of a split ArrangementView that this part takes, for a side-by-side split and for a stacked one (iOS 27.1 and macOS 27.1 or later). Apply it to the primary or the secondary content. On earlier systems it has no effect, as the same Swift code behind an availability check.",
+      "arguments": [
+        { "name": "minHorizontal", "type": "double?", "default": null },
+        { "name": "idealHorizontal", "type": "double?", "default": null },
+        { "name": "maxHorizontal", "type": "double?", "default": null },
+        { "name": "minVertical", "type": "double?", "default": null },
+        { "name": "idealVertical", "type": "double?", "default": null },
+        { "name": "maxVertical", "type": "double?", "default": null }
+      ],
+      "body": "content.msuiModSplitArrangementLayoutRatio(minHorizontal: minHorizontal, idealHorizontal: idealHorizontal, maxHorizontal: maxHorizontal, minVertical: minVertical, idealVertical: idealVertical, maxVertical: maxVertical)"
     },
     {
       "name": "splitArrangementLayoutSize",

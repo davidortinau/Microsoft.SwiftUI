@@ -4204,8 +4204,10 @@ public final class MSUIFactory: NSObject {
     public static func modPresentationBackground(style: String) -> MSUIModifier { MSUIModPresentationBackground(style: style) }
     @objc(modPresentationBackgroundInteractionWithInteraction:)
     public static func modPresentationBackgroundInteraction(interaction: String) -> MSUIModifier { MSUIModPresentationBackgroundInteraction(interaction: interaction) }
-    @objc(modSplitArrangementLayoutRatioWithRatio:)
-    public static func modSplitArrangementLayoutRatio(ratio: Double) -> MSUIModifier { MSUIModSplitArrangementLayoutRatio(ratio: ratio) }
+    @objc(modSplitArrangementLayoutRatioRatioWithRatio:)
+    public static func modSplitArrangementLayoutRatioRatio(ratio: Double) -> MSUIModifier { MSUIModSplitArrangementLayoutRatioRatio(ratio: ratio) }
+    @objc(modSplitArrangementLayoutRatioLimitsWithMinHorizontal:idealHorizontal:maxHorizontal:minVertical:idealVertical:maxVertical:)
+    public static func modSplitArrangementLayoutRatioLimits(minHorizontal: Double, idealHorizontal: Double, maxHorizontal: Double, minVertical: Double, idealVertical: Double, maxVertical: Double) -> MSUIModifier { MSUIModSplitArrangementLayoutRatioLimits(minHorizontal: minHorizontal, idealHorizontal: idealHorizontal, maxHorizontal: maxHorizontal, minVertical: minVertical, idealVertical: idealVertical, maxVertical: maxVertical) }
     @objc(modSplitArrangementLayoutSizeWithMinWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:)
     public static func modSplitArrangementLayoutSize(minWidth: Double, idealWidth: Double, maxWidth: Double, minHeight: Double, idealHeight: Double, maxHeight: Double) -> MSUIModifier { MSUIModSplitArrangementLayoutSize(minWidth: minWidth, idealWidth: idealWidth, maxWidth: maxWidth, minHeight: minHeight, idealHeight: idealHeight, maxHeight: maxHeight) }
     @objc(modOverlayArrangementEdgeWithEdge:)
@@ -5043,7 +5045,7 @@ final class MSUIModPresentationBackgroundInteraction: MSUIModifier {
     }
 }
 
-final class MSUIModSplitArrangementLayoutRatio: MSUIModifier {
+final class MSUIModSplitArrangementLayoutRatioRatio: MSUIModifier {
     let ratio: Double
     init(ratio: Double) {
         self.ratio = ratio
@@ -5053,6 +5055,34 @@ final class MSUIModSplitArrangementLayoutRatio: MSUIModifier {
     override func apply(_ content: AnyView) -> AnyView {
         let ratio: CGFloat? = self.ratio.isNaN ? nil : CGFloat(self.ratio)
         return AnyView(content.msuiModSplitArrangementLayoutRatio(ratio))
+    }
+}
+
+final class MSUIModSplitArrangementLayoutRatioLimits: MSUIModifier {
+    let minHorizontal: Double
+    let idealHorizontal: Double
+    let maxHorizontal: Double
+    let minVertical: Double
+    let idealVertical: Double
+    let maxVertical: Double
+    init(minHorizontal: Double, idealHorizontal: Double, maxHorizontal: Double, minVertical: Double, idealVertical: Double, maxVertical: Double) {
+        self.minHorizontal = minHorizontal
+        self.idealHorizontal = idealHorizontal
+        self.maxHorizontal = maxHorizontal
+        self.minVertical = minVertical
+        self.idealVertical = idealVertical
+        self.maxVertical = maxVertical
+        super.init()
+    }
+
+    override func apply(_ content: AnyView) -> AnyView {
+        let minHorizontal: CGFloat? = self.minHorizontal.isNaN ? nil : CGFloat(self.minHorizontal)
+        let idealHorizontal: CGFloat? = self.idealHorizontal.isNaN ? nil : CGFloat(self.idealHorizontal)
+        let maxHorizontal: CGFloat? = self.maxHorizontal.isNaN ? nil : CGFloat(self.maxHorizontal)
+        let minVertical: CGFloat? = self.minVertical.isNaN ? nil : CGFloat(self.minVertical)
+        let idealVertical: CGFloat? = self.idealVertical.isNaN ? nil : CGFloat(self.idealVertical)
+        let maxVertical: CGFloat? = self.maxVertical.isNaN ? nil : CGFloat(self.maxVertical)
+        return AnyView(content.msuiModSplitArrangementLayoutRatio(minHorizontal: minHorizontal, idealHorizontal: idealHorizontal, maxHorizontal: maxHorizontal, minVertical: minVertical, idealVertical: idealVertical, maxVertical: maxVertical))
     }
 }
 
