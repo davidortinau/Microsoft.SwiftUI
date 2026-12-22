@@ -12,7 +12,7 @@
     <NoWarn>$(NoWarn);CS1591;CS0436</NoWarn>
     <!-- The assembly and namespaces stay Microsoft.SwiftUI.Map (InternalsVisibleTo uses the assembly name). -->
     <PackageId>Microsoft.SwiftUI.Map</PackageId>
-    <Version Condition="'$(Version)' == ''">0.2.0-preview.1</Version>
+    <Version Condition="'$(Version)' == ''">0.2.0</Version>
     <Authors>David Ortinau</Authors>
     <Copyright>Copyright (c) 2026 David Ortinau</Copyright>
     <PackageTags>SwiftUI;MapKit;iOS;macOS</PackageTags>

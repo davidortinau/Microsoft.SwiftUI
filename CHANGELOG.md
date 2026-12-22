@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 ### Names
 
@@ -40,15 +40,21 @@ The migration name "Next" is gone from everything an app sees. Source break for 
 - `.SafeAreaInset` with `VerticalEdge`: views along the top or bottom edge that a scroll view's
   content scrolls behind.
 
+### Fixed
+
+- `PhotosPicker.Style` accepts `"automatic"` at run time, as the analyzer already did: it was
+  reported as an unknown value. A test now compares the analyzer's closed values with the
+  schema's.
+
 ### Package IDs
 
 - The core package ID is now `Microsoft.SwiftUI` (was `Microsoft.SwiftUI.Next`).
   The Map package ID is now `Microsoft.SwiftUI.Map` (was `Microsoft.SwiftUI.Next.Map`).
-  Assembly names and namespaces do not change (`Microsoft.SwiftUI.Next`,
-  `Microsoft.SwiftUI.Next.Map`).
-- The first version is `0.2.0-preview.1`. It replaces the 0.1.x node bridge that
+  Assembly names and namespaces follow them (see Names).
+- The first released version is `0.2.0`. It replaces the 0.1.x node bridge that
   used the `Microsoft.SwiftUI` ID, and it is not source compatible with 0.1.x.
-  Apps that pin a 0.1.x version are not affected.
+  Apps that pin a 0.1.x version are not affected. Builds named `0.2.0-next.*` and
+  `0.2.0-local.*` were local builds for SentenceStudio and are not published.
 
 ### Microsoft.SwiftUI.Next.Map
 

@@ -12,7 +12,7 @@
     <!-- The package ID is Microsoft.SwiftUI. The assembly and namespaces stay Microsoft.SwiftUI.
          0.2.x replaces the frozen 0.1.x node bridge that used this ID. -->
     <PackageId>Microsoft.SwiftUI</PackageId>
-    <Version Condition="'$(Version)' == ''">0.2.0-preview.1</Version>
+    <Version Condition="'$(Version)' == ''">0.2.0</Version>
     <Authors>David Ortinau</Authors>
     <Copyright>Copyright (c) 2026 David Ortinau</Copyright>
     <PackageTags>SwiftUI;iOS;macOS;MVU;native-ui</PackageTags>
