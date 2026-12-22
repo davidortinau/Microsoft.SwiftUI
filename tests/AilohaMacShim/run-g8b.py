@@ -2,7 +2,7 @@
 """G8b macOS tap/read steps (Parity42) driven only through the Ailoha CLI.
 
 Usage: run-g8b.py <out-dir> [--port 9262] [--no-launch]
-Launches the Debug Quiz Settings app (SWIFTUINEXT_G8_EXTERNAL=1, Ailoha agent injected
+Launches the Debug Quiz Settings app (MSUI_G8_EXTERNAL=1, Ailoha agent injected
 through libAilohaMacShim.dylib), runs the same checks as Steps42 in G8SelfCheck.cs, and
 writes every command, exit code and output to <out-dir>/ailoha-g8b.log. Exit 0 = all PASS.
 """
@@ -10,7 +10,7 @@ import json, os, subprocess, sys, time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SHIM = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".build", "debug")
-APP = os.path.join(ROOT, "samples/SwiftUINext.Settings/bin/Debug/net11.0-macos/osx-arm64/Quiz Settings.app/Contents/MacOS/SwiftUINext.Settings")
+APP = os.path.join(ROOT, "samples/MicrosoftSwiftUI.Settings/bin/Debug/net11.0-macos/osx-arm64/Quiz Settings.app/Contents/MacOS/MicrosoftSwiftUI.Settings")
 EXPECTED_REG = "abi=1 rating=Registered future=AbiMismatch missing=ProviderNotFound again=Registered colliding=KindRejected known=True futureKnown=False extraKnown=False"
 
 out = os.path.abspath(sys.argv[1]); os.makedirs(out, exist_ok=True)
@@ -28,7 +28,7 @@ def ail(*args):
     return p.returncode, data
 
 def check(name, ok, detail=""):
-    results.append((name, ok)); line = f"NEXT_G8 p42 {'PASS' if ok else 'FAIL'} {name} {detail}".rstrip()
+    results.append((name, ok)); line = f"MSUI_G8 p42 {'PASS' if ok else 'FAIL'} {name} {detail}".rstrip()
     print(line); log.write(line + "\n"); log.flush()
 
 def find(aid):
@@ -52,7 +52,7 @@ def tap(aid):
 
 proc = None
 if "--no-launch" not in sys.argv:
-    env = dict(os.environ, SWIFTUINEXT_G8=out, SWIFTUINEXT_G8_SCREEN="p42", SWIFTUINEXT_G8_EXTERNAL="1", AILOHA_AGENT_PORT=port,
+    env = dict(os.environ, MSUI_G8=out, MSUI_G8_SCREEN="p42", MSUI_G8_EXTERNAL="1", AILOHA_AGENT_PORT=port,
                DYLD_LIBRARY_PATH=SHIM, DYLD_INSERT_LIBRARIES=os.path.join(SHIM, "libAilohaMacShim.dylib"))
     proc = subprocess.Popen([APP], env=env, stdout=open(os.path.join(out, "app.log"), "w"), stderr=subprocess.STDOUT)
     log.write(f"launched pid={proc.pid} app={APP}\n")
@@ -80,6 +80,6 @@ try:
 finally:
     if proc: proc.terminate(); proc.wait(10)
 passed = sum(ok for _, ok in results)
-summary = f"NEXT_G8 p42 SUMMARY {passed}/{len(results)} PASS"
+summary = f"MSUI_G8 p42 SUMMARY {passed}/{len(results)} PASS"
 print(summary); log.write(summary + "\n"); log.close()
 sys.exit(0 if passed == len(results) else 1)

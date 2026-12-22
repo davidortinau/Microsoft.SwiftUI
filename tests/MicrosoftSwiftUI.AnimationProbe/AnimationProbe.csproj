@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-ios</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationId>com.msui.gaps.dotnet</ApplicationId>
+    <ApplicationTitle>Animation Equality</ApplicationTitle>
+    <SupportedOSPlatformVersion>18.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifier>iossimulator-arm64</RuntimeIdentifier>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Microsoft.SwiftUI/Microsoft.SwiftUI.csproj" />
+  </ItemGroup>
+</Project>

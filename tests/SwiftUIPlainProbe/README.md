@@ -1,7 +1,7 @@
 # Plain SwiftUI probe
 
-This app is the reference for SwiftUI Next parity tests. It uses only plain SwiftUI, with no
-Next runtime and no added modifiers. The Next tests compare their results to the results of
+This app is the reference for Microsoft.SwiftUI parity tests. It uses only plain SwiftUI, with no
+Microsoft.SwiftUI runtime and no added modifiers. The Microsoft.SwiftUI tests compare their results to the results of
 this app at the same spots (for example `PLAIN_HIT`, `PLAIN_SPELL`, `PLAIN_LISTROW`, `ORDER`).
 
 ```bash

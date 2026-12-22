@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Plain SwiftUI controls for the Next runtime probes (no bridge, no extra modifiers).
+// Plain SwiftUI controls for the Microsoft.SwiftUI runtime probes (no bridge, no extra modifiers).
 // -Probe rowtap | ids | idsplain | split | toolbar | toolbarfg | toolbarprimary | hit | seg | spell | tile | listrow | order | tap | geo | env | scaled | btnstyle | layout | extras
 @main
 struct PlainProbeApp: App {
@@ -92,7 +92,7 @@ struct Root: View {
         }
     }
 
-    // Container identifiers as Next .35 sets them: accessibilityElement(children: .contain) and
+    // Container identifiers as Microsoft.SwiftUI .35 sets them: accessibilityElement(children: .contain) and
     // accessibilityIdentifier. idsplain is the same tree without these modifiers.
     @ViewBuilder func tag(_ view: some View, _ id: String, _ on: Bool) -> some View {
         if on { view.accessibilityElement(children: .contain).accessibilityIdentifier(id) } else { view }
@@ -168,7 +168,7 @@ struct Root: View {
         .preferredColorScheme(.dark)
     }
 
-    // .35 purity probes: the same compositions as Next Parity29 (Surface, Button label) and the
+    // .35 purity probes: the same compositions as Microsoft.SwiftUI Parity29 (Surface, Button label) and the
     // Map pin label, with no added contentShape.
     // fill nil: no background at all (what a Swift user writes for a box with no fill).
     @ViewBuilder func surface(_ fill: Color?, _ title: String, _ value: Int) -> some View {
@@ -217,7 +217,7 @@ struct Root: View {
     }
 
     // Slice 1 #11: two full-width buttons with a box style in an HStack with spacing 0 (the same
-    // composition as Next Parity29 -NextScreen p29seg).
+    // composition as Microsoft.SwiftUI Parity29 -SwiftUIScreen p29seg).
     func mode(_ id: String, _ title: String, _ selected: Bool, _ value: Bool) -> some View {
         Button { today = value } label: { Text(title).lineLimit(nil).truncationMode(.tail) }
             .buttonStyle(BoxStyle(selected: selected))
@@ -243,7 +243,7 @@ struct Root: View {
     }
 
     // Slice 1 #5: an email field in a LabeledContent row, trailing. A: TextField(_:text:).
-    // B: TextField(text:prompt:axis: .horizontal), the initializer that Next uses.
+    // B: TextField(text:prompt:axis: .horizontal), the initializer that Microsoft.SwiftUI uses.
     var spell: some View {
         NavigationStack {
             Form {
@@ -356,7 +356,7 @@ struct Root: View {
         .padding(.top, 60)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
-    // Parity17 tile: the Next bootstrap composition (custom ButtonStyle, leading label in a
+    // Parity17 tile: the Microsoft.SwiftUI bootstrap composition (custom ButtonStyle, leading label in a
     // flexible frame, clear RoundedRectangle fill with a clear shadow, border overlay).
     struct TileStyle: ButtonStyle {
         let shadow: Bool
@@ -429,7 +429,7 @@ struct GeoProbe: View {
     }
 }
 
-// .37 Environment E1-E7: the same views as Parity37Screen (-NextScreen p37env).
+// .37 Environment E1-E7: the same views as Parity37Screen (-SwiftUIScreen p37env).
 private struct AccentKey: EnvironmentKey { static let defaultValue = "blue" }
 extension EnvironmentValues {
     var accent: String {
@@ -490,7 +490,7 @@ struct AccentReader: View {
     }
 }
 
-/// E8: the body starts to use the @Environment value after "e8.read" is tapped (Next: LateReader).
+/// E8: the body starts to use the @Environment value after "e8.read" is tapped (Microsoft.SwiftUI: LateReader).
 struct LateReader: View {
     @Environment(\.colorScheme) private var scheme
     @State private var read = false
@@ -531,7 +531,7 @@ struct EnvProbe: View {
     }
 }
 
-// .37 ScaledMetric M1-M5: the same views as Parity37Screen (-NextScreen p37scaled).
+// .37 ScaledMetric M1-M5: the same views as Parity37Screen (-SwiftUIScreen p37scaled).
 struct BodyScaled: View {
     let id: String
     @ScaledMetric(relativeTo: .body) private var value = 40.0
@@ -755,7 +755,7 @@ struct SymbolProbe: View {
 }
 
 /// H1: the SentenceStudio choose-own dashboard tree (Quiz session hang). A ScrollView whose content is a
-/// LazyVStack (as the Next Scroll) or a VStack, with a toggle and a 2-column LazyVGrid of plain-style tile
+/// LazyVStack (as the Microsoft.SwiftUI Scroll) or a VStack, with a toggle and a 2-column LazyVGrid of plain-style tile
 /// buttons. A tap disables every tile (busy) and then pushes a page.
 struct HangProbe: View {
     let lazy: Bool
@@ -887,7 +887,7 @@ struct BrightProbe: View {
 }
 
 /// H3: HStack(Text, Spacer, Circle) with a long Text (Quiz choice row). Row 0 is plain. Rows 1-3 wrap
-/// the Spacer in one modifier that the Next common wrapper applies to every node.
+/// the Spacer in one modifier that the Microsoft.SwiftUI common wrapper applies to every node.
 struct HStackSpacerProbe: View {
     private func row<S: View>(_ id: String, _ spacer: S) -> some View {
         HStack(spacing: 8) {
@@ -976,7 +976,7 @@ struct SymbolFontProbe: View {
 }
 
 /// P1: a plain Button with an 8 pt dot label (SentenceStudio Practice Log day). p.a = the label has
-/// .frame(minHeight: 44) (the Next app), p.b = the Button has .frame(minHeight: 44) (the released app),
+/// .frame(minHeight: 44) (the Microsoft.SwiftUI app), p.b = the Button has .frame(minHeight: 44) (the released app),
 /// p.c = the label has .frame(width: 44, height: 44), p.d = no frame (control),
 /// p.e = the label has .frame(width: 80, height: 80) (larger than the touch tolerance),
 /// p.f = p.e with .contentShape(Rectangle()) after the frame.
@@ -1075,7 +1075,7 @@ struct FormTapProbe: View {
 }
 
 // .navigationTitle on a stack root and on a pushed view. "plain" is idiomatic SwiftUI. "nested" is the
-// modifier nesting that SwiftUI Next .39 makes: each Form has an inner .navigationTitle("") (its
+// modifier nesting that Microsoft.SwiftUI .39 makes: each Form has an inner .navigationTitle("") (its
 // empty Title), the app title is outside it, and the stack root Group has .navigationTitle("").
 // "innerempty" has only the inner empty title; "outerempty" has only the empty title on the Group.
 struct NavTitleProbe: View {
@@ -1087,27 +1087,27 @@ struct NavTitleProbe: View {
     private func inner(_ name: String, title: String) -> some View {
         let empty = variant == "nested" || variant == "innerempty"
         // bg: the title only on a clear background view. bgouter: "Model" on the background and the
-        // title outside, as Next applies Form.Title under the app's modifiers.
+        // title outside, as Microsoft.SwiftUI applies Form.Title under the app's modifiers.
         if variant == "bg" {
             return AnyView(form(name).background { Color.clear.navigationTitle(title) })
         }
         if variant == "bgouter" {
             return AnyView(form(name).background { Color.clear.navigationTitle("Model") }.navigationTitle(title))
         }
-        return AnyView(form(name).nextProbeIf(empty) { $0.navigationTitle("") }.navigationTitle(title))
+        return AnyView(form(name).msuiProbeIf(empty) { $0.navigationTitle("") }.navigationTitle(title))
     }
     var body: some View {
         let outer = variant == "nested" || variant == "outerempty"
         NavigationStack {
             Group { inner("root", title: "Beans") }
-                .nextProbeIf(outer) { $0.navigationTitle("") }
+                .msuiProbeIf(outer) { $0.navigationTitle("") }
                 .navigationDestination(isPresented: $pushed) { inner("detail", title: "Edit bean") }
         }
     }
 }
 
 extension View {
-    @ViewBuilder func nextProbeIf<V: View>(_ on: Bool, _ change: (Self) -> V) -> some View {
+    @ViewBuilder func msuiProbeIf<V: View>(_ on: Bool, _ change: (Self) -> V) -> some View {
         if on { change(self) } else { self }
     }
 }

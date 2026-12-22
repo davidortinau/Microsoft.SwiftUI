@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-// The G8a spec: a UIViewRepresentable that shows an app-made UIView, as Next NativeView does.
+// The G8a spec: a UIViewRepresentable that shows an app-made UIView, as Microsoft.SwiftUI NativeView does.
 final class ProbeBox: UIView {
     var size: CGSize { didSet { invalidateIntrinsicContentSize() } }
     init(id: String, size: CGSize, color: UIColor) {
